@@ -1,0 +1,191 @@
+[
+  {
+    "clip": "fall",
+    "hz": 20,
+    "offset": 0,
+    "samples": 117,
+    "positive": 12,
+    "unknown": 0,
+    "first": 2.65
+  },
+  {
+    "clip": "fall",
+    "hz": 10,
+    "offset": 0,
+    "samples": 59,
+    "positive": 7,
+    "unknown": 0,
+    "first": 2.6
+  },
+  {
+    "clip": "fall",
+    "hz": 10,
+    "offset": 1,
+    "samples": 58,
+    "positive": 7,
+    "unknown": 0,
+    "first": 2.65
+  },
+  {
+    "clip": "fall",
+    "hz": 5,
+    "offset": 0,
+    "samples": 30,
+    "positive": 3,
+    "unknown": 0,
+    "first": 2.6
+  },
+  {
+    "clip": "fall",
+    "hz": 5,
+    "offset": 1,
+    "samples": 29,
+    "positive": 3,
+    "unknown": 0,
+    "first": 2.65
+  },
+  {
+    "clip": "fall",
+    "hz": 5,
+    "offset": 2,
+    "samples": 29,
+    "positive": 6,
+    "unknown": 0,
+    "first": 2.5
+  },
+  {
+    "clip": "fall",
+    "hz": 5,
+    "offset": 3,
+    "samples": 29,
+    "positive": 6,
+    "unknown": 0,
+    "first": 2.55
+  },
+  {
+    "clip": "masked",
+    "hz": 20,
+    "offset": 0,
+    "samples": 117,
+    "positive": 0,
+    "unknown": 57,
+    "first": null
+  },
+  {
+    "clip": "masked",
+    "hz": 10,
+    "offset": 0,
+    "samples": 59,
+    "positive": 2,
+    "unknown": 28,
+    "first": 2.6
+  },
+  {
+    "clip": "masked",
+    "hz": 10,
+    "offset": 1,
+    "samples": 58,
+    "positive": 0,
+    "unknown": 29,
+    "first": null
+  },
+  {
+    "clip": "masked",
+    "hz": 5,
+    "offset": 0,
+    "samples": 30,
+    "positive": 1,
+    "unknown": 14,
+    "first": 2.6
+  },
+  {
+    "clip": "masked",
+    "hz": 5,
+    "offset": 1,
+    "samples": 29,
+    "positive": 1,
+    "unknown": 15,
+    "first": 2.85
+  },
+  {
+    "clip": "masked",
+    "hz": 5,
+    "offset": 2,
+    "samples": 29,
+    "positive": 3,
+    "unknown": 14,
+    "first": 2.5
+  },
+  {
+    "clip": "masked",
+    "hz": 5,
+    "offset": 3,
+    "samples": 29,
+    "positive": 1,
+    "unknown": 14,
+    "first": 2.55
+  },
+  {
+    "clip": "sit",
+    "hz": 20,
+    "offset": 0,
+    "samples": 126,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  },
+  {
+    "clip": "sit",
+    "hz": 10,
+    "offset": 0,
+    "samples": 63,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  },
+  {
+    "clip": "sit",
+    "hz": 10,
+    "offset": 1,
+    "samples": 63,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  },
+  {
+    "clip": "sit",
+    "hz": 5,
+    "offset": 0,
+    "samples": 32,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  },
+  {
+    "clip": "sit",
+    "hz": 5,
+    "offset": 1,
+    "samples": 32,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  },
+  {
+    "clip": "sit",
+    "hz": 5,
+    "offset": 2,
+    "samples": 31,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  },
+  {
+    "clip": "sit",
+    "hz": 5,
+    "offset": 3,
+    "samples": 31,
+    "positive": 0,
+    "unknown": 0,
+    "first": null
+  }
+]

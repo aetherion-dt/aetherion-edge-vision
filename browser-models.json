@@ -1,0 +1,18 @@
+{
+  "ppe": [
+    "haroonx02/construction-ppe-yolo11n/resolve/ca72a12b15efcbcac31b5f4664f7bd9771914459/onnx/yolo11n_ppe.onnx",
+    "86b1681ce1142e35c34ce9330a83d0ea17db7039b9b576ad2256c84737ad85e5"
+  ],
+  "vehicle": [
+    "webnn/yolo11n/resolve/9c5acfdd74aaff2d0f47c51b878506361039a51f/onnx/yolo11n.onnx",
+    "7d8fd1717d9d5bbab6986cd134afb620649c7a394303d55b1e09fc00804cc5c1"
+  ],
+  "fire": [
+    "sumit96verma/fire_detection/resolve/dcbb35294c4357cba4b30e85a8ae46b0b5513054/models/fire_detection.onnx",
+    "ffd84518c8942daa0c2a1efee6947150d26d32fa3606170debbb51598637429e"
+  ],
+  "fall": [
+    "mobilint/YOLO11n-pose/resolve/b7515e6c4ff0d30d5b3893dd668df2b2570fb581/yolo11n-pose.onnx",
+    "03d1f811198048b80f65b6ceeb6eb06f53fbcb818609c39539c9cae2f852966b"
+  ]
+}

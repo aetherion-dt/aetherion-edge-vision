@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Aetherion Edge Vision · Evidence review</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #080e17;
+      color: #eff6ff;
+      font: 15px/1.55 system-ui;
+      margin: auto;
+      width: min(95%, 1460px);
+      padding-bottom: 40px;
+    }
+    header,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #24344a;
+      padding: 20px 0;
+    }
+    a,
+    em {
+      color: #57e5c3;
+      text-decoration: none;
+      font-style: normal;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 302px minmax(0, 1fr);
+      gap: 18px;
+    }
+    section,
+    aside {
+      background: #111d2b;
+      border: 1px solid #23354a;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      background: #1b3046;
+      color: inherit;
+      border: 1px solid #31465b;
+      border-radius: 9px;
+      padding: 11px;
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    button.on {
+      border-color: #57e5c3;
+      background: #173a3c;
+    }
+    input,
+    textarea {
+      width: 100%;
+    }
+    textarea {
+      margin: 10px 0;
+      resize: vertical;
+    }
+    #list button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 9px;
+      text-align: left;
+      padding: 8px;
+    }
+    img {
+      width: 80px;
+      aspect-ratio: 1.5;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    small,
+    p {
+      color: #abc0d6;
+      font-size: 13px;
+    }
+    small {
+      display: block;
+    }
+    #stage {
+      position: relative;
+      background: black;
+      max-width: 960px;
+      margin: 14px auto;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      display: block;
+    }
+    #mask {
+      position: absolute;
+      bottom: 0;
+      height: 20%;
+      background: #000;
+      width: 100%;
+      pointer-events: none;
+    }
+    #timeline {
+      display: flex;
+      height: 22px;
+      gap: 1px;
+      margin: 10px 0;
+    }
+    #timeline i {
+      flex: 1;
+      background: #35445b;
+    }
+    #timeline .hit {
+      background: #57e5c3;
+    }
+    #timeline .unknown {
+      background: #eeb869;
+    }
+    #save {
+      background: #57e5c3;
+      color: #081b24;
+      font-weight: bold;
+    }
+    #summary {
+      color: #9fdbff;
+    }
+    #jump {
+      font-size: 13px;
+    }
+    @media (max-width: 840px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      #list {
+        display: flex;
+        overflow: auto;
+        gap: 8px;
+      }
+      #list button {
+        min-width: 210px;
+      }
+      aside p {
+        display: none;
+      }
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+  <header>
+    <b>◈　AETHERION　<em>Edge Vision</em></b
+    ><a href="./">영상 분석 ↗</a><a href="browser.html">실시간 AI ↗</a>
+  </header>
+  <div class="line">
+    <h1>이벤트 검토실 <small>사전 추론 · 시간 규칙 · 사람 검토</small></h1>
+    <button id="save">검토 일지 JSON ↓</button>
+  </div>
+  <main>
+    <aside>
+      <input
+        id="query"
+        type="search"
+        placeholder="키워드 검색 · fall, 불꽃, 車両"
+        aria-label="사례 검색"
+      />
+      <div id="list">읽는 중…</div>
+      <p>
+        포즈 조건 3개는 같은 규칙으로 비교합니다. 앉기와 안전모는 같은 원본,
+        가림은 낙상 영상 하단 20%를 검게 처리한 뒤 다시 추론한 조건입니다.
+      </p>
+      <p>
+        키워드 일치 검색과 정형 일지를 사용합니다. VLM 자동 검증은 수행하지
+        않습니다. 기록은 현재 탭에서만 유지됩니다.
+      </p>
+    </aside>
+    <section id="detail" hidden>
+      <div class="line">
+        <h2 id="title"></h2>
+        <em id="model"></em>
+      </div>
+      <div id="stage">
+        <video muted playsinline preload="auto"></video>
+        <div id="mask" hidden></div>
+      </div>
+      <div class="line">
+        <button id="play">▶ 재생</button><output id="clock"></output
+        ><button id="jump">첫 후보로 이동 ↗</button>
+      </div>
+      <input
+        type="range"
+        min="0"
+        step="0.05"
+        value="0"
+        id="seek"
+        aria-label="시간 이동"
+      />
+      <div id="timeline"></div>
+      <small>민트　후보　 /　 주황　관절 불확실　 /　 회색　후보 없음</small>
+      <p id="summary"></p>
+      <div id="sweep"></div>
+      <div class="line">
+        <label
+          >검토 결과　<select id="decision">
+            <option>미검토</option>
+            <option>후보 확인</option>
+            <option>오탐</option>
+            <option>미탐</option>
+            <option>판정 보류</option>
+            <option>정상</option>
+          </select></label
+        ><span id="progress"></span>
+      </div>
+      <textarea
+        rows="2"
+        id="note"
+        maxlength="800"
+        placeholder="판단 근거와 추가 확인 사항을 기록하세요"
+        aria-label="검토 메모"
+      ></textarea>
+      <small
+        >표시는 샘플 단위입니다. 연속 검출은 동일 개체임을 보장하지 않습니다.
+        내보내기는 검색과 관계없이 전체 6개 조건을 포함합니다.</small
+      >
+    </section>
+  </main>
+  <script src="fall-series.js"></script>
+  <script src="review.js"></script>
+</html>

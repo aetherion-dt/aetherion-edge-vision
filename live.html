@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aetherion · Local Edge</title>
+<style>body{background:#0a111b;color:#ecf3fa;font:16px system-ui;margin:5%}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px}canvas{width:100%;background:#132233}h2{font-size:18px;color:#66ebc5}li{padding:6px}</style>
+<h1>Aetherion · Local Edge</h1><p id="health">연결 중</p><main></main><h2>최근 이벤트</h2><ol></ol>
+<script>
+const main=document.querySelector('main');
+const names={zone:'중앙 구역 진입',horizontal:'몸통 수평 후보',fall:'쓰러짐 후보',
+ 'NO-Hardhat':'안전모 미착용 후보',fire:'불꽃 후보',car:'승용차',bus:'버스',truck:'트럭',motorcycle:'이륜차'};
+async function poll(){
+ try{
+  const state=await (await fetch('/api/state')).json();
+  document.querySelector('#health').textContent='로컬 추론 · RTMPose · '+new Date().toLocaleTimeString();
+  main.replaceChildren();
+  for(const [id,c] of Object.entries(state.channels)){
+   const card=document.createElement('article');
+   const title=document.createElement('h2');
+   title.textContent='CH '+id+' · '+c.status+' · '+(c.fps??0)+' FPS · '+c.poses.length+'명';
+   const canvas=document.createElement('canvas');
+   canvas.width=800;canvas.height=450;
+   const ctx=canvas.getContext('2d');
+   ctx.strokeStyle='#ffb96c';ctx.strokeRect(240,112.5,320,270);
+   ctx.lineWidth=5;ctx.strokeStyle='#68edcc';
+   for(const pose of c.poses)for(const [i,j] of [[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]]){
+    const a=pose[i],b=pose[j];
+    if(Math.min(a[2],b[2])<.35)continue;
+    ctx.beginPath();ctx.moveTo(a[0]*800,a[1]*450);ctx.lineTo(b[0]*800,b[1]*450);ctx.stroke();
+   }
+   ctx.strokeStyle='#ffbd58';ctx.fillStyle='#ffbd58';ctx.lineWidth=2;ctx.font='18px system-ui';
+   for(const [label,score,x,y,r,b] of c.boxes??[]){
+     ctx.strokeRect(x*800,y*450,(r-x)*800,(b-y)*450);
+     ctx.fillText(names[label]+' '+Math.round(score*100)+'%',x*800,Math.max(20,y*450-4));
+   }
+   card.append(title,canvas);main.append(card);
+  }
+  document.querySelector('ol').replaceChildren(...state.events.slice(0,20).map(event=>{
+    const li=document.createElement('li');
+    li.textContent=new Date(event.time*1000).toLocaleTimeString()+' · CH '+event.channel+' · '+names[event.label];
+    return li;
+  }));
+ }catch{document.querySelector('#health').textContent='로컬 서버 연결 대기'}
+ setTimeout(poll,250);
+}
+poll();
+</script></html>

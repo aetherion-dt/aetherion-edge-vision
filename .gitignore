@@ -1,0 +1,6 @@
+work/
+__pycache__/
+*.onnx
+*.mp4
+*.avi
+.env

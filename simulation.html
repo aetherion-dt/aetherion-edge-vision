@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aetherion Edge Vision</title><link rel="stylesheet" href="console.css">
+<header><b><i>◈</i> AETHERION <small>Edge Vision</small></b><nav><a href="./">영상 분석</a><a href="pose.html">포즈 분석</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision">GitHub ↗</a></nav></header>
+<main><div class="line"><div><small>SITE 01　 /　 LOGISTICS</small><h1>물류센터 A동</h1></div><div><button id="heat">히트맵</button> <button id="pause">일시정지</button></div></div>
+<div class="grid"><section><div class="line"><strong id="name">현장 전체</strong><small>●　합성 시뮬레이션</small></div>
+<canvas id="scene" width="1440" height="800" aria-label="물류센터의 작업자와 차량 이동 경로"></canvas>
+<div class="line"><span id="clock"></span><input id="seek" type="range" min="0" max="239" value="0" aria-label="시각"><span>00:24</span></div>
+<div id="cams"></div></section>
+<aside><div class="line"><strong>이벤트 검토</strong><small id="count"></small></div><div id="events"></div>
+<div id="review"><small>REVIEW　 /　 라벨 검수</small><h2 id="title"></h2><select id="label" aria-label="이벤트 라벨"></select><button id="save">확정</button><p id="status" role="status"></p><button id="export">검수 기록 내보내기 ↓</button></div></aside></div>
+<footer>시나리오에 지정된 이벤트입니다. 채널을 선택하면 해당 구역을 확대합니다.　<a href="pose.html">실제 포즈 JSON 분석 열기 ↗</a></footer></main><script src="console.js"></script></html>

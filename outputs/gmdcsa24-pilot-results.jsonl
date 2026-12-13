@@ -1,0 +1,18 @@
+{"clip":"fall.json","rgbMask":0,"frames":135,"fps":23,"mask":0,"firstFall":[2.3043478260869565,2.6956521739130435],"frame":{"기타":45,"무릎 꿇기":5,"판정 보류":2,"물건 줍기":4,"쓰러짐":79},"temporal":{"전이 관찰 중":26,"기타":36,"판정 보류":62,"쓰러짐":11}}
+{"clip":"fall.json","rgbMask":0,"frames":135,"fps":23,"mask":0.2,"firstFall":[3.130434782608696,null],"frame":{"기타":33,"판정 보류":96,"무릎 꿇기":3,"쓰러짐":3},"temporal":{"전이 관찰 중":12,"기타":10,"판정 보류":113}}
+{"clip":"fall.json","rgbMask":0,"frames":30,"fps":5,"mask":0,"firstFall":[2.4,2.6],"frame":{"기타":10,"무릎 꿇기":1,"판정 보류":1,"쓰러짐":17,"물건 줍기":1},"temporal":{"전이 관찰 중":4,"기타":9,"판정 보류":14,"쓰러짐":3}}
+{"clip":"fall.json","rgbMask":0,"frames":30,"fps":5,"mask":0.2,"firstFall":[3.2,null],"frame":{"기타":8,"판정 보류":20,"무릎 꿇기":1,"쓰러짐":1},"temporal":{"전이 관찰 중":2,"기타":6,"판정 보류":22}}
+{"clip":"fall.rgb20.json","rgbMask":0.2,"frames":135,"fps":23,"mask":0,"firstFall":[2.260869565217391,null],"frame":{"기타":45,"무릎 꿇기":5,"물건 줍기":2,"쓰러짐":8,"판정 보류":75},"temporal":{"전이 관찰 중":19,"기타":36,"판정 보류":80}}
+{"clip":"fall.rgb20.json","rgbMask":0.2,"frames":30,"fps":5,"mask":0,"firstFall":[null,null],"frame":{"기타":10,"무릎 꿇기":1,"물건 줍기":1,"판정 보류":18},"temporal":{"전이 관찰 중":3,"기타":9,"판정 보류":18}}
+{"clip":"pick-sit.json","rgbMask":0,"frames":165,"fps":23,"mask":0,"firstFall":[1.6956521739130435,null],"frame":{"기타":73,"물건 줍기":13,"쓰러짐":14,"앉기":65},"temporal":{"전이 관찰 중":57,"기타":47,"판정 보류":5,"앉기":56}}
+{"clip":"pick-sit.json","rgbMask":0,"frames":165,"fps":23,"mask":0.2,"firstFall":[null,null],"frame":{"판정 보류":165},"temporal":{"판정 보류":165}}
+{"clip":"pick-sit.json","rgbMask":0,"frames":36,"fps":5,"mask":0,"firstFall":[1.8,null],"frame":{"기타":16,"물건 줍기":3,"쓰러짐":3,"앉기":14},"temporal":{"전이 관찰 중":8,"기타":13,"판정 보류":2,"앉기":13}}
+{"clip":"pick-sit.json","rgbMask":0,"frames":36,"fps":5,"mask":0.2,"firstFall":[null,null],"frame":{"판정 보류":36},"temporal":{"판정 보류":36}}
+{"clip":"pick-sit.rgb20.json","rgbMask":0.2,"frames":165,"fps":23,"mask":0,"firstFall":[1.6956521739130435,null],"frame":{"기타":49,"무릎 꿇기":20,"물건 줍기":13,"쓰러짐":14,"판정 보류":5,"앉기":64},"temporal":{"전이 관찰 중":73,"기타":16,"판정 보류":20,"무릎 꿇기":1,"앉기":55}}
+{"clip":"pick-sit.rgb20.json","rgbMask":0.2,"frames":36,"fps":5,"mask":0,"firstFall":[1.8,null],"frame":{"기타":11,"무릎 꿇기":4,"물건 줍기":3,"쓰러짐":3,"판정 보류":1,"앉기":14},"temporal":{"전이 관찰 중":10,"기타":7,"판정 보류":4,"무릎 꿇기":2,"앉기":13}}
+{"clip":"sit.json","rgbMask":0,"frames":146,"fps":23,"mask":0,"firstFall":[3.1739130434782608,null],"frame":{"기타":71,"물건 줍기":7,"쓰러짐":2,"앉기":66},"temporal":{"전이 관찰 중":32,"기타":57,"앉기":57}}
+{"clip":"sit.json","rgbMask":0,"frames":146,"fps":23,"mask":0.2,"firstFall":[null,null],"frame":{"기타":19,"판정 보류":127},"temporal":{"전이 관찰 중":9,"기타":8,"판정 보류":129}}
+{"clip":"sit.json","rgbMask":0,"frames":32,"fps":5,"mask":0,"firstFall":[3.2,null],"frame":{"기타":16,"물건 줍기":1,"쓰러짐":1,"앉기":14},"temporal":{"전이 관찰 중":5,"기타":14,"앉기":13}}
+{"clip":"sit.json","rgbMask":0,"frames":32,"fps":5,"mask":0.2,"firstFall":[null,null],"frame":{"기타":5,"판정 보류":27},"temporal":{"전이 관찰 중":1,"기타":4,"판정 보류":27}}
+{"clip":"sit.rgb20.json","rgbMask":0.2,"frames":146,"fps":23,"mask":0,"firstFall":[null,null],"frame":{"기타":64,"무릎 꿇기":3,"물건 줍기":8,"판정 보류":5,"앉기":66},"temporal":{"전이 관찰 중":27,"기타":48,"판정 보류":14,"앉기":57}}
+{"clip":"sit.rgb20.json","rgbMask":0.2,"frames":32,"fps":5,"mask":0,"firstFall":[null,null],"frame":{"기타":14,"무릎 꿇기":1,"물건 줍기":2,"판정 보류":1,"앉기":14},"temporal":{"전이 관찰 중":5,"기타":12,"판정 보류":2,"앉기":13}}

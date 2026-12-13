@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Aetherion Edge Vision · Browser AI</title>
+  <link rel="stylesheet" href="viewer.css" />
+  <style>
+    .lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 22px;
+    }
+    .lab section,
+    .lab aside {
+      background: #111c27;
+      border: 1px solid #293947;
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+    }
+    #screen {
+      position: static;
+      height: auto;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: contain;
+      background: #03080e;
+      border-radius: 10px;
+    }
+    .lab button,
+    .lab select {
+      width: 100%;
+      padding: 13px;
+      background: #24394b;
+      border-radius: 9px;
+      border: 0;
+      color: white;
+      font: inherit;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .lab button:hover,
+    #sample {
+      background: #67e9c0;
+      color: #07241d;
+    }
+    .lab p {
+      color: #acc0d0;
+    }
+    #state {
+      color: #67e9c0;
+      overflow-wrap: anywhere;
+    }
+    #score {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 16px 0;
+    }
+    #stats {
+      font: 14px monospace;
+      color: #95c7ff;
+    }
+    @media (max-width: 850px) {
+      .lab {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <header>
+    <a class="brand" href="./"><b>◈</b> AETHERION <span>Edge Vision</span></a
+    ><a href="./">← 분석 리플레이</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>브라우저 실시간 감지</h1>
+      <span>ONNX · LOCAL WASM</span>
+    </div>
+    <div class="lab">
+      <section>
+        <canvas id="screen" width="960" height="540"></canvas>
+        <div id="score">입력 소스를 선택하세요</div>
+        <div id="stats">— FPS · — ms</div>
+        <p id="state" role="status">대기 중</p>
+        <video hidden muted playsinline></video>
+      </section>
+      <aside>
+        <label
+          >01　감지 모델<select id="mode">
+            <option value="vehicle">차량 · YOLO11n</option>
+            <option value="ppe">안전모 미착용 · PPE</option>
+            <option value="fire">불꽃 · Fire</option>
+            <option value="fall">쓰러짐 · YOLO11n Pose</option>
+          </select></label
+        >
+        <p>02　영상 입력</p>
+        <button id="sample">▶　공개 영상으로 실행</button
+        ><button id="openFile">내 동영상 열기</button
+        ><input hidden type="file" accept="video/*" id="file" /><button
+          id="camera"
+        >
+          웹캠 연결</button
+        ><button id="stop">■　종료 및 화면 지우기</button>
+        <p>
+          선택한 모델을 Hugging Face에서 내려받습니다. 영상은 이 탭에서 처리하며
+          업로드하지 않습니다. 모델 변경 시 입력이 종료됩니다.
+        </p>
+        <a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md">영상 및 모델 출처 ↗</a>
+      </aside>
+    </div>
+    <p>
+      연구용 후보 표시 · 기기 속도에 따라 프레임을 건너뜁니다. 쓰러짐은 한
+      사람의 어깨와 골반 변화로 추정합니다. 가림·다인 장면에서는 판정을 보류할
+      수 있습니다. 안전 경보로 사용하지 마세요.
+    </p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+  <script src="browser.js"></script>
+</html>
