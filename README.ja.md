@@ -6,6 +6,39 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [第4段階 · モデル比較](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
+
+[遠距離の歩行者](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [車両](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [ヘルメット基準点](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
+
+遠距離の歩行者を選び、スコアの閾値や B の9分割を試せます。緑のボタンで両モデルをダウンロードし、ウォームアップ後に同じフレームを端末上で順に1回ずつ処理します。下段は常に CPU での事前評価です。候補数は実人数とは異なります。
+
+![第4段階 · モデル比較](docs/images/duel.png)
+
+Basile Morin · [CC BY-SA 4.0](media/SOURCES.ja.md) · Shibuya
+
+| 対象 | A · YOLO11n | B · YOLO26n / PPE 26s |
+|---|---:|---:|
+| 人物 F1 (191) | 70.06% | 68.36% |
+| 車両 F1 (200) | 58.48% | 61.02% |
+| ヘルメット基準点 | 20/27 | 16/27 |
+
+COCO val2017 を画像 ID 順に並べ、乗用車・二輪車・バス・トラックを含む150枚と含まない50枚を選択。対象の集団ラベルを除外し、人物評価ではさらに集団9枚を除外しました。スコア ≥ 0.35、同じクラスの IoU ≥ 0.50 で一対一対応、640 px FP32、NMS 0.50 のマイクロ F1 です。車両差 +2.53 ポイントの95%区間は −0.25〜+5.41 ポイントです。画像単位の対応付き層別ブートストラップ2,000回では優位性を断定できません。B の9分割で人物の誤検出は25件から425件に増えました。
+
+手動の頭部基準点を含む最高スコアの枠で評価しました。着用は両方16/16、未着用は4/11から0/11に減少。2本の動画の反復観測で、モデル規模と学習データも異なります。
+
+<details>
+<summary>ローカル再現 · curl + uv</summary>
+
+```sh
+for step in compare_data model_duel tile_check paired_summary people test_duel; do
+  uv run --python 3.12 --with opencv-python --with onnxruntime==1.32.0 python "research/$step.py" || break
+done
+```
+
+[JSON](outputs/model-duel.json) · [人物](outputs/person-pairs.json) · [車両](outputs/vehicle-pairs.json) · [SHA-256](browser-models.json)
+
+</details>
+
 ## [運用センター](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
 
 公開版では模擬通知で 3 つの役割を体験できます。変更はメモリ内のみです。実際のチャンネル権限と通知履歴はローカルサーバーで利用します。

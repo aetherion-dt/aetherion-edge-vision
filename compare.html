@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>모델 비교 · Aetherion Edge Vision</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1320px;
+      padding: 22px;
+      background: #090e17;
+      color: #eef4ff;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+      --a: #54e4c2;
+      --b: #a6a4ff;
+    }
+    nav,
+    header,
+    .line,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding-bottom: 16px;
+      border-bottom: 1px solid #263141;
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+    nav b {
+      margin-right: auto;
+    }
+    a {
+      color: #a4bde2;
+      text-decoration: none;
+    }
+    a:hover {
+      color: white;
+    }
+    h1 {
+      margin: 18px auto 18px 0;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -1px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    small,
+    p,
+    footer {
+      color: #a3b3ca;
+      font-size: 14px;
+    }
+    button,
+    select,
+    .tag {
+      font: inherit;
+      font-weight: 600;
+      padding: 9px 13px;
+      color: inherit;
+      background: #1b283c;
+      border: 1px solid #34435b;
+      border-radius: 9px;
+    }
+    button,
+    select,
+    input {
+      cursor: pointer;
+      accent-color: var(--a);
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--a);
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    #run {
+      background: var(--a);
+      color: #09251f;
+    }
+    fieldset {
+      padding: 0;
+      border: none;
+      min-width: 0;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    article,
+    section {
+      background: #111b2a;
+      border: 1px solid #273449;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    article {
+      --c: var(--a);
+    }
+    article + article {
+      --c: var(--b);
+    }
+    article b {
+      color: var(--c);
+    }
+    article .line {
+      padding: 11px 15px;
+      justify-content: space-between;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      background: black;
+    }
+    section {
+      padding: 16px;
+    }
+    #seek {
+      flex: 1;
+      min-width: 90px;
+    }
+    #status {
+      color: var(--a);
+      font-size: 14px;
+    }
+    #clock,
+    output,
+    strong {
+      font:
+        600 14px ui-monospace,
+        monospace;
+    }
+    #metrics {
+      margin: 15px 0;
+    }
+    p {
+      margin: 8px 0;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 90px 1fr 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 9px;
+      font-size: 14px;
+    }
+    .bar {
+      background: #233149;
+      border-radius: 4px;
+      height: 5px;
+      margin-top: 3px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 14px;
+    }
+    #score {
+      width: 102px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #credit {
+      font-size: 13px;
+    }
+    @media (max-width: 740px) {
+      body {
+        padding: 12px;
+        font-size: 13px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+      header {
+        gap: 6px;
+      }
+      h1 {
+        width: 100%;
+        margin: 10px 0;
+      }
+      button,
+      select {
+        padding: 7px;
+      }
+      .row {
+        grid-template-columns: 66px 1fr 1fr;
+        font-size: 12px;
+        gap: 6px;
+      }
+      article .line {
+        padding: 7px 10px;
+      }
+      small,
+      p {
+        font-size: 12px;
+      }
+      #seek {
+        order: 5;
+        flex-basis: 100%;
+      }
+    }
+  </style>
+  <nav>
+    <b>◈ AETHERION / EDGE VISION</b><a href="./">리플레이</a
+    ><a id="live" href="browser.html">웹캠 · 내 영상 ↗</a>
+  </nav>
+  <fieldset id="controls" disabled>
+    <header>
+      <h1>모델 비교 실험실</h1>
+      <select id="clip" aria-label="장면">
+        <option value="crowd">시부야 · 군중 횡단</option>
+        <option value="crossing">시부야 · 원거리 보행</option>
+        <option value="junction">원거리 교차로 · 차량</option>
+        <option value="berlin">베를린 · 차량</option>
+        <option value="night">야간 · 차량</option>
+        <option value="site">공사장 · 미착용</option>
+        <option value="helmet">작업자 · 안전모 착용</option>
+      </select>
+      <select id="variant" aria-label="B 입력">
+        <option value="1">B · 전체 화면</option>
+        <option value="2">B · 3×3 분할</option>
+      </select>
+      <label
+        >점수 ≥ <output id="cut">0.35</output
+        ><input id="score" type="range" min="0" max="7" value="2"
+      /></label>
+    </header>
+    <div class="line">
+      <span id="status" role="status">영상 준비 중…</span
+      ><a id="credit" href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"></a>
+    </div>
+    <div class="grid">
+      <article>
+        <div class="line"><b id="a"></b><strong id="ca"></strong></div>
+        <canvas width="960" height="540" id="left"></canvas>
+      </article>
+      <article>
+        <div class="line"><b id="b"></b><strong id="cb"></strong></div>
+        <canvas width="960" height="540" id="right"></canvas>
+      </article>
+    </div>
+    <div class="line">
+      <button id="play">▶ 재생</button><strong id="clock"></strong
+      ><input
+        id="seek"
+        aria-label="시점"
+        type="range"
+        value="0"
+        min="0"
+      /><button id="next">검출 차이로 이동 ›</button
+      ><button id="run">이 프레임에서 두 모델 실행</button>
+    </div>
+  </fieldset>
+  <section id="metrics">
+    <h2 id="heading"></h2>
+    <div id="table"></div>
+    <p id="note"></p>
+    <small id="detail"></small>
+  </section>
+  <footer>
+    <a href="outputs/model-duel.json">측정 데이터 ↗</a
+    ><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md">출처 및 이용 조건 ↗</a>브라우저 실행 시 가중치를
+    내려받습니다. 영상은 전송하지 않습니다.
+  </footer>
+  <script
+    async
+    src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"
+  ></script>
+  <script src="onnx-common.js"></script>
+  <script src="duel.js"></script>
+</html>

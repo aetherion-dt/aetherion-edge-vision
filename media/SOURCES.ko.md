@@ -54,3 +54,11 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 
 
 [sit.json · masked.json](../research/review.ko.md) — GMDCSA-24 v2.0, CC BY 4.0.
+
+## 4단계 · 모델 비교 실험실
+
+하나의 원본에서 두 구간을 발췌해 무음·축소·변환했습니다. 1초 미리보기와 검출 표시가 있는 캡처를 포함한 파생 영상 및 이미지는 CC BY-SA 4.0입니다. 가중치는 별도 다운로드 후 고정 해시로 검증합니다. COCO 사진은 로컬 평가에만 사용합니다.
+
+- Basile Morin · [Shibuya Crossing, Tokyo, Japan (video)](https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_%28video%29.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · crowd 0–12 s, crossing 54.5–58.5 s · MP4, JPG, docs/images/duel.png
+- [YOLO26n ONNX](https://huggingface.co/Younicorn/yolo26n-ONNX) · [YOLO26s Construction PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe) · AGPL-3.0 · [SHA-256](../browser-models.json)
+- [COCO val2017](https://cocodataset.org/#termsofuse) · [merve/coco](https://huggingface.co/datasets/merve/coco/tree/9e50abcdc1361852f34841af4939cbcd2d37c92f) · [IDs + SHA-256](../outputs/vehicle-pairs.json)

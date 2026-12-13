@@ -1,3 +1,12 @@
+samples.push(
+  ...["crowd", "crossing"].map((file, i) => ({
+    file,
+    title: i ? "시부야 · 원거리 보행" : "시부야 · 군중 횡단",
+    mode: "person",
+    credit: "Basile Morin · CC BY-SA 4.0",
+    note: "축소·발췌·무음 · media/SOURCES.md · 검출 수는 실제 인원과 다를 수 있습니다.",
+  })),
+);
 const el = (id) => document.getElementById(id),
   video = document.querySelector("video"),
   mode = el("mode"),
@@ -11,12 +20,6 @@ const buffer = document.createElement("canvas"),
 buffer.width = buffer.height = 640;
 const frame = document.createElement("canvas"),
   f = frame.getContext("2d");
-const names = {
-  vehicle: { 2: "CAR", 3: "MOTO", 5: "BUS", 7: "TRUCK" },
-  ppe: { 0: "HELMET", 2: "NO HELMET" },
-  fire: { 0: "FLAME" },
-  fall: { 0: "PERSON" },
-};
 let generation = 0,
   url,
   historyFrames = [],
@@ -43,48 +46,6 @@ function stop(clear = true) {
     stats.textContent = "— FPS · — ms";
     state.textContent = "대기 중";
   }
-}
-function overlap(a, c) {
-  const inter =
-    Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) *
-    Math.max(0, Math.min(a.d, c.d) - Math.max(a.y, c.y));
-  return inter / (a.area + c.area - inter);
-}
-function decode({ data, dims }, key, x, y, s) {
-  const [, channels, n] = dims,
-    boxes = [];
-  for (let i = 0; i < n; i++) {
-    const v = (k) => data[k * n + i];
-    let k = 4;
-    if (key !== "fall")
-      for (let j = 5; j < channels; j++) if (v(j) > v(k)) k = j;
-    const label = names[key][k - 4];
-    if (!label || v(k) < 0.35) continue;
-    const X = (a) => (a - x) / s,
-      Y = (a) => (a - y) / s;
-    boxes.push({
-      label,
-      p: v(k),
-      x: X(v(0) - v(2) / 2),
-      y: Y(v(1) - v(3) / 2),
-      r: X(v(0) + v(2) / 2),
-      d: Y(v(1) + v(3) / 2),
-      area: (v(2) * v(3)) / s / s,
-      points:
-        key === "fall"
-          ? Array.from({ length: 17 }, (_, j) => [
-              X(v(5 + j * 3)),
-              Y(v(6 + j * 3)),
-              v(7 + j * 3),
-            ])
-          : null,
-    });
-  }
-  const kept = [];
-  for (const a of boxes.sort((a, c) => c.p - a.p))
-    if (!kept.some((c) => a.label === c.label && overlap(a, c) > 0.5))
-      kept.push(a);
-  return kept;
 }
 function posture(boxes, time, h) {
   const p = boxes[0]?.points;
@@ -136,7 +97,9 @@ async function infer(id, key, t) {
   ctx.font = "bold " + size + "px monospace";
   for (const a of boxes) {
     ctx.strokeStyle = ctx.fillStyle =
-      key === "fire" || key === "ppe" ? "#ffaa57" : "#50ffd0";
+      key === "fire" || key === "ppe" || key === "newppe"
+        ? "#ffaa57"
+        : "#50ffd0";
     ctx.strokeRect(a.x, a.y, a.r - a.x, a.d - a.y);
     if (a.points)
       for (const [i, j] of [
@@ -214,19 +177,7 @@ async function start(source) {
           ? "media/" + el("example").value + ".mp4"
           : (url = URL.createObjectURL(source));
     video.onerror = () => fail(Error("영상 형식을 확인하세요"));
-    const [path, hash] = (
-      await (await fetch("browser-models.json", { signal })).json()
-    )[key];
-    const res = await fetch("https://huggingface.co/" + path, { signal });
-    if (!res.ok) throw Error("HTTP " + res.status);
-    const bytes = await res.arrayBuffer();
-    if (
-      Array.from(
-        new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-        (v) => v.toString(16).padStart(2, "0"),
-      ).join("") !== hash
-    )
-      throw Error("SHA-256 불일치");
+    const bytes = await modelBytes(key, signal);
     if (id !== generation) return;
     queue = queue
       .then(async () => {
@@ -234,7 +185,7 @@ async function start(source) {
         ort.env.wasm.numThreads = 1;
         ort.env.wasm.wasmPaths =
           "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
-        const net = await ort.InferenceSession.create(new Uint8Array(bytes), {
+        const net = await ort.InferenceSession.create(bytes, {
           executionProviders: ["wasm"],
         });
         if (id !== generation) return net.release();
@@ -249,7 +200,8 @@ async function start(source) {
         frame.height = screenCanvas.height = Math.round(
           video.videoHeight * scale,
         );
-        state.textContent = "● 실제 추론 중 · " + key.toUpperCase();
+        state.textContent =
+          "● 실제 추론 중 · " + mode.selectedOptions[0].textContent;
         let last = -1;
         function tick() {
           if (id !== generation) return;
@@ -308,11 +260,20 @@ function choose() {
 function loadExamples() {
   el("example").replaceChildren(
     ...samples
-      .filter((s) => s.mode === mode.value)
+      .filter(
+        (s) =>
+          s.mode ===
+          ({ newperson: "person", newcar: "vehicle", newppe: "ppe" }[
+            mode.value
+          ] || mode.value),
+      )
       .map((s) => new Option(s.title, s.file)),
   );
   choose();
 }
 mode.onchange = loadExamples;
 el("example").onchange = choose;
+const requested = new URLSearchParams(location.search).get("model");
+if ([...mode.options].some((o) => o.value === requested))
+  mode.value = requested;
 loadExamples();

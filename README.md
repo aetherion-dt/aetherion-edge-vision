@@ -6,6 +6,39 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Phase 4 · Model comparison](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
+
+[Distant pedestrians](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [Vehicles](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [PPE points](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
+
+Compare the same decoded frame. Try the distant pedestrians, change the score cutoff or switch B to nine tiles. The green button downloads both models and runs them locally in sequence, once after warm-up. The lower panel always shows offline CPU results. Candidate counts are not a crowd census.
+
+![Phase 4 · Model comparison](docs/images/duel.png)
+
+Basile Morin · [CC BY-SA 4.0](media/SOURCES.md) · Shibuya
+
+| Task | A · YOLO11n | B · YOLO26n / PPE 26s |
+|---|---:|---:|
+| People F1 (191) | 70.06% | 68.36% |
+| Vehicles F1 (200) | 58.48% | 61.02% |
+| PPE points | 20/27 | 16/27 |
+
+COCO val2017, ascending image IDs. First 150 with car, motorcycle, bus or truck and first 50 without, excluding target crowds. For people, remove 9 more images with crowd annotations. Micro F1 at score ≥ 0.35, same-class greedy IoU ≥ 0.50, 640 px FP32, NMS 0.50. Vehicle delta +2.53 pp, paired stratified image bootstrap 95% interval −0.25 to +5.41 pp (2,000 draws). Nine disjoint tiles raised person false positives from 25 to 425 vs full-frame B. No general superiority claim.
+
+PPE uses the highest scoring box covering a manual head point. Both matched 16/16 helmet points. Bare head matches fell from 4/11 to 0/11. Two clips, different training sets and sizes. These are repeated observations, not independent subjects.
+
+<details>
+<summary>Reproduce locally · curl + uv</summary>
+
+```sh
+for step in compare_data model_duel tile_check paired_summary people test_duel; do
+  uv run --python 3.12 --with opencv-python --with onnxruntime==1.32.0 python "research/$step.py" || break
+done
+```
+
+[JSON](outputs/model-duel.json) · [People](outputs/person-pairs.json) · [Vehicles](outputs/vehicle-pairs.json) · [SHA-256](browser-models.json)
+
+</details>
+
 ## [Operations center](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
 
 Try three roles with simulated alerts. The public demo stores changes in memory. Start the Python server for actual channel permissions and a persistent alert inbox.

@@ -6,6 +6,39 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [4단계 · 모델 비교 실험실](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
+
+[원거리 보행](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [차량](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [안전모 기준점](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
+
+원거리 보행 장면에서 점수 기준을 바꾸거나 B를 9분할로 전환해 보세요. 초록색 버튼을 누르면 두 모델을 내려받고 예열 후 같은 프레임에서 한 번씩 순차 실행합니다. 아래 표는 항상 CPU 사전 평가값입니다. 후보 수로 실제 인원을 추정할 수 없습니다.
+
+![4단계 · 모델 비교 실험실](docs/images/duel.png)
+
+Basile Morin · [CC BY-SA 4.0](media/SOURCES.ko.md) · Shibuya
+
+| 과제 | A · YOLO11n | B · YOLO26n / PPE 26s |
+|---|---:|---:|
+| 사람 F1 (191) | 70.06% | 68.36% |
+| 차량 F1 (200) | 58.48% | 61.02% |
+| 안전모 기준점 | 20/27 | 16/27 |
+
+COCO val2017 이미지 ID 순서로 승용차·오토바이·버스·트럭이 있는 150장과 없는 50장을 뽑았습니다. 해당 군집 라벨은 제외하고 사람 평가에서는 군집 9장을 더 뺐습니다. 점수 ≥ 0.35, 같은 클래스 IoU ≥ 0.50 일대일 매칭, 640 px FP32, NMS 0.50의 마이크로 F1입니다. 차량 차이 +2.53%p의 95% 구간은 −0.25~+5.41%p입니다. 이미지 단위 층화 대응 부트스트랩 2,000회 결과로 우위를 단정하기 어렵습니다. B의 9분할은 전체 화면 대비 사람 오탐이 25건에서 425건으로 늘었습니다.
+
+안전모는 수동 머리 기준점을 포함한 최고 점수 박스로 평가했습니다. 착용은 모두 16/16, 미착용은 4/11에서 0/11로 줄었습니다. 두 영상의 반복 관측이며 모델 크기와 학습 데이터도 다릅니다.
+
+<details>
+<summary>로컬 재현 · curl + uv</summary>
+
+```sh
+for step in compare_data model_duel tile_check paired_summary people test_duel; do
+  uv run --python 3.12 --with opencv-python --with onnxruntime==1.32.0 python "research/$step.py" || break
+done
+```
+
+[JSON](outputs/model-duel.json) · [사람](outputs/person-pairs.json) · [차량](outputs/vehicle-pairs.json) · [SHA-256](browser-models.json)
+
+</details>
+
 ## [운영 센터](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
 
 관찰자·검토자·관리자 역할을 모의 알림으로 체험합니다. 공개 데모는 변경 사항을 메모리에만 보관하며 실제 채널 권한과 알림 기록은 로컬 서버에서 사용합니다.

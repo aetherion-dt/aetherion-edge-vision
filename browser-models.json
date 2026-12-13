@@ -14,5 +14,13 @@
   "fall": [
     "mobilint/YOLO11n-pose/resolve/b7515e6c4ff0d30d5b3893dd668df2b2570fb581/yolo11n-pose.onnx",
     "03d1f811198048b80f65b6ceeb6eb06f53fbcb818609c39539c9cae2f852966b"
+  ],
+  "newcar": [
+    "Younicorn/yolo26n-ONNX/resolve/739a09c8295ae9bcfc52aba35b9452178de317d3/onnx/model.onnx",
+    "56d8629813f01a1c0bd52ae0cb5a4118d07c9f6a8c12fb16c7dda59bb3b3d56f"
+  ],
+  "newppe": [
+    "mpa-17/yolo26s-construction-ppe/resolve/c96a0853f101d74fee5f253b62922b0f38cf86d0/best-fp32.onnx",
+    "1bc1afe9aa97b08c64b400b828e917817d32ec0be558a598cddb2036af5e49d5"
   ]
 }
