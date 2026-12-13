@@ -4,6 +4,7 @@ from capture_tools import Archive, Latest, Window
 from uuid import uuid4
 from urllib.parse import parse_qs, urlsplit
 from journal import Journal, digest
+from operations import Operations
 import json
 import os
 import threading
@@ -191,18 +192,41 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def account(self):
+        user = operations.identify(self.headers.get("Authorization"))
+        if not user:
+            self.send_response(401)
+            self.send_header("WWW-Authenticate", 'Basic realm="Local Edge"')
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+        return user
+
     def do_POST(self):
         host = self.headers.get("Host")
         if (host not in ("127.0.0.1:8765", "localhost:8765") or
                 self.headers.get("Origin") != "http://" + host or
-                self.path != "/api/review" or self.headers.get_content_type() != "application/json"):
+                self.path not in ("/api/review","/api/ack","/api/device") or self.headers.get_content_type() != "application/json"):
             return self.send_error(403)
+        user = self.account()
+        if not user:
+            return
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if not 0 < size <= 12000:
                 raise ValueError()
             body = json.loads(self.rfile.read(size))
-            saved = journal.review(body["id"], body["revision"], body["decision"], body["note"])
+            if self.path == "/api/device":
+                operations.device(user, body["channel"], body["alias"], body["minutes"])
+                saved = True
+            elif self.path == "/api/ack":
+                operations.acknowledge(user, body["id"])
+                saved = True
+            else:
+                if not user.permits(operations.channel(body["id"]), "reviewer"):
+                    raise PermissionError()
+                saved = journal.review(body["id"], body["revision"], body["decision"], body["note"], user.name)
+        except PermissionError:
+            return self.send_error(403)
         except (ValueError, TypeError, KeyError, OverflowError):
             return self.send_error(400)
         if not saved:
@@ -212,6 +236,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") not in ("127.0.0.1:8765", "localhost:8765"):
             return self.send_error(403)
+        user = self.account()
+        if not user:
+            return
+        if self.path == "/operations.html":
+            return self.reply((ROOT / "operations.html").read_bytes().replace(b'<html lang="ko"', b'<html data-edge lang="ko"'), "text/html; charset=utf-8")
+        if self.path == "/api/operations":
+            return self.reply(json.dumps(operations.snapshot(user)).encode())
         if self.path == "/":
             data = (ROOT / "live.html").read_bytes()
             mime = "text/html; charset=utf-8"
@@ -224,22 +255,28 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(403)
             token = urlsplit(self.path).path.split("/")[-1]
             if self.path.startswith("/preview/"):
+                if token not in ("1","2","3","4") or not user.permits(int(token)):
+                    return self.send_error(403)
                 with lock:
                     data = previews.get(int(token)) if token in ("1","2","3","4") else None
                 mime = "image/jpeg"
             else:
+                if not user.permits(operations.channel(token), "reviewer"):
+                    return self.send_error(403)
                 data = archive.read(token)
                 mime = "application/json"
             if not data:
                 return self.send_error(404)
             return self.reply(data, mime)
-        elif self.path == "/journal.html":
-            return self.reply((ROOT / "journal.html").read_bytes(), "text/html; charset=utf-8")
-        elif urlsplit(self.path).path == "/api/events":
+        elif self.path in ("/journal.html",) or urlsplit(self.path).path == "/api/events":
+            if user.role == "viewer":
+                return self.send_error(403)
+            if self.path == "/journal.html":
+                return self.reply((ROOT / "journal.html").read_bytes(), "text/html; charset=utf-8")
             query = {k:v[0] for k,v in parse_qs(urlsplit(self.path).query).items()}
             try:
                 offset = max(0, int(query.get("offset",0)))
-                result = journal.search(query, offset=offset)
+                result = journal.search(query, offset=offset, scope=user.channels)
                 for event in result["events"]:
                     event["evidence"] = bool(archive.read(event["id"], True))
             except (ValueError, OverflowError):
@@ -247,7 +284,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(json.dumps(result).encode())
         elif self.path == "/api/state":
             with lock:
-                data = json.dumps(dict(channels=channels, events=list(events), preview=args.preview, recording=args.record_events, now=time.time())).encode()
+                data = json.dumps(dict(channels={i:c for i,c in channels.items() if i in user.channels}, events=[e for e in events if e["channel"] in user.channels], role=user.role, preview=args.preview, recording=args.record_events, now=time.time())).encode()
             mime = "application/json"
         else:
             return self.send_error(404)
@@ -273,6 +310,7 @@ if __name__ == "__main__":
     from getpass import getpass
     server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
     journal = Journal(ROOT / "work/events.sqlite3")
+    operations = Operations(journal)
     archive = Archive(ROOT / "work/evidence")
     threading.Thread(target=cleanup, daemon=True).start()
     models, model_ids = [], {}

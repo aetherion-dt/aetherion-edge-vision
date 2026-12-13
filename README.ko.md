@@ -6,6 +6,37 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [운영 센터](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
+
+관찰자·검토자·관리자 역할을 모의 알림으로 체험합니다. 공개 데모는 변경 사항을 메모리에만 보관하며 실제 채널 권한과 알림 기록은 로컬 서버에서 사용합니다.
+
+![운영 센터](docs/images/operations.png)
+
+<details>
+<summary>Local · 127.0.0.1 · SQLite</summary>
+
+계정이 없으면 로컬 접속자는 전체 권한을 갖습니다. 먼저 관리자부터 만드세요. 각 명령은 임의 비밀번호를 한 번 표시하며 다시 실행하면 교체됩니다. 로컬 주소에서 브라우저 로그인 창을 사용합니다. 신뢰하는 컴퓨터의 루프백 HTTP Basic 인증용입니다. 서버와 work 폴더를 외부에 공개하지 마세요. 채널 권한은 입력 순번 기준이므로 입력을 교체하면 권한을 재확인하세요.
+
+```sh
+python operations.py lead admin 1234
+python operations.py desk reviewer 12
+python operations.py lobby viewer 1
+```
+
+관찰자는 허용 채널과 알림을 조회합니다. 검토자는 알림 확인·녹화 열람·검토 저장도 가능합니다. 관리자는 채널 이름과 15분·60분 음소거를 설정하고 최근 작업 이력 50건을 봅니다. 계정 중지는 `python operations.py desk revoke`입니다. 수신함에는 낙상·불꽃·안전모 미착용 후보 중 미확인 최신 100건을 표시합니다. 소리는 화면을 열고 켠 경우에만 작동하며 외부 발송은 없습니다.
+
+[Local](http://127.0.0.1:8765/operations.html)
+
+</details>
+
+## 공개 영상 10편
+
+[site](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [helmet](https://aetherion-dt.github.io/aetherion-edge-vision/#helmet) · [burn](https://aetherion-dt.github.io/aetherion-edge-vision/#burn) · [night](https://aetherion-dt.github.io/aetherion-edge-vision/#night) · [junction](https://aetherion-dt.github.io/aetherion-edge-vision/#junction) · [pickup](https://aetherion-dt.github.io/aetherion-edge-vision/#pickup) · [sit](https://aetherion-dt.github.io/aetherion-edge-vision/#sit) · [fall](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [berlin](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire)
+
+건설 작업과 교육 영상에서 안전모 라벨을 비교하세요. 소방차와 배경 인물의 오탐, 원거리 차량의 누락도 확인할 수 있습니다. 기존 ppe.mp4는 앉기 대조군으로 사용합니다. 수치는 후보가 표시된 프레임 수이며 정확도는 별도 평가가 필요합니다.
+
+![PPE · ONNX Runtime Web](docs/images/field.png)
+
 ## [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
 
 서로 다른 공개 영상 네 편을 시작점 기준으로 맞춰 사전 추론 결과와 함께 재생합니다. 후보 구간을 눌러 동시 이동하고, 채널 확대와 분석 표시 전환을 시험하세요.
@@ -17,7 +48,7 @@
 저장소 폴더에서 uv로 아래 명령을 실행합니다. 파일 대신 카메라 번호나 비공개 주소 입력용 @를 지정할 수 있습니다. 짧은 영상이 끝나기 전에 로컬 화면을 여세요. 미리보기와 녹화는 각각 기본 꺼짐이며 허용된 영상에서만 켜세요. 미리보기와 분석 표시에 시간차가 있을 수 있습니다.
 
 ```sh
-uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/fire.mp4 media/ppe.mp4 media/fall.mp4
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/burn.mp4 media/helmet.mp4 media/fall.mp4
 ```
 
 아래 예시는 낙상 후보만 녹화합니다. zone, horizontal, fire, NO-Hardhat, car, truck, bus, motorcycle도 선택할 수 있고 객체 검출은 --models가 필요합니다. 기록에서 해당 사건을 선택하고 사건 전후 기록 열기를 눌러 재생합니다. 사건 시작 전 최대 2초와 이후 최대 3초를 최대 32장의 무음 JPEG로 저장합니다. 신호 단절·조기 종료·잦은 후보 발생 시 구간이 짧아질 수 있습니다. work/evidence에 암호화 없이 저장되며 기본 24시간(1~168시간 선택) 후 조회가 차단됩니다. 실행 중 30초마다 정리하고 서버 정지 중 만료된 파일은 재시작 후 정리합니다. 녹화를 꺼도 이전 기록은 만료 전까지 조회됩니다. 검토 메모는 별도로 보관합니다. work 폴더를 공유하지 마세요.
@@ -43,7 +74,7 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/r
 
 [이벤트 검토실](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS 연구](research/review.ko.md)
 
-6개 조건을 검색하고 첫 후보로 이동해 검토 일지를 내보내세요. 민트는 후보, 주황은 관절 신뢰도 부족입니다. 키워드 검색과 정형 보고서를 사용하며 VLM은 실행하지 않습니다.
+11개 조건을 검색하고 첫 후보로 이동해 검토 일지를 내보내세요. 민트는 후보, 주황은 관절 신뢰도 부족입니다. 키워드 검색과 정형 보고서를 사용하며 VLM은 실행하지 않습니다.
 
 ![이벤트 검토실](docs/images/review.png)
 
@@ -57,13 +88,19 @@ HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치�
 
 [웹 데모](https://aetherion-dt.github.io/aetherion-edge-vision/) · [포즈 리플레이](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html) · [파일럿 데이터](outputs/gmdcsa24-pilot-results.jsonl)
 
-**설치 없이 영상 네 편을 재생**하고, 타임라인의 색상 구간을 눌러 감지 순간을 확인하세요. 분석 표시를 끄면 같은 프레임의 원본과 대조할 수 있습니다. 객체 검출에서는 최소 점수를 올려 남는 후보를 비교할 수 있습니다.
+**설치 없이 영상 열 편을 재생**하고, 타임라인의 색상 구간을 눌러 감지 순간을 확인하세요. 분석 표시를 끄면 같은 프레임의 원본과 대조할 수 있습니다. 객체 검출에서는 최소 점수를 올려 남는 후보를 비교할 수 있습니다.
 
 ![베를린 차량 감지 화면](docs/images/road.png)
 
 | Clip · 영상 · 動画 | Model · 실행 모델 · モデル | Positive / total · 양성 / 전체 · 陽性 / 全体 |
 |---|---|---:|
-| [안전모 미착용](https://aetherion-dt.github.io/aetherion-edge-vision/#ppe) | YOLO11n Construction PPE | 122 / 126 |
+| site · NO-Hardhat | YOLO11n | 36 / 105 |
+| helmet · Hardhat | YOLO11n | 159 / 159 |
+| burn | Fire ONNX | 132 / 160 |
+| night | COCO | 160 / 160 |
+| junction | COCO | 1 / 160 |
+| pickup | RTMPose-s | 0 / 143 |
+| sit | RTMPose-s | 0 / 126 |
 | [불꽃](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) | fire_detection ONNX | 140 / 160 |
 | [차량](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) | YOLO11n COCO | 152 / 160 |
 | [쓰러짐](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) | RTMPose-s + 과거 1.5초 규칙 | 12 / 117 |
@@ -72,7 +109,7 @@ HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치�
 
 ![통제된 불꽃의 검출 예시](docs/images/flame.png)
 
-**관측 한계**　안전모 예제는 실내 일상 영상에서 맨머리를 찾습니다. 안전모 의무 구역 판단은 포함하지 않습니다. 불꽃 영상은 통제된 불이며, 네 파일에 모든 모델을 적용하면 도로와 실내에서도 불꽃 오탐이 발생했습니다. 실험용 결과를 단독 경보로 사용하지 마세요.
+**관측 한계**　안전모 예제는 건설 현장과 교육 영상을 비교합니다. 안전모 의무 구역 판단은 포함하지 않습니다. 불꽃은 근거리 및 소방 훈련 영상으로 확인합니다. 기존 네 파일에 모든 모델을 적용하면 도로와 실내에서도 불꽃 오탐이 발생했습니다. 실험용 결과를 단독 경보로 사용하지 마세요.
 
 ## 합성 물류 시뮬레이션
 

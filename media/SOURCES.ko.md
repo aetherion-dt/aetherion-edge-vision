@@ -2,14 +2,22 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.
+공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 별도 표기가 없으면 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.
 
 | Clip | Author and original | Terms |
 | --- | --- | --- |
+| site | Akum20 · [Men_at_work_in_building_site.webm](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · 0–5.25 s · pillarbox | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| helmet | NIOSH · [A_construction_framer_talks_about_protecting_his_crew_from_falls.webm](https://commons.wikimedia.org/wiki/File:A_construction_framer_talks_about_protecting_his_crew_from_falls.webm) · 109–117 s | [Public domain (US)](https://commons.wikimedia.org/wiki/File:A_construction_framer_talks_about_protecting_his_crew_from_falls.webm) |
+| burn | Vandross01 · [House_Fire._A_firefighter_training_exercise.webm](https://commons.wikimedia.org/wiki/File:House_Fire._A_firefighter_training_exercise.webm) · 38–46 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| night | Maximilian Schönherr · [Cars_Passing_by_at_Night.webm](https://commons.wikimedia.org/wiki/File:Cars_Passing_by_at_Night.webm) · 6–14 s | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| junction | Sea Cow · [Jane_M._Byrne_Interchange_Traffic.webm](https://commons.wikimedia.org/wiki/File:Jane_M._Byrne_Interchange_Traffic.webm) · 4–12 s | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| pickup | Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · Subject 1 · ADL/15.mp4 · 0–7.15 s | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | berlin | LarsMueller, [Berlin Bundesautobahn 100 2026-03-25 mov03](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm), first 8 s | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | fire | Mostafameraji, [Fire آتش 08](https://commons.wikimedia.org/wiki/File:Fire_آتش_08.ogv), first 8 s | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| ppe | [GMDCSA-24 v2.0](https://zenodo.org/records/12921216), Subject 1, ADL/13.mp4, indoor sitting activity used to illustrate bare-head detection | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| ppe | [GMDCSA-24 v2.0](https://zenodo.org/records/12921216), Subject 1, ADL/13.mp4, seated control (sit.json, legacy filename ppe.mp4) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | fall | [GMDCSA-24 v2.0](https://zenodo.org/records/12921216), Subject 1, Fall/05.mp4, staged fall | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+새 발췌본과 미리보기, 화면에 포함된 영상에는 각 원본의 이용 조건이 적용됩니다. 야간·교차로 영상과 미리보기는 CC BY-SA 4.0입니다. 소방 훈련 미리보기는 4.8초 장면입니다. 모델 출력만으로 위반을 판단하지 않습니다. [SHA-256](field-manifest.json)
 
 Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo and Ibrahim A. Hameed, [GMDCSA-24: A dataset for human fall detection in videos](https://doi.org/10.1016/j.dib.2024.110892), Data in Brief, 2024. [Source tree](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/tree/d3edb5d8d5c1d047270c11139396796469d08fbc). The actor is demonstrating everyday activity and simulated falls. No workplace safety violation is alleged.
 
@@ -17,7 +25,7 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo and Ibrahim A. Hameed, [GMDC
 
 - Browser pose · 브라우저 자세 · ブラウザ姿勢 — [mobilint/YOLO11n-pose](https://huggingface.co/mobilint/YOLO11n-pose), AGPL-3.0 model card. [Versions / 버전 / バージョン](../browser-models.json). [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0, MIT.
 
-- [haroonx02/construction-ppe-yolo11n](https://huggingface.co/haroonx02/construction-ppe-yolo11n), model card AGPL-3.0, class 2.
+- [haroonx02/construction-ppe-yolo11n](https://huggingface.co/haroonx02/construction-ppe-yolo11n), model card AGPL-3.0, classes 0 and 2.
 - [webnn/yolo11n](https://huggingface.co/webnn/yolo11n), model card AGPL-3.0, COCO classes 2, 3, 5 and 7.
 - [sumit96verma/fire_detection](https://huggingface.co/sumit96verma/fire_detection), model card MIT, class 0. Upstream training provenance is limited.
 - [rtmlib](https://github.com/Tau-J/rtmlib) code Apache-2.0, RTMPose-s and YOLOX-tiny weights downloaded via rtmlib. [Checkpoint hashes](../research/experiment-v02.ko.md).
@@ -31,9 +39,17 @@ Run from the repository root with the Python environment in the README. The thre
 python research/models.py
 python research/detect.py media/berlin.mp4 work/models/vehicle.onnx work/berlin.json --classes 2 3 5 7 --hz 20
 python research/detect.py media/fire.mp4 work/models/fire.onnx work/fire.json --classes 0 --hz 20
-python research/detect.py media/ppe.mp4 work/models/ppe.onnx work/ppe.json --classes 2 --hz 20
+for sample in site helmet; do
+  python research/detect.py media/$sample.mp4 work/models/ppe.onnx work/$sample.json --classes 0 2 --hz 20
+done
+for sample in night junction; do
+  python research/detect.py media/$sample.mp4 work/models/vehicle.onnx work/$sample.json --classes 2 3 5 7 --hz 20
+done
+python research/detect.py media/burn.mp4 work/models/fire.onnx work/burn.json --classes 0 --hz 20
+python research/extract_pose.py media/pickup.mp4 work/pickup-full.json
 python research/extract_pose.py media/fall.mp4 work/fall-full.json
 jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)))]]' work/fall-full.json > work/fall.json
+jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)))]]' work/pickup-full.json > work/pickup.json
 ```
 
 

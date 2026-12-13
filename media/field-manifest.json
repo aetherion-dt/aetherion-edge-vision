@@ -1,0 +1,98 @@
+[
+  {
+    "id": "site",
+    "creator": "Akum20",
+    "source": "https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm",
+    "excerpt": "0–5.25 s · pillarbox",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mode": "ppe",
+    "samples": 105,
+    "hz": 20,
+    "sha256": {
+      "mp4": "f593a5a8c690283d7c422cebf724ac04c1727e3e97faa472a90e216488c113e7",
+      "jpg": "96fa4695f72058dcdaa52dd3cf576cd8f321bbc5f281f85683dcb71e7d406816",
+      "json": "f3dd536e837df27edec36427dae9526e163b5aa491a867b2998493f72772a42b"
+    }
+  },
+  {
+    "id": "helmet",
+    "creator": "NIOSH",
+    "source": "https://commons.wikimedia.org/wiki/File:A_construction_framer_talks_about_protecting_his_crew_from_falls.webm",
+    "excerpt": "109–117 s",
+    "license": "Public domain (US)",
+    "license_url": "https://commons.wikimedia.org/wiki/File:A_construction_framer_talks_about_protecting_his_crew_from_falls.webm",
+    "mode": "ppe",
+    "samples": 159,
+    "hz": 20,
+    "sha256": {
+      "mp4": "38f01f06c204da72c7f403af96491edf3564118095e9a53f90235bcaae337ac0",
+      "jpg": "d5c74c60b48fa44a0938b6f62fc9f3112d1afe6987e13d45d056127b3f3d96c1",
+      "json": "d4fc288ea845e9c045cf4c0279ffa9b1b05c9641e25ab4cf3c7664c2c2323667"
+    }
+  },
+  {
+    "id": "burn",
+    "creator": "Vandross01",
+    "source": "https://commons.wikimedia.org/wiki/File:House_Fire._A_firefighter_training_exercise.webm",
+    "excerpt": "38–46 s",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "mode": "fire",
+    "samples": 160,
+    "hz": 20,
+    "sha256": {
+      "mp4": "2d4d567314a06e7f5500359a21a3e8a6fb2e82104ef3da360617d3d390b7476c",
+      "jpg": "059582d154ee334dc610bd790e67c5eb87c6bdf6a3cfd01486657c14ae579921",
+      "json": "a373759dea71623e0b3973898d0d89b2590c5b1e9af088bb0e4ca8899b435ff4"
+    }
+  },
+  {
+    "id": "night",
+    "creator": "Maximilian Schönherr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cars_Passing_by_at_Night.webm",
+    "excerpt": "6–14 s",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "mode": "vehicle",
+    "samples": 160,
+    "hz": 20,
+    "sha256": {
+      "mp4": "280e8e1a387dae685e68cd5758c6b6fd581ce42fd0aaf9d5ae20311168088025",
+      "jpg": "448e35efc2ad27a3cc890916786807ec5b3a0ba51a12a00f1d59de08390d80a9",
+      "json": "38556496619e115738ec890a506638869c4a4a2f0247340ee35b1f7042d87cfd"
+    }
+  },
+  {
+    "id": "junction",
+    "creator": "Sea Cow",
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_M._Byrne_Interchange_Traffic.webm",
+    "excerpt": "4–12 s",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "mode": "vehicle",
+    "samples": 160,
+    "hz": 20,
+    "sha256": {
+      "mp4": "29d836ab57b8589a49317d46c2a7252c9f8c58e6cf2d9348a7b2a05592f011fa",
+      "jpg": "28eee8061a43423d25bc326a15e79e9bd2cd7227949ab3cfc4c9fad2cdd286c0",
+      "json": "5816ab7a6f86f95b13da85a625baddcf3d9f43b3af92e6c13c8337854387a2a9"
+    }
+  },
+  {
+    "id": "pickup",
+    "creator": "Alam et al.",
+    "source": "https://zenodo.org/records/12921216",
+    "excerpt": "Subject 1 · ADL/15.mp4 · 0–7.15 s",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "mode": "pose",
+    "samples": 143,
+    "hz": 20,
+    "sha256": {
+      "mp4": "b57988f250b65fe059a2575288ee14d4e3311168a063ee1bffc38b7775655bf4",
+      "jpg": "35cf77fc90b8f3c0dbb6e42c01c1a7e92e196d556d5c9e9abf060a29439f59c0",
+      "json": "40edec50d3bf61a026eb59d6b43cd18bf1f3a4305ade66783c198c04c4ea14a0"
+    }
+  }
+]

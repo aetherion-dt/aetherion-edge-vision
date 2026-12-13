@@ -63,7 +63,7 @@ def check(seconds):
         server.clips = {name: prepare(name) for name in CLIPS}
         threading.Thread(target=server.serve_forever, daemon=True).start()
         folder = Path(tmp)
-        for filename in ['edge.py','capture_tools.py','journal.py','wall.html','fall-series.js']:
+        for filename in ['edge.py','capture_tools.py','journal.py','operations.py','wall.html','fall-series.js']:
             shutil.copy(ROOT/filename, folder)
         env = os.environ.copy()
         env['PYTHONPATH'] = str(ROOT)

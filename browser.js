@@ -13,7 +13,7 @@ const frame = document.createElement("canvas"),
   f = frame.getContext("2d");
 const names = {
   vehicle: { 2: "CAR", 3: "MOTO", 5: "BUS", 7: "TRUCK" },
-  ppe: { 2: "NO HELMET" },
+  ppe: { 0: "HELMET", 2: "NO HELMET" },
   fire: { 0: "FLAME" },
   fall: { 0: "PERSON" },
 };
@@ -211,7 +211,7 @@ async function start(source) {
     } else
       video.src =
         source === "sample"
-          ? "media/" + (key === "vehicle" ? "berlin" : key) + ".mp4"
+          ? "media/" + el("example").value + ".mp4"
           : (url = URL.createObjectURL(source));
     video.onerror = () => fail(Error("영상 형식을 확인하세요"));
     const [path, hash] = (
@@ -298,7 +298,21 @@ function preview() {
     ctx.font = "bold 18px system-ui";
     ctx.fillText("공개 영상 미리보기 · 추론 전", 32, 47);
   };
-  poster.src = "media/" + (mode.value === "vehicle" ? "berlin" : mode.value) + ".jpg";
+  poster.src = "media/" + el("example").value + ".jpg";
 }
-mode.onchange = preview;
-preview();
+function choose() {
+  const x = samples.find((s) => s.file === el("example").value);
+  el("context").textContent = x.credit + " · " + x.note;
+  preview();
+}
+function loadExamples() {
+  el("example").replaceChildren(
+    ...samples
+      .filter((s) => s.mode === mode.value)
+      .map((s) => new Option(s.title, s.file)),
+  );
+  choose();
+}
+mode.onchange = loadExamples;
+el("example").onchange = choose;
+loadExamples();

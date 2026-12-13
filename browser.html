@@ -89,13 +89,13 @@
         <label
           >01　감지 모델<select id="mode">
             <option value="vehicle">차량 · YOLO11n</option>
-            <option value="ppe">안전모 미착용 · PPE</option>
+            <option value="ppe">안전모 착용 / 미착용 · PPE</option>
             <option value="fire">불꽃 · Fire</option>
             <option value="fall">쓰러짐 · YOLO11n Pose</option>
           </select></label
         >
         <p>02　영상 입력</p>
-        <button id="sample">▶　공개 영상으로 실행</button
+        <select id="example" aria-label="공개 영상 선택"></select><p id="context"></p><button id="sample">▶　공개 영상으로 실행</button
         ><button id="openFile">내 동영상 열기</button
         ><input hidden type="file" accept="video/*" id="file" /><button
           id="camera"
@@ -116,5 +116,5 @@
     </p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
-  <script src="browser.js"></script>
+  <script src="samples.js"></script><script src="browser.js"></script>
 </html>

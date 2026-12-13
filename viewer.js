@@ -1,37 +1,15 @@
-const clips = [
-  [
-    "berlin",
-    "차량",
-    "YOLO11n · COCO",
-    "LarsMueller · Berlin A100 · CC0",
-    "차량 박스는 초당 20회 갱신됩니다. 같은 차량이 여러 시점에 표시될 수 있습니다.",
-  ],
-  [
-    "fire",
-    "화재 · 불꽃",
-    "Fire detection · ONNX",
-    "Mostafameraji · Fire 08 · CC0",
-    "통제된 불꽃 영상입니다. 불꽃 후보만 감지하며 화재 발생 여부는 사람이 확인해야 합니다.",
-  ],
-  [
-    "ppe",
-    "안전모 미착용",
-    "YOLO11n · Construction PPE",
-    "Alam et al. · GMDCSA-24 · CC BY 4.0",
-    "실내 일상 영상에서 맨머리 검출을 시험합니다. 이 장소의 안전모 착용 의무는 평가하지 않습니다.",
-  ],
-  [
-    "fall",
-    "쓰러짐",
-    "RTMPose-s · 20 Hz",
-    "Alam et al. · GMDCSA-24 · CC BY 4.0",
-    "연출된 낙상입니다. 사전 추출한 관절에서 몸통 기울기와 골반 하강을 브라우저가 계산합니다.",
-  ],
-];
+const clips = samples.map((x) => [
+  x.id,
+  x.title,
+  modelTitle[x.mode],
+  x.credit,
+  x.note,
+]);
 const $ = (id) => document.getElementById(id);
 const video = $("video");
 const ctx = $("layer").getContext("2d");
 const names = {
+  Hardhat: "안전모 착용",
   car: "승용차",
   bus: "버스",
   truck: "트럭",
@@ -68,12 +46,13 @@ const links = [
   [9, 11],
 ];
 
-
 function updateStrip() {
   const threshold = Number($("threshold").value) / 100;
   $("score").value = $("threshold").value + "%";
   visible = records.map((row) =>
-    current === 3 ? row[1] : row[1].filter((box) => box[1] >= threshold),
+    samples[current].mode === "fall"
+      ? row[1]
+      : row[1].filter((box) => box[1] >= threshold),
   );
   $("strip").replaceChildren(
     ...visible.map((boxes) => {
@@ -91,6 +70,7 @@ function seek(t) {
   video.pause();
   video.currentTime = t;
 }
+let mediaUrl;
 async function openClip(i) {
   const token = ++generation;
   current = i;
@@ -99,10 +79,12 @@ async function openClip(i) {
   visible = [];
   const [key, title, model, source, note] = clips[i];
   video.pause();
-  video.poster = "media/" + key + ".jpg";
-  video.src = "media/" + key + ".mp4";
+  video.poster = "media/" + samples[i].file + ".jpg";
+  video.removeAttribute("src");
+  video.load();
+  if (mediaUrl) URL.revokeObjectURL(mediaUrl);
   video.playbackRate = Number($("speed").value);
-  $("limit").hidden = i === 3;
+  $("limit").hidden = samples[i].mode === "fall";
   $("threshold").value = 35;
   $("model").textContent = model;
   $("source").textContent = source;
@@ -114,11 +96,19 @@ async function openClip(i) {
   );
   updateStrip();
   try {
-    const response = await fetch("media/" + key + ".json");
+    const [response, movie] = await Promise.all([
+      fetch("media/" + key + ".json"),
+      fetch("media/" + samples[i].file + ".mp4"),
+    ]);
+    if (!movie.ok) throw Error();
+    const blob = await movie.blob();
     if (!response.ok) throw Error();
     const rows = await response.json();
     if (token !== generation) return;
-    records = i === 3 ? fallSeries(rows) : rows;
+    mediaUrl = URL.createObjectURL(blob);
+    video.src = mediaUrl;
+    video.playbackRate = Number($("speed").value);
+    records = samples[i].mode === "fall" ? fallSeries(rows) : rows;
     updateStrip();
     const start = new URLSearchParams(location.search).get("t");
     if (token === 1 && start !== null && Number.isFinite(Number(start))) {
@@ -145,11 +135,11 @@ function render() {
     $("strip").querySelector(".now")?.classList.remove("now");
     $("strip").children[index].classList.add("now");
     const boxes = visible[index];
-    const color = current === 0 ? "#62ffce" : "#ffbd58";
+    const color = samples[current].mode === "vehicle" ? "#62ffce" : "#ffbd58";
     ctx.lineWidth = 3;
     ctx.strokeStyle = color;
     ctx.font = "bold 17px system-ui";
-    if (current === 3) {
+    if (samples[current].mode === "fall") {
       const p = records[index][2];
       $("result").textContent = boxes.length
         ? "쓰러짐 후보"
@@ -166,7 +156,10 @@ function render() {
         }
     } else {
       $("result").textContent = boxes.length
-        ? clips[current][1] + " 후보 " + boxes.length + "개"
+        ? [...new Set(boxes.map((b) => names[b[0]] || b[0]))].join(" · ") +
+          " 후보 " +
+          boxes.length +
+          "개"
         : "감지 없음";
       if ($("overlay").checked)
         for (const [label, score, x, y, r, b] of boxes) {
@@ -188,15 +181,26 @@ clips.forEach(([key, name, model], i) => {
   const button = document.createElement("button");
   button.innerHTML =
     '<img alt="" src="media/' +
-    key +
+    samples[i].file +
     '.jpg"><span>' +
     name +
     "<small>" +
     model +
     "</small></span>";
-  button.onclick = () => openClip(i);
+  button.onclick = () => {
+    history.replaceState(null, "", "#" + key);
+    openClip(i);
+  };
   $("choices").append(button);
 });
+$("group").onchange = () => {
+  const mode = $("group").value;
+  [...$("choices").children].forEach(
+    (b, i) => (b.hidden = !!mode && samples[i].mode !== mode),
+  );
+  const next = samples.findIndex((x) => x.mode === mode);
+  if (next >= 0) $("choices").children[next].click();
+};
 $("play").onclick = () => (video.paused ? video.play() : video.pause());
 $("speed").onchange = () => (video.playbackRate = Number($("speed").value));
 $("threshold").oninput = updateStrip;
@@ -217,7 +221,10 @@ video.onerror = () => {
 openClip(
   Math.max(
     0,
-    clips.findIndex((c) => c[0] === location.hash.slice(1)),
+    clips.findIndex(
+      (c) =>
+        c[0] === (location.hash === "#ppe" ? "site" : location.hash.slice(1)),
+    ),
   ),
 );
 requestAnimationFrame(render);

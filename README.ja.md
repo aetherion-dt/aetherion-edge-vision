@@ -6,6 +6,37 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [運用センター](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
+
+公開版では模擬通知で 3 つの役割を体験できます。変更はメモリ内のみです。実際のチャンネル権限と通知履歴はローカルサーバーで利用します。
+
+![運用センター](docs/images/operations.png)
+
+<details>
+<summary>Local · 127.0.0.1 · SQLite</summary>
+
+アカウント作成前はローカル接続者に全権限があります。管理者から作成してください。各コマンドでランダムなパスワードを一度表示し、再実行で更新します。ブラウザーのログイン画面を使います。信頼できる端末のループバック HTTP Basic 認証専用です。サーバーと work を公開しないでください。入力順を変更した場合は権限を確認してください。
+
+```sh
+python operations.py lead admin 1234
+python operations.py desk reviewer 12
+python operations.py lobby viewer 1
+```
+
+閲覧者は許可されたチャンネルと通知を確認できます。確認担当者は受信確認、録画閲覧、判定保存も可能です。管理者は名前変更、15 分・60 分の消音と直近 50 件の監査履歴も利用できます。停止は `python operations.py desk revoke` です。転倒、炎、ヘルメット未着用の未確認候補を最新 100 件まで表示します。音は画面を開いて有効にした場合だけ鳴り、外部送信はありません。
+
+[Local](http://127.0.0.1:8765/operations.html)
+
+</details>
+
+## 公開動画 10 本
+
+[site](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [helmet](https://aetherion-dt.github.io/aetherion-edge-vision/#helmet) · [burn](https://aetherion-dt.github.io/aetherion-edge-vision/#burn) · [night](https://aetherion-dt.github.io/aetherion-edge-vision/#night) · [junction](https://aetherion-dt.github.io/aetherion-edge-vision/#junction) · [pickup](https://aetherion-dt.github.io/aetherion-edge-vision/#pickup) · [sit](https://aetherion-dt.github.io/aetherion-edge-vision/#sit) · [fall](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [berlin](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire)
+
+建設現場と教育映像でヘルメットの判定を比較します。消防車や背景の人物の誤検出、遠距離車両の見逃しも確認できます。従来の ppe.mp4 は着座の対照例です。数値は候補フレーム数で、精度は別途評価が必要です。
+
+![PPE · ONNX Runtime Web](docs/images/field.png)
+
 ## [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
 
 異なる公開動画 4 本を開始時刻で揃え、事前計算した結果を再生します。候補をクリックして全動画を移動し、拡大と表示切替を試せます。
@@ -17,7 +48,7 @@
 リポジトリ内で uv を使い下記を実行します。ファイルの代わりにカメラ番号や非公開 URL 入力用の @ を指定できます。短い動画の終了前にローカル画面を開きます。プレビューと記録は個別に既定で無効です。許可された映像のみで有効にしてください。プレビューと表示に時間差が生じる場合があります。
 
 ```sh
-uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/fire.mp4 media/ppe.mp4 media/fall.mp4
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/burn.mp4 media/helmet.mp4 media/fall.mp4
 ```
 
 例では転倒候補のみを記録します。zone、horizontal、fire、NO-Hardhat、car、truck、bus、motorcycle も指定できます。物体検出は --models が必要です。記録画面で対象を選び画像列を開きます。開始前最大 2 秒と開始後最大 3 秒を無音 JPEG で最大 32 枚保存します。切断、終了、頻繁な検出で短くなる場合があります。work/evidence に暗号化せず保存し、既定 24 時間（1～168 時間）で閲覧を停止します。実行中は 30 秒ごとに削除し、停止中に期限切れになったファイルは再起動後に削除します。記録を無効にしても既存の記録は期限まで閲覧できます。メモは別途保持します。work フォルダーを共有しないでください。
@@ -43,7 +74,7 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/r
 
 [イベント検証](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS 実験](research/review.ja.md)
 
-6 条件を検索し、候補に移動して確認記録を出力します。緑は候補、橙は関節の信頼度不足です。キーワード検索と定型レポートを使用し、VLM は実行しません。
+11 条件を検索し、候補に移動して確認記録を出力します。緑は候補、橙は関節の信頼度不足です。キーワード検索と定型レポートを使用し、VLM は実行しません。
 
 ![イベント検証](docs/images/review.png)
 
@@ -59,13 +90,19 @@ jsDelivr から ONNX Runtime Web を読み込み、Hugging Face の重みを [SH
 
 **ローカルでの再現**　下の共通コマンドは USB カメラ 0、複数モデル、姿勢抽出、学習の順です。端末サーバーの `/api/state` は直近 200 件を返します。学習前に被験者別に分割します。[予備実験](outputs/GMDCSA24-PILOT.ja.md) は 1 人の 3 動画に限られます。[評価手順](research/validation-protocol.ja.md) も参照してください。
 
-[PPE](https://aetherion-dt.github.io/aetherion-edge-vision/#ppe) · [Fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) · [Traffic](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [Pose](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [Simulation](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html) · [Pose Replay](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html)
+[PPE](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [Fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) · [Traffic](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [Pose](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [Simulation](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html) · [Pose Replay](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html)
 
 20 Hz の陽性サンプル数
 
 | Clip | Model | + / N |
 |---|---|---|
-| PPE | YOLO11n | 122 / 126 |
+| site · NO-Hardhat | YOLO11n | 36 / 105 |
+| helmet · Hardhat | YOLO11n | 159 / 159 |
+| burn | Fire ONNX | 132 / 160 |
+| night | COCO | 160 / 160 |
+| junction | COCO | 1 / 160 |
+| pickup | RTMPose-s | 0 / 143 |
+| sit | RTMPose-s | 0 / 126 |
 | Fire | ONNX | 140 / 160 |
 | Berlin | COCO | 152 / 160 |
 | Fall | RTMPose-s | 12 / 117 |

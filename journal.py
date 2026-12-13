@@ -58,7 +58,7 @@ class Journal:
         with self.db() as db:
             db.execute("UPDATE events SET end_s=max(end_s,?) WHERE id=?", (stamp, uid))
 
-    def review(self, uid, revision, decision, note):
+    def review(self, uid, revision, decision, note, actor=None):
         if (decision not in DECISIONS or type(revision) is not int or not isinstance(note, str)
                 or len(note) > 800 or not isinstance(uid, str) or len(uid) != 64):
             raise ValueError()
@@ -69,10 +69,17 @@ class Journal:
                 return False
             db.execute("INSERT INTO edits VALUES(?,?,?,?,?)",
                        (uid, revision+1, decision, note, time()))
+            if actor is not None:
+                db.execute("""INSERT INTO actions(actor,channel,kind,target,stamp)
+                    SELECT ?,channel,'review',?,? FROM events WHERE id=?""",
+                    (actor,uid+" #"+str(revision+1),time(),uid))
             return True
 
-    def search(self, filters, limit=50, offset=0):
+    def search(self, filters, limit=50, offset=0, scope=None):
         clauses, args = [], []
+        if scope is not None:
+            clauses.append("channel IN ("+",".join("?" for _ in scope)+")")
+            args.extend(scope)
         for name, op in [("channel","="), ("label","="), ("decision","="),
                          ("after",">="), ("before","<"), ("id","=")]:
             if filters.get(name):

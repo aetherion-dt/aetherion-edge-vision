@@ -250,3 +250,8 @@ footer {
     display: none;
   }
 }
+
+#group{margin:0 14px 12px;width:calc(100% - 28px)}
+#choices{max-height:350px;overflow:auto}
+#choices button[hidden]{display:none}
+@media(max-width:650px){#choices{grid-template-columns:1fr;max-height:235px}}

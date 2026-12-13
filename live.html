@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aetherion · Local Edge</title>
 <style>body{background:#0a111b;color:#ecf3fa;font:16px system-ui;margin:5%}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px}canvas{width:100%;background:#132233}h2{font-size:18px;color:#66ebc5}li{padding:6px}</style>
-<h1>Aetherion · Local Edge</h1><a style="color:#66ebc5" href="/wall.html">멀티채널 관제 ↗</a>　<a style="color:#66ebc5" href="/journal.html">이벤트 기록 · 검색 및 검토 ↗</a><p id="health">연결 중</p><main></main><h2>최근 이벤트</h2><ol></ol>
+<h1>Aetherion · Local Edge</h1><a style="color:#66ebc5" href="operations.html">운영 센터</a> <a style="color:#66ebc5" href="/wall.html">멀티채널 관제 ↗</a>　<a style="color:#66ebc5" href="/journal.html">이벤트 기록 · 검색 및 검토 ↗</a><p id="health">연결 중</p><main></main><h2>최근 이벤트</h2><ol></ol>
 <script>
 const main=document.querySelector('main');
 const names={abstain:"포즈 판정 보류",zone:'중앙 구역 진입',horizontal:'몸통 수평 후보',fall:'쓰러짐 후보',
@@ -10,7 +10,7 @@ async function poll(){
  try{
   const state=await (await fetch('/api/state')).json();
   document.querySelector('#health').textContent='로컬 추론 · RTMPose · '+new Date().toLocaleTimeString();
-  main.replaceChildren();
+  document.querySelector('a[href="/journal.html"]').hidden=state.role==='viewer';main.replaceChildren();
   for(const [id,c] of Object.entries(state.channels)){
    const card=document.createElement('article');
    const title=document.createElement('h2');

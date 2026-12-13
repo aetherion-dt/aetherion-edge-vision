@@ -4,7 +4,7 @@
 
 [Demo](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.md)
 
-Search by keyword, inspect the first candidate, record a decision and export all six cases. The 20 Hz timeline marks uncertain joints in amber. The report is generated from fixed fields. Export excludes video and coordinates. Review notes stay in memory until export or reload.
+Search by keyword, inspect the first candidate, record a decision and export all eleven cases. The 20 Hz timeline marks uncertain joints in amber. The report is generated from fixed fields. Export excludes video and coordinates. Review notes stay in memory until export or reload.
 
 We extracted RTMPose-s joints from the seated PPE clip and reran the staged fall after blacking out the bottom 20% of RGB pixels. Both use the already credited GMDCSA-24 subject 1 excerpts. At 20 Hz the clean fall had 12/117 positive samples, the masked fall 0/117 with 57 abstentions and sitting 0/126. This differs from the earlier 23 FPS pilot.
 

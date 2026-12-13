@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Aetherion Edge Vision · Operations</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #09111d;
+      color: #f2f6fd;
+      font: 15px/1.6 system-ui;
+      width: min(94%, 1370px);
+      margin: auto;
+      padding-bottom: 36px;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #253650;
+      padding: 18px 0;
+    }
+    header b {
+      letter-spacing: 1px;
+    }
+    em,
+    a {
+      font-style: normal;
+      color: #67e4c4;
+      text-decoration: none;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 0;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0;
+    }
+    p,
+    small {
+      color: #afc1d5;
+      font-size: 14px;
+    }
+    button,
+    select,
+    input {
+      padding: 10px 13px;
+      color: inherit;
+      background: #1b3046;
+      border: 1px solid #334d68;
+      border-radius: 9px;
+      max-width: 100%;
+      font: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    a:hover {
+      color: #72efce;
+      border-color: #72efce;
+    }
+    #tiles,
+    main {
+      display: grid;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    #tiles {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    main {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    section,
+    article {
+      border: 1px solid #263950;
+      background: #111e2f;
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+    }
+    article img {
+      width: 100%;
+      aspect-ratio: 16/8;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 13px 0 2px;
+    }
+    article b {
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    article small {
+      display: block;
+    }
+    #list,
+    #history {
+      max-height: 430px;
+      overflow: auto;
+    }
+    #list .row,
+    #history p {
+      border-top: 1px solid #293c52;
+      padding: 13px 0;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    #list small {
+      display: block;
+    }
+    #count,
+    #message {
+      color: #ffbe7d;
+    }
+    #message {
+      min-height: 20px;
+    }
+    #save {
+      background: #6be9c7;
+      color: #081822;
+      font-weight: bold;
+    }
+    form {
+      display: grid;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    form label {
+      display: grid;
+      gap: 5px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 960px) {
+      #tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      #tiles {
+        grid-template-columns: 1fr;
+      }
+      article img {
+        height: 145px;
+      }
+    }
+  </style>
+  <header>
+    <b><em>◈</em>　AETHERION　 /　 EDGE VISION</b>
+    <nav>
+      <a href="wall.html">멀티채널 관제</a
+      ><a id="journal" href="review.html">검토실 ↗</a>
+    </nav>
+  </header>
+  <div class="row">
+    <div>
+      <h1>운영 센터</h1>
+      <p id="intro">
+        체험 모드 · 공개 영상과 모의 알림입니다. 변경은 탭 안에서만 유지됩니다.
+      </p>
+    </div>
+    <div class="row">
+      <em id="user"></em
+      ><select id="role" aria-label="역할 체험">
+        <option value="admin">관리자 체험</option>
+        <option value="reviewer">검토자 체험</option>
+        <option value="viewer">관찰자 체험</option></select
+      ><button id="sound">알림음 꺼짐</button>
+    </div>
+  </div>
+  <div id="tiles"></div>
+  <main>
+    <section>
+      <div class="row">
+        <h2>미확인 알림</h2>
+        <strong id="count"></strong>
+      </div>
+      <p>
+        쓰러짐 · 불꽃 · 안전모 미착용 후보　/　수신 확인은 사건의 사실 판정과
+        별개입니다.
+      </p>
+      <div id="list"></div>
+    </section>
+    <section>
+      <h2>채널 설정</h2>
+      <p id="rights"></p>
+      <form id="device">
+        <select id="channel" aria-label="채널"></select>
+        <label
+          >표시 이름<input
+            id="alias"
+            maxlength="40"
+            placeholder="예: 현장 입구"
+        /></label>
+        <label
+          >이 화면의 채널 알림음<select id="minutes">
+            <option value="0">음소거 해제</option>
+            <option value="15">15분간 음소거</option>
+            <option value="60">1시간 음소거</option>
+          </select></label
+        >
+        <button id="save">설정 저장</button>
+      </form>
+      <h2 id="historyTitle">최근 변경 이력</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+  <div id="message" role="status"></div>
+  <footer>
+    <small
+      >브라우저를 열어 둔 동안 새로 도착한 후보에만 소리가 납니다. 목록에는 최신
+      미확인 100건까지 표시됩니다. 외부 전송이나 긴급 신고 기능은
+      없습니다.</small
+    >
+    <br /><a
+      id="sources"
+      href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
+      >영상 출처 및 이용 조건 ↗</a
+    >
+  </footer>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      local = document.documentElement.hasAttribute("data-edge");
+    const clips = ["burn", "site", "fall", "night"],
+      titles = ["건물 소방 훈련", "건설 작업", "연출 낙상", "야간 도로"],
+      labels = {
+        fire: "불꽃 후보",
+        fall: "쓰러짐 후보",
+        "NO-Hardhat": "안전모 미착용 후보",
+      };
+    let audio,
+      on = false,
+      latest,
+      seen = null,
+      serial = 0;
+    const demo = {
+      user: "DEMO",
+      scope: [1, 2, 3, 4],
+      role: "admin",
+      devices: titles.map((alias, i) => ({ alias, channel: i + 1 })),
+      alerts: ["fall", "fire", "NO-Hardhat"].map((label, i) => ({
+        label,
+        id: i + 1,
+        time: Date.now() / 1000 - 30 * i,
+        channel: [3, 1, 2][i],
+      })),
+      audit: [],
+    };
+    const el = (tag, text) => {
+      const x = document.createElement(tag);
+      x.textContent = text;
+      return x;
+    };
+    const fmt = (t) => new Date(t * 1000).toLocaleTimeString("ko-KR");
+    const device = (id) => latest.devices.find((d) => d.channel === id) || {};
+    const channelName = (id) => device(id).alias || "채널 " + id;
+    function change() {
+      $("alias").value = device(Number($("channel").value)).alias || "";
+      $("minutes").value = "0";
+    }
+    $("channel").onchange = change;
+    $("sound").onclick = async () => {
+      if (!audio) audio = new AudioContext();
+      await audio.resume();
+      on = !on;
+      $("sound").textContent = on ? "알림음 켜짐" : "알림음 꺼짐";
+    };
+    function ring() {
+      const osc = audio.createOscillator(),
+        gain = audio.createGain();
+      osc.frequency.value = 675;
+      gain.gain.value = 0.05;
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start();
+      osc.stop(audio.currentTime + 0.16);
+    }
+    async function call(path, body) {
+      const r = await fetch(
+        "/api/" + path,
+        body
+          ? {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            }
+          : {},
+      );
+      if (!r.ok) throw Error("요청 실패 · " + r.status);
+      return r.json();
+    }
+    async function write(kind, data) {
+      try {
+        if (local) await call(kind, data);
+        else {
+          const a = demo.alerts.find((x) => x.id === data.id);
+          if (kind === "ack")
+            demo.alerts = demo.alerts.filter((x) => x.id !== data.id);
+          else
+            Object.assign(device(data.channel), {
+              alias: data.alias,
+              muted_until: Date.now() / 1000 + data.minutes * 60,
+            });
+          demo.audit.unshift({
+            actor: "DEMO",
+            kind,
+            target: data.alias || a?.label || "—",
+            channel: data.channel || a?.channel,
+            stamp: Date.now() / 1000,
+          });
+        }
+        await refresh(true);
+      } catch (e) {
+        $("message").textContent = e.message;
+      }
+    }
+    $("device").onsubmit = (e) => {
+      e.preventDefault();
+      write("device", {
+        channel: Number($("channel").value),
+        alias: $("alias").value,
+        minutes: Number($("minutes").value),
+      });
+    };
+    function render(s, state, reset) {
+      latest = s;
+      const admin = s.role === "admin",
+        viewer = s.role === "viewer";
+      $("user").textContent =
+        local && s.user === "local"
+          ? "단일 사용자 · 인증 없음"
+          : s.user + " · " + s.role;
+      $("journal").hidden = viewer;
+      $("rights").textContent = admin
+        ? "장비 번호별 이름과 음소거 시간을 지정합니다."
+        : viewer
+          ? "상태 조회 전용입니다."
+          : "알림 확인과 사건 검토가 가능합니다.";
+      for (const id of ["device", "historyTitle", "history"])
+        $(id).hidden = !admin;
+      if (reset || !$("channel").options.length) {
+        const prior = $("channel").value;
+        $("channel").replaceChildren(
+          ...s.scope.map((i) => new Option("CH 0" + i, i)),
+        );
+        if (s.scope.includes(Number(prior))) $("channel").value = prior;
+        change();
+      }
+      $("tiles").replaceChildren(
+        ...s.scope.map((id) => {
+          const d = device(id),
+            c = state?.channels[id],
+            card = el("article", ""),
+            head = el("div", "");
+          head.className = "row";
+          head.append(
+            el("em", "CH 0" + id),
+            el("small", local ? c?.status || "미연결" : "샘플"),
+          );
+          card.append(head);
+          if (!local) {
+            const img = new Image();
+            img.src = "media/" + clips[id - 1] + ".jpg";
+            img.alt = titles[id - 1];
+            card.append(img);
+          }
+          card.append(
+            el("b", channelName(id)),
+            el(
+              "small",
+              local
+                ? "처리 " +
+                    (c?.fps ?? "—") +
+                    " FPS · 재연결 " +
+                    (c?.retries || 0) +
+                    "회"
+                : titles[id - 1],
+            ),
+          );
+          if (d.muted_until > s.now)
+            card.append(el("small", "음소거 ~ " + fmt(d.muted_until)));
+          if (!local) {
+            const link = el("a", "영상 열기 ↗");
+            link.href = "./#" + clips[id - 1];
+            card.append(link);
+          }
+          return card;
+        }),
+      );
+      $("count").textContent = s.total + "건";
+      if (
+        on &&
+        seen &&
+        s.alerts.some(
+          (a) => a.time > seen && !(device(a.channel).muted_until > s.now),
+        )
+      )
+        ring();
+      seen = s.now;
+      $("list").replaceChildren(
+        ...s.alerts.map((a) => {
+          const row = el("div", ""),
+            line = el("div", labels[a.label] || a.label);
+          row.className = "row";
+          line.append(
+            el(
+              "small",
+              "CH 0" +
+                a.channel +
+                " · " +
+                channelName(a.channel) +
+                " · " +
+                fmt(a.time),
+            ),
+          );
+          row.append(line);
+          if (!viewer) {
+            const button = el("button", "수신 확인");
+            button.onclick = () => write("ack", { id: a.id });
+            row.append(button);
+          }
+          return row;
+        }),
+      );
+      if (!s.total) $("list").textContent = "대기 중인 알림이 없습니다.";
+      $("history").replaceChildren(
+        ...s.audit.map((x) =>
+          el(
+            "p",
+            fmt(x.stamp) +
+              " · " +
+              x.actor +
+              " · CH " +
+              x.channel +
+              " · " +
+              x.kind +
+              " · " +
+              x.target,
+          ),
+        ),
+      );
+      if (!s.audit.length) $("history").textContent = "변경 기록이 없습니다.";
+    }
+    async function refresh(reset = false) {
+      const seq = ++serial;
+      try {
+        const [s, state] = local
+          ? await Promise.all([call("operations"), call("state")])
+          : [
+              { ...demo, total: demo.alerts.length, now: Date.now() / 1000 },
+              null,
+            ];
+        if (seq === serial) {
+          render(s, state, reset);
+          $("message").textContent = "";
+        }
+      } catch (e) {
+        $("message").textContent = "갱신 중단 · " + e.message;
+      }
+    }
+    if (local) {
+      $("sources").hidden = true;
+      $("intro").textContent = "로컬 관제 · 3초마다 갱신";
+      $("role").hidden = true;
+      $("journal").href = "/journal.html";
+      setInterval(refresh, 3000);
+    }
+    $("role").onchange = () => {
+      demo.role = $("role").value;
+      refresh(true);
+    };
+    refresh(true);
+  </script>
+</html>

@@ -6,6 +6,37 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Operations center](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
+
+Try three roles with simulated alerts. The public demo stores changes in memory. Start the Python server for actual channel permissions and a persistent alert inbox.
+
+![Operations center](docs/images/operations.png)
+
+<details>
+<summary>Local · 127.0.0.1 · SQLite</summary>
+
+Before the first account is created, any local client has full access. Create an admin first. Each command prints a fresh random password once. Running it again replaces the previous credential. Use the browser login prompt on localhost. Basic authentication over loopback is intended for a trusted computer only. Do not expose the service or serve the work directory. Permissions follow input slot numbers, so check assignments after swapping sources.
+
+```sh
+python operations.py lead admin 1234
+python operations.py desk reviewer 12
+python operations.py lobby viewer 1
+```
+
+Viewers see assigned live channels and alerts. Reviewers also acknowledge alerts, inspect recordings and save decisions. Admins also rename channel slots, mute sounds for 15 or 60 minutes and see the last 50 audit entries. To disable an account run `python operations.py desk revoke`. The inbox shows the latest 100 unacknowledged fall, flame and missing-hard-hat events. Sound is opt-in while the page is open. No external delivery.
+
+[Local](http://127.0.0.1:8765/operations.html)
+
+</details>
+
+## Ten public videos
+
+[site](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [helmet](https://aetherion-dt.github.io/aetherion-edge-vision/#helmet) · [burn](https://aetherion-dt.github.io/aetherion-edge-vision/#burn) · [night](https://aetherion-dt.github.io/aetherion-edge-vision/#night) · [junction](https://aetherion-dt.github.io/aetherion-edge-vision/#junction) · [pickup](https://aetherion-dt.github.io/aetherion-edge-vision/#pickup) · [sit](https://aetherion-dt.github.io/aetherion-edge-vision/#sit) · [fall](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [berlin](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire)
+
+Compare helmet labels on a building site and in a training interview. Review false positives on the fire truck and background figures. Small distant vehicles are frequently missed. The seated control retains its original file name ppe.mp4. Counts show flagged frames, not accuracy.
+
+![PPE · ONNX Runtime Web](docs/images/field.png)
+
 ## [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
 
 Play four public clips on one clock. The recordings are unrelated and use precomputed outputs. Select a candidate to seek all clips, focus one view or hide overlays.
@@ -17,7 +48,7 @@ Play four public clips on one clock. The recordings are unrelated and use precom
 For live processing, run these commands from the repository with uv. Replace file paths with camera indices or @ for private stream prompts. Open the local monitor before short files finish. Preview and recording are independent and off by default. Enable only for authorized footage. JPEG preview and overlays can differ in time.
 
 ```sh
-uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/fire.mp4 media/ppe.mp4 media/fall.mp4
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/burn.mp4 media/helmet.mp4 media/fall.mp4
 ```
 
 The example records fall candidates only. Other labels include zone, horizontal, fire, NO-Hardhat, car, truck, bus and motorcycle. Object labels require --models. In the journal select a recorded event, open the sequence and scrub. A maximum of 32 sampled JPEGs covers up to 2 seconds before and 3 seconds after onset. Gaps, early termination or rapid triggers may shorten coverage. No audio. Files are unencrypted under work/evidence. Expiry defaults to 24 hours (1–168), checked on read and cleaned every 30 seconds while running. Expired files on a stopped server remain until restart. Previously saved frames remain readable until expiry even if recording is later disabled. Review notes have separate retention. Avoid sharing the work folder.
@@ -43,7 +74,7 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/r
 
 [Evidence review](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS study](research/review.md)
 
-Search six cases, jump to a candidate and export your review. Green indicates a candidate, amber indicates insufficient joint confidence. Search uses keywords and reports use templates. No VLM runs here.
+Search eleven cases, jump to a candidate and export your review. Green indicates a candidate, amber indicates insufficient joint confidence. Search uses keywords and reports use templates. No VLM runs here.
 
 ![Evidence review](docs/images/review.png)
 
@@ -59,13 +90,19 @@ Boxes show model scores. The fall view uses YOLO11n Pose and a 1.5 s history of 
 
 **Reproduce locally.** Follow the shared command blocks below for USB camera 0, multiple detectors, pose extraction and training, in that order. The edge server exposes the latest 200 events at `/api/state`. Split by subject before training. The [pilot](outputs/GMDCSA24-PILOT.md) covers one person and three clips. See the [protocol](research/validation-protocol.md) before interpreting results.
 
-[PPE](https://aetherion-dt.github.io/aetherion-edge-vision/#ppe) · [Fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) · [Traffic](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [Pose](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [Simulation](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html) · [Pose Replay](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html)
+[PPE](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [Fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) · [Traffic](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [Pose](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [Simulation](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html) · [Pose Replay](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html)
 
 Positive samples at 20 Hz
 
 | Clip | Model | + / N |
 |---|---|---|
-| PPE | YOLO11n | 122 / 126 |
+| site · NO-Hardhat | YOLO11n | 36 / 105 |
+| helmet · Hardhat | YOLO11n | 159 / 159 |
+| burn | Fire ONNX | 132 / 160 |
+| night | COCO | 160 / 160 |
+| junction | COCO | 1 / 160 |
+| pickup | RTMPose-s | 0 / 143 |
+| sit | RTMPose-s | 0 / 126 |
 | Fire | ONNX | 140 / 160 |
 | Berlin | COCO | 152 / 160 |
 | Fall | RTMPose-s | 12 / 117 |

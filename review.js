@@ -4,9 +4,24 @@ const cases = [
   ["fall", "연출된 쓰러짐", "fall 낙상 転倒", "fall"],
   ["masked", "쓰러짐 · 가림 20%", "fall 낙상 mask occlusion 転倒 遮蔽", "fall"],
   ["sit", "앉기 · 대조군", "sit sitting 着座", "ppe"],
-  ["fire", "불꽃", "fire flame 화재 炎 火災", "fire", "Fire ONNX"],
-  ["ppe", "안전모 미착용", "helmet ppe ヘルメット", "ppe", "YOLO11n PPE"],
-  ["berlin", "도로 차량", "car vehicle traffic 車両", "berlin", "YOLO11n COCO"],
+  ...samples
+    .filter((s) => !["fall", "sit"].includes(s.id))
+    .map((s) => [
+      s.id,
+      s.title,
+      s.mode +
+        " " +
+        s.id +
+        " " +
+        {
+          vehicle: "차량 車両 car",
+          fire: "화재 炎 flame",
+          ppe: "helmet ヘルメット",
+          fall: "낙상 着座",
+        }[s.mode],
+      s.file,
+      s.mode === "fall" ? null : modelTitle[s.mode],
+    ]),
 ];
 let items = [],
   active;
@@ -21,7 +36,7 @@ function intervals(flags) {
 }
 function progress() {
   $("progress").textContent =
-    items.filter((a) => a.decision !== "미검토").length + " / 6 검토";
+    items.filter((a) => a.decision !== "미검토").length + " / 11 검토";
 }
 function list() {
   const q = $("query").value.trim().toLowerCase();
@@ -40,7 +55,7 @@ function list() {
       img.src = "media/" + a.clip + ".jpg";
       img.alt = "";
       if (a.id === "masked") img.style.clipPath = "inset(0 0 20% 0)";
-      text.textContent = a.title;
+      text.textContent = a.title + (a.id === "site" ? " · 미착용 후보" : "");
       meta.textContent = a.hits + " / " + a.frames + "　" + a.decision;
       text.append(meta);
       button.append(img, text);
@@ -51,7 +66,9 @@ function list() {
   );
   if (!matches.length) $("list").textContent = "검색 결과가 없습니다.";
 }
-let loadId = 0, pendingTime = 0, mediaUrl;
+let loadId = 0,
+  pendingTime = 0,
+  mediaUrl;
 function seek(t) {
   video.pause();
   pendingTime = t;
@@ -78,7 +95,8 @@ async function loadVideo(clip) {
     };
     video.src = mediaUrl;
   } catch (error) {
-    if (ticket === loadId) $("clock").textContent = "영상 오류 " + error.message;
+    if (ticket === loadId)
+      $("clock").textContent = "영상 오류 " + error.message;
   }
 }
 function select(a) {
@@ -87,7 +105,7 @@ function select(a) {
   $("detail").hidden = false;
   video.pause();
   loadVideo(a.clip);
-  $("title").textContent = a.title;
+  $("title").textContent = a.title + (a.id === "site" ? " · 미착용 후보" : "");
   $("model").textContent = a.model;
   $("mask").hidden = a.id !== "masked";
   $("decision").value = a.decision;
@@ -150,7 +168,16 @@ Promise.all(
   cases.map(async ([id, title, keywords, clip, model]) => {
     const rows = await (await fetch("media/" + id + ".json")).json();
     const flags = model
-      ? rows.map(([, boxes]) => (boxes.some((b) => b[1] >= 0.35) ? "hit" : ""))
+      ? rows.map(([, boxes]) =>
+          boxes.some(
+            (b) =>
+              b[1] >= 0.35 &&
+              (id !== "site" || b[0] === "NO-Hardhat") &&
+              (id !== "helmet" || b[0] === "Hardhat"),
+          )
+            ? "hit"
+            : "",
+        )
       : fallSeries(rows).map(([, boxes, , valid]) =>
           !valid ? "unknown" : boxes.length ? "hit" : "",
         );
@@ -197,7 +224,7 @@ Promise.all(
 function showSweep(a) {
   const panel = $("sweep");
   panel.replaceChildren();
-  if (!["fall", "masked", "sit"].includes(a.id)) return;
+  if (!["fall", "masked", "sit", "pickup"].includes(a.id)) return;
   const hint = document.createElement("small");
   hint.textContent =
     "FPS 실험 · 원본 20 Hz에서 시작 프레임을 바꿔 재표본화합니다. 버튼은 해당 조건의 첫 후보로 이동합니다. 위 타임라인과 검토 일지는 20 Hz 기준입니다.";

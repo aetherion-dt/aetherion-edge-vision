@@ -11,7 +11,7 @@
       <a class="brand" href="./"><b>◈</b> AETHERION <span>Edge Vision</span></a>
       <nav>
         <a class="here" href="./">영상 분석</a
-        ><a href="wall.html">4채널 관제</a><a class="here" href="browser.html">실시간 AI</a><a href="review.html">이벤트 검토</a><a href="simulation.html">물류 시뮬레이션</a
+        ><a style="color:#66ebc5" href="operations.html">운영 센터</a> <a href="wall.html">4채널 관제</a><a class="here" href="browser.html">실시간 AI</a><a href="review.html">이벤트 검토</a><a href="simulation.html">물류 시뮬레이션</a
         ><a href="pose.html">포즈 연구</a
         ><a href="https://github.com/aetherion-dt/aetherion-edge-vision"
           >GitHub ↗</a
@@ -32,7 +32,7 @@
               playsinline
               loop
               preload="auto"
-              poster="media/berlin.jpg"
+              poster="media/burn.jpg"
             ></video
             ><canvas id="layer" width="960" height="540"></canvas>
             <div id="badge"></div>
@@ -64,9 +64,9 @@
         </section>
         <aside>
           <div class="row">
-            <strong>영상 선택</strong><small>04 CLIPS</small>
+            <strong>영상 선택</strong><small>10 CLIPS</small>
           </div>
-          <div id="choices"></div>
+          <select id="group" aria-label="영상 종류"><option value="">전체 영상 10개</option><option value="ppe">건설 · 안전모</option><option value="fire">불꽃 · 훈련</option><option value="vehicle">도로 · 차량</option><option value="fall">낙상 · 일상 동작</option></select><div id="choices"></div>
           <article>
             <small id="model"></small>
             <h2 id="result">로딩 중</h2>
@@ -96,6 +96,6 @@
         >
       </footer>
     </main>
-    <script src="fall-series.js"></script><script src="viewer.js"></script>
+    <script src="fall-series.js"></script><script src="samples.js"></script><script src="viewer.js"></script>
   </body>
 </html>

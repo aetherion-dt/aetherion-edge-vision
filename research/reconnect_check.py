@@ -44,7 +44,7 @@ def check():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         url = 'http://127.0.0.1:' + str(server.server_port)
         folder = Path(tmp)
-        for filename in ['edge.py', 'capture_tools.py', 'journal.py']:
+        for filename in ['edge.py', 'capture_tools.py', 'journal.py','operations.py']:
             shutil.copy(ROOT / filename, folder)
         env = os.environ.copy()
         env['PYTHONPATH'] = str(ROOT)

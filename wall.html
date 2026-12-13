@@ -229,7 +229,7 @@
       ></b
     >
     <nav>
-      <a href="./" id="home">영상 분석</a
+      <a style="color:#66ebc5" href="operations.html">운영 센터</a> <a href="./" id="home">영상 분석</a
       ><a href="review.html" id="review">이벤트 검토 ↗</a>
     </nav>
   </header>
@@ -307,7 +307,7 @@
       playing = false,
       base = 0,
       start = 0;
-    const labels = ["도로 · 차량", "불꽃", "안전모 미착용", "연출 낙상"];
+    const labels = ["도로 · 차량", "소방 훈련", "안전모 착용", "연출 낙상"];
     function pick(id) {
       selected = id;
       for (const [n, c] of cards) c.el.classList.toggle("selected", n === id);
@@ -497,7 +497,7 @@
     }
     async function demo() {
       await Promise.all(
-        ["berlin", "fire", "ppe", "fall"].map(async (key, i) => {
+        ["berlin", "burn", "helmet", "fall"].map(async (key, i) => {
           const id = i + 1,
             c = card(id, labels[i]),
             v = c.video;
@@ -552,7 +552,7 @@
     }
     async function poll() {
       try {
-        const s = await (await fetch("/api/state")).json();
+        const s = await (await fetch("/api/state")).json();$("review").hidden=s.role==="viewer";
         $("status").textContent =
           "로컬 추론 · 미리보기 " +
           (s.preview ? "켬" : "끔") +
