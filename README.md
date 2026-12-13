@@ -58,6 +58,16 @@ flowchart LR
   COCO17 --> PoseTCN
 ```
 
+## Local event journal
+
+Run the local Python server below and open [Event journal](http://127.0.0.1:8765/journal.html). Search by channel, decision time, event type, review state or note. Save a decision and check its revision history. JSON exports the current page of up to 50 rows, including notes. GitHub Pages only serves the sample review.
+
+![SQLite](docs/images/journal.png)
+
+`work/events.sqlite3` · `GET /api/events` · `POST /api/review`
+
+The local database retains event metadata and all note revisions until manually removed. No raw frames, keypoints or stream URLs are written to it. Do not enter sensitive notes. Stop the server before removing the database and associated WAL/SHM files. A file replay is deduplicated by file digest, channel, label, first frame, model and rule. Stream sessions are independent.
+
 ## Local setup with Git and uv
 
 ### USB

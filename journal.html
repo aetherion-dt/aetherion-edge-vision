@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Aetherion · Event journal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1380px;
+      margin: auto;
+      background: #09111c;
+      color: #e6edf7;
+      font: 15px/1.6 system-ui;
+      padding: 3vw;
+    }
+    header,
+    form,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    a,
+    em,
+    b {
+      color: #62e2bf;
+      text-decoration: none;
+      font-style: normal;
+    }
+    h1 {
+      margin-bottom: 0;
+    }
+    p,
+    small {
+      color: #acbed1;
+    }
+    input,
+    button,
+    select,
+    textarea {
+      font: inherit;
+      background: #192b40;
+      color: inherit;
+      border-radius: 9px;
+      border: 1px solid #304962;
+      padding: 10px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin: 22px 0;
+    }
+    section,
+    aside {
+      min-width: 0;
+      background: #101e2d;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #24384e;
+    }
+    #list {
+      max-height: 59vh;
+      overflow: auto;
+      margin: 12px 0;
+    }
+    #list button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+      margin: 4px 0;
+      align-items: center;
+      gap: 8px;
+    }
+    #list button:hover,
+    .active {
+      background: #143a3c;
+      border-color: #56caac;
+    }
+    #list small {
+      display: block;
+    }
+    textarea {
+      width: 100%;
+      margin: 10px 0;
+    }
+    #save,
+    #find {
+      background: #65edc5;
+      color: #10283b;
+      font-weight: bold;
+    }
+    #edits {
+      white-space: pre-wrap;
+    }
+    aside {
+      overflow-wrap: anywhere;
+    }
+    details {
+      color: #aac1d4;
+      margin: 14px 0;
+    }
+    #message {
+      color: #ffc578;
+    }
+    summary {
+      cursor: pointer;
+    }
+    form label {
+      font-size: 13px;
+      color: #afc5d8;
+    }
+    form input,
+    form select {
+      display: block;
+    }
+    form {
+      align-items: end;
+    }
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      #list {
+        max-height: 36vh;
+      }
+      section,
+      aside {
+        padding: 12px;
+      }
+    }
+  </style>
+  <header>
+    <b>◈　AETHERION　 /　 LOCAL EDGE</b><a href="/">실시간 관제 ↗</a>
+  </header>
+  <h1>이벤트 기록</h1>
+  <p>
+    로컬 SQLite · 영상과 좌표는 저장하지 않습니다. 시간 필터는 이 기기의 판정
+    시각 기준입니다.
+  </p>
+  <form id="filters">
+    <label
+      >채널<select name="channel">
+        <option value="">전체</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+      </select></label
+    >
+    <label
+      >유형<select name="label" id="label">
+        <option value="">전체</option>
+      </select></label
+    >
+    <label
+      >검토 상태<select name="decision" id="filter">
+        <option value="">전체</option>
+      </select></label
+    >
+    <label>시작<input type="datetime-local" name="after" /></label
+    ><label>종료 미만<input type="datetime-local" name="before" /></label>
+    <label
+      >메모 · 유형 코드<input
+        name="q"
+        type="search"
+        placeholder="예: fall" /></label
+    ><button id="find">조회</button>
+  </form>
+  <div role="status" id="message"></div>
+  <main>
+    <section>
+      <div class="row">
+        <strong id="count"></strong
+        ><button id="export">현재 페이지 JSON ↓</button>
+      </div>
+      <div id="list"></div>
+      <footer>
+        <button id="prev">이전</button><span id="page"></span
+        ><button id="next">다음</button>
+      </footer>
+    </section>
+    <aside>
+      <small>REVIEW　 /　 검토 기록</small>
+      <div id="panel" hidden>
+        <h2 id="title"></h2>
+        <p id="info"></p>
+        <details>
+          <summary>모델 · 규칙 · 이벤트 ID</summary>
+          <small id="model"></small>
+        </details>
+        <label>검토 결과　<select id="decision"></select></label
+        ><textarea
+          rows="4"
+          maxlength="800"
+          id="note"
+          placeholder="판단 근거를 기록하세요. 개인정보와 접속 정보는 입력하지 마세요."
+        ></textarea>
+        <button id="save">검토 저장</button>
+        <h3>수정 이력</h3>
+        <p id="edits"></p>
+      </div>
+    </aside>
+  </main>
+  <small
+    >구간은 파일 또는 연결 시작 후 첫 관측부터 마지막 관측까지입니다. 같은
+    영상의 같은 채널·규칙·모델·시작 프레임은 하나로 기록합니다. 진행 중인 구간은
+    갱신될 수 있습니다.</small
+  >
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const labels = {
+      zone: "중앙 구역",
+      horizontal: "몸통 수평",
+      fall: "쓰러짐 후보",
+      abstain: "포즈 판정 보류",
+      "NO-Hardhat": "안전모 미착용 후보",
+      fire: "불꽃 후보",
+      car: "승용차",
+      bus: "버스",
+      truck: "트럭",
+      motorcycle: "이륜차",
+    };
+    const decisions = {
+      pending: "미검토",
+      confirmed: "확인",
+      false: "오탐",
+      uncertain: "보류",
+      missed: "미탐",
+    };
+    for (const [k, v] of Object.entries(labels))
+      $("label").add(new Option(v, k));
+    for (const [k, v] of Object.entries(decisions))
+      for (const id of ["decision", "filter"]) $(id).add(new Option(v, k));
+    let offset = 0,
+      result,
+      current,
+      request = 0,
+      selection = 0,
+      dirty = false;
+    const date = (t) => new Date(t * 1000).toLocaleString("ko-KR");
+    const leave = () => !dirty || confirm("저장하지 않은 검토를 닫을까요?");
+    for (const id of ["note", "decision"])
+      $(id).oninput = () => {
+        dirty = true;
+      };
+    window.onbeforeunload = (e) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    };
+    async function get(params) {
+      const res = await fetch("/api/events?" + params);
+      if (!res.ok) throw Error("조회 실패");
+      return res.json();
+    }
+    async function show(id) {
+      const seq = ++selection;
+      $("panel").hidden = true;
+      dirty = false;
+      const data = await get("id=" + id);
+      if (seq !== selection) return;
+      current = data.events[0];
+      const e = current;
+      $("title").textContent =
+        "CH " + e.channel + " · " + (labels[e.label] || e.label);
+      $("info").textContent =
+        date(e.time) +
+        " · " +
+        e.source_kind +
+        " · " +
+        e.start_s.toFixed(2) +
+        "–" +
+        e.end_s.toFixed(2) +
+        "초 " +
+        ({
+          no_pose: "사람 미검출",
+          multiple: "여러 사람",
+          low_confidence: "관절 신뢰도 부족",
+        }[e.reason] || "");
+      $("model").textContent = [e.model, e.rule, e.id].join(" / ");
+      $("decision").value = e.decision;
+      $("note").value = e.note;
+      $("edits").textContent =
+        e.history
+          .map(
+            (x) =>
+              date(x.edited) + " · " + decisions[x.decision] + "\n" + x.note,
+          )
+          .join("\n\n") || "저장된 검토 없음";
+      $("panel").hidden = false;
+      for (const btn of $("list").children)
+        btn.classList.toggle("active", btn.dataset.id === id);
+    }
+    const error = (e) => ($("message").textContent = e.message);
+    async function load(start = 0, preferred = null) {
+      const seq = ++request;
+      selection++;
+      dirty = false;
+      $("message").textContent = "";
+      $("panel").hidden = true;
+      const q = new URLSearchParams(new FormData($("filters")));
+      for (const k of ["after", "before"])
+        if (q.get(k)) q.set(k, new Date(q.get(k)).getTime() / 1000);
+      q.set("offset", start);
+      const data = await get(q);
+      if (seq !== request) return;
+      if (start && !data.events.length) return load(0);
+      offset = start;
+      result = data;
+      $("count").textContent = "검색 결과 " + data.total + "건";
+      $("page").textContent =
+        1 + offset / 50 + " / " + Math.max(1, Math.ceil(data.total / 50));
+      $("prev").disabled = !offset;
+      $("next").disabled = offset + 50 >= data.total;
+      $("list").replaceChildren(
+        ...data.events.map((e) => {
+          const btn = document.createElement("button"),
+            title = document.createElement("span"),
+            meta = document.createElement("small"),
+            state = document.createElement("em");
+          btn.dataset.id = e.id;
+          title.textContent =
+            "CH " + e.channel + "　" + (labels[e.label] || e.label);
+          meta.textContent = date(e.time) + " · " + e.start_s.toFixed(2) + " s";
+          title.append(meta);
+          state.textContent = decisions[e.decision];
+          btn.append(title, state);
+          btn.onclick = () => {
+            if (leave()) show(e.id).catch(error);
+          };
+          return btn;
+        }),
+      );
+      if (data.events.length)
+        await show(
+          data.events.find((x) => x.id === preferred)?.id || data.events[0].id,
+        );
+    }
+    $("filters").onsubmit = (e) => {
+      e.preventDefault();
+      if (leave()) load().catch(error);
+    };
+    $("prev").onclick = () => {
+      if (leave()) load(offset - 50).catch(error);
+    };
+    $("next").onclick = () => {
+      if (leave()) load(offset + 50).catch(error);
+    };
+    $("save").onclick = async () => {
+      const { id, revision } = current;
+      $("save").disabled = true;
+      try {
+        const res = await fetch("/api/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id,
+            revision,
+            decision: $("decision").value,
+            note: $("note").value,
+          }),
+        });
+        if (!res.ok)
+          throw Error(
+            res.status === 409
+              ? "다른 창에서 수정했습니다. 메모를 복사하고 다시 조회하세요."
+              : "저장 실패",
+          );
+        if (current.id === id) {
+          await load(offset, id);
+          $("message").textContent = "저장했습니다.";
+        }
+      } catch (e) {
+        error(e);
+      } finally {
+        $("save").disabled = false;
+      }
+    };
+    $("export").onclick = () => {
+      if (!result) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(result, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      a.download = "events.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    load().catch(error);
+  </script>
+</html>
