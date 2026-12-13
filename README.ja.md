@@ -4,7 +4,42 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-[Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
+[4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
+
+## [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
+
+異なる公開動画 4 本を開始時刻で揃え、事前計算した結果を再生します。候補をクリックして全動画を移動し、拡大と表示切替を試せます。
+
+![4 チャンネル監視](docs/images/wall.png)
+
+[Local · 127.0.0.1](http://127.0.0.1:8765/wall.html) · [SQLite](http://127.0.0.1:8765/journal.html) · [Test](outputs/wall-60s.json)
+
+リポジトリ内で uv を使い下記を実行します。ファイルの代わりにカメラ番号や非公開 URL 入力用の @ を指定できます。短い動画の終了前にローカル画面を開きます。プレビューと記録は個別に既定で無効です。許可された映像のみで有効にしてください。プレビューと表示に時間差が生じる場合があります。
+
+```sh
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/fire.mp4 media/ppe.mp4 media/fall.mp4
+```
+
+例では転倒候補のみを記録します。zone、horizontal、fire、NO-Hardhat、car、truck、bus、motorcycle も指定できます。物体検出は --models が必要です。記録画面で対象を選び画像列を開きます。開始前最大 2 秒と開始後最大 3 秒を無音 JPEG で最大 32 枚保存します。切断、終了、頻繁な検出で短くなる場合があります。work/evidence に暗号化せず保存し、既定 24 時間（1～168 時間）で閲覧を停止します。実行中は 30 秒ごとに削除し、停止中に期限切れになったファイルは再起動後に削除します。記録を無効にしても既存の記録は期限まで閲覧できます。メモは別途保持します。work フォルダーを共有しないでください。
+
+<details>
+<summary>720p · 4 × 10 FPS · RTMPose-s · 60 s</summary>
+
+macOS arm64 で公開動画を 720p に拡大し、ローカル MJPEG 4 系統を各 10 FPS で 60 秒間処理しました。姿勢推定のみでプレビューと記録は無効です。処理 p95 は受信から状態更新までを 0.5 秒ごとに標本化し、伝送と画面表示は除外します。別の 2 系統試験で 1 系統を 10 回切断し、全て 3.043～3.158 秒で復旧しました。各復旧時に他方も動作しました。実機と 24 時間試験は未検証です。試験前にサーバーを停止します。
+
+| CH | FPS | p95 (ms) | Dropped |
+|---|---:|---:|---:|
+| 01 | 9.8 | 138 | 12 |
+| 02 | 9.6 | 154 | 24 |
+| 03 | 9.8 | 124 | 11 |
+| 04 | 9.8 | 113 | 11 |
+
+```sh
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/wall_check.py --seconds 60
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/reconnect_check.py
+```
+
+</details>
 
 [イベント検証](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS 実験](research/review.ja.md)
 

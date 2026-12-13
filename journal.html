@@ -154,7 +154,7 @@
   </header>
   <h1>이벤트 기록</h1>
   <p>
-    로컬 SQLite · 영상과 좌표는 저장하지 않습니다. 시간 필터는 이 기기의 판정
+    로컬 SQLite · 선택한 사건 녹화는 DB와 별도 파일로 저장됩니다. 시간 필터는 이 기기의 판정
     시각 기준입니다.
   </p>
   <form id="filters">
@@ -204,6 +204,25 @@
       <div id="panel" hidden>
         <h2 id="title"></h2>
         <p id="info"></p>
+        <div id="evidence" hidden>
+          <button id="loadClip">사건 전후 기록 열기</button>
+          <div id="player" hidden>
+            <img
+              id="sample"
+              alt="저장한 이벤트 장면"
+              style="width: 100%; border-radius: 10px"
+            />
+            <input
+              aria-label="녹화 시각"
+              style="width: 100%"
+              id="scrub"
+              type="range"
+              min="0"
+              value="0"
+            />
+            <button id="playClip">▶ 재생</button> <span id="stamp"></span>
+          </div>
+        </div>
         <details>
           <summary>모델 · 규칙 · 이벤트 ID</summary>
           <small id="model"></small>
@@ -274,13 +293,72 @@
       if (!res.ok) throw Error("조회 실패");
       return res.json();
     }
+    let clipTimer,
+      frames = [];
+    function stopClip() {
+      clearTimeout(clipTimer);
+      clipTimer = null;
+      $("playClip").textContent = "▶ 재생";
+    }
+    function clearClip() {
+      stopClip();
+      frames = [];
+      $("sample").removeAttribute("src");
+      $("player").hidden = $("evidence").hidden = true;
+    }
+    function display(i) {
+      $("scrub").value = i;
+      $("sample").src = "data:image/jpeg;base64," + frames[i][1];
+      $("stamp").textContent =
+        frames[i][0].toFixed(2) +
+        "초 · 시작 대비 " +
+        (frames[i][0] - current.start_s).toFixed(2) +
+        "초";
+    }
+    $("scrub").oninput = (e) => {
+      stopClip();
+      display(Number(e.target.value));
+    };
+    $("playClip").onclick = () => {
+      if (clipTimer) return stopClip();
+      let i = Number($("scrub").value);
+      if (i === frames.length - 1) i = 0;
+      function step() {
+        display(i);
+        if (i === frames.length - 1) return stopClip();
+        const delay = (frames[i + 1][0] - frames[i][0]) * 1000;
+        i++;
+        clipTimer = setTimeout(step, delay);
+        $("playClip").textContent = "Ⅱ 정지";
+      }
+      step();
+    };
+    $("loadClip").onclick = async () => {
+      const n = selection;
+      try {
+        const res = await fetch("/evidence/" + current.id);
+        if (!res.ok) throw Error();
+        const rows = await res.json();
+        if (n !== selection) return;
+        stopClip();
+        frames = rows;
+        $("player").hidden = false;
+        $("scrub").max = rows.length - 1;
+        display(0);
+      } catch {
+        if (n === selection)
+          $("message").textContent = "녹화 기록이 만료되었거나 열 수 없습니다.";
+      }
+    };
     async function show(id) {
       const seq = ++selection;
+      clearClip();
       $("panel").hidden = true;
       dirty = false;
       const data = await get("id=" + id);
       if (seq !== selection) return;
       current = data.events[0];
+      $("evidence").hidden = !current.evidence;
       const e = current;
       $("title").textContent =
         "CH " + e.channel + " · " + (labels[e.label] || e.label);
@@ -318,6 +396,7 @@
       selection++;
       dirty = false;
       $("message").textContent = "";
+      clearClip();
       $("panel").hidden = true;
       const q = new URLSearchParams(new FormData($("filters")));
       for (const k of ["after", "before"])

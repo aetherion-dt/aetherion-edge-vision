@@ -4,7 +4,42 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-[Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
+[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
+
+## [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
+
+서로 다른 공개 영상 네 편을 시작점 기준으로 맞춰 사전 추론 결과와 함께 재생합니다. 후보 구간을 눌러 동시 이동하고, 채널 확대와 분석 표시 전환을 시험하세요.
+
+![4채널 관제](docs/images/wall.png)
+
+[Local · 127.0.0.1](http://127.0.0.1:8765/wall.html) · [SQLite](http://127.0.0.1:8765/journal.html) · [Test](outputs/wall-60s.json)
+
+저장소 폴더에서 uv로 아래 명령을 실행합니다. 파일 대신 카메라 번호나 비공개 주소 입력용 @를 지정할 수 있습니다. 짧은 영상이 끝나기 전에 로컬 화면을 여세요. 미리보기와 녹화는 각각 기본 꺼짐이며 허용된 영상에서만 켜세요. 미리보기와 분석 표시에 시간차가 있을 수 있습니다.
+
+```sh
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/fire.mp4 media/ppe.mp4 media/fall.mp4
+```
+
+아래 예시는 낙상 후보만 녹화합니다. zone, horizontal, fire, NO-Hardhat, car, truck, bus, motorcycle도 선택할 수 있고 객체 검출은 --models가 필요합니다. 기록에서 해당 사건을 선택하고 사건 전후 기록 열기를 눌러 재생합니다. 사건 시작 전 최대 2초와 이후 최대 3초를 최대 32장의 무음 JPEG로 저장합니다. 신호 단절·조기 종료·잦은 후보 발생 시 구간이 짧아질 수 있습니다. work/evidence에 암호화 없이 저장되며 기본 24시간(1~168시간 선택) 후 조회가 차단됩니다. 실행 중 30초마다 정리하고 서버 정지 중 만료된 파일은 재시작 후 정리합니다. 녹화를 꺼도 이전 기록은 만료 전까지 조회됩니다. 검토 메모는 별도로 보관합니다. work 폴더를 공유하지 마세요.
+
+<details>
+<summary>720p · 4 × 10 FPS · RTMPose-s · 60 s</summary>
+
+macOS arm64에서 공개 영상을 720p로 확대해 로컬 MJPEG 4개 채널에 10 FPS씩 60초간 입력했습니다. 포즈만 실행했고 미리보기와 녹화는 껐습니다. 처리 p95는 0.5초마다 표본화한 수신 후 상태 갱신까지의 시간입니다. 카메라 전송과 화면 표시 시간은 제외했습니다. 별도의 2채널 시험에서 한 채널을 10회 끊고 3.043~3.158초 안에 10회 복구했으며 각 복구 시점에 다른 채널도 동작했습니다. 실물 카메라와 24시간 연속 시험은 미검증입니다. 아래 시험 전 서버를 종료하세요.
+
+| CH | FPS | p95 (ms) | Dropped |
+|---|---:|---:|---:|
+| 01 | 9.8 | 138 | 12 |
+| 02 | 9.6 | 154 | 24 |
+| 03 | 9.8 | 124 | 11 |
+| 04 | 9.8 | 113 | 11 |
+
+```sh
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/wall_check.py --seconds 60
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/reconnect_check.py
+```
+
+</details>
 
 [이벤트 검토실](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS 연구](research/review.ko.md)
 

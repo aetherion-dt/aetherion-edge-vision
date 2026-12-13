@@ -4,7 +4,42 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-[Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
+[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
+
+## [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
+
+Play four public clips on one clock. The recordings are unrelated and use precomputed outputs. Select a candidate to seek all clips, focus one view or hide overlays.
+
+![Four-channel monitor](docs/images/wall.png)
+
+[Local · 127.0.0.1](http://127.0.0.1:8765/wall.html) · [SQLite](http://127.0.0.1:8765/journal.html) · [Test](outputs/wall-60s.json)
+
+For live processing, run these commands from the repository with uv. Replace file paths with camera indices or @ for private stream prompts. Open the local monitor before short files finish. Preview and recording are independent and off by default. Enable only for authorized footage. JPEG preview and overlays can differ in time.
+
+```sh
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --preview --record-events fall --retain-hours 24 media/berlin.mp4 media/fire.mp4 media/ppe.mp4 media/fall.mp4
+```
+
+The example records fall candidates only. Other labels include zone, horizontal, fire, NO-Hardhat, car, truck, bus and motorcycle. Object labels require --models. In the journal select a recorded event, open the sequence and scrub. A maximum of 32 sampled JPEGs covers up to 2 seconds before and 3 seconds after onset. Gaps, early termination or rapid triggers may shorten coverage. No audio. Files are unencrypted under work/evidence. Expiry defaults to 24 hours (1–168), checked on read and cleaned every 30 seconds while running. Expired files on a stopped server remain until restart. Previously saved frames remain readable until expiry even if recording is later disabled. Review notes have separate retention. Avoid sharing the work folder.
+
+<details>
+<summary>720p · 4 × 10 FPS · RTMPose-s · 60 s</summary>
+
+60-second local test on macOS arm64 using four loopback MJPEG streams upscaled from the demo to 720p at 10 FPS. Pose only, preview and recording disabled. Processing p95 samples frame receipt to state update every 0.5 s. It excludes camera transport and browser display. A separate two-stream test deliberately dropped one stream ten times. All ten resumed in 3.043–3.158 s while the other was active at each recovery. Hardware camera and 24-hour validation remain open. Stop the server before either test.
+
+| CH | FPS | p95 (ms) | Dropped |
+|---|---:|---:|---:|
+| 01 | 9.8 | 138 | 12 |
+| 02 | 9.6 | 154 | 24 |
+| 03 | 9.8 | 124 | 11 |
+| 04 | 9.8 | 113 | 11 |
+
+```sh
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/wall_check.py --seconds 60
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/reconnect_check.py
+```
+
+</details>
 
 [Evidence review](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS study](research/review.md)
 

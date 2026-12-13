@@ -1,0 +1,42 @@
+{
+  "seconds": 60,
+  "mode": "pose-only",
+  "channels": {
+    "1": {
+      "samples": 120,
+      "stale": 0,
+      "fps": 9.8,
+      "inputFps": 10.0,
+      "retries": 0,
+      "dropped": 12,
+      "sampled_processing_p95_ms": 138
+    },
+    "2": {
+      "samples": 120,
+      "stale": 0,
+      "fps": 9.6,
+      "inputFps": 10.0,
+      "retries": 0,
+      "dropped": 24,
+      "sampled_processing_p95_ms": 154
+    },
+    "3": {
+      "samples": 120,
+      "stale": 0,
+      "fps": 9.8,
+      "inputFps": 10.0,
+      "retries": 0,
+      "dropped": 11,
+      "sampled_processing_p95_ms": 124
+    },
+    "4": {
+      "samples": 120,
+      "stale": 0,
+      "fps": 9.8,
+      "inputFps": 10.0,
+      "retries": 0,
+      "dropped": 11,
+      "sampled_processing_p95_ms": 113
+    }
+  }
+}

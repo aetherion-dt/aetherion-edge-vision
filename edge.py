@@ -1,5 +1,6 @@
-"""Local multi-source pose service. Raw frames never leave the capture worker."""
+"""Local multi-source pose service. Recording and preview require independent opt-ins."""
 import argparse
+from capture_tools import Archive, Latest, Window
 from uuid import uuid4
 from urllib.parse import parse_qs, urlsplit
 from journal import Journal, digest
@@ -23,30 +24,75 @@ channels = {}
 events = deque(maxlen=200)
 
 
+previews = {}
+
+
+def jpeg(image):
+    h, w = image.shape[:2]
+    scale = min(1, 640/max(h,w))
+    small = cv2.resize(image, (max(1,round(w*scale)),max(1,round(h*scale))))
+    ok, data = cv2.imencode(".jpg", small, [cv2.IMWRITE_JPEG_QUALITY, 76])
+    if not ok:
+        raise ValueError("JPEG encoding failed")
+    return data.tobytes()
+
+
+def cleanup():
+    while True:
+        try:
+            archive.sweep()
+        except OSError:
+            print("Evidence cleanup failed", flush=True)
+        time.sleep(30)
+
+
 def capture(index, source, detector, models):
     live = source.isdecimal() or source.startswith(("rtsp://", "https://", "http://"))
-    key = uuid4().hex if live else digest(source)
+    try:
+        key = None if live else digest(source)
+    except OSError:
+        with lock:
+            channels[index].update(status="error")
+        return
     origin = time.monotonic()
+    retries = 0
     while True:
-        video = cv2.VideoCapture(int(source) if source.isdecimal() else source)
+        if live and not source.isdecimal():
+            video = cv2.VideoCapture(source, cv2.CAP_FFMPEG, [
+                cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 6000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 6000])
+        else:
+            video = cv2.VideoCapture(int(source) if source.isdecimal() else source)
+        input_fps = video.get(cv2.CAP_PROP_FPS)
+        if not np.isfinite(input_fps) or input_fps < 1:
+            input_fps = 25
+        feed = Latest(video) if live and video.isOpened() else None
+        window = Window(archive, args.retain_hours*3600) if args.record_events else None
+        last_preview = -1
+        session_key = uuid4().hex if live else key
         previous = set()
         active = {}
         last = 0
         started = time.monotonic()
         frames = 0
         history = deque()
-        while video.isOpened():
-            ok, image = video.read()
-            if not ok:
-                break
-            received = time.time()
+        while feed is not None or video.isOpened():
+            if feed:
+                packet = feed.get()
+                if packet is None:
+                    break
+                image, received, arrival = packet
+            else:
+                ok, image = video.read()
+                if not ok:
+                    break
+                received, arrival = time.time(), time.monotonic()
             points, scores = detector(image)
             h, w = image.shape[:2]
             poses = []
             flags = set()
             boxes = [box for model in models for box in model(image)]
             flags.update(box[0] for box in boxes)
-            stamp = time.monotonic()-origin if live else frames / max(video.get(cv2.CAP_PROP_FPS), 1)
+            stamp = arrival-origin if live else frames / input_fps
             if len(points) != 1 or min(scores[0][[5,6,11,12]]) < .35:
                 history.clear()
             for body, confidence in zip(points, scores):
@@ -82,28 +128,54 @@ def capture(index, source, detector, models):
             for label in previous - flags:
                 journal.finish(active.pop(label), last)
             for label in sorted(flags - previous):
-                active[label] = journal.begin(key, "stream" if live else "file", index, label,
+                active[label] = journal.begin(session_key, "stream" if live else "file", index, label,
                     frames, stamp, received, model_ids.get(label, pose_id),
                     reason if label == "abstain" else "")
             if int(last) != int(stamp):
                 for uid in active.values():
                     journal.finish(uid, stamp)
+            encoded = None
+            if args.preview and stamp-last_preview >= .099:
+                encoded = jpeg(image)
+                with lock:
+                    previews[index] = encoded
+                last_preview = stamp
+            if window:
+                starts = [active[k] for k in flags - previous if k in args.record_events]
+                try:
+                    window.push(stamp, lambda: encoded or jpeg(image), starts)
+                except OSError:
+                    window = None
+                    print("Event recording failed on channel", index, flush=True)
             last = stamp
             frames += 1
             with lock:
                 for label in sorted(flags - previous):
                     events.appendleft(dict(channel=index, time=time.time(), label=label))
                 channels[index] = dict(status="running", poses=poses, boxes=boxes, flags=sorted(flags),
-                                       fps=round(frames/max(.001,time.monotonic()-started),1))
+                                       fps=round(frames/max(.001,time.monotonic()-started),1),
+                                       inputFps=round(feed.count/max(.001,time.monotonic()-started),1) if feed else round(input_fps,1),
+                                       dropped=feed.dropped if feed else 0, retries=retries,
+                                       ageMs=round(1000*(time.monotonic()-arrival)), updated=time.time(),
+                                       recording=bool(window), width=w, height=h)
             previous = flags
             if not live:
-                target = frames / max(video.get(cv2.CAP_PROP_FPS), 1)
+                target = frames / input_fps
                 time.sleep(max(0, target - (time.monotonic()-started)))
-        video.release()
+        if feed is None:
+            video.release()
+        if window:
+            try:
+                window.close()
+            except OSError:
+                print("Event recording failed on channel", index, flush=True)
         for uid in active.values():
             journal.finish(uid, last)
         with lock:
-            channels[index] = dict(status="reconnecting" if live else "ended", poses=[], flags=[])
+            previews.pop(index, None)
+            retries += int(live)
+            channels[index].update(status="reconnecting" if live else ("ended" if frames else "error"),
+                                   poses=[], boxes=[], flags=[], retries=retries)
         if not live:
             return
         time.sleep(3)
@@ -143,6 +215,24 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             data = (ROOT / "live.html").read_bytes()
             mime = "text/html; charset=utf-8"
+        elif self.path == "/fall-series.js":
+            return self.reply((ROOT / "fall-series.js").read_bytes(), "text/javascript")
+        elif self.path == "/wall.html":
+            return self.reply((ROOT / "wall.html").read_bytes().replace(b'<html lang="ko"', b'<html data-edge lang="ko"'), "text/html; charset=utf-8")
+        elif self.path.startswith(("/preview/", "/evidence/")):
+            if self.headers.get("Sec-Fetch-Site") != "same-origin":
+                return self.send_error(403)
+            token = urlsplit(self.path).path.split("/")[-1]
+            if self.path.startswith("/preview/"):
+                with lock:
+                    data = previews.get(int(token)) if token in ("1","2","3","4") else None
+                mime = "image/jpeg"
+            else:
+                data = archive.read(token)
+                mime = "application/json"
+            if not data:
+                return self.send_error(404)
+            return self.reply(data, mime)
         elif self.path == "/journal.html":
             return self.reply((ROOT / "journal.html").read_bytes(), "text/html; charset=utf-8")
         elif urlsplit(self.path).path == "/api/events":
@@ -150,12 +240,14 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 offset = max(0, int(query.get("offset",0)))
                 result = journal.search(query, offset=offset)
+                for event in result["events"]:
+                    event["evidence"] = bool(archive.read(event["id"], True))
             except (ValueError, OverflowError):
                 return self.send_error(400)
             return self.reply(json.dumps(result).encode())
         elif self.path == "/api/state":
             with lock:
-                data = json.dumps(dict(channels=channels, events=list(events))).encode()
+                data = json.dumps(dict(channels=channels, events=list(events), preview=args.preview, recording=args.record_events, now=time.time())).encode()
             mime = "application/json"
         else:
             return self.send_error(404)
@@ -169,12 +261,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, help="Directory with ppe.onnx, fire.onnx and vehicle.onnx")
     parser.add_argument("sources", nargs="+", help="USB index, video path or @ for hidden stream URL")
+    parser.add_argument("--preview", action="store_true", help="Send local JPEG previews to the loopback dashboard")
+    parser.add_argument("--record-events", type=lambda s:s.split(","), default=[],
+                        help="Comma-separated labels to save short JPEG sequences, e.g. fall,fire")
+    parser.add_argument("--retain-hours", type=int, choices=range(1,169), metavar="1-168", default=24)
     args = parser.parse_args()
+    if set(args.record_events)-{"fall","fire","zone","horizontal","NO-Hardhat","car","truck","bus","motorcycle"}:
+        parser.error("Unsupported event type")
     if len(args.sources) > 4:
         parser.error("Choose up to four inputs")
     from getpass import getpass
     server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
     journal = Journal(ROOT / "work/events.sqlite3")
+    archive = Archive(ROOT / "work/evidence")
+    threading.Thread(target=cleanup, daemon=True).start()
     models, model_ids = [], {}
     if args.models:
         for name, classes in [("ppe",[2]), ("fire",[0]), ("vehicle",[2,3,5,7])]:
@@ -182,6 +282,7 @@ if __name__ == "__main__":
                       "vehicle":["car","truck","bus","motorcycle"]}[name]
             model_ids.update(dict.fromkeys(labels, name+":"+digest(args.models / (name+".onnx"))))
             models.append(Detector(args.models / (name+".onnx"), classes, .35))
+    workers = []
     for i, value in enumerate(args.sources, 1):
         source = getpass("Stream URL: ") if value == "@" else value
         channels[i] = dict(status="loading", poses=[], flags=[])
@@ -191,6 +292,8 @@ if __name__ == "__main__":
             digest(cache / filename) if (cache / filename).is_file() else "unverified"
             for filename in ("rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.onnx",
                              "yolox_tiny_8xb8-300e_humanart-6f3252f9.onnx"))
-        threading.Thread(target=capture, args=(i,source,detector,models), daemon=True).start()
+        workers.append(threading.Thread(target=capture, args=(i,source,detector,models), daemon=True))
+    for worker in workers:
+        worker.start()
     print("http://127.0.0.1:8765/", flush=True)
     server.serve_forever()

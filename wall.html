@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Aetherion Edge Vision · Channel wall</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      width: min(95%, 1580px);
+      background: #070e17;
+      color: #edf5ff;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+      padding-bottom: 35px;
+    }
+    header,
+    .row,
+    footer,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 19px 0;
+      border-bottom: 1px solid #233245;
+    }
+    header b {
+      letter-spacing: 1.5px;
+    }
+    em,
+    a {
+      color: #66ebca;
+      font-style: normal;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    nav {
+      gap: 20px;
+    }
+    small,
+    p,
+    footer {
+      font-size: 13px;
+      color: #a9bbd1;
+    }
+    h1 {
+      font-size: 27px;
+      letter-spacing: -1px;
+      margin: 18px 0;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+    button,
+    select {
+      background: #18293d;
+      border: 1px solid #314862;
+      color: #dceeff;
+      padding: 9px 13px;
+      font: inherit;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    button:hover,
+    .active {
+      background: #193e40;
+      border-color: #56dfbd;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 299px;
+      gap: 18px;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    article,
+    aside,
+    #controls {
+      border-radius: 14px;
+      border: 1px solid #263950;
+      background: #101d2d;
+      overflow: hidden;
+    }
+    article {
+      cursor: pointer;
+    }
+    article.selected {
+      border-color: #68e5c1;
+    }
+    article .row {
+      padding: 10px 13px;
+    }
+    .stage {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #020609;
+    }
+    canvas,
+    video,
+    .preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #081421d9;
+      font-size: 12px;
+      color: #b8d1eb;
+    }
+    .hit {
+      background: #663918ed;
+      color: #ffdcab;
+    }
+    aside {
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+    }
+    #feed {
+      overflow: auto;
+      max-height: 640px;
+    }
+    #feed button {
+      text-align: left;
+      width: 100%;
+      margin: 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 10px;
+    }
+    #feed small {
+      display: block;
+      font-size: 12px;
+    }
+    #feed time {
+      color: #6eebc3;
+      font: 13px monospace;
+    }
+    #controls {
+      margin-top: 14px;
+      padding: 14px;
+    }
+    input {
+      accent-color: #58deb7;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    #play {
+      background: #65e8c2;
+      color: #0a1c26;
+      font-weight: bold;
+    }
+    #clock {
+      font: 14px monospace;
+    }
+    footer {
+      padding: 16px 0;
+    }
+    #grid.focus {
+      grid-template-columns: 1fr;
+    }
+    #grid.focus article:not(.selected) {
+      display: none;
+    }
+    #grid.focus .stage {
+      max-height: 69vh;
+      margin: auto;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 1030px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      #feed {
+        max-height: 300px;
+      }
+    }
+    @media (max-width: 650px) {
+      #grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      #clock {
+        width: 100%;
+      }
+      #controls {
+        position: sticky;
+        bottom: 5px;
+        z-index: 2;
+      }
+      nav {
+        gap: 10px;
+      }
+    }
+  </style>
+  <header>
+    <b
+      ><em>◈</em>　AETHERION　<span style="font-weight: 400"
+        >Edge Vision</span
+      ></b
+    >
+    <nav>
+      <a href="./" id="home">영상 분석</a
+      ><a href="review.html" id="review">이벤트 검토 ↗</a>
+    </nav>
+  </header>
+  <div class="row">
+    <h1>멀티채널 관제</h1>
+    <div class="row">
+      <button id="all" class="active">▦ 전체</button
+      ><button id="focus">선택 채널 확대</button
+      ><button id="overlay">분석 표시 켜짐</button>
+    </div>
+  </div>
+  <main>
+    <div>
+      <div id="grid"></div>
+      <div id="controls" class="row">
+        <button id="play" disabled>▶ 동시 재생</button
+        ><input
+          disabled
+          type="range"
+          min="0"
+          max="8"
+          step=".05"
+          value="0"
+          id="seek"
+          aria-label="공통 재생 시간"
+        /><span id="clock">00.00 / 08.00 s</span>
+      </div>
+    </div>
+    <aside>
+      <div class="row">
+        <h2 id="heading">후보 구간</h2>
+        <em id="count"></em>
+      </div>
+      <p id="hint">
+        구간을 누르면 네 영상이 함께 이동합니다. 같은 채널의 감지 사이 간격이
+        0.3초 이하면 한 구간으로 묶습니다.
+      </p>
+      <select aria-label="채널 선택" id="filter">
+        <option value="">모든 채널</option>
+      </select>
+      <div id="feed"></div>
+    </aside>
+  </main>
+  <footer>
+    <span id="status" role="status"
+      >공개 샘플 · 사전 추론 · 서로 다른 시각의 영상 4개를 시작점 기준으로
+      정렬했습니다.</span
+    ><a
+      id="credits"
+      href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
+      >영상과 모델 출처 ↗</a
+    >
+  </footer>
+  <script src="fall-series.js"></script>
+  <script>
+    const local = document.documentElement.hasAttribute("data-edge"),
+      $ = (id) => document.getElementById(id);
+    const cards = new Map(),
+      names = {
+        car: "승용차",
+        bus: "버스",
+        truck: "트럭",
+        motorcycle: "이륜차",
+        fire: "불꽃",
+        "NO-Hardhat": "안전모 미착용",
+        fall: "쓰러짐",
+        zone: "구역 진입",
+        abstain: "포즈 보류",
+        horizontal: "수평 자세",
+      };
+    let raf,
+      selected = 1,
+      overlay = true,
+      entries = [],
+      playing = false,
+      base = 0,
+      start = 0;
+    const labels = ["도로 · 차량", "불꽃", "안전모 미착용", "연출 낙상"];
+    function pick(id) {
+      selected = id;
+      for (const [n, c] of cards) c.el.classList.toggle("selected", n === id);
+    }
+    function focusMode(on) {
+      $("grid").classList.toggle("focus", on);
+      $("all").classList.toggle("active", !on);
+      $("focus").classList.toggle("active", on);
+    }
+    $("focus").onclick = () => focusMode(true);
+    $("all").onclick = () => focusMode(false);
+    $("overlay").onclick = () => {
+      overlay = !overlay;
+      $("overlay").textContent = "분석 표시 " + (overlay ? "켜짐" : "꺼짐");
+      for (const c of cards.values()) {
+        c.canvas.hidden = !overlay;
+        c.badge.hidden = !overlay;
+      }
+    };
+    function card(id, title) {
+      const el = document.createElement("article");
+      el.innerHTML =
+        '<div class="row"><strong></strong><em></em></div><div class="stage">' +
+        (local
+          ? '<img class="preview" hidden alt="">'
+          : '<video muted playsinline preload="auto"></video>') +
+        '<canvas width="960" height="540"></canvas><span class="badge"></span></div><div class="row"><small></small></div>';
+      const get = (s) => el.querySelector(s);
+      get("strong").textContent = "CH 0" + id + "　" + title;
+      const c = {
+        el,
+        canvas: get("canvas"),
+        video: get("video"),
+        img: get("img"),
+        badge: get(".badge"),
+        state: get("em"),
+        meta: get("small"),
+      };
+      el.tabIndex = 0;
+      el.onclick = () => pick(id);
+      el.ondblclick = () => {
+        pick(id);
+        focusMode(!$("grid").classList.contains("focus"));
+      };
+      el.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          pick(id);
+          focusMode(true);
+        }
+      };
+      cards.set(id, c);
+      $("grid").append(el);
+      $("filter").add(new Option("CH 0" + id, id));
+      pick(selected);
+      return c;
+    }
+    function draw(c, boxes, poses, text, hit) {
+      const ctx = c.canvas.getContext("2d"),
+        w = c.canvas.width,
+        h = c.canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = Math.max(2, w / 330);
+      c.badge.textContent = text;
+      c.badge.classList.toggle("hit", hit);
+      for (const [label, score, x, y, r, b] of boxes) {
+        ctx.strokeStyle = ctx.fillStyle = ["fire", "NO-Hardhat"].includes(label)
+          ? "#ffb057"
+          : "#56f9cf";
+        ctx.strokeRect(x * w, y * h, (r - x) * w, (b - y) * h);
+        ctx.font = "bold " + Math.max(14, w / 52) + "px monospace";
+        ctx.fillText(
+          Math.round(score * 100) + "%",
+          x * w,
+          Math.max(20, y * h - 4),
+        );
+      }
+      ctx.strokeStyle = hit ? "#ffb057" : "#56f9cf";
+      for (const p of poses)
+        for (const [a, b] of [
+          [5, 6],
+          [5, 7],
+          [7, 9],
+          [6, 8],
+          [8, 10],
+          [5, 11],
+          [6, 12],
+          [11, 12],
+          [11, 13],
+          [13, 15],
+          [12, 14],
+          [14, 16],
+        ]) {
+          if (!p[a] || !p[b] || Math.min(p[a][2], p[b][2]) < 0.35) continue;
+          ctx.beginPath();
+          ctx.moveTo(p[a][0] * w, p[a][1] * h);
+          ctx.lineTo(p[b][0] * w, p[b][1] * h);
+          ctx.stroke();
+        }
+    }
+    function feed() {
+      const filtered = entries.filter(
+        (e) => !$("filter").value || e.id === Number($("filter").value),
+      );
+      $("count").textContent = filtered.length + "건";
+      $("feed").replaceChildren(
+        ...filtered.map((e) => {
+          const btn = document.createElement("button"),
+            title = document.createElement("span"),
+            meta = document.createElement("small"),
+            time = document.createElement("time");
+          title.textContent = e.title;
+          meta.textContent =
+            "CH 0" +
+            e.id +
+            (local ? "" : " · " + (e.end - e.time).toFixed(2) + "초 구간");
+          time.textContent = local
+            ? new Date(e.time * 1000).toLocaleTimeString("ko-KR", {
+                hour12: false,
+              })
+            : e.time.toFixed(2) + " s";
+          title.append(meta);
+          btn.append(title, time);
+          btn.onclick = () => {
+            pick(e.id);
+            if (!local) seek(e.time);
+          };
+          return btn;
+        }),
+      );
+    }
+    $("filter").onchange = feed;
+    function render(t, force = false) {
+      $("clock").textContent = t.toFixed(2) + " / 8.00 s";
+      $("seek").value = t;
+      for (const c of cards.values()) {
+        const v = c.video;
+        if (!c.rows) continue;
+        const target = Math.min(t, v.duration - 0.025);
+        if (force || Math.abs(v.currentTime - target) > 0.14)
+          v.currentTime = target;
+        const i = Math.min(
+          c.rows.length - 1,
+          Math.floor((force ? target : v.currentTime) * 20 + 0.0001),
+        );
+        const [, boxes, p, valid] = c.rows[Math.max(0, i)];
+        const ended = t >= v.duration;
+        c.state.textContent = ended
+          ? "종료"
+          : playing
+            ? "재생 중"
+            : "일시 정지";
+        const hit = !!boxes.length;
+        draw(
+          c,
+          p ? [] : boxes,
+          p ? [[null, null, null, null, null, ...p]] : [],
+          ended
+            ? "마지막 프레임"
+            : valid === false
+              ? "판정 보류"
+              : hit
+                ? p
+                  ? "쓰러짐 후보"
+                  : "검출 " + boxes.length + "건"
+                : "후보 없음",
+          hit && !ended,
+        );
+      }
+    }
+    function seek(t) {
+      cancelAnimationFrame(raf);
+      playing = false;
+      base = t;
+      for (const c of cards.values()) c.video.pause();
+      $("play").textContent = "▶ 동시 재생";
+      render(t, true);
+    }
+    function tick() {
+      if (!playing) return;
+      const t = base + (performance.now() - start) / 1000;
+      if (t >= 8) {
+        seek(8);
+        return;
+      }
+      render(t);
+      raf = requestAnimationFrame(tick);
+    }
+    async function demo() {
+      await Promise.all(
+        ["berlin", "fire", "ppe", "fall"].map(async (key, i) => {
+          const id = i + 1,
+            c = card(id, labels[i]),
+            v = c.video;
+          c.meta.textContent =
+            [
+              "YOLO11n · COCO",
+              "Fire ONNX",
+              "YOLO11n · PPE",
+              "RTMPose-s · 시간 규칙",
+            ][i] + "　 /　 사전 추론 20 Hz";
+          const [blob, data] = await Promise.all([
+            fetch("media/" + key + ".mp4").then((r) => r.blob()),
+            fetch("media/" + key + ".json").then((r) => r.json()),
+          ]);
+          await new Promise((ok, no) => {
+            v.onloadeddata = ok;
+            v.onerror = no;
+            v.src = URL.createObjectURL(blob);
+          });
+          c.rows = i === 3 ? fallSeries(data) : data;
+          let event;
+          for (const [t, boxes] of c.rows)
+            if (boxes.length) {
+              if (!event || t - event.end > 0.30001) {
+                event = { id, title: labels[i], time: t };
+                entries.push(event);
+              }
+              event.end = t + 0.05;
+            }
+        }),
+      );
+      entries.sort((a, b) => a.time - b.time || a.id - b.id);
+      feed();
+      seek(0);
+      $("play").disabled = $("seek").disabled = false;
+      $("play").onclick = () => {
+        if (playing)
+          return seek(Math.min(8, base + (performance.now() - start) / 1000));
+        if (base >= 8) seek(0);
+        playing = true;
+        start = performance.now();
+        $("play").textContent = "Ⅱ 일시 정지";
+        for (const c of cards.values())
+          if (base < c.video.duration)
+            c.video.play().catch((e) => {
+              if (e.name !== "AbortError")
+                $("status").textContent = "재생을 허용하세요.";
+            });
+        tick();
+      };
+      $("seek").oninput = (e) => seek(Number(e.target.value));
+    }
+    async function poll() {
+      try {
+        const s = await (await fetch("/api/state")).json();
+        $("status").textContent =
+          "로컬 추론 · 미리보기 " +
+          (s.preview ? "켬" : "끔") +
+          " · 사건 녹화 " +
+          (s.recording.join(", ") || "끔") +
+          " · 지연은 프레임 수신 후 처리 시간";
+        for (const [id0, a] of Object.entries(s.channels)) {
+          const id = Number(id0),
+            c = cards.get(id) || card(id, "로컬 입력");
+          const stale = a.status === "running" && s.now - a.updated > 5;
+          c.state.textContent = stale ? "입력 지연" : a.status;
+          c.meta.textContent =
+            "입력 " +
+            (a.inputFps ?? "–") +
+            " / 처리 " +
+            (a.fps ?? "–") +
+            " FPS · " +
+            (a.ageMs ?? "–") +
+            " ms · 건너뜀 " +
+            (a.dropped || 0) +
+            " · 재연결 " +
+            (a.retries || 0);
+          if (a.width) {
+            c.canvas.width = a.width;
+            c.canvas.height = a.height;
+          }
+          c.img.hidden = !s.preview || a.status !== "running" || stale;
+          if (!c.img.hidden && (!c.img.src || c.img.complete))
+            c.img.src = "/preview/" + id + "?t=" + s.now;
+          const flags = a.flags.map((f) => names[f] || f);
+          draw(
+            c,
+            stale ? [] : a.boxes || [],
+            stale ? [] : a.poses,
+            stale ? "입력 지연" : flags.join(" · ") || "—",
+            !stale && a.flags.some((x) => x !== "abstain"),
+          );
+          if (s.recording.length && a.status === "running" && !a.recording)
+            c.state.textContent = "녹화 오류";
+        }
+        entries = s.events.map((e) => ({
+          id: e.channel,
+          title: names[e.label] || e.label,
+          time: e.time,
+        }));
+        feed();
+      } catch {
+        $("status").textContent = "로컬 서버 연결 끊김";
+        for (const c of cards.values()) {
+          c.img.hidden = true;
+          c.state.textContent = "연결 끊김";
+          draw(c, [], [], "—", false);
+        }
+      } finally {
+        setTimeout(poll, 400);
+      }
+    }
+    if (local) {
+      $("controls").hidden = $("credits").hidden = true;
+      $("home").textContent = "기본 화면";
+      $("review").href = "/journal.html";
+      $("review").textContent = "이벤트 기록 ↗";
+      $("heading").textContent = "최근 이벤트";
+      $("hint").textContent =
+        "최근 200건 · 클릭하면 해당 채널을 선택합니다. 원본 미리보기와 분석 표시는 수집 시점에 차이가 있을 수 있습니다.";
+      poll();
+    } else
+      demo().catch(
+        () =>
+          ($("status").textContent =
+            "샘플을 불러올 수 없습니다. 다시 시도하세요."),
+      );
+  </script>
+</html>
