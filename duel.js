@@ -48,6 +48,13 @@ video.onseeked = () => {
     );
   }
 };
+function saveClip() {
+  history.replaceState(
+    null,
+    "",
+    "?clip=" + $("clip").value + "&tile=" + Number(variant() === 2),
+  );
+}
 async function load() {
   stop();
   $("controls").disabled = true;
@@ -56,6 +63,7 @@ async function load() {
   rows = clip.frames;
   $("variant").disabled = clip.task === "ppe";
   if ($("variant").disabled) $("variant").value = 1;
+  saveClip();
   $("live").href = "browser.html?model=" + key(1);
   $("credit").textContent =
     clip.task === "person"
@@ -346,6 +354,7 @@ $("score").oninput = () => {
   if (!video.seeking) render();
 };
 $("variant").onchange = () => {
+  saveClip();
   local = null;
   if (!video.seeking) render();
 };

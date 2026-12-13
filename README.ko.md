@@ -6,6 +6,32 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [5단계 · 현장 다중 추적](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
+
+[역 통로](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [주차장 대조군](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [합성 쓰러짐](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [브라우저 실시간 추적](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)
+
+공통 메뉴에서 홈과 이전 화면으로 이동하고 테마를 바꿀 수 있습니다. 동기 재생은 사전 추론 결과입니다. 실시간 모드는 샘플·웹캠·로컬 파일에서 YOLO26n Pose와 추적을 실행합니다. 임시 번호는 가림 뒤에 바뀔 수 있으며 저장하지 않습니다. 여러 모델을 결합한 안전모 비교는 사전 재생 전용입니다.
+
+![5단계 · 현장 다중 추적](docs/images/field-tracks.png)
+
+© Acabashi · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.ko.md)
+
+A는 YOLO11n Pose에 표시용 겹침 연결과 단일 인원 판정을 적용합니다. B는 YOLO26n Pose에 두 단계 겹침 연결과 개인별 자세 이력, 몸 크기 대비 낙하량과 박스 가로세로 비율을 적용합니다. 수동 선택한 5개 경로에서 1초 간격 18쌍 중 같은 번호를 유지한 구간은 A 14쌍, B 18쌍입니다. 영상 전체의 추적 정확도를 나타내지 않습니다.
+
+연출한 쓰러짐은 모두 2.8초에 처음 표시했습니다. 같은 참가자의 쓰러짐과 물건 줍기를 합친 화면에서는 B만 표시했고, 앉기에서는 A만 오탐했습니다. B는 YOLO11n PPE의 전체 및 중첩 확대 영역과 YOLO26s PPE 전체 화면을 결합하고 상체 위치를 확인합니다. 짧은 변이 20px 미만인 미착용 후보는 보류해 실제 미착용도 놓칠 수 있습니다. 미착용 기준점 일치는 4/11에서 5/11, 착용은 모두 16/16입니다. 규칙 조정에 사용한 영상의 탐색 결과로 독립적인 안전성 검증이 필요합니다.
+
+<details>
+<summary>재현 방법 · Node.js + uv + curl</summary>
+
+```sh
+uv run --python 3.12 --with opencv-python --with onnxruntime==1.32.0 python research/field.py
+node research/check-field.cjs
+```
+
+[ONNX SHA-256](browser-models.json) · [JSON](outputs/field.json) · [IoU](track.js)
+
+</details>
+
 ## [4단계 · 모델 비교 실험실](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
 
 [원거리 보행](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [차량](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [안전모 기준점](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)

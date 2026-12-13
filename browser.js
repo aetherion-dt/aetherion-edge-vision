@@ -1,3 +1,19 @@
+let associate = createTracker();
+for (const [file, title, credit] of [
+  ["works", "공사장 · 다중 작업자", "Acabashi · CC BY-SA 4.0"],
+  ["hall", "역 통로 · 보행자", "Slleong · CC0"],
+  ["parking", "주차장 · 대조군", "Supercircuits · Commons PD"],
+  ["paired", "합성 · 쓰러짐 + 물건 줍기", "Alam et al. · CC BY 4.0"],
+]) {
+  for (const mode of ["fall", ...(file === "works" ? ["ppe"] : [])])
+    samples.push({
+      file,
+      title,
+      credit,
+      mode,
+      note: "무음·축소·발췌 · 임시 번호는 영상 전환 시 초기화됩니다.",
+    });
+}
 samples.push(
   ...["crowd", "crossing"].map((file, i) => ({
     file,
@@ -37,6 +53,7 @@ function stop(clear = true) {
   if (url) URL.revokeObjectURL(url);
   url = null;
   historyFrames = [];
+  associate = createTracker();
   const old = session;
   session = null;
   queue = queue.then(() => old?.release()).catch(console.error);
@@ -90,7 +107,15 @@ async function infer(id, key, t) {
       [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, 640, 640]),
     });
   if (id !== generation) return;
-  const boxes = decode(result[net.outputNames[0]], key, x, y, s);
+  let boxes = decode(
+    result[net.outputNames[0]],
+    key,
+    x,
+    y,
+    s,
+    key === "multi" ? 0.1 : 0.35,
+  );
+  if (key === "multi") boxes = associate(boxes, t, h);
   ctx.drawImage(frame, 0, 0);
   const size = Math.max(12, Math.round(w / 60));
   ctx.lineWidth = size / 7;
@@ -124,7 +149,11 @@ async function infer(id, key, t) {
           ctx.stroke();
         }
       }
-    const label = a.label + " " + Math.round(a.p * 100) + "%",
+    const label =
+        (a.id ? "#" + a.id + " " + a.state : a.label) +
+        " " +
+        Math.round(a.p * 100) +
+        "%",
       width = ctx.measureText(label).width + 8,
       left = Math.max(0, Math.min(w - width, a.x)),
       top = Math.max(size * 1.4, a.y);
@@ -133,11 +162,18 @@ async function infer(id, key, t) {
     ctx.fillText(label, left + 4, top - 4);
   }
   score.textContent =
-    key === "fall"
-      ? posture(boxes, t, h)
-      : boxes.length
-        ? "검출 " + boxes.length + "건 · " + boxes[0].label
-        : "해당 후보 없음";
+    key === "multi"
+      ? "추적 " +
+        boxes.length +
+        " · 쓰러짐 후보 " +
+        boxes.filter((b) => b.state === "fall").length +
+        " · 보류 " +
+        boxes.filter((b) => b.state === "hold").length
+      : key === "fall"
+        ? posture(boxes, t, h)
+        : boxes.length
+          ? "검출 " + boxes.length + "건 · " + boxes[0].label
+          : "해당 후보 없음";
   const ms = performance.now() - start;
   stats.textContent =
     t.toFixed(2) +
@@ -263,9 +299,12 @@ function loadExamples() {
       .filter(
         (s) =>
           s.mode ===
-          ({ newperson: "person", newcar: "vehicle", newppe: "ppe" }[
-            mode.value
-          ] || mode.value),
+          ({
+            multi: "fall",
+            newperson: "person",
+            newcar: "vehicle",
+            newppe: "ppe",
+          }[mode.value] || mode.value),
       )
       .map((s) => new Option(s.title, s.file)),
   );

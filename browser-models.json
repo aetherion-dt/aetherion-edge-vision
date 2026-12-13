@@ -22,5 +22,9 @@
   "newppe": [
     "mpa-17/yolo26s-construction-ppe/resolve/c96a0853f101d74fee5f253b62922b0f38cf86d0/best-fp32.onnx",
     "1bc1afe9aa97b08c64b400b828e917817d32ec0be558a598cddb2036af5e49d5"
+  ],
+  "multi": [
+    "Younicorn/yolo26n-pose-ONNX/resolve/d4b466c1ba3b73dec92d004343a57fa5a915f2b1/onnx/model.onnx",
+    "1ae2d703adde222642da15936666b990ce91505cc57845c66dbcefc2e72f96e9"
   ]
 }

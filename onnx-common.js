@@ -1,4 +1,5 @@
 const names = {
+  multi: { 0: "PERSON" },
   person: { 0: "PERSON" },
   newperson: { 0: "PERSON" },
   newcar: { 2: "CAR", 3: "MOTO", 5: "BUS", 7: "TRUCK" },
@@ -20,7 +21,7 @@ function decode({ data, dims }, key, x, y, s, cutoff = 0.35) {
   for (let i = 0; i < n; i++) {
     const v = (k) => data[k * n + i];
     let k = 4;
-    if (key !== "fall")
+    if (key !== "fall" && key !== "multi")
       for (let j = 5; j < channels; j++) if (v(j) > v(k)) k = j;
     const label = names[key][k - 4];
     if (!label || v(k) < cutoff) continue;
@@ -35,7 +36,7 @@ function decode({ data, dims }, key, x, y, s, cutoff = 0.35) {
       d: Y(v(1) + v(3) / 2),
       area: (v(2) * v(3)) / s / s,
       points:
-        key === "fall"
+        key === "fall" || key === "multi"
           ? Array.from({ length: 17 }, (_, j) => [
               X(v(5 + j * 3)),
               Y(v(6 + j * 3)),

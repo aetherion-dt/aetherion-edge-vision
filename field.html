@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aetherion Edge Vision · 다중 추적</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1360px;
+        margin: auto;
+        padding: 0 18px 30px;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        background: #090f19;
+        color: #eff6ff;
+      }
+      main {
+        max-width: 1280px;
+        margin: auto;
+      }
+      h1 {
+        font-size: clamp(23px, 3vw, 32px);
+        margin: 0 auto 0 0;
+      }
+      a {
+        color: #76dfcf;
+        text-decoration: none;
+      }
+      .line,
+      .cap {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 14px 0;
+      }
+      article,
+      section {
+        min-width: 0;
+        background: #111d2d;
+        border: 1px solid #29394e;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        background: black;
+      }
+      .cap {
+        padding: 10px 14px;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      article b {
+        color: #5ae3c4;
+      }
+      article + article b {
+        color: #adaaff;
+      }
+      button,
+      select {
+        border-radius: 9px;
+        padding: 9px 12px;
+        background: #192b40;
+        color: inherit;
+        font: inherit;
+        border: 1px solid #354860;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: #5ae3c4;
+      }
+      #play {
+        background: #63dfc2;
+        color: #08251e;
+        font-weight: 700;
+      }
+      input {
+        flex: 1;
+        min-width: 100px;
+        accent-color: #5ae3c4;
+      }
+      section {
+        margin: 15px 0;
+        padding: 14px 18px;
+      }
+      p,
+      small {
+        color: #b0c0d6;
+        margin: 7px 0;
+        font-size: 14px;
+      }
+      output {
+        font: 600 15px monospace;
+      }
+      #alerts {
+        display: flex;
+        gap: 3px;
+        margin: 10px 0;
+      }
+      #alerts button {
+        padding: 0;
+        height: 14px;
+        border: 0;
+        flex: 1;
+        border-radius: 3px;
+      }
+      #alerts .hit {
+        background: #fa925e !important;
+      }
+      #alerts .here {
+        outline: 2px solid #48cbb5;
+      }
+      html.day article b {
+        color: #146655;
+      }
+      html.day article + article b {
+        color: #5449aa;
+      }
+      @media (max-width: 750px) {
+        body {
+          padding: 0 10px 20px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .cap {
+          font-size: 12px;
+          padding: 6px 9px;
+        }
+        .line {
+          gap: 7px;
+        }
+        button,
+        select {
+          font-size: 13px;
+          padding: 7px;
+        }
+        h1 {
+          width: 100%;
+        }
+        #seek {
+          order: 5;
+          flex-basis: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="line">
+        <h1>다중 인원 추적</h1>
+        <select id="clip" aria-label="장면">
+          <option value="works">공사장 · 원거리 작업자</option>
+          <option value="hall">역 통로 · 보행자 교차</option>
+          <option value="parking">주차장 · 배경 대조</option>
+          <option value="paired">합성 · 쓰러짐 + 물건 줍기</option>
+          <option value="fall">실험 · 쓰러짐</option>
+          <option value="pickup">실험 · 물건 줍기</option>
+          <option value="ppe">실험 · 앉기</option>
+          <option value="site">공사장 · 미착용</option>
+          <option value="helmet">공사장 · 착용</option>
+        </select>
+        <a href="browser.html?model=multi">실시간 추적 실행 ↗</a>
+      </div>
+      <p id="context"></p>
+      <div class="grid">
+        <article>
+          <div class="cap">
+            <b>A　YOLO11n Pose</b><span>단일 인원 판정</span>
+          </div>
+          <canvas id="old" width="960" height="540"></canvas>
+          <div class="cap" id="ac"></div>
+        </article>
+        <article>
+          <div class="cap">
+            <b>B　YOLO26n Pose</b><span>개인별 시계열 판정</span>
+          </div>
+          <canvas id="fresh" width="960" height="540"></canvas>
+          <div class="cap" id="bc"></div>
+        </article>
+      </div>
+      <div class="line">
+        <button id="play">▶ 재생</button><output id="clock"></output
+        ><input
+          type="range"
+          min="0"
+          value="0"
+          id="seek"
+          aria-label="시점"
+        /><label
+          ><input type="checkbox" id="bones" checked style="min-width: 0" />
+          포즈</label
+        ><label
+          ><input type="checkbox" id="gear" checked style="min-width: 0" />
+          안전모</label
+        ><button id="jump">다음 후보 ›</button>
+      </div>
+      <section>
+        <div class="line">
+          <strong>후보 타임라인</strong><small id="legend"></small>
+        </div>
+        <div id="alerts"></div>
+        <div id="summary"></div>
+        <p id="note"></p>
+<details><summary>파일럿 결과와 비교 조건</summary><p>공사장·역 통로에서 수동 선택한 5개 경로의 1초 간격 연결 18쌍 중 같은 번호 유지 A 14쌍 / B 18쌍. 앉기에서 쓰러짐 오탐 A 1시점 / B 0시점. 미착용 기준점 A 4/11 / B 5/11, 착용은 모두 16/16입니다.</p><p>A는 YOLO11n Pose와 단순 겹침 연결, B는 YOLO26n Pose와 2단계 연결을 씁니다. A는 YOLO11n PPE, B는 YOLO11n과 YOLO26s PPE 및 확대 영역을 함께 사용합니다. B는 작은 미착용 후보를 보류합니다. 모델과 규칙이 함께 달라졌고 같은 표본에서 규칙을 조정해 일반화 성능은 알 수 없습니다.</p></details>
+      </section>
+      <small
+        >번호는 영상 안에서만 유효하며 가림 뒤에 바뀔 수 있습니다. 보류는 신뢰할
+        수 있는 관절이 부족하거나 A에서 여러 명이 검출된 상태입니다. 안전모
+        박스가 없으면 착용 여부를 알 수 없습니다.</small
+      >
+      <p>
+        <a
+          id="credit"
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
+        ></a
+        >　<a href="outputs/field.json">사전 계산 데이터 ↗</a>
+      </p>
+    </main>
+    <script src="track.js"></script>
+    <script src="field.js"></script>
+    <script src="navigation.js"></script>
+  </body>
+</html>

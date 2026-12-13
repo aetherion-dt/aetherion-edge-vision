@@ -61,3 +61,13 @@ Two excerpts from one source. Muted, resized and transcoded, with previews at 1 
 - Basile Morin · [Shibuya Crossing, Tokyo, Japan (video)](https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_%28video%29.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · crowd 0–12 s, crossing 54.5–58.5 s · MP4, JPG, docs/images/duel.png
 - [YOLO26n ONNX](https://huggingface.co/Younicorn/yolo26n-ONNX) · [YOLO26s Construction PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe) · AGPL-3.0 · [SHA-256](../browser-models.json)
 - [COCO val2017](https://cocodataset.org/#termsofuse) · [merve/coco](https://huggingface.co/datasets/merve/coco/tree/9e50abcdc1361852f34841af4939cbcd2d37c92f) · [IDs + SHA-256](../outputs/vehicle-pairs.json)
+
+## Phase 5 · Field tracking
+
+We excerpted, resized and muted the sources. The works adaptation, previews and annotated screenshot are freely available under CC BY-SA 4.0. Keep the original attribution, changes and same license when sharing. No warranty or endorsement. The paired sample is a side-by-side composite of two clips of one participant.
+
+- works · © Acabashi · [Building construction Moira Close Broadwater Farm Haringey 2025 19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · 0–8 s · MP4, JPG, docs/images/field-tracks.png · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- hall · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · 9–17 s · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- parking · Supercircuits · [BLK-HDPTZ12](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · 8–14 s · Wikimedia Commons PD-automated
+- paired · Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · fall + pickup · 0–5.85 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [YOLO26n Pose ONNX](https://huggingface.co/Younicorn/yolo26n-pose-ONNX/tree/d4b466c1ba3b73dec92d004343a57fa5a915f2b1) · AGPL-3.0 · [SHA-256](../browser-models.json)

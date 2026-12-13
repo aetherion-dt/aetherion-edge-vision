@@ -6,6 +6,32 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [第5段階 · 複数人の追跡](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
+
+[駅の通路](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [駐車場の対照映像](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [合成転倒](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [ブラウザで実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)
+
+共通メニューからホームや前の画面に戻り、テーマを切り替えられます。同期再生は事前推論です。ライブではサンプル・カメラ・端末の動画で YOLO26n Pose と追跡を実行します。一時番号は遮蔽後に変わる場合があり、保存しません。複数モデルによるヘルメット比較は事前再生専用です。
+
+![第5段階 · 複数人の追跡](docs/images/field-tracks.png)
+
+© Acabashi · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.ja.md)
+
+A は YOLO11n Pose に表示用の IoU 対応付けと単独時の転倒判定を適用します。B は YOLO26n Pose に2段階の IoU 対応付け、個別の姿勢履歴、体格に対する落下量と枠の縦横比を使います。手で選んだ5経路の1秒間隔18組で同じ番号を維持したのは A 14組、B 18組でした。映像全体の追跡精度は評価していません。
+
+演出した転倒は両方で2.8秒に初検出。同じ参加者の転倒と物拾いを並べた合成では B のみ検出し、着席時は A のみ誤検出しました。B は YOLO11n PPE の全画面・重複切り出しと YOLO26s PPE の全画面を併用し、上体の位置を確認します。短辺20px未満の未着用候補を保留するため見逃しも起こります。未着用基準点は4/11から5/11、着用は両方16/16でした。調整用の映像であり、独立した安全性検証が必要です。
+
+<details>
+<summary>再現方法 · Node.js + uv + curl</summary>
+
+```sh
+uv run --python 3.12 --with opencv-python --with onnxruntime==1.32.0 python research/field.py
+node research/check-field.cjs
+```
+
+[ONNX SHA-256](browser-models.json) · [JSON](outputs/field.json) · [IoU](track.js)
+
+</details>
+
 ## [第4段階 · モデル比較](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
 
 [遠距離の歩行者](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [車両](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [ヘルメット基準点](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
