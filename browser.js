@@ -5,7 +5,7 @@ for (const [file, title, credit] of [
   ["parking", "주차장 · 대조군", "Supercircuits · Commons PD"],
   ["paired", "합성 · 쓰러짐 + 물건 줍기", "Alam et al. · CC BY 4.0"],
 ]) {
-  for (const mode of ["fall", ...(file === "works" ? ["ppe"] : [])])
+  for (const mode of ["fall", "person", ...(file === "works" ? ["ppe"] : [])])
     samples.push({
       file,
       title,
@@ -23,6 +23,15 @@ samples.push(
     note: "축소·발췌·무음 · media/SOURCES.md · 검출 수는 실제 인원과 다를 수 있습니다.",
   })),
 );
+for (const clip of ["works", "hall", "crowd", "night", "parking", "helmet"]) {
+  const item = samples.find((s) => s.file === clip);
+  if (item)
+    samples.push({
+      ...item,
+      mode: "fire",
+      note: "불꽃이 없는 대조 영상입니다. " + item.note,
+    });
+}
 const el = (id) => document.getElementById(id),
   video = document.querySelector("video"),
   mode = el("mode"),
@@ -53,7 +62,7 @@ function stop(clear = true) {
   if (url) URL.revokeObjectURL(url);
   url = null;
   historyFrames = [];
-  associate = createTracker();
+  associate = createTracker(true, el("motion").checked);
   const old = session;
   session = null;
   queue = queue.then(() => old?.release()).catch(console.error);
@@ -96,7 +105,8 @@ async function infer(id, key, t) {
   f.drawImage(video, 0, 0, w, h);
   b.fillStyle = "#727272";
   b.fillRect(0, 0, 640, 640);
-  b.drawImage(frame, x, y, Math.round(w * s), Math.round(h * s));
+  if (key === "dfine") b.drawImage(frame, 0, 0, 640, 640);
+  else b.drawImage(frame, x, y, Math.round(w * s), Math.round(h * s));
   const rgba = b.getImageData(0, 0, 640, 640).data,
     N = 640 * 640,
     rgb = new Float32Array(3 * N);
@@ -107,14 +117,17 @@ async function infer(id, key, t) {
       [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, 640, 640]),
     });
   if (id !== generation) return;
-  let boxes = decode(
-    result[net.outputNames[0]],
-    key,
-    x,
-    y,
-    s,
-    key === "multi" ? 0.1 : 0.35,
-  );
+  let boxes =
+    key === "dfine"
+      ? decodeDFine(result, w, h)
+      : decode(
+          result[net.outputNames[0]],
+          key,
+          x,
+          y,
+          s,
+          key === "multi" ? 0.1 : 0.35,
+        );
   if (key === "multi") boxes = associate(boxes, t, h);
   ctx.drawImage(frame, 0, 0);
   const size = Math.max(12, Math.round(w / 60));
@@ -289,11 +302,15 @@ function preview() {
   poster.src = "media/" + el("example").value + ".jpg";
 }
 function choose() {
-  const x = samples.find((s) => s.file === el("example").value);
+  const x =
+    samples.find(
+      (s) => s.file === el("example").value && s.mode === mode.value,
+    ) || samples.find((s) => s.file === el("example").value);
   el("context").textContent = x.credit + " · " + x.note;
   preview();
 }
 function loadExamples() {
+  el("motionOption").hidden = mode.value !== "multi";
   el("example").replaceChildren(
     ...samples
       .filter(
@@ -301,6 +318,7 @@ function loadExamples() {
           s.mode ===
           ({
             multi: "fall",
+            dfine: "person",
             newperson: "person",
             newcar: "vehicle",
             newppe: "ppe",
@@ -316,3 +334,39 @@ const requested = new URLSearchParams(location.search).get("model");
 if ([...mode.options].some((o) => o.value === requested))
   mode.value = requested;
 loadExamples();
+
+const exampleId = new URLSearchParams(location.search).get("clip");
+if ([...el("example").options].some((o) => o.value === exampleId)) {
+  el("example").value = exampleId;
+  choose();
+}
+function decodeDFine({ logits, pred_boxes }, w, h) {
+  const rects = pred_boxes.data,
+    boxes = [],
+    scores = logits.data;
+  for (let i = 0; i < logits.dims[1]; i++) {
+    const offset = i * 80,
+      logit = scores[offset],
+      p = 1 / (1 + Math.exp(-logit));
+    if (
+      p < 0.35 ||
+      scores.subarray(offset + 1, offset + 80).some((v) => v > logit)
+    )
+      continue;
+    const [cx, cy, width, height] = rects.subarray(i * 4, i * 4 + 4);
+    const norm = (x) => Math.max(0, Math.min(1, x));
+    boxes.push({
+      x: w * norm(cx - width / 2),
+      y: h * norm(cy - height / 2),
+      r: w * norm(cx + width / 2),
+      d: h * norm(cy + height / 2),
+      label: "PERSON",
+      p,
+    });
+  }
+  return boxes.sort((a, b) => b.p - a.p);
+}
+
+el("motion").onchange = () => {
+  associate = createTracker(true, el("motion").checked);
+};

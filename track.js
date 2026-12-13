@@ -6,7 +6,7 @@ function affinity(a, b) {
     Math.max(0, Math.min(a.d, b.d) - Math.max(a.y, b.y));
   return q / (area(a) + area(b) - q || 1);
 }
-function createTracker(enhanced = true) {
+function createTracker(enhanced = true, motion = false) {
   let tracks = [],
     next = 1,
     last = -1;
@@ -25,7 +25,17 @@ function createTracker(enhanced = true) {
           score = enhanced ? 0.16 : 0.3;
         for (const tr of tracks) {
           if (seen.has(tr)) continue;
-          const q = affinity(tr.box, b);
+          let q = affinity(tr.box, b);
+          if (motion && tr.v && t - tr.t > 0.25) {
+            const dx = tr.v[0] * (t - tr.t),
+              dy = tr.v[1] * (t - tr.t),
+              a = tr.box;
+            const predicted = affinity(
+              { x: a.x + dx, r: a.r + dx, y: a.y + dy, d: a.d + dy },
+              b,
+            );
+            q = Math.max(q, 0.9 * predicted);
+          }
           if (q > score) {
             score = q;
             best = tr;
@@ -38,6 +48,11 @@ function createTracker(enhanced = true) {
         }
         seen.add(best);
         if (t - best.t > 0.55) best.past = [];
+        if (motion && best.box) {
+          const a = best.box,
+            dt = 2 * (t - best.t);
+          best.v = [(b.x + b.r - a.x - a.r) / dt, (b.y + b.d - a.y - a.d) / dt];
+        }
         best.box = b;
         best.t = t;
         best.trail = [...best.trail, [Math.round((b.x + b.r) / 2), b.d]].slice(

@@ -28,61 +28,7 @@ for (const [name, raw] of Object.entries(db)) {
   console.log(name, { falls, heads });
 }
 // Sparse, manually chosen torso samples at 1 Hz. Not a full MOT annotation.
-const paths = [
-  [
-    "hall",
-    1,
-    [
-      [165, 315],
-      [534, 298],
-      [755, 291],
-      [835, 288],
-      [827, 285],
-      [824, 277],
-      [839, 270],
-    ],
-  ],
-  [
-    "hall",
-    3,
-    [
-      [98, 327],
-      [295, 325],
-      [470, 319],
-      [601, 306],
-      [693, 308],
-    ],
-  ],
-  [
-    "works",
-    0,
-    [
-      [782, 323],
-      [780, 325],
-      [780, 323],
-    ],
-  ],
-  [
-    "works",
-    4,
-    [
-      [781, 326],
-      [779, 326],
-      [771, 322],
-      [720, 329],
-    ],
-  ],
-  [
-    "works",
-    4,
-    [
-      [843, 311],
-      [841, 314],
-      [831, 321],
-      [822, 333],
-    ],
-  ],
-];
+const paths = require("./points.cjs");
 for (let i = 0; i < 2; i++) {
   let links = 0,
     total = 0;

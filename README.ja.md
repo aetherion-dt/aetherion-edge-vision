@@ -6,6 +6,59 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [13〜20 · 映像研究ワークスペース](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+[遠距離比較](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [映像ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [端末確認](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+![13〜20 · 映像研究ワークスペース](docs/images/overview.png)
+
+© [Acabashi](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.ja.md)
+
+Python 3 で公開映像のデモを開きます。ブラウザ推論時に重みを別途取得します。カメラやネットワーク映像は自動で起動しません。
+
+```sh
+python3 quickstart.py
+```
+
+| COCO · 100 | 小さい人物の再現率 | 適合率 | F1 | CPU p50 |
+|---|---:|---:|---:|---:|
+| YOLO11n | 27.5% | 88.9% | 64.4% | 14.0 ms |
+| YOLO26n | 26.4% | 90.1% | 63.2% | 15.0 ms |
+| D-FINE Nano | 48.6% | 56.3% | 62.1% | 23.5 ms |
+| YOLO26n + ROI | 34.8% | 88.3% | 67.8% | 29.9 ms |
+
+**13〜14**　以前の COCO val2017 評価200枚を除外し、ID 降順で選択しました。集団注釈を除き2人以上かつ1,024px²未満の人物枠がある80枚と人物のいない20枚です。小さい枠は実距離の代理指標です。505枠のうち小さい枠は276個。スコア0.35以上、IoU 0.50以上で一対一対応。D-FINE は640正方形への変換と最大クラス、YOLO はレターボックスと NMS を使い、スコア分布と後処理が異なります。75枚では小さい候補が集中する幅・高さ半分の領域を再解析しました。この標本では F1 が向上し、処理時間は約2倍でした。
+
+![遠距離比較](docs/images/range.png)
+
+Slleong · [CC0](media/SOURCES.ja.md)
+
+**15〜16**　手動の5経路で終点直前の2観測を除くと番号維持は16/18組、任意の速度予測では18/18組でした。HOTA・IDF1 は未評価です。時間フィルターで未着用の一致は5/11から4/11に減少。5 Hz で群衆の炎候補は57時点から23時点に減りましたが、小さい炎の映像でも36時点から6時点に減りました。実際の事案件数ではありません。ライブの既定値は維持し、転倒には従来の検証結果を使います。
+
+**17〜20**　ライブラリは1秒ごとに SigLIP で事前計算した8問の上位場面を表示します。任意の英語検索はローカル実行です。空間表示は映像座標の傾斜表示で、実距離の校正はありません。別の CPU 交互試験で D-FINE INT8 は FP32 より小さくても低速でした。4.81 対 15.43 MB、中央値31.2 対 23.0 ms。試験ブラウザは ConvInteger 非対応のためウェブは FP32 のみです。別現場・長時間運転・別端末の検証が残る研究プレビューです。
+
+<details>
+<summary>再現方法 · Python 3.12 / uv / Node.js / curl</summary>
+
+```sh
+uv venv work/arena --python 3.12
+uv pip install --python work/arena/bin/python -r research/lab-requirements.txt
+work/arena/bin/python research/distant.py
+work/arena/bin/python research/range_eval.py
+work/arena/bin/python research/edge_precision.py
+work/arena/bin/python research/signal_eval.py
+node research/monitor.cjs
+work/arena/bin/python research/search.py --install
+work/arena/bin/python research/moments.py
+work/arena/bin/python research/moments.py --query "people walking at a train station"
+python3 -m unittest test_range
+python3 research/package_demo.py
+```
+
+[COCO](outputs/range.json) · [FP32 / INT8](outputs/precision.json) · [SigLIP](outputs/moments.json) · [JSON](outputs/monitor.json)
+
+</details>
+
 ## [第6〜12段階 · 検証ラボ](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
 
 [映像検索](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [復旧試験](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](outputs/locked.json) · [SigLIP](outputs/retrieval.json) · [SmolVLM](outputs/captions.json)

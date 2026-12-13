@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aetherion Edge Vision · 영상 분석</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><b>◈</b> AETHERION <span>Edge Vision</span></a>
+      <nav>
+        <a class="here" href="./">영상 분석</a
+        ><a class="here" href="compare.html">모델 비교</a><a style="color:#66ebc5" href="operations.html">운영 센터</a> <a href="wall.html">4채널 관제</a><a class="here" href="browser.html">실시간 AI</a><a href="review.html">이벤트 검토</a><a href="simulation.html">물류 시뮬레이션</a
+        ><a href="pose.html">포즈 연구</a
+        ><a href="https://github.com/aetherion-dt/aetherion-edge-vision"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <h1>공개 영상 분석</h1>
+        <span>●　사전 추론 데이터</span>
+      </div>
+      <div class="layout">
+        <section>
+          <div class="stage">
+            <video
+              id="video"
+              muted
+              playsinline
+              loop
+              preload="auto"
+              poster="media/burn.jpg"
+            ></video
+            ><canvas id="layer" width="960" height="540"></canvas>
+            <div id="badge"></div>
+          </div>
+          <div class="controls">
+            <button id="play">재생</button><output id="time">0.00 s</output
+            ><input
+              id="seek"
+              type="range"
+              min="0"
+              max="1"
+              step=".01"
+              value="0"
+              aria-label="영상 탐색"
+            /><select id="speed" aria-label="속도">
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="row">
+            <strong>감지 타임라인</strong><small id="summary"></small>
+          </div>
+          <div id="strip"></div>
+          <div class="row">
+            <small>색상 구간을 눌러 해당 시점으로 이동</small
+            ><button id="jump">첫 감지 보기</button>
+          </div>
+        </section>
+        <aside>
+          <div class="row">
+            <strong>영상 선택</strong><small>10 CLIPS</small>
+          </div>
+          <select id="group" aria-label="영상 종류"><option value="">전체 영상 10개</option><option value="ppe">건설 · 안전모</option><option value="fire">불꽃 · 훈련</option><option value="vehicle">도로 · 차량</option><option value="fall">낙상 · 일상 동작</option></select><div id="choices"></div>
+          <article>
+            <small id="model"></small>
+            <h2 id="result">로딩 중</h2>
+            <p id="note"></p>
+            <label
+              ><input type="checkbox" id="overlay" checked /> 분석 표시</label
+            >
+            <div id="limit">
+              <label for="threshold">최소 모델 점수</label>
+              <output id="score">35%</output
+              ><input
+                type="range"
+                id="threshold"
+                min="35"
+                max="95"
+                value="35"
+              />
+            </div>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        <span id="source"></span
+        ><a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
+          >원본 · 모델 · 라이선스 ↗</a
+        >
+      </footer>
+    </main>
+    <script src="fall-series.js"></script><script src="samples.js"></script><script src="viewer.js"></script>
+  <script src="navigation.js"></script>
+</body>
+</html>

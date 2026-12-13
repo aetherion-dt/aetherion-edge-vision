@@ -1,68 +1,112 @@
 (() => {
   if (document.documentElement.hasAttribute("data-edge")) return;
-  const pages = {
-    "index.html": "영상 홈",
-    "field.html": "다중 추적",
-    "lab.html": "검증실",
-    "compare.html": "모델 비교",
-    "browser.html": "실시간 AI",
-    "wall.html": "4채널 관제",
-    "operations.html": "운영 센터",
-    "review.html": "이벤트 검토",
-    "pose.html": "포즈 연구",
-    "simulation.html": "시뮬레이션",
-  };
-  const current = location.pathname.split("/").pop() || "index.html",
+  const brand = "Aetherion",
+    repo = "aetherion-dt/aetherion-edge-vision";
+  const pages = [
+    [
+      "WORKSPACE",
+      [
+        "index",
+        "개요",
+        "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+      ],
+      [
+        "wall",
+        "4채널 관제",
+        "M3 4h18v13H3z M8 21h8 M12 17v4 M3 10h18 M12 4v13",
+      ],
+      ["browser", "실시간 AI", "M3 6h12v12H3z M15 10l6-4v12l-6-4z"],
+      ["operations", "운영 센터", "M3 12h4l3-8 4 16 3-8h4"],
+      ["review", "이벤트 검토", "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7"],
+    ],
+    [
+      "RESEARCH",
+      [
+        "range",
+        "원거리 비교",
+        "M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M8 8h8v8H8z",
+      ],
+      ["field", "다중 추적", "M4 17l4-6 5 3 6-9 M16 5h3v3 M4 20h16"],
+      ["compare", "모델 비교", "M3 5h18v14H3z M12 2v20 M6 9h3 M15 14h3"],
+      ["lab", "연구 검증실", "M9 3h6 M10 3v7L4 20h16L14 10V3 M8 14h8"],
+      [
+        "pose",
+        "포즈 연구",
+        "M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M12 7v7 M5 9l7 2 7-2 M7 21l5-7 5 7",
+      ],
+    ],
+    [
+      "LIBRARY",
+      ["catalog", "데이터셋", "M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"],
+      ["replay", "영상 리플레이", "M3 4h18v16H3z M10 9l5 3-5 3z"],
+      [
+        "simulation",
+        "공간 시뮬레이션",
+        "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
+      ],
+      [
+        "devices",
+        "장치 · 설치",
+        "M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3",
+      ],
+    ],
+  ];
+  const current = location.pathname.split("/").pop().split(".")[0] || "index",
     dir = new URL("./", location.href).href;
-  const area = document.createElement("div");
-  area.id = "demo-menu";
-  const root = area.attachShadow({ mode: "open" });
-  const brand = "Aetherion";
-  const repo = "aetherion-dt/aetherion-edge-vision";
+  const all = pages.flatMap((g) => g.slice(1)),
+    name = all.find((a) => a[0] === current)?.[1];
   const original = document.querySelector(
-    current === "compare.html" ? "body>nav" : "body>header",
+    current === "compare" ? "body>nav" : "body>header",
   );
   if (original) original.style.display = "none";
   const ref = document.referrer && new URL(document.referrer);
-  const previous =
+  const back =
     ref &&
     new URL("./", ref).href === dir &&
-    (ref.pathname.split("/").pop() || "index.html");
-  const canReturn = Object.hasOwn(pages, previous) && previous !== current;
+    ref.pathname !== location.pathname;
+  const area = document.createElement("div");
+  area.id = "demo-menu";
+  const root = area.attachShadow({ mode: "open" });
+  const icon = (d) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
   root.innerHTML = `<style>
-:host{display:block;margin:0 auto 16px;max-width:1440px;--base:#101a29;--ink:#e7effb;--edge:#2b3b52;--dim:#adc0d9;--pop:#65e7c5;--chip:#163e3b}
-:host([light]){--base:#fff;--ink:#1b2940;--dim:#415571;--edge:#d1dbea;--pop:#006b59;--chip:#d7f6ef}
-nav{background:var(--base);color:var(--ink);padding:12px 16px 9px;border:1px solid var(--edge);border-radius:14px;font:14px/1.4 system-ui,sans-serif}
-div,section{display:flex;align-items:center;gap:6px}section{margin-top:9px;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:8px}
-a,button{background:none;font:inherit;border:0;border-radius:7px;text-decoration:none;cursor:pointer;color:var(--dim);padding:7px 10px;white-space:nowrap}
-b{font-size:16px;color:var(--ink)}i{font-style:normal;color:var(--pop);font-size:19px}div a:first-child{margin-right:auto;padding-left:0}
-[aria-current],a:hover,button:hover{background:var(--chip);color:var(--pop)}button{border:1px solid var(--edge)}
-#more{display:none}
-@media(max-width:820px){nav{padding:8px}a,button{font-size:13px;padding:7px}#more{display:block}section:not(.open) a:not([aria-current]):not(:first-child){display:none}div a.external{display:none}b{font-size:14px}section{margin-top:4px} #more{margin-left:auto}}
-</style><nav aria-label="데모 이동"><div><a href="./"><i>◈</i> <b>${brand}</b></a><a class="external" href="https://github.com/${repo}">GitHub ↗</a><button id="back">← ${canReturn ? "이전" : "홈"}</button><button id="theme"></button></div><section>${Object.entries(
-    pages,
-  )
-    .map(
-      ([file, label]) =>
-        `<a href="${file === "index.html" ? "./" : file}" ${file === current ? 'aria-current="page"' : ""}>${label}</a>`,
-    )
-    .join(
-      "",
-    )}<button aria-expanded="false" id="more">전체 메뉴 ☰</button></section></nav>`;
+ :host{--bg:#0d1521;--fg:#e6edf8;--muted:#a0aec2;--line:#223043;--brand:#66e3c5;--hover:#152538;--sel:#153833;display:block;font:14px/1.4 system-ui,sans-serif;color:var(--fg);text-align:left}
+ :host([light]){--bg:#fff;--fg:#172941;--muted:#51617a;--line:#d6deea;--brand:#046d5d;--hover:#edf2f8;--sel:#d8f5eb}
+ *{box-sizing:border-box}svg{width:18px;height:18px;flex:none}a,button{font:inherit;cursor:pointer;color:var(--muted);text-decoration:none;display:flex;gap:11px;align-items:center;padding:8px 12px;border:0;background:none;border-radius:8px;white-space:nowrap}
+ button:hover,a:hover{background:var(--hover);color:var(--fg)}[aria-current]{color:var(--brand);background:var(--sel);font-weight:650}
+ nav{position:fixed;z-index:1001;inset:0 auto 0 0;background:var(--bg);width:216px;border-right:1px solid var(--line);padding:16px 13px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+ h3{font-size:10px;margin:18px 12px 6px;letter-spacing:1.6px;color:var(--muted)}.brand{font-size:17px;font-weight:700;color:var(--fg);letter-spacing:-.4px;margin-bottom:3px}.brand svg{width:26px;height:26px;color:var(--brand)}
+ .brand small{display:block;font:10px/1.4 system-ui;letter-spacing:2px;color:var(--muted)}
+ .top{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:58px;padding:5px 0;margin-bottom:20px}.top b{margin-right:auto}.top button{border:1px solid var(--line);padding:7px 10px}.top span{font-size:12px;color:var(--muted)}
+ .git{margin-top:auto;padding-top:18px;font-size:13px}#more,#veil{display:none}
+ @media(max-width:1100px){nav{display:none}:host([open]) nav{display:flex}:host([open]) #veil{display:block;background:#050c18a6;position:fixed;inset:0;z-index:1000;border-radius:0}#more{display:flex}.top{margin-bottom:12px;gap:6px}.top b{font-size:13px}.top span{display:none}.top button{font-size:13px;padding:7px}}
+ </style><div class="top"><button id="more" aria-label="전체 메뉴" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button><button id="back">${back ? "← 이전" : "⌂ 홈"}</button><span>Edge Vision　/</span><b>${name}</b><button id="theme"></button></div><button id="veil" aria-label="메뉴 닫기"></button>
+ <nav aria-label="데모 이동"><a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
+ ${pages.map(([group, ...items]) => "<h3>" + group + "</h3>" + items.map(([file, title, d]) => `<a href="${file === "index" ? "./" : file + ".html"}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}${title}</a>`).join("")).join("")}
+ <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a></nav>`;
   document.body.prepend(area);
   const get = (id) => root.getElementById(id);
-  get("more").onclick = () =>
-    get("more").setAttribute(
-      "aria-expanded",
-      root.querySelector("section").classList.toggle("open"),
-    );
+  function menu(open) {
+    area.toggleAttribute("open", open);
+    get("more").setAttribute("aria-expanded", open);
+    if (open) root.querySelector("[aria-current]")?.focus();
+    else get("more").focus();
+  }
+  get("more").onclick = () => menu(true);
+  get("veil").onclick = () => menu(false);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && area.hasAttribute("open")) menu(false);
+  });
   get("back").onclick = () => {
-    if (canReturn && history.length > 1) history.back();
-    else location.assign(canReturn ? ref.href : "./");
+    if (back && history.length > 1) history.back();
+    else location.assign("./");
   };
   const style = document.createElement("style");
   style.textContent = `
-body{min-width:0}#demo-menu{margin-top:12px;width:96%}
+body{min-width:0}#demo-menu{width:96%;margin:0 auto}
+@media(min-width:1101px){html{padding-left:216px;box-sizing:border-box}body{max-width:100%;box-sizing:border-box}}
+@media(min-width:1101px) and (max-width:1240px){main,.layout,.lab{min-width:0}main{max-width:100%}}
+
 html.day{background:#edf3fa;color-scheme:light}
 html.day body{background:#edf3fa!important;color:#152840!important}
 html.day :is(main,article,section,aside,fieldset,footer,.panel,.card,.top,.toolbar,.row,.line,.grid,.controls,.wrap,.head,.box,.summary,.metric,.tile,.tabs,.rail,.bar,.stats,.sidebar){color:#172a43;background-color:transparent}

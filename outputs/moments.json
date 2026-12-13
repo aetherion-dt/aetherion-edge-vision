@@ -1,0 +1,242 @@
+[
+  {
+    "query": "construction workers wearing helmets",
+    "peaks": [
+      {
+        "clip": "helmet",
+        "t": 0.0,
+        "score": -3.781
+      },
+      {
+        "clip": "works",
+        "t": 7.0,
+        "score": -3.878
+      },
+      {
+        "clip": "site",
+        "t": 4.0,
+        "score": -6.436
+      },
+      {
+        "clip": "hall",
+        "t": 4.0,
+        "score": -7.145
+      },
+      {
+        "clip": "paired",
+        "t": 0.0,
+        "score": -10.29
+      }
+    ]
+  },
+  {
+    "query": "an outdoor parking lot with parked cars",
+    "peaks": [
+      {
+        "clip": "parking",
+        "t": 4.0,
+        "score": -1.281
+      },
+      {
+        "clip": "junction",
+        "t": 0.0,
+        "score": -10.418
+      },
+      {
+        "clip": "crossing",
+        "t": 3.0,
+        "score": -11.313
+      },
+      {
+        "clip": "crowd",
+        "t": 1.0,
+        "score": -11.317
+      },
+      {
+        "clip": "berlin",
+        "t": 5.0,
+        "score": -11.522
+      }
+    ]
+  },
+  {
+    "query": "pedestrians walking inside a train station",
+    "peaks": [
+      {
+        "clip": "hall",
+        "t": 6.0,
+        "score": 2.874
+      },
+      {
+        "clip": "crowd",
+        "t": 7.0,
+        "score": -8.96
+      },
+      {
+        "clip": "paired",
+        "t": 1.0,
+        "score": -9.554
+      },
+      {
+        "clip": "crossing",
+        "t": 3.0,
+        "score": -9.62
+      },
+      {
+        "clip": "berlin",
+        "t": 2.0,
+        "score": -9.64
+      }
+    ]
+  },
+  {
+    "query": "a crowded city crosswalk",
+    "peaks": [
+      {
+        "clip": "crowd",
+        "t": 7.0,
+        "score": 4.346
+      },
+      {
+        "clip": "crossing",
+        "t": 3.0,
+        "score": 3.269
+      },
+      {
+        "clip": "parking",
+        "t": 5.0,
+        "score": -3.84
+      },
+      {
+        "clip": "night",
+        "t": 7.0,
+        "score": -7.523
+      },
+      {
+        "clip": "junction",
+        "t": 4.0,
+        "score": -8.283
+      }
+    ]
+  },
+  {
+    "query": "a street with vehicles at night",
+    "peaks": [
+      {
+        "clip": "night",
+        "t": 5.0,
+        "score": 1.131
+      },
+      {
+        "clip": "berlin",
+        "t": 1.0,
+        "score": -2.334
+      },
+      {
+        "clip": "crossing",
+        "t": 0.0,
+        "score": -5.507
+      },
+      {
+        "clip": "parking",
+        "t": 5.0,
+        "score": -6.379
+      },
+      {
+        "clip": "crowd",
+        "t": 1.0,
+        "score": -7.883
+      }
+    ]
+  },
+  {
+    "query": "a house during a firefighting exercise",
+    "peaks": [
+      {
+        "clip": "burn",
+        "t": 4.0,
+        "score": 2.253
+      },
+      {
+        "clip": "works",
+        "t": 6.0,
+        "score": -7.54
+      },
+      {
+        "clip": "helmet",
+        "t": 0.0,
+        "score": -8.171
+      },
+      {
+        "clip": "fire",
+        "t": 2.0,
+        "score": -8.601
+      },
+      {
+        "clip": "fall",
+        "t": 2.0,
+        "score": -11.709
+      }
+    ]
+  },
+  {
+    "query": "a person in a room with a blue tiled floor",
+    "peaks": [
+      {
+        "clip": "pickup",
+        "t": 1.0,
+        "score": 3.882
+      },
+      {
+        "clip": "paired",
+        "t": 1.0,
+        "score": 3.879
+      },
+      {
+        "clip": "ppe",
+        "t": 3.0,
+        "score": 2.565
+      },
+      {
+        "clip": "fall",
+        "t": 5.0,
+        "score": 2.48
+      },
+      {
+        "clip": "hall",
+        "t": 5.0,
+        "score": -4.368
+      }
+    ]
+  },
+  {
+    "query": "a small open flame",
+    "peaks": [
+      {
+        "clip": "fire",
+        "t": 4.0,
+        "score": -0.278
+      },
+      {
+        "clip": "burn",
+        "t": 6.0,
+        "score": -7.207
+      },
+      {
+        "clip": "night",
+        "t": 0.0,
+        "score": -8.157
+      },
+      {
+        "clip": "paired",
+        "t": 4.0,
+        "score": -8.744
+      },
+      {
+        "clip": "site",
+        "t": 0.0,
+        "score": -8.792
+      }
+    ]
+  }
+]

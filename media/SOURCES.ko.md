@@ -78,3 +78,12 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - [Alam et al. · GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [40 MP4 → SHA-256 + 5 Hz pose classification](../outputs/locked.json)
 - [SigLIP B/16 224](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed) · Apache-2.0 · [16 JPG → 8 × Recall@5](../outputs/retrieval.json)
 - [SmolVLM 256M Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/tree/d039ab0d4b9311b617e8ffec1d06c8464364aeb3) · Apache-2.0 · [16 JPG → 16 captions](../outputs/captions.json)
+
+## 13~20 · 영상 연구 워크스페이스
+
+개요 캡처는 건설 영상 프레임을 축소하고 검출을 표시했습니다. 비교 캡처에는 역 통로 영상이 포함됩니다. 공사장 영상과 파생물을 공유할 때 출처와 동일조건변경허락을 유지하세요. COCO 평가 사진과 모델 가중치는 배포하지 않습니다.
+
+- docs/images/overview.png · © Acabashi · [Moira Close](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- docs/images/range.png · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · CC0
+- [D-FINE Nano ONNX FP32 / INT8](https://huggingface.co/onnx-community/dfine-nano-coco-ONNX/tree/89df95b0e8575ff9879f13351bafe69bbe8e6823) · Apache-2.0 · [SHA-256](../browser-models.json)
+- [COCO val2017](https://cocodataset.org/#termsofuse) · [IDs + SHA-256](../outputs/range.json)

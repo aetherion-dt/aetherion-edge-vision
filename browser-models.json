@@ -26,5 +26,13 @@
   "multi": [
     "Younicorn/yolo26n-pose-ONNX/resolve/d4b466c1ba3b73dec92d004343a57fa5a915f2b1/onnx/model.onnx",
     "1ae2d703adde222642da15936666b990ce91505cc57845c66dbcefc2e72f96e9"
+  ],
+  "dfine": [
+    "onnx-community/dfine-nano-coco-ONNX/resolve/89df95b0e8575ff9879f13351bafe69bbe8e6823/onnx/model.onnx",
+    "f7febe9695cd6f71120abbeb0642d3d6b6c6bcc36f0ba1d79b66d302b5860814"
+  ],
+  "int8": [
+    "onnx-community/dfine-nano-coco-ONNX/resolve/89df95b0e8575ff9879f13351bafe69bbe8e6823/onnx/model_int8.onnx",
+    "ee34d851a43b1300b73b3a5d16c125de0aa8acc1f0ae7035ca0ee7c86885f51c"
   ]
 }

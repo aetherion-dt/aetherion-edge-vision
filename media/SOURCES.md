@@ -77,3 +77,12 @@ We excerpted, resized and muted the sources. The works adaptation, previews and 
 - [Alam et al. · GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [40 MP4 → SHA-256 + 5 Hz pose classification](../outputs/locked.json)
 - [SigLIP B/16 224](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed) · Apache-2.0 · [16 JPG → 8 × Recall@5](../outputs/retrieval.json)
 - [SmolVLM 256M Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/tree/d039ab0d4b9311b617e8ffec1d06c8464364aeb3) · Apache-2.0 · [16 JPG → 16 captions](../outputs/captions.json)
+
+## 13–20 · Research workspace
+
+The overview screenshot contains a resized video frame with detection overlays. The range screenshot shows station footage. Retain attribution and share-alike terms for the construction footage and its adaptations. COCO evaluation photographs and model weights are not distributed.
+
+- docs/images/overview.png · © Acabashi · [Moira Close](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- docs/images/range.png · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · CC0
+- [D-FINE Nano ONNX FP32 / INT8](https://huggingface.co/onnx-community/dfine-nano-coco-ONNX/tree/89df95b0e8575ff9879f13351bafe69bbe8e6823) · Apache-2.0 · [SHA-256](../browser-models.json)
+- [COCO val2017](https://cocodataset.org/#termsofuse) · [IDs + SHA-256](../outputs/range.json)

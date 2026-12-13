@@ -6,6 +6,59 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [13~20 · 영상 연구 워크스페이스](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+[원거리 비교](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [영상 라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [장치 확인](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+![13~20 · 영상 연구 워크스페이스](docs/images/overview.png)
+
+© [Acabashi](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.ko.md)
+
+Python 3로 공개 영상 데모를 엽니다. 브라우저 추론 시 가중치를 별도로 내려받습니다. 카메라나 네트워크 스트림은 자동으로 시작하지 않습니다.
+
+```sh
+python3 quickstart.py
+```
+
+| COCO · 100 | 작은 사람 재현율 | 정밀도 | F1 | CPU p50 |
+|---|---:|---:|---:|---:|
+| YOLO11n | 27.5% | 88.9% | 64.4% | 14.0 ms |
+| YOLO26n | 26.4% | 90.1% | 63.2% | 15.0 ms |
+| D-FINE Nano | 48.6% | 56.3% | 62.1% | 23.5 ms |
+| YOLO26n + ROI | 34.8% | 88.3% | 67.8% | 29.9 ms |
+
+**13~14**　기존 COCO val2017 평가 200장과 겹치지 않게 ID 역순으로 골랐습니다. 군집 주석을 제외하고 사람이 2명 이상이면서 1,024px² 미만인 사람 박스가 있는 80장과 사람이 없는 20장입니다. 작은 박스는 실제 물리적 거리의 대리 지표입니다. 총 505개 중 작은 박스 276개, 점수 0.35 이상, IoU 0.50 이상 일대일 매칭입니다. D-FINE은 640 정사각형 리사이즈와 최고 클래스, YOLO는 레터박스와 NMS를 사용해 점수 분포와 후처리가 다릅니다. 확대 방식은 75장에서 작은 후보가 모인 가로·세로 절반 크기의 영역을 한 번 더 분석했습니다. 이 표본에서 F1이 높아졌고 처리 시간은 약 두 배입니다.
+
+![원거리 비교](docs/images/range.png)
+
+Slleong · [CC0](media/SOURCES.ko.md)
+
+**15~16**　수동 경로 5개에서 종점 직전 관측 두 개를 제거하면 번호 유지가 16/18쌍으로 떨어졌습니다. 선택형 속도 예측은 18/18쌍을 유지했습니다. HOTA·IDF1 평가는 아닙니다. 시간 필터 사용 시 미착용 기준점 일치는 5/11에서 4/11로 줄었습니다. 5 Hz에서 군중의 불꽃 후보 시점은 57개에서 23개로 줄었지만 작은 불꽃 영상에서도 36개에서 6개로 줄었습니다. 실제 사건 수와 다릅니다. 안전모·불꽃 실시간 기본값을 유지하고 쓰러짐은 기존 검증실 평가를 사용합니다.
+
+**17~20**　라이브러리에서 초당 한 장씩 SigLIP으로 미리 계산한 질의 8개의 상위 장면을 엽니다. 자유 영문 질의는 로컬에서 실행합니다. 공간 화면은 영상 좌표를 기울여 보여 주며 실제 거리로 보정하지 않았습니다. 별도의 CPU 교차 시험에서 D-FINE INT8은 FP32보다 작지만 느렸습니다. 크기 4.81 대 15.43 MB, 중앙값 31.2 대 23.0 ms입니다. 테스트 브라우저가 ConvInteger를 지원하지 않아 웹은 FP32만 제공합니다. 독립 현장·장기 운전·별도 하드웨어 검증이 남은 연구 공개판입니다.
+
+<details>
+<summary>재현 방법 · Python 3.12 / uv / Node.js / curl</summary>
+
+```sh
+uv venv work/arena --python 3.12
+uv pip install --python work/arena/bin/python -r research/lab-requirements.txt
+work/arena/bin/python research/distant.py
+work/arena/bin/python research/range_eval.py
+work/arena/bin/python research/edge_precision.py
+work/arena/bin/python research/signal_eval.py
+node research/monitor.cjs
+work/arena/bin/python research/search.py --install
+work/arena/bin/python research/moments.py
+work/arena/bin/python research/moments.py --query "people walking at a train station"
+python3 -m unittest test_range
+python3 research/package_demo.py
+```
+
+[COCO](outputs/range.json) · [FP32 / INT8](outputs/precision.json) · [SigLIP](outputs/moments.json) · [JSON](outputs/monitor.json)
+
+</details>
+
 ## [6~12단계 · 연구 검증실](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
 
 [영상 검색](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [복구 시험](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](outputs/locked.json) · [SigLIP](outputs/retrieval.json) · [SmolVLM](outputs/captions.json)

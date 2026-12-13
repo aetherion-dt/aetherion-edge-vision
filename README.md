@@ -6,6 +6,59 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [13–20 · Research workspace](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+[Distance experiment](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [Video library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [Device checks](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+![13–20 · Research workspace](docs/images/overview.png)
+
+© [Acabashi](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.md)
+
+Run the public replay with Python 3. Browser inference fetches weights separately. No camera or network stream starts automatically.
+
+```sh
+python3 quickstart.py
+```
+
+| COCO · 100 | Small-person recall | Precision | F1 | CPU p50 |
+|---|---:|---:|---:|---:|
+| YOLO11n | 27.5% | 88.9% | 64.4% | 14.0 ms |
+| YOLO26n | 26.4% | 90.1% | 63.2% | 15.0 ms |
+| D-FINE Nano | 48.6% | 56.3% | 62.1% | 23.5 ms |
+| YOLO26n + ROI | 34.8% | 88.3% | 67.8% | 29.9 ms |
+
+**13–14**　A new COCO val2017 slice excludes all 200 previous IDs. In descending ID order take 80 non-crowd images with ≥2 people and at least one person box under 1,024 px², plus 20 without people. These are small image regions, not physical distances. Greedy score ordering at 0.35, IoU ≥0.50, 505 people including 276 small boxes. D-FINE uses 640-square resize and person argmax, YOLO uses letterboxing and NMS. Different score calibration and postprocessing limit comparisons. The zoom pass uses one half-width, half-height crop around clustered small candidates on 75 images. It improved F1 here at roughly twice the processing time.
+
+![Distance experiment](docs/images/range.png)
+
+Slleong · [CC0](media/SOURCES.md)
+
+**15–16**　Removing two observations before each endpoint reduced overlap-only continuity to 16/18 links. Optional local velocity prediction retained 18/18 on these five sparse paths. No HOTA or IDF1 claim. With a temporal overlap gate, bare-head matches fell from 5/11 to 4/11. At 5 Hz the flame filter reduced crowd candidate samples from 57 to 23, but also reduced small-flame samples from 36 to 6. These are candidate counts. No change to live PPE or fire defaults. The earlier fall benchmark remains the reference.
+
+**17–20**　The library shows precomputed SigLIP peaks at 1 Hz for eight prompts. Run custom English queries locally. The spatial view draws normalized image coordinates with an optional tilt. No metric calibration. In a separate alternating CPU test D-FINE INT8 was smaller but slower than FP32 (4.81 vs 15.43 MB, 31.2 vs 23.0 ms median). The tested browser lacked ConvInteger support, so only FP32 runs in the browser. This research preview still needs independent site evaluation, long runs and hardware validation.
+
+<details>
+<summary>Reproduce · Python 3.12 / uv / Node.js / curl</summary>
+
+```sh
+uv venv work/arena --python 3.12
+uv pip install --python work/arena/bin/python -r research/lab-requirements.txt
+work/arena/bin/python research/distant.py
+work/arena/bin/python research/range_eval.py
+work/arena/bin/python research/edge_precision.py
+work/arena/bin/python research/signal_eval.py
+node research/monitor.cjs
+work/arena/bin/python research/search.py --install
+work/arena/bin/python research/moments.py
+work/arena/bin/python research/moments.py --query "people walking at a train station"
+python3 -m unittest test_range
+python3 research/package_demo.py
+```
+
+[COCO](outputs/range.json) · [FP32 / INT8](outputs/precision.json) · [SigLIP](outputs/moments.json) · [JSON](outputs/monitor.json)
+
+</details>
+
 ## [Phases 6–12 · Validation lab](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
 
 [Scene retrieval](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [Recovery](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](outputs/locked.json) · [SigLIP](outputs/retrieval.json) · [SmolVLM](outputs/captions.json)
