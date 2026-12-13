@@ -6,6 +6,54 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Phases 6–12 · Validation lab](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
+
+[Scene retrieval](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [Recovery](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](outputs/locked.json) · [SigLIP](outputs/retrieval.json) · [SmolVLM](outputs/captions.json)
+
+On 24 held-out clips, the time-gap TCN found 9/12 falls but raised 6 false alarms in 12 daily activities. The rule found 6/12 with no false alarms. The live default is unchanged. Compare all four methods by participant, sampling rate and joint masking.
+
+![Phases 6–12 · Validation lab](docs/images/validation.png)
+
+<details>
+<summary>Methods and reproduction</summary>
+
+**06 · Operations**　Filter up to 100 pending alerts by channel alias, type and time. The tab retries failed audio scheduling on refresh and suppresses duplicate IDs. Admins can download the last 50 scoped audit entries. Use one normalized rectangle per input. Keep the service on loopback.
+
+**07–08 · Evaluation**　GMDCSA-24 v2.0, first eight files per class for participant 1 in room 1. First four per class for each of participants 2–4 in rooms 2 and 3, evaluated after freezing. Class labels come from folders. Check participant, room and content hashes. Same data source throughout. No independent dataset, event onset or four-action evaluation. Use this split only as a development reference in future rounds.
+
+YOLO26n Pose, highest score ≥0.25, 5 Hz, no face points. The rule checks posture and hip drop. Frame MLP, causal TCN and TCN with time since valid observation use binary clip labels and mean top-three logits at cutoff zero. Fewer than three valid samples produce abstention. Recall includes abstained positives. Removing the lowest 20% of joints by image height is a coordinate mask. The setting at 2.5 Hz skips alternate observations. These small, mostly single-person clips do not measure crowd tracking.
+
+**09–10 · Search and evidence**　SigLIP ranked 16 previews for eight curated English queries. Mean Recall@5 was 1.00 on this tiny list. The text box filters titles. Image similarity uses the same embeddings. SmolVLM ran locally on one still per clip. A conservative single review flagged unsupported details in 10/16 drafts. Median generation including preprocessing was 2,631 ms, highest sampled process RSS 2,664 MiB. Descriptions are optional and never change alerts. Review again if text changes.
+
+**11–12 · Local shadow test**　Three CPU ONNX exports passed numerical checks at two lengths. Two clean temporary slots on one Mac switched from frame to gap and back, then rejected corruption. No live switch. The 60 s four-input loopback run used pose only. A separate two-input run recovered ten times in ≤3.113 s. The report measures time until first review, including queueing. A new physical device, 24 h soak, seven-day field run, operator time and independent testing remain open.
+
+Review local train.json and pass its printed digest only after accepting the labels. The public report records the original approval hash. Keep weights and private samples in work/. Use the existing edge environment for the final commands, one at a time.
+
+```sh
+uv venv work/six/env --python 3.12
+uv pip install --python work/six/env/bin/python -r research/lab-requirements.txt
+work/six/env/bin/python research/cohort.py
+work/six/env/bin/python research/locked.py
+cat work/six/train.json
+read -r APPROVED_SHA256
+work/six/env/bin/python research/locked.py --approve "$APPROVED_SHA256"
+work/six/env/bin/python research/shadow.py test
+work/six/env/bin/python research/search.py --install
+work/six/env/bin/python research/caption.py --install
+work/six/env/bin/python research/audit_captions.py
+```
+
+```sh
+python research/wall_check.py --seconds 60
+python research/reconnect_check.py
+python edge.py --region 1:0.3,0.25,0.7,0.85 media/fall.mp4
+python research/pilot_report.py work/events.sqlite3 --days 7
+```
+
+[Alam et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/) · [CC BY 4.0](https://zenodo.org/records/12921216) · [ONNX / SigLIP / SmolVLM](media/SOURCES.md)
+
+</details>
+
 ## [Phase 5 · Field tracking](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
 
 [Station walkway](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [Parking control](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [Composite fall](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [Run locally in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)

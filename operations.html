@@ -196,6 +196,25 @@
         쓰러짐 · 불꽃 · 안전모 미착용 후보　/　수신 확인은 사건의 사실 판정과
         별개입니다.
       </p>
+      <div class="row">
+        <select id="kind" aria-label="알림 유형">
+          <option value="">전체 유형</option>
+          <option value="fall">쓰러짐</option>
+          <option value="NO-Hardhat">미착용</option>
+          <option value="fire">불꽃</option>
+        </select>
+        <select id="age" aria-label="알림 기간">
+          <option value="0">전체 기간</option>
+          <option value="3600">1시간</option>
+          <option value="86400">24시간</option>
+        </select>
+        <input
+          id="place"
+          placeholder="채널명 또는 번호"
+          aria-label="채널명 또는 번호"
+        />
+      </div>
+      <small>최근 미확인 알림 최대 100건 안에서 검색합니다.</small>
       <div id="list"></div>
     </section>
     <section>
@@ -219,6 +238,7 @@
         <button id="save">설정 저장</button>
       </form>
       <h2 id="historyTitle">최근 변경 이력</h2>
+      <button id="auditExport">최근 변경 50건 JSON 저장</button>
       <div id="history"></div>
     </section>
   </main>
@@ -339,7 +359,26 @@
         minutes: Number($("minutes").value),
       });
     };
+    let lastState;
+    const notified = new Set();
+    for (const k of ["age", "place", "kind"])
+      $(k).oninput = () => {
+        if (latest) render(latest, lastState, false);
+      };
+    $("auditExport").onclick = () => {
+      if (latest?.role !== "admin") return;
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(latest.audit, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      link.download = "audit.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
     function render(s, state, reset) {
+      lastState = state;
       latest = s;
       const admin = s.role === "admin",
         viewer = s.role === "viewer";
@@ -353,7 +392,7 @@
         : viewer
           ? "상태 조회 전용입니다."
           : "알림 확인과 사건 검토가 가능합니다.";
-      for (const id of ["device", "historyTitle", "history"])
+      for (const id of ["device", "historyTitle", "history", "auditExport"])
         $(id).hidden = !admin;
       if (reset || !$("channel").options.length) {
         const prior = $("channel").value;
@@ -404,18 +443,36 @@
           return card;
         }),
       );
-      $("count").textContent = s.total + "건";
-      if (
-        on &&
-        seen &&
-        s.alerts.some(
-          (a) => a.time > seen && !(device(a.channel).muted_until > s.now),
-        )
-      )
-        ring();
+      const visible = s.alerts.filter(
+        (a) =>
+          (!$("kind").value || $("kind").value === a.label) &&
+          (+$("age").value === 0 || s.now - a.time <= +$("age").value) &&
+          (a.channel + " " + channelName(a.channel))
+            .toLowerCase()
+            .includes($("place").value.trim().toLowerCase()),
+      );
+      $("count").textContent = visible.length + " / " + s.total + "건";
+      const pending = s.alerts.filter((a) => !notified.has(a.id));
+      const audible = pending.filter(
+        (a) => !(device(a.channel).muted_until > s.now),
+      );
+      let delivered = true;
+      if (on && seen && audible.length) {
+        try {
+          if (audio.state === "running") ring();
+          else delivered = false;
+        } catch {
+          delivered = false;
+        }
+      }
+      for (const item of pending)
+        if (delivered || !audible.includes(item)) notified.add(item.id);
+      if (notified.size > 2000)
+        for (const id of notified)
+          if (!s.alerts.some((a) => a.id === id)) notified.delete(id);
       seen = s.now;
       $("list").replaceChildren(
-        ...s.alerts.map((a) => {
+        ...visible.map((a) => {
           const row = el("div", ""),
             line = el("div", labels[a.label] || a.label);
           row.className = "row";
@@ -439,7 +496,7 @@
           return row;
         }),
       );
-      if (!s.total) $("list").textContent = "대기 중인 알림이 없습니다.";
+      if (!visible.length) $("list").textContent = "대기 중인 알림이 없습니다.";
       $("history").replaceChildren(
         ...s.audit.map((x) =>
           el(
@@ -488,5 +545,11 @@
     };
     refresh(true);
   </script>
-<script>if(!document.documentElement.hasAttribute("data-edge")){const menuScript=document.createElement("script");menuScript.src="navigation.js";document.body.append(menuScript)}</script>
+  <script>
+    if (!document.documentElement.hasAttribute("data-edge")) {
+      const menuScript = document.createElement("script");
+      menuScript.src = "navigation.js";
+      document.body.append(menuScript);
+    }
+  </script>
 </html>

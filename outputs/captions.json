@@ -1,0 +1,119 @@
+{
+  "captions": {
+    "berlin": {
+      "text": " The image is taken in the evening, and the sky is cloudy.",
+      "ms": 2861,
+      "rssMiB": 2632,
+      "warning": "Time of day is inferred.",
+      "frameSHA256": "9c39b908245842c374fcb0ba8df76d96905d9f804e70af5ce922f3cdaee07b9c"
+    },
+    "burn": {
+      "text": " In the image, there is a house on fire and another house on fire.",
+      "ms": 2512,
+      "rssMiB": 2650,
+      "warning": "A second burning house is not established.",
+      "frameSHA256": "059582d154ee334dc610bd790e67c5eb87c6bdf6a3cfd01486657c14ae579921"
+    },
+    "crossing": {
+      "text": " The image is taken in a busy street with many people.",
+      "ms": 2601,
+      "rssMiB": 2653,
+      "warning": null,
+      "frameSHA256": "38f60c8109da1501a7429fdab7a4a457fca13fecc1f07b7f33cea02ebfb0ebed"
+    },
+    "crowd": {
+      "text": " The image is taken in an urban area.",
+      "ms": 2486,
+      "rssMiB": 2653,
+      "warning": null,
+      "frameSHA256": "a2aadb6cdb9d5e764d3576dbd85cb206c7e0394a1fabcb7cc01266c3da9a563b"
+    },
+    "fall": {
+      "text": " The image shows a room with a floor covered with blue circular tiles. There is a person in the image, and they are dancing.",
+      "ms": 2587,
+      "rssMiB": 2655,
+      "warning": "Dancing is not established by a single pose.",
+      "frameSHA256": "1f3576121a5ec416211457cdb808c67dd531c4b12149eb5729419ba3cfc8ea43"
+    },
+    "fire": {
+      "text": " The image shows a small, outdoor fire pit, likely made of metal or a similar material, with a fire burning inside. The fire is mostly red",
+      "ms": 2672,
+      "rssMiB": 2664,
+      "warning": "Material of the container is uncertain.",
+      "frameSHA256": "c8a2e5dbfa5288f187c2b8706f9db70f9d36d5afafc5e87d3a64e178e62a8367"
+    },
+    "hall": {
+      "text": " The image shows a modern urban train station with a train stopped at the platform. The platform is well-lit, and the station is clean and organized",
+      "ms": 2742,
+      "rssMiB": 2647,
+      "warning": "A stationary train cannot be verified.",
+      "frameSHA256": "0deec94cdb77e7fcc207cc8e61a2f0f961289e1a3a43335bbfb98758549b464c"
+    },
+    "helmet": {
+      "text": " The man is standing in the sand.",
+      "ms": 2465,
+      "rssMiB": 2647,
+      "warning": "The ground surface is outside the view.",
+      "frameSHA256": "d5c74c60b48fa44a0938b6f62fc9f3112d1afe6987e13d45d056127b3f3d96c1"
+    },
+    "junction": {
+      "text": " The image shows an aerial view of a large city with several elevated highways and a few smaller roads. The highway is divided into sections, with each section",
+      "ms": 2730,
+      "rssMiB": 2647,
+      "warning": null,
+      "frameSHA256": "28eee8061a43423d25bc326a15e79e9bd2cd7227949ab3cfc4c9fad2cdd286c0"
+    },
+    "night": {
+      "text": " The image depicts a dark, nighttime scene with a car on the road, possibly in motion. The car is in the foreground and appears to be moving",
+      "ms": 2715,
+      "rssMiB": 2655,
+      "warning": "Motion cannot be confirmed from a still.",
+      "frameSHA256": "448e35efc2ad27a3cc890916786807ec5b3a0ba51a12a00f1d59de08390d80a9"
+    },
+    "paired": {
+      "text": " The image is a scene from a movie.",
+      "ms": 2536,
+      "rssMiB": 2655,
+      "warning": "A movie source is not established. This is a composite.",
+      "frameSHA256": "42a85b07b9927dc58d7a99e8e88b3b83414c2b1d8ded58beffc3d380dec67700"
+    },
+    "parking": {
+      "text": " The image shows a large parking lot with several cars parked in rows. There are two distinct groups of cars visible in the image. One group of cars",
+      "ms": 2745,
+      "rssMiB": 2655,
+      "warning": null,
+      "frameSHA256": "4ee7b230b2bc22262482114782d010d9482b09c1433e5e2730f5502acbd26aab"
+    },
+    "pickup": {
+      "text": " The image shows a boy standing near a chair in a room with blue walls and a tiled floor.",
+      "ms": 2712,
+      "rssMiB": 2390,
+      "warning": "The age of the person is not established.",
+      "frameSHA256": "35cf77fc90b8f3c0dbb6e42c01c1a7e92e196d556d5c9e9abf060a29439f59c0"
+    },
+    "ppe": {
+      "text": " The image is taken in a room.",
+      "ms": 2527,
+      "rssMiB": 2391,
+      "warning": null,
+      "frameSHA256": "90ea76fcf347c4c2ef1561c20f2c93423b79005d047d9325343abb84dfb8ea21"
+    },
+    "site": {
+      "text": " The image is taken in a garden.",
+      "ms": 2572,
+      "rssMiB": 2395,
+      "warning": "A garden is not established.",
+      "frameSHA256": "96fa4695f72058dcdaa52dd3cf576cd8f321bbc5f281f85683dcb71e7d406816"
+    },
+    "works": {
+      "text": " The image depicts a construction site where various construction materials and equipment are laid out. The construction site appears to be in an urban area, as there are",
+      "ms": 2661,
+      "rssMiB": 2395,
+      "warning": null,
+      "frameSHA256": "ebfc147dbf393ec0aa7422364de039cf0e3c5eca03a4c7f4c51b665d86668a92"
+    }
+  },
+  "medianMs": 2631.0,
+  "maxSampledRSS": 2664,
+  "flagged": 10
+}

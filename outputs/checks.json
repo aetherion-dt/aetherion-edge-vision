@@ -1,0 +1,77 @@
+{
+  "wall": {
+    "seconds": 60,
+    "mode": "pose-only",
+    "channels": {
+      "1": {
+        "samples": 119,
+        "stale": 0,
+        "fps": 9.7,
+        "inputFps": 10.0,
+        "retries": 0,
+        "dropped": 21,
+        "sampled_processing_p95_ms": 157
+      },
+      "2": {
+        "samples": 119,
+        "stale": 0,
+        "fps": 9.8,
+        "inputFps": 10.0,
+        "retries": 0,
+        "dropped": 10,
+        "sampled_processing_p95_ms": 166
+      },
+      "3": {
+        "samples": 119,
+        "stale": 0,
+        "fps": 9.7,
+        "inputFps": 10.0,
+        "retries": 0,
+        "dropped": 19,
+        "sampled_processing_p95_ms": 139
+      },
+      "4": {
+        "samples": 119,
+        "stale": 0,
+        "fps": 9.6,
+        "inputFps": 10.0,
+        "retries": 0,
+        "dropped": 23,
+        "sampled_processing_p95_ms": 180
+      }
+    }
+  },
+  "restore": [
+    {
+      "sequence": [
+        "frame",
+        "gap",
+        "frame"
+      ],
+      "corruptRejected": true
+    },
+    {
+      "sequence": [
+        "frame",
+        "gap",
+        "frame"
+      ],
+      "corruptRejected": true
+    }
+  ],
+  "reconnect": {
+    "fixture": "loopback-mjpeg",
+    "recovery_seconds": [
+      3.037,
+      3.04,
+      3.03,
+      3.042,
+      3.111,
+      3.102,
+      3.108,
+      3.113,
+      3.11,
+      3.107
+    ]
+  }
+}

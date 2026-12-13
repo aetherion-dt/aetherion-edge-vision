@@ -47,7 +47,20 @@ def cleanup():
         time.sleep(30)
 
 
+def region(value):
+    try:
+        channel, rect = value.split(":")
+        left, top, right, bottom = map(float, rect.split(","))
+        if channel in ("1","2","3","4") and 0 <= left < right <= 1 and 0 <= top < bottom <= 1:
+            return int(channel), (left,top,right,bottom)
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("Expected channel:left,top,right,bottom within [0,1]")
+
+
 def capture(index, source, detector, models):
+    bounds = dict(getattr(args,"region",[])).get(index,(.3,.25,.7,.85))
+    left,top,right,bottom = bounds
     live = source.isdecimal() or source.startswith(("rtsp://", "https://", "http://"))
     try:
         key = None if live else digest(source)
@@ -103,7 +116,7 @@ def capture(index, source, detector, models):
                 coords[:5] = 0
                 poses.append(coords.round(4).tolist())
                 hip = coords[11:13, :2].mean(axis=0)
-                if .3 < hip[0] < .7 and .25 < hip[1] < .85:
+                if left < hip[0] < right and top < hip[1] < bottom:
                     flags.add("zone")
                 if min(confidence[5:7]) >= .35:
                     dx, dy = (hip - coords[5:7, :2].mean(axis=0)) * [w, h]
@@ -130,7 +143,7 @@ def capture(index, source, detector, models):
                 journal.finish(active.pop(label), last)
             for label in sorted(flags - previous):
                 active[label] = journal.begin(session_key, "stream" if live else "file", index, label,
-                    frames, stamp, received, model_ids.get(label, pose_id),
+                    frames, stamp, received, model_ids.get(label, pose_id) + (":"+str(bounds) if label=="zone" else ""),
                     reason if label == "abstain" else "")
             if int(last) != int(stamp):
                 for uid in active.values():
@@ -302,7 +315,10 @@ if __name__ == "__main__":
     parser.add_argument("--record-events", type=lambda s:s.split(","), default=[],
                         help="Comma-separated labels to save short JPEG sequences, e.g. fall,fire")
     parser.add_argument("--retain-hours", type=int, choices=range(1,169), metavar="1-168", default=24)
+    parser.add_argument("--region", type=region, action="append", default=[], help="1:0.3,0.25,0.7,0.85")
     args = parser.parse_args()
+    if len(dict(args.region))!=len(args.region) or any(k>len(args.sources) for k,_ in args.region):
+        parser.error("Use one region per existing channel")
     if set(args.record_events)-{"fall","fire","zone","horizontal","NO-Hardhat","car","truck","bus","motorcycle"}:
         parser.error("Unsupported event type")
     if len(args.sources) > 4:

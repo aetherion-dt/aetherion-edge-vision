@@ -6,6 +6,54 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [第6〜12段階 · 検証ラボ](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
+
+[映像検索](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [復旧試験](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](outputs/locked.json) · [SigLIP](outputs/retrieval.json) · [SmolVLM](outputs/captions.json)
+
+評価映像24本で時間間隔 TCN は転倒12件中9件を検出し、日常動作12件中6件を誤検出しました。姿勢ルールは6件を検出し、誤検出はありませんでした。ライブの既定モデルは維持しました。参加者・サンプリング頻度・関節の遮蔽を切り替えて4方式を比較できます。
+
+![第6〜12段階 · 検証ラボ](docs/images/validation.png)
+
+<details>
+<summary>測定方法と再現</summary>
+
+**06 · 運用**　未確認通知を最大100件までチャンネル名・種類・期間で絞り込みます。タブ内で音の予約失敗時に更新時の再試行を行い、同一 ID の重複を抑制します。管理者は権限範囲内の最新50件の操作を保存できます。入力ごとに正規化した矩形を一つ指定できます。ループバック専用です。
+
+**07–08 · 評価**　GMDCSA-24 v2.0 の参加者1・部屋1の各クラス先頭8本を学習に利用。モデル固定後、参加者2〜4・部屋2〜3から各人・各クラスの先頭4本を評価しました。フォルダの二値ラベルを使い、参加者・部屋・ファイルハッシュの重複を確認しました。同じデータセット内の評価です。別データセット、開始時刻からの遅延、4動作分類は未評価です。今後はこの評価群を開発の参考に限定します。
+
+YOLO26n Pose を5 Hzで実行し、0.25以上の最高スコアの人物から顔の座標を除外しました。ルールは姿勢と腰の下降を判定します。フレーム MLP、因果 TCN、前回の有効観測との間隔を使う TCN は動画単位で学習し、上位3ロジットの平均が0以上なら陽性です。有効標本が3未満なら保留し、再現率の分母には保留の陽性も含めます。下部20%は関節座標の除去で、2.5 Hz は1標本おきです。群衆追跡の評価には使えません。
+
+**09–10 · 検索と根拠**　プレビュー16枚と手動で用意した英語8問の SigLIP 平均 Recall@5 は1.00です。小規模な例です。入力欄はタイトル検索、類似画像は同じ埋め込みを使用します。静止画ごとのローカル SmolVLM の説明16件中10件で根拠不足の表現を確認し、保留しました。単独レビューです。前処理込みの生成時間中央値は2,631ms、観測したプロセス RSS 最大値は2,664MiB。任意表示で通知には影響しません。文章が変われば再確認してください。
+
+**11–12 · ローカル試験**　3モデルの CPU ONNX 出力を2種類の入力長で照合しました。同じ Mac の一時環境2か所でフレームモデルから時間間隔モデルへ切り替え、復旧後に破損ファイルを拒否しました。運用モデルは変更していません。4入力60秒のループバックは姿勢のみ。別の2入力試験では10回すべて3.113秒以内に再接続しました。集計ツールは待機を含む初回確認までの時間を計算します。別端末、24時間負荷、現場7日間、実作業時間、独立評価は未実施です。
+
+ローカルの train.json のラベル確認後に表示されたハッシュで承認します。公開結果に承認時のハッシュがあります。重みと標本は work/ に置きます。最後のコマンドは既存のエッジ環境で一つずつ実行します。
+
+```sh
+uv venv work/six/env --python 3.12
+uv pip install --python work/six/env/bin/python -r research/lab-requirements.txt
+work/six/env/bin/python research/cohort.py
+work/six/env/bin/python research/locked.py
+cat work/six/train.json
+read -r APPROVED_SHA256
+work/six/env/bin/python research/locked.py --approve "$APPROVED_SHA256"
+work/six/env/bin/python research/shadow.py test
+work/six/env/bin/python research/search.py --install
+work/six/env/bin/python research/caption.py --install
+work/six/env/bin/python research/audit_captions.py
+```
+
+```sh
+python research/wall_check.py --seconds 60
+python research/reconnect_check.py
+python edge.py --region 1:0.3,0.25,0.7,0.85 media/fall.mp4
+python research/pilot_report.py work/events.sqlite3 --days 7
+```
+
+[Alam et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/) · [CC BY 4.0](https://zenodo.org/records/12921216) · [ONNX / SigLIP / SmolVLM](media/SOURCES.ja.md)
+
+</details>
+
 ## [第5段階 · 複数人の追跡](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
 
 [駅の通路](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [駐車場の対照映像](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [合成転倒](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [ブラウザで実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)

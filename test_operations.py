@@ -83,5 +83,13 @@ class RoleTests(unittest.TestCase):
         self.assertEqual(self.call("reviewer","/api/operations")[1]["audit"],[])
 
 
+class RegionTests(unittest.TestCase):
+    def test_region(self):
+        import argparse
+        self.assertEqual(edge.region('2:0,0.1,1,0.8'),(2,(0,.1,1,.8)))
+        for value in ('5:0,0,1,1','2:1,0,0,1','1:nan,0,1,1','3:0,1,2,3','1:0,1'):
+            with self.assertRaises(argparse.ArgumentTypeError):edge.region(value)
+
+
 if __name__=="__main__":
     unittest.main()

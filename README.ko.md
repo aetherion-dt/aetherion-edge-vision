@@ -6,6 +6,54 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [6~12단계 · 연구 검증실](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
+
+[영상 검색](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [복구 시험](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](outputs/locked.json) · [SigLIP](outputs/retrieval.json) · [SmolVLM](outputs/captions.json)
+
+평가 영상 24편에서 시간 간격 TCN은 쓰러짐 12건 중 9건을 찾았고 일상 동작 12건 중 6건을 오탐했습니다. 자세 규칙은 6건을 찾았고 오탐은 없었습니다. 실시간 기본 모델은 유지했습니다. 검증실에서 대상자·샘플링 속도·관절 가림에 따라 네 방식을 비교할 수 있습니다.
+
+![6~12단계 · 연구 검증실](docs/images/validation.png)
+
+<details>
+<summary>측정 방법과 재현</summary>
+
+**06 · 운영**　미확인 알림 최대 100건을 채널명·유형·기간으로 좁힙니다. 탭에서 알림음 예약 실패 시 갱신 때 재시도하고 같은 ID의 중복을 억제합니다. 관리자는 권한 범위 내 최근 변경 50건을 저장할 수 있습니다. 입력마다 정규화한 사각형 하나를 지정합니다. 서비스는 루프백에서만 실행하세요.
+
+**07–08 · 평가**　GMDCSA-24 v2.0의 대상 1·방 1에서 각 클래스 앞 8편을 학습에 사용했습니다. 모델을 동결한 뒤 대상 2~4·방 2~3에서 각 대상과 클래스별 앞 4편을 평가했습니다. 폴더 기준 이진 라벨을 사용하고 대상·방·파일 해시의 중복을 검사했습니다. 같은 데이터셋 내부 평가이며 별도 데이터셋, 이벤트 시작 지연, 네 가지 행동 분류는 미평가입니다. 이번 평가군은 앞으로 개발 참고용으로만 사용합니다.
+
+YOLO26n Pose를 5 Hz로 실행하고 0.25 이상인 최고 점수 인물에서 얼굴 좌표를 제외했습니다. 규칙은 자세와 골반 하강을 봅니다. 프레임 MLP, 인과 TCN, 직전 유효 관측과의 간격을 입력한 TCN은 영상 단위 라벨로 학습하고 상위 세 로짓 평균이 0 이상이면 양성입니다. 유효 표본 3개 미만은 보류하고 재현율 분모에 보류 양성도 포함합니다. 하단 20% 가림은 그 영역의 좌표 제거이며 2.5 Hz는 한 표본씩 건너뜁니다. 이 결과로 군중 추적 성능을 판단할 수 없습니다.
+
+**09–10 · 검색과 근거**　공개 미리보기 16장과 수동 구성한 영문 질의 8개의 SigLIP 평균 Recall@5는 1.00입니다. 작은 예시 목록입니다. 입력창은 제목을 필터링하고 유사 장면은 같은 임베딩을 사용합니다. 정지 이미지당 한 번 실행한 로컬 SmolVLM 설명 16개 중 10개에서 근거가 불충분한 표현을 발견해 보류했습니다. 단일 검토 결과입니다. 전처리를 포함한 생성 시간 중앙값은 2,631ms, 관측한 프로세스 RSS 최댓값은 2,664MiB입니다. 설명은 선택 표시하며 알림에 영향을 주지 않습니다. 생성문이 달라지면 다시 검토하세요.
+
+**11–12 · 로컬 시험**　세 모델의 CPU ONNX 출력과 학습 모델 출력을 두 입력 길이에서 대조했습니다. 같은 Mac의 임시 환경 두 곳에서 프레임 모델을 시간 간격 모델로 교체하고 복구한 뒤 손상 파일 거부를 확인했습니다. 운영 모델은 바꾸지 않았습니다. 4채널 60초 루프백 시험은 포즈 전용이며 별도 2채널 시험에서는 재연결 10회가 모두 3.113초 이내에 끝났습니다. 보고서 도구는 대기를 포함한 첫 검토까지의 시간을 계산합니다. 별도 장치, 24시간 부하, 현장 7일 운영, 실제 검토 작업 시간, 독립 검증은 남아 있습니다.
+
+로컬 train.json의 라벨을 확인한 후 출력된 해시로 승인합니다. 공개 결과에 당시 승인 해시가 있습니다. 가중치와 로컬 표본은 work/에 보관합니다. 마지막 명령은 기존 엣지 환경에서 하나씩 실행합니다.
+
+```sh
+uv venv work/six/env --python 3.12
+uv pip install --python work/six/env/bin/python -r research/lab-requirements.txt
+work/six/env/bin/python research/cohort.py
+work/six/env/bin/python research/locked.py
+cat work/six/train.json
+read -r APPROVED_SHA256
+work/six/env/bin/python research/locked.py --approve "$APPROVED_SHA256"
+work/six/env/bin/python research/shadow.py test
+work/six/env/bin/python research/search.py --install
+work/six/env/bin/python research/caption.py --install
+work/six/env/bin/python research/audit_captions.py
+```
+
+```sh
+python research/wall_check.py --seconds 60
+python research/reconnect_check.py
+python edge.py --region 1:0.3,0.25,0.7,0.85 media/fall.mp4
+python research/pilot_report.py work/events.sqlite3 --days 7
+```
+
+[Alam et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/) · [CC BY 4.0](https://zenodo.org/records/12921216) · [ONNX / SigLIP / SmolVLM](media/SOURCES.ko.md)
+
+</details>
+
 ## [5단계 · 현장 다중 추적](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
 
 [역 통로](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [주차장 대조군](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [합성 쓰러짐](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [브라우저 실시간 추적](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)

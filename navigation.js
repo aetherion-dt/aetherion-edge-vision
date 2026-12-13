@@ -3,6 +3,7 @@
   const pages = {
     "index.html": "영상 홈",
     "field.html": "다중 추적",
+    "lab.html": "검증실",
     "compare.html": "모델 비교",
     "browser.html": "실시간 AI",
     "wall.html": "4채널 관제",

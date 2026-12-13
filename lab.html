@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aetherion Edge Vision · 검증실</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        padding: 0 16px 40px;
+        max-width: 1340px;
+        background: #090f19;
+        color: #edf4ff;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+        --ink: #b0bfd5;
+        --line: #304055;
+        --mint: #65e2c6;
+        --amber: #ffc183;
+        --card: #121e2e;
+        --track: #26374c;
+      }
+      html.day body {
+        --ink: #455970;
+        --line: #cad7e7;
+        --mint: #007363;
+        --amber: #a64c00;
+        --card: #fff;
+        --track: #e1ebf7;
+      }
+      main {
+        max-width: 1250px;
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 6px 0;
+      }
+      h1 {
+        font-size: 31px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p,
+      small,
+      footer {
+        color: var(--ink);
+        font-size: 14px;
+      }
+      a {
+        color: var(--mint);
+        text-decoration: none;
+      }
+      .flex,
+      .tabs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .flex {
+        justify-content: space-between;
+      }
+      .tabs {
+        gap: 6px;
+        margin: 16px 0;
+      }
+      button,
+      select,
+      input {
+        max-width: 100%;
+        font: inherit;
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 9px 13px;
+        border-radius: 9px;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--mint);
+      }
+      button[aria-pressed="true"],
+      html.day button[aria-pressed="true"] {
+        color: #052721 !important;
+        background: #6ce5cc !important;
+        font-weight: 700;
+      }
+      section,
+      article {
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 18px;
+        background: var(--card);
+        margin: 12px 0;
+      }
+      article {
+        margin: 0;
+        min-width: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 14px;
+        margin: 12px 0;
+      }
+      strong,
+      .good {
+        color: var(--mint);
+      }
+      .warn {
+        color: var(--amber);
+      }
+      .legend {
+        font-size: 13px;
+        color: var(--ink);
+        margin: 12px 0;
+      }
+      .model {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .model:last-child {
+        padding-bottom: 2px;
+      }
+      .model b {
+        font-size: 16px;
+      }
+      .meter {
+        height: 11px;
+        border-radius: 6px;
+        background: var(--track);
+        margin: 7px 0;
+        overflow: hidden;
+        display: flex;
+      }
+      .meter i {
+        background: var(--mint);
+      }
+      .meter i + i {
+        background: var(--amber);
+      }
+      .stats {
+        font:
+          14px ui-monospace,
+          monospace;
+      }
+      .matrix {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+        margin: 16px 0;
+      }
+      .matrix button {
+        padding: 7px 0;
+        font-weight: bold;
+      }
+      .matrix .bad,
+      html.day .matrix .bad {
+        color: var(--amber) !important;
+        border-color: var(--amber) !important;
+      }
+      .matrix .ok,
+      html.day .matrix .ok {
+        color: var(--mint) !important;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .results button {
+        text-align: left;
+        padding: 7px;
+        font-size: 13px;
+        white-space: normal;
+      }
+      .results img,
+      #proof {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        border-radius: 7px;
+        background: black;
+        margin-bottom: 5px;
+      }
+      .results button:first-child {
+        grid-column: span 2;
+      }
+      .results button:first-child img {
+        max-height: 210px;
+      }
+      .results button.chosen {
+        outline: 2px solid var(--mint);
+      }
+      .context {
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 14px;
+      }
+      #gen {
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 10px 0;
+      }
+      footer {
+        margin-top: 24px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 13px;
+        color: var(--ink);
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #info {
+        min-height: 3rem;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        body {
+          padding: 0 10px 30px;
+          font-size: 14px;
+        }
+        section,
+        article {
+          padding: 13px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        .tabs button {
+          font-size: 13px;
+          padding: 8px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+        .stats {
+          font-size: 12px;
+        }
+        .results {
+          grid-template-columns: 1fr 1fr;
+        }
+        .results button {
+          font-size: 12px;
+        }
+        #filters {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #filters select {
+          width: 100%;
+          font-size: 13px;
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="flex">
+        <div>
+          <h1>연구 검증실</h1>
+          <p>06 — 12　 /　 사전 측정 결과 · 실시간 경보와 분리</p>
+        </div>
+        <a href="field.html">다중 추적 실험 ↗</a>
+      </div>
+      <div class="tabs">
+        <button data-tab="scores">쓰러짐 평가</button
+        ><button data-tab="search">영상 검색 · 설명</button
+        ><button data-tab="checks">운영 · 복구</button>
+      </div>
+      <div id="loading" role="status">실험 기록을 읽는 중…</div>
+      <div id="scores" hidden>
+        <section class="flex">
+          <div>
+            <h2>새로운 공간에서 쓰러짐을 구분하는가?</h2>
+            <p>GMDCSA-24 v2.0 · 학습 16편 / 평가 24편 · 대상자와 방 분리</p>
+          </div>
+          <div id="filters" class="flex">
+            <select id="condition" aria-label="입력 조건">
+              <option>5 Hz · 원본 포즈</option>
+              <option>2.5 Hz · 원본 포즈</option>
+              <option>5 Hz · 하단 20% 제거</option>
+              <option>2.5 Hz · 하단 20% 제거</option>
+            </select>
+            <select id="subject" aria-label="평가 대상">
+              <option value="0">전체 평가군</option>
+              <option value="2">대상 2 · 방 2</option>
+              <option value="3">대상 3 · 방 2</option>
+              <option value="4">대상 4 · 방 3</option>
+            </select>
+          </div>
+        </section>
+        <div class="layout">
+          <article>
+            <h2>방식별 판정</h2>
+            <div class="legend">
+              <span class="good">● 정확한 양성</span>　<span class="warn"
+                >● 오탐</span
+              >　막대 전체 길이 = 평가 영상 수
+            </div>
+            <div id="bars"></div>
+          </article>
+          <article>
+            <div class="flex">
+              <h2>영상별 판정</h2>
+              <select id="model" aria-label="판정 모델">
+                <option>자세 규칙</option>
+                <option>프레임 MLP</option>
+                <option>인과 TCN</option>
+                <option selected>시간 간격 TCN</option>
+              </select>
+            </div>
+            <div class="matrix" id="matrix"></div>
+            <p>✓ 정답　+ 오탐　− 놓침　? 보류</p>
+            <div id="info" class="context" aria-live="polite"></div>
+            <p>
+              각 칸에서 정답과 예측을 확인하세요. 평가 영상 원본은 배포하지
+              않습니다.
+            </p>
+          </article>
+        </div>
+        <section>
+          <h2>해석 범위</h2>
+          <p>
+            한 영상의 쓰러짐 유무를 평가했습니다. 재현율 분모에는 보류된 양성도
+            포함합니다. 가림은 포즈 좌표를 제거한 실험입니다. 영상 자체를 가린
+            뒤 재추론한 결과와 다를 수 있습니다. 시점별 정답이 없어 이벤트
+            지연은 측정하지 않았습니다.
+          </p>
+          <a href="outputs/locked.json">분리 목록 · 모델 해시 · 판정 JSON ↗</a>
+        </section>
+      </div>
+      <div id="search" hidden>
+        <section>
+          <div class="flex">
+            <div>
+              <h2>SigLIP · 공개 영상 16편</h2>
+              <p id="recall"></p>
+            </div>
+            <select id="query" aria-label="검색 예시"></select>
+          </div>
+          <div class="flex">
+            <input
+              id="words"
+              type="search"
+              placeholder="제목 필터 · 안전모, 주차장…"
+              aria-label="제목 필터"
+            /><small
+              >8개 문장과 이미지 유사도는 사전 계산 · 제목은 문자열 검색</small
+            >
+          </div>
+        </section>
+        <div class="layout">
+          <article>
+            <h2 id="ranktitle"></h2>
+            <div class="results" id="results"></div>
+          </article>
+          <article>
+            <h2 id="captionTitle"></h2>
+            <img id="proof" alt="설명의 근거가 된 공개 영상 미리보기" />
+            <div class="flex">
+              <a id="watch">원본 구간 열기 ↗</a
+              ><button id="similar">비슷한 영상</button>
+            </div>
+            <div class="context">
+              <label
+                ><input type="checkbox" id="show" /> SmolVLM 설명 보기</label
+              >
+              <div id="comment" hidden>
+                <div id="gen"></div>
+                <div id="warning" class="warn"></div>
+                <small id="cost"></small>
+              </div>
+            </div>
+            <p id="captionAudit"></p>
+            <p>
+              설명은 단일 이미지에 대한 자동 생성 초안입니다. 사건 판정이나
+              알림을 변경하지 않습니다.
+            </p>
+          </article>
+        </div>
+      </div>
+      <div id="checks" hidden>
+        <section>
+          <div class="flex">
+            <h2>4채널 재생 시험</h2>
+            <a href="operations.html">운영 센터 ↗</a>
+          </div>
+          <p>
+            이 Mac의 로컬 MJPEG · 720p · RTMPose 전용 · 60초 · FPS는 마지막
+            상태, p95는 수신 후 처리 시간
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>채널</th>
+                <th>처리 FPS</th>
+                <th>p95</th>
+                <th>누락 프레임</th>
+                <th>지연 표본</th>
+              </tr>
+            </thead>
+            <tbody id="channels"></tbody>
+          </table>
+          <p id="recover"></p>
+        </section>
+        <div class="layout">
+          <article>
+            <h2>ONNX 시험 슬롯</h2>
+            <div id="roll"></div>
+            <p>
+              임시 디렉터리에서 프레임 모델 설치 → 시간 간격 모델 교체 → 이전
+              버전 복구 후 손상 파일 거부를 확인했습니다. 운영 장치에는 적용하지
+              않았습니다.
+            </p>
+          </article>
+          <article>
+            <h2 class="warn">현장 검증 대기</h2>
+            <p>
+              24시간 연속 부하 · 별도 장치 재설치 · 7일 병행 운영 · 독립
+              데이터셋 평가
+            </p>
+            <a href="outputs/checks.json">시험 원자료 ↗</a>
+          </article>
+        </div>
+      </div>
+      <footer>
+        <a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
+          >영상 · 모델 출처 ↗</a
+        >　 ·　 GMDCSA-24 / SigLIP / SmolVLM
+      </footer>
+    </main>
+    <script src="lab.js"></script>
+    <script src="navigation.js"></script>
+  </body>
+</html>
