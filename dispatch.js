@@ -1,7 +1,25 @@
 (async () => {
   const $ = (s) => document.getElementById(s);
   const labels = {
-    raw: ["Live video", "원본 영상", "原映像"],
+    raw: ["Raw video", "원본 영상", "元の映像"],
+    roadDesk: ["Roads", "도로·주차장", "道路・駐車場"],
+    fireDesk: ["Fire", "화재 원경", "遠方の火災"],
+    originalDesk: [
+      "Construction & parking",
+      "건설 현장·주차장",
+      "建設現場・駐車場",
+    ],
+    presets: [
+      "Choose a four-channel example",
+      "4채널 예시 선택",
+      "4チャンネルのサンプルを選択",
+    ],
+    options: ["Analysis settings", "분석 설정", "解析設定"],
+    jumpEvents: ["Events ↓", "이벤트 ↓", "イベントへ ↓"],
+    jumpVideo: ["Videos ↑", "영상 ↑", "映像へ ↑"],
+    source: ["Source", "영상 입력", "入力映像"],
+    upload: ["Open local video", "로컬 영상 열기", "端末の動画を開く"],
+    net: ["Model", "분석 모델", "モデル"],
     title: ["Live camera desk", "실시간 통합 관제", "リアルタイム統合監視"],
     wall: ["Replay wall", "사전 분석 관제", "事前解析画面"],
     start: ["▶ Start AI", "▶ AI 시작", "▶ AI 開始"],
@@ -19,6 +37,7 @@
     focus: ["Enlarge channel", "채널 확대", "チャンネル拡大"],
     close: ["Close", "닫기", "閉じる"],
     all: ["All channels", "전체 채널", "全チャンネル"],
+    allEvents: ["All events", "전체 이벤트", "全イベント"],
     baseline: [
       "Field samples · offline results",
       "원거리 샘플 · 사전 측정 결과",
@@ -479,6 +498,8 @@
     inputs.forEach((c) => {
       c.el.hidden = i !== null && c.i !== i;
       c.expand.textContent = i === null ? "⛶" : t("reset");
+      c.expand.ariaLabel = c.expand.title =
+        ch(c.i) + " · " + t(i === null ? "focus" : "reset");
     });
     $("screens").classList.toggle("single", i !== null);
   }
@@ -529,6 +550,44 @@
     }
   };
   const requested = new URLSearchParams(location.search).get("clip");
+  const presets = $("presets").querySelectorAll("a");
+  const advanced = $("analysisOptions");
+  $("scenePicker").onchange = () => {
+    const target = Array.from(presets).find(
+      (a) =>
+        new URL(a.href).searchParams.get("clip") === $("scenePicker").value,
+    );
+    location.assign(
+      target?.href || "dispatch.html?lang=" + document.documentElement.lang,
+    );
+  };
+  function showSettings(open) {
+    $("settings").setAttribute("aria-expanded", String(open));
+    advanced.hidden = !open;
+  }
+  function syncOptions() {
+    const count = advanced.querySelectorAll("input:checked").length;
+    $("optionCount").textContent = count ? " · " + count : "";
+  }
+  $("settings").onclick = () => showSettings(advanced.hidden);
+  advanced.addEventListener("change", syncOptions);
+  advanced.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      showSettings(false);
+      $("settings").focus();
+    }
+  });
+  function jump(target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+  $("toEvents").onclick = () => jump($("eventDesk"));
+  $("toVideo").onclick = () => {
+    $("screens")
+      .querySelector("article:not([hidden]) .src")
+      ?.focus({ preventScroll: true });
+    $("screens").scrollIntoView({ block: "start" });
+  };
   const pool = Object.hasOwn(fires, requested)
     ? ["windsor", "grozny", "warehouse", "roof"]
     : Object.hasOwn(roads, requested)
@@ -665,7 +724,29 @@
     }));
   }
   function healthView() {
-    $("healthCards").innerHTML = health()
+    const snapshot = health();
+    const signals = snapshot
+      .map(({ channel, state }) => {
+        const label =
+          "CH " + channel + " · " + (state === "off" ? "OFF" : t(state));
+        return (
+          '<i data-signal="' +
+          state +
+          '" title="' +
+          label +
+          '" aria-label="' +
+          label +
+          '">CH ' +
+          channel +
+          "</i>"
+        );
+      })
+      .join("");
+    if ($("pulse").dataset.values !== signals) {
+      $("pulse").dataset.values = signals;
+      $("pulse").innerHTML = signals;
+    }
+    $("healthCards").innerHTML = snapshot
       .map(
         ({ channel, n, hz, p95, median, gaps, state }) =>
           `<div data-health="${state}"><b>CH ${channel}</b> · ${state === "off" ? "OFF" : t(state)}<br><strong>${hz ?? "—"} Hz</strong>　${t("samplesN")} ${n}<br>${t("latency")} P95　${p95 ?? "—"} ms<br>ONNX P50　${median ?? "—"} ms<br>${t("gaps")}　${gaps}</div>`,
@@ -699,6 +780,9 @@
   };
 
   function review() {
+    const activeRisk = $("riskGrid").contains(document.activeElement)
+      ? document.activeElement.dataset.type
+      : null;
     $("riskGrid").replaceChildren(
       ...[
         ["", "#7dcebd"],
@@ -711,7 +795,8 @@
         const button = document.createElement("button"),
           n = document.createElement("b");
         button.style.setProperty("--tone", color);
-        button.textContent = t(id || "all");
+        button.textContent = t(id || "allEvents");
+        button.dataset.type = id;
         button.setAttribute("aria-pressed", String(id === category));
         n.textContent = events.filter((e) => !id || id === e.type).length;
         button.append(n);
@@ -723,6 +808,11 @@
         return button;
       }),
     );
+    if (activeRisk != null) {
+      Array.from($("riskGrid").children)
+        .find((el) => el.dataset.type === activeRisk)
+        ?.focus({ preventScroll: true });
+    }
     const visible = events.filter(
       (e) =>
         (!category || e.type === category) &&
@@ -760,6 +850,7 @@
         b.onclick = () => {
           selected = e;
           review();
+          if (selected) $("decision").focus();
         };
         return b;
       }),
@@ -1146,7 +1237,11 @@
         c.count.textContent = "—";
       } else count++;
     }
-    $("speed").textContent = count + " / 4　·　ONNX Runtime Web";
+    $("state").dataset.on = ai && count > 0 ? "yes" : "no";
+    if ($("speed").dataset.count !== String(count)) {
+      $("speed").dataset.count = String(count);
+      $("speed").innerHTML = count + " / 4<span>　·　ONNX Runtime Web</span>";
+    }
     if (selected) $("focus").disabled = inputs[selected.i].rev !== selected.rev;
   }
   function language() {
@@ -1167,6 +1262,47 @@
       $("filter").value,
     );
     inputs.forEach(sources);
+    $("presets").ariaLabel = t("presets");
+    const preset = Object.hasOwn(roads, requested)
+      ? "tipper"
+      : Object.hasOwn(fires, requested)
+        ? "windsor"
+        : Object.hasOwn(industrial, requested)
+          ? "warehouse"
+          : poseKeys.includes(requested)
+            ? "paired"
+            : safety.includes(requested)
+              ? "roof"
+              : requested;
+    for (const link of presets) {
+      const u = new URL(link.href);
+      u.searchParams.set("lang", document.documentElement.lang);
+      link.href = u.href;
+      if (u.searchParams.get("clip") === preset)
+        link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    $("scenePicker").ariaLabel = t("presets");
+    const choices = [
+      ["", t("originalDesk")],
+      ...Array.from(presets, (a) => [
+        new URL(a.href).searchParams.get("clip"),
+        a.textContent,
+      ]),
+    ];
+    options(
+      $("scenePicker"),
+      choices,
+      choices.some(([k]) => k === preset) ? preset : "",
+    );
+    for (const c of inputs) {
+      const prefix = ch(c.i) + " · ";
+      c.source.ariaLabel = prefix + t("source");
+      c.model.ariaLabel = prefix + t("net");
+      const file = c.el.querySelector(".file");
+      file.ariaLabel = file.title = prefix + t("upload");
+    }
+    $("filter").ariaLabel = t("all");
     review();
     status();
     enlarge(zoom);
@@ -1216,6 +1352,8 @@
     $("gap").click();
   if (new URLSearchParams(location.search).get("compare") === "live")
     $("visual").click();
+  syncOptions();
+  showSettings(!!advanced.querySelector("input:checked"));
   language();
   window.addEventListener("visionlanguage", language);
   cameras();

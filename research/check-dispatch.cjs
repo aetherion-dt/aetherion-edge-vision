@@ -20,7 +20,8 @@ const { chromium } = require("playwright-core"),
     if (m.type() === "error") console.log(m.text().slice(0, 150));
   });
   try {
-    const base = "http://127.0.0.1:8787/";
+    const base = process.argv[2] || "http://127.0.0.1:8787/";
+    assert.equal(new URL(base).hostname, "127.0.0.1");
     await p.goto(base + "dispatch.html");
     await p.click("#start");
     await p.waitForFunction(

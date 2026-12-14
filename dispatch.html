@@ -82,12 +82,12 @@
       .view canvas {
         pointer-events: none;
       }
-      .badgeLive {
+      #screens .badgeLive {
+        color: #9bf5e1 !important;
         position: absolute;
         left: 9px;
         top: 9px;
         background: #05101ede;
-        color: #8eefd6;
         padding: 4px 7px;
         border-radius: 4px;
       }
@@ -305,11 +305,348 @@
           padding: 7px;
         }
       }
+      main {
+        gap: 12px;
+      }
+      main :is(button, a, summary, input, select):focus-visible {
+        outline: 3px solid #468ff7;
+        outline-offset: 3px;
+      }
+      #monitorHead label,
+      #monitorHead .action {
+        font-size: 13px;
+      }
+      #monitorHead .action {
+        padding: 7px 11px;
+      }
+      #runState {
+        justify-content: flex-start;
+        gap: 14px;
+        align-items: center;
+      }
+      #runState #state {
+        font: 650 13px/1.5 system-ui;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      #runState #state::before {
+        content: "";
+        display: inline-block;
+        background: currentColor;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: none;
+      }
+      #runState #state[data-on="yes"] {
+        color: var(--accent);
+      }
+      #runState small,
+      #riskNote {
+        color: var(--dim);
+        font: 13px/1.5 system-ui;
+        letter-spacing: normal;
+      }
+      #scenePicker {
+        display: none;
+      }
+      #scenesBar,
+      #presets {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      #scenesBar {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        justify-content: space-between;
+      }
+      #presets .action {
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+      #presets .action[aria-current] {
+        background: var(--chip);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      #settings {
+        color: var(--accent);
+      }
+      #settings .caret {
+        display: inline-block;
+        transform: translateY(-1px);
+      }
+      #settings[aria-expanded="true"] .caret {
+        transform: rotate(180deg);
+      }
+      #analysisOptions label {
+        cursor: pointer;
+        font-size: 14px;
+      }
+      #analysisOptions input {
+        accent-color: var(--accent);
+      }
+      .settingsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        gap: 14px;
+      }
+      .visionSetup {
+        margin: 14px 0;
+        padding: 12px 0;
+        border-block: 1px solid var(--line);
+      }
+      #health > summary {
+        font-size: 13px;
+        min-height: 28px;
+        padding: 4px 0;
+      }
+      #pulse {
+        display: inline-flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-left: 10px;
+      }
+      #pulse i {
+        color: var(--dim);
+        font: 600 12px system-ui;
+        white-space: nowrap;
+      }
+      #pulse i::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: var(--dim);
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      #pulse i[data-signal="fresh"]::before {
+        background: var(--accent);
+      }
+      #pulse i:is([data-signal="error"], [data-signal="stale"])::before {
+        background: var(--gold);
+      }
+      #toEvents,
+      #toVideo {
+        display: none;
+      }
+      #eventDesk,
+      #screens {
+        scroll-margin-top: 12px;
+      }
+      #riskGrid {
+        margin: 0;
+      }
+      #riskGrid button {
+        word-break: keep-all;
+        text-wrap: balance;
+        gap: 6px;
+        font-size: 13px;
+        line-height: 1.3;
+      }
+      #riskGrid b {
+        font-size: 19px;
+      }
+      html.day #riskGrid b {
+        color: var(--ink);
+      }
+      #riskNote {
+        font-size: 12px;
+        margin-top: -4px;
+      }
+      .bar {
+        padding: 7px;
+      }
+      .card2 .view {
+        background: #060d14;
+      }
+      .card2 footer {
+        padding: 0 9px 8px;
+      }
+      .card2 footer select {
+        max-width: 100%;
+      }
+      #screens .bar strong {
+        white-space: nowrap;
+      }
+      #screens .bar select {
+        flex: 1 1 50px;
+      }
+      #screens .bar button {
+        min-width: 32px;
+      }
+      #screens .meter {
+        height: 17px;
+      }
+      #screens output {
+        font-size: 12px;
+        letter-spacing: 0;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      #screens article {
+        min-width: 0;
+      }
+      .board > div,
+      #eventDesk {
+        min-width: 0;
+      }
+      #eventDesk small {
+        font-family: system-ui;
+        letter-spacing: normal;
+      }
+      @media (max-width: 1250px) {
+        #toEvents,
+        #toVideo {
+          display: inline-flex;
+        }
+        #toEvents {
+          margin-left: auto;
+        }
+      }
+      @media (max-width: 790px) {
+        #riskGrid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+        }
+        #riskGrid button {
+          font-size: 12px;
+          padding: 6px;
+          min-height: 36px;
+        }
+        #riskGrid b {
+          font-size: 16px;
+        }
+        main {
+          gap: 10px;
+        }
+        #monitorHead .buttons {
+          gap: 6px;
+        }
+        #scenesBar {
+          gap: 8px;
+        }
+        #presets {
+          gap: 6px;
+        }
+        #scenesBar button,
+        #presets .action,
+        #runState button,
+        #monitorHead .action,
+        #monitorHead label,
+        #monitorHead button {
+          font-size: 12px;
+          padding: 7px 8px;
+        }
+        #monitorHead label {
+          padding-inline: 0;
+        }
+        #runState {
+          gap: 6px 10px;
+        }
+        #runState small {
+          font-size: 12px;
+        }
+        #health > summary {
+          font-size: 13px;
+        }
+        #pulse {
+          gap: 6px;
+          margin-left: 6px;
+        }
+        #pulse i {
+          font-size: 11px;
+        }
+        #pulse i::before {
+          margin-right: 3px;
+        }
+      }
+      @media (max-width: 540px) {
+        #runState #state {
+          max-width: 100%;
+        }
+        #scenesBar {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 5px;
+        }
+        #presets {
+          display: none;
+        }
+        #scenePicker {
+          display: block;
+          min-width: 0;
+          max-width: 100%;
+          min-height: 36px;
+          padding: 6px 8px;
+        }
+        #settings {
+          grid-column: 2;
+          min-height: 36px;
+        }
+        #monitorHead .buttons {
+          gap: 5px 7px;
+        }
+        #pulse i {
+          font-size: 10px;
+        }
+        #speed span {
+          display: none;
+        }
+        #runState {
+          min-height: 32px;
+        }
+        #scenesBar {
+          padding-top: 8px;
+        }
+        #monitorHead {
+          gap: 5px;
+        }
+        main {
+          gap: 8px;
+        }
+        #settings {
+          min-height: 34px;
+        }
+        #health summary {
+          min-height: 32px;
+        }
+        #riskGrid button:lang(ja) {
+          word-break: normal;
+        }
+        #riskGrid button {
+          gap: 4px;
+          overflow-wrap: anywhere;
+        }
+        #riskGrid b {
+          margin-left: auto;
+        }
+        #riskGrid button:lang(en) {
+          word-break: normal;
+        }
+        #riskGrid button {
+          font-size: 11.5px;
+        }
+        #riskNote {
+          font-size: 11.5px;
+          line-height: 1.5;
+        }
+        #health {
+          margin-bottom: 0;
+        }
+        #screens.single .card2 footer {
+          gap: 6px;
+        }
+      }
     </style>
   </head>
   <body>
     <main translate="no">
-      <div class="flex">
+      <div class="flex" id="monitorHead">
         <div>
           <div class="mono mint">VISION　/　04 CHANNELS</div>
           <h1 data-t="title"></h1>
@@ -323,89 +660,106 @@
           ><button id="stop" data-t="stop"></button>
         </div>
       </div>
-      <div class="flex">
+      <div class="flex" id="runState">
         <span id="state" role="status"></span><small id="speed"></small>
+        <button id="toEvents" data-t="jumpEvents"></button>
       </div>
-      <div class="flex" style="margin: 12px 0; flex-wrap: wrap">
-        <a class="action" href="?clip=warehouse" data-t="industrial"></a
-        ><a class="action" href="?clip=mixed" data-t="mixed"></a>
-        <a class="action" href="?clip=paired" data-t="poseDesk"></a>
-        <a class="action" href="?clip=roof" data-t="safetyDesk"></a>
-        <label
-          ><input style="width: auto" type="checkbox" id="adaptive" />
-          <span data-t="adaptive"></span
-        ></label>
-        <label
-          ><input style="width: auto" type="checkbox" id="evidence" />
-          <span data-t="evidence"></span
-        ></label>
+      <div id="scenesBar">
+        <select id="scenePicker"></select>
+        <nav id="presets">
+          <a class="action" href="?clip=tipper" data-t="roadDesk"></a>
+          <a class="action" href="?clip=windsor" data-t="fireDesk"></a>
+          <a class="action" href="?clip=warehouse" data-t="industrial"></a
+          ><a class="action" href="?clip=mixed" data-t="mixed"></a>
+          <a class="action" href="?clip=paired" data-t="poseDesk"></a>
+          <a class="action" href="?clip=roof" data-t="safetyDesk"></a>
+        </nav>
+        <button
+          id="settings"
+          aria-controls="analysisOptions"
+          aria-expanded="false"
+        >
+          <span data-t="options"></span> <span id="optionCount"></span>
+          <span class="caret" aria-hidden="true">⌄</span>
+        </button>
       </div>
-      <div class="flex" style="flex-wrap: wrap; margin: 10px 0">
-        <label
-          ><input type="checkbox" style="width: auto" id="gpu" /> WebGPU ·
-          <span data-t="gpu"></span
-        ></label>
-        <label
-          ><input type="checkbox" style="width: auto" id="gap" />
-          <span data-t="gap"></span
-        ></label>
-        <label
-          ><input type="checkbox" style="width: auto" id="normal" />
-          <span data-t="normal"></span
-        ></label>
-      </div>
-      <section class="card2 pad" style="margin: 10px 0">
-        <label
-          ><input id="visual" type="checkbox" style="width: auto" />
-          <b data-t="visual"></b
-        ></label>
-        <span id="visualStatus" role="status" class="mint"></span>
-        <div><small data-t="visualNote"></small></div>
-      </section>
-      <details id="compareGap" class="card2 pad" hidden>
-        <summary data-t="report"></summary>
-        <p data-t="gapNote"></p>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th data-t="method"></th>
-                <th data-t="detected"></th>
-                <th data-t="falseAlarm"></th>
-                <th data-t="precision"></th>
-              </tr>
-            </thead>
-            <tbody id="gapRows"></tbody>
-          </table>
-          <p data-t="batch"></p>
-          <table>
-            <tbody id="extraRows"></tbody>
-          </table>
+      <div class="card2 pad" id="analysisOptions" hidden>
+        <div class="settingsGrid">
+          <label
+            ><input style="width: auto" type="checkbox" id="adaptive" />
+            <span data-t="adaptive"></span
+          ></label>
+          <label
+            ><input style="width: auto" type="checkbox" id="evidence" />
+            <span data-t="evidence"></span
+          ></label>
+          <label
+            ><input type="checkbox" style="width: auto" id="gpu" /> WebGPU ·
+            <span data-t="gpu"></span
+          ></label>
+          <label
+            ><input type="checkbox" style="width: auto" id="gap" />
+            <span data-t="gap"></span
+          ></label>
+          <label
+            ><input type="checkbox" style="width: auto" id="normal" />
+            <span data-t="normal"></span
+          ></label>
+          <label
+            ><input type="checkbox" style="width: auto" id="recover" />
+            <span data-t="recover"></span
+          ></label>
         </div>
-      </details>
-      <label
-        ><input type="checkbox" style="width: auto" id="recover" />
-        <span data-t="recover"></span
-      ></label>
-      <details>
-        <summary data-t="helpdesk"></summary>
-        <small data-t="guide"></small>
-      </details>
-      <details class="card2 pad" id="health">
-        <summary data-t="perf"></summary>
+        <div class="visionSetup">
+          <label
+            ><input id="visual" type="checkbox" style="width: auto" />
+            <b data-t="visual"></b
+          ></label>
+          <span id="visualStatus" role="status" class="mint"></span>
+          <div><small data-t="visualNote"></small></div>
+        </div>
+        <details id="compareGap" class="card2 pad" hidden>
+          <summary data-t="report"></summary>
+          <p data-t="gapNote"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-t="method"></th>
+                  <th data-t="detected"></th>
+                  <th data-t="falseAlarm"></th>
+                  <th data-t="precision"></th>
+                </tr>
+              </thead>
+              <tbody id="gapRows"></tbody>
+            </table>
+            <p data-t="batch"></p>
+            <table>
+              <tbody id="extraRows"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary data-t="helpdesk"></summary>
+          <small data-t="guide"></small>
+        </details>
+      </div>
+      <details id="health">
+        <summary><span data-t="perf"></span> <span id="pulse"></span></summary>
         <div id="healthCards"></div>
         <small data-t="perfHint"></small>
       </details>
       <div id="riskGrid"></div>
-      <small data-t="smokeNote"></small>
+      <small id="riskNote" data-t="smokeNote"></small>
       <div class="board">
         <div>
           <div id="screens"></div>
           <p id="notice" data-t="notice"></p>
         </div>
-        <aside class="card2 pad">
+        <aside class="card2 pad" id="eventDesk" tabindex="-1">
           <div class="flex">
             <h2 data-t="events"></h2>
+            <button id="toVideo" data-t="jumpVideo"></button>
             <button id="wipe" data-t="clear"></button>
           </div>
           <div id="tools">
