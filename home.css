@@ -441,3 +441,203 @@ footer,
     padding: 5px 7px;
   }
 }
+
+/* A timeline of count differences on the two frozen sample predictions. */
+#studio .hero {
+  margin-top: 18px;
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#studio #tour {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 11px;
+}
+#studio #launchAI {
+  padding: 12px 16px;
+}
+#modeBadge {
+  letter-spacing: 0.055em;
+}
+#modeBadge.isRunning:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 6px;
+}
+#studio .pair section {
+  display: flex;
+  flex-direction: column;
+}
+#studio #difference {
+  padding: 10px 17px 6px;
+  color: #e5f1ff;
+  background: #102238;
+}
+.gapHead {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#studio #gapNext {
+  color: #87f5dd !important;
+  background: #143c49 !important;
+  border: 1px solid #326063 !important;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#studio #gapNext:not(:disabled):hover {
+  background: #225965 !important;
+}
+#studio #gapNext:disabled {
+  opacity: 0.55;
+}
+#gapMap {
+  display: flex;
+  align-items: center;
+  gap: clamp(1px, 0.22vw, 4px);
+  height: 26px;
+  margin-top: 3px;
+}
+#gapMap i {
+  flex: 1;
+  border-radius: 2px;
+  background: #5b768d;
+}
+#gapMap .first {
+  background: #5de9d0;
+}
+#gapMap .second {
+  background: #ffbb56;
+}
+#gapMap .current {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+#studio #trialSpot {
+  width: 100%;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 17px 20px;
+  color: var(--green);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 18px 0;
+  background: var(--paper);
+}
+#studio #trialSpot:hover {
+  border-color: var(--green);
+  text-decoration: none;
+}
+#trialSpot small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 470;
+  margin-top: 3px;
+}
+#trialSpot .runTag {
+  letter-spacing: 0.06em;
+  background: #153349;
+  color: #8ff4db;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#trialSpot span:last-child {
+  margin-left: auto;
+  font-size: 22px;
+}
+#studio :is(button, input, select, a):focus-visible {
+  outline: 3px solid #397bff;
+  outline-offset: 3px;
+}
+#studio #split:focus-visible {
+  outline-offset: -7px;
+}
+#studio #metrics em {
+  font-style: normal;
+}
+#studio #transport {
+  padding-block: 10px;
+}
+#studio .pair {
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 25vw, 375px);
+}
+@media (max-width: 945px) {
+  #studio .pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .heroActions {
+    gap: 7px;
+  }
+  #studio #tour,
+  #studio #launchAI {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  #studio .hero {
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  #studio #trialSpot {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 9px;
+  }
+  #trialSpot .runTag {
+    order: 1;
+  }
+  #trialSpot span:last-child {
+    order: 2;
+  }
+  #trialSpot span:nth-child(2) {
+    order: 3;
+    width: 100%;
+  }
+  #studio #difference {
+    padding: 9px 12px 4px;
+  }
+  .gapHead {
+    font-size: 12px;
+    gap: 6px;
+  }
+  #studio #gapNext {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  #studio #own {
+    padding: 12px;
+  }
+}
+
+#lostClip:not([hidden]),
+#loadHelp {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+#loadHelp p {
+  flex-basis: 100%;
+}
+#view[hidden] {
+  display: none !important;
+}

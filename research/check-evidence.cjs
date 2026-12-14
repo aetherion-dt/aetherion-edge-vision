@@ -1,0 +1,122 @@
+// End-to-end tests against an allow-listed server (quickstart.py or offline.py).
+const { chromium } = require("playwright-core"),
+  assert = require("node:assert/strict");
+const base = process.argv[2] || "http://127.0.0.1:8787/";
+(async () => {
+  const b = await chromium.launch({ channel: "chrome" });
+  const fail = [];
+  try {
+    const p = await b.newPage({
+      locale: "ko-KR",
+      viewport: { width: 1440, height: 996 },
+      reducedMotion: "reduce",
+    });
+    p.setDefaultTimeout(9000);
+    p.on("pageerror", (e) => fail.push(e.message));
+    p.on("request", (r) => {
+      if (
+        !["GET", "HEAD"].includes(r.method()) ||
+        new URL(r.url()).origin !== new URL(base).origin
+      )
+        fail.push(r.url().slice(0, 100));
+    });
+    await p.goto(base + "evidence.html?frame=112");
+    await p.waitForSelector("#paint rect", { state: "attached" });
+    assert.equal(await p.locator("#paint rect").count(), 3);
+    assert.equal(await p.locator(".different").count(), 3);
+    assert.equal(await p.locator(".score output").last().innerText(), "0.4998");
+    await p.locator("#threshold").press("ArrowLeft");
+    assert.equal(await p.locator(".different").count(), 0);
+    assert.equal(await p.locator("#jumpDiff").isDisabled(), true);
+    await p.click("#reset");
+    await p.click("#jumpDiff");
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#frameVideo").currentTime > 7.19 &&
+        !document.querySelector("#frameVideo").seeking,
+    );
+    assert.match(await p.locator("#frameID").innerText(), /F144/);
+    await p.focus("#slot9");
+    await p.keyboard.press("ArrowRight");
+    assert.equal(await p.getAttribute("#slot0", "aria-pressed"), "true");
+    assert.ok(
+      await p.locator("#slot0").evaluate((n) => n === document.activeElement),
+    );
+    await p.click("#slot7");
+    await p.click("#shared");
+    assert.match(await p.innerText("#results"), /434/);
+    assert.match(await p.innerText("#results"), /58.2%/);
+    await p.click("#calibrated");
+    assert.match(await p.innerText("#results"), /112/);
+    const held = await p.innerText("#results");
+    await p.locator("#tune").press("ArrowLeft");
+    assert.match(await p.innerText("#calPreview"), /117/);
+    assert.equal(await p.innerText("#results"), held);
+    await p.reload();
+    await p.waitForSelector("#paint rect", { state: "attached" });
+    assert.equal(await p.inputValue("#tune"), "50");
+    assert.equal(await p.inputValue("#threshold"), "50");
+    await p.click("#sameScene");
+    await p.waitForFunction(
+      () => document.getElementById("film")?.readyState >= 2,
+    );
+    assert.equal(await p.inputValue("#seek"), "28");
+    assert.equal(
+      await p.locator("#film").evaluate((v) => Math.round(v.currentTime * 20)),
+      112,
+    );
+    await p.locator("#split").press("ArrowRight");
+    await p.click("#gapNext");
+    const index = Number(await p.inputValue("#seek"));
+    const counts = await p.locator("#metrics em").allTextContents();
+    assert.notEqual(counts[0], counts[1]);
+    await p.click("#trialSpot");
+    await p.waitForSelector("#curve path", { state: "attached" });
+    assert.equal(new URL(p.url()).hash, "#holdout");
+    await p.click("#back");
+    await p.waitForSelector("#gapMap .current");
+    assert.equal(await p.inputValue("#seek"), String(index));
+    assert.equal(await p.inputValue("#split"), "51");
+    await p.reload();
+    await p.waitForSelector("#gapMap .current");
+    assert.equal(await p.inputValue("#seek"), String(index));
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.click("#more");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.getAttribute("#more", "aria-expanded"), "false");
+    await p.goto(base + "evidence.html?lang=ja&frame=-3&iou=1000");
+    await p.waitForSelector("#paint rect", { state: "attached" });
+    assert.equal(await p.inputValue("#threshold"), "50");
+    assert.equal(await p.locator("html").getAttribute("lang"), "ja");
+    for (const lang of ["en", "ja", "ko"]) {
+      await p.selectOption("#locale", lang);
+      const body = await p.innerText("main");
+      if (lang !== "ko") assert.doesNotMatch(body, /[가-힣]/);
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+    }
+    await p.goto(base + "evidence.html?frame=0");
+    await p.waitForFunction(
+      () => document.querySelector("#paint").children.length === 3,
+    );
+    assert.equal(await p.getAttribute("#slot0", "aria-pressed"), "true");
+    const n = await b.newPage({ javaScriptEnabled: false });
+    for (const file of ["", "evidence.html"]) {
+      await n.goto(base + file);
+      assert.ok((await n.innerText("main")).includes("300"));
+      assert.ok((await n.locator("main a").count()) >= 4);
+    }
+    assert.deepEqual(fail, []);
+    console.log(
+      "Truck thresholds, holdout isolation, scene handoff, browser history, locales, keyboard, JS-off OK",
+    );
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

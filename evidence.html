@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>검출 상자와 오탐 비교 · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="같은 덤프트럭에 그린 두 모델의 상자를 10개 프레임에서 확인하세요. YOLO26s와 RT-DETRv4-S의 오탐, 작은 사람 재현율, CPU 지연을 별도 사진에서 비교합니다."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="evidence.css" />
+  </head>
+  <body data-page="evidence">
+    <noscript
+      ><a href="media/tipper.mp4">MP4 · Ds02006</a> ·
+      <a href="outputs/detector-holdout.json">COCO · JSON</a></noscript
+    >
+    <main translate="no">
+      <div class="page-head">
+        <div>
+          <div class="tag">
+            <i></i> AETHERION　 /　 <span data-t="eyebrow">모델 검증</span>
+          </div>
+          <h1 data-t="title">두 모델의 판정이 갈린 순간</h1>
+        </div>
+        <nav id="studies" class="local-nav" aria-label="실험 선택">
+          <a href="#frames" data-t="jumpFrame">01　검출 상자</a>
+          <a href="#holdout" data-t="jumpStudy">02　오탐과 재현율</a>
+        </nav>
+      </div>
+      <p class="lead" data-t="intro">
+        같은 트럭을 찾은 두 모델의 상자를 사람이 그린 기준 상자와 비교하세요.
+        실제 공개 영상에 미리 계산한 결과를 겹쳐 보여줍니다.
+      </p>
+      <section id="frames" aria-labelledby="frameTitle" class="theatre">
+        <div class="spread">
+          <div class="visual">
+            <div class="stage">
+              <video
+                id="frameVideo"
+                muted
+                playsinline
+                preload="auto"
+                poster="media/tipper.jpg"
+                data-src="media/tipper.mp4"
+                aria-label="Dump truck · 20 fps"
+              ></video>
+              <svg viewBox="0 0 240 135" id="paint" aria-hidden="true"></svg>
+              <div class="flag">
+                <span id="frameID">112 / 160</span
+                ><span id="replayMode" data-t="replay">사전 계산</span>
+              </div>
+              <div id="loading" role="status" data-t="pending">
+                프레임 준비 중
+              </div>
+              <div class="key" role="group" id="layers">
+                <button aria-pressed="true">
+                  <i></i><span data-t="manual">수동 기준</span>
+                </button>
+                <button class="cyan" aria-pressed="true"><i></i>YOLO11n</button>
+                <button class="gold" aria-pressed="true"><i></i>YOLO26n</button>
+              </div>
+            </div>
+            <div class="transport">
+              <button id="prev" aria-label="Previous frame">←</button>
+              <div id="timeline" role="group" aria-label="10 frames"></div>
+              <button id="next" aria-label="Next frame">→</button>
+            </div>
+            <div class="film-foot">
+              <span id="diffCount"></span
+              ><button id="jumpDiff" data-t="jumpDiff">다음 차이 보기 →</button>
+            </div>
+            <p class="dot-help" data-t="dots">
+              왼쪽은 YOLO11n, 오른쪽은 YOLO26n입니다. ● 적중　○ 미달
+            </p>
+          </div>
+          <div class="evaluator">
+            <div class="micro">
+              <span data-t="truck">덤프트럭 한 대</span
+              ><button id="reset" data-t="reset">초기화</button>
+            </div>
+            <h2 id="frameTitle" data-t="frameTitle">찾았는데 왜 미달일까요?</h2>
+            <div class="threshold">
+              <label for="threshold" data-t="overlap">겹침 기준 · IoU</label>
+              <output id="cut" for="threshold">0.50</output>
+              <input
+                type="range"
+                aria-describedby="explanation"
+                min="30"
+                max="90"
+                value="50"
+                step="1"
+                id="threshold"
+              />
+            </div>
+            <div id="modelStats"></div>
+            <p id="explanation" aria-live="polite" data-t="initial">
+              112번 프레임의 YOLO26n 상자는 겹침 비율이 0.4998입니다. 기준을
+              0.49로 바꾸면 결과가 어떻게 달라지는지 확인해 보세요.
+            </p>
+            <div class="cta">
+              <a
+                id="sameScene"
+                href="./?clip=tipper&amp;frame=112"
+                data-t="live"
+                >같은 시점의 영상 열기 ↗</a
+              >
+              <button id="share" data-t="share">링크 복사</button>
+            </div>
+            <div id="shareState" role="status"></div>
+          </div>
+        </div>
+        <div class="error" id="frameError" role="alert" hidden>
+          <span id="frameMessage"></span>
+          <button data-t="retry">다시 시도</button>
+          <a href="./" data-t="sampleLink">샘플로 돌아가기</a>
+        </div>
+      </section>
+      <details class="method">
+        <summary data-t="method1">10개 프레임의 평가 방법과 한계</summary>
+        <p data-t="scoreRule">
+          검출 점수 0.25 이상인 트럭 중 사람이 표시한 기준 상자와 가장 많이
+          겹치는 후보 하나를 봅니다. 겹침 비율은 두 상자의 교집합 면적을 합집합
+          면적으로 나눈 값입니다.
+        </p>
+        <p data-t="sample">
+          동일한 차량을 0.8초 간격으로 10번 관찰했습니다. 다른 차량의 오탐은
+          평가하지 않았습니다. 기준 조절은 저장된 상자를 다시 채점하며 모델은
+          다시 실행되지 않습니다.
+        </p>
+        <div class="references">
+          <a href="outputs/truck-reference.json" data-t="reference">수동 기준</a
+          ><a href="outputs/home-compare.json" data-t="boxes">검출 상자</a
+          ><a
+            href="https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv"
+            >Ds02006 · 2–10 s</a
+          ><a href="https://creativecommons.org/publicdomain/mark/1.0/"
+            >Public domain</a
+          >
+        </div>
+      </details>
+      <section id="holdout" aria-labelledby="holdTitle">
+        <div class="tag">
+          <i></i> 02　/　COCO VAL2017　 ·　
+          <span data-t="offline">오프라인 실험</span>
+        </div>
+        <h2 id="holdTitle" data-t="holdTitle">
+          작게 찍힌 사람을 더 찾으면 오탐은 얼마나 늘까요?
+        </h2>
+        <p class="lead" data-t="holdIntro">
+          처음 300장에서 점수 기준을 정한 뒤, 이전 실험과 겹치지 않는 다른
+          300장에 적용했습니다. 작게 찍힌 사람을 표시한 정답 상자 697개 중 각
+          모델이 몇 개를 찾았는지 비교하세요.
+        </p>
+        <div class="findings">
+          <div class="head-row">
+            <div>
+              <span class="mark" data-t="test">평가용 300장</span>
+              <p class="caption" data-t="people">
+                사람 정답 상자 1,353개 중 작은 상자 697개
+              </p>
+            </div>
+            <div class="switch" role="group" aria-label="Threshold policy">
+              <button id="shared" aria-pressed="false" data-t="shared">
+                같은 점수 기준
+              </button>
+              <button id="calibrated" aria-pressed="true" data-t="calibrated">
+                오탐 기준으로 조정
+              </button>
+            </div>
+          </div>
+          <div class="kpi" id="results" aria-live="polite"></div>
+          <p id="interpret" class="reading">
+            고정한 기준에서 YOLO26s는 작은 사람 284개를, RT-DETRv4-S는 259개를
+            찾았습니다. 전체 사람 오탐은 각각 101건과 112건입니다.
+          </p>
+          <p class="caption" id="interval"></p>
+          <div class="error" id="studyError" role="alert" hidden>
+            <span id="studyMessage"></span>
+            <button data-t="retry">다시 시도</button>
+          </div>
+        </div>
+        <div class="development">
+          <div class="policy">
+            <div class="tag" data-t="development">기준 설정용 300장</div>
+            <h3 data-t="cost">점수 기준은 어떻게 골랐나요?</h3>
+            <p data-t="choose">
+              YOLO26s의 기준 0.35에서 오탐은 113건이었습니다. RT-DETRv4-S는 이
+              수를 넘지 않는 가장 낮은 점수를 0.01 간격으로 찾았습니다.
+            </p>
+            <div class="tune">
+              <label for="tune" data-t="tune">RT-DETRv4-S 점수 기준</label>
+              <output id="modelCut" for="tune">0.51</output>
+              <input
+                id="tune"
+                type="range"
+                min="25"
+                max="85"
+                value="51"
+                step="1"
+              />
+            </div>
+            <div id="calPreview" aria-live="polite"></div>
+            <button id="restore" data-t="restore">
+              선정한 기준으로 돌아가기
+            </button>
+          </div>
+          <div class="chart">
+            <h3 data-t="curve">오탐 수에 따른 작은 사람 재현율</h3>
+            <svg id="curve" viewBox="0 0 460 240" aria-hidden="true"></svg>
+            <div id="plotLegend"></div>
+            <p class="caption" data-t="roll">
+              슬라이더는 기준 설정용 사진만 바꿉니다. 위 평가용 사진의 결과는
+              고정돼 있습니다.
+            </p>
+          </div>
+        </div>
+        <details class="method">
+          <summary data-t="method2">데이터 선정, 모델, CPU 처리 시간</summary>
+          <p data-t="studyMethod">
+            각각 작은 사람이 있는 사진 240장과 사람이 없는 사진 60장입니다. 상자
+            면적이 1,024px² 미만이면 작다고 분류합니다. 두 표본은 같은
+            데이터셋에서 골랐습니다. 실제 거리나 동영상의 경보 성능을 뜻하지
+            않습니다.
+          </p>
+          <p id="timeNote"></p>
+          <p data-t="preprocess">
+            같은 사진을 각 모델에 맞게 전처리했습니다. YOLO26s는 여백을 채워
+            종횡비를 유지했고 RT-DETRv4-S는 640×640으로 크기를 바꿨습니다.
+            기록된 점수의 의미는 모델마다 다릅니다.
+          </p>
+          <div class="references">
+            <a href="outputs/detector-holdout.json" data-t="testRaw"
+              >평가용 원자료</a
+            ><a href="outputs/detector-trial.json" data-t="devRaw"
+              >기준 설정용 원자료</a
+            ><a
+              id="trialDoc"
+              href="https://github.com/aetherion-dt/aetherion-edge-vision"
+              data-t="reproduce"
+              >재현 방법</a
+            ><a href="https://arxiv.org/abs/2510.25257"
+              >RT-DETRv4 · ECCV 2026 ↗</a
+            >
+          </div>
+        </details>
+      </section>
+      <footer>
+        <p id="ctaNote"></p>
+        <a id="modelRun" href="./?clip=mdina" data-t="try"
+          >비교 화면으로 이동 →</a
+        >
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="evidence.js"></script>
+  </body>
+</html>

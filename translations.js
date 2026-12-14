@@ -1,5 +1,6 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "검출 근거": ["Detection evidence", "検出の根拠"],
   "원거리 화재": ["Distant fires", "遠方の火災"],
   "윈저 주차장 차량 화재": [
     "Parking lot fire · Windsor",

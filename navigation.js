@@ -15,6 +15,11 @@
         "4채널 관제",
         "M3 4h18v13H3z M8 21h8 M12 17v4 M3 10h18 M12 4v13",
       ],
+      [
+        "evidence",
+        "검출 근거",
+        "M3 4h18v16H3z M12 4v16 M6 8h3v6H6z M15 9h3v6h-3z",
+      ],
       ["dispatch", "실시간 통합 관제", "M3 4h18v16H3z M12 4v16 M3 12h18"],
       ["browser", "실시간 AI", "M3 6h12v12H3z M15 10l6-4v12l-6-4z"],
       ["operations", "운영 센터", "M3 12h4l3-8 4 16 3-8h4"],
@@ -61,7 +66,7 @@
     0,
     pages.length,
     ...[
-      ["바로 시작", "index", "browser", "catalog", "devices"],
+      ["바로 시작", "index", "evidence", "browser", "catalog", "devices"],
       ["관제 센터", "dispatch", "wall", "operations", "review"],
       ["AI 실험실", "compare", "range", "field", "replay", "pose"],
       ["연구 자료", "lab", "experiments", "fusion", "simulation"],
@@ -96,22 +101,55 @@
  .top{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:58px;padding:5px 0;margin-bottom:20px}.top b{margin-right:auto}.top button{border:1px solid var(--line);padding:7px 10px}.top span{font-size:12px;color:var(--muted)}
  .git{margin-top:auto;padding-top:18px;font-size:13px}#more,#veil{display:none}
  @media(max-width:1100px){nav{display:none}:host([open]) nav{display:flex}:host([open]) #veil{display:block;background:#050c18a6;position:fixed;inset:0;z-index:1000;border-radius:0}#more{display:flex}.top{margin-bottom:12px;gap:6px}.top b{font-size:13px}.top span{display:none}.top button{font-size:13px;padding:7px}}
+ .returnHome{border:1px solid var(--line);padding:8px;display:flex;color:var(--fg)}
+ .top a:focus-visible,.top button:focus-visible,nav a:focus-visible{outline:3px solid #3586fa;outline-offset:1px}
+ @media(max-width:430px){.top{gap:4px}.top button,.top a{padding:6px;font-size:12px}.top svg{width:16px;height:16px}}
+ @media(max-width:355px){.top button,.top a{padding:5px}.top #locale{width:68px;font-size:12px;padding:4px}}
  #locale{background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;border-radius:8px;padding:6px;max-width:100px}@media(max-width:550px){.top b{display:none}#locale{margin-left:auto;max-width:82px}} </style><div class="top"><button id="more" aria-label="전체 메뉴" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button><button id="back">${back ? "← 이전" : "⌂ 홈"}</button><span>Edge Vision　/</span><b>${name}</b><select id="locale" aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="theme"></button></div><button id="veil" aria-label="메뉴 닫기"></button>
  <nav aria-label="데모 이동"><a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
  ${pages.map(([group, ...items]) => "<h3>" + group + "</h3>" + items.map(([file, title, d]) => `<a href="${file === "index" ? "./" : file + ".html"}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}${title}</a>`).join("")).join("")}
  <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a></nav>`;
   document.body.prepend(area);
   const get = (id) => root.getElementById(id);
+  if (back) {
+    const home = document.createElement("a");
+    home.className = "returnHome";
+    home.href = "./";
+    home.setAttribute("aria-label", "홈");
+    home.title = "홈";
+    home.innerHTML = icon("M3 11l9-8 9 8v10h-6v-7H9v7H3z");
+    get("back").after(home);
+  }
   function menu(open) {
     area.toggleAttribute("open", open);
     get("more").setAttribute("aria-expanded", open);
-    if (open) root.querySelector("[aria-current]")?.focus();
+    if (open)
+      (
+        root.querySelector("[aria-current]") || root.querySelector("nav a")
+      ).focus();
     else get("more").focus();
   }
-  get("more").onclick = () => menu(true);
+  const small = matchMedia("(max-width:1100px)");
+  small.addEventListener("change", () => {
+    if (!small.matches && area.hasAttribute("open")) menu(false);
+  });
+  get("more").onclick = () => menu(!area.hasAttribute("open"));
   get("veil").onclick = () => menu(false);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && area.hasAttribute("open")) menu(false);
+    if (!area.hasAttribute("open")) return;
+    if (e.key === "Escape") menu(false);
+    if (e.key === "Tab") {
+      const items = root.querySelectorAll("nav a");
+      const first = items[0],
+        last = items[items.length - 1];
+      if (e.shiftKey && root.activeElement === first) {
+        last.focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && root.activeElement === last) {
+        first.focus();
+        e.preventDefault();
+      }
+    }
   });
   get("back").onclick = () => {
     if (back && history.length > 1) history.back();
@@ -146,9 +184,14 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
     try {
       theme(
         (localStorage.getItem(dir + "theme") ??
-          (["index", "catalog", "lab", "experiments", "devices"].includes(
-            current,
-          )
+          ([
+            "index",
+            "evidence",
+            "catalog",
+            "lab",
+            "experiments",
+            "devices",
+          ].includes(current)
             ? "day"
             : "night")) === "day",
       );

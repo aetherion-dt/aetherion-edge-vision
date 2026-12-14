@@ -1,0 +1,796 @@
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
+  // The Korean column is in the initial, script-independent HTML.
+  const text = {
+    eyebrow: ["Model evaluation", "モデル評価"],
+    title: ["Where the models disagree", "2つのモデルで判定が分かれる瞬間"],
+    jumpFrame: ["01　Inspect a box", "01　検出枠を比較"],
+    jumpStudy: ["02　Recall vs false positives", "02　再現率と誤検出"],
+    intro: [
+      "Compare two predictions for the same truck against a hand-drawn box. The footage is real. The detections were computed in advance.",
+      "同じトラックを囲んだ2つの検出枠を、人が付けた正解枠と見比べます。公開映像に事前解析の結果を重ねています。",
+    ],
+    replay: ["Precomputed", "事前解析"],
+    manual: ["Reference", "正解枠"],
+    dots: [
+      "Left dot · YOLO11n　 Right dot · YOLO26n　 ● Match　○ Miss",
+      "左がYOLO11n、右がYOLO26nです。● 一致　○ 基準未満",
+    ],
+    retry: ["Try again", "再試行"],
+    sampleLink: ["Back to samples", "サンプルに戻る"],
+    truck: ["One truck · 10 frames", "1台のトラック、10フレーム"],
+    frameTitle: ["Why didn’t it count?", "検出したのに不正解？"],
+    reset: ["Reset", "初期化"],
+    jumpDiff: ["Next disagreement →", "判定が分かれた次のコマへ →"],
+    overlap: ["Overlap threshold · IoU", "重なりのしきい値 · IoU"],
+    live: ["Open this frame in the demo ↗", "この場面をデモで開く ↗"],
+    share: ["Copy link", "リンクをコピー"],
+    method1: ["How we scored the ten frames", "10フレームの評価方法と限界"],
+    scoreRule: [
+      "For truck predictions with a score of at least 0.25, we show the box with the most overlap with the hand-drawn reference. IoU divides the area the boxes share by the total area they cover.",
+      "検出スコアが0.25以上のトラックのうち、正解枠と最もよく重なる候補を表示します。IoUは、2つの枠の重なった面積を、両方の枠が覆う面積で割った値です。",
+    ],
+    sample: [
+      "We inspected one vehicle every 0.8 seconds. False positives elsewhere were not scored. Moving the threshold re-scores the recorded boxes without running the models again.",
+      "同じ車両を0.8秒ごとに10回確認しました。ほかの車両の誤検出は評価していません。しきい値を変えると、保存済みの検出枠を再採点します。モデルは再実行しません。",
+    ],
+    reference: ["Reference boxes", "正解枠データ"],
+    boxes: ["Predicted boxes", "検出枠データ"],
+    offline: ["Offline study", "オフライン実験"],
+    holdTitle: [
+      "What does finding more small people cost?",
+      "小さく写った人物を多く見つけると、誤検出はどれだけ増える？",
+    ],
+    holdIntro: [
+      "We set score thresholds on 300 photos and tested them on 300 other photos. Compare the results for the 697 small person boxes in the second set.",
+      "300枚の画像でしきい値を決め、別の300枚で評価しました。評価用の画像に小さく写った人物697件のうち、それぞれのモデルが何件見つけたかを比較できます。",
+    ],
+    test: ["300 held-out images", "評価用の300枚"],
+    people: [
+      "1,353 person boxes · 697 small",
+      "人物の正解枠1,353件のうち小さい枠697件",
+    ],
+    shared: ["Same score cutoff", "同じしきい値"],
+    calibrated: ["Tune for false positives", "誤検出数に合わせて調整"],
+    development: ["300 development images", "調整用の300枚"],
+    cost: ["How did we set the cutoff?", "しきい値の決め方"],
+    choose: [
+      "At a cutoff of 0.35, YOLO26s produced 113 false positives. For RT-DETRv4-S we searched in steps of 0.01 for the lowest cutoff that stayed within this limit.",
+      "YOLO26sはしきい値0.35で113件の誤検出がありました。RT-DETRv4-Sでは誤検出がこの件数を超えない最低のしきい値を0.01刻みで探しました。",
+    ],
+    tune: ["RT-DETRv4-S score cutoff", "RT-DETRv4-Sのしきい値"],
+    restore: ["Restore chosen cutoff", "採用した値に戻す"],
+    curve: [
+      "Small-person recall vs false positives",
+      "誤検出数と小さく写った人物の再現率",
+    ],
+    roll: [
+      "The slider explores development images only. The test results above stay fixed.",
+      "スライダーで変わるのは調整用の結果だけです。上の評価結果には影響しません。",
+    ],
+    method2: [
+      "Image selection, models and CPU timing",
+      "画像の選び方、モデル、CPU処理時間",
+    ],
+    studyMethod: [
+      "Each set has 240 images containing small people and 60 with no people. Small means a box area under 1,024 px². Both sets come from COCO val2017. They do not measure physical distance or video event performance.",
+      "各セットは小さく写った人物を含む240枚と、人物のいない60枚です。枠の面積が1,024px²未満なら小さいとします。どちらもCOCO val2017から抽出しており、物理的な距離や動画の警報性能は評価していません。",
+    ],
+    preprocess: [
+      "Both models saw the same photos. YOLO26s preserves the aspect ratio with padding. RT-DETRv4-S resizes to a 640 × 640 square. Model scores are on different scales.",
+      "両モデルに同じ画像を使いました。YOLO26sは縦横比を保って余白を付け、RT-DETRv4-Sは640×640にリサイズします。スコアの尺度はモデルごとに異なります。",
+    ],
+    testRaw: ["Held-out data", "評価データ"],
+    devRaw: ["Development data", "調整データ"],
+    reproduce: ["Reproduce the study", "実験を再現する"],
+    try: ["Open model comparison →", "モデル比較を開く →"],
+    pending: ["Loading frame…", "フレームを読み込み中…"],
+  };
+  const labels = Array.from(document.querySelectorAll("[data-t]"), (el) => [
+    el,
+    el.textContent,
+  ]);
+  const params = new URLSearchParams(location.search);
+  const v = $("frameVideo"),
+    seek = $("threshold");
+  let frames = [],
+    pos = 0,
+    ref,
+    test,
+    dev,
+    failed = false,
+    studyFailed = false;
+  let calibrated = params.get("policy") !== "same",
+    cutoff = 50;
+  const layers = [...$("layers").querySelectorAll("button")];
+  const initialLayers = params.get("layers");
+  const visible = (i) => layers[i].getAttribute("aria-pressed") === "true";
+  function showLayers(bits) {
+    layers.forEach((el, i) =>
+      el.setAttribute("aria-pressed", String(bits[i] === "1")),
+    );
+  }
+  if (/^[01]{3}$/.test(initialLayers)) showLayers(initialLayers);
+  layers.forEach((button, i) => {
+    button.onclick = () => {
+      button.setAttribute("aria-pressed", String(!visible(i)));
+      stamp();
+      writeState();
+    };
+  });
+  const names = ["YOLO11n", "YOLO26n"];
+  const percent = (n, d) => ((100 * n) / d).toFixed(1) + "%";
+  const allowed = (v, min, max, fallback) =>
+    Number.isInteger(Number(v)) && Number(v) >= min && Number(v) <= max
+      ? Number(v)
+      : fallback;
+  cutoff = allowed(params.get("iou"), 30, 90, 50);
+  seek.value = cutoff;
+  const get = async (path) => {
+    const res = await fetch("outputs/" + path + ".json");
+    if (!res.ok) throw Error(path);
+    return res.json();
+  };
+  function writeState() {
+    if (!frames.length) return;
+    const u = new URL(location.href);
+    u.searchParams.set("frame", frames[pos].n);
+    u.searchParams.set("iou", cutoff);
+    u.searchParams.set("policy", calibrated ? "fixed" : "same");
+    const bits = layers.map((_, i) => Number(visible(i))).join("");
+    if (bits !== "111") u.searchParams.set("layers", bits);
+    else u.searchParams.delete("layers");
+    if ($("tune").value !== "51") u.searchParams.set("tune", $("tune").value);
+    else u.searchParams.delete("tune");
+    history.replaceState(history.state, "", u);
+  }
+  function intersection(a, b) {
+    const area = (r) => Math.max(0, r[2] - r[0]) * Math.max(0, r[3] - r[1]);
+    const both = area([
+      Math.max(a[0], b[0]),
+      Math.max(a[1], b[1]),
+      Math.min(a[2], b[2]),
+      Math.min(a[3], b[3]),
+    ]);
+    return both / Math.max(1e-9, area(a) + area(b) - both);
+  }
+  function framesFor(input, all) {
+    const [w, h] = input.size;
+    return input.boxes.map(([n, ...gt]) => {
+      const pair = all[input.clip].frames[n / input.stride];
+      const models = pair.map((rows) => {
+        const candidates = rows
+          .filter(([cls, conf]) => cls === input.class && conf >= input.cutoff)
+          .map(([, score, x, y, r, d]) => {
+            const box = [x * w, y * h, r * w, d * h];
+            return { iou: intersection(box, gt), box, score };
+          })
+          .sort((a, b) => b.iou - a.iou);
+        return candidates[0] || { iou: 0, score: null, box: null };
+      });
+      return { n, gt, models };
+    });
+  }
+  function rectangle(r, color, dash) {
+    if (!r) return "";
+    const [x, y, right, bottom] = r;
+    return (
+      '<rect x="' +
+      x +
+      '" y="' +
+      y +
+      '" width="' +
+      (right - x) +
+      '" height="' +
+      (bottom - y) +
+      '" stroke="' +
+      color +
+      '" fill="none" vector-effect="non-scaling-stroke" stroke-width="' +
+      (dash ? 2 : 2.5) +
+      '" ' +
+      (dash ? 'stroke-dasharray="7 4"' : "") +
+      "/>"
+    );
+  }
+  function stamp() {
+    if (!frames.length || failed || v.seeking || v.readyState < 2) return;
+    const f = frames[pos];
+    if (Math.floor(v.currentTime * ref.fps) !== f.n) return;
+    $("paint").innerHTML =
+      (visible(1) ? rectangle(f.models[0].box, "#50ffe1") : "") +
+      (visible(2) ? rectangle(f.models[1].box, "#ffb93e") : "") +
+      (visible(0) ? rectangle(f.gt, "#fff", true) : "");
+    $("loading").hidden = true;
+  }
+  function select(i, focus = false, save = true) {
+    if (!frames.length || failed) return;
+    pos = (i + frames.length) % frames.length;
+    const target = (frames[pos].n + 0.25) / ref.fps;
+    if (!failed && v.readyState >= 1) {
+      $("paint").replaceChildren();
+      $("loading").hidden = false;
+      if (Math.abs(v.currentTime - target) < 0.0005) stamp();
+      else v.currentTime = target;
+    }
+    renderFrame();
+    if (focus) $("slot" + pos).focus();
+    if (save) writeState();
+  }
+  const pass = (m) => m.iou >= cutoff / 100;
+  const differs = (f) => pass(f.models[0]) !== pass(f.models[1]);
+  function renderFrame() {
+    if (!frames.length || failed) return;
+    const f = frames[pos],
+      ok = f.models.map(pass),
+      limit = cutoff / 100;
+    $("cut").textContent = limit.toFixed(2);
+    $("frameID").textContent =
+      "F" +
+      String(f.n).padStart(3, "0") +
+      "　/　" +
+      (f.n / ref.fps).toFixed(2) +
+      " s";
+    $("sameScene").href =
+      "./?clip=tipper&frame=" + f.n + "&lang=" + document.documentElement.lang;
+    $("modelStats").style.setProperty("--threshold", cutoff + "%");
+    $("modelStats").innerHTML = f.models
+      .map((m, i) => {
+        const n = frames.filter((f) => pass(f.models[i])).length;
+        const note = ok[i]
+          ? t("Match", "적중", "一致")
+          : t("Below cutoff", "기준 미달", "基準未満");
+        return (
+          '<div class="score ' +
+          (i ? "gold" : "cyan") +
+          '"><div><b>' +
+          names[i] +
+          "</b><output>" +
+          m.iou.toFixed(4) +
+          '</output></div><div class="meter"><i style="width:' +
+          m.iou * 100 +
+          '%"></i></div><div><span>' +
+          (ok[i] ? "✓ " : "× ") +
+          note +
+          "　·　" +
+          t("Score", "점수", "スコア") +
+          " " +
+          (m.score?.toFixed(3) ?? "—") +
+          "</span><span>" +
+          n +
+          " / " +
+          frames.length +
+          "</span></div></div>"
+        );
+      })
+      .join("");
+    $("frameTitle").textContent = differs(f)
+      ? t(
+          "Why didn’t it count?",
+          "찾았는데 왜 미달일까요?",
+          "検出したのに不正解？",
+        )
+      : ok[0]
+        ? t("Both boxes match", "두 상자 모두 적중했습니다", "どちらの枠も一致")
+        : t(
+            "Both fall short",
+            "두 상자 모두 기준 미달입니다",
+            "どちらの枠も基準未満",
+          );
+    $("explanation").textContent =
+      f.n === 112 && cutoff === 50
+        ? t(
+            "YOLO26n scores 0.4998 on overlap. Rounding it to 0.50 would hide the miss. Try a cutoff of 0.49.",
+            "YOLO26n의 겹침 비율은 0.4998입니다. 반올림하면 0.50처럼 보입니다. 기준을 0.49로 낮춰 보세요.",
+            "YOLO26nのIoUは0.4998。丸めると0.50に見えます。しきい値を0.49に下げてみましょう。",
+          )
+        : differs(f)
+          ? t(
+              "Both detected the truck. Only one box overlaps the reference enough.",
+              "둘 다 트럭을 찾았지만 하나만 수동 기준과 충분히 겹칩니다.",
+              "両方ともトラックを検出していますが、正解枠と十分に重なるのは一方だけです。",
+            )
+          : t(
+              "The boxes stay put. Changing the cutoff changes how they’re scored.",
+              "기준을 바꿔도 검출 상자의 위치는 같고, 적중 판정만 달라집니다.",
+              "しきい値を変えると、検出枠の位置はそのままで判定だけが変わります。",
+            );
+    const count = frames.filter(differs).length;
+    $("diffCount").textContent = t(
+      "Different verdicts on " + count + " of 10 frames",
+      "10개 중 판정이 갈린 프레임 " + count + "개",
+      "10フレームのうち判定が分かれたのは" + count + "件",
+    );
+    $("jumpDiff").disabled = !frames.some(
+      (row, i) => i !== pos && differs(row),
+    );
+    frames.forEach((row, i) => {
+      const el = $("slot" + i),
+        diff = differs(row);
+      const status = diff
+        ? t("Disagree", "차이", "差あり")
+        : pass(row.models[0])
+          ? t("Both match", "둘 다 적중", "両方一致")
+          : t("Both miss", "둘 다 미달", "両方未満");
+      el.classList.toggle("different", diff);
+      el.setAttribute("aria-pressed", String(i === pos));
+      el.title = el.ariaLabel =
+        t("Frame ", "프레임 ", "フレーム ") + row.n + " · " + status;
+      el.innerHTML =
+        "<span>" +
+        row.n +
+        "</span><i>" +
+        row.models.map((m) => (pass(m) ? "●" : "○")).join(" ") +
+        "</i>";
+    });
+  }
+
+  function drawStudy() {
+    if (!test || !dev) return;
+    const [people, small] = test.truth;
+    $("shared").setAttribute("aria-pressed", String(!calibrated));
+    $("calibrated").setAttribute("aria-pressed", String(calibrated));
+    const column = calibrated ? 1 : 2;
+    const counts = [test.counts[0], test.counts[column]];
+    const limits = test.calibration.thresholds.map((v, i) =>
+      i === 1 && !calibrated ? 0.35 : v,
+    );
+    const values = [
+      [
+        t(
+          "Small-person recall",
+          "작은 사람 재현율",
+          "小さく写った人物の再現率",
+        ),
+        ([, , hits]) => percent(hits, small),
+        ([, , hits]) => hits / small,
+        ([, , hits]) => hits + " / " + small,
+      ],
+      [
+        t("False positives · all sizes", "전체 사람 오탐", "全人物の誤検出"),
+        ([, fp]) => fp,
+        ([, fp]) => fp / 500,
+        () => t("on 300 images", "300장 합계", "300枚の合計"),
+      ],
+      [
+        t("Precision · all sizes", "전체 사람 정밀도", "全人物の適合率"),
+        ([tp, fp]) => percent(tp, tp + fp),
+        ([tp, fp]) => tp / (tp + fp),
+        ([tp, fp]) => tp + " / " + (tp + fp),
+      ],
+    ];
+    const legend = dev.models
+      .map(
+        (n, i) =>
+          '<b class="keyModel m' +
+          i +
+          '">' +
+          n +
+          "　" +
+          limits[i].toFixed(2) +
+          "</b>",
+      )
+      .join("");
+    $("results").innerHTML =
+      '<div class="modelKeys">' +
+      legend +
+      "</div>" +
+      values
+        .map(
+          ([title, n, ratio, detail]) =>
+            '<div class="readingCol"><h3>' +
+            title +
+            "</h3>" +
+            counts
+              .map(
+                (c, i) =>
+                  '<div class="studyLine m' +
+                  i +
+                  '"><span class="keyModel">' +
+                  dev.models[i] +
+                  '</span><div class="bar"><i style="width:' +
+                  Math.min(100, ratio(c) * 100) +
+                  '%"></i></div><b>' +
+                  n(c) +
+                  "</b><small>" +
+                  detail(c, people) +
+                  "</small></div>",
+              )
+              .join("") +
+            "</div>",
+        )
+        .join("");
+    const hits = counts[1][2] - counts[0][2],
+      fp = counts[1][1] - counts[0][1];
+    $("interpret").textContent = calibrated
+      ? t(
+          "After calibration, RT-DETRv4-S found " +
+            Math.abs(hits) +
+            " fewer small people and made " +
+            fp +
+            " more false detections. The development limit didn’t guarantee equal false positives on new images.",
+          "기준을 조정한 RT-DETRv4-S는 작은 사람을 " +
+            Math.abs(hits) +
+            "개 덜 찾았고, 오탐은 " +
+            fp +
+            "건 더 많았습니다. 앞선 사진에서 정한 기준은 새 사진에서 같은 오탐 수를 보장하지 않습니다.",
+          "調整後のRT-DETRv4-Sでは、小さく写った人物の正しい検出が" +
+            Math.abs(hits) +
+            "件少なく、誤検出が" +
+            fp +
+            "件多くなりました。調整用の画像で上限を決めても、別の画像での誤検出数は一致しません。",
+        )
+      : t(
+          "With both cutoffs at 0.35, RT-DETRv4-S found " +
+            hits +
+            " more small people at the cost of " +
+            fp +
+            " additional false detections.",
+          "둘 다 0.35로 맞추면 RT-DETRv4-S가 작은 사람을 " +
+            hits +
+            "개 더 찾지만, 오탐도 " +
+            fp +
+            "건 늘어납니다.",
+          "両方を0.35にそろえると、RT-DETRv4-Sは小さく写った人物を" +
+            hits +
+            "件多く検出する一方で、誤検出も" +
+            fp +
+            "件増えます。",
+        );
+    const ci = test.smallRecallDeltaCI;
+    $("interval").textContent = calibrated
+      ? t(
+          "Small-person recall difference · 95% paired image bootstrap interval",
+          "작은 사람 재현율 차이 · 사진별 짝을 유지한 부트스트랩 95% 구간",
+          "再現率の差 · 画像ごとのペアを保ったブートストラップ95%区間",
+        ) +
+        "　" +
+        ((100 * hits) / small).toFixed(2) +
+        " pp　[" +
+        ci[0] +
+        ", " +
+        ci[1] +
+        "]　·　5,000 ×"
+      : t(
+          "The same numerical cutoff need not mean the same confidence for different models.",
+          "같은 점수라도 모델에 따라 신뢰도의 의미가 다를 수 있습니다.",
+          "同じ数値でも、モデルが違えば確信度の意味は変わります。",
+        );
+    $("timeNote").textContent =
+      t(
+        "CPU time on development images. Median / p95, three runs per image. Browser runtime is measured separately.",
+        "기준 설정용 사진의 CPU 처리 시간입니다. 사진당 3회 측정한 중앙값을 모아 중앙값과 95백분위를 냈습니다. 브라우저 속도와 구분합니다.",
+        "調整用画像でのCPU処理時間。各画像を3回測った中央値から、全体の中央値と95パーセンタイルを求めました。ブラウザでの実行時間は別に測定します。",
+      ) +
+      " " +
+      dev.models
+        .map(
+          (name, i) => name + " " + dev.summary.latency[i].join(" / ") + " ms",
+        )
+        .join("　·　");
+    tune();
+  }
+  function tune() {
+    if (!test || !dev) return;
+    const c = test.calibration;
+    const chosen = Number($("tune").value) / 100;
+    const i = c.cuts.indexOf(chosen),
+      [, , small] = c.counts[i];
+    const fp = c.counts[i][1],
+      max = dev.summary.truth[1],
+      budget = c.fpLimit;
+    $("modelCut").textContent = chosen.toFixed(2);
+    $("calPreview").innerHTML =
+      "<div><b>" +
+      percent(small, max) +
+      "</b> " +
+      t("small-person recall", "작은 상자 재현율", "小さい枠の再現率") +
+      "</div><div><b>" +
+      fp +
+      "</b> " +
+      t("false positives", "오탐", "誤検出") +
+      "</div>";
+    $("restore").disabled = chosen === c.thresholds[1];
+    const w = 375,
+      h = 171,
+      top = 20,
+      left = 57,
+      xmax = Math.ceil(Math.max(...c.counts.map((r) => r[1])) / 200) * 200;
+    const X = (n) => left + (w * n) / xmax,
+      Y = (n) => top + h * (1 - n / 100);
+    const path = c.counts
+      .map((r, j) => (j ? "L" : "M") + X(r[1]) + " " + Y((100 * r[2]) / max))
+      .join(" ");
+    const axis =
+      [0, 25, 50, 75, 100]
+        .map(
+          (v) =>
+            '<path class="gridRule" d="M' +
+            left +
+            " " +
+            Y(v) +
+            "h" +
+            w +
+            '"/><text x="46" y="' +
+            (Y(v) + 4) +
+            '" text-anchor="end">' +
+            v +
+            "%</text>",
+        )
+        .join("") +
+      [0, 0.25, 0.5, 0.75, 1]
+        .map(
+          (v) =>
+            '<text x="' +
+            X(v * xmax) +
+            '" y="210" text-anchor="middle">' +
+            v * xmax +
+            "</text>",
+        )
+        .join("");
+    const base = dev.summary.thresholds.find((r) => r.threshold === 0.35)
+      .counts[0];
+    $("curve").innerHTML =
+      axis +
+      '<path class="calLine" d="M' +
+      X(budget) +
+      " " +
+      top +
+      "v" +
+      h +
+      '"/><path d="' +
+      path +
+      '" class="chartLine"/><circle cx="' +
+      X(fp) +
+      '" cy="' +
+      Y((100 * small) / max) +
+      '" r="6" class="dotB"/><rect x="' +
+      (X(base[1]) - 5) +
+      '" y="' +
+      (Y((100 * base[2]) / max) - 5) +
+      '" width="10" height="10" class="dotA"/><text x="245" y="236" text-anchor="middle">' +
+      t("False positives", "전체 오탐 수", "誤検出数") +
+      "</text>";
+    $("plotLegend").innerHTML =
+      '<span class="keyModel m0">YOLO26s · 0.35</span><span class="keyModel m1">RT-DETRv4-S · ' +
+      chosen.toFixed(2) +
+      "</span>";
+  }
+  const localStudy = !!document.querySelector(
+    'meta[name="edge-study"][content="rtv4"]',
+  );
+  function translate() {
+    const lang = document.documentElement.lang;
+    for (const [el, ko] of labels) {
+      const phrases = text[el.dataset.t];
+      if (phrases) el.textContent = t(phrases[0], ko, phrases[1]);
+    }
+    document.title =
+      t("Detection evidence", "검출 근거", "検出の根拠") +
+      " · Aetherion Edge Vision";
+    $("trialDoc").href =
+      "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial" +
+      t("", ".ko", ".ja") +
+      ".md";
+    $("shareState").textContent = "";
+    $("studies").ariaLabel = t("Studies", "실험 선택", "実験を選択");
+    $("layers").ariaLabel = t(
+      "Show or hide boxes",
+      "검출 상자 보이기 및 숨기기",
+      "枠の表示・非表示",
+    );
+    layers.forEach((el) => {
+      el.title = t(
+        "Show or hide this box",
+        "상자 표시 전환",
+        "枠の表示を切り替える",
+      );
+    });
+    $("prev").ariaLabel = t("Previous frame", "이전 프레임", "前のフレーム");
+    $("next").ariaLabel = t("Next frame", "다음 프레임", "次のフレーム");
+    $("timeline").ariaLabel = t(
+      "Ten frames. Use arrow keys.",
+      "10개 프레임. 좌우 화살표로 이동",
+      "10フレーム。左右キーで移動",
+    );
+    $("frameVideo").ariaLabel = t(
+      "Truck on a construction site",
+      "공사 현장의 덤프트럭",
+      "工事現場のダンプトラック",
+    );
+    $("ctaNote").textContent = localStudy
+      ? t(
+          "The study graphs are ready on this device. Start live comparison to run the two models.",
+          "연구용 모델이 이 기기에 준비됐습니다. 비교 화면에서 두 모델을 실행하세요.",
+          "研究用モデルをこの端末に用意しました。比較画面から両モデルを実行できます。",
+        )
+      : t(
+          "The online demo runs the standard model pairs. For RT-DETRv4-S, follow the local study instructions.",
+          "온라인 데모는 기본 모델 조합을 실행합니다. RT-DETRv4-S는 재현 문서에 따라 로컬 연구 모드에서 실행할 수 있습니다.",
+          "オンラインデモでは標準のモデルを使います。RT-DETRv4-Sは再現手順に従ってローカル環境で実行できます。",
+        );
+    $("modelRun").href = localStudy
+      ? "./?clip=mdina&plan=transformer"
+      : $("trialDoc").href;
+    $("modelRun").textContent = localStudy
+      ? "YOLO26s × RT-DETRv4-S →"
+      : t("Local setup →", "로컬 실행 안내 →", "ローカル実行の手順 →");
+    renderFrame();
+    drawStudy();
+    showError();
+  }
+  function showError() {
+    $("frameError").hidden = !failed;
+    $("studyError").hidden = !studyFailed;
+    if (failed) {
+      for (const el of document.querySelectorAll(
+        "#layers button, #timeline button",
+      ))
+        el.disabled = true;
+      for (const id of [
+        "threshold",
+        "next",
+        "prev",
+        "jumpDiff",
+        "reset",
+        "share",
+      ])
+        $(id).disabled = true;
+      $("loading").hidden = true;
+      $("paint").replaceChildren();
+      v.hidden = true;
+      $("frameID").textContent = "—";
+      $("frameMessage").textContent = t(
+        "Couldn’t load this clip or its annotations. Reload to try again.",
+        "영상 또는 주석을 불러오지 못했습니다. 새로고침해 다시 시도하세요.",
+        "映像または注釈を読み込めません。ページを再読み込みしてください。",
+      );
+    }
+    if (studyFailed)
+      for (const id of ["shared", "calibrated", "tune", "restore"])
+        $(id).disabled = true;
+    if (studyFailed)
+      $("studyMessage").textContent = t(
+        "Study data unavailable. Check the links below.",
+        "연구 데이터를 열 수 없습니다. 아래 원자료 링크를 확인하세요.",
+        "実験データを読み込めません。下のリンクをご確認ください。",
+      );
+  }
+  for (const button of document.querySelectorAll(".error button"))
+    button.onclick = () => location.reload();
+  addEventListener("visionlanguage", translate);
+  $("timeline").onkeydown = (e) => {
+    if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+      e.preventDefault();
+      select(pos + (e.key === "ArrowRight" ? 1 : -1), true);
+    }
+  };
+  $("prev").onclick = () => select(pos - 1);
+  $("next").onclick = () => select(pos + 1);
+  $("jumpDiff").onclick = () => {
+    for (let i = 1; i < frames.length; i++)
+      if (differs(frames[(pos + i) % frames.length])) {
+        select(pos + i);
+        return;
+      }
+  };
+  seek.oninput = () => {
+    cutoff = +seek.value;
+    renderFrame();
+    writeState();
+  };
+  $("reset").onclick = () => {
+    showLayers("111");
+    seek.value = cutoff = 50;
+    select(frames.findIndex((f) => f.n === 112));
+  };
+  $("share").onclick = async () => {
+    writeState();
+    const url = new URL(location.pathname, location.origin);
+    for (const key of ["frame", "iou", "policy", "tune", "layers"]) {
+      const v = new URL(location.href).searchParams.get(key);
+      if (v !== null) url.searchParams.set(key, v);
+    }
+    url.searchParams.set("lang", document.documentElement.lang);
+    url.hash = "frames";
+    try {
+      await navigator.clipboard.writeText(url.href);
+      $("shareState").textContent = ["127.0.0.1", "localhost"].includes(
+        location.hostname,
+      )
+        ? t(
+            "Local link copied · use on this device",
+            "이 기기에서 열 수 있는 로컬 링크를 복사했습니다",
+            "この端末で開けるローカルリンクをコピーしました",
+          )
+        : t("Link copied", "링크를 복사했습니다", "リンクをコピーしました");
+    } catch {
+      const x = document.createElement("input");
+      x.readOnly = true;
+      x.ariaLabel = t("Frame link", "현재 프레임 링크", "フレームのリンク");
+      x.value = url.href;
+      $("shareState").replaceChildren(x);
+      x.select();
+    }
+  };
+  for (const k of ["shared", "calibrated"])
+    $(k).onclick = () => {
+      calibrated = k === "calibrated";
+      drawStudy();
+      writeState();
+    };
+  $("tune").value = allowed(params.get("tune"), 25, 85, 51);
+  $("tune").oninput = () => {
+    tune();
+    writeState();
+  };
+  $("restore").onclick = () => {
+    $("tune").value = 51;
+    tune();
+    writeState();
+  };
+  v.onloadedmetadata = () => select(pos, false, false);
+  v.onseeked = stamp;
+  v.onloadeddata = stamp;
+  v.onerror = () => {
+    failed = true;
+    showError();
+  };
+  translate();
+  // An 8 s, 3.5 MiB public extract. A blob lets plain static servers without
+  // HTTP Range support seek just as precisely as the offline server.
+  let clipUrl;
+  fetch(v.dataset.src)
+    .then((response) => {
+      if (!response.ok) throw Error(response.status);
+      return response.blob();
+    })
+    .then((blob) => {
+      clipUrl = URL.createObjectURL(blob);
+      v.src = clipUrl;
+    })
+    .catch(() => {
+      failed = true;
+      showError();
+    });
+  addEventListener("pagehide", (event) => {
+    if (!event.persisted && clipUrl) URL.revokeObjectURL(clipUrl);
+  });
+  Promise.all([get("truck-reference"), get("home-compare")])
+    .then(([input, all]) => {
+      ref = input;
+      frames = framesFor(input, all);
+      frames.forEach((row, i) => {
+        const b = document.createElement("button");
+        b.id = "slot" + i;
+        b.onclick = () => select(i);
+        $("timeline").append(b);
+      });
+      if (failed) return showError();
+      const n = Number(params.get("frame") ?? 112);
+      select(
+        frames.findIndex((f) => f.n === n) === -1
+          ? 7
+          : frames.findIndex((f) => f.n === n),
+        false,
+        false,
+      );
+    })
+    .catch(() => {
+      failed = true;
+      showError();
+    });
+  Promise.all([get("detector-holdout"), get("detector-trial")])
+    .then(([a, b]) => {
+      test = a;
+      dev = b;
+      drawStudy();
+      if (location.hash === "#holdout")
+        $("holdout").scrollIntoView({ behavior: "instant" });
+    })
+    .catch(() => {
+      studyFailed = true;
+      showError();
+    });
+})();

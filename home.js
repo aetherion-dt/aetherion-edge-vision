@@ -11,10 +11,12 @@
     root = $("studio");
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   root.hidden = true;
-  root.innerHTML = `<div class="intro"><div><strong>EDGE VISION　 /　 A + B</strong><h1 id="headline"></h1></div><a id="launchAI"></a></div>
+  root.innerHTML = `<div class="intro hero"><div><strong>EDGE VISION　 /　 <span id="modeBadge"></span></strong><h1 id="headline"></h1></div><div class="heroActions"><a id="tour" href="evidence.html?frame=112"></a><a id="launchAI"></a></div></div>
 <div class="pair"><section><div id="view"><video id="film" muted playsinline preload="auto"></video><canvas id="marks" width="960" height="540"></canvas><b>A　YOLO11n</b><b>B　YOLO26n</b><input id="split" type="range" value="50"></div>
+<div id="lostClip" role="alert" hidden><span></span> <button id="reloadClip"></button></div><div id="difference" hidden><div class="gapHead"><span id="gapText"></span><button id="gapNext" type="button"></button></div><div id="gapMap" aria-hidden="true"></div></div>
 <div id="transport"><button id="play"></button><input type="range" id="seek" min="0" value="5"><output id="clock"></output></div><div id="own"><b id="localTitle"></b><select id="target"><option value="person"></option><option value="vehicle"></option></select><button id="openLocal"></button><button id="openCam"></button><input type="file" accept="video/*" id="localFile" hidden><small id="privacy"></small><span id="issue" role="alert"></span></div></section>
 <aside id="details"><label id="planLabel" for="plan"></label><select id="plan"><option value="base">YOLO11n / YOLO26n</option><option value="scale">YOLO26n / YOLO26s</option><option value="focus">YOLO26n / YOLO26s + ROI</option></select><button id="dual"></button><small id="progressPair" role="status"></small><strong id="method"></strong><h2 id="name"></h2><div id="scope"></div><div id="metrics"></div><p id="note"></p><a id="desk"></a></aside></div>
+<a id="trialSpot" href="evidence.html#holdout"><span class="runTag">ECCV 2026</span><span><b id="trialText"></b><small id="trialDesc"></small></span><span aria-hidden="true">→</span></a>
 <div class="intro"><h2 id="pick"></h2><a id="gallery" href="catalog.html"></a></div><div id="strip"></div><p><a id="studyLink" href="#trials"></a>　 <a id="scoresLink" href="compare.html"></a>　 <a id="legacy" href="range.html?overview=1"></a></p>`;
   if (document.querySelector('meta[name="edge-study"][content="rtv4"]')) {
     $("plan").add(new Option("YOLO26s / RT-DETRv4-S", "transformer"));
@@ -31,6 +33,64 @@
   let local = null,
     epoch = 0,
     issue = "";
+  const initial = new URLSearchParams(location.search);
+  const bounded = (value, low, high, fallback) => {
+    const n = Number(value);
+    return value !== null && Number.isInteger(n) && n >= low && n <= high
+      ? n
+      : fallback;
+  };
+  split.value = bounded(initial.get("split"), 0, 100, 50);
+  let publicIndex = 5,
+    publicKey;
+  let gaps = [];
+  function savePosition() {
+    if (!key || local || !data?.[key]) return;
+    publicIndex = idx;
+    publicKey = key;
+    const u = new URL(location.href);
+    u.searchParams.set("clip", key);
+    u.searchParams.set("frame", idx * 4);
+    if (+split.value !== 50) u.searchParams.set("split", split.value);
+    else u.searchParams.delete("split");
+    if ($("plan").value !== "base") u.searchParams.set("plan", $("plan").value);
+    else u.searchParams.delete("plan");
+    if (location.href !== u.href) history.replaceState(history.state, "", u);
+  }
+  function gapLabel() {
+    const el = $("difference");
+    el.hidden = !!run || !!local;
+    if (el.hidden) return;
+    const signal = data[key].frames.map(([a, b]) => a.length - b.length);
+    gaps = signal.flatMap((delta, i) => (delta !== 0 ? [i] : []));
+    const max = Math.max(1, ...signal.map(Math.abs));
+    $("gapText").textContent = t(
+      "Different box counts · " + gaps.length + " / " + signal.length,
+      "검출 수가 다른 시점 " + gaps.length + " / " + signal.length + "개",
+      "検出数が異なる時点 " + gaps.length + " / " + signal.length + "件",
+    );
+    $("gapNext").textContent = t(
+      "Next difference →",
+      "다음 차이 →",
+      "次の差分へ →",
+    );
+    $("gapNext").disabled = gaps.length === 0;
+    $("gapMap").innerHTML = signal
+      .map(
+        (delta) =>
+          '<i class="' +
+          (delta === 0 ? "tie" : delta > 0 ? "first" : "second") +
+          '" style="height:' +
+          (delta === 0 ? 3 : 6 + (Math.abs(delta) * 13) / max) +
+          'px"></i>',
+      )
+      .join("");
+  }
+  $("gapNext").onclick = () => {
+    if (run || local || !gaps.length) return;
+    seek.value = gaps.find((n) => n > idx) ?? gaps[0];
+    seek.oninput();
+  };
   function persons() {
     return local ? local.people : ["mdina", "crowd"].includes(key);
   }
@@ -54,6 +114,29 @@
     $("target").disabled = false;
     c.clearRect(0, 0, 960, 540);
   }
+  function clipState(missing) {
+    $("lostClip").hidden = !missing;
+    $("lostClip").querySelector("span").textContent = t(
+      "Clip unavailable. Retry or choose a different scene.",
+      "영상을 읽지 못했습니다. 다시 시도하거나 다른 장면을 선택하세요.",
+      "映像を読み込めません。再試行するか、別の映像を選んでください。",
+    );
+    $("reloadClip").textContent = t(
+      "Reload clip",
+      "영상 다시 열기",
+      "映像を再読み込み",
+    );
+    $("view").hidden = missing;
+    $("play").disabled = missing;
+    $("dual").disabled = missing;
+    if (!local) seek.disabled = missing;
+    if (missing) {
+      $("difference").hidden = true;
+      $("metrics").replaceChildren();
+      $("clock").value = "";
+    }
+  }
+  $("reloadClip").onclick = () => choose(key, idx);
   function localLabels() {
     $("localTitle").textContent = t(
       "Compare your video",
@@ -103,8 +186,10 @@
   async function openLocal(file) {
     const cam = !file;
     stopDual();
+    savePosition();
     const id = ++epoch;
     issue = "";
+    clipState(false);
     const src = (local = { cam, people: $("target").value === "person" });
     $("target").disabled = true;
     v.pause();
@@ -174,9 +259,18 @@
       ? ["A　YOLO26n", "B　YOLO26s" + (run.plan === "focus" ? " + ROI" : "")]
       : ["A　YOLO11n", "B　YOLO26n"];
   }
-  $("plan").onchange = liveLabels;
+  $("plan").onchange = () => {
+    liveLabels();
+    savePosition();
+  };
   function liveLabels() {
     $("plan").disabled = !!run || !!local;
+    $("modeBadge").textContent = run
+      ? t("LIVE ON DEVICE", "브라우저 추론", "ブラウザで推論中")
+      : local
+        ? t("LOCAL INPUT", "로컬 입력", "端末内の映像")
+        : t("PRECOMPUTED", "사전 계산", "事前解析");
+    $("modeBadge").classList.toggle("isRunning", !!run);
     $("planLabel").textContent = t(
       "Live model pair",
       "실시간 비교 모델",
@@ -241,7 +335,7 @@
     }
     v.pause();
     if (restore) {
-      choose(key);
+      choose(key, publicKey === key ? publicIndex : 5);
       failed = error;
     }
     label();
@@ -369,9 +463,28 @@
     }
   }
   $("dual").onclick = () => (run || local ? stopDual() : begin());
-  addEventListener("pagehide", () => stopDual());
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.composedPath().some((el) => el.nodeName === "A")) savePosition();
+    },
+    true,
+  );
+  addEventListener("pagehide", () => {
+    savePosition();
+    stopDual();
+  });
   function paint() {
     if (!data || !key) return;
+    if (!$("lostClip").hidden) return;
+    if (!local && !run) {
+      const selected = $("gapMap").children[idx];
+      const old = $("gapMap").querySelector(".current");
+      if (old !== selected) {
+        old?.classList.remove("current");
+        selected?.classList.add("current");
+      }
+    }
     const { frames } = data[key],
       median = run ? run.ms : data[key].median,
       pair = run ? run.out : frames[idx],
@@ -417,6 +530,22 @@
       "한 장면, 두 모델",
       "同じ映像で2つのモデルを比較",
     );
+    gapLabel();
+    $("tour").textContent = t(
+      "Why do the boxes differ?",
+      "검출 상자는 왜 다를까?",
+      "検出枠がずれる理由を見る",
+    );
+    $("trialText").textContent = t(
+      "What happens when we limit false positives?",
+      "오탐에 상한을 두면 결과가 달라질까요?",
+      "誤検出数に上限を設けるとどうなる？",
+    );
+    $("trialDesc").textContent = t(
+      "YOLO26s vs RT-DETRv4-S · 300 development images + 300 held out",
+      "YOLO26s와 RT-DETRv4-S · 기준 설정 300장과 별도 평가 300장",
+      "YOLO26s と RT-DETRv4-S · 調整用300枚、評価用300枚",
+    );
     $("launchAI").textContent =
       t(
         "Run AI in your browser",
@@ -432,9 +561,9 @@
         : t("Vehicle boxes", "차량 감지 박스 수", "車両の検出枠数")) +
       (run && run.plan !== "base" ? "　≥ 0.35" : "　≥ 0.25");
     $("note").textContent = t(
-      "Drag to reveal either overlay. Counts cover the full frame. Bars show median CPU time per sample on one machine. Accuracy is unscored.",
-      "경계를 끌어 두 결과를 살펴보세요. 숫자는 전체 화면의 박스 수, 막대는 한 기기에서 측정한 CPU 처리 시간 중앙값입니다. 정확도는 평가하지 않았습니다.",
-      "境界線を動かして検出枠を見比べます。数字は画面全体の枠数、棒は同一端末でのCPU処理時間の中央値です。精度は未評価です。",
+      "Drag the divider to compare both overlays. The timeline highlights differences in counts across the full frame. More boxes can include false positives.",
+      "경계선을 끌어 두 결과를 비교하세요. 타임라인은 전체 화면에서 검출 수가 다른 시점을 표시합니다. 상자가 많아도 오탐이 섞여 있을 수 있습니다.",
+      "境界線を動かして検出枠を見比べます。タイムラインは画面全体の検出数が異なる時点を示します。枠が多いほど誤検出が増える場合もあります。",
     );
     $("desk").textContent =
       t("Open monitor", "통합 관제로 이동", "監視画面を開く") + " →";
@@ -457,6 +586,7 @@
       .join("");
     liveLabels();
     localLabels();
+    if (!$("lostClip").hidden) clipState(true);
     state();
     paint();
   }
@@ -466,12 +596,14 @@
       ? t("Play", "재생", "再生")
       : t("Pause", "정지", "一時停止");
   }
-  function choose(k) {
+  function choose(k, start = 5) {
     stopDual();
     v.pause();
     key = k;
-    idx = 5;
     seek.max = data[k].frames.length - 1;
+    idx = bounded(start, 0, +seek.max, 5);
+    publicIndex = idx;
+    publicKey = k;
     seek.value = idx;
     $("launchAI").href =
       "browser.html?model=" +
@@ -480,8 +612,14 @@
       k;
     $("desk").href =
       k === "crowd" ? "dispatch.html" : "dispatch.html?clip=" + k;
+    clipState(false);
+    v.onerror = () => {
+      if (key !== k || local) return;
+      stopDual();
+      clipState(true);
+    };
     v.src = "media/" + k + ".mp4";
-    v.currentTime = 1;
+    v.currentTime = idx / 5;
     label();
   }
   function tick() {
@@ -505,8 +643,10 @@
   v.onpause = () => {
     cancelAnimationFrame(raf);
     state();
+    savePosition();
   };
-  $("play").onclick = () => (v.paused ? v.play() : v.pause());
+  $("play").onclick = () =>
+    v.paused ? v.play().catch(() => state()) : v.pause();
   seek.oninput = () => {
     if (run) run.manual = true;
     v.pause();
@@ -517,13 +657,15 @@
     idx = +seek.value;
     v.currentTime = idx / 5;
     paint();
+    savePosition();
   };
   split.oninput = paint;
+  split.onchange = savePosition;
   $("strip").onclick = (e) => {
     const k = e.target.closest("button")?.dataset.key;
     if (k) {
-      history.replaceState(null, "", "?clip=" + k);
       choose(k);
+      savePosition();
       $("strip")
         .querySelector("[aria-pressed=true]")
         .focus({ preventScroll: true });
@@ -532,15 +674,41 @@
   addEventListener("visionlanguage", label);
   try {
     data = await fetch("outputs/home-compare.json").then((r) => r.json());
-    const q = new URLSearchParams(location.search).get("clip");
-    choose(Object.hasOwn(scenes, q) ? q : "mdina");
-  } catch (e) {
-    root.textContent = t(
-      "Cannot load results",
-      "결과를 불러올 수 없습니다",
-      "結果を読み込めません",
+    const q = initial.get("clip");
+    const requested = initial.get("plan");
+    if ([...$("plan").options].some((x) => x.value === requested))
+      $("plan").value = requested;
+    const desired = Object.hasOwn(scenes, q) ? q : "mdina";
+    const n = bounded(
+      initial.get("frame"),
+      0,
+      data[desired].frames.length * 4 - 1,
+      20,
     );
-    console.error(e);
+    choose(desired, Math.floor(n / 4));
+  } catch {
+    data = null;
+    const help = document.createElement("div");
+    help.setAttribute("role", "alert");
+    help.id = "loadHelp";
+    const text = document.createElement("p");
+    const retry = document.createElement("button");
+    const alt = document.createElement("a");
+    retry.onclick = () => location.reload();
+    alt.href = "catalog.html";
+    const translateError = () => {
+      text.textContent = t(
+        "The replay data could not be loaded. Check your connection or open the sample library.",
+        "사전 계산 결과를 읽지 못했습니다. 연결을 확인하거나 샘플 목록을 열어 보세요.",
+        "事前解析の結果を読み込めません。接続を確認するか、サンプル一覧を開いてください。",
+      );
+      retry.textContent = t("Try again", "다시 시도", "再試行");
+      alt.textContent = t("Browse samples →", "샘플 목록 →", "サンプル一覧 →");
+    };
+    translateError();
+    addEventListener("visionlanguage", translateError);
+    help.append(text, retry, alt);
+    root.replaceChildren(help);
   } finally {
     root.hidden = false;
   }

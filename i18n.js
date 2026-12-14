@@ -7,7 +7,15 @@ window.localizeVision = function (root, dir) {
   try {
     lang = localStorage.getItem(key) || lang;
   } catch {}
-  if (!["ko", "en", "ja"].includes(lang)) lang = "en";
+  const queryLang = new URL(location.href).searchParams.get("lang");
+  const languages = ["ko", "en", "ja"];
+  if (languages.includes(queryLang)) {
+    lang = queryLang;
+    try {
+      localStorage.setItem(key, lang);
+    } catch {}
+  }
+  if (!languages.includes(lang)) lang = "en";
   const parts = Object.keys(labels)
     .sort((a, b) => b.length - a.length)
     .map((k) => k.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, "\\$&"));
@@ -172,6 +180,11 @@ window.localizeVision = function (root, dir) {
   }
   select.onchange = () => {
     lang = select.value;
+    const here = new URL(location.href);
+    if (here.searchParams.has("lang")) {
+      here.searchParams.set("lang", lang);
+      history.replaceState(history.state, "", here);
+    }
     try {
       localStorage.setItem(key, lang);
     } catch {}

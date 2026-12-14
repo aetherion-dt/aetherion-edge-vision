@@ -3,15 +3,50 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aetherion Edge Vision · 영상 분석 개요</title>
+    <title>Aetherion Edge Vision · 브라우저에서 같은 장면의 두 모델 비교</title>
+    <meta
+      name="description"
+      content="공개 영상 36편과 브라우저 AI를 체험하세요. 덤프트럭 10개 프레임의 판정 차이, 작은 사람 검출과 오탐을 확인하고 소스 코드로 재현할 수 있습니다."
+    />
     <script>
-      if (location.hash !== "#trials" && location.hash && /^#[a-z]+$/.test(location.hash))
+      if (
+        location.hash !== "#trials" &&
+        location.hash &&
+        /^#[a-z]+$/.test(location.hash)
+      )
         location.replace("replay.html" + location.hash);
     </script>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="home.css" />
   </head>
   <body data-page="index">
-    <main id="studio" translate="no"><p>연구 데이터 준비 중…</p></main>
+    <main id="studio" translate="no">
+      <h1>Aetherion Edge Vision · 컴퓨터 비전 모델 비교</h1>
+      <p>
+        같은 프레임에서 검출 상자를 비교하고 브라우저 안에서 AI를 실행합니다.
+        웹캠과 로컬 영상은 업로드하지 않습니다. 실제 안전 판정용으로 검증하지
+        않은 연구 도구입니다.
+      </p>
+      <p>
+        덤프트럭 한 대를 비교한 10개 프레임에서 기준 상자와의 겹침이 0.50
+        이상이었던 경우는 YOLO11n 10개, YOLO26n 7개였습니다. 작은 사람 검출용
+        사진 300장을 별도로 평가한 결과도 볼 수 있습니다.
+      </p>
+      <nav>
+        <a href="evidence.html">검출 상자의 차이</a> ·
+        <a href="evidence.html#holdout">오탐과 재현율</a> ·
+        <a href="outputs/detector-holdout.json">평가 원자료</a> ·
+        <a href="catalog.html">공개 영상 목록</a> ·
+        <a href="dispatch.html">4채널 관제</a> ·
+        <a href="https://github.com/aetherion-dt/aetherion-edge-vision"
+          >GitHub</a
+        >
+      </nav>
+      <noscript
+        >모델을 실행하려면 JavaScript를 켜세요. 위의 연구 결과와 공개 파일은
+        그대로 열 수 있습니다.</noscript
+      >
+    </main>
     <footer class="foot">
       <a
         href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
