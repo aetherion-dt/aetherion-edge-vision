@@ -80,11 +80,47 @@
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
-  const [meta, pilot] = await Promise.all(
-    ["media/dispatch.json", "outputs/dispatch.json"].map(async (u) =>
-      (await fetch(u)).json(),
+  const [meta, pilot, extra] = await Promise.all(
+    ["media/dispatch.json", "outputs/dispatch.json", "media/scenes.json"].map(
+      async (u) => (await fetch(u)).json(),
     ),
   );
+  const initial = Object.keys(meta);
+  const safety = Object.keys(extra).filter((k) => extra[k].mode !== "fall");
+  Object.assign(labels, {
+    roof: [
+      "Flames between buildings",
+      "건물 사이 불꽃 · 원경",
+      "建物の間の炎・遠景",
+    ],
+    facade: [
+      "Roof and exterior wall · wide view",
+      "지붕과 외벽 · 원경",
+      "屋根と外壁の遠景",
+    ],
+    crane: ["Workers on a crane", "크레인 위 작업자", "クレーン上の作業員"],
+    platform: [
+      "Workers on a distant platform",
+      "작업 발판 · 원거리",
+      "遠方の作業床にいる作業員",
+    ],
+    forward: [
+      "Staged fall · forward while walking",
+      "연출 · 걷다가 앞으로 넘어짐",
+      "転倒の実演・歩行中に前方へ",
+    ],
+    backward: [
+      "Staged fall · backward",
+      "연출 · 뒤로 넘어짐",
+      "転倒の実演・後方へ",
+    ],
+    seated: [
+      "Staged fall · from a seated position",
+      "연출 · 침대에 앉았다가 넘어짐",
+      "転倒の実演・ベッドに座った状態から",
+    ],
+  });
+  for (const k of safety) meta[k] = extra[k];
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
@@ -167,6 +203,9 @@
     if (key === "off") return;
     try {
       if (clips.includes(key)) {
+        if (extra[key]) c.model.value = extra[key].mode;
+        else if (["ppe", "fire"].includes(c.model.value))
+          c.model.value = key === "gate" ? "vehicle" : "rf";
         c.v.poster = "media/" + key + ".jpg";
         c.v.src = "media/" + key + ".mp4";
       } else if (key === "file") {
@@ -210,9 +249,10 @@
     $("screens").classList.toggle("single", i !== null);
   }
   const requested = new URLSearchParams(location.search).get("clip");
-  const order = clips.includes(requested)
-    ? [requested, ...clips.filter((k) => k !== requested)]
-    : clips;
+  const pool = safety.includes(requested) ? safety : initial;
+  const order = pool.includes(requested)
+    ? [requested, ...pool.filter((k) => k !== requested)]
+    : pool;
   order.forEach((key, i) => {
     const el = document.createElement("article");
     el.className = "card2";
@@ -581,7 +621,7 @@
       "</th><th>RF-DETR + ROI · " +
       t("people") +
       "</th></tr>" +
-      order
+      initial
         .map(
           (k) =>
             "<tr><td>" +

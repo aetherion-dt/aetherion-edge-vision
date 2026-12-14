@@ -105,3 +105,16 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - puri.mp4 · puri.jpg · © Government of Odisha · [Two Wheeler Parking at Puri for Suna Besha in 2023.webm](https://commons.wikimedia.org/wiki/File:Two_Wheeler_Parking_at_Puri_for_Suna_Besha_in_2023.webm) · 4–13 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - gate.mp4 · gate.jpg · © Sounds of Changes · [Parking space in Ljubljana.webm](https://commons.wikimedia.org/wiki/File:Parking_space_in_Ljubljana.webm) · 2–11 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [docs/images/dispatch.png](../docs/images/dispatch.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SHA-256](dispatch.json)
+
+## Scenes
+
+原本から一部を抜粋し、音声を除いて960×540の画面に収まるように調整し、20 fpsに変換しました。サムネイルと一覧画面の画像も同じ映像を使用しています。各映像とサムネイルには原本のライセンス、一覧画面の画像にはCC BY-SA 4.0を適用します。
+
+- roof.mp4 · roof.jpg · © Local Black Biz · [House on fire in Lithonia GA 9-25-2017.webm](https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm) · 16–25 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- facade.mp4 · facade.jpg · © Local Black Biz · [House on fire in Lithonia GA 9-25-2017.webm](https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm) · 248–257 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- crane.mp4 · crane.jpg · © Acabashi · [Building construction crane Moira Close Broadwater Farm Haringey 2025 92.webm](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm) · 91–100 s · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- platform.mp4 · platform.jpg · © Acabashi · [Building construction Moira Close Broadwater Farm Haringey 2025 13.webm](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · 209–218 s · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- forward.mp4 · forward.jpg · © Alam et al. · [Subject 2/Fall/17.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/17.mp4) · 0–6.5 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- backward.mp4 · backward.jpg · © Alam et al. · [Subject 2/Fall/13.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/13.mp4) · 0–8.9 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- seated.mp4 · seated.jpg · © Alam et al. · [Subject 4/Fall/15.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/15.mp4) · 0–4.85 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [SHA-256](scenes.json) · [docs/images/scenes.ja.png](../docs/images/scenes.ja.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

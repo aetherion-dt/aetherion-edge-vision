@@ -85,3 +85,56 @@ const modelTitle = {
   fire: "Fire · ONNX",
   fall: "RTMPose-s · 20 Hz",
 };
+
+// Live analysis only. No precomputed tracks for these scenes.
+const researchScenes = [
+  {
+    file: "roof",
+    title: "건물 사이 불꽃 · 원경",
+    credit: "Local Black Biz · CC BY 3.0",
+    mode: "fire",
+    note: "같은 건물 화재의 다른 구간입니다. 불꽃만 검출하며 연기나 화재 여부는 판정하지 않습니다.",
+  },
+  {
+    file: "facade",
+    title: "지붕과 외벽 · 원경",
+    credit: "Local Black Biz · CC BY 3.0",
+    mode: "fire",
+    note: "같은 건물 화재의 다른 구간입니다. 불꽃만 검출하며 연기나 화재 여부는 판정하지 않습니다.",
+  },
+  {
+    file: "crane",
+    title: "크레인 위 작업자",
+    credit: "Acabashi · CC BY-SA 4.0",
+    mode: "ppe",
+    note: "안전모를 쓴 작업자입니다. 원거리와 가림 때문에 검출이 누락될 수 있습니다.",
+  },
+  {
+    file: "platform",
+    title: "작업 발판 · 원거리",
+    credit: "Acabashi · CC BY-SA 4.0",
+    mode: "ppe",
+    note: "안전모를 쓴 작업자입니다. 원거리와 가림 때문에 검출이 누락될 수 있습니다.",
+  },
+  {
+    file: "forward",
+    title: "연출 · 걷다가 앞으로 넘어짐",
+    credit: "Alam et al. · CC BY 4.0",
+    mode: "fall",
+    note: "연출된 연구 영상입니다. 관절이 가려지면 판정을 보류할 수 있습니다.",
+  },
+  {
+    file: "backward",
+    title: "연출 · 뒤로 넘어짐",
+    credit: "Alam et al. · CC BY 4.0",
+    mode: "fall",
+    note: "연출된 연구 영상입니다. 관절이 가려지면 판정을 보류할 수 있습니다.",
+  },
+  {
+    file: "seated",
+    title: "연출 · 침대에 앉았다가 넘어짐",
+    credit: "Alam et al. · CC BY 4.0",
+    mode: "fall",
+    note: "연출된 연구 영상입니다. 관절이 가려지면 판정을 보류할 수 있습니다.",
+  },
+];

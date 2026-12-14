@@ -4,6 +4,12 @@
     args = new URLSearchParams(location.search);
   const outdoor = ["deck", "rig", "puri", "gate"];
   const library = [
+    ...researchScenes.map((s) => [
+      s.file,
+      s.title,
+      { fire: "불꽃", ppe: "안전모", fall: "자세" }[s.mode],
+      s.credit,
+    ]),
     ["deck", "건설 현장 원경", "다중 인원", "Acabashi · CC BY-SA 4.0"],
     ["rig", "나뭇잎 가림 현장", "다중 인원", "Acabashi · CC BY-SA 4.0"],
     [
@@ -48,43 +54,67 @@
     main.innerHTML =
       intro(
         "공개 영상 라이브러리",
-        "20개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
-        action("lab.html#search", "유사 장면 검색 ↗", true),
+        "27개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
+        action("catalog.html?set=new", "새 연구 영상 7편") +
+          action("lab.html#search", "유사 장면 검색 ↗", true),
       ) +
       '<div class="buttons"><input id="q" type="search" placeholder="제목 · 저작자 · 라이선스" aria-label="영상 검색"><select id="group" aria-label="영상 유형">' +
-      ["전체", ...new Set(library.map((a) => a[2]))]
+      ["전체", "새 연구 영상 7편", ...new Set(library.map((a) => a[2]))]
         .map((t) => opt(t, t))
         .join("") +
       '</select><small id="count"></small></div><div class="gallery" id="cards"></div>';
+    const panel = document.createElement("div");
+    if (args.get("set") === "new") $("group").value = "새 연구 영상 7편";
     function update() {
+      const latest = $("group").value === "새 연구 영상 7편";
+      panel.hidden = latest;
+      if (latest) $("resultVideo")?.pause();
       const list = library.filter(
         (a) =>
-          ($("group").value === "전체" || a[2] === $("group").value) &&
-          a.join(" ").toLowerCase().includes($("q").value.trim().toLowerCase()),
+          (latest
+            ? researchScenes.some((s) => s.file === a[0])
+            : $("group").value === "전체" || a[2] === $("group").value) &&
+          a
+            .flatMap((v) => [v, ...(window.visionLabels?.[v] || [])])
+            .join(" ")
+            .toLowerCase()
+            .includes($("q").value.trim().toLowerCase()),
       );
       $("count").textContent = list.length + "개 구간";
       $("cards").innerHTML =
         list
           .map(([k, name, group, credit]) => {
             const sample = samples.find((a) => a.file === k);
-            const link = outdoor.includes(k)
-              ? "dispatch.html?clip=" + k
-              : sample
-                ? "replay.html#" + sample.id
-                : (k === "paired" ? "field" : "range") + ".html?clip=" + k;
-            const model = outdoor.includes(k)
-              ? k === "gate"
-                ? "vehicle"
-                : "rf"
-              : sample?.mode || (k === "paired" ? "multi" : "dfine");
-            return `<div class="card2"><a href="${link}"><img loading="lazy" src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div class="flex details"><a href="${link}">${outdoor.includes(k) ? "실시간 통합 관제" : "리플레이"}</a><a href="browser.html?model=${model}&clip=${k}">브라우저 AI ↗</a></div></div></div>`;
+            const live = researchScenes.find((r) => r.file === k);
+            const link = live
+              ? "browser.html?model=" + live.mode + "&clip=" + k
+              : outdoor.includes(k)
+                ? "dispatch.html?clip=" + k
+                : sample
+                  ? "replay.html#" + sample.id
+                  : (k === "paired" ? "field" : "range") + ".html?clip=" + k;
+            const model = live
+              ? live.mode
+              : outdoor.includes(k)
+                ? k === "gate"
+                  ? "vehicle"
+                  : "rf"
+                : sample?.mode || (k === "paired" ? "multi" : "dfine");
+            return `<div class="card2"><a href="${link}"><img loading="lazy" src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div class="flex details">${live ? (live.mode === "fall" ? "" : `<a href="dispatch.html?clip=${k}">실시간 통합 관제</a>`) : `<a href="${link}">${outdoor.includes(k) ? "실시간 통합 관제" : "리플레이"}</a>`}<a href="browser.html?model=${model}&clip=${k}">브라우저 AI ↗</a></div></div></div>`;
           })
           .join("") || "<p>조건에 맞는 영상이 없습니다.</p>";
     }
-    $("group").onchange = $("q").oninput = update;
+    $("group").onchange = () => {
+      const url = new URL(location.href);
+      if ($("group").value === "새 연구 영상 7편")
+        url.searchParams.set("set", "new");
+      else url.searchParams.delete("set");
+      history.replaceState(null, "", url);
+      update();
+    };
+    $("q").oninput = update;
     update();
     const searches = await get("moments");
-    const panel = document.createElement("div");
     panel.className = "card2 pad";
     panel.style.marginBottom = "18px";
     panel.innerHTML =
@@ -260,7 +290,7 @@
           "영상 분석 개요",
           "공개 영상으로 감지 결과를 확인하고 내 장치에서 직접 실행하세요.",
           action("dispatch.html", "실시간 통합 관제") +
-            action("catalog.html", "영상 20개") +
+            action("catalog.html", "영상 27개") +
             action(
               "browser.html?model=dfine&clip=works",
               "▶ 브라우저 AI",

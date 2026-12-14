@@ -164,7 +164,11 @@ function render() {
       if ($("overlay").checked)
         for (const [label, score, x, y, r, b] of boxes) {
           ctx.strokeRect(x * 960, y * 540, (r - x) * 960, (b - y) * 540);
-          const text = names[label] + " " + Math.round(score * 100) + "%";
+          const text =
+            (window.visionText?.(names[label]) ?? names[label]) +
+            " " +
+            Math.round(score * 100) +
+            "%";
           const width = ctx.measureText(text).width + 14;
           const left = Math.min(x * 960, 960 - width);
           const top = Math.max(0, y * 540 - 27);

@@ -6,6 +6,16 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Seven new clips for live inference](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
+
+Open a clip and select **Run on sample**. The two fire excerpts show the same incident from a distance. Both construction clips show workers wearing helmets. Use them to examine missed helmets and false alarms. Three staged falls show a person falling forward, falling backward and falling from a seated position. These are demonstration clips, with no frame-level ground truth.
+
+[Open four cameras](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=roof) · [Flames between buildings](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=roof) · [Roof and wall](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=facade) · [Crane crew](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=crane) · [Work platform](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=platform) · [Walking forward](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=forward) · [Falling backward](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=backward) · [From a seated position](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=seated)
+
+![Seven new clips for live inference](docs/images/scenes.png)
+
+© Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#scenes) · [SHA-256](media/scenes.json)
+
 ## [Live camera desk](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
 
 Select **Start AI** to run four public clips. Use the source menu on each tile for a local video or an available camera. Grant access only to cameras you intend to use. Choose distinct device names after granting permission. HTTPS or localhost is required. The camera menu uses browser media devices. Network streams require the local edge service.
@@ -33,7 +43,7 @@ The two construction views are from the same site. The parking examples cover ni
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.md)
 
-Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. Some secondary text uses draft machine translations. The catalogue links to 160 source clips by metadata. The 20 bundled samples include one synthetic clip.
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 27 bundled samples include one synthetic clip.
 
 ![Motion and detection](docs/images/experiments.png)
 

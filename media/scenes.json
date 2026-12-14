@@ -1,0 +1,79 @@
+{
+  "roof": {
+    "mode": "fire",
+    "by": "Local Black Biz",
+    "source": "https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 16,
+    "seconds": 9.0,
+    "originalSHA256": "a8bcef249eeaca78c0729ea7cf0ec09799dd85ab01519525fd44582ab914cc7e",
+    "sha256": "b5eb1d4498d0bb022376385ab7ee64c291d18d07c100a10810b0ad38891d131e"
+  },
+  "facade": {
+    "mode": "fire",
+    "by": "Local Black Biz",
+    "source": "https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 248,
+    "seconds": 9.0,
+    "originalSHA256": "a8bcef249eeaca78c0729ea7cf0ec09799dd85ab01519525fd44582ab914cc7e",
+    "sha256": "53a0eb766cc2e0799b527b7fd973e3a60f5d41106e8cc6d800dbe715ef881bc7"
+  },
+  "crane": {
+    "mode": "ppe",
+    "by": "Acabashi",
+    "source": "https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "start": 91,
+    "seconds": 9.0,
+    "originalSHA256": "2aa2e3f900a8deb612b90cade2577b7289542c5ffc9b7aacd14a36d688d2203d",
+    "sha256": "7179d6101a3ced812fbf616106dd6315160bdd6d4178def09e0312beb49adb16"
+  },
+  "platform": {
+    "mode": "ppe",
+    "by": "Acabashi",
+    "source": "https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "start": 209,
+    "seconds": 9.0,
+    "originalSHA256": "363c0dc47800d27a894a26bbbf570729d5e7c4a190f33fdd092a37aa546c6b46",
+    "sha256": "780e67bca18d68c8614f0d06ae91663cc3e08d3d7fa0e9e8afedf82aba9e44f6"
+  },
+  "forward": {
+    "mode": "fall",
+    "by": "Alam et al.",
+    "source": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/17.mp4",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "start": 0,
+    "seconds": 6.5,
+    "originalSHA256": "6dac7d85d2cca8c4ca334b416fbe1e52c059ae71769a5aa72c0671beb58c45fa",
+    "sha256": "78042d96342284e78c043f6f74c64b6759dbcc64048d26d4e13b23784ee4eefb"
+  },
+  "backward": {
+    "mode": "fall",
+    "by": "Alam et al.",
+    "source": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/13.mp4",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "start": 0,
+    "seconds": 8.9,
+    "originalSHA256": "1d98ea500dd2d74e281d4e60f23d882d122dad868d7a8db5113b24c01c99ef7e",
+    "sha256": "3c5de58300a31095e6c654c561ce714a33ce86ca57a4f4f7540786c5e5d82d60"
+  },
+  "seated": {
+    "mode": "fall",
+    "by": "Alam et al.",
+    "source": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/15.mp4",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "start": 0,
+    "seconds": 4.85,
+    "originalSHA256": "4a1867bbff15a80893f081419b2953bb55b0fccb29e66c80c809dd8e0c02144f",
+    "sha256": "2f43b5acc42f53d9d2f757f01723c6422f08827b598d732160c930cdd38e604c"
+  }
+}

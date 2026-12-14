@@ -6,6 +6,16 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [ブラウザで解析できる新着映像7本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
+
+映像を開いて **サンプルで実行** を選んでください。火災の2本は、同じ現場を離れた場所から撮影した映像の別の場面です。工事現場の2本では作業員がヘルメットを着用しています。見逃しや未着用と誤判定する場面を確認できます。転倒の実演は、歩行中に前方へ転ぶ場面、後方へ転ぶ場面、ベッドに座った状態から転ぶ場面の3本です。いずれもデモ用で、フレームごとの正解ラベルはありません。
+
+[4画面で監視する](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=roof) · [建物の間の炎](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=roof) · [屋根と外壁](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=facade) · [クレーン上の作業員](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=crane) · [作業床](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=platform) · [歩行中に前方へ転倒](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=forward) · [後方へ転倒](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=backward) · [座った状態から転倒](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=seated)
+
+![ブラウザで解析できる新着映像7本](docs/images/scenes.ja.png)
+
+© Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#scenes) · [SHA-256](media/scenes.json)
+
 ## [リアルタイム統合監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
 
 **AI 開始**で公開映像4本を解析します。各画面の入力メニューからローカル動画またはカメラを選択してください。使用権限のあるカメラにのみアクセスを許可し、許可後は異なる機器名を選択します。HTTPSまたはlocalhostでブラウザが認識する機器を利用します。ネットワーク配信にはローカルのエッジサービスを使用してください。
@@ -33,7 +43,7 @@
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ja.md)
 
-公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。一部の補足文は機械翻訳の草案です。メタデータ検索から原本160本に移動できます。内蔵サンプル20本のうち1本は合成です。
+公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル27本のうち1本は合成です。
 
 ![動作と検出の実験](docs/images/experiments.png)
 

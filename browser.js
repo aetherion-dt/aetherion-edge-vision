@@ -1,4 +1,5 @@
 let associate = createTracker();
+samples.push(...researchScenes);
 samples.push({
   file: "deck",
   title: "건설 현장 원경",
@@ -313,6 +314,18 @@ el("file").onchange = (e) => {
 el("stop").onclick = () => stop();
 window.addEventListener("pagehide", () => stop());
 
+let previewId = -1;
+function paintPreviewLabel() {
+  ctx.fillStyle = "#081726";
+  ctx.fillRect(20, 20, 266, 40);
+  ctx.fillStyle = "#70eacc";
+  ctx.font = "bold 18px system-ui";
+  const name = "공개 영상 미리보기 · 추론 전";
+  ctx.fillText(window.visionText?.(name) ?? name, 32, 47, 244);
+}
+window.addEventListener("visionlanguage", () => {
+  if (previewId === generation) paintPreviewLabel();
+});
 function preview() {
   stop();
   const id = generation;
@@ -322,11 +335,8 @@ function preview() {
     screenCanvas.width = 960;
     screenCanvas.height = 540;
     ctx.drawImage(poster, 0, 0);
-    ctx.fillStyle = "#081726cc";
-    ctx.fillRect(20, 20, 244, 40);
-    ctx.fillStyle = "#70eacc";
-    ctx.font = "bold 18px system-ui";
-    ctx.fillText("공개 영상 미리보기 · 추론 전", 32, 47);
+    previewId = generation;
+    paintPreviewLabel();
   };
   poster.src = "media/" + el("example").value + ".jpg";
 }

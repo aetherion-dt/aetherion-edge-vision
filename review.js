@@ -41,7 +41,15 @@ function progress() {
 function list() {
   const q = $("query").value.trim().toLowerCase();
   const matches = items.filter((a) =>
-    [a.title, a.keywords, a.decision, a.model, a.note]
+    [
+      a.title,
+      a.keywords,
+      a.decision,
+      a.model,
+      a.note,
+      ...(window.visionLabels?.[a.title] || []),
+      ...(window.visionLabels?.[a.decision] || []),
+    ]
       .join(" ")
       .toLowerCase()
       .includes(q),

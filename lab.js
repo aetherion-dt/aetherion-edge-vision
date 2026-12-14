@@ -135,7 +135,10 @@
       words = $("words").value.trim().toLowerCase();
     const ids = words
       ? Object.keys(titles).filter((k) =>
-          (titles[k] + k).toLowerCase().includes(words),
+          [titles[k], k, ...(window.visionLabels?.[titles[k]] || [])]
+            .join(" ")
+            .toLowerCase()
+            .includes(words),
         )
       : seed
         ? search.similar[seed].slice(0, 5)

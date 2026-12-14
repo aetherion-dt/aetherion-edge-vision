@@ -6,6 +6,16 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [브라우저에서 분석하는 새 영상 7편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
+
+영상을 열고 **공개 영상으로 실행**을 누르세요. 화재 두 편은 같은 현장을 멀리서 촬영한 서로 다른 구간입니다. 건설 현장 두 편은 안전모를 착용한 작업자가 등장해 헬멧을 놓치거나 미착용으로 오인하는지 확인할 수 있습니다. 연출한 쓰러짐 세 편은 걷다가 앞으로 넘어지는 동작, 뒤로 넘어지는 동작, 침대에 앉아 있다가 넘어지는 동작입니다. 프레임별 정답이 없는 시연용 영상입니다.
+
+[4채널 관제 열기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=roof) · [건물 사이 불꽃](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=roof) · [지붕과 외벽](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=facade) · [크레인 작업자](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=crane) · [작업 발판](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=platform) · [걷다가 앞으로](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=forward) · [뒤로 넘어짐](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=backward) · [앉은 자세에서 넘어짐](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=seated)
+
+![브라우저에서 분석하는 새 영상 7편](docs/images/scenes.ko.png)
+
+© Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#scenes) · [SHA-256](media/scenes.json)
+
 ## [실시간 통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
 
 **AI 시작**을 누르면 공개 영상 4편을 분석합니다. 각 화면의 입력 메뉴에서 로컬 영상이나 카메라를 선택하세요. 사용 권한이 있는 카메라만 연결하고, 접근을 허용한 뒤 장치 이름을 서로 다르게 지정하세요. HTTPS 또는 localhost 환경에서 브라우저가 인식하는 장치를 사용합니다. 네트워크 스트림은 로컬 엣지 서비스를 이용하세요.
@@ -33,7 +43,7 @@
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ko.md)
 
-공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 일부 보조 문구는 기계 번역 초안입니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 20편 중 1편은 합성입니다.
+공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 27편 중 1편은 합성입니다.
 
 ![동작과 검출 실험](docs/images/experiments.png)
 

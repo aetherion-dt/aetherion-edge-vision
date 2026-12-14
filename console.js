@@ -78,7 +78,7 @@ function draw(){
   if(heat){
     ctx.fillStyle='#ffe1b7';
     ctx.font='bold 20px system-ui';
-    ctx.fillText('24초 누적 체류 · 노랑 짧음 / 빨강 김',32,766);
+    const heatLabel='24초 누적 체류 · 노랑 짧음 / 빨강 김';ctx.fillText(window.visionText?.(heatLabel)??heatLabel,32,766);
   }
   ctx.font='bold 21px monospace';
   ctx.fillStyle='#9bc0d7';
