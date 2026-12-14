@@ -17,7 +17,7 @@ def public_path(url):
     if file != ROOT / name:
         return None
     if file.parent == ROOT and (
-        file.suffix in (".html", ".css", ".js") or file.name in ("browser-models.json", "gap-head.json", "gap-summary.json")
+        file.suffix in (".html", ".css", ".js") or file.name in ("browser-models.json", "expanded-head.json", "expanded-report.json", "gap-head.json", "gap-summary.json")
     ):
         return file
     if file.parent == ROOT / "media" and file.suffix in (".mp4", ".jpg", ".json"):

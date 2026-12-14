@@ -1,0 +1,22 @@
+{
+  "works": {
+    "eligible": 34,
+    "base": 0,
+    "recovered": 51
+  },
+  "parking": {
+    "eligible": 0,
+    "base": 0,
+    "recovered": 0
+  },
+  "hall": {
+    "eligible": 34,
+    "base": 0,
+    "recovered": 56
+  },
+  "paired": {
+    "eligible": 24,
+    "base": 0,
+    "recovered": 33
+  }
+}

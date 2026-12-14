@@ -6,17 +6,19 @@ function affinity(a, b) {
     Math.max(0, Math.min(a.d, b.d) - Math.max(a.y, b.y));
   return q / (area(a) + area(b) - q || 1);
 }
-function createTracker(enhanced = true, motion = false) {
+function createTracker(enhanced = true, motion = false, recover = false) {
   let tracks = [],
     next = 1,
     last = -1;
   return (input, t, h) => {
-    if (t <= last || t - last > 0.65) {
+    if (t <= last || t - last > (recover ? 0.95 : 0.65)) {
       tracks = [];
       if (t <= last) next = 1;
     }
     last = t;
-    tracks = tracks.filter((a) => t - a.t <= (enhanced ? 0.61 : 0.25));
+    tracks = tracks.filter(
+      (a) => t - a.t <= (recover ? 0.95 : enhanced ? 0.61 : 0.25),
+    );
     const seen = new Set(),
       result = [];
     function associate(boxes, spawn) {
@@ -36,6 +38,20 @@ function createTracker(enhanced = true, motion = false) {
             );
             q = Math.max(q, 0.9 * predicted);
           }
+          if (recover && t - tr.t > 0.61) {
+            // Reject ambiguous hand-offs. Do not resume the previous pose history.
+            if (
+              b.p < 0.35 ||
+              q < 0.42 ||
+              tracks.some(
+                (other) => other !== tr && affinity(other.box, b) > 0.15,
+              ) ||
+              input.some(
+                (other) => other !== b && affinity(tr.box, other) > 0.15,
+              )
+            )
+              continue;
+          }
           if (q > score) {
             score = q;
             best = tr;
@@ -53,6 +69,7 @@ function createTracker(enhanced = true, motion = false) {
             dt = 2 * (t - best.t);
           best.v = [(b.x + b.r - a.x - a.r) / dt, (b.y + b.d - a.y - a.d) / dt];
         }
+        const restored = recover && !!best.box && t - best.t > 0.61;
         best.box = b;
         best.t = t;
         best.trail = [...best.trail, [Math.round((b.x + b.r) / 2), b.d]].slice(
@@ -85,6 +102,7 @@ function createTracker(enhanced = true, motion = false) {
         result.push({
           ...b,
           id: best.id,
+          ...(restored ? { restored: true } : {}),
           trail: best.trail,
           state: !ok ? "hold" : fall ? "fall" : "observe",
         });

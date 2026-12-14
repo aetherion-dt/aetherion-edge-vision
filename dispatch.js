@@ -85,11 +85,37 @@
       async (u) => (await fetch(u)).json(),
     ),
   );
-  let head = null;
+  let head = null,
+    expanded = null;
   const report = await fetch("gap-summary.json")
     .then((r) => r.json())
     .catch(() => null);
+  const more = await fetch("expanded-report.json")
+    .then((r) => r.json())
+    .catch(() => null);
   function comparison() {
+    if (more) {
+      $("extraRows").replaceChildren();
+      for (const [id, name] of [
+        ["old", "TCN 16"],
+        ["expanded", "TCN 48"],
+        ["aligned", "TCN 48 + SigLIP"],
+      ]) {
+        const { tp, fp } = more.summary.paired24[id];
+        const row = document.createElement("tr");
+        for (const value of [
+          name,
+          t("detected") + " " + tp + "/12",
+          t("falseAlarm") + " " + fp + "/12",
+          t("precision") + " " + ((100 * tp) / (tp + fp)).toFixed(1) + "%",
+        ]) {
+          const td = document.createElement("td");
+          td.textContent = value;
+          row.append(td);
+        }
+        $("extraRows").append(row);
+      }
+    }
     if (!report) {
       $("gapRows").textContent = t("gapFail");
       return;
@@ -117,6 +143,28 @@
   const initial = Object.keys(meta);
   const safety = Object.keys(extra).filter((k) => extra[k].mode !== "fall");
   Object.assign(labels, {
+    mixed: ["Four hazards", "위험 유형 4종", "4種類のリスク"],
+    smoke: ["Smoke candidate", "연기 후보", "煙の候補"],
+    smokeNote: [
+      "Counts show retained events. Select a category to filter. Experimental smoke threshold 0.10. Glare can trigger false alerts. Not a fire alarm.",
+      "보관 중인 이벤트 수입니다. 항목을 누르면 필터링합니다. 연기 실험 기준은 0.10이며 빛 번짐에도 반응할 수 있습니다. 화재 경보기로 사용하지 마세요.",
+      "保存中のイベント数です。項目を選ぶと絞り込めます。煙の検出は試験用のしきい値0.10で、光のにじみにも反応します。火災警報器としては使用できません。",
+    ],
+    helpdesk: [
+      "How candidates are counted",
+      "후보 판정 기준",
+      "候補の判定方法",
+    ],
+    batch: [
+      "Offline · subject 4 only · 24 clips. Training clips 16 vs 48. SigLIP uses up to 0.4 s of future video. Live scores below use pose only, in order 16 / 48.",
+      "사전 평가 · 대상자 4의 24편. 학습 16편과 48편을 비교합니다. SigLIP은 이후 최대 0.4초의 영상도 봅니다. 실시간 점수는 자세만 사용하며 16편 / 48편 순입니다.",
+      "事前評価・被験者4の24本。学習用動画16本と48本を比較します。SigLIPは最大0.4秒先も参照します。ライブのスコアは姿勢のみで、16本 / 48本の順です。",
+    ],
+    recover: [
+      "Reconnect short gaps (≤0.95 s)",
+      "짧은 추적 끊김 복구 (최대 0.95초)",
+      "短い追跡中断から復帰（最大0.95秒）",
+    ],
     normal: [
       "Fall samples at 1×",
       "낙상 샘플 원속도",
@@ -222,6 +270,7 @@
       vehicle: "YOLO11n · Vehicle",
       ppe: "PPE · YOLO11n",
       fire: "Fire",
+      smoke: "Smoke · YOLOv8n",
       multi: "YOLO26n · Pose",
     };
   let worker = null,
@@ -262,10 +311,10 @@
   }
   function reset(c) {
     c.rev++;
-    c.gap = null;
+    c.gap = c.expanded = null;
     c.readout.textContent = "";
     c.provider = "";
-    c.pose = createPoseReview();
+    c.pose = createPoseReview($("recover").checked);
     c.confirm = createEvidence();
     c.step = 0;
     c.alerts = new Map();
@@ -305,8 +354,12 @@
     try {
       if (clips.includes(key)) {
         if (extra[key])
-          c.model.value = poseKeys.includes(key) ? "multi" : extra[key].mode;
-        else if (["ppe", "fire", "multi"].includes(c.model.value))
+          c.model.value = poseKeys.includes(key)
+            ? "multi"
+            : requested === "mixed" && key === "facade"
+              ? "smoke"
+              : extra[key].mode;
+        else if (["ppe", "fire", "multi", "smoke"].includes(c.model.value))
           c.model.value = key === "gate" ? "vehicle" : "rf";
         c.v.poster = "media/" + key + ".jpg";
         c.v.src = "media/" + key + ".mp4";
@@ -357,6 +410,8 @@
       inputs
         .filter((c) => ["fire", "ppe"].includes(c.model.value))
         .forEach(reset);
+  $("recover").onchange = () =>
+    inputs.filter((c) => c.model.value === "multi").forEach(reset);
   $("normal").onchange = () => {
     for (const c of inputs)
       if (poseKeys.includes(c.key)) {
@@ -369,13 +424,18 @@
   $("gap").onchange = async () => {
     $("compareGap").hidden = !$("gap").checked;
     for (const c of inputs) {
-      c.gap = null;
+      c.gap = c.expanded = null;
       c.readout.textContent = "";
     }
     if ($("gap").checked && !head) {
       try {
-        head = await (await fetch("gap-head.json")).json();
-        if (head.layers?.length !== 4) throw Error();
+        [head, expanded] = await Promise.all(
+          ["gap-head.json", "expanded-head.json"].map(async (file) =>
+            (await fetch(file)).json(),
+          ),
+        );
+        if (head.layers?.length !== 4 || expanded.layers?.length !== 4)
+          throw Error();
       } catch {
         head = null;
         $("gap").checked = false;
@@ -384,11 +444,14 @@
     }
   };
   const requested = new URLSearchParams(location.search).get("clip");
-  const pool = poseKeys.includes(requested)
-    ? poseKeys
-    : safety.includes(requested)
-      ? safety
-      : initial;
+  const pool =
+    requested === "mixed"
+      ? ["roof", "facade", "crane", "forward"]
+      : poseKeys.includes(requested)
+        ? poseKeys
+        : safety.includes(requested)
+          ? safety
+          : initial;
   const order = pool.includes(requested)
     ? [requested, ...pool.filter((k) => k !== requested)]
     : pool;
@@ -454,9 +517,35 @@
     };
     attach(c, key);
   });
+  let category = "";
   function review() {
+    $("riskGrid").replaceChildren(
+      ...[
+        ["", "#7dcebd"],
+        ["fire", "#ff9965"],
+        ["smoke", "#9eaeea"],
+        ["ppe", "#e6bd5d"],
+        ["multi", "#ed8498"],
+        ["lost", "#99c8e6"],
+      ].map(([id, color]) => {
+        const button = document.createElement("button"),
+          n = document.createElement("b");
+        button.style.setProperty("--tone", color);
+        button.textContent = t(id || "all");
+        button.setAttribute("aria-pressed", String(id === category));
+        n.textContent = events.filter((e) => !id || id === e.type).length;
+        button.append(n);
+        button.onclick = () => {
+          category = id === category ? "" : id;
+          selected = null;
+          review();
+        };
+        return button;
+      }),
+    );
     const visible = events.filter(
       (e) =>
+        (!category || e.type === category) &&
         (!$("filter").value || String(e.i) === $("filter").value) &&
         (!$("openOnly").checked || !e.done),
     );
@@ -545,14 +634,27 @@
     const pose = key === "multi" ? c.pose(boxes, sec) : null;
     c.readout.textContent = "";
     if (pose && $("gap").checked && head) {
-      if (pose.sparse) c.gap = null;
+      if (pose.sparse) c.gap = c.expanded = null;
       c.gap ??= gapTracks(head);
       c.gap(pose.people, sec);
+      c.expanded ??= gapTracks(expanded);
+      const copies = pose.people.map(({ id, points, state }) => ({
+        id,
+        points,
+        state,
+      }));
+      c.expanded(copies, sec);
       c.readout.textContent =
         "TCN · " +
         (pose.people
           .map(
-            (b) => "#" + b.id + " " + (b.tcn == null ? "—" : b.tcn.toFixed(2)),
+            (b, i) =>
+              "#" +
+              b.id +
+              " " +
+              (b.tcn == null ? "—" : b.tcn.toFixed(2)) +
+              " / " +
+              (copies[i].tcn?.toFixed(2) ?? "—"),
           )
           .join("   ") || "—");
     }
@@ -620,6 +722,7 @@
         g.fillText(
           "#" +
             b.id +
+            (b.restored ? " ↻" : "") +
             " " +
             (b.state === "observe"
               ? ""
@@ -696,8 +799,8 @@
       mode = "live";
       detail = "";
       if (v.currentTime < c.sample) {
-        c.gap = null;
-        c.pose = createPoseReview();
+        c.gap = c.expanded = null;
+        c.pose = createPoseReview($("recover").checked);
         c.confirm = createEvidence();
         c.step = 0;
         c.alerts.clear();
@@ -805,6 +908,7 @@
       disconnect(c);
       sources(c);
     });
+    category = "";
     $("wipe").click();
     mode = "ready";
     detail = "";

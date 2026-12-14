@@ -33,8 +33,8 @@ function createEvidence() {
   };
 }
 // A sudden drop followed by a lost track needs review, never automatic confirmation.
-function createPoseReview() {
-  const track = createTracker(true, true);
+function createPoseReview(recover = false) {
+  const track = createTracker(true, true, recover);
   let previous = new Map(),
     last = -1;
   return (raw, t) => {

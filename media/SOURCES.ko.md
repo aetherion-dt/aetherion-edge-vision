@@ -122,3 +122,13 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 ## Gap TCN · CC BY 4.0
 
 저장소에 포함한 [gap-head.json](../gap-head.json)은 대상자 1의 관절 좌표로 학습한 자체 시계열 모델 계수입니다. 원본 영상은 Alam 외 연구진이 제작했습니다. 외부 검출기 가중치는 별도로 내려받습니다. [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX → JSON](../research/export_gap.py)
+
+## Mixed
+
+[Mixed](../docs/images/mixed.png) · © Local Black Biz (CC BY 3.0) · Acabashi (CC BY-SA 4.0) · Alam et al. (CC BY 4.0) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [roof / facade / crane / forward](../media/scenes.json) · 4 × 960×540 → UI + overlays.
+
+연기 모델 카드에는 MIT와 기반 모델 YOLOv8이 기재돼 있습니다. 재배포 전 상위 프로젝트 조건을 확인하세요. 외부 검출기 가중치는 포함하지 않습니다. 대상자 1~3의 관절 좌표로 학습한 새 시계열 계수는 CC BY 4.0으로 공개합니다. 외부 합성 이미지는 저장소에 포함하지 않습니다.
+
+- [Smoke](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/tree/343990e42d99a5d27e9f35fc7c80880dc5f43f45) · [SHA-256](../browser-models.json)
+- [TCN 48](../expanded-head.json) · [Alam et al. GMDCSA-24 v2.0](https://zenodo.org/records/12921216) → YOLO26n Pose → TCN · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Simuletic · 80 synthetic stills](https://huggingface.co/datasets/Simuletic/fall-detection-dataset/tree/90eb96768c2ffdee1f531ad194b272a9aee6a10a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

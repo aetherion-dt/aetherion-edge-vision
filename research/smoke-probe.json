@@ -1,0 +1,83 @@
+{
+  "host": "Darwin arm64",
+  "runtime": "1.32.0",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "median_ms": 5.98,
+  "p95_ms": 7.15,
+  "clips": {
+    "roof": {
+      "visible": true,
+      "scores": [
+        0.01913,
+        0.20241,
+        0.16004
+      ]
+    },
+    "facade": {
+      "visible": true,
+      "scores": [
+        0.09855,
+        0.13038,
+        0.19004
+      ]
+    },
+    "deck": {
+      "visible": false,
+      "scores": [
+        0.00372,
+        0.00394,
+        0.00241
+      ]
+    },
+    "rig": {
+      "visible": false,
+      "scores": [
+        0.04304,
+        0.03014,
+        0.07404
+      ]
+    },
+    "works": {
+      "visible": false,
+      "scores": [
+        0.01018,
+        0.00368,
+        0.01887
+      ]
+    },
+    "crane": {
+      "visible": false,
+      "scores": [
+        0.04383,
+        0.01006,
+        0.02522
+      ]
+    },
+    "platform": {
+      "visible": false,
+      "scores": [
+        0.0272,
+        0.01613,
+        0.02781
+      ]
+    },
+    "gate": {
+      "visible": false,
+      "scores": [
+        0.08786,
+        0.06377,
+        0.03699
+      ]
+    },
+    "puri": {
+      "visible": false,
+      "scores": [
+        0.60881,
+        0.33985,
+        0.24099
+      ]
+    }
+  }
+}

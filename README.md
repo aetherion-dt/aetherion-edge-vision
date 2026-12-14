@@ -20,6 +20,67 @@ Open a clip and select **Run on sample**. The two fire excerpts show the same in
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#scenes) · [SHA-256](media/scenes.json)
 
+## [Four-channel incident review](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=mixed)
+
+Select **Start AI** to watch flames, smoke, helmet use and a staged fall in four separate feeds. Select a counter to filter the event list. Each channel runs one model. Enable WebGPU before starting, or leave it off for WASM. Turn on the TCN comparison for two live pose scores, trained on 16 and 48 clips respectively. Neither score raises an alert.
+
+![Four-channel incident review](docs/images/mixed.png)
+
+© Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#mixed)
+
+**Offline evaluation** · We reused subject 4 from GMDCSA-24 for all three methods. The larger model trained on subjects 1–3. The 24 clips come from a separate room, but were already examined in prior experiments. The table uses the mean of the top three valid logits per clip. The fusion rule also requires a positive SigLIP floor-lying margin within 0.4 s of a nonnegative pose logit. This can use future frames.
+
+| Method | Falls found | False alarms | Precision |
+|---|---:|---:|---:|
+| TCN 16 | 5/12 | 5/12 | 50.0% |
+| TCN 48 | 6/12 | 5/12 | 54.5% |
+| TCN 48 + SigLIP | 6/12 | 4/12 | 60.0% |
+
+[TCN 16 / 48](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn) · [JSON](expanded-report.json) · [SigLIP](research/visual24.json)
+
+**Tracking** · Optional reconnection retains a local track number for up to 0.95 s. It discards old pose history after 0.55 s. Suppressing three samples at 5 Hz produced 51 reconnections across 34 overlapping construction windows and 56 across 34 corridor windows. The parking sample had no eligible windows. These counts do not establish that identities were matched correctly.
+
+**External check** · On 80 synthetic stills, YOLO26n Pose matched 79/80 lying and 2/6 standing annotations at score ≥0.25 and IoU ≥0.5. This tests localization only. No synthetic footage is presented as real.
+
+**Smoke** · A low exploratory threshold of 0.10 flagged four of six frames from one fire and all three glare-heavy night parking frames. No visible smoke was flagged in the 18 other construction and gate control frames. At 0.35 the model missed all six fire frames. Review every alert. Do not use this demo as a fire alarm.
+
+[YOLOv8n](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke) · [Simuletic](https://huggingface.co/datasets/Simuletic/fall-detection-dataset) · [IoU](research/synthetic80.json) · [ID](research/recovery.json) · [CPU](research/smoke-probe.json)
+
+<details>
+<summary>Edge deployment and reproduction</summary>
+
+For a CPU trial, use a small computer with Python 3.12 and curl. Run the commands from the repository root. The probe checks the model hash, reads 27 frames and reports the execution providers and latency. On an Apple M4 Pro with two CPU threads, median / p95 was 5.98 / 7.15 ms including preprocessing and inference but excluding video decoding. This is a smoke-only test.
+
+```sh
+python3.12 -m venv work/edge
+work/edge/bin/python -m pip install numpy opencv-python-headless onnxruntime
+work/edge/bin/python research/edge_probe.py
+```
+
+For Jetson Orin Nano Developer Kit, install a compatible JetPack image with TensorRT using NVIDIA’s instructions. Check firmware compatibility before flashing. The first command below inspects the board, the second runs a 20-second TensorRT FP16 benchmark on generated inputs. It requires trtexec. The final command is optional and requires a JetPack-compatible ONNX Runtime build with the TensorRT provider in a separate environment. If no TensorRT nodes execute the probe fails. Jetson hardware has not been measured.
+
+[NVIDIA JetPack 6.2.1](https://developer.nvidia.com/embedded/jetpack-sdk-621) · [ONNX Runtime TensorRT](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html)
+
+```sh
+python3 research/jetson.py
+python3 research/jetson.py --run
+python3 research/edge_probe.py --provider Tensorrt
+```
+
+Python 3.12 · [lab-requirements.txt](research/lab-requirements.txt) · Node.js · curl · [gap.onnx](research/locked.py) · [SigLIP](research/search.py)
+
+```sh
+python research/cohort.py --extend
+python research/drop_eval.py --extract
+python research/align_visual.py
+python research/expanded.py
+node research/test-expanded.cjs --compare
+node research/recovery.cjs
+python research/pose_external.py
+```
+
+</details>
+
 ## [Compare live pose scores and GPU inference](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
 
 Enable **WebGPU** before starting and select **Fall samples at 1×** for normal playback. Each channel shows its execution provider. If WebGPU is unavailable the worker tries WASM. TCN scores use up to five observations per second per track. Missing joints, a new track or a gap over 0.55 s may interrupt scoring. The scores are uncalibrated and never trigger events.

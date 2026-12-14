@@ -20,6 +20,67 @@
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#scenes) · [SHA-256](media/scenes.json)
 
+## [위험 유형 4종 통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=mixed)
+
+**AI 시작**을 누르면 불꽃, 연기, 안전모 미착용, 연출된 낙상을 서로 다른 채널에서 분석합니다. 상단 숫자를 누르면 해당 유형만 모아 볼 수 있습니다. 한 채널에는 모델 하나가 실행됩니다. WebGPU는 시작 전에 선택하세요. 기본값은 WASM입니다. TCN 비교를 켜면 16편과 48편으로 학습한 모델의 점수가 순서대로 표시됩니다. 두 점수는 경보에 사용하지 않습니다.
+
+![위험 유형 4종 통합 관제](docs/images/mixed.png)
+
+© Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#mixed)
+
+**사전 평가** · GMDCSA-24의 대상자 4가 등장하는 영상 24편에 세 방법을 적용했습니다. 확장 모델은 대상자 1~3으로 학습했습니다. 평가 장소와 대상자는 학습 데이터와 겹치지 않지만 이전 연구에서 이미 검토한 표본입니다. 영상별로 유효한 로짓 중 상위 세 값의 평균을 사용했습니다. 결합 방식은 자세 로짓이 0 이상인 시점의 앞뒤 0.4초 안에 SigLIP이 다른 동작보다 바닥에 누운 모습을 더 높게 평가해야 합니다. 이후 프레임도 참조하므로 사전 평가에만 사용했습니다.
+
+| 방법 | 낙상 검출 | 일상 동작 오탐 | 정밀도 |
+|---|---:|---:|---:|
+| TCN 16 | 5/12 | 5/12 | 50.0% |
+| TCN 48 | 6/12 | 5/12 | 54.5% |
+| TCN 48 + SigLIP | 6/12 | 4/12 | 60.0% |
+
+[TCN 16 / 48](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn) · [JSON](expanded-report.json) · [SigLIP](research/visual24.json)
+
+**추적 복구** · 선택 기능을 켜면 최대 0.95초 동안 화면 안의 추적 번호를 다시 연결합니다. 0.55초 이상 긴 공백에서는 이전 자세 기록을 이어 쓰지 않습니다. 초당 5장 중 연속 3장의 검출을 지운 실험에서 공사장 34구간에 51번, 복도 34구간에 56번 연결됐습니다. 주차장은 평가 조건을 만족하는 구간이 없었습니다. 구간은 서로 겹치고 여러 사람이 포함됩니다. 연결 횟수만으로 같은 사람을 정확히 찾았는지는 알 수 없습니다.
+
+**외부 평가** · 합성 이미지 80장에서 YOLO26n Pose가 누운 사람 80명 중 79명, 서 있는 사람 6명 중 2명의 위치를 찾았습니다. 검출 점수 0.25 이상, IoU 0.5 이상을 기준으로 한 위치 평가입니다. 낙상 발생 여부를 채점한 결과는 아닙니다.
+
+**연기** · 실험 기준 0.10에서는 같은 화재에서 뽑은 6장 중 4장에 반응했지만 조명 번짐이 심한 야간 주차장 3장에도 모두 반응했습니다. 공사장과 출입구의 다른 대조 영상 18장에서는 반응하지 않았습니다. 기준을 0.35로 높이면 화재 장면 6장을 모두 놓쳤습니다. 모든 후보에 사람의 검토가 필요합니다. 화재 경보기로 사용하지 마세요.
+
+[YOLOv8n](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke) · [Simuletic](https://huggingface.co/datasets/Simuletic/fall-detection-dataset) · [IoU](research/synthetic80.json) · [ID](research/recovery.json) · [CPU](research/smoke-probe.json)
+
+<details>
+<summary>엣지 장비 설치와 실험 재현</summary>
+
+CPU 실험에는 Python 3.12와 curl이 설치된 소형 컴퓨터를 사용할 수 있습니다. 저장소 최상위 폴더에서 실행하세요. 모델 해시를 확인한 뒤 27장을 분석해 실제 실행 장치와 지연 시간을 출력합니다. Apple M4 Pro의 CPU 스레드 2개에서 중앙값은 5.98ms, 95백분위수는 7.15ms였습니다. 연기 모델의 전처리와 추론을 포함하며 영상 디코딩은 제외했습니다.
+
+```sh
+python3.12 -m venv work/edge
+work/edge/bin/python -m pip install numpy opencv-python-headless onnxruntime
+work/edge/bin/python research/edge_probe.py
+```
+
+Jetson Orin Nano 개발자 키트는 NVIDIA 가이드에 따라 펌웨어 호환성을 확인하고 TensorRT가 포함된 JetPack을 설치하세요. 아래 첫 명령은 보드를 확인합니다. 두 번째 명령은 trtexec으로 생성 입력에 대한 TensorRT FP16 벤치마크를 20초간 실행합니다. 마지막 명령은 선택 사항입니다. JetPack과 호환되고 TensorRT 실행 공급자가 포함된 ONNX Runtime을 별도 환경에 설치한 경우에만 사용하세요. TensorRT에서 연산이 실행되지 않으면 측정을 실패로 처리합니다. Jetson 실물에서 측정한 결과는 아직 없습니다.
+
+[NVIDIA JetPack 6.2.1](https://developer.nvidia.com/embedded/jetpack-sdk-621) · [ONNX Runtime TensorRT](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html)
+
+```sh
+python3 research/jetson.py
+python3 research/jetson.py --run
+python3 research/edge_probe.py --provider Tensorrt
+```
+
+Python 3.12 · [lab-requirements.txt](research/lab-requirements.txt) · Node.js · curl · [gap.onnx](research/locked.py) · [SigLIP](research/search.py)
+
+```sh
+python research/cohort.py --extend
+python research/drop_eval.py --extract
+python research/align_visual.py
+python research/expanded.py
+node research/test-expanded.cjs --compare
+node research/recovery.cjs
+python research/pose_external.py
+```
+
+</details>
+
 ## [실시간 자세 점수와 GPU 추론 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
 
 시작 전에 **WebGPU 우선 사용**을 켜고 **낙상 샘플 원속도**를 선택하세요. 각 채널에 실행 방식이 표시됩니다. WebGPU를 사용할 수 없으면 WASM으로 재시도합니다. 시간 간격을 반영하는 합성곱 신경망(TCN)이 사람마다 초당 최대 5회 자세를 분석합니다. 관절이 가려지거나 추적 대상이 바뀌거나 분석 간격이 0.55초를 넘으면 점수 표시가 중단될 수 있습니다. 점수는 사고 확률을 뜻하지 않으며 경보로 사용하지 않습니다.

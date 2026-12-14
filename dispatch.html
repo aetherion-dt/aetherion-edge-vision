@@ -218,6 +218,30 @@
       #screens.raw .badgeLive {
         display: none;
       }
+      #riskGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+        gap: 8px;
+        margin: 14px 0;
+      }
+      #riskGrid button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        white-space: normal;
+        min-width: 0;
+        text-align: left;
+        border-left: 3px solid var(--tone);
+        font-size: 13px;
+      }
+      #riskGrid button[aria-pressed="true"] {
+        outline: 2px solid var(--tone);
+      }
+      #riskGrid b {
+        font-size: 22px;
+        color: var(--tone);
+        font-variant-numeric: tabular-nums;
+      }
     </style>
   </head>
   <body>
@@ -240,6 +264,7 @@
         <span id="state" role="status"></span><small id="speed"></small>
       </div>
       <div class="flex" style="margin: 12px 0; flex-wrap: wrap">
+        <a class="action" href="?clip=mixed" data-t="mixed"></a>
         <a class="action" href="?clip=paired" data-t="poseDesk"></a>
         <a class="action" href="?clip=roof" data-t="safetyDesk"></a>
         <label
@@ -280,9 +305,22 @@
             </thead>
             <tbody id="gapRows"></tbody>
           </table>
+          <p data-t="batch"></p>
+          <table>
+            <tbody id="extraRows"></tbody>
+          </table>
         </div>
       </div>
-      <small data-t="guide"></small>
+      <label
+        ><input type="checkbox" style="width: auto" id="recover" />
+        <span data-t="recover"></span
+      ></label>
+      <details>
+        <summary data-t="helpdesk"></summary>
+        <small data-t="guide"></small>
+      </details>
+      <div id="riskGrid"></div>
+      <small data-t="smokeNote"></small>
       <div class="board">
         <div>
           <div id="screens"></div>

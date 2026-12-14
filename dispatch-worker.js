@@ -40,11 +40,11 @@ const surface = new OffscreenCanvas(640, 640),
   ctx = surface.getContext("2d", { willReadFrequently: true });
 async function predict(net, key, frame, x = 0, y = 0, w = 960, h = 540) {
   const rf = key === "rf",
-    side = rf ? 384 : 640,
+    side = rf ? 384 : key === "smoke" ? 320 : 640,
     N = side * side;
   ctx.fillStyle = "#727272";
   ctx.fillRect(0, 0, side, side);
-  const pad = rf || w === h ? 0 : 140;
+  const pad = rf || w === h ? 0 : (side * 140) / 640;
   ctx.drawImage(frame, x, y, w, h, 0, pad, side, side - 2 * pad);
   const rgba = ctx.getImageData(0, 0, side, side).data,
     rgb = new Float32Array(3 * N);
@@ -61,7 +61,7 @@ async function predict(net, key, frame, x = 0, y = 0, w = 960, h = 540) {
       -x * scale,
       pad - y * scale,
       scale,
-      ["ppe", "fire", "multi"].includes(key) ? 0.1 : 0.35,
+      ["ppe", "fire", "multi", "smoke"].includes(key) ? 0.1 : 0.35,
     );
   }
   return decodeDFine(out, w, h, 0.1);

@@ -20,6 +20,67 @@
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#scenes) · [SHA-256](media/scenes.json)
 
+## [4種類のリスクを一覧で確認](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=mixed)
+
+**AI 開始**を押すと、炎、煙、ヘルメット未着用、転倒の実演を別々の映像で解析します。上部の件数を選ぶと種類別に絞り込めます。1画面につき1モデルを実行します。WebGPUを使う場合は開始前に選択してください。初期設定はWASMです。TCNの比較をオンにすると、16本と48本で学習したモデルのスコアが順に表示されます。どちらも通知には使いません。
+
+![4種類のリスクを一覧で確認](docs/images/mixed.png)
+
+© Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#mixed)
+
+**事前評価** · GMDCSA-24の被験者4の動画24本で3方式を比較しました。拡張モデルは被験者1〜3で学習しました。評価対象の人物と部屋は学習データと重複しませんが、以前の実験でも確認した動画です。動画ごとに有効なロジットの上位3個を平均しました。併用方式では、姿勢のロジットが0以上の時点から前後0.4秒以内に、SigLIPが他の動作より床に横たわる姿を高く評価することも条件とします。後続フレームも参照するため事前評価に限ります。
+
+| 方式 | 転倒検出 | 日常動作の誤検出 | 適合率 |
+|---|---:|---:|---:|
+| TCN 16 | 5/12 | 5/12 | 50.0% |
+| TCN 48 | 6/12 | 5/12 | 54.5% |
+| TCN 48 + SigLIP | 6/12 | 4/12 | 60.0% |
+
+[TCN 16 / 48](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn) · [JSON](expanded-report.json) · [SigLIP](research/visual24.json)
+
+**追跡の再開** · オプションを有効にすると、最長0.95秒まで画面内の追跡番号を引き継ぎます。0.55秒を超えると姿勢の履歴は破棄します。毎秒5枚のうち連続3枚の検出を除くと、工事現場の34区間で51回、廊下の34区間で56回再接続しました。駐車場には条件を満たす区間がありませんでした。区間は重複し、複数人を含みます。再接続の回数だけでは同じ人物に正しく対応付けたかは分かりません。
+
+**外部評価** · 合成画像80枚でYOLO26n Poseが横たわる人80人中79人、立っている人6人中2人の位置を検出しました。スコア0.25以上、IoU 0.5以上で位置のみを評価しています。転倒の発生を検出した成績ではありません。
+
+**煙** · 試験用しきい値0.10では同じ火災の6枚中4枚に反応しましたが、照明のにじみが強い夜間駐車場の3枚にもすべて反応しました。他の工事現場とゲートの対照画像18枚では反応しませんでした。0.35では火災の6枚をすべて見逃しました。候補は必ず人が確認してください。火災警報器としては使用できません。
+
+[YOLOv8n](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke) · [Simuletic](https://huggingface.co/datasets/Simuletic/fall-detection-dataset) · [IoU](research/synthetic80.json) · [ID](research/recovery.json) · [CPU](research/smoke-probe.json)
+
+<details>
+<summary>エッジ端末のセットアップと実験の再現</summary>
+
+CPUで試すにはPython 3.12とcurlが使える小型PCを用意し、リポジトリのルートで実行します。モデルのハッシュを照合し、27枚を処理して実行環境と遅延を表示します。Apple M4 ProのCPUを2スレッドで使用した場合、中央値は5.98ms、95パーセンタイルは7.15msでした。煙検出の前処理と推論を含み、映像のデコードは除きます。
+
+```sh
+python3.12 -m venv work/edge
+work/edge/bin/python -m pip install numpy opencv-python-headless onnxruntime
+work/edge/bin/python research/edge_probe.py
+```
+
+Jetson Orin Nano開発者キットではNVIDIAの手順でファームウェアの互換性を確認し、TensorRTを含むJetPackを導入します。下の最初のコマンドでボードを確認し、2番目でtrtexecの生成入力を使ったTensorRT FP16ベンチマークを20秒間実行します。最後のコマンドは任意です。JetPackに対応し、TensorRT実行プロバイダーを含むONNX Runtimeを別環境に導入した場合に使用します。TensorRTで演算が実行されなければ測定は失敗となります。Jetson実機での測定は未実施です。
+
+[NVIDIA JetPack 6.2.1](https://developer.nvidia.com/embedded/jetpack-sdk-621) · [ONNX Runtime TensorRT](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html)
+
+```sh
+python3 research/jetson.py
+python3 research/jetson.py --run
+python3 research/edge_probe.py --provider Tensorrt
+```
+
+Python 3.12 · [lab-requirements.txt](research/lab-requirements.txt) · Node.js · curl · [gap.onnx](research/locked.py) · [SigLIP](research/search.py)
+
+```sh
+python research/cohort.py --extend
+python research/drop_eval.py --extract
+python research/align_visual.py
+python research/expanded.py
+node research/test-expanded.cjs --compare
+node research/recovery.cjs
+python research/pose_external.py
+```
+
+</details>
+
 ## [姿勢スコアとGPU推論をリアルタイムで比較](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
 
 開始前に **WebGPU を優先して使用** と **転倒サンプルを等速再生** を選択します。各画面に実行方式が表示されます。WebGPU が利用できない場合は WASM で再試行します。時間間隔を考慮する畳み込みネットワーク（TCN）が、人物ごとに毎秒最大5回姿勢を解析します。関節が隠れた場合や追跡対象が変わった場合、解析間隔が0.55秒を超えた場合は表示を中断することがあります。スコアは事故の発生確率ではなく、通知には使いません。

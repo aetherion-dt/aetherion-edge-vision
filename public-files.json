@@ -12,6 +12,8 @@
   "dispatch.html",
   "dispatch.js",
   "duel.js",
+  "expanded-head.json",
+  "expanded-report.json",
   "experiments.html",
   "experiments.js",
   "fall-series.js",

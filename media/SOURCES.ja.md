@@ -122,3 +122,13 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 ## Gap TCN · CC BY 4.0
 
 同梱の [gap-head.json](../gap-head.json) は被験者1の関節座標から学習した独自の時系列モデルの係数です。原映像の著作者は Alam ほかです。外部検出器の重みは別途取得します。 [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX → JSON](../research/export_gap.py)
+
+## Mixed
+
+[Mixed](../docs/images/mixed.png) · © Local Black Biz (CC BY 3.0) · Acabashi (CC BY-SA 4.0) · Alam et al. (CC BY 4.0) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [roof / facade / crane / forward](../media/scenes.json) · 4 × 960×540 → UI + overlays.
+
+煙検出モデルのカードにはMITとベースモデルYOLOv8が記載されています。再配布の前に元のプロジェクトの条件を確認してください。外部検出器の重みは同梱していません。被験者1〜3の関節座標から学習した時系列モデルの係数はCC BY 4.0で公開します。外部の合成画像は同梱していません。
+
+- [Smoke](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/tree/343990e42d99a5d27e9f35fc7c80880dc5f43f45) · [SHA-256](../browser-models.json)
+- [TCN 48](../expanded-head.json) · [Alam et al. GMDCSA-24 v2.0](https://zenodo.org/records/12921216) → YOLO26n Pose → TCN · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Simuletic · 80 synthetic stills](https://huggingface.co/datasets/Simuletic/fall-detection-dataset/tree/90eb96768c2ffdee1f531ad194b272a9aee6a10a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

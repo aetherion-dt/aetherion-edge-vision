@@ -1,4 +1,5 @@
 const names = {
+  smoke: { 1: "SMOKE" },
   multi: { 0: "PERSON" },
   person: { 0: "PERSON" },
   newperson: { 0: "PERSON" },
@@ -20,7 +21,7 @@ function decode({ data, dims }, key, x, y, s, cutoff = 0.35) {
     boxes = [];
   for (let i = 0; i < n; i++) {
     const v = (k) => data[k * n + i];
-    let k = 4;
+    let k = key === "smoke" ? 5 : 4;
     if (key !== "fall" && key !== "multi")
       for (let j = 5; j < channels; j++) if (v(j) > v(k)) k = j;
     const label = names[key][k - 4];

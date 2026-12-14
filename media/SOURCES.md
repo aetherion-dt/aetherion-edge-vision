@@ -121,3 +121,13 @@ Each excerpt was muted, resized to fit 960×540 and converted to 20 fps. Thumbna
 ## Gap TCN · CC BY 4.0
 
 The bundled [gap-head.json](../gap-head.json) contains the project’s temporal coefficients trained on derived poses from subject 1. Credit Alam et al. for the source videos. External detector weights are downloaded separately. [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX → JSON](../research/export_gap.py)
+
+## Mixed
+
+[Mixed](../docs/images/mixed.png) · © Local Black Biz (CC BY 3.0) · Acabashi (CC BY-SA 4.0) · Alam et al. (CC BY 4.0) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [roof / facade / crane / forward](../media/scenes.json) · 4 × 960×540 → UI + overlays.
+
+The smoke model card lists MIT and a YOLOv8 base. Review upstream terms before redistribution. No third-party detector weights are included. The new temporal coefficients are trained on poses from subjects 1–3 and shared under CC BY 4.0. External synthetic images are not bundled.
+
+- [Smoke](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/tree/343990e42d99a5d27e9f35fc7c80880dc5f43f45) · [SHA-256](../browser-models.json)
+- [TCN 48](../expanded-head.json) · [Alam et al. GMDCSA-24 v2.0](https://zenodo.org/records/12921216) → YOLO26n Pose → TCN · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Simuletic · 80 synthetic stills](https://huggingface.co/datasets/Simuletic/fall-detection-dataset/tree/90eb96768c2ffdee1f531ad194b272a9aee6a10a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

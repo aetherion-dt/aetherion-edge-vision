@@ -19,6 +19,10 @@ def build():
     for extra in [
         "quickstart.py",
         "public-files.json",
+        "research/smoke-probe.json",
+        "research/recovery.json",
+        "research/synthetic80.json",
+        "research/visual24.json",
         "research/external-four.json",
         "research/gap_results.json",
         "research/runtime-results.json",
