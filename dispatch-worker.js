@@ -5,6 +5,7 @@ const nets = new Map();
 const providers = new Map();
 async function session(key, gpu = false) {
   if (key === "person") key = "vehicle";
+  if (key.startsWith("scale")) key = "scale";
   if (!nets.has(key)) {
     if (!self.ort) {
       if (gpu && self.navigator.gpu) {
@@ -62,6 +63,7 @@ async function predict(
   const out = await net.run({
     [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
   });
+  if (key.startsWith("scale")) return out[net.outputNames[0]].data;
   if (!rf) {
     const scale = side / w;
     return decode(
@@ -120,9 +122,74 @@ async function infer(net, key, frame, step) {
   }
   return kept;
 }
+async function compareFrame(net, key, frame, mode) {
+  if (!key.startsWith("scale"))
+    return (await predict(net, key, frame, 0, 0, 960, 540, true)).filter(
+      (b) => mode === true || b.p >= 0.35,
+    );
+  async function region(x, y, w, h) {
+    const rows = await predict(net, key, frame, x, y, w, h, true);
+    const list = [];
+    for (let i = 0; i < rows.length; i += 6) {
+      const [l, t, r, b, p, id] = rows.subarray(i, i + 6);
+      const label = names[key === "scalePerson" ? "person" : "vehicle"][id];
+      if (!label || p < 0.1) continue;
+      const X = (a) => x + (Math.min(640, Math.max(0, a)) * w) / 640;
+      const Y = (a) => y + (Math.min(360, Math.max(0, a - 140)) * h) / 360;
+      list.push({
+        x: X(l),
+        y: Y(t),
+        r: X(r),
+        d: Y(b),
+        label,
+        p,
+        area: (X(r) - X(l)) * (Y(b) - Y(t)),
+      });
+    }
+    return list;
+  }
+  const raw = await region(0, 0, 960, 540),
+    out = raw.filter((b) => b.p >= 0.35);
+  if (mode !== "focus") return out;
+  const seeds = raw
+    .filter((a) => a.area < 960 * 540 * 0.025 && a.p < 0.8)
+    .map((a) => [(a.x + a.r) / 2, (a.y + a.d) / 2, 1 - a.p]);
+  if (!seeds.length) return out;
+  const weight = ([cx, cy]) =>
+    seeds.reduce(
+      (sum, [x, y, q]) =>
+        sum +
+        (Math.abs(x - cx) < 960 * 0.22 && Math.abs(y - cy) < 540 * 0.22
+          ? q
+          : 0),
+      0,
+    );
+  const [cx, cy] = seeds.sort((a, b) => weight(b) - weight(a))[0];
+  const x = Math.floor(Math.max(0, Math.min(480, cx - 240))),
+    y = Math.floor(Math.max(0, Math.min(270, cy - 135)));
+  for (const b of await region(x, y, 480, 270)) {
+    if (
+      b.p < 0.35 ||
+      Math.min(
+        (b.x - x) / 480,
+        (b.y - y) / 270,
+        1 - (b.r - x) / 480,
+        1 - (b.d - y) / 270,
+      ) < 0.015
+    )
+      continue;
+    if (!out.some((a) => a.label === b.label && overlap(a, b) > 0.45))
+      out.push(b);
+  }
+  return out;
+}
 onmessage = async ({ data: { key, frame, step, gpu, paired } }) => {
   try {
-    const id = key === "person" ? "vehicle" : key;
+    const id = key.startsWith("scale")
+      ? "scale"
+      : key === "person"
+        ? "vehicle"
+        : key;
     let net = await session(key, gpu);
     if (!frame) {
       postMessage({ ready: true });
@@ -132,7 +199,7 @@ onmessage = async ({ data: { key, frame, step, gpu, paired } }) => {
     let boxes;
     try {
       boxes = paired
-        ? await predict(net, key, frame, 0, 0, 960, 540, true)
+        ? await compareFrame(net, key, frame, paired)
         : await infer(net, key, frame, step);
     } catch (e) {
       if (providers.get(id) !== "WebGPU") throw e;
@@ -142,7 +209,7 @@ onmessage = async ({ data: { key, frame, step, gpu, paired } }) => {
       nets.delete(id);
       net = await session(key, false);
       boxes = paired
-        ? await predict(net, key, frame, 0, 0, 960, 540, true)
+        ? await compareFrame(net, key, frame, paired)
         : await infer(net, key, frame, step);
     }
     postMessage({

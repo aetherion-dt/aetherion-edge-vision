@@ -6,6 +6,41 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [내 영상과 웹캠으로 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+실시간 비교 모델과 검출 대상(사람 또는 차량)을 고른 뒤 동영상을 선택하거나 웹캠을 시작하세요. 화면 비율을 유지한 같은 이미지가 두 모델에 전달됩니다. 탭을 숨기거나 비교를 종료하면 카메라가 해제됩니다. 음성 수집, 영상 업로드, 녹화는 없습니다. 모델과 실행 환경은 Hugging Face와 jsDelivr에서 받습니다. 큰 모델 조합은 가중치 약 48 MB를 받습니다. 실행 전 샘플에는 기존 모델의 사전 결과가 표시됩니다.
+
+![내 영상과 웹캠으로 모델 비교](docs/images/focus.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ko.md#industrial) · [Playwright](research/check-local.cjs)
+
+## [세 가지 실험 결과 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
+
+![세 가지 실험 결과 살펴보기](docs/images/studies.png)
+
+기존 두 평가 묶음을 제외한 COCO 2017 검증 세트에서 작은 사람이 있는 240장과 사람이 없는 60장을 골랐습니다. 점수 0.35 이상, IoU 0.50 이상으로 평가했습니다. 사람 박스 면적이 1,024픽셀 미만이면 소형으로 분류했습니다. 191장에서 추가 확대가 실행됐습니다. 처리 시간은 로컬 CPU 중앙값입니다. 이미지를 2,000번 짝지어 재표집한 결과, YOLO26n 대비 확대 방식의 소형 재현율 상승폭은 95% 구간에서 21.60~29.35%p였습니다. 이 표본에 한정한 결과입니다.
+
+| 모델 | 소형 재현율 | 오탐 | CPU |
+|---|---|---|---|
+| YOLO26n | 25.0% | 73 | 15.0 ms |
+| YOLO26s | 42.0% | 114 | 33.1 ms |
+| YOLO26s + ROI | 50.5% | 151 | 62.5 ms |
+
+GMDCSA-24 원본 160편 중 대상자 1~3의 48편으로 11개 동작 특징을 쓰는 정규화 선형 분류기를 학습했습니다. 대상자 4의 37편에서 쓰러짐 11건을 잡고 오탐 5건, 미탐 6건을 기록했습니다. CAUCAFall v5 외부 평가 100편에서는 쓰러짐 50건 중 44건을 잡았고 오탐은 8건이었습니다. 기존 기준선 결과를 확인한 뒤 설계한 탐색적 모델이며 영상 전체를 사용합니다. 새 현장에서의 검증과 실시간 경보 시점 평가는 남아 있습니다.
+
+v4 기반 별도 관절 데이터는 라벨이 있는 19,939행입니다. 수평 자세 3회 연속 조건을 적용하면 첫 경보 재현율은 30%에서 40%로 올랐고 지연 중앙값은 원본 프레임 번호 기준 4에서 5로 늘었습니다. 쓰러지기 전 첫 경보는 오경보와 미탐으로 함께 기록합니다. 누락값은 보간하지 않았습니다. v4와 v5는 일부 겹칠 수 있습니다.
+
+[ONNX](research/scale_trial.py) · [GMDCSA-24](research/full_cohort.py) · [CAUCAFall v5](research/cauca5.json) · [CAUCAFall v4](research/frame_trial.py) · [CC BY 4.0 / AGPL-3.0](media/SOURCES.ko.md#trials)
+
+```sh
+python3 research/scale_trial.py
+python3 research/full_cohort.py
+python3 research/external_all.py --mirror
+node research/temporal-trial.cjs
+python3 research/trajectory.py
+python3 research/frame_trial.py
+```
+
 ## [브라우저에서 두 모델 동시 실행](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
 여섯 영상 중 하나를 골라 **두 모델 동시 실행**을 누르세요. 처음에는 가중치 약 21 MB와 ONNX Runtime을 내려받습니다. 두 WASM 작업자가 같은 이미지를 처리하고 두 결과가 모두 준비되면 화면을 갱신합니다. 멈춘 뒤 재생 위치를 옮기면 해당 프레임을 다시 분석합니다. 막대는 전처리를 포함한 처리 시간입니다. 기기 속도에 따라 일부 프레임을 건너뜁니다. 종료하면 초당 5장으로 계산한 사전 결과로 돌아갑니다.

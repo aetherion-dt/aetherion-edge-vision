@@ -162,3 +162,15 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 
 - [windsor](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · © Marius Nilsen · 0–8 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
 - [grozny](https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm) · © Media News · 3–11 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+
+<a id="trials"></a>
+
+## 3つのオフライン評価を比較
+
+プロジェクトのコードはApache-2.0です。集計結果と学習済みの係数を公開します。新しい評価用動画、COCO画像、外部検出器の重みは含めていません。
+
+- [YOLO26s · qtpose](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [SHA-256](../browser-models.json)
+- [CAUCAFall v5](https://doi.org/10.17632/7w7fccy7ky.5) · Jose Camilo Eraso, Elena Muñoz, Mariela Muñoz, Jesus Pinto · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Kaggle](https://www.kaggle.com/datasets/thanhtung09t2/caucafall) · [SHA-256](../research/cauca5.json) · 5 Hz
+- [khoadole · CAUCAFall v4](https://huggingface.co/datasets/khoadole/CAUCAFall-17-keypoints/tree/cd6b0673817d8ca3fec7d805fd1a08ab4656c5da) · Apache-2.0 (CSV) · [Eraso et al.](https://doi.org/10.17632/7w7fccy7ky.4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Alam et al. · GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [5 Hz / trajectoryModel](../outputs/temporal-trial.json)
+- [COCO 2017](https://cocodataset.org/#termsofuse) · Lin et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [300 IDs](../outputs/scale-trial.json)

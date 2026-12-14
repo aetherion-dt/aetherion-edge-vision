@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aetherion Edge Vision · 영상 분석 개요</title>
     <script>
-      if (location.hash && /^#[a-z]+$/.test(location.hash))
+      if (location.hash !== "#trials" && location.hash && /^#[a-z]+$/.test(location.hash))
         location.replace("replay.html" + location.hash);
     </script>
     <link rel="stylesheet" href="home.css" />
@@ -21,5 +21,6 @@
     <script src="samples.js"></script>
     <script src="navigation.js"></script>
     <script src="home.js"></script>
+    <script src="trials.js"></script>
   </body>
 </html>

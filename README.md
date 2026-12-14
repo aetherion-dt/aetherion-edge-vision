@@ -6,6 +6,41 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Compare models on your own video](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+Choose the model pair and target, then choose a local video or start the webcam. Both models receive the same image with its aspect ratio preserved. The tab releases the camera when hidden or stopped. No audio, video upload or recording. Allow downloads from Hugging Face and jsDelivr. The larger pair needs about 48 MB of weights. Sample replay always uses the original pair until you start inference.
+
+![Compare models on your own video](docs/images/focus.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.md#industrial) · [Playwright](research/check-local.cjs)
+
+## [Explore three offline studies](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
+
+![Explore three offline studies](docs/images/studies.png)
+
+We selected 240 images containing small people and 60 without people from COCO 2017 validation, excluding the two previous slices. At score ≥ 0.35 and IoU ≥ 0.50, the extra crop ran on 191 images. Small means box area below 1,024 px². Timing is the local CPU median. The paired 95% bootstrap interval for the small-person recall gain over YOLO26n was +21.60 to +29.35 percentage points across 2,000 image resamples. These figures apply to this slice only.
+
+| Model | Small recall | False positives | CPU |
+|---|---|---|---|
+| YOLO26n | 25.0% | 73 | 15.0 ms |
+| YOLO26s | 42.0% | 114 | 33.1 ms |
+| YOLO26s + ROI | 50.5% | 151 | 62.5 ms |
+
+The GMDCSA-24 inventory covers 160 recordings. We trained a regularized linear model on 48 clips from subjects 1–3 using 11 whole-clip motion features. The 37 clips from subject 4 gave 11 true positives, 5 false positives and 6 misses. On 100 external CAUCAFall v5 clips, the model caught 44 of 50 falls with 8 false positives. We developed this classifier after inspecting earlier baselines. It needs the full clip. Prospective validation and live alert timing remain open.
+
+The separate v4-derived dataset contains 19,939 labeled pose rows. Requiring three consecutive horizontal poses raised first-alert recall from 30% to 40% but increased median lag from 4 to 5 source indices. A premature first alert counts as a false alarm and a missed fall. No interpolation. The v4 and v5 sets may overlap.
+
+[ONNX](research/scale_trial.py) · [GMDCSA-24](research/full_cohort.py) · [CAUCAFall v5](research/cauca5.json) · [CAUCAFall v4](research/frame_trial.py) · [CC BY 4.0 / AGPL-3.0](media/SOURCES.md#trials)
+
+```sh
+python3 research/scale_trial.py
+python3 research/full_cohort.py
+python3 research/external_all.py --mirror
+node research/temporal-trial.cjs
+python3 research/trajectory.py
+python3 research/frame_trial.py
+```
+
 ## [Run both models in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
 Choose one of six clips and select **Run both models**. The first run downloads about 21 MB of weights plus ONNX Runtime. Two WASM workers process the same image. The divider reveals each result once both are ready. Pause and seek to rerun a frame. The bars show elapsed worker time including preprocessing. Playback can skip samples on slower devices. Ending the comparison restores the 5 Hz replay.

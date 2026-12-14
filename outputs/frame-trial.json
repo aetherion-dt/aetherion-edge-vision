@@ -1,0 +1,366 @@
+[
+  {
+    "stride": 1,
+    "mask": 0,
+    "metrics": {
+      "instant": {
+        "frames": 19939,
+        "tn": 12270,
+        "fn": 1803,
+        "tp": 4567,
+        "eventTP": 15,
+        "fp": 1299,
+        "eventFP": 51,
+        "eventFN": 35,
+        "medianIndexLag": 4
+      },
+      "persistent": {
+        "frames": 19939,
+        "tn": 12467,
+        "fn": 1898,
+        "tp": 4472,
+        "eventTP": 20,
+        "fp": 1102,
+        "eventFP": 43,
+        "eventFN": 30,
+        "medianIndexLag": 5.0
+      }
+    },
+    "actions": {
+      "Fall backwards": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Fall forward": {
+        "clips_instant": 10,
+        "alerts_instant": 2,
+        "clips_persistent": 10,
+        "alerts_persistent": 2
+      },
+      "Fall left": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 10
+      },
+      "Fall right": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 10
+      },
+      "Fall sitting": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Hop": {
+        "clips_instant": 10,
+        "alerts_instant": 0,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Kneel": {
+        "clips_instant": 10,
+        "alerts_instant": 7,
+        "clips_persistent": 10,
+        "alerts_persistent": 6
+      },
+      "Pick up object": {
+        "clips_instant": 10,
+        "alerts_instant": 8,
+        "clips_persistent": 10,
+        "alerts_persistent": 7
+      },
+      "Sit down": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Walk": {
+        "clips_instant": 10,
+        "alerts_instant": 1,
+        "clips_persistent": 10,
+        "alerts_persistent": 1
+      }
+    }
+  },
+  {
+    "stride": 4,
+    "mask": 0,
+    "metrics": {
+      "instant": {
+        "frames": 5025,
+        "tn": 3102,
+        "fn": 453,
+        "tp": 1141,
+        "eventTP": 17,
+        "fp": 329,
+        "eventFP": 48,
+        "eventFN": 33,
+        "medianIndexLag": 5
+      },
+      "persistent": {
+        "frames": 5025,
+        "tn": 3237,
+        "fn": 518,
+        "tp": 1076,
+        "eventTP": 24,
+        "eventFN": 26,
+        "fp": 194,
+        "eventFP": 32,
+        "medianIndexLag": 11.5
+      }
+    },
+    "actions": {
+      "Fall backwards": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 8
+      },
+      "Fall forward": {
+        "clips_instant": 10,
+        "alerts_instant": 2,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Fall left": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 8
+      },
+      "Fall right": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 10
+      },
+      "Fall sitting": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Hop": {
+        "clips_instant": 10,
+        "alerts_instant": 0,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Kneel": {
+        "clips_instant": 10,
+        "alerts_instant": 7,
+        "clips_persistent": 10,
+        "alerts_persistent": 4
+      },
+      "Pick up object": {
+        "clips_instant": 10,
+        "alerts_instant": 8,
+        "clips_persistent": 10,
+        "alerts_persistent": 7
+      },
+      "Sit down": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Walk": {
+        "clips_instant": 10,
+        "alerts_instant": 1,
+        "clips_persistent": 10,
+        "alerts_persistent": 1
+      }
+    }
+  },
+  {
+    "stride": 1,
+    "mask": 0.35,
+    "metrics": {
+      "instant": {
+        "frames": 19939,
+        "tn": 9890,
+        "held": 6002,
+        "fn": 318,
+        "tp": 2750,
+        "eventTP": 12,
+        "fp": 979,
+        "eventFP": 49,
+        "eventFN": 38,
+        "medianIndexLag": 8.0
+      },
+      "persistent": {
+        "frames": 19939,
+        "tn": 10036,
+        "held": 6002,
+        "fn": 476,
+        "tp": 2592,
+        "eventTP": 16,
+        "eventFN": 34,
+        "fp": 833,
+        "eventFP": 39,
+        "medianIndexLag": 5.5
+      }
+    },
+    "actions": {
+      "Fall backwards": {
+        "clips_instant": 10,
+        "alerts_instant": 7,
+        "clips_persistent": 10,
+        "alerts_persistent": 7
+      },
+      "Fall forward": {
+        "clips_instant": 10,
+        "alerts_instant": 2,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Fall left": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 10
+      },
+      "Fall right": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Fall sitting": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Hop": {
+        "clips_instant": 10,
+        "alerts_instant": 0,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Kneel": {
+        "clips_instant": 10,
+        "alerts_instant": 6,
+        "clips_persistent": 10,
+        "alerts_persistent": 4
+      },
+      "Pick up object": {
+        "clips_instant": 10,
+        "alerts_instant": 8,
+        "clips_persistent": 10,
+        "alerts_persistent": 7
+      },
+      "Sit down": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Walk": {
+        "clips_instant": 10,
+        "alerts_instant": 0,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      }
+    }
+  },
+  {
+    "stride": 4,
+    "mask": 0.35,
+    "metrics": {
+      "instant": {
+        "frames": 5025,
+        "tn": 2501,
+        "held": 1511,
+        "fn": 80,
+        "tp": 686,
+        "eventTP": 15,
+        "eventFN": 35,
+        "fp": 247,
+        "eventFP": 44,
+        "medianIndexLag": 5
+      },
+      "persistent": {
+        "frames": 5025,
+        "tn": 2604,
+        "held": 1511,
+        "fn": 164,
+        "tp": 602,
+        "eventTP": 20,
+        "eventFN": 30,
+        "fp": 144,
+        "eventFP": 27,
+        "medianIndexLag": 11.5
+      }
+    },
+    "actions": {
+      "Fall backwards": {
+        "clips_instant": 10,
+        "alerts_instant": 7,
+        "clips_persistent": 10,
+        "alerts_persistent": 5
+      },
+      "Fall forward": {
+        "clips_instant": 10,
+        "alerts_instant": 1,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Fall left": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 8
+      },
+      "Fall right": {
+        "clips_instant": 10,
+        "alerts_instant": 10,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Fall sitting": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 6
+      },
+      "Hop": {
+        "clips_instant": 10,
+        "alerts_instant": 0,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      },
+      "Kneel": {
+        "clips_instant": 10,
+        "alerts_instant": 5,
+        "clips_persistent": 10,
+        "alerts_persistent": 3
+      },
+      "Pick up object": {
+        "clips_instant": 10,
+        "alerts_instant": 8,
+        "clips_persistent": 10,
+        "alerts_persistent": 7
+      },
+      "Sit down": {
+        "clips_instant": 10,
+        "alerts_instant": 9,
+        "clips_persistent": 10,
+        "alerts_persistent": 9
+      },
+      "Walk": {
+        "clips_instant": 10,
+        "alerts_instant": 0,
+        "clips_persistent": 10,
+        "alerts_persistent": 0
+      }
+    }
+  }
+]

@@ -6,6 +6,41 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [手元の動画やカメラでモデルを比較](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+モデルの組み合わせと検出対象（人物または車両）を選び、動画を開くかカメラを起動します。縦横比を保った同じ画像を両モデルに渡します。タブを隠すか比較を終了するとカメラを解放します。録音・録画や動画の送信はありません。初回はHugging FaceとjsDelivrに接続します。大きいモデルの組み合わせでは重み約48 MBを取得します。実行前のサンプルには従来の組み合わせの事前解析結果を表示します。
+
+![手元の動画やカメラでモデルを比較](docs/images/focus.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ja.md#industrial) · [Playwright](research/check-local.cjs)
+
+## [3つのオフライン評価を比較](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
+
+![3つのオフライン評価を比較](docs/images/studies.png)
+
+COCO 2017検証用画像から既存の2標本を除き、小さな人物を含む240枚と人物のいない60枚を選びました。スコア0.35以上、IoU 0.50以上で評価し、面積1,024ピクセル未満の人物枠を小型としました。191枚で追加の拡大処理が動作しました。時間はローカルCPUの中央値です。画像単位で対応を保った2,000回の再標本化によると、YOLO26nに対する拡大方式の小型人物再現率の改善幅は95%区間で21.60～29.35ポイントでした。この標本に限った結果です。
+
+| モデル | 小型再現率 | 誤検出 | CPU |
+|---|---|---|---|
+| YOLO26n | 25.0% | 73 | 15.0 ms |
+| YOLO26s | 42.0% | 114 | 33.1 ms |
+| YOLO26s + ROI | 50.5% | 151 | 62.5 ms |
+
+GMDCSA-24の160本のうち被験者1～3の48本で、11種類の動きの特徴を使う正則化線形分類器を学習しました。被験者4の37本では転倒11件を検出し、誤検出5件、見逃し6件でした。外部評価のCAUCAFall v5全100本では転倒50件中44件を検出し、誤検出は8件でした。先行実験の結果を確認して設計した探索的モデルで、映像全体を使います。新しい現場での検証とリアルタイム通知の遅延評価は今後の課題です。
+
+v4由来の別データにはラベル付きの姿勢データが19,939行あります。水平姿勢を3回連続で確認すると、最初の通知の再現率は30%から40%に上がり、遅れの中央値は元のフレーム番号で4から5に増えました。転倒前の通知は誤報かつ見逃しとし、欠損は補間していません。v4とv5は重複する可能性があります。
+
+[ONNX](research/scale_trial.py) · [GMDCSA-24](research/full_cohort.py) · [CAUCAFall v5](research/cauca5.json) · [CAUCAFall v4](research/frame_trial.py) · [CC BY 4.0 / AGPL-3.0](media/SOURCES.ja.md#trials)
+
+```sh
+python3 research/scale_trial.py
+python3 research/full_cohort.py
+python3 research/external_all.py --mirror
+node research/temporal-trial.cjs
+python3 research/trajectory.py
+python3 research/frame_trial.py
+```
+
 ## [ブラウザで2つのモデルを同時に実行](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
 6本の映像から1本を選び、**両モデルを実行**を押します。初回は約21 MBの重みとONNX Runtimeを取得します。2つのWASMワーカーで同じ画像を処理し、両方の結果がそろった時点で表示を更新します。一時停止して再生位置を変えると、その画像を再解析します。棒は前処理を含む処理時間です。端末の速度によってはフレームを飛ばします。終了すると毎秒5枚の事前解析に戻ります。

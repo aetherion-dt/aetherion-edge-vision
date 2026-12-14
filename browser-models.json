@@ -46,5 +46,9 @@
   "visual": [
     "Xenova/siglip-base-patch16-224/resolve/4649052661e53c7000355844105f8a1792088239/onnx/vision_model_quantized.onnx",
     "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058"
+  ],
+  "scale": [
+    "qtpose/yolo26s-detect-onnx/resolve/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5/yolo26s_detect.onnx",
+    "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80"
   ]
 }

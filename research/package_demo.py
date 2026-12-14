@@ -27,6 +27,7 @@ def build():
         "research/industrial-scores.json",
         "research/industrial-truth.json",
         "research/external-four.json",
+        "research/cauca5.json",
         "research/gap_results.json",
         "research/runtime-results.json",
         "research/scene_truth.json",
