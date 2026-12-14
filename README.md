@@ -47,6 +47,8 @@ Open the [distant fire examples](https://aetherion-dt.github.io/aetherion-edge-v
 
 Flames, smoke, missing helmets and falls are **candidates for human review**. The smoke model can respond to brightness changes. Do not rely on this research demo for emergency alerts or decisions about individuals.
 
+In a separate test on one Mac, four public clips played at 1× for 35 minutes. The monitor displayed 11,986 results, or 1.426–1.428 updates/s per channel. Across all four channels, 11 gaps exceeded one second. The longest lasted 1.58 seconds. Short events can fall between updates. [Timing data](outputs/four-streams.json) · [Method and limits](docs/detector-trial.md)
+
 ## Can a newer detector find more people when they occupy very few pixels?
 
 We ran [RT-DETRv4-S, ECCV 2026](https://arxiv.org/abs/2510.25257) and YOLO26s on the same COCO val2017 photographs. We used 300 images to select score cutoffs, then evaluated on 300 other images with distinct IDs and file hashes. We counted a person in the small-object group when the reference box covered less than 1,024 square pixels.

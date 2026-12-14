@@ -164,6 +164,23 @@ python research/compare_sessions.py work/endurance/source.jsonl work/endurance/v
 
 [JSON](../outputs/browser-endurance.json) · [Chrome](../research/check-endurance.cjs) · [Python](../research/compare_sessions.py)
 
+## Four channels in continuous playback
+
+We timed the monitor separately from the seek tests on one Apple M4 Pro Mac. Other tasks, including interface checks, ran on the same machine. Four public clips looped at 1× for 35 minutes in a single Chrome tab. A shared worker processed one channel at a time in rotation. WebGPU, adaptive crops and the optional temporal and visual review modes were off. Metadata-only review was on. Counting began when all four channels had a recent result. A DOM observer counted updates to the displayed measurement. A result can contain zero detections.
+
+| Clip | Updates | Updates/s | Median gap, ms | p95 gap, ms | Longest gap, ms | Gaps >1 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Roof fire · fire | 2,997 | 1.427 | 670.7 | 858 | 1148.2 | 2 |
+| Dump truck · vehicle | 2,996 | 1.427 | 670.5 | 860.5 | 1582.2 | 3 |
+| Crane crew · ppe | 2,995 | 1.426 | 670.5 | 861.8 | 1349.4 | 4 |
+| Staged fall · multi | 2,998 | 1.428 | 670.7 | 859.1 | 1015.5 | 2 |
+
+Updates per second use wall time. The gaps are between consecutive completed results on the same channel. These values do not describe camera frame rate, incident latency or detection accuracy. A short event can fall between updates. Actual cameras, additional devices and live network feeds need separate evaluation. Only timings and counts are retained in the [report](../outputs/four-streams.json). See [clip credits](../media/SOURCES.md) and the [monitor test](../research/check-four-streams.cjs).
+
+~~~sh
+node research/check-four-streams.cjs http://127.0.0.1:8787/ 2100 work/four-streams.json
+~~~
+
 ## Assets and rights
 
 This repository includes measurements and scripts. It does not distribute the checkpoint, ONNX export, COCO photos or labels. Review third-party terms independently. The upstream code license alone does not establish rights for all weights. Research only. No safety certification.
