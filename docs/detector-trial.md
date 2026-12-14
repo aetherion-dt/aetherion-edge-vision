@@ -20,6 +20,26 @@ On held-out images, the calibrated model’s small-person recall minus the basel
 
 Both slices come from COCO val2017. Each contains 240 photos with small people and 60 without people. For the second slice we excluded earlier image IDs, sorted remaining IDs by SHA-256 of the text ev-holdout-1/ followed by the decimal ID, then verified image digests against the development slice. These are selected photos from a single dataset. This trial does not estimate physical distance, video event rates or official COCO AP.
 
+## How sensitive is each policy to image quality?
+
+The same 300 images were used again. We kept the original size labels, IoU rule and score thresholds fixed. Each cell below shows **small people found out of 697 / false positives across all sizes**. A lower count of false positives can coincide with a much larger loss in correct detections.
+
+| Input | YOLO26s · 0.35 | RT-DETRv4-S · 0.35 | RT-DETRv4-S · 0.51 |
+|---|---:|---:|---:|
+| Original | 284 / 101 | 406 / 434 | 259 / 112 |
+| Half width and height | 196 / 76 | 306 / 310 | 178 / 85 |
+| JPEG quality 30 | 145 / 68 | 290 / 308 | 170 / 80 |
+| Half size, then JPEG 30 | 44 / 52 | 125 / 231 | 59 / 50 |
+| Swap resizing methods | 265 / 97 | 368 / 406 | 241 / 98 |
+
+For the first change, we halved each dimension with area interpolation, rounding down, then restored the original size with bilinear interpolation. The JPEG condition adds one encode and decode to the already decoded image. The combined condition compresses the smaller image before upsampling. In the last row, YOLO26s stretches to a square and RT-DETRv4-S preserves aspect ratio and pads the image. Both models lost small-person matches when we swapped their resizing methods.
+
+**A reversal worth testing on a new source.** With cutoffs fixed at 0.35 and 0.51, the transformer went from 25 fewer correct small-person detections on the originals to 25 more on JPEG 30. It still produced 12 more false positives on JPEG 30. The change in the recall gap was +7.17 percentage points, with a paired 95% bootstrap interval of +2.96 to +11.58. We calculated this contrast after seeing the measurements. Each draw samples images with replacement and retains the original and modified versions together.
+
+We specified the conditions before the rerun, after seeing the original results. These are repeated measurements of one sample. The intervals use 5,000 draws with seed 261214, without adjustment for multiple comparisons. This check did not measure real camera range, video compression, low frame rates or event detection.
+
+[Experiment plan](../research/stress-plan.json) · [Measurements and intervals](../outputs/detector-stress.json) · [Reproduction script](../research/detector_stress.py)
+
 ## Timing and reproducibility
 
 We used the same decoded frames, RGB, 640 × 640, FP32 ONNX Runtime CPU with four intra-op threads. YOLO26s uses letterboxing and its exported NMS. RT-DETRv4-S uses square resize and the top 300 queries. Scores are not calibrated across models. The graph may suppress low-confidence predictions before filtering. We do not round scores before matching.
@@ -39,6 +59,7 @@ curl -fL 'https://drive.usercontent.google.com/download?id=1jDAVxblqRPEWed7Hxm6G
 python research/export_rtv4.py
 python research/detector_trial.py
 python research/detector_holdout.py --development work/evidence/rtv4/recomputed.json
+python research/detector_stress.py
 python -m unittest test_detector_evidence
 ~~~
 

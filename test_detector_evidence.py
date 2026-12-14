@@ -1,5 +1,6 @@
 """Audit the committed aggregates with only the Python standard library."""
 
+from hashlib import sha256
 import json
 import statistics
 import unittest
@@ -83,8 +84,61 @@ class DetectorEvidence(unittest.TestCase):
             self.test["counts"], [[829, 101, 284], [797, 112, 259], [993, 434, 406]]
         )
 
+    def test_stress_inputs(self):
+        plan = Path("research/stress-plan.json").read_bytes()
+        design = json.loads(plan)
+        stress = read("detector-stress")
+        self.assertEqual(stress["planSHA"], sha256(plan).hexdigest())
+        self.assertEqual(
+            stress["referenceSHA"],
+            sha256(Path(design["reference"]).read_bytes()).hexdigest(),
+        )
+        for key in ["truth", "weights"]:
+            self.assertEqual(stress[key], self.test[key])
+        for key in ["uncertainty", "policies"]:
+            self.assertEqual(stress[key], design[key])
+        self.assertEqual(
+            [x["key"] for x in stress["summary"]],
+            [x["key"] for x in design["variants"]],
+        )
+        self.assertEqual(len(stress["rows"]), 300)
+        for (image, row), ref in zip(stress["rows"], self.test["rows"]):
+            self.assertEqual(image, ref[0])
+            self.assertEqual(len(row), 5)
+            self.assertEqual(row[0], ref[3])
+            for cells in row:
+                self.assertEqual(len(cells), 3)
+                self.assertTrue(
+                    all(
+                        0 <= s <= p <= ref[1] and s <= ref[2] and f >= 0
+                        for p, f, s in cells
+                    )
+                )
+                self.assertTrue(all(c <= u for c, u in zip(cells[1], cells[2])))
+
+    def test_stress_totals(self):
+        stress = read("detector-stress")
+        denom = stress["truth"][1]
+        for k, summary in enumerate(stress["summary"]):
+            self.assertEqual(len(summary["cells"]), 3)
+            for j, c in enumerate(summary["cells"]):
+                total = [
+                    sum(row[1][k][j][n] for row in stress["rows"]) for n in range(3)
+                ]
+                self.assertEqual(c["counts"], total)
+                self.assertEqual(c["recall"], round(100 * total[2] / denom, 2))
+                raw = self.test["counts"][j]
+                self.assertEqual(
+                    c["deltaPP"], round(100 * (total[2] - raw[2]) / denom, 2)
+                )
+                self.assertEqual(c["deltaFP"], total[1] - raw[1])
+                for m in ["deltaPP", "deltaFP"]:
+                    lo, hi = c[m + "CI"]
+                    self.assertLessEqual(lo, c[m])
+                    self.assertLessEqual(c[m], hi)
+
     def test_public_boundaries(self):
-        for item in ("detector-trial", "detector-holdout"):
+        for item in ("detector-trial", "detector-holdout", "detector-stress"):
             self.assertIsNotNone(public_path("/outputs/" + item + ".json"))
         self.assertIsNone(public_path("/weights/rtv4-s.onnx"))
         self.assertIsNone(public_path("/work/evidence/rtv4/rtv4_s.pth"))

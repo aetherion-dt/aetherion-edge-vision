@@ -27,6 +27,7 @@
         <nav id="studies" class="local-nav" aria-label="실험 선택">
           <a href="#frames" data-t="jumpFrame">01　검출 상자</a>
           <a href="#holdout" data-t="jumpStudy">02　오탐과 재현율</a>
+          <a href="#quality" data-t="jumpQuality">03　입력 화질</a>
         </nav>
       </div>
       <p class="lead" data-t="intro">
@@ -242,6 +243,65 @@
               >재현 방법</a
             ><a href="https://arxiv.org/abs/2510.25257"
               >RT-DETRv4 · ECCV 2026 ↗</a
+            >
+          </div>
+        </details>
+      </section>
+      <section id="quality" aria-labelledby="qualityHeading">
+        <div class="tag">
+          <i></i>03　/　COCO VAL2017　 ·　<span data-t="sensitivity"
+            >입력 조건별 재평가</span
+          >
+        </div>
+        <h2 id="qualityHeading" data-t="qualityHeading">
+          화질이 낮아지면 얼마나 놓칠까요?
+        </h2>
+        <p class="lead" data-t="qualityLead">
+          앞에서 평가한 사진 300장의 입력 조건만 바꿨습니다. 점수 기준을 유지한
+          세 가지 설정에서 원본과 비교하세요. 실제 카메라로 촬영한 거리별 실험은
+          아닙니다.
+        </p>
+        <div class="findings">
+          <div id="variants" role="group">
+            <button disabled data-key="half" data-t="half">
+              가로·세로 절반
+            </button>
+            <button disabled data-key="jpeg" data-t="jpeg">JPEG 압축</button>
+            <button disabled data-key="half-jpeg" data-t="both">
+              축소 후 압축
+            </button>
+            <button disabled data-key="swap" data-t="geometry">
+              입력 비율 처리 교환
+            </button>
+          </div>
+          <p id="variantNote"></p>
+          <div id="pairedChanges" aria-live="polite"></div>
+          <div class="error" id="qualityError" role="alert" hidden>
+            <span data-t="qualityError">화질 실험 데이터가 없습니다.</span>
+            <button data-t="retry">다시 시도</button>
+          </div>
+          <p class="caption" data-t="qualityFoot">
+            회색 막대는 원본, 색 막대는 변경 후입니다. 재현율은 작은 사람 697개,
+            오탐은 전체 사람 검출 기준입니다. 95% 구간은 사진 단위로 5,000회
+            짝지어 다시 뽑아 추정한 변화량입니다.
+          </p>
+        </div>
+        <details class="method">
+          <summary data-t="qualityMethod">재평가 조건과 한계</summary>
+          <p data-t="qualityLimit">
+            원본 결과를 본 뒤 설계한 탐색 실험입니다. 각 원본과 변형본은 같은
+            사진입니다. 표본 수가 늘어나지 않습니다. 구간은 각 조건에 대해 따로
+            구했고 다중 비교 보정은 하지 않았습니다. FPS 저하나 영상 코덱의
+            영향은 측정하지 않았습니다.
+          </p>
+          <div class="references">
+            <a href="outputs/detector-stress.json" data-t="qualityData"
+              >입력 조건별 원자료</a
+            ><a
+              id="qualityDoc"
+              data-t="reproduce"
+              href="https://github.com/aetherion-dt/aetherion-edge-vision"
+              >재현 방법</a
             >
           </div>
         </details>

@@ -49,12 +49,31 @@ const base = process.argv[2] || "http://127.0.0.1:8787/";
     await p.click("#calibrated");
     assert.match(await p.innerText("#results"), /112/);
     const held = await p.innerText("#results");
+    await p.waitForSelector("#pairedChanges .qRow");
+    const q = require("../outputs/detector-stress.json");
+    for (const { key, cells } of q.summary.slice(1).reverse()) {
+      await p.click('#variants [data-key="' + key + '"]');
+      const lines = await p.locator("#pairedChanges .qRow").allTextContents();
+      assert.equal(lines.length, 3);
+      [0, 2, 1].forEach((i, k) => {
+        assert(
+          lines[k].includes(
+            ((100 * cells[i].counts[2]) / q.truth[1]).toFixed(1) + "%",
+          ),
+        );
+        assert(lines[k].includes(["40.7%", "58.2%", "37.2%"][k] + " →"));
+        assert(lines[k].includes("→ " + cells[i].counts[1]));
+      });
+      assert.equal(await p.innerText("#results"), held);
+    }
+    await p.click('#variants [data-key="jpeg"]');
     await p.locator("#tune").press("ArrowLeft");
     assert.match(await p.innerText("#calPreview"), /117/);
     assert.equal(await p.innerText("#results"), held);
     await p.reload();
     await p.waitForSelector("#paint rect", { state: "attached" });
     assert.equal(await p.inputValue("#tune"), "50");
+    await p.waitForSelector('#variants [data-key="jpeg"][aria-pressed="true"]');
     assert.equal(await p.inputValue("#threshold"), "50");
     await p.click("#sameScene");
     await p.waitForFunction(

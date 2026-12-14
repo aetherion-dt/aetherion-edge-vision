@@ -7,6 +7,34 @@
     eyebrow: ["Model evaluation", "モデル評価"],
     title: ["Where the models disagree", "2つのモデルで判定が分かれる瞬間"],
     jumpFrame: ["01　Inspect a box", "01　検出枠を比較"],
+    jumpQuality: ["03　Image quality", "03　入力画質"],
+    sensitivity: ["Input sensitivity", "入力条件別の再評価"],
+    qualityHeading: [
+      "How many detections survive a loss of detail?",
+      "画質が落ちると、どれだけ見逃すのか",
+    ],
+    qualityLead: [
+      "We changed the inputs on the same 300 evaluation images. Compare each of three fixed score settings against its original result. We did not measure camera distance.",
+      "先ほどの評価画像300枚を使い、入力条件だけを変えました。3通りのスコアしきい値を固定して、元の画像の結果と比べます。撮影距離の違いを測る実験ではありません。",
+    ],
+    half: ["Half width and height", "縦横を半分に縮小"],
+    jpeg: ["JPEG compression", "JPEG圧縮"],
+    both: ["Resize then compress", "縮小後に圧縮"],
+    geometry: ["Swap resize methods", "リサイズ方法を入れ替え"],
+    qualityError: [
+      "Could not load the image quality results.",
+      "画質実験の結果を読み込めません。",
+    ],
+    qualityFoot: [
+      "Gray bars show the original, colored bars the modified input. Recall covers 697 small people. False positives include all sizes. The 95% intervals describe the change, using 5,000 paired image bootstrap draws.",
+      "灰色は元の画像、色付きの棒は変更後です。再現率の対象は小さく写った人物697件、誤検出は全サイズです。変化量の95%区間は画像をペアにして5,000回再抽出した結果です。",
+    ],
+    qualityMethod: ["Method and limits", "再評価の方法と限界"],
+    qualityLimit: [
+      "We designed this exploratory check after seeing the original results. Variants reuse the same images and do not enlarge the sample. Intervals are marginal, without adjustment for multiple comparisons. The study does not cover frame rate or video codecs.",
+      "元の評価結果を見た後に設計した探索的な実験です。加工前後で同じ写真を使うため、標本数は増えません。区間は条件ごとに求め、多重比較の補正はしていません。フレームレートや動画コーデックの影響は測っていません。",
+    ],
+    qualityData: ["Measurements by input condition", "入力条件別の測定値"],
     jumpStudy: ["02　Recall vs false positives", "02　再現率と誤検出"],
     intro: [
       "Compare two predictions for the same truck against a hand-drawn box. The footage is real. The detections were computed in advance.",
@@ -120,6 +148,12 @@
       writeState();
     };
   });
+  const variants = [...$("variants").querySelectorAll("button")];
+  const condition = params.get("condition");
+  let quality,
+    variant = variants.some((button) => button.dataset.key === condition)
+      ? condition
+      : "half";
   const names = ["YOLO11n", "YOLO26n"];
   const percent = (n, d) => ((100 * n) / d).toFixed(1) + "%";
   const allowed = (v, min, max, fallback) =>
@@ -138,6 +172,8 @@
     const u = new URL(location.href);
     u.searchParams.set("frame", frames[pos].n);
     u.searchParams.set("iou", cutoff);
+    if (variant === "half") u.searchParams.delete("condition");
+    else u.searchParams.set("condition", variant);
     u.searchParams.set("policy", calibrated ? "fixed" : "same");
     const bits = layers.map((_, i) => Number(visible(i))).join("");
     if (bits !== "111") u.searchParams.set("layers", bits);
@@ -471,6 +507,126 @@
         .join("　·　");
     tune();
   }
+  function qualityChart() {
+    $("qualityDoc").href = $("trialDoc").href;
+    $("variants").ariaLabel = t(
+      "Change the input",
+      "입력 조건 선택",
+      "入力条件を選択",
+    );
+    if (!quality) return;
+    for (const b of variants) {
+      b.disabled = false;
+      b.setAttribute("aria-pressed", String(b.dataset.key === variant));
+    }
+    const descriptions = {
+      half: t(
+        "Downsample both sides to 50%, then restore the original size. The reference boxes stay fixed.",
+        "가로와 세로를 50%로 줄였다가 원래 크기로 되돌렸습니다. 기준 상자는 그대로입니다.",
+        "縦横を50%に縮小してから元の寸法に戻しました。正解枠は固定しています。",
+      ),
+      jpeg: t(
+        "Encode each decoded photo once more as JPEG at quality 30, then decode it again.",
+        "사진을 한 번 더 JPEG 품질 30으로 저장해 다시 읽었습니다.",
+        "読み込んだ画像をJPEG品質30で再圧縮してから復号しました。",
+      ),
+      "half-jpeg": t(
+        "Halve width and height, encode at JPEG quality 30, then restore the original size.",
+        "가로와 세로를 절반으로 줄이고 JPEG 품질 30으로 압축한 뒤 원래 크기로 되돌렸습니다.",
+        "縦横を半分にし、JPEG品質30で圧縮してから元の寸法に戻しました。",
+      ),
+      swap: t(
+        "Stretch the image to 640 × 640 for YOLO26s. Keep its aspect ratio and pad to 640 × 640 for RT-DETRv4-S. This reverses the original choices.",
+        "YOLO26s는 640×640으로 늘렸고, RT-DETRv4-S는 원래 비율을 유지해 여백을 채웠습니다. 원본 실험의 전처리를 서로 바꾼 조건입니다.",
+        "YOLO26sでは640×640に引き伸ばし、RT-DETRv4-Sでは縦横比を保って余白を加えました。元の実験とリサイズ方法を入れ替えています。",
+      ),
+    };
+    $("variantNote").textContent = descriptions[variant];
+    const measured = quality.summary.find((r) => r.key === variant).cells;
+    const original = quality.summary[0].cells;
+    const signed = (n, places = 0) =>
+      (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(places);
+    const pp = t(" pp", "%p", "ポイント");
+    const asPercent = (v) => v.toFixed(1) + "%";
+    function bars(label, prev, now, scale, delta, ci, recall) {
+      const format = recall ? asPercent : String;
+      const unit = recall ? pp : "";
+      return (
+        '<div class="measure"><div><span>' +
+        label +
+        "</span><b>" +
+        format(prev) +
+        " → " +
+        format(now) +
+        "</b></div>" +
+        '<div aria-hidden="true" class="bands"><i style="width:' +
+        (100 * prev) / scale +
+        '%"></i><i style="width:' +
+        (100 * now) / scale +
+        '%"></i></div>' +
+        "<small>" +
+        signed(delta, recall ? 2 : 0) +
+        unit +
+        "　·　95% [" +
+        ci.map((v) => signed(v, recall ? 2 : 0)).join(", ") +
+        "]</small></div>"
+      );
+    }
+    const fpScale =
+      100 *
+      Math.ceil(
+        Math.max(
+          ...quality.summary.flatMap((row) =>
+            row.cells.map((c) => c.counts[1]),
+          ),
+        ) / 100,
+      );
+    $("pairedChanges").innerHTML = [0, 2, 1]
+      .map((j) => {
+        const a = original[j],
+          b = measured[j],
+          [name, cut] = quality.policies[j];
+        return (
+          '<div class="qRow m' +
+          Number(j !== 0) +
+          '"><b class="keyModel">' +
+          name +
+          "　" +
+          cut.toFixed(2) +
+          "</b>" +
+          bars(
+            t(
+              "Small-person recall",
+              "작은 사람 재현율",
+              "小さく写った人物の再現率",
+            ),
+            (100 * a.counts[2]) / quality.truth[1],
+            (100 * b.counts[2]) / quality.truth[1],
+            100,
+            b.deltaPP,
+            b.deltaPPCI,
+            true,
+          ) +
+          bars(
+            t("False positives", "사람 오탐", "人物の誤検出"),
+            a.counts[1],
+            b.counts[1],
+            fpScale,
+            b.deltaFP,
+            b.deltaFPCI,
+            false,
+          ) +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+  for (const b of variants)
+    b.onclick = () => {
+      variant = b.dataset.key;
+      qualityChart();
+      writeState();
+    };
   function tune() {
     if (!test || !dev) return;
     const c = test.calibration;
@@ -618,6 +774,7 @@
       : t("Local setup →", "로컬 실행 안내 →", "ローカル実行の手順 →");
     renderFrame();
     drawStudy();
+    qualityChart();
     showError();
   }
   function showError() {
@@ -688,7 +845,14 @@
   $("share").onclick = async () => {
     writeState();
     const url = new URL(location.pathname, location.origin);
-    for (const key of ["frame", "iou", "policy", "tune", "layers"]) {
+    for (const key of [
+      "frame",
+      "iou",
+      "policy",
+      "tune",
+      "layers",
+      "condition",
+    ]) {
       const v = new URL(location.href).searchParams.get(key);
       if (v !== null) url.searchParams.set(key, v);
     }
@@ -781,13 +945,24 @@
       failed = true;
       showError();
     });
+  get("detector-stress")
+    .then((v) => {
+      quality = v;
+      qualityChart();
+      if (location.hash === "#quality")
+        $("quality").scrollIntoView({ behavior: "instant" });
+    })
+    .catch(() => {
+      quality = null;
+      $("qualityError").hidden = false;
+    });
   Promise.all([get("detector-holdout"), get("detector-trial")])
     .then(([a, b]) => {
       test = a;
       dev = b;
       drawStudy();
-      if (location.hash === "#holdout")
-        $("holdout").scrollIntoView({ behavior: "instant" });
+      if (["#quality", "#holdout"].includes(location.hash))
+        $(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     })
     .catch(() => {
       studyFailed = true;

@@ -35,9 +35,10 @@ def session(path):
     return ort.InferenceSession(str(path), cfg, providers=["CPUExecutionProvider"])
 
 
-def infer(net, image, transformer):
+def infer(net, image, transformer, *, swap_geometry=False):
     height, width = image.shape[:2]
-    if transformer:
+    square = transformer != swap_geometry
+    if square:
         # Upstream deployment resizes directly to a square and scales xyxy by original size.
         pixels = cv2.resize(image, (640, 640), interpolation=cv2.INTER_LINEAR)
     else:
@@ -51,7 +52,12 @@ def infer(net, image, transformer):
     if pred.shape != (300, 6) or not np.isfinite(pred).all():
         raise ValueError("Expected finite [300,6] xyxy, score, class")
     pred = pred[(pred[:, 5] == 0) & (pred[:, 4] >= min(THRESHOLDS))].astype(float)
-    if not transformer:
+    # RT exports normalized coordinates. YOLO exports pixels in the 640-square input.
+    if square and not transformer:
+        pred[:, :4] /= 640
+    if not square:
+        if transformer:
+            pred[:, :4] *= 640
         pred[:, [0, 2]] = (pred[:, [0, 2]] - x) / w
         pred[:, [1, 3]] = (pred[:, [1, 3]] - y) / h
     pred[:, :4] = np.clip(pred[:, :4], 0, 1)
