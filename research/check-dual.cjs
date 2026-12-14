@@ -28,6 +28,10 @@ const { chromium } = require("playwright-core"),
     await p.waitForFunction(
       () => document.querySelector("#example")?.value === "grozny",
     );
+    await p.route("**/outputs/home-compare.json", async route => {
+      await new Promise(resolve => setTimeout(resolve, 600));
+      await route.continue();
+    });
     await p.goto(base + "?clip=tipper");
     await p.click("#dual");
     await p.waitForFunction(

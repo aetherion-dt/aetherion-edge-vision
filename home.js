@@ -10,6 +10,7 @@
   const $ = (id) => document.getElementById(id),
     root = $("studio");
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
+  root.hidden = true;
   root.innerHTML = `<div class="intro"><div><strong>EDGE VISION　 /　 A + B</strong><h1 id="headline"></h1></div><a id="launchAI"></a></div>
 <div class="pair"><section><div id="view"><video id="film" muted playsinline preload="auto"></video><canvas id="marks" width="960" height="540"></canvas><b>A　YOLO11n</b><b>B　YOLO26n</b><input id="split" type="range" value="50"></div>
 <div id="transport"><button id="play"></button><input type="range" id="seek" min="0" value="5"><output id="clock"></output></div></section>
@@ -167,7 +168,7 @@
   $("dual").onclick = () => (run ? stopDual() : begin());
   addEventListener("pagehide", () => stopDual());
   function paint() {
-    if (!data) return;
+    if (!data || !key) return;
     const { frames } = data[key],
       median = run ? run.ms : data[key].median,
       pair = run ? run.out : frames[idx],
@@ -202,7 +203,7 @@
       .join("");
   }
   function label() {
-    if (!data) return;
+    if (!data || !key) return;
     $("headline").textContent = t(
       "One scene, two models",
       "한 장면, 두 모델",
@@ -320,5 +321,7 @@
       "結果を読み込めません",
     );
     console.error(e);
+  } finally {
+    root.hidden = false;
   }
 })();
