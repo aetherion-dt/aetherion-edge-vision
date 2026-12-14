@@ -523,6 +523,24 @@
       )
       .join("");
   }
+  function localMeta() {
+    const brief = $("brief");
+    brief.href = "findings" + t("", ".ko", ".ja") + ".html";
+    brief.textContent = t("Research note", "연구 요약", "実験の概要");
+    document.title =
+      t(
+        "Compare models in the browser",
+        "브라우저에서 두 모델 비교",
+        "ブラウザーで2つのモデルを比較",
+      ) + " · Aetherion Edge Vision";
+    document.querySelector('meta[name="description"]').content = t(
+      "Compare predictions on the same frame. Explore 36 sample clips, review events on four channels and run models on your device.",
+      "같은 프레임의 검출 결과를 비교하세요. 공개 영상 36편과 4채널 관제를 살펴보고 내 기기에서 모델을 실행할 수 있습니다.",
+      "同じフレームの検出結果を比較できます。公開映像36本と4チャンネルの監視画面を試し、手元の端末でモデルを実行できます。",
+    );
+  }
+  localMeta();
+  addEventListener("visionlanguage", localMeta);
   function label() {
     if (!data || !key) return;
     $("headline").textContent = t(

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPEGで再圧縮すると、どちらのモデルがより多くの人物を検出できるか · Aetherion Edge Vision</title>
+<meta name="description" content="COCOの評価用画像300枚でYOLO26sとRT-DETRv4-Sを比較しました。各モデルのしきい値を固定すると、小さく写った人物を正しく検出した件数は、元の画像ではYOLO26sが25件多く、JPEGで再圧縮した画像ではRT-DETRv4-Sが25件多くなりました。">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html">
+<link rel="alternate" hreflang="en" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.html">
+<link rel="alternate" hreflang="ko" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html">
+<link rel="alternate" hreflang="ja" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.html">
+<link rel="stylesheet" href="findings.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html",
+  "headline": "JPEGで再圧縮すると、どちらのモデルがより多くの人物を検出できるか",
+  "inLanguage": "ja",
+  "description": "COCOの評価用画像300枚でYOLO26sとRT-DETRv4-Sを比較しました。各モデルのしきい値を固定すると、小さく写った人物を正しく検出した件数は、元の画像ではYOLO26sが25件多く、JPEGで再圧縮した画像ではRT-DETRv4-Sが25件多くなりました。",
+  "author": {
+    "@type": "Organization",
+    "name": "Aetherion Co., Ltd.",
+    "url": "https://atrn.ai/"
+  },
+  "about": [
+    "Object detection",
+    "RT-DETRv4-S",
+    "YOLO26s",
+    "COCO val2017"
+  ],
+  "citation": [
+    "https://arxiv.org/abs/2510.25257",
+    "https://cocodataset.org/#termsofuse",
+    "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.ja.md"
+  ],
+  "isBasedOn": [
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-trial.json",
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-holdout.json",
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-stress.json"
+  ],
+  "mainEntityOfPage": "https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html"
+}</script>
+</head>
+<body>
+<header><a class="brand" href="./?lang=ja">← Aetherion Edge Vision</a><nav aria-label="言語"><a href="findings.html" lang="en" hreflang="en">English</a><a href="findings.ko.html" lang="ko" hreflang="ko">한국어</a><a href="findings.ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></header>
+<main>
+<div class="tag">リサーチノート　 /　 COCO val2017</div>
+<h1>JPEGで再圧縮すると、どちらのモデルがより多くの人物を検出できるか</h1>
+<p class="lead">COCOの評価用画像300枚でYOLO26sとRT-DETRv4-Sを比較しました。各モデルのしきい値を固定すると、小さく写った人物を正しく検出した件数は、元の画像ではYOLO26sが25件多く、JPEGで再圧縮した画像ではRT-DETRv4-Sが25件多くなりました。</p>
+<section><h2><span>01</span>しきい値をどう決めたか</h2>
+<p>調整用画像300枚でYOLO26sのしきい値を0.35にしたところ、誤検出は113件でした。RT-DETRv4-Sは0.01刻みで調べ、誤検出が113件以下になる最小のしきい値0.51に固定しました。その後、別の300枚で両モデルを評価しました。</p>
+<div class="overflow" role="region" tabindex="0" aria-label="元の画像での測定結果">
+<table><caption>元の画像での測定結果</caption><thead><tr><th scope="col">モデル</th><th scope="col">しきい値</th><th scope="col">小さい人物の正検出</th><th scope="col">再現率¹</th><th scope="col">誤検出²</th><th scope="col">適合率²</th></tr></thead><tbody><tr><th scope="row">YOLO26s</th><td>0.35</td><td>284 / 697</td><td>40.7%</td><td>101</td><td>89.1%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td>0.35</td><td>406 / 697</td><td>58.2%</td><td>434</td><td>69.6%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td>0.51</td><td>259 / 697</td><td>37.2%</td><td>112</td><td>87.7%</td></tr></tbody></table></div>
+<p class="small">¹ 再現率は面積が1,024平方ピクセル未満の人物の正解枠697件が対象です。² 誤検出数と適合率は全サイズの人物を対象とします。IoUが0.50以上の枠を1対1で対応付けました。</p>
+<p>両方とも0.35の場合、RT-DETRv4-Sは小さく写った人物を122件多く検出し、誤検出も333件多くなりました。0.51では正しい検出が25件少なく、誤検出が11件多くなりました。両モデルとも上限の113件を下回りましたが、誤検出数は一致しませんでした。</p>
+<aside><strong>調整用の画像で測ったCPU処理時間</strong><div><b>YOLO26s</b>　P50 36.26 ms　/　P95 44.82 ms</div><div><b>RT-DETRv4-S</b>　P50 54.78 ms　/　P95 70.14 ms</div><p class="small">各画像を4スレッドで3回ずつ実行しました。前処理を含む測定値です。ブラウザーの速度は別途測定します。</p></aside>
+</section>
+<section><h2><span>02</span>同じ画像で再圧縮の影響を調べる</h2>
+<p>評価画像を一度読み込み、JPEG品質30で再圧縮してから復号しました。両モデルとも見逃しが増えました。正しく検出できたのはRT-DETRv4-Sで170件、YOLO26sで145件です。誤検出はそれぞれ80件と68件でした。</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="492" viewBox="0 0 1200 492" role="img" aria-labelledby="name desc">
+<title id="name">JPEGで再圧縮した結果</title><desc id="desc">両モデルとも正しく検出できた件数が減少。調整後のトランスフォーマーは再圧縮後の正しい検出が多い一方、誤検出も多くなりました。</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">
+<rect x="0" y="0" width="1200" height="492" rx="24" fill="#0b1c31"/>
+<text x="36" y="41" font-size="16" font-weight="730" fill="#69efd7" text-anchor="start">03    /    入力画質    •    評価用画像300枚</text>
+<text x="36" y="87" font-size="34" font-weight="730" fill="#f6faff" text-anchor="start">JPEGで再圧縮した結果</text>
+<rect x="36" y="119" width="552" height="288" rx="16" fill="#132d47"/>
+<text x="64" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">小さく写った人物697件のうち正しく検出</text>
+<text x="164" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">元の画像</text>
+<text x="461" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">JPEG   /   Q30</text>
+<path d="M164 208.0 L461 277.5" stroke="#69efd7" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164" cy="208.0" r="7" fill="#69efd7"/>
+<text x="142" y="202.0" font-size="22" font-weight="760" fill="#69efd7" text-anchor="end">284</text>
+<circle cx="461" cy="277.5" r="7" fill="#69efd7"/>
+<text x="483" y="297.5" font-size="22" font-weight="760" fill="#69efd7" text-anchor="start">145</text>
+<path d="M164 220.5 L461 265.0" stroke="#ffbd66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="158" y="214.5" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="142" y="240.5" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="end">259</text>
+<rect x="455" y="259.0" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="483" y="259.0" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="start">170</text>
+<rect x="612" y="119" width="552" height="288" rx="16" fill="#132d47"/>
+<text x="640" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">誤検出数・全サイズ</text>
+<text x="740" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">元の画像</text>
+<text x="1037" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">JPEG   /   Q30</text>
+<path d="M740 225.69 L1037 266.31" stroke="#69efd7" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="225.69" r="7" fill="#69efd7"/>
+<text x="718" y="245.69" font-size="22" font-weight="760" fill="#69efd7" text-anchor="end">101</text>
+<circle cx="1037" cy="266.31" r="7" fill="#69efd7"/>
+<text x="1059" y="286.31" font-size="22" font-weight="760" fill="#69efd7" text-anchor="start">68</text>
+<path d="M740 212.15 L1037 251.54" stroke="#ffbd66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="734" y="206.15" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="718" y="206.15" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="end">112</text>
+<rect x="1031" y="245.54" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="1059" y="245.53999999999996" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="start">80</text>
+<circle cx="55" cy="451" r="7" fill="#69efd7"/>
+<text x="72" y="458" font-size="18" font-weight="730" fill="#69efd7" text-anchor="start">YOLO26s   /   0.35</text>
+<rect x="314" y="445" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="337" y="458" font-size="18" font-weight="730" fill="#ffbd66" text-anchor="start">RT-DETRv4-S   /   0.51</text>
+<text x="1164" y="458" font-size="17" font-weight="570" fill="#b8cde0" text-anchor="end">同じ画像でしきい値を固定</text>
+</g>
+</svg>
+<p>両モデルの再現率の差は7.17ポイント変化しました。元の画像と加工画像を組にして5,000回復元抽出した95%区間は+2.96〜+11.58ポイントです。結果を見てから追加で計算した探索的な比較で、多重比較の補正はしていません。</p>
+</section>
+<section><h2><span>03</span>結果を読むうえでの注意点</h2>
+<p>どちらもCOCO val2017から抽出しました。それぞれ小さく写った人物を含む240枚と人物のいない60枚で、画像IDとハッシュは重複していません。元の画像と加工画像を独立した標本には数えません。現場のカメラや動画コーデック、火災・転倒の警報への影響は別の検証が必要です。</p>
+<div class="actions"><a href="evidence.html?condition=jpeg&amp;lang=ja#quality">入力条件を比較</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.ja.md">再現手順</a><a href="https://arxiv.org/abs/2510.25257">RT-DETRv4 · ECCV 2026</a><a href="https://cocodataset.org/#termsofuse">COCO val2017</a><a href="outputs/detector-trial.json">調整用 · JSON</a><a href="outputs/detector-holdout.json">評価用 · JSON</a><a href="outputs/detector-stress.json">画質 · JSON</a></div></section>
+</main>
+<footer><a href="https://atrn.ai/">Aetherion Co., Ltd.</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision">GitHub ↗</a></footer>
+</body>
+</html>

@@ -26,6 +26,14 @@ fs.mkdirSync(output, { recursive: true });
     });
     const p = await ctx.newPage();
     p.setDefaultTimeout(10000);
+    p.on("response", (r) => {
+      if (r.status() >= 400)
+        errors.push([
+          new URL(p.url()).pathname,
+          r.status(),
+          new URL(r.url()).pathname,
+        ]);
+    });
     p.on("pageerror", (e) =>
       errors.push([new URL(p.url()).pathname, e.message.slice(0, 120)]),
     );
@@ -48,6 +56,20 @@ fs.mkdirSync(output, { recursive: true });
         waitUntil: "domcontentloaded",
       });
       assert.equal(response.status(), 200, file);
+      if (file.startsWith("findings")) {
+        const lang = await p.getAttribute("html", "lang");
+        assert.equal(
+          await p.getAttribute('nav [aria-current="page"]', "href"),
+          file,
+        );
+        assert.equal(await p.locator("table tbody tr").count(), 3);
+        const meta = JSON.parse(
+          await p.textContent('script[type="application/ld+json"]'),
+        );
+        assert.equal(lang, meta.inLanguage);
+        result.push({ file, ok: true, static: true, lang });
+        continue;
+      }
       await p.waitForSelector("#locale", { state: "attached" });
       await p.waitForFunction(() =>
         document

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does JPEG compression change which detector finds more people? · Aetherion Edge Vision</title>
+<meta name="description" content="We compared YOLO26s and RT-DETRv4-S on 300 COCO evaluation images. With fixed cutoffs, YOLO26s found 25 more people in small boxes on the originals. After an extra JPEG pass, RT-DETRv4-S found 25 more.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.html">
+<link rel="alternate" hreflang="en" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.html">
+<link rel="alternate" hreflang="ko" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html">
+<link rel="alternate" hreflang="ja" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.html">
+<link rel="stylesheet" href="findings.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://aetherion-dt.github.io/aetherion-edge-vision/findings.html",
+  "headline": "How does JPEG compression change which detector finds more people?",
+  "inLanguage": "en",
+  "description": "We compared YOLO26s and RT-DETRv4-S on 300 COCO evaluation images. With fixed cutoffs, YOLO26s found 25 more people in small boxes on the originals. After an extra JPEG pass, RT-DETRv4-S found 25 more.",
+  "author": {
+    "@type": "Organization",
+    "name": "Aetherion Co., Ltd.",
+    "url": "https://atrn.ai/"
+  },
+  "about": [
+    "Object detection",
+    "RT-DETRv4-S",
+    "YOLO26s",
+    "COCO val2017"
+  ],
+  "citation": [
+    "https://arxiv.org/abs/2510.25257",
+    "https://cocodataset.org/#termsofuse",
+    "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.md"
+  ],
+  "isBasedOn": [
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-trial.json",
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-holdout.json",
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-stress.json"
+  ],
+  "mainEntityOfPage": "https://aetherion-dt.github.io/aetherion-edge-vision/findings.html"
+}</script>
+</head>
+<body>
+<header><a class="brand" href="./?lang=en">← Aetherion Edge Vision</a><nav aria-label="Language"><a href="findings.html" lang="en" hreflang="en" aria-current="page">English</a><a href="findings.ko.html" lang="ko" hreflang="ko">한국어</a><a href="findings.ja.html" lang="ja" hreflang="ja">日本語</a></nav></header>
+<main>
+<div class="tag">Research note　 /　 COCO val2017</div>
+<h1>How does JPEG compression change which detector finds more people?</h1>
+<p class="lead">We compared YOLO26s and RT-DETRv4-S on 300 COCO evaluation images. With fixed cutoffs, YOLO26s found 25 more people in small boxes on the originals. After an extra JPEG pass, RT-DETRv4-S found 25 more.</p>
+<section><h2><span>01</span>Compare the two score policies</h2>
+<p>With a score cutoff of 0.35 on 300 development images, YOLO26s produced 113 false positives. We tried RT-DETRv4-S cutoffs in steps of 0.01 and locked the lowest value that met this limit, 0.51. We then evaluated both models on a separate set of 300 images.</p>
+<div class="overflow" role="region" tabindex="0" aria-label="Measurements on original images">
+<table><caption>Measurements on original images</caption><thead><tr><th scope="col">Detector</th><th scope="col">Score</th><th scope="col">Small hits</th><th scope="col">Recall¹</th><th scope="col">FP²</th><th scope="col">Precision²</th></tr></thead><tbody><tr><th scope="row">YOLO26s</th><td>0.35</td><td>284 / 697</td><td>40.7%</td><td>101</td><td>89.1%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td>0.35</td><td>406 / 697</td><td>58.2%</td><td>434</td><td>69.6%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td>0.51</td><td>259 / 697</td><td>37.2%</td><td>112</td><td>87.7%</td></tr></tbody></table></div>
+<p class="small">¹ Recall for 697 person boxes under 1,024 square pixels. ² False positives and precision cover all person sizes. We matched boxes one to one at IoU ≥ 0.50.</p>
+<p>At the common cutoff of 0.35 the transformer found 122 more small instances and made 333 more false detections. At 0.51 it found 25 fewer and made 11 more false detections. Both models stayed below the original cap of 113, with different error counts.</p>
+<aside><strong>CPU time on the separate development images</strong><div><b>YOLO26s</b>　P50 36.26 ms　/　P95 44.82 ms</div><div><b>RT-DETRv4-S</b>　P50 54.78 ms　/　P95 70.14 ms</div><p class="small">Three runs per image, four threads, preprocessing included. Browser timings are measured separately.</p></aside>
+</section>
+<section><h2><span>02</span>The same images after recompression</h2>
+<p>We decoded the same evaluation photos, encoded them once at JPEG quality 30, then decoded them again. Under the fixed score settings, both models missed more people. RT-DETRv4-S retained 170 correct small detections against 145 for YOLO26s. It also made 80 false detections against 68.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="492" viewBox="0 0 1200 492" role="img" aria-labelledby="name desc">
+<title id="name">After another JPEG pass</title><desc id="desc">Both models lost detections. The calibrated transformer retained more correct small detections but had more false positives.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">
+<rect x="0" y="0" width="1200" height="492" rx="24" fill="#0b1c31"/>
+<text x="36" y="41" font-size="16" font-weight="730" fill="#69efd7" text-anchor="start">03    /    INPUT QUALITY     •     300 IMAGES</text>
+<text x="36" y="87" font-size="34" font-weight="730" fill="#f6faff" text-anchor="start">After another JPEG pass</text>
+<rect x="36" y="119" width="552" height="288" rx="16" fill="#132d47"/>
+<text x="64" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">Small people found / 697</text>
+<text x="164" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">Original</text>
+<text x="461" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">JPEG   /   Q30</text>
+<path d="M164 208.0 L461 277.5" stroke="#69efd7" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164" cy="208.0" r="7" fill="#69efd7"/>
+<text x="142" y="202.0" font-size="22" font-weight="760" fill="#69efd7" text-anchor="end">284</text>
+<circle cx="461" cy="277.5" r="7" fill="#69efd7"/>
+<text x="483" y="297.5" font-size="22" font-weight="760" fill="#69efd7" text-anchor="start">145</text>
+<path d="M164 220.5 L461 265.0" stroke="#ffbd66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="158" y="214.5" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="142" y="240.5" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="end">259</text>
+<rect x="455" y="259.0" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="483" y="259.0" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="start">170</text>
+<rect x="612" y="119" width="552" height="288" rx="16" fill="#132d47"/>
+<text x="640" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">False positives · all sizes</text>
+<text x="740" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">Original</text>
+<text x="1037" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">JPEG   /   Q30</text>
+<path d="M740 225.69 L1037 266.31" stroke="#69efd7" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="225.69" r="7" fill="#69efd7"/>
+<text x="718" y="245.69" font-size="22" font-weight="760" fill="#69efd7" text-anchor="end">101</text>
+<circle cx="1037" cy="266.31" r="7" fill="#69efd7"/>
+<text x="1059" y="286.31" font-size="22" font-weight="760" fill="#69efd7" text-anchor="start">68</text>
+<path d="M740 212.15 L1037 251.54" stroke="#ffbd66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="734" y="206.15" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="718" y="206.15" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="end">112</text>
+<rect x="1031" y="245.54" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="1059" y="245.53999999999996" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="start">80</text>
+<circle cx="55" cy="451" r="7" fill="#69efd7"/>
+<text x="72" y="458" font-size="18" font-weight="730" fill="#69efd7" text-anchor="start">YOLO26s   /   0.35</text>
+<rect x="314" y="445" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="337" y="458" font-size="18" font-weight="730" fill="#ffbd66" text-anchor="start">RT-DETRv4-S   /   0.51</text>
+<text x="1164" y="458" font-size="17" font-weight="570" fill="#b8cde0" text-anchor="end">Same images, fixed cutoffs</text>
+</g>
+</svg>
+<p>The recall gap shifted by +7.17 percentage points. Its 95% interval was +2.96 to +11.58 using 5,000 paired image bootstrap samples. We calculated that contrast after seeing the results. Intervals are exploratory and unadjusted for multiple comparisons.</p>
+</section>
+<section><h2><span>03</span>How to read these results</h2>
+<p>Both sets come from COCO val2017. Each has 240 photos with small person boxes and 60 with no people. IDs and file hashes do not overlap. Reusing the photos gives paired observations. It cannot tell us how a live camera, a video codec, or a fire or fall alert will perform.</p>
+<div class="actions"><a href="evidence.html?condition=jpeg&amp;lang=en#quality">Explore the data</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.md">Reproduce</a><a href="https://arxiv.org/abs/2510.25257">RT-DETRv4 · ECCV 2026</a><a href="https://cocodataset.org/#termsofuse">COCO val2017</a><a href="outputs/detector-trial.json">Development · JSON</a><a href="outputs/detector-holdout.json">Evaluation · JSON</a><a href="outputs/detector-stress.json">Sensitivity · JSON</a></div></section>
+</main>
+<footer><a href="https://atrn.ai/">Aetherion Co., Ltd.</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision">GitHub ↗</a></footer>
+</body>
+</html>

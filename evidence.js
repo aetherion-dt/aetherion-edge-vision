@@ -4,6 +4,7 @@
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   // The Korean column is in the initial, script-independent HTML.
   const text = {
+    brief: ["Read the research note →", "実験の概要を読む →"],
     eyebrow: ["Model evaluation", "モデル評価"],
     title: ["Where the models disagree", "2つのモデルで判定が分かれる瞬間"],
     jumpFrame: ["01　Inspect a box", "01　検出枠を比較"],
@@ -725,6 +726,12 @@
     document.title =
       t("Detection evidence", "검출 근거", "検出の根拠") +
       " · Aetherion Edge Vision";
+    $("brief").href = "findings" + t("", ".ko", ".ja") + ".html";
+    document.querySelector('meta[name="description"]').content = t(
+      "See why an IoU of 0.4998 matters. Compare YOLO26s and RT-DETRv4-S on 300 evaluation images and see what changes after JPEG compression.",
+      "겹침 비율 0.4998에서 판정이 어떻게 갈리는지, 평가용 사진 300장에서 YOLO26s와 RT-DETRv4-S의 결과가 JPEG 압축 후 어떻게 달라지는지 확인하세요.",
+      "IoUが0.4998のときに判定が分かれる理由と、評価用画像300枚をJPEGで再圧縮したときのYOLO26sとRT-DETRv4-Sの結果を確認できます。",
+    );
     $("trialDoc").href =
       "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial" +
       t("", ".ko", ".ja") +
