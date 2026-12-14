@@ -1,0 +1,72 @@
+{
+  "question": "How sensitive are the three fixed person-detection policies to image detail and input geometry?",
+  "scope": "Exploratory re-use of the published 300 evaluation photos after examining the unmodified results. No new holdout or external dataset.",
+  "reference": "outputs/detector-holdout.json",
+  "imageKeys": "same image ID and SHA-256, same order",
+  "variants": [
+    {
+      "key": "original",
+      "quality": "decoded source",
+      "geometry": "native"
+    },
+    {
+      "key": "half",
+      "quality": "floor half width and height via INTER_AREA, restore with INTER_LINEAR",
+      "geometry": "native"
+    },
+    {
+      "key": "jpeg",
+      "quality": "one extra OpenCV JPEG roundtrip, quality 30",
+      "geometry": "native"
+    },
+    {
+      "key": "half-jpeg",
+      "quality": "floor half via INTER_AREA, JPEG roundtrip at 30, restore via INTER_LINEAR",
+      "geometry": "native"
+    },
+    {
+      "key": "swap",
+      "quality": "decoded source",
+      "geometry": "swap the native 640 x 640 resize policies only"
+    }
+  ],
+  "geometry": {
+    "YOLO26s": "native letterbox, RGB 114 padding, swap direct stretch",
+    "RT-DETRv4-S": "native direct stretch, swap letterbox, RGB 114 padding"
+  },
+  "policies": [
+    [
+      "YOLO26s",
+      0.35
+    ],
+    [
+      "RT-DETRv4-S",
+      0.51
+    ],
+    [
+      "RT-DETRv4-S",
+      0.35
+    ]
+  ],
+  "matching": "Original image coordinates, person class, IoU >= 0.50, one-to-one in descending score, small box area <1024 px² in source",
+  "endpoints": [
+    "small-person recall, percentage point change vs original for each fixed policy",
+    "all-person false positives, count change vs original for each fixed policy"
+  ],
+  "uncertainty": {
+    "method": "paired non-stratified resampling of image IDs with replacement",
+    "draws": 5000,
+    "seed": 261214,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "family": "marginal exploratory intervals, no multiple testing correction"
+  },
+  "guardrails": [
+    "No tuning or skipping images",
+    "Stop if the original counts differ on any image",
+    "No interpretation as real camera distance, frame rate, night or safety-event tests",
+    "Publish only measurements, code and media references"
+  ]
+}
