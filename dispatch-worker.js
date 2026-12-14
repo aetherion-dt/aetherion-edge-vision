@@ -38,7 +38,16 @@ async function session(key, gpu = false) {
 }
 const surface = new OffscreenCanvas(640, 640),
   ctx = surface.getContext("2d", { willReadFrequently: true });
-async function predict(net, key, frame, x = 0, y = 0, w = 960, h = 540) {
+async function predict(
+  net,
+  key,
+  frame,
+  x = 0,
+  y = 0,
+  w = 960,
+  h = 540,
+  paired = false,
+) {
   const rf = key === "rf",
     side = rf ? 384 : key === "smoke" ? 320 : 640,
     N = side * side;
@@ -61,7 +70,11 @@ async function predict(net, key, frame, x = 0, y = 0, w = 960, h = 540) {
       -x * scale,
       pad - y * scale,
       scale,
-      ["ppe", "fire", "multi", "smoke"].includes(key) ? 0.1 : 0.35,
+      paired
+        ? 0.25
+        : ["ppe", "fire", "multi", "smoke"].includes(key)
+          ? 0.1
+          : 0.35,
     );
   }
   return decodeDFine(out, w, h, 0.1);
@@ -107,7 +120,7 @@ async function infer(net, key, frame, step) {
   }
   return kept;
 }
-onmessage = async ({ data: { key, frame, step, gpu } }) => {
+onmessage = async ({ data: { key, frame, step, gpu, paired } }) => {
   try {
     const id = key === "person" ? "vehicle" : key;
     let net = await session(key, gpu);
@@ -118,7 +131,9 @@ onmessage = async ({ data: { key, frame, step, gpu } }) => {
     const start = performance.now();
     let boxes;
     try {
-      boxes = await infer(net, key, frame, step);
+      boxes = paired
+        ? await predict(net, key, frame, 0, 0, 960, 540, true)
+        : await infer(net, key, frame, step);
     } catch (e) {
       if (providers.get(id) !== "WebGPU") throw e;
       try {
@@ -126,7 +141,9 @@ onmessage = async ({ data: { key, frame, step, gpu } }) => {
       } catch {}
       nets.delete(id);
       net = await session(key, false);
-      boxes = await infer(net, key, frame, step);
+      boxes = paired
+        ? await predict(net, key, frame, 0, 0, 960, 540, true)
+        : await infer(net, key, frame, step);
     }
     postMessage({
       boxes,

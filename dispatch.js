@@ -80,13 +80,14 @@
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
-  const [meta, pilot, extra, industrial, roads] = await Promise.all(
+  const [meta, pilot, extra, industrial, roads, fires] = await Promise.all(
     [
       "media/dispatch.json",
       "outputs/dispatch.json",
       "media/scenes.json",
       "media/industrial.json",
       "media/roads.json",
+      "media/fire-distance.json",
     ].map(async (u) => (await fetch(u)).json()),
   );
   let head = null,
@@ -153,6 +154,16 @@
     asphalt: ["Traffic in haze", "시야가 흐린 도로", "かすむ道路"],
   });
   Object.assign(labels, {
+    windsor: [
+      "Parking lot fire · Windsor",
+      "윈저 주차장 차량 화재",
+      "ウィンザーの駐車場火災",
+    ],
+    grozny: [
+      "Night fire · Grozny",
+      "그로즈니 야간 건물 화재",
+      "グロズヌイの夜間建物火災",
+    ],
     industrial: ["Industrial footage", "산업현장 영상", "作業現場の映像"],
     warehouse: [
       "Warehouse fire · Changsha",
@@ -314,8 +325,8 @@
     license: "CC BY 4.0",
   };
   for (const k of [...safety, ...poseKeys]) meta[k] = extra[k];
-  Object.assign(extra, industrial, roads);
-  Object.assign(meta, industrial, roads);
+  Object.assign(extra, industrial, roads, fires);
+  Object.assign(meta, industrial, roads, fires);
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
@@ -517,17 +528,19 @@
     }
   };
   const requested = new URLSearchParams(location.search).get("clip");
-  const pool = Object.hasOwn(roads, requested)
-    ? Object.keys(roads)
-    : Object.hasOwn(industrial, requested)
-      ? ["warehouse", "mdina", "antenna", "forward"]
-      : requested === "mixed"
-        ? ["roof", "facade", "crane", "forward"]
-        : poseKeys.includes(requested)
-          ? poseKeys
-          : safety.includes(requested)
-            ? safety
-            : initial;
+  const pool = Object.hasOwn(fires, requested)
+    ? ["windsor", "grozny", "warehouse", "roof"]
+    : Object.hasOwn(roads, requested)
+      ? Object.keys(roads)
+      : Object.hasOwn(industrial, requested)
+        ? ["warehouse", "mdina", "antenna", "forward"]
+        : requested === "mixed"
+          ? ["roof", "facade", "crane", "forward"]
+          : poseKeys.includes(requested)
+            ? poseKeys
+            : safety.includes(requested)
+              ? safety
+              : initial;
   const order = pool.includes(requested)
     ? [requested, ...pool.filter((k) => k !== requested)]
     : pool;

@@ -6,13 +6,32 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [ブラウザで2つのモデルを同時に実行](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+
+6本の映像から1本を選び、**両モデルを実行**を押します。初回は約21 MBの重みとONNX Runtimeを取得します。2つのWASMワーカーで同じ画像を処理し、両方の結果がそろった時点で表示を更新します。一時停止して再生位置を変えると、その画像を再解析します。棒は前処理を含む処理時間です。端末の速度によってはフレームを飛ばします。終了すると毎秒5枚の事前解析に戻ります。
+
+![ブラウザで2つのモデルを同時に実行](docs/images/dual.png)
+
+Ds02006 · [Public domain](media/SOURCES.ja.md) · [Playwright](research/check-dual.cjs)
+
+### [遠方の火災](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=fires) · [4 CH](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor)
+
+各映像から1秒おきに8枚を抽出し、見える炎全体を1つの枠で囲みました。検出枠の中心がその範囲に入った枚数と、枠の位置と大きさが一致した枚数（IoU ≥ 0.50）を分けて示します。窓ごとに検出された小さな枠は全体の枠と重なりにくくなります。全フレームに炎があるため、通常時の誤報率は評価できません。
+
+| 遠方の火災 | スコア ≥ | 中心が範囲内 | IoU ≥ 0.50 |
+|---|---|---|---|
+| [Windsor](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
+| [Grozny](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
+
+[python3 research/fire_distance.py](research/fire_distance.py) · [CC BY 3.0](media/SOURCES.ja.md#fire-distance)
+
 ## [同じフレームで2つのモデルを見比べる](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 境界線と再生位置を動かし、6つの映像を見比べてください。毎秒5枚、計260枚の同じフレームを両モデルで事前解析しました。数字は画面全体の検出数、棒はウォームアップ後のCPU処理時間の中央値です。**ブラウザでAIを試す**から、映像ごとに設定されたモデルを端末上で実行できます。
 
 ![同じフレームで2つのモデルを見比べる](docs/images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ja.md#industrial) · [34 本の映像](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 本の追加映像](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ja.md#industrial) · [36 本の映像](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 本の追加映像](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
 
 ### [同じダンプトラックを10フレームで確認](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
@@ -31,7 +50,7 @@
 
 ![作業現場の映像とリアルタイムのTCN・SigLIP比較](docs/images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#industrial) · [3 / 34](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#industrial) · [3 / 36](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 追跡中の人物を1人ずつ切り出し、5種類の説明文と照合します。同じフレームのTCN 48スコアが0.50以上で、かつSigLIPがほかの4つの動作より床に横たわる姿を高く評価した場合に両方が反応したと表示します。後続フレームは参照しません。処理中は新しい入力を飛ばし、解析時点より1.5秒を超えて遅れた結果は破棄します。スコアは確認用です。人物画像はブラウザーの外に送信しません。
 
@@ -226,7 +245,7 @@ node research/check-scene.cjs
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ja.md)
 
-公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル34本のうち1本は合成です。
+公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル36本のうち1本は合成です。
 
 ![動作と検出の実験](docs/images/experiments.png)
 

@@ -33,12 +33,46 @@ class Handler(SimpleHTTPRequestHandler):
         if not file or not file.is_file():
             self.send_error(404)
             return
-        self.send_response(200)
+        size = file.stat().st_size
+        header = self.headers.get("Range", "")
+        self.remaining = size
+        start = 0
+        if file.suffix == ".mp4" and header.startswith("bytes="):
+            try:
+                left, right = header[6:].split("-")
+                if not left.isdecimal() or (right and not right.isdecimal()):
+                    raise ValueError
+                start = int(left)
+                end = min(int(right), size-1) if right else size-1
+                if not 0 <= start <= end:
+                    raise ValueError
+            except ValueError:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.end_headers()
+                return None
+            self.remaining = end-start+1
+            self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        else:
+            self.send_response(200)
+        if file.suffix == ".mp4":
+            self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Type", self.guess_type(str(file)))
-        self.send_header("Content-Length", str(file.stat().st_size))
+        self.send_header("Content-Length", str(self.remaining))
         self.send_header("Cache-Control", "no-cache")
         self.end_headers()
-        return file.open("rb")
+        stream = file.open("rb")
+        stream.seek(start)
+        return stream
+
+    def copyfile(self, source, outputfile):
+        while self.remaining:
+            block = source.read(min(self.remaining, 65536))
+            if not block:
+                break
+            outputfile.write(block)
+            self.remaining -= len(block)
 
     def log_message(self, *args):
         pass
@@ -49,6 +83,7 @@ if __name__ == "__main__":
     cli.add_argument("--port", type=int, default=8787)
     cli.add_argument("--no-open", action="store_true")
     args = cli.parse_args()
+    ThreadingHTTPServer.request_queue_size = 64
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
         print(url, flush=True)

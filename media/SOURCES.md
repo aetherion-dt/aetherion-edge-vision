@@ -152,3 +152,12 @@ Muted excerpts and thumbnails. Each adaptation retains the indicated terms. 960�
 - [paver](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · Alexis Jazz · 19–27 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 - [tipper](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · Ds02006 · 2–10 s · [Public domain](https://creativecommons.org/publicdomain/mark/1.0/)
 - [asphalt](https://commons.wikimedia.org/wiki/File:Asphalt_Paving_Soundscape.webm) · Antti Makkonen · 59–67 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+
+<a id="fire-distance"></a>
+
+## Distant fires
+
+Muted excerpts and thumbnails · 960×540 · 20 fps · [SHA-256](fire-distance.json)
+
+- [windsor](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · © Marius Nilsen · 0–8 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [grozny](https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm) · © Media News · 3–11 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)

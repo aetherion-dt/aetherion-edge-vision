@@ -13,19 +13,171 @@
   root.innerHTML = `<div class="intro"><div><strong>EDGE VISION　 /　 A + B</strong><h1 id="headline"></h1></div><a id="launchAI"></a></div>
 <div class="pair"><section><div id="view"><video id="film" muted playsinline preload="auto"></video><canvas id="marks" width="960" height="540"></canvas><b>A　YOLO11n</b><b>B　YOLO26n</b><input id="split" type="range" value="50"></div>
 <div id="transport"><button id="play"></button><input type="range" id="seek" min="0" value="5"><output id="clock"></output></div></section>
-<aside id="details"><strong id="method"></strong><h2 id="name"></h2><div id="scope"></div><div id="metrics"></div><p id="note"></p><a id="desk"></a></aside></div>
+<aside id="details"><button id="dual"></button><small id="progressPair" role="status"></small><strong id="method"></strong><h2 id="name"></h2><div id="scope"></div><div id="metrics"></div><p id="note"></p><a id="desk"></a></aside></div>
 <div class="intro"><h2 id="pick"></h2><a id="gallery" href="catalog.html"></a></div><div id="strip"></div><p><a id="scoresLink" href="compare.html"></a>　 <a id="legacy" href="range.html?overview=1"></a></p>`;
   const v = $("film"),
     c = $("marks").getContext("2d"),
     seek = $("seek"),
     split = $("split");
   let data, key, idx, raf;
+  let run = null,
+    failed = false;
+  function liveLabels() {
+    $("dual").textContent = run
+      ? t("End live comparison", "실시간 비교 종료", "リアルタイム比較を終了")
+      : t("Run both models", "두 모델 동시 실행", "両モデルを実行");
+    $("dual").setAttribute("aria-pressed", String(!!run));
+    $("progressPair").textContent = failed
+      ? t(
+          "Could not run both models. Showing replay. Check the network and retry.",
+          "두 모델 실행 실패로 사전 결과를 표시합니다. 네트워크를 확인하고 다시 시도하세요.",
+          "両モデルを実行できないため、事前解析に戻りました。接続を確認して再試行してください。",
+        )
+      : run
+        ? run.out
+          ? run.count + " × A/B · " + run.time.toFixed(2) + " s"
+          : t("Loading both models…", "두 모델 준비 중…", "モデルを読み込み中…")
+        : t(
+            "On device · initial model download ≈ 21 MB",
+            "기기 내 실행 · 최초 모델 다운로드 약 21 MB",
+            "端末上で実行 · 初回モデル取得 約21 MB",
+          );
+    if (run) {
+      $("method").textContent =
+        "ONNX · WASM　" + t("BROWSER", "브라우저 추론", "ブラウザ推論");
+      $("note").textContent = t(
+        "Each update waits for both models on the same image. Bars show current worker time, including preprocessing. Pause to inspect a frame.",
+        "같은 화면의 두 결과가 모두 도착하면 갱신합니다. 막대는 전처리를 포함한 이번 프레임의 처리 시간입니다. 멈추면 한 장씩 확인할 수 있습니다.",
+        "同じ画像の両モデルの結果がそろうと表示を更新します。棒は前処理を含む今回の処理時間です。一時停止して各フレームを確認できます。",
+      );
+    }
+  }
+  function stopDual(error = false) {
+    const r = run;
+    run = null;
+    failed = error;
+    if (!r) return;
+    clearTimeout(r.timer);
+    cancelAnimationFrame(r.loop);
+    r.workers.forEach((w) => w.terminate());
+    v.pause();
+    label();
+  }
+  function begin() {
+    v.pause();
+    const r = (run = {
+      workers: [],
+      ready: 0,
+      count: 0,
+      last: -1,
+      buf: document.createElement("canvas"),
+    });
+    r.buf.width = 960;
+    r.buf.height = 540;
+    failed = false;
+    label();
+    const fail = () => {
+      if (run === r) stopDual(true);
+    };
+    const keys = ["mdina", "crowd"].includes(key)
+      ? ["person", "newperson"]
+      : ["vehicle", "newcar"];
+    function pump() {
+      if (run !== r) return;
+      const time = v.currentTime;
+      if (v.seeking || v.readyState < 2 || r.last === time) {
+        r.loop = requestAnimationFrame(pump);
+        return;
+      }
+      r.last = time;
+      r.buf.getContext("2d").drawImage(v, 0, 0, 960, 540);
+      r.pending = [];
+      r.timer = setTimeout(fail, 15000);
+      for (const [i, w] of r.workers.entries()) {
+        createImageBitmap(r.buf)
+          .then((image) => {
+            if (run !== r) {
+              image.close();
+              return;
+            }
+            w.postMessage({ frame: image, key: keys[i], paired: true }, [
+              image,
+            ]);
+          })
+          .catch(fail);
+      }
+    }
+    try {
+      r.timer = setTimeout(fail, 90000);
+      keys.forEach((model, i) => {
+        const w = new Worker("dispatch-worker.js");
+        r.workers.push(w);
+        w.onerror = fail;
+        w.onmessage = ({ data: d }) => {
+          if (run !== r) return;
+          if (d.error) {
+            console.warn(d.error);
+            fail();
+            return;
+          }
+          if (d.ready) {
+            if (++r.ready === 2) {
+              clearTimeout(r.timer);
+              pump();
+            }
+            return;
+          }
+          r.pending[i] = d;
+          if (!r.pending[0] || !r.pending[1]) return;
+          clearTimeout(r.timer);
+          if (
+            !v.seeking &&
+            (!v.paused || Math.abs(r.last - v.currentTime) < 0.001)
+          ) {
+            r.out = r.pending.map((m) =>
+              m.boxes.map((b) => [
+                b.label,
+                b.p,
+                b.x / 960,
+                b.y / 540,
+                b.r / 960,
+                b.d / 540,
+              ]),
+            );
+            r.ms = r.pending.map((m) => m.ms);
+            r.time = r.last;
+            r.count++;
+            r.snapshot ??= document.createElement("canvas");
+            r.snapshot.width = 960;
+            r.snapshot.height = 540;
+            r.snapshot.getContext("2d").drawImage(r.buf, 0, 0);
+            liveLabels();
+            paint();
+            if (r.count === 1 && !v.ended && !r.manual)
+              v.play().catch(() => {});
+          }
+          r.loop = requestAnimationFrame(pump);
+        };
+        w.postMessage({ key: model });
+      });
+    } catch {
+      fail();
+    }
+  }
+  $("dual").onclick = () => (run ? stopDual() : begin());
+  addEventListener("pagehide", () => stopDual());
   function paint() {
     if (!data) return;
-    const { frames, median } = data[key],
-      pair = frames[idx],
+    const { frames } = data[key],
+      median = run ? run.ms : data[key].median,
+      pair = run ? run.out : frames[idx],
       x = split.value * 9.6;
     c.clearRect(0, 0, 960, 540);
+    if (run && !pair) {
+      $("metrics").textContent = "";
+      return;
+    }
+    if (run) c.drawImage(run.snapshot, 0, 0);
     c.fillStyle = "white";
     c.fillRect(x - 1.5, 0, 3, 540);
     pair.forEach((boxes, i) => {
@@ -41,11 +193,11 @@
         c.strokeRect(l * 960, u * 540, (r - l) * 960, (d - u) * 540);
       c.restore();
     });
-    $("clock").value = (idx / 5).toFixed(1) + " / " + frames.length / 5 + " s";
+    $("clock").value = (run ? run.time.toFixed(2) : (idx / 5).toFixed(1)) + " / " + frames.length / 5 + " s";
     $("metrics").innerHTML = pair
       .map(
         (boxes, i) =>
-          `<div><b>${i ? "B　YOLO26n" : "A　YOLO11n"}</b><em>${boxes.length}</em><div><i style="width:${(median[i] / Math.max(...median)) * 100}%"></i></div>CPU p50　${median[i]} ms</div>`,
+          `<div><b>${i ? "B　YOLO26n" : "A　YOLO11n"}</b><em>${boxes.length}</em><div><i style="width:${(median[i] / Math.max(1, ...median)) * 100}%"></i></div>${run ? "WASM" : "CPU p50"}　${median[i]} ms</div>`,
       )
       .join("");
   }
@@ -79,7 +231,7 @@
       t("Open monitor", "통합 관제로 이동", "監視画面を開く") + " →";
     $("pick").textContent = t("Choose a scene", "장면 선택", "映像を選ぶ");
     $("gallery").textContent =
-      t("All 34 clips", "전체 영상 34개", "全34本を見る") + " →";
+      t("All 36 clips", "전체 영상 36개", "全36本を見る") + " →";
     $("scoresLink").textContent =
       t("Model benchmarks", "모델 평가 결과", "モデル評価") + " ↗";
     $("legacy").textContent =
@@ -92,6 +244,7 @@
           `<button data-key="${k}" aria-pressed="${key === k}"><img alt="" src="media/${k}.jpg">${t(...a)}</button>`,
       )
       .join("");
+    liveLabels();
     state();
     paint();
   }
@@ -102,6 +255,7 @@
       : t("Pause", "정지", "一時停止");
   }
   function choose(k) {
+    stopDual();
     v.pause();
     key = k;
     idx = 5;
@@ -137,6 +291,7 @@
   };
   $("play").onclick = () => (v.paused ? v.play() : v.pause());
   seek.oninput = () => {
+    if (run) run.manual = true;
     v.pause();
     idx = +seek.value;
     v.currentTime = idx / 5;

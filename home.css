@@ -245,3 +245,18 @@ footer,
     font-size: 11px;
   }
 }
+#studio #dual {
+  width: 100%;
+  padding: 10px;
+  background: #006d63 !important;
+  color: white !important;
+  font-weight: bold;
+}
+#studio #dual[aria-pressed="true"] {
+  background: #954219 !important;
+}
+#progressPair {
+  display: block;
+  margin: 6px 0 16px;
+  font-size: 12px;
+}

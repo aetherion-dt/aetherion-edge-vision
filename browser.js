@@ -3,6 +3,22 @@ samples.push(
   ...researchScenes,
   ...[
     {
+      file: "windsor",
+      title: "윈저 주차장 차량 화재",
+      mode: "fire",
+      credit: "Marius Nilsen · CC BY 3.0",
+      note: "8 s · 960×540 · media/SOURCES.md",
+    },
+    {
+      file: "grozny",
+      title: "그로즈니 야간 건물 화재",
+      mode: "fire",
+      credit: "Media News · CC BY 3.0",
+      note: "8 s · 960×540 · media/SOURCES.md",
+    },
+  ],
+  ...[
+    {
       file: "tipper",
       title: "덤프트럭",
       mode: "vehicle",

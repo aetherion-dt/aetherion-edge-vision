@@ -6,13 +6,32 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Run both models in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+
+Choose one of six clips and select **Run both models**. The first run downloads about 21 MB of weights plus ONNX Runtime. Two WASM workers process the same image. The divider reveals each result once both are ready. Pause and seek to rerun a frame. The bars show elapsed worker time including preprocessing. Playback can skip samples on slower devices. Ending the comparison restores the 5 Hz replay.
+
+![Run both models in your browser](docs/images/dual.png)
+
+Ds02006 · [Public domain](media/SOURCES.md) · [Playwright](research/check-dual.cjs)
+
+### [Distant fires](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=fires) · [4 CH](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor)
+
+Eight frames per clip at one-second intervals. We marked one region around all visible flames in each frame. The table counts frames with a box center inside that region and frames with a box matching its extent (IoU ≥ 0.50). Separate windows can produce several small boxes. Both scenes contain flames throughout, so this does not measure false alarms on ordinary footage.
+
+| Distant fires | Score ≥ | Center inside | IoU ≥ 0.50 |
+|---|---|---|---|
+| [Windsor](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
+| [Grozny](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
+
+[python3 research/fire_distance.py](research/fire_distance.py) · [CC BY 3.0](media/SOURCES.md#fire-distance)
+
 ## [Compare two models on the same frame](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 Drag the divider, then scrub through six scenes. The overlays are precomputed at 5 Hz over 260 paired samples. Counts cover the full frame. Bars show median CPU processing time after warm-up. Choose **Run AI in your browser** for local inference with the scene’s browser preset.
 
 ![Compare two models on the same frame](docs/images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.md#industrial) · [34 clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 new clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.md#industrial) · [36 clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 new clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
 
 ### [One truck, ten frames](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
@@ -31,7 +50,7 @@ Select **Start AI**. Three real industrial clips play alongside a staged indoor 
 
 ![Review industrial footage with live TCN + SigLIP](docs/images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#industrial) · [3 / 34](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#industrial) · [3 / 36](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 The worker compares a crop of one tracked person against five descriptions. A joint signal requires a fresh TCN 48 score ≥0.50 and a positive SigLIP margin for lying on the floor over the other four descriptions. Both refer to the same media timestamp. No future frames are used. Busy workers skip frames, and results more than 1.5 seconds behind the analyzed frame are discarded. Scores are for review only. Crops stay in the browser.
 
@@ -226,7 +245,7 @@ The two construction views are from the same site. The parking examples cover ni
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.md)
 
-Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 34 bundled samples include one synthetic clip.
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 36 bundled samples include one synthetic clip.
 
 ![Motion and detection](docs/images/experiments.png)
 

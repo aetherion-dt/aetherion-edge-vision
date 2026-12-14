@@ -6,13 +6,32 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [브라우저에서 두 모델 동시 실행](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+
+여섯 영상 중 하나를 골라 **두 모델 동시 실행**을 누르세요. 처음에는 가중치 약 21 MB와 ONNX Runtime을 내려받습니다. 두 WASM 작업자가 같은 이미지를 처리하고 두 결과가 모두 준비되면 화면을 갱신합니다. 멈춘 뒤 재생 위치를 옮기면 해당 프레임을 다시 분석합니다. 막대는 전처리를 포함한 처리 시간입니다. 기기 속도에 따라 일부 프레임을 건너뜁니다. 종료하면 초당 5장으로 계산한 사전 결과로 돌아갑니다.
+
+![브라우저에서 두 모델 동시 실행](docs/images/dual.png)
+
+Ds02006 · [Public domain](media/SOURCES.ko.md) · [Playwright](research/check-dual.cjs)
+
+### [원거리 화재](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=fires) · [4 CH](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor)
+
+영상별로 1초 간격의 8개 프레임에 보이는 불꽃 전체를 한 영역으로 표시했습니다. 표에는 검출 중심이 영역에 들어온 프레임 수와 박스 크기·위치까지 일치한 프레임 수(IoU ≥ 0.50)를 구분했습니다. 창문마다 따로 잡힌 작은 박스는 전체 영역과 잘 겹치지 않을 수 있습니다. 두 영상 모두 불꽃이 계속 보여 평상시 오경보율을 평가할 수 없습니다.
+
+| 원거리 화재 | 점수 ≥ | 중심 포함 | IoU ≥ 0.50 |
+|---|---|---|---|
+| [Windsor](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
+| [Grozny](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
+
+[python3 research/fire_distance.py](research/fire_distance.py) · [CC BY 3.0](media/SOURCES.ko.md#fire-distance)
+
 ## [같은 프레임에서 두 모델 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 경계를 끌고 재생 위치를 옮겨 여섯 장면을 비교하세요. 두 모델에 같은 프레임 260장을 초당 5장 간격으로 입력해 미리 계산했습니다. 숫자는 화면 전체의 검출 수이고 막대는 예열 후 CPU 처리 시간의 중앙값입니다. **브라우저에서 AI 실행**을 누르면 장면별 기본 모델을 직접 실행할 수 있습니다.
 
 ![같은 프레임에서 두 모델 비교하기](docs/images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ko.md#industrial) · [34 개 영상](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 개 신규 영상](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ko.md#industrial) · [36 개 영상](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 개 신규 영상](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
 
 ### [덤프트럭 한 대를 10개 프레임에서 확인](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
@@ -31,7 +50,7 @@
 
 ![산업현장 영상과 실시간 TCN·SigLIP 비교](docs/images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#industrial) · [3 / 34](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#industrial) · [3 / 36](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 브라우저에서 추적 중인 한 사람의 영역을 잘라 다섯 가지 동작 설명과 비교합니다. 같은 프레임에서 TCN 48 점수가 0.50 이상이고, SigLIP이 다른 네 동작보다 바닥에 누운 모습을 더 높게 평가할 때만 두 방식이 모두 양성으로 표시됩니다. 미래 프레임은 사용하지 않습니다. 처리 중에는 새 입력을 건너뛰고 분석 중인 시점보다 1.5초 이상 뒤처진 결과는 버립니다. 점수는 검토용입니다. 사람 영역은 브라우저 밖으로 보내지 않습니다.
 
@@ -226,7 +245,7 @@ node research/check-scene.cjs
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ko.md)
 
-공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 34편 중 1편은 합성입니다.
+공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 36편 중 1편은 합성입니다.
 
 ![동작과 검출 실험](docs/images/experiments.png)
 

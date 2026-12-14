@@ -25,7 +25,7 @@ const { chromium } = require("playwright-core"),
       assert.equal(await p.locator("#cards img").count(), 3);
     }
     await p.selectOption("#group", { index: 0 });
-    assert.equal(await p.locator("#cards img").count(), 34);
+    assert.equal(await p.locator("#cards img").count(), 36);
     await p.goto(url + "dispatch.html?clip=warehouse&compare=live");
     await p.waitForSelector(".model");
     await p.selectOption("#locale", "en");

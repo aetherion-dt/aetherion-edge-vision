@@ -1,5 +1,15 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "원거리 화재": ["Distant fires", "遠方の火災"],
+  "윈저 주차장 차량 화재": [
+    "Parking lot fire · Windsor",
+    "ウィンザーの駐車場火災",
+  ],
+  "그로즈니 야간 건물 화재": [
+    "Night fire · Grozny",
+    "グロズヌイの夜間建物火災",
+  ],
+
   "도로와 주차장": ["Roads and parking", "道路と駐車場"],
   "바로 시작": ["Get started", "はじめに"],
   "관제 센터": ["Monitoring", "監視"],
@@ -1542,10 +1552,10 @@ window.visionLabels = {
     "Poses extracted offline · both rules run in your browser",
     "姿勢データは事前抽出・両方の判定をブラウザで実行",
   ],
-  "영상 34개": ["34 clips", "映像34本"],
-  "34개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
-    "34 clips including one synthetic example. Training files are separate.",
-    "合成映像1本を含む34本。学習用原本は別管理です。",
+  "영상 36개": ["36 clips", "映像36本"],
+  "36개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
+    "36 clips including one synthetic example. Training files are separate.",
+    "合成映像1本を含む36本。学習用原本は別管理です。",
   ],
   "A는 YOLO11n Pose와 단순 겹침 연결, B는 YOLO26n Pose와 2단계 연결을 씁니다. A는 YOLO11n PPE, B는 YOLO11n과 YOLO26s PPE 및 확대 영역을 함께 사용합니다. B는 작은 미착용 후보를 보류합니다. 모델과 규칙이 함께 달라졌고 같은 표본에서 규칙을 조정해 일반화 성능은 알 수 없습니다.":
     [

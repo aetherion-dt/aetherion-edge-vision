@@ -1,0 +1,24 @@
+{
+  "windsor": {
+    "mode": "fire",
+    "by": "Marius Nilsen",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 0,
+    "seconds": 8,
+    "originalSHA256": "6c26e3ffb0b609be544d7908b1439e7f2d776e8dec4ec2c335f982b4d73726f4",
+    "sha256": "3e193a2445365d698c2e5d0edd7fdb19fa992292fe138a2108b32219d1919fcf"
+  },
+  "grozny": {
+    "mode": "fire",
+    "by": "Media News",
+    "source": "https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 3,
+    "seconds": 8,
+    "originalSHA256": "3681362e60d986ae2b3c9765d602ad684f54c19ff5a56283b1b521e90b98d7b0",
+    "sha256": "85d84ac449a82963a777df1458e7e67f031d84e3d39ee39f3e660a469ae4413a"
+  }
+}
