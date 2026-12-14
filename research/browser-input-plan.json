@@ -1,0 +1,28 @@
+{
+  "question": "When a photo is fitted to a video viewport before model preprocessing, do the same browser workers recover the same small person annotations as when using the decoded source directly?",
+  "scope": "Exploratory reuse of an already analyzed evaluation set. No new independent sample. This compares input policies, not model rankings.",
+  "reference": "outputs/detector-holdout.json",
+  "sha256": "5110f869410d05cbdf4e27134d414316ba0a070a705c4030549637b99254663a",
+  "rows": 300,
+  "identification": "Use each existing image ID and file digest once per branch, same order and source JPEG decode in Chrome. No re-encoding, external requests, publication of source pixels or changes to labels.",
+  "policies": [
+    "YOLO26s at 0.35",
+    "RT-DETRv4-S at 0.51",
+    "RT-DETRv4-S at 0.35"
+  ],
+  "modelSHA256": [
+    "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80",
+    "377e66aff187f6b6b69d51932eebd7dc0303e914f470f05759eca929a8cd8360"
+  ],
+  "runtime": "Local study profile, Chrome, ONNX Runtime Web 1.22.0, one WASM thread per worker. Two workers receive the same decoded content. Alternate order of the two preprocessing branches by image.",
+  "variants": {
+    "viewport": "Existing transform. Fit source into 960 x 540 on #111. Then use the video worker. Letterbox YOLO26s into 640 x 640 or resize the full viewport for RT-DETRv4-S.",
+    "source": "One model-specific draw of decoded pixels. Integer round-to-nearest letterbox on RGB 114 for YOLO26s, direct 640 x 640 stretch for RT-DETRv4-S."
+  },
+  "matching": "Reverse the transform and clip at source edges. Keep unmatched predictions, including padding-only predictions, as false positives. Reuse detector_trial.score, one-to-one greedy IoU >= 0.50. Area below 1024 square pixels in original annotations defines small.",
+  "differences": "Source minus viewport. Report small recall percentage points and all-person false-positive count changes. Image-paired percentile intervals are descriptive. No model selection or threshold search.",
+  "groups": "Aggregate over all 300. Report number of images with any changed TP, FP or small TP relative to each other and to the offline reference. CPU versus browser differences include decoding, resize, arithmetic and backend effects.",
+  "seed": 261215,
+  "draws": 5000,
+  "exclusions": "No dropping failed images. Stop on digest, image count or execution errors. Measure no throughput or real-world alert metrics. A repeat on the same machine checks counts only. Do not silently replace the existing path."
+}
