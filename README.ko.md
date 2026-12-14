@@ -16,6 +16,14 @@
 
 COCO 100장에서 확대를 추가하면 작은 사람 276명 중 정탐은 82건에서 132건, 오탐은 70건에서 96건으로 늘었습니다. 기존 평가 대상 3명의 새 영상에서 시계열 모델은 쓰러짐 12편 중 7편을 찾았고 일상 동작 12편 중 9편을 오탐했습니다. 영상 단위 결과입니다. 현장 경보 지연과 다른 시설에서의 성능은 미검증입니다. 추적 점수는 합성 입력으로만 측정했습니다.
 
+### [쓰러짐 미탐과 오탐](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
+
+GMDCSA-24 대상자 2~4의 각 동작 09~12번 영상입니다. 가림 없는 5 Hz 조건에서 쓰러짐과 일상 동작 각 12편을 평가했습니다. 기존 TCN은 미탐 3건과 오탐 6건, 몸통 길이를 기준으로 한 하강 규칙은 미탐 9건과 오탐 1건이었습니다. 실시간 기본 설정은 유지했습니다. 하단 20% 가림은 추론 후 관절점을 제거한 조건입니다. 이전 평가와 대상자와 방이 같습니다.
+
+![쓰러짐 미탐과 오탐](docs/images/paired-check.png)
+
+[JSON](outputs/drop-eval.json) · [Python](research/drop_eval.py) · `python3 research/drop_eval.py --extract`
+
 | COCO · score ≥ 0.35 · IoU ≥ 0.5 | TP | FP | FN | Recall · < 1024 px² |
 |---|---:|---:|---:|---:|
 | YOLO26n | 246 | 27 | 259 | 26.4% |

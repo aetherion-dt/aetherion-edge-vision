@@ -16,6 +16,14 @@
 
 COCO 100枚で拡大を追加すると、小人物276件中の正検出は82件から132件、誤検出は70件から96件に増えました。同じ評価対象者3人の追加映像で時系列モデルは転倒12本中7本を検出し、日常動作12本中9本を誤検出しました。映像単位の結果です。現場での遅延や別施設での性能は未検証です。追跡指標は合成入力のみで測定しました。
 
+### [転倒の見逃しと誤検出](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
+
+GMDCSA-24の対象者2〜4、各動作09〜12番を使用しました。遮蔽なしの5 Hzで転倒と日常動作各12本を評価し、既存TCNは見逃し3件と誤検出6件、胴体長を基準にした下降ルールは見逃し9件と誤検出1件でした。ライブの既定設定は維持しました。下部20%の遮蔽は推論後に関節点を除去した条件です。対象者と部屋は以前の評価と同じです。
+
+![転倒の見逃しと誤検出](docs/images/paired-check.png)
+
+[JSON](outputs/drop-eval.json) · [Python](research/drop_eval.py) · `python3 research/drop_eval.py --extract`
+
 | COCO · score ≥ 0.35 · IoU ≥ 0.5 | TP | FP | FN | Recall · < 1024 px² |
 |---|---:|---:|---:|---:|
 | YOLO26n | 246 | 27 | 259 | 26.4% |

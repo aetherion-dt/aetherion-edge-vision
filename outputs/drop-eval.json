@@ -1,0 +1,732 @@
+{
+  "tcn": "e5e64708a2fc6e8186100029b0a929443ea2f08a56f4205b57a3904a3c335d4a",
+  "models": [
+    "TCN",
+    "Rule",
+    "Descent"
+  ],
+  "test": [
+    {
+      "id": "2-ADL-09",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/ADL/09.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 0,
+      "sha256": "1df8fb1ff892699b0382b60a55fcf4dbd497892082b8ec7edaf6eb44fab07d6b",
+      "pose": "dfe1fe1d79e5afe762f5ef35be66f48513bbc214501142a3f6260859385592df"
+    },
+    {
+      "id": "2-ADL-10",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/ADL/10.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 0,
+      "sha256": "120c9fa62a1dcf39388c776485635bd556b47ea3bcc71e7fc900b9bdd0b00aca",
+      "pose": "c34188c7566f4c8d9c20118347bd0f36ed2cd4c021e088a5403075a8c30d100e"
+    },
+    {
+      "id": "2-ADL-11",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/ADL/11.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 0,
+      "sha256": "85e226a74c71553cf5f71eede28d1348d37764fcbf2baa0436f157c68652c970",
+      "pose": "0e0423465de6a5da5c781cb653b3605891b2e7b7b709df269a5393dbe8dc348f"
+    },
+    {
+      "id": "2-ADL-12",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/ADL/12.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 0,
+      "sha256": "24559694cceadbcf1bb34f217967c233e412b97e25f9dd9be3f733f4e16067df",
+      "pose": "1ccf0c619cd625f22733d12925a796245cf22324260f98ee997d530515755953"
+    },
+    {
+      "id": "2-Fall-09",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/09.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 1,
+      "sha256": "e31a4a6e9cbb4682bfa61e890aa3f2c7129f3ef29eeb2855165f67f83ccf61cc",
+      "pose": "d8553881a786971b5df08d6f6b28b5753abe6897cfd05b076600edef5fb711be"
+    },
+    {
+      "id": "2-Fall-10",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/10.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 1,
+      "sha256": "c6821089a5b26053216925ce9c83bb94cb50ed5affd0d31a5ce742aa79318f73",
+      "pose": "0b52d17dbd6617c1a6d70d775b02c3b3e95810902eb7c6915ff487a5b83d2c31"
+    },
+    {
+      "id": "2-Fall-11",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/11.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 1,
+      "sha256": "ed166a2dd711c893c14ebd0c6b38213684317783df9b2dc42489bb1c5dc266ca",
+      "pose": "3dac29e314622d026c63dc08cad8e4913eabaca09e92b1ec6c69840a0c86a692"
+    },
+    {
+      "id": "2-Fall-12",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/12.mp4",
+      "subject": 2,
+      "room": 2,
+      "label": 1,
+      "sha256": "627ad7248c4d9549addf5b0e1ca3fe75b2ffd62cb460151daf9214c005ae0381",
+      "pose": "ab078ff9abd9b9db7363a09948855e6fc73aed448c1769783eebc85447bad2b6"
+    },
+    {
+      "id": "3-ADL-09",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/ADL/09.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 0,
+      "sha256": "5100230c1f7d22a400ca810b9eef7162853cb556484648bf5c9fbf1844df618d",
+      "pose": "a3d3a4e08a53aca1dd51d76991f9e15f3d358090df6712f1e4a3067597e3aafc"
+    },
+    {
+      "id": "3-ADL-10",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/ADL/10.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 0,
+      "sha256": "145f29516fa6c06ecec6f47d024b86898e930fe95286d136a607084d90b64a1d",
+      "pose": "b94842a5cabd8a22c0d9373f9a130f70d2f084b5392f48a03182bc6c2626be04"
+    },
+    {
+      "id": "3-ADL-11",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/ADL/11.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 0,
+      "sha256": "051da841f946496acf7192f32a363109c5a69a3532d31cf82464e72a2f558345",
+      "pose": "2dde7d492011db8fdb7a81a04a65da3526630dad2a2e6d2c96f4f52638ad4229"
+    },
+    {
+      "id": "3-ADL-12",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/ADL/12.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 0,
+      "sha256": "1ac3eb88b6993bb5bad420c69633e83dab3bf79604d03955b7d1343501ffc47c",
+      "pose": "633a9c1419d767ca9fc6652e99563353fcae6fa678663f9573181e29e6a915af"
+    },
+    {
+      "id": "3-Fall-09",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/Fall/09.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 1,
+      "sha256": "a3149bb1c897d47f7354e33db312ff6ca8e51bfbd702191c03a7b08ac82143e8",
+      "pose": "77f7db2b6ae9a6650396cf9d847c5e871e740bc46fff9fbccc34cc1d194fc15e"
+    },
+    {
+      "id": "3-Fall-10",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/Fall/10.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 1,
+      "sha256": "c757966a85eca4190186ed897c0cab13e6242abf6fe78af925d6eddb8cb5a6df",
+      "pose": "39dd56230486a6dcb633b76888a7d9f199e1c123c665cb954340f31e4e08564e"
+    },
+    {
+      "id": "3-Fall-11",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/Fall/11.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 1,
+      "sha256": "d6651bf5f65931f583b48d6a3275c0d42b6d0f21a1db70e1c7ec4bdea24ac789",
+      "pose": "7075ac5a8e30c235a66b6efe976ce53a4259d6ae5df277d17f19012a4adb21ef"
+    },
+    {
+      "id": "3-Fall-12",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%203/Fall/12.mp4",
+      "subject": 3,
+      "room": 2,
+      "label": 1,
+      "sha256": "0448a84525101056e14e3ec4b88c596a6c47f2f6aa559bdccefe693c97a8949e",
+      "pose": "ad6bea793f54b7bb4296e1a30997a264736e4180a2ab97dcd0928701ebad12a7"
+    },
+    {
+      "id": "4-ADL-09",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/ADL/09.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 0,
+      "sha256": "c910141112d74d00d9a9c4f749b23d8e92b144270e6a54f65073a11c7f6bc4c1",
+      "pose": "c8ed0d62f3f587edbfd5e649a8c20f4d790fdcd99d336e9a41f4c8f38ccf6ee9"
+    },
+    {
+      "id": "4-ADL-10",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/ADL/10.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 0,
+      "sha256": "9547a6408eeeca6da339b111cf6d3112129ef02105941d7f1c1051c12bb9f849",
+      "pose": "59fc1eeede1343cb3c3ed82f7e51cdfacc0fe91c840e915fd6e8f2fbc794b4c1"
+    },
+    {
+      "id": "4-ADL-11",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/ADL/11.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 0,
+      "sha256": "94d467ff662ef086d5f2009aa4c29596819b50fe6dd3989648b78d3f029a03d8",
+      "pose": "18f3905d495e4a9827ee65f22b0a50eb721b297ccd2c046da02e599dbe70b7ae"
+    },
+    {
+      "id": "4-ADL-12",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/ADL/12.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 0,
+      "sha256": "7c30439dc4f507521e7f278ccba34ee45d205f723dfb8e9dde665f223efb1dc4",
+      "pose": "9459776bf5c902bd6117d1116a593b949f6ffb774a5882de7a8ca225b96ab0ee"
+    },
+    {
+      "id": "4-Fall-09",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/09.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 1,
+      "sha256": "0c0e626c816214436dcedd154fff142a42cc04445a665351fdf8a2b6809dd5d4",
+      "pose": "df7248cfc97601d9669345ed11cdc9d2d117aeea9ab28725a61389485b72ce83"
+    },
+    {
+      "id": "4-Fall-10",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/10.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 1,
+      "sha256": "e00d0a0d827eb19a71a2de989af2b47fe7181dbe1c13f30ff32c71932b10e068",
+      "pose": "87c071ebf8321fff0f2e6f2bbe4161f9f27c1cf709a75aba51b7048b74af8a11"
+    },
+    {
+      "id": "4-Fall-11",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/11.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 1,
+      "sha256": "3a5ac3e006b4b184f1c76fec5a8fe1e3db57c2de046c357546b3a76f0d167b15",
+      "pose": "0da4aaa8ef5210b3cb1167c77f16ae4c3493f7c33ecab42f9d2e104aa6887464"
+    },
+    {
+      "id": "4-Fall-12",
+      "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/12.mp4",
+      "subject": 4,
+      "room": 3,
+      "label": 1,
+      "sha256": "dbea18d773a46e9af2911787bc909d9eca24cebc9a45329563ed884ff68222b4",
+      "pose": "a148f94dd557c43a295ed014fbda1fd5363e7c8c14d6a174505d66c9b1ddc6e6"
+    }
+  ],
+  "conditions": [
+    {
+      "hz": 5.0,
+      "mask": 0,
+      "predictions": [
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "hz": 2.5,
+      "mask": 0,
+      "predictions": [
+        [
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "hz": 5.0,
+      "mask": 0.2,
+      "predictions": [
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "hz": 2.5,
+      "mask": 0.2,
+      "predictions": [
+        [
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ]
+    }
+  ]
+}

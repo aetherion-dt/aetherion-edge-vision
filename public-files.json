@@ -69,6 +69,7 @@
   "outputs/captions.json",
   "outputs/catalogue.json",
   "outputs/checks.json",
+  "outputs/drop-eval.json",
   "outputs/extension.json",
   "outputs/field-points.json",
   "outputs/field.json",

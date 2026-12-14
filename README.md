@@ -16,6 +16,14 @@ Choose English, 한국어 or 日本語 in the public demo. Selection stays in th
 
 Zoom raised small-person hits from 82 to 132 of 276 and false positives from 70 to 96 on 100 COCO images. The temporal classifier detected 7 of 12 falls and flagged 9 of 12 daily activities on new clips of the same three test subjects. These are clip labels. Field alert latency and cross-site performance remain unverified. Tracking scores use synthetic inputs only.
 
+### [Missed falls and false alarms](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
+
+GMDCSA-24 subjects 2–4, clips 09–12 per class. On 12 falls and 12 daily activities at 5 Hz without masking, the frozen TCN missed 3 falls and raised 6 false alarms. The torso-relative descent rule missed 9 and raised 1. This trade-off does not support changing the live default. The lower 20% mask removes keypoints after inference. The test reuses participants and rooms.
+
+![Missed falls and false alarms](docs/images/paired-check.png)
+
+[JSON](outputs/drop-eval.json) · [Python](research/drop_eval.py) · `python3 research/drop_eval.py --extract`
+
 | COCO · score ≥ 0.35 · IoU ≥ 0.5 | TP | FP | FN | Recall · < 1024 px² |
 |---|---:|---:|---:|---:|
 | YOLO26n | 246 | 27 | 259 | 26.4% |

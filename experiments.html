@@ -56,6 +56,41 @@
         font: 600 14px monospace;
         color: var(--accent);
       }
+      #cells .tile {
+        display: inline-grid;
+        place-items: center;
+        padding: 0;
+        width: 25px;
+        height: 29px;
+        font: 700 15px monospace;
+        margin: 2px;
+        border: 0;
+        border-radius: 5px;
+        background: #184941;
+        color: #83ffdd;
+      }
+      #cells .FN {
+        background: #69253a;
+        color: #ffd1db;
+      }
+      #cells .FP {
+        background: #614012;
+        color: #ffda86;
+      }
+      #cells .Hold {
+        background: #404960;
+        color: white;
+      }
+      #cells .tile[aria-pressed="true"] {
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+      }
+      #cells .scroll {
+        overflow: auto;
+      }
+      #inspect {
+        min-height: 2em;
+      }
     </style>
   </head>
   <body>

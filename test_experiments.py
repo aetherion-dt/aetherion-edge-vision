@@ -37,3 +37,25 @@ class Experiments(unittest.TestCase):
             self.assertEqual(
                 [b[1:] for b in r["tracks"][0]], [b[1:] for b in r["tracks"][1]]
             )
+
+    def test_paired(self):
+        d = read("drop-eval")
+        old = read("locked")
+        self.assertEqual(d["tcn"], old["hashes"]["tcn"])
+        rows = old["train"] + old["test"] + read("extension")["test"] + d["test"]
+        self.assertEqual(len({r["sha256"] for r in rows}), 88)
+        self.assertEqual(len(d["test"]), 24)
+        for s in (2, 3, 4):
+            for label in (0, 1):
+                self.assertEqual(
+                    sum(r["subject"] == s and r["label"] == label for r in d["test"]), 4
+                )
+        self.assertEqual(
+            {(c["hz"], c["mask"]) for c in d["conditions"]},
+            {(5, 0), (5, 0.2), (2.5, 0), (2.5, 0.2)},
+        )
+        for c in d["conditions"]:
+            self.assertEqual(len(c["predictions"]), 24)
+            for row in c["predictions"]:
+                self.assertEqual(len(row), 3)
+                self.assertTrue(all(v is None or isinstance(v, bool) for v in row))

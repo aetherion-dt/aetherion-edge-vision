@@ -1,11 +1,13 @@
 (async () => {
   const $ = (id) => document.getElementById(id);
-  const [world, action, ppe, db] = await Promise.all(
-    ["world", "extension", "safety", "catalogue"].map(async (name) => {
-      const r = await fetch("outputs/" + name + ".json");
-      if (!r.ok) throw Error(name);
-      return r.json();
-    }),
+  const [world, action, ppe, db, paired] = await Promise.all(
+    ["world", "extension", "safety", "catalogue", "drop-eval"].map(
+      async (name) => {
+        const r = await fetch("outputs/" + name + ".json");
+        if (!r.ok) throw Error(name);
+        return r.json();
+      },
+    ),
   );
   const t = (en, ko, ja) =>
     ({ en, ko, ja })[document.documentElement.lang] || en;
@@ -28,10 +30,102 @@
   );
   let tick = 30,
     playing = false;
-  function render() {
-    const saved = ["tracker", "condition", "angle", "query"].map(
-      (id) => $(id)?.value,
+  let selected;
+  function comparison() {
+    const cond = paired.conditions[$("stress").selectedIndex],
+      subject = +$("who").value;
+    const rows = paired.test
+      .map((r, i) => ({ ...r, p: cond.predictions[i] }))
+      .filter((r) => !subject || r.subject === subject);
+    const names = [
+      "TCN",
+      t("Posture", "자세 규칙", "姿勢ルール"),
+      t("Descent", "하강 규칙", "下降ルール"),
+    ];
+    const status = (r, k) =>
+      r.p[k] === null
+        ? "Hold"
+        : r.label
+          ? r.p[k]
+            ? "TP"
+            : "FN"
+          : r.p[k]
+            ? "FP"
+            : "TN";
+    const labels = {
+      TP: t("Detected", "정탐", "検出"),
+      FN: t("Missed", "미탐", "見逃し"),
+      FP: t("False alarm", "오탐", "誤検出"),
+      TN: t("Correct negative", "정상 판정", "正常判定"),
+      Hold: t("Hold", "보류", "保留"),
+    };
+    const tiles = (k, y) =>
+      rows
+        .filter((r) => r.label === y)
+        .map((r) => {
+          const state = status(r, k);
+          return (
+            '<button class="tile ' +
+            state +
+            '" data-sample="' +
+            r.id +
+            '" title="' +
+            r.id +
+            " · " +
+            labels[state] +
+            '" aria-label="' +
+            r.id +
+            " · " +
+            labels[state] +
+            '">' +
+            { TP: "✓", TN: "✓", FP: "!", FN: "×", Hold: "?" }[state] +
+            "</button>"
+          );
+        })
+        .join("");
+    $("cells").innerHTML = table(
+      [
+        t("Method", "방법", "手法"),
+        t("Falls", "쓰러짐", "転倒"),
+        t("Daily activities", "일상 동작", "日常動作"),
+        labels.FN,
+        labels.FP,
+        labels.Hold,
+      ],
+      names.map((n, k) => [
+        n,
+        tiles(k, 1),
+        tiles(k, 0),
+        ...["FN", "FP", "Hold"].map(
+          (s) => rows.filter((r) => status(r, k) === s).length,
+        ),
+      ]),
     );
+    const inspect = (id) => {
+      const row = rows.find((r) => r.id === id) || rows[0];
+      selected = row.id;
+      $("inspect").textContent =
+        row.id +
+        "　/　" +
+        names.map((n, i) => n + " · " + labels[status(row, i)]).join("　/　");
+      for (const b of $("cells").querySelectorAll("button"))
+        b.setAttribute("aria-pressed", String(b.dataset.sample === selected));
+    };
+    $("cells").onclick = (e) => {
+      if (e.target.dataset.sample) inspect(e.target.dataset.sample);
+    };
+    inspect(selected);
+  }
+  function render() {
+    const controls = [
+      "tracker",
+      "condition",
+      "angle",
+      "query",
+      "stress",
+      "who",
+    ];
+    const saved = controls.map((id) => $(id)?.selectedIndex ?? $(id)?.value);
     $("studio").innerHTML =
       `<div><div class="readout">RESEARCH　 /　 21—30</div><h1>${t("Motion and detection", "동작과 검출 실험", "動作と検出の実験")}</h1><a href="range.html">${t("Compare six detection methods", "검출 방식 6종 비교", "6種類の検出手法を比較")} ↗</a>　<a href="browser.html?model=rf&clip=works">RF-DETR Nano · Browser ↗</a></div>
 <section class="card2 pad"><div class="flex"><h2>${t("Crossing paths", "교차 보행 추적", "交差する歩行者")}</h2><span class="readout">${t("Synthetic · precomputed", "합성 · 사전 계산", "合成・事前計算")} · 10 Hz</span></div>
@@ -48,6 +142,12 @@ ${table(
     pct(s.IDF1),
   ]),
 )}</section>
+<section class="card2 pad" id="paired-eval">
+<div class="flex"><h2>${t("Missed falls and false alarms", "쓰러짐 미탐과 오탐", "転倒の見逃しと誤検出")}</h2><a href="outputs/drop-eval.json">09–12 · JSON ↗</a></div>
+<p>${t("24 different clips from the same three people. Precomputed clip decisions. Each square represents one clip. Select a square to inspect all three methods.", "같은 대상자 3명의 다른 영상 24편을 사전 판정했습니다. 사각형 하나가 영상 한 편입니다. 선택하면 세 방법의 판정을 확인할 수 있습니다.", "同じ3人の別映像24本の事前判定です。四角を選択すると、その映像に対する3手法の判定が表示されます。")}</p>
+<div class="flex"><select id="stress" aria-label="Sampling and mask">${paired.conditions.map((c) => "<option>" + c.hz + " Hz · " + pct(c.mask) + " " + t("bottom mask", "하단 가림", "下部遮蔽") + "</option>").join("")}</select><select id="who" aria-label="Subject"><option value="0">${t("All participants", "전체 대상자", "全員")}</option>${[2, 3, 4].map((n) => '<option value="' + n + '">S' + n + "</option>").join("")}</select></div>
+<div id="cells"></div><p id="inspect" aria-live="polite"></p>
+<p>${t("Descent checks shoulder and hip motion relative to upright torso height. Fewer false alarms can mean more missed falls. No alert timing was measured.", "하강 규칙은 선 자세의 몸통 길이를 기준으로 어깨와 골반의 이동을 확인합니다. 오탐이 줄면서 놓치는 쓰러짐이 늘 수 있습니다. 경보 지연은 측정하지 않았습니다.", "下降ルールは直立時の胴体の長さに対する肩と腰の移動を確認します。誤検出の減少とともに見逃しが増える場合があります。警報遅延は未計測です。")}</p></section>
 <div class="two"><section class="card2 pad"><h2>${t("Falls · 24 additional clips", "쓰러짐 · 추가 영상 24편", "転倒・追加映像24本")}</h2>
 <select id="condition" aria-label="Condition">${action.scores
         .filter((r) => r.model === "rule")
@@ -77,8 +177,10 @@ ${table(
 <p>${t("Separate CNN on annotated crops only. 438 of 473 correct. Detector training overlap is unknown.", "정답 영역만 분류한 별도 CNN은 473개 중 438개 정답입니다. 탐지기 학습 자료와의 중복 여부는 미확인입니다.", "正解領域のみを分類した別のCNNは473件中438件正解。検出器の学習データとの重複は未確認です。")}</p><a href="outputs/safety.json">Construction-PPE · JSON ↗</a></section></div>
 <section class="card2 pad"><h2>GMDCSA-24　/　160</h2><p>${t("Source links only. Search metadata by action or object. Opening a result contacts GitHub.", "원본 링크 목록입니다. 행동·물체 태그를 검색하세요. 선택 시 GitHub로 이동합니다.", "原本へのリンク集です。動作・物体タグで検索できます。選択時にGitHubに移動します。")}</p>
 <input id="query" type="search" placeholder="${t("fall, sit, bed…", "쓰러짐, 앉기, 침대…", "転倒、着座、ベッド…")}"> <output id="total"></output><div id="clips"></div><p><a href="https://zenodo.org/records/12921216">Alam et al. · v2.0 · CC BY 4.0 ↗</a></p></section>`;
-    ["tracker", "condition", "angle", "query"].forEach((id, i) => {
-      if (saved[i] != null) $(id).value = saved[i];
+    controls.forEach((id, i) => {
+      if (saved[i] != null)
+        $(id)[$(id).tagName === "SELECT" ? "selectedIndex" : "value"] =
+          saved[i];
     });
     $("clock").value = tick;
     $("condition").onchange = () => {
@@ -91,6 +193,8 @@ ${table(
       );
     };
     $("condition").onchange();
+    $("stress").onchange = $("who").onchange = comparison;
+    comparison();
     $("query").oninput = () => {
       const tags = {
         fall: "쓰러짐 낙상 전도 転倒",
@@ -205,6 +309,7 @@ ${table(
     $("run").textContent = playing ? "Ⅱ" : "▶";
   }
   render();
+  if (location.hash === "#paired-eval") $("paired-eval").scrollIntoView();
   window.addEventListener("visionlanguage", render);
   setInterval(() => {
     if (playing) {
