@@ -61,6 +61,16 @@ Recompressing the images reversed the order of the two detectors on small-object
 
 [Methods, confidence intervals and reproduction](docs/detector-trial.md) · [Recall view](docs/images/guide/recall.jpg) · [Image quality view](docs/images/guide/quality.jpg) · [Held-out results](outputs/detector-holdout.json) · [Sensitivity data](outputs/detector-stress.json)
 
+## What changes when the browser resizes an image twice?
+
+The comparison view fits each frame to a 960 × 540 canvas. What if the models get the source pixels first? We ran both paths in Chrome on the same 300 photos. **YOLO26s matched 93 more small person boxes** using the source path, with 9 additional false positives. At 0.51, RT-DETRv4-S picked up 69 more with 22 additional false positives.
+
+![Recorded Chrome results for YOLO26s. Small matches rose from 190 to 283 and false positives from 96 to 105. The diagrams show the space a portrait photo occupies in each input.](docs/images/guide/input.jpg)
+
+[Inspect the browser measurements](http://127.0.0.1:8787/evidence.html?lang=en#input-path) · [Counts by image](outputs/browser-inputs.json) · [Protocol](research/browser-input-plan.json)
+
+With the local study profile, choose **Source** or **16:9** and start the model pair. Pause a scene with people, then switch B between 0.35 and 0.51. The boxes update on the same frame without another inference. The change in count alone cannot tell you which predictions were correct.
+
 ## Run this checkout locally
 
 From the repository root, use Python 3.9 or later. The local links below follow this checkout even when the hosted demo runs an earlier version.

@@ -136,6 +136,8 @@ fs.mkdirSync(folder, { recursive: true });
       await capture("recall");
       await page.click('#variants [data-key="jpeg"]');
       await capture("quality", "#quality");
+      await page.waitForSelector("#inputSummary .inputRow");
+      await capture("input", "#input-path");
       await navigate("?clip=tipper&frame=112", "#gapMap .current", 1440, 950);
       await page.waitForFunction(() => {
         const v = document.querySelector("#film");

@@ -72,6 +72,28 @@ python offline.py serve --profile study --port 8787
 
 [export](../research/export_rtv4.py) · [trial](../research/detector_trial.py) · [holdout](../research/detector_holdout.py) · [Chrome](../research/check-transformer.cjs)
 
+## 브라우저에 원본 프레임을 직접 전달하면 달라질까요?
+
+기존 비교 화면에서는 모델에 영상을 보내기 전에 960×540 화면에 맞춥니다. **원본** 모드는 그 전의 같은 프레임을 두 워커에 전달합니다. YOLO26s는 가로세로 비율을 유지하고 여백을 넣습니다. RT-DETRv4-S는 640×640으로 늘립니다. 검출 좌표는 같은 화면에 맞춰 되돌립니다. Chrome에서 JPEG 한 장을 한 번만 읽고 두 입력 방식의 실행 순서를 번갈아 바꿨습니다. 같은 정답과 점수 기준으로 채점했습니다. ONNX Runtime Web 1.22.0을 사용했고 두 워커가 각각 WASM 스레드 하나로 실행됐습니다.
+
+| 모델과 점수 기준 | 작은 사람 적중 / 697, 16:9 → 원본 | 재현율 변화, %p [95% 구간] | 전체 사람 오탐 | 집계가 달라진 사진 / 300 |
+|---|---:|---:|---:|---:|
+| YOLO26s · 0.35 | 190 → 283 | +13.34 [10.51, 16.19] | 96 → 105 | 137 |
+| RT-DETRv4-S · 0.35 | 328 → 410 | +11.76 [8.77, 14.93] | 355 → 427 | 163 |
+| RT-DETRv4-S · 0.51 | 187 → 256 | +9.90 [6.91, 12.97] | 89 → 111 | 115 |
+
+한 번에 1,200회 추론했고 두 번째 실행에서도 모든 사진의 집계가 일치했습니다. 적중, 오탐, 작은 사람 적중 중 하나라도 달라진 사진을 한 번씩 셌습니다. 구간은 300장을 사진 단위로 짝지어 5,000회 재표집한 결과입니다. YOLO26s 오탐 변화의 95% 구간에는 0이 들어갑니다(−11~+29.02건). 앞에서 살펴본 사진을 재사용한 탐색 실험입니다. 실시간 영상에서는 양상이 달라질 수 있습니다. 원본 입력을 사용해도 브라우저와 오프라인 CPU 결과가 표 순서대로 8장, 40장, 19장에서 달랐습니다. 디코더와 크기 변환, 추론 환경이 모두 다릅니다.
+
+평가 실험으로 사진을 준비하고 로컬 연구 서버를 켜 둔 상태에서 별도 터미널로 실행하세요. Node, Chrome, playwright-core가 필요합니다. 테스트 스크립트는 이 컴퓨터의 서버에서 필요한 파일만 읽고 워커에 영상을 메모리로 전달합니다. 사진 캐시를 웹에 제공하지 않습니다. 다음 실행에는 새 파일 이름을 사용하세요.
+
+~~~sh
+node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-1.json
+node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-2.json
+python research/browser_inputs.py work/evidence/inputs-1.json work/evidence/inputs-2.json
+~~~
+
+[Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ko) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ko) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
+
 ## 데이터와 권리
 
 측정값과 스크립트만 제공합니다. 체크포인트, 변환한 ONNX, COCO 사진과 정답 주석은 배포하지 않습니다. 외부 코드의 라이선스와 가중치의 조건은 각각 확인하세요. 실제 안전 판정에는 사용할 수 없습니다.

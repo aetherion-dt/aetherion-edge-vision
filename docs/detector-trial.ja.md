@@ -72,6 +72,28 @@ python offline.py serve --profile study --port 8787
 
 [export](../research/export_rtv4.py) · [trial](../research/detector_trial.py) · [holdout](../research/detector_holdout.py) · [Chrome](../research/check-transformer.cjs)
 
+## ブラウザーで元画像を直接渡すとどう変わる？
+
+従来の比較画面では、映像を960×540に収めてから各モデルに渡します。**元映像** を選ぶと、この処理の前に同じフレームを両ワーカーに渡します。YOLO26sは縦横比を保って余白を加え、RT-DETRv4-Sは640×640に引き伸ばします。検出した枠の座標は共通の表示領域に戻します。Chromeで各JPEGを一度だけ読み込み、画像ごとに処理順を入れ替えて両方の方法を試しました。正解枠としきい値は共通です。ONNX Runtime Web 1.22.0でワーカーを2つ使い、WASMはそれぞれ1スレッドで実行しました。
+
+| モデルとしきい値 | 小さな人物の正解数 / 697、16:9 → 元画像 | 再現率の差、ポイント [95%区間] | 人物の誤検出 | 集計値が変わった画像 / 300 |
+|---|---:|---:|---:|---:|
+| YOLO26s · 0.35 | 190 → 283 | +13.34 [10.51, 16.19] | 96 → 105 | 137 |
+| RT-DETRv4-S · 0.35 | 328 → 410 | +11.76 [8.77, 14.93] | 355 → 427 | 163 |
+| RT-DETRv4-S · 0.51 | 187 → 256 | +9.90 [6.91, 12.97] | 89 → 111 | 115 |
+
+1回につき1,200回推論し、再実行でも画像ごとの集計値がすべて一致しました。正解数、誤検出数、小さな人物の正解数のいずれかが変わった画像を1枚として数えました。区間は300枚の対応を保って5,000回再抽出して求めました。YOLO26sの誤検出数の差の95%区間は−11〜+29.02件で、0を含みます。評価済みの画像を再利用した探索的な実験です。ライブ映像では異なる傾向が出る可能性があります。元画像を直接渡した場合でも、ブラウザーとオフラインのCPU処理で集計値が異なる画像が表の順に8枚、40枚、19枚ありました。画像の復号、サイズ変換、推論環境に違いがあります。
+
+評価実験で写真を準備し、研究用のローカルサーバーを起動したまま別のターミナルで実行します。Node、Chrome、playwright-coreが必要です。テストスクリプトはローカルサーバーから必要なファイルだけを読み込み、画像をメモリ上でワーカーに渡します。画像キャッシュはウェブ配信の対象外です。再度実行するときは新しいファイル名を指定してください。
+
+~~~sh
+node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-1.json
+node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-2.json
+python research/browser_inputs.py work/evidence/inputs-1.json work/evidence/inputs-2.json
+~~~
+
+[Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ja) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ja) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
+
 ## データと利用条件
 
 公開するのは測定値とスクリプトです。チェックポイント、変換済みONNX、COCOの画像と正解データは配布していません。コードと重みの利用条件は個別に確認してください。実際の安全判断には使用できません。

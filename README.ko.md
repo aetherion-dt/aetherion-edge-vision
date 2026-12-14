@@ -61,6 +61,16 @@
 
 [실험 설계·신뢰구간·재현 방법](docs/detector-trial.ko.md) · [오탐과 재현율 화면](docs/images/guide/recall.ko.jpg) · [화질 실험 화면](docs/images/guide/quality.ko.jpg) · [평가 결과 JSON](outputs/detector-holdout.json) · [입력 조건별 JSON](outputs/detector-stress.json)
 
+## 화면에 맞추는 과정에서 작은 사람이 사라질까요?
+
+비교 화면은 영상을 960×540에 맞춥니다. 이 과정을 건너뛰고 원본 프레임을 모델에 직접 주면 어떻게 될까요? 같은 사진 300장으로 Chrome에서 두 방식을 실행했습니다. **YOLO26s는 작은 사람을 93건 더 찾고** 오탐도 9건 더 냈습니다. 점수 기준 0.51의 RT-DETRv4-S는 69건 더 찾고 오탐이 22건 늘었습니다.
+
+![Chrome으로 측정한 YOLO26s 결과. 작은 사람 적중이 190건에서 283건으로, 오탐은 96건에서 105건으로 늘었습니다. 왼쪽 그림은 세로 사진이 모델 입력에서 차지하는 영역입니다.](docs/images/guide/input.ko.jpg)
+
+[브라우저 측정값 비교](http://127.0.0.1:8787/evidence.html?lang=ko#input-path) · [사진별 집계](outputs/browser-inputs.json) · [실험 설계](research/browser-input-plan.json)
+
+로컬 연구 모드에서 **원본** 또는 **16:9**를 선택하고 두 모델을 실행하세요. 사람이 나오는 장면을 멈추고 B의 점수 기준을 0.35와 0.51 사이에서 바꿔 보세요. 다시 추론하지 않고 같은 프레임에서 상자가 달라집니다. 상자 수만으로 정답 여부를 알 수는 없습니다.
+
 ## 로컬 실행과 재현
 
 저장소를 내려받아 최상위 폴더에서 Python 3.9 이상으로 실행합니다. 공개 사이트와 내려받은 코드의 버전이 다르면 아래 로컬 주소에서 같은 화면을 확인할 수 있습니다.

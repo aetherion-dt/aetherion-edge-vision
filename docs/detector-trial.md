@@ -72,6 +72,28 @@ python offline.py serve --profile study --port 8787
 
 [export](../research/export_rtv4.py) · [trial](../research/detector_trial.py) · [holdout](../research/detector_holdout.py) · [Chrome](../research/check-transformer.cjs)
 
+## Does the browser input path matter?
+
+The browser comparison first fits video to a 960 × 540 canvas. The **Source** option gives each worker the same decoded frame before this step. YOLO26s preserves aspect ratio with padding. RT-DETRv4-S stretches the input to 640 × 640. Both return coordinates in the same view. To isolate the choice of path, we decoded each JPEG once in Chrome, ran both variants in alternating order and evaluated the same boxes at fixed score cutoffs. The test used two CPU workers with ONNX Runtime Web 1.22.0 and one WASM thread per worker.
+
+| Policy | Small hits / 697, canvas → source | Change in recall, pp [95% interval] | All person FP | Photos with a count change / 300 |
+|---|---:|---:|---:|---:|
+| YOLO26s · 0.35 | 190 → 283 | +13.34 [10.51, 16.19] | 96 → 105 | 137 |
+| RT-DETRv4-S · 0.35 | 328 → 410 | +11.76 [8.77, 14.93] | 355 → 427 | 163 |
+| RT-DETRv4-S · 0.51 | 187 → 256 | +9.90 [6.91, 12.97] | 89 → 111 | 115 |
+
+One run involved 1,200 inferences. A second run reproduced every per-image count. We counted a photo once if TP, FP or small TP changed. We used 5,000 paired draws of the 300 photos for the intervals. For YOLO26s the FP difference interval includes zero (−11 to +29.02). These photos have already been analyzed. Results may differ on live video. Even when the model receives source pixels, the browser and the offline CPU path differ on 8, 40 and 19 images in table order. Their decoders, resizing and inference backends differ.
+
+After the holdout run, keep the local study server open. With Node, Chrome and playwright-core available, run the following in a separate terminal. The script accepts only loopback reads and passes decoded inputs to the workers in memory. The image cache stays outside the server's public paths. Use new filenames for each run.
+
+~~~sh
+node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-1.json
+node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-2.json
+python research/browser_inputs.py work/evidence/inputs-1.json work/evidence/inputs-2.json
+~~~
+
+[Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=en) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=en) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
+
 ## Assets and rights
 
 This repository includes measurements and scripts. It does not distribute the checkpoint, ONNX export, COCO photos or labels. Review third-party terms independently. The upstream code license alone does not establish rights for all weights. Research only. No safety certification.
