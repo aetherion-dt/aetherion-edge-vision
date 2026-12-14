@@ -174,3 +174,28 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - [khoadole · CAUCAFall v4](https://huggingface.co/datasets/khoadole/CAUCAFall-17-keypoints/tree/cd6b0673817d8ca3fec7d805fd1a08ab4656c5da) · Apache-2.0 (CSV) · [Eraso et al.](https://doi.org/10.17632/7w7fccy7ky.4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Alam et al. · GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [5 Hz / trajectoryModel](../outputs/temporal-trial.json)
 - [COCO 2017](https://cocodataset.org/#termsofuse) · Lin et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [300 IDs](../outputs/scale-trial.json)
+
+<a id="guide-visuals"></a>
+
+## ガイドの画面とグラフ
+
+[画像一覧](../docs/images/guide)にはChromeで撮影した実際の画面を英語・韓国語・日本語で収録しました。元の映像は一部を抜き出し、音声を除いてサイズと形式を変換しています。画面には検出枠、説明、操作ボタンが重なります。監視画面は、下記のCC BY 3.0の映像4本をブラウザーで解析中に撮影しました。再利用の際は原著作者と利用条件へのリンクを明記してください。
+
+| 画面 | 原典と著作者 | 使用区間 | 原典の利用条件 |
+|---|---|---:|---|
+| frame · mobile · compare | [tipper](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · Ds02006 | 2–10 s | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| monitor · CH 01 | [windsor](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · Marius Nilsen | 0–8 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 02 | [grozny](https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm) · Media News | 3–11 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 03 | [warehouse](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · Huangdan2060 | 7–15 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 04 | [roof](https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm) · Local Black Biz | 16–25 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+
+recallとqualityの画面は集計値を表示しています。4種類のSVGは[トラックの正解枠](../outputs/truck-reference.json)、[検出結果](../outputs/home-compare.json)、[調整用画像の処理時間](../outputs/detector-trial.json)、[評価結果](../outputs/detector-holdout.json)、[画質の実験](../outputs/detector-stress.json)から作図しました。この資料にCOCOの写真や外部モデルの重みは含まれていません。コードとグラフには本プロジェクトのライセンスが、外部の映像にはそれぞれの利用条件が適用されます。
+
+再撮影にはChrome、Node.js、playwright-core 1.66.0を使用します。別々のターミナルで通常版をポート8787、準備済みのオフライン版のallまたはstudyプロファイルをポート8788で起動します。公開サンプルだけを開き、全4チャンネルの推論結果がそろってから、表示内容に合わせて撮影します。イベント数や処理時間、映像の時点は実行ごとに変わります。以下の例では一時フォルダーに保存します。
+
+~~~sh
+node research/capture-guide.cjs http://127.0.0.1:8787/ http://127.0.0.1:8788/ work/guide-check
+python3 research/render_guide.py --check
+~~~
+
+[モデルとデータの詳細](../docs/detector-trial.ja.md) · [Playwright](../research/capture-guide.cjs) · [SVG](../research/render_guide.py) · [SHA-256](../docs/images/guide/sha256.txt)

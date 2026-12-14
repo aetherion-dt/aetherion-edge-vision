@@ -173,3 +173,28 @@ Project code uses Apache-2.0. We distribute aggregate results and derived model 
 - [khoadole · CAUCAFall v4](https://huggingface.co/datasets/khoadole/CAUCAFall-17-keypoints/tree/cd6b0673817d8ca3fec7d805fd1a08ab4656c5da) · Apache-2.0 (CSV) · [Eraso et al.](https://doi.org/10.17632/7w7fccy7ky.4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Alam et al. · GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [5 Hz / trajectoryModel](../outputs/temporal-trial.json)
 - [COCO 2017](https://cocodataset.org/#termsofuse) · Lin et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [300 IDs](../outputs/scale-trial.json)
+
+<a id="guide-visuals"></a>
+
+## Guide screenshots and plots
+
+The [guide gallery](../docs/images/guide) contains actual Chrome screenshots. Each name also has a Korean and a Japanese version. The screenshots document the interface and its outputs. Source footage was excerpted, muted, resized and transcoded. The interface adds boxes, labels and controls. The monitor views use the four CC BY 3.0 works below, with inference running in the browser. Keep the attribution and linked terms when reusing them.
+
+| View | Original and creator | Excerpt | Source terms |
+|---|---|---:|---|
+| frame · mobile · compare | [tipper](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · Ds02006 | 2–10 s | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| monitor · CH 01 | [windsor](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · Marius Nilsen | 0–8 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 02 | [grozny](https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm) · Media News | 3–11 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 03 | [warehouse](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · Huangdan2060 | 7–15 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 04 | [roof](https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm) · Local Black Biz | 16–25 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+
+The recall and quality screens contain aggregate data. The four SVGs are original project illustrations generated from [the truck annotations](../outputs/truck-reference.json), [predictions](../outputs/home-compare.json), [development timings](../outputs/detector-trial.json), [held-out counts](../outputs/detector-holdout.json) and [controlled changes](../outputs/detector-stress.json). No COCO photographs or third-party model weights are included in this set. Code and charts are covered by the project license. Third-party media retain their own terms.
+
+To reproduce the screenshots, use Chrome, Node.js and playwright-core 1.66.0. Serve the public demo on port 8787 and the prepared offline all or study profile on 8788 in separate terminals. The capture script uses only public samples, waits for actual worker output on four channels, and sizes each viewport to the rendered content. Event counts, timings and frame positions can vary. It writes to a temporary directory here.
+
+~~~sh
+node research/capture-guide.cjs http://127.0.0.1:8787/ http://127.0.0.1:8788/ work/guide-check
+python3 research/render_guide.py --check
+~~~
+
+[Model and data notes](../docs/detector-trial.md) · [Playwright](../research/capture-guide.cjs) · [SVG](../research/render_guide.py) · [SHA-256](../docs/images/guide/sha256.txt)

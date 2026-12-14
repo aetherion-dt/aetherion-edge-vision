@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="492" viewBox="0 0 1200 492" role="img" aria-labelledby="name desc">
+<title id="name">JPEGで再圧縮した結果</title><desc id="desc">両モデルとも正しく検出できた件数が減少。調整後のトランスフォーマーは再圧縮後の正しい検出が多い一方、誤検出も多くなりました。</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">
+<rect x="0" y="0" width="1200" height="492" rx="24" fill="#0b1c31"/>
+<text x="36" y="41" font-size="16" font-weight="730" fill="#69efd7" text-anchor="start">03    /    入力画質    •    評価用画像300枚</text>
+<text x="36" y="87" font-size="34" font-weight="730" fill="#f6faff" text-anchor="start">JPEGで再圧縮した結果</text>
+<rect x="36" y="119" width="552" height="288" rx="16" fill="#132d47"/>
+<text x="64" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">小さく写った人物697件のうち正しく検出</text>
+<text x="164" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">元の画像</text>
+<text x="461" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">JPEG   /   Q30</text>
+<path d="M164 208.0 L461 277.5" stroke="#69efd7" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164" cy="208.0" r="7" fill="#69efd7"/>
+<text x="142" y="202.0" font-size="22" font-weight="760" fill="#69efd7" text-anchor="end">284</text>
+<circle cx="461" cy="277.5" r="7" fill="#69efd7"/>
+<text x="483" y="297.5" font-size="22" font-weight="760" fill="#69efd7" text-anchor="start">145</text>
+<path d="M164 220.5 L461 265.0" stroke="#ffbd66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="158" y="214.5" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="142" y="240.5" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="end">259</text>
+<rect x="455" y="259.0" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="483" y="259.0" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="start">170</text>
+<rect x="612" y="119" width="552" height="288" rx="16" fill="#132d47"/>
+<text x="640" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">誤検出数・全サイズ</text>
+<text x="740" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">元の画像</text>
+<text x="1037" y="385" font-size="17" font-weight="640" fill="#b8cde0" text-anchor="middle">JPEG   /   Q30</text>
+<path d="M740 225.69 L1037 266.31" stroke="#69efd7" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="225.69" r="7" fill="#69efd7"/>
+<text x="718" y="245.69" font-size="22" font-weight="760" fill="#69efd7" text-anchor="end">101</text>
+<circle cx="1037" cy="266.31" r="7" fill="#69efd7"/>
+<text x="1059" y="286.31" font-size="22" font-weight="760" fill="#69efd7" text-anchor="start">68</text>
+<path d="M740 212.15 L1037 251.54" stroke="#ffbd66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="734" y="206.15" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="718" y="206.15" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="end">112</text>
+<rect x="1031" y="245.54" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="1059" y="245.53999999999996" font-size="22" font-weight="760" fill="#ffbd66" text-anchor="start">80</text>
+<circle cx="55" cy="451" r="7" fill="#69efd7"/>
+<text x="72" y="458" font-size="18" font-weight="730" fill="#69efd7" text-anchor="start">YOLO26s   /   0.35</text>
+<rect x="314" y="445" width="12" height="12" rx="1" fill="#ffbd66"/>
+<text x="337" y="458" font-size="18" font-weight="730" fill="#ffbd66" text-anchor="start">RT-DETRv4-S   /   0.51</text>
+<text x="1164" y="458" font-size="17" font-weight="570" fill="#b8cde0" text-anchor="end">同じ画像でしきい値を固定</text>
+</g>
+</svg>

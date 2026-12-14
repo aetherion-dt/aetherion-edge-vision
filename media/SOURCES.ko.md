@@ -174,3 +174,28 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - [khoadole · CAUCAFall v4](https://huggingface.co/datasets/khoadole/CAUCAFall-17-keypoints/tree/cd6b0673817d8ca3fec7d805fd1a08ab4656c5da) · Apache-2.0 (CSV) · [Eraso et al.](https://doi.org/10.17632/7w7fccy7ky.4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Alam et al. · GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [5 Hz / trajectoryModel](../outputs/temporal-trial.json)
 - [COCO 2017](https://cocodataset.org/#termsofuse) · Lin et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [300 IDs](../outputs/scale-trial.json)
+
+<a id="guide-visuals"></a>
+
+## 안내 문서의 캡처와 도표
+
+[이미지 모음](../docs/images/guide)은 Chrome에서 실제로 캡처했습니다. 같은 화면을 영어·한국어·일본어로 제공합니다. 원본 영상은 필요한 구간만 무음으로 추출해 크기와 형식을 바꿨고, 화면에 검출 상자와 설명, 조작 버튼을 겹쳤습니다. 관제 이미지는 아래 CC BY 3.0 영상 네 편을 브라우저에서 추론하던 중 캡처했습니다. 다시 사용할 때 원저작자와 이용 조건 링크를 함께 표시하세요.
+
+| 화면 | 원본과 저작자 | 사용 구간 | 원본 이용 조건 |
+|---|---|---:|---|
+| frame · mobile · compare | [tipper](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · Ds02006 | 2–10 s | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| monitor · CH 01 | [windsor](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · Marius Nilsen | 0–8 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 02 | [grozny](https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm) · Media News | 3–11 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 03 | [warehouse](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · Huangdan2060 | 7–15 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| monitor · CH 04 | [roof](https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm) · Local Black Biz | 16–25 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+
+recall과 quality는 집계값을 표시한 화면입니다. SVG 도표 네 종류는 [트럭 기준 상자](../outputs/truck-reference.json), [검출 결과](../outputs/home-compare.json), [기준 설정용 처리 시간](../outputs/detector-trial.json), [평가용 결과](../outputs/detector-holdout.json), [화질 실험](../outputs/detector-stress.json)으로 직접 그렸습니다. 이 자료에 COCO 사진과 외부 모델의 가중치는 포함하지 않았습니다. 코드와 도표에는 프로젝트 라이선스, 외부 영상에는 원본 이용 조건이 적용됩니다.
+
+Chrome과 Node.js, playwright-core 1.66.0으로 캡처를 재현할 수 있습니다. 터미널을 따로 열어 일반 데모를 8787 포트에서, 준비된 오프라인 all 또는 study 프로필을 8788 포트에서 실행하세요. 스크립트는 공개 샘플만 열고 4채널 모두의 실제 추론 결과를 기다린 뒤 화면 내용에 맞춰 캡처합니다. 측정 시간, 이벤트 수, 영상 시점은 달라질 수 있습니다. 아래 명령은 임시 폴더에 저장합니다.
+
+~~~sh
+node research/capture-guide.cjs http://127.0.0.1:8787/ http://127.0.0.1:8788/ work/guide-check
+python3 research/render_guide.py --check
+~~~
+
+[모델과 데이터 설명](../docs/detector-trial.ko.md) · [Playwright](../research/capture-guide.cjs) · [SVG](../research/render_guide.py) · [SHA-256](../docs/images/guide/sha256.txt)

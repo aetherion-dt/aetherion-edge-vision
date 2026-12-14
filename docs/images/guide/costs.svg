@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="name desc">
+<title id="name">What does higher recall cost?</title><desc id="desc">Small people found and all-person false positives on the same 300 images. CPU measurements below use the separate development split.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">
+<rect x="0" y="0" width="1200" height="540" rx="24" fill="#f2f7fb"/>
+<text x="36" y="42" font-size="16" font-weight="730" fill="#05786c" text-anchor="start">02    /    COCO VAL2017     •     300 HELD-OUT IMAGES</text>
+<text x="36" y="88" font-size="34" font-weight="740" fill="#10263c" text-anchor="start">What does higher recall cost?</text>
+<rect x="36" y="118" width="1128" height="250" rx="15" fill="#ffffff"/>
+<text x="56" y="154" font-size="16" font-weight="720" fill="#486076" text-anchor="start">MODEL</text>
+<text x="306" y="154" font-size="16" font-weight="720" fill="#486076" text-anchor="start">SCORE</text>
+<text x="435" y="154" font-size="16" font-weight="720" fill="#486076" text-anchor="start">SMALL-PERSON RECALL</text>
+<text x="840" y="154" font-size="16" font-weight="720" fill="#486076" text-anchor="start">FALSE POSITIVES · ALL SIZES</text>
+<path d="M56 170 H1144" stroke="#cfdee9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="56" y="191" width="6" height="24" rx="2" fill="#05786c"/>
+<text x="74" y="210" font-size="22" font-weight="750" fill="#10263c" text-anchor="start">YOLO26s</text>
+<text x="306" y="210" font-size="21" font-weight="650" fill="#486076" text-anchor="start">0.35</text>
+<rect x="435" y="197" width="188" height="13" rx="5" fill="#e4edf4"/>
+<rect x="435" y="197" width="76.6026" height="13" rx="5" fill="#05786c"/>
+<text x="640" y="210" font-size="22" font-weight="790" fill="#05786c" text-anchor="start">40.7%</text>
+<text x="725" y="210" font-size="16" font-weight="610" fill="#486076" text-anchor="start">284/697</text>
+<rect x="840" y="197" width="221" height="13" rx="5" fill="#e4edf4"/>
+<rect x="840" y="197" width="44.642" height="13" rx="5" fill="#05786c"/>
+<text x="1138" y="210" font-size="24" font-weight="760" fill="#05786c" text-anchor="end">101</text>
+<path d="M56 235 H1144" stroke="#cfdee9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="56" y="254" width="6" height="24" rx="2" fill="#aa4f13"/>
+<text x="74" y="273" font-size="22" font-weight="750" fill="#10263c" text-anchor="start">RT-DETRv4-S</text>
+<text x="306" y="273" font-size="21" font-weight="650" fill="#486076" text-anchor="start">0.35</text>
+<rect x="435" y="260" width="188" height="13" rx="5" fill="#e4edf4"/>
+<rect x="435" y="260" width="109.509" height="13" rx="5" fill="#aa4f13"/>
+<text x="640" y="273" font-size="22" font-weight="790" fill="#aa4f13" text-anchor="start">58.2%</text>
+<text x="725" y="273" font-size="16" font-weight="610" fill="#486076" text-anchor="start">406/697</text>
+<rect x="840" y="260" width="221" height="13" rx="5" fill="#e4edf4"/>
+<rect x="840" y="260" width="191.828" height="13" rx="5" fill="#aa4f13"/>
+<text x="1138" y="273" font-size="24" font-weight="760" fill="#aa4f13" text-anchor="end">434</text>
+<path d="M56 298 H1144" stroke="#cfdee9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="56" y="317" width="6" height="24" rx="2" fill="#aa4f13"/>
+<text x="74" y="336" font-size="22" font-weight="750" fill="#10263c" text-anchor="start">RT-DETRv4-S</text>
+<text x="306" y="336" font-size="21" font-weight="650" fill="#486076" text-anchor="start">0.51</text>
+<rect x="435" y="323" width="188" height="13" rx="5" fill="#e4edf4"/>
+<rect x="435" y="323" width="69.8594" height="13" rx="5" fill="#aa4f13"/>
+<text x="640" y="336" font-size="22" font-weight="790" fill="#aa4f13" text-anchor="start">37.2%</text>
+<text x="725" y="336" font-size="16" font-weight="610" fill="#486076" text-anchor="start">259/697</text>
+<rect x="840" y="323" width="221" height="13" rx="5" fill="#e4edf4"/>
+<rect x="840" y="323" width="49.504" height="13" rx="5" fill="#aa4f13"/>
+<text x="1138" y="336" font-size="24" font-weight="760" fill="#aa4f13" text-anchor="end">112</text>
+<text x="435" y="394" font-size="14" font-weight="500" fill="#486076" text-anchor="start">0–100%</text>
+<text x="840" y="394" font-size="14" font-weight="500" fill="#486076" text-anchor="start">0–500</text>
+<rect x="36" y="416" width="1128" height="95" rx="15" fill="#0b1c31"/>
+<text x="59" y="454" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">Separate CPU trial</text>
+<text x="59" y="484" font-size="16" font-weight="500" fill="#b8cde0" text-anchor="start">300 development images</text>
+<path d="M394 437 v54" stroke="#35526e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="454" font-size="20" font-weight="740" fill="#69efd7" text-anchor="start">YOLO26s</text>
+<text x="418" y="484" font-size="17" font-weight="600" fill="#f0f7ff" text-anchor="start">P50  36.26 ms   /   P95  44.82 ms</text>
+<path d="M762 437 v54" stroke="#35526e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="786" y="454" font-size="20" font-weight="740" fill="#ffbd66" text-anchor="start">RT-DETRv4-S</text>
+<text x="786" y="484" font-size="17" font-weight="600" fill="#f0f7ff" text-anchor="start">P50  54.78 ms   /   P95  70.14 ms</text>
+</g>
+</svg>
