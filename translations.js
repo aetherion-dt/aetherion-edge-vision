@@ -1,5 +1,25 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "원거리 확대 비교": ["Compare distant objects", "遠くの対象を拡大して比較"],
+  "확대 영역": ["Crop layout", "拡大範囲"],
+  "2개 영역 · 총 3회 추론": [
+    "2 crops · 3 passes per frame",
+    "2分割・計3回推論",
+  ],
+  "6개 영역 · 총 7회 추론": [
+    "6 crops · 7 passes per frame",
+    "6分割・計7回推論",
+  ],
+  "옥상 안테나 작업": ["Rooftop antenna work", "屋上でのアンテナ工事"],
+  "몰타 공사장 원경": [
+    "Construction in Mdina, Malta",
+    "マルタの工事現場・遠景",
+  ],
+  "창사 창고 화재 연기": [
+    "Smoke from a warehouse fire in Changsha",
+    "長沙の倉庫火災の煙",
+  ],
+  산업현장: ["Industrial footage", "作業現場"],
   "원거리 확대 비교 · 프레임당 3회 추론": [
     "Check distant objects with two extra crops (3 passes per frame)",
     "遠くの対象を拡大して比較（1フレームにつき3回推論）",
@@ -1512,10 +1532,10 @@ window.visionLabels = {
     "Poses extracted offline · both rules run in your browser",
     "姿勢データは事前抽出・両方の判定をブラウザで実行",
   ],
-  "영상 27개": ["27 clips", "映像27本"],
-  "27개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
-    "27 clips including one synthetic example. Training files are separate.",
-    "合成映像1本を含む27本。学習用原本は別管理です。",
+  "영상 30개": ["30 clips", "映像30本"],
+  "30개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
+    "30 clips including one synthetic example. Training files are separate.",
+    "合成映像1本を含む30本。学習用原本は別管理です。",
   ],
   "A는 YOLO11n Pose와 단순 겹침 연결, B는 YOLO26n Pose와 2단계 연결을 씁니다. A는 YOLO11n PPE, B는 YOLO11n과 YOLO26s PPE 및 확대 영역을 함께 사용합니다. B는 작은 미착용 후보를 보류합니다. 모델과 규칙이 함께 달라졌고 같은 표본에서 규칙을 조정해 일반화 성능은 알 수 없습니다.":
     [

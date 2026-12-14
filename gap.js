@@ -59,7 +59,10 @@ function gapTracks(head) {
       a.n = z === null ? 0 : a.n + 1;
       a.t = t;
       tracks.set(b.id, a);
-      if (a.n >= 3) b.tcn = a.score = 1 / (1 + Math.exp(-z));
+      if (a.n >= 3) {
+        b.fresh = true;
+        b.tcn = a.score = 1 / (1 + Math.exp(-z));
+      }
     }
   };
 }

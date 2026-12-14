@@ -42,5 +42,9 @@
   "smoke": [
     "fiacecson20/cctv-ai-fire-smoke/resolve/343990e42d99a5d27e9f35fc7c80880dc5f43f45/best.onnx",
     "f2699b753e78be8d392bfa63e64bf102ea3ceb8b6086a59dfd8192b61a0c6fad"
+  ],
+  "visual": [
+    "Xenova/siglip-base-patch16-224/resolve/4649052661e53c7000355844105f8a1792088239/onnx/vision_model_quantized.onnx",
+    "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058"
   ]
 }

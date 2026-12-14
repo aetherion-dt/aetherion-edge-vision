@@ -1,0 +1,35 @@
+{
+  "warehouse": {
+    "mode": "smoke",
+    "by": "Huangdan2060",
+    "source": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 7,
+    "seconds": 8,
+    "originalSHA256": "22ff7b88d8555ad4106960572a72d5973a065c6db9c4ee429d2dcc34728313af",
+    "sha256": "7667a8acb566a9329caf394bdac5972f35baae289b490d45d600cd67bd9c3912"
+  },
+  "mdina": {
+    "mode": "ppe",
+    "by": "Frank Vincentz",
+    "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Mdina_-_Lorenzo_Calleja_ditch_-_Il-Foss_tal-Imdina_(construction)_02_(1)_ies.webm",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "start": 54,
+    "seconds": 8,
+    "originalSHA256": "990f8dfa5196c39e15662c480c98e0fe86380b2080d5cdeda80b624c3dcad89c",
+    "sha256": "eaf3bb7deb54f6d614cd0a0b153492dedc09168000d24774bca93ec3b161b00b"
+  },
+  "antenna": {
+    "mode": "ppe",
+    "by": "Acabashi",
+    "source": "https://commons.wikimedia.org/wiki/File:Fitting_cellular_network_mobile_phone_antenna_mounts.webm",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "start": 94,
+    "seconds": 8,
+    "originalSHA256": "5aa9f3ab9addaec068f5105a9feb75f7cf18ef9944f87f7f15891a8d76e165cb",
+    "sha256": "4db0a8173de7d56b49bb397747161f546041cc8f9a9c48d4ed94d1859d9ddc8f"
+  }
+}

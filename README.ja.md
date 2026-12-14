@@ -6,6 +6,42 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [作業現場の映像とリアルタイムのTCN・SigLIP比較](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
+
+**AI 開始**を押すと実際の作業現場の映像3本と室内で転倒を実演した映像1本が再生されます。手元の動画やウェブカメラを使う場合は、該当する画面で **YOLO26n · Pose** を選んでください。画像モデルは初回に約99MBをダウンロードします。併用判定は姿勢解析の画面だけで行います。
+
+![作業現場の映像とリアルタイムのTCN・SigLIP比較](docs/images/visual.png)
+
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#industrial) · [3 / 30](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+
+追跡中の人物を1人ずつ切り出し、5種類の説明文と照合します。同じフレームのTCN 48スコアが0.50以上で、かつSigLIPがほかの4つの動作より床に横たわる姿を高く評価した場合に両方が反応したと表示します。後続フレームは参照しません。処理中は新しい入力を飛ばし、解析時点より1.5秒を超えて遅れた結果は破棄します。スコアは確認用です。人物画像はブラウザーの外に送信しません。
+
+**毎秒5枚の事前評価** · 前方への転倒は動画の3.2秒、座位からの転倒は2.8秒で両方が反応しました。後方への転倒と半分の大きさに縮小した合成映像の転倒は見逃しました。拾い上げと着席では両方が反応することはありませんでした。時間は映像内の位置で、検出の遅延ではありません。ブラウザーでは処理速度やリサイズ方法によって結果が異なります。
+
+### [マルタの工事現場で拡大範囲を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=mdina)
+
+| 選択した観測点 | 全体 | 全体＋2領域 | 全体＋6領域 |
+|---|---:|---:|---:|
+| マルタ・着用 | 0/3 | 2/3 | 3/3 |
+| 屋上・未着用 | 6/6 | 6/6 | 6/6 |
+
+拡大比較をオンにして2領域または6領域を選びます。1フレームにつき3回または7回推論します。モデルの実行前に各映像の1秒、4秒、7秒で頭部の中心を選んで記録しました。スコア0.35以上で該当する分類の枠がその点を含めば検出とします。ほかの検出は採点していません。同じ人物を複数回観測しており、適合率や規則違反を示すものではありません。煙のしきい値を0.10にすると倉庫火災の3枚すべてに反応し、対照画像6枚には反応しませんでした。陽性の3枚は同じ火災です。
+
+[Media](media/industrial.json) · [Labels](research/industrial-truth.json) · [PPE / Smoke](research/industrial-scores.json) · [TCN + SigLIP](research/causal-results.json)
+
+<details><summary>Python 3.12 · Node.js · Chrome · playwright-core</summary>
+
+```sh
+python research/industrial_eval.py
+python research/scene_inputs.py
+node research/causal.cjs
+python research/causal.py
+# quickstart.py + Chrome
+node research/check-visual.cjs
+```
+
+</details>
+
 ## [ブラウザで解析できる新着映像7本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
 
 映像を開いて **サンプルで実行** を選んでください。火災の2本は、同じ現場を離れた場所から撮影した映像の別の場面です。工事現場の2本では作業員がヘルメットを着用しています。見逃しや未着用と誤判定する場面を確認できます。転倒の実演は、歩行中に前方へ転ぶ場面、後方へ転ぶ場面、ベッドに座った状態から転ぶ場面の3本です。いずれもデモ用で、フレームごとの正解ラベルはありません。
@@ -171,7 +207,7 @@ node research/check-scene.cjs
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ja.md)
 
-公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル27本のうち1本は合成です。
+公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル30本のうち1本は合成です。
 
 ![動作と検出の実験](docs/images/experiments.png)
 

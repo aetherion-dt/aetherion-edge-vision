@@ -80,10 +80,13 @@
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
-  const [meta, pilot, extra] = await Promise.all(
-    ["media/dispatch.json", "outputs/dispatch.json", "media/scenes.json"].map(
-      async (u) => (await fetch(u)).json(),
-    ),
+  const [meta, pilot, extra, industrial] = await Promise.all(
+    [
+      "media/dispatch.json",
+      "outputs/dispatch.json",
+      "media/scenes.json",
+      "media/industrial.json",
+    ].map(async (u) => (await fetch(u)).json()),
   );
   let head = null,
     expanded = null;
@@ -143,6 +146,49 @@
   const initial = Object.keys(meta);
   const safety = Object.keys(extra).filter((k) => extra[k].mode !== "fall");
   Object.assign(labels, {
+    industrial: ["Industrial footage", "산업현장 영상", "作業現場の映像"],
+    warehouse: [
+      "Warehouse fire · Changsha",
+      "창사 창고 화재 연기",
+      "長沙の倉庫火災・煙",
+    ],
+    mdina: [
+      "Construction · Mdina",
+      "몰타 공사장 원경",
+      "マルタの工事現場・遠景",
+    ],
+    antenna: [
+      "Rooftop antenna work",
+      "옥상 안테나 작업",
+      "屋上でのアンテナ工事",
+    ],
+    visual: [
+      "Live TCN + SigLIP · 99 MB",
+      "실시간 TCN + SigLIP · 99 MB",
+      "リアルタイム TCN + SigLIP・99 MB",
+    ],
+    visualLoading: [
+      "Loading vision model…",
+      "영상 모델 로딩 중…",
+      "画像モデルを読み込み中…",
+    ],
+    visualReady: [
+      "Ready · Pose channels only",
+      "준비 완료 · 자세 채널 전용",
+      "準備完了・姿勢解析の画面のみ",
+    ],
+    visualError: [
+      "Vision unavailable. Pose continues.",
+      "영상 모델 오류 · 자세 분석은 계속됩니다.",
+      "画像モデルを利用できません。姿勢解析は続行します。",
+    ],
+    visualNote: [
+      "On pose feeds, the latest scored crop is paired with the same person's pose at the timestamp shown. Agreement requires TCN 48 ≥ 0.50 and a positive floor-lying margin (Δ). For review only. No image upload.",
+      "자세 채널에서 표시된 시점의 사람 영역과 같은 사람의 자세를 함께 분석합니다. TCN 48이 0.50 이상이고 바닥에 누운 모습의 점수 차이(Δ)가 양수일 때만 두 방식이 일치합니다. 검토용이며 영상을 업로드하지 않습니다.",
+      "姿勢解析の画面では、表示時刻の人物画像と同じ人の姿勢を照合します。TCN 48が0.50以上で、床に横たわる姿のスコア差（Δ）が正の場合に限り両方が反応したと表示します。確認用です。映像は送信しません。",
+    ],
+    agree: ["Both positive", "두 방식 모두 양성", "両方が反応"],
+    disagree: ["No joint signal", "동시 양성 아님", "両方の条件は満たさず"],
     mixed: ["Four hazards", "위험 유형 4종", "4種類のリスク"],
     smoke: ["Smoke candidate", "연기 후보", "煙の候補"],
     smokeNote: [
@@ -261,6 +307,8 @@
     license: "CC BY 4.0",
   };
   for (const k of [...safety, ...poseKeys]) meta[k] = extra[k];
+  Object.assign(extra, industrial);
+  Object.assign(meta, industrial);
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
@@ -309,7 +357,17 @@
       inputs.forEach(sources);
     } catch {}
   }
+  const visual = makeVisualReview(inputs, t);
+  $("visual").onchange = () => {
+    if (!$("visual").checked) {
+      visual.stop();
+      return;
+    }
+    if (!$("gap").checked) $("gap").click();
+    if (ai) visual.start();
+  };
   function reset(c) {
+    visual.clear(c);
     c.rev++;
     c.gap = c.expanded = null;
     c.readout.textContent = "";
@@ -422,7 +480,12 @@
       }
   };
   $("gap").onchange = async () => {
+    if (!$("gap").checked && $("visual").checked) {
+      $("visual").checked = false;
+      visual.stop();
+    }
     $("compareGap").hidden = !$("gap").checked;
+    $("compareGap").open = !$("visual").checked;
     for (const c of inputs) {
       c.gap = c.expanded = null;
       c.readout.textContent = "";
@@ -439,13 +502,17 @@
       } catch {
         head = null;
         $("gap").checked = false;
+        $("visual").checked = false;
+        visual.stop();
+        $("compareGap").hidden = true;
         $("state").textContent = t("gapFail");
       }
     }
   };
   const requested = new URLSearchParams(location.search).get("clip");
-  const pool =
-    requested === "mixed"
+  const pool = Object.hasOwn(industrial, requested)
+    ? ["warehouse", "mdina", "antenna", "forward"]
+    : requested === "mixed"
       ? ["roof", "facade", "crane", "forward"]
       : poseKeys.includes(requested)
         ? poseKeys
@@ -486,7 +553,9 @@
     c.readout = document.createElement("small");
     c.readout.style.cssText =
       "display:block;color:var(--mint);padding:0 10px;overflow-wrap:anywhere";
-    el.append(c.readout);
+    c.visual = document.createElement("small");
+    c.visual.className = "visionResult";
+    el.append(c.readout, c.visual);
     inputs.push(c);
     options(
       c.model,
@@ -634,16 +703,24 @@
     const pose = key === "multi" ? c.pose(boxes, sec) : null;
     c.readout.textContent = "";
     if (pose && $("gap").checked && head) {
-      if (pose.sparse) c.gap = c.expanded = null;
+      if (pose.sparse) {
+        c.gap = c.expanded = null;
+        visual.clear(c);
+      }
       c.gap ??= gapTracks(head);
       c.gap(pose.people, sec);
       c.expanded ??= gapTracks(expanded);
-      const copies = pose.people.map(({ id, points, state }) => ({
+      const copies = pose.people.map(({ id, points, state, x, y, r, d }) => ({
+        x,
+        y,
+        r,
+        d,
         id,
         points,
         state,
       }));
       c.expanded(copies, sec);
+      if ($("visual").checked) visual.offer(c, sec, copies, frame);
       c.readout.textContent =
         "TCN · " +
         (pose.people
@@ -799,6 +876,7 @@
       mode = "live";
       detail = "";
       if (v.currentTime < c.sample) {
+        visual.clear(c);
         c.gap = c.expanded = null;
         c.pose = createPoseReview($("recover").checked);
         c.confirm = createEvidence();
@@ -838,6 +916,7 @@
     }
   }
   function halt() {
+    visual.stop();
     ai = false;
     job = null;
     worker?.terminate();
@@ -869,6 +948,7 @@
     if (inputs.every((c) => c.key === "off"))
       inputs.forEach((c) => attach(c, order[c.i]));
     ai = true;
+    if ($("visual").checked) visual.start();
     mode = "live";
     detail = "";
     $("gpu").disabled = true;
@@ -928,6 +1008,7 @@
       else if (!ai) c.badge.textContent = t("ready");
       else if (!c.at || age > 3500) {
         c.readout.textContent = "";
+        visual.clear(c);
         c.badge.textContent = t("stale");
         c.ctx.clearRect(0, 0, 960, 540);
         c.count.textContent = "—";
@@ -938,6 +1019,8 @@
   }
   function language() {
     comparison();
+    visual.paint();
+    inputs.forEach((c) => visual.clear(c));
     document
       .querySelectorAll("[data-t]")
       .forEach((n) => (n.textContent = t(n.dataset.t)));
@@ -994,6 +1077,8 @@
   }
   if (new URLSearchParams(location.search).get("compare") === "tcn")
     $("gap").click();
+  if (new URLSearchParams(location.search).get("compare") === "live")
+    $("visual").click();
   language();
   window.addEventListener("visionlanguage", language);
   cameras();

@@ -242,6 +242,19 @@
         color: var(--tone);
         font-variant-numeric: tabular-nums;
       }
+      .visionResult:not(:empty) {
+        padding: 9px;
+        display: block;
+        border-left: 3px solid #89a9cf;
+        background: #17243a;
+        color: #e1edff;
+        font: 13px/1.5 system-ui;
+      }
+      .visionResult[data-match="true"] {
+        border-left-color: #f5b552;
+        background: #52351d;
+        color: #fff0cf;
+      }
     </style>
   </head>
   <body>
@@ -264,7 +277,8 @@
         <span id="state" role="status"></span><small id="speed"></small>
       </div>
       <div class="flex" style="margin: 12px 0; flex-wrap: wrap">
-        <a class="action" href="?clip=mixed" data-t="mixed"></a>
+        <a class="action" href="?clip=warehouse" data-t="industrial"></a
+        ><a class="action" href="?clip=mixed" data-t="mixed"></a>
         <a class="action" href="?clip=paired" data-t="poseDesk"></a>
         <a class="action" href="?clip=roof" data-t="safetyDesk"></a>
         <label
@@ -290,8 +304,16 @@
           <span data-t="normal"></span
         ></label>
       </div>
-      <div id="compareGap" class="card2 pad" hidden>
-        <strong data-t="report"></strong>
+      <section class="card2 pad" style="margin: 10px 0">
+        <label
+          ><input id="visual" type="checkbox" style="width: auto" />
+          <b data-t="visual"></b
+        ></label>
+        <span id="visualStatus" role="status" class="mint"></span>
+        <div><small data-t="visualNote"></small></div>
+      </section>
+      <details id="compareGap" class="card2 pad" hidden>
+        <summary data-t="report"></summary>
         <p data-t="gapNote"></p>
         <div class="scroll">
           <table>
@@ -310,7 +332,7 @@
             <tbody id="extraRows"></tbody>
           </table>
         </div>
-      </div>
+      </details>
       <label
         ><input type="checkbox" style="width: auto" id="recover" />
         <span data-t="recover"></span
@@ -378,6 +400,7 @@
     <script src="track.js"></script>
     <script src="scene-policy.js"></script>
     <script src="gap.js"></script>
+    <script src="visual-live.js"></script>
     <script src="dispatch.js"></script>
   </body>
 </html>

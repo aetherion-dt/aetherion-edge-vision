@@ -132,3 +132,15 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - [Smoke](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/tree/343990e42d99a5d27e9f35fc7c80880dc5f43f45) · [SHA-256](../browser-models.json)
 - [TCN 48](../expanded-head.json) · [Alam et al. GMDCSA-24 v2.0](https://zenodo.org/records/12921216) → YOLO26n Pose → TCN · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Simuletic · 80 synthetic stills](https://huggingface.co/datasets/Simuletic/fall-detection-dataset/tree/90eb96768c2ffdee1f531ad194b272a9aee6a10a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Industrial
+
+각 영상은 8초를 발췌해 음성을 제거하고 초당 20장, 960×540으로 변환했습니다. 필요한 경우 여백을 넣었습니다. 머리 지점은 직접 표시했습니다. 화면 캡처에는 세 영상과 GMDCSA-24의 연출 낙상, 실시간 분석 표시가 포함됩니다. 영상과 미리보기에는 개별 원본 라이선스를 유지하며 캡처는 CC BY-SA 4.0으로 공유합니다. 영상 인코더는 별도로 내려받습니다. 저장소에는 문장 벡터 5개를 포함하며 외부 모델 가중치는 포함하지 않습니다.
+
+- [warehouse](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · © Huangdan2060 · 7–15 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [mdina](https://commons.wikimedia.org/wiki/File:Malta_-_Mdina_-_Lorenzo_Calleja_ditch_-_Il-Foss_tal-Imdina_(construction)_02_(1)_ies.webm) · © Frank Vincentz · 54–62 s · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [antenna](https://commons.wikimedia.org/wiki/File:Fitting_cellular_network_mobile_phone_antenna_mounts.webm) · © Acabashi · 94–102 s · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [forward](https://zenodo.org/records/12921216) · Alam et al. · CC BY 4.0
+- [visual.png](../docs/images/visual.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SHA-256](industrial.json)
+- [Google SigLIP B/16](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed) · Apache-2.0 · [5 prompts → vectors](../research/visual_prompts.py)
+- [Xenova ONNX](https://huggingface.co/Xenova/siglip-base-patch16-224/tree/4649052661e53c7000355844105f8a1792088239) · [SHA-256](../browser-models.json)

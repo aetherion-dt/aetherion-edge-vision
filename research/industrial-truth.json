@@ -1,0 +1,9 @@
+{
+  "method": "Single visual review before running selected detectors. Zero-based frame numbers. Selected head centers in the 480x270 review image, not exhaustive. null = not scored. No legal PPE judgement. No accident onset labels.",
+  "frames": [20,80,140],
+  "clips": {
+    "warehouse":{"smoke":[1,1,1],"heads":null},
+    "mdina":{"smoke":[0,0,0],"heads":[[[214,122,"Hardhat"]],[[219,122,"Hardhat"]],[[250,122,"Hardhat"]]]},
+    "antenna":{"smoke":[0,0,0],"heads":[[[166,158,"NO-Hardhat"],[199,151,"NO-Hardhat"]],[[169,158,"NO-Hardhat"],[199,151,"NO-Hardhat"]],[[170,157,"NO-Hardhat"],[202,151,"NO-Hardhat"]]]}
+  }
+}

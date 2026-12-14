@@ -6,6 +6,42 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Review industrial footage with live TCN + SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
+
+Select **Start AI**. Three real industrial clips play alongside a staged indoor fall. For your own file or webcam, choose **YOLO26n · Pose** on its channel. The optional vision model downloads about 99 MB on first use. Only the pose channel runs the combined check.
+
+![Review industrial footage with live TCN + SigLIP](docs/images/visual.png)
+
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#industrial) · [3 / 30](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+
+The worker compares a crop of one tracked person against five descriptions. A joint signal requires a fresh TCN 48 score ≥0.50 and a positive SigLIP margin for lying on the floor over the other four descriptions. Both refer to the same media timestamp. No future frames are used. Busy workers skip frames, and results more than 1.5 seconds behind the analyzed frame are discarded. Scores are for review only. Crops stay in the browser.
+
+**Fixed 5 Hz replay** · Both models responded to the forward fall at 3.2 s and the seated fall at 2.8 s. Neither produced a joint signal in the backward fall, half-scale composite, pickup or sitting controls. These are video timestamps, not detection delays. Browser timing and resizing differ from this offline run.
+
+### [Compare crops in Mdina](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=mdina)
+
+| Selected targets | Full | Full + 2 crops | Full + 6 crops |
+|---|---:|---:|---:|
+| Mdina · Helmet | 0/3 | 2/3 | 3/3 |
+| Rooftop · Bare head | 6/6 | 6/6 | 6/6 |
+
+Select the crop comparison and choose two or six regions. Each frame requires three or seven passes. A reviewer marked selected head centers before inference at 1, 4 and 7 s. A same-class box at score ≥0.35 must contain the point. Other detections are unscored. This measures selected targets, not precision, a safety violation or independent subjects. At 0.10, smoke appeared in 3/3 warehouse samples and 0/6 control samples. All positives come from a single event.
+
+[Media](media/industrial.json) · [Labels](research/industrial-truth.json) · [PPE / Smoke](research/industrial-scores.json) · [TCN + SigLIP](research/causal-results.json)
+
+<details><summary>Python 3.12 · Node.js · Chrome · playwright-core</summary>
+
+```sh
+python research/industrial_eval.py
+python research/scene_inputs.py
+node research/causal.cjs
+python research/causal.py
+# quickstart.py + Chrome
+node research/check-visual.cjs
+```
+
+</details>
+
 ## [Seven new clips for live inference](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
 
 Open a clip and select **Run on sample**. The two fire excerpts show the same incident from a distance. Both construction clips show workers wearing helmets. Use them to examine missed helmets and false alarms. Three staged falls show a person falling forward, falling backward and falling from a seated position. These are demonstration clips, with no frame-level ground truth.
@@ -171,7 +207,7 @@ The two construction views are from the same site. The parking examples cover ni
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.md)
 
-Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 27 bundled samples include one synthetic clip.
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 30 bundled samples include one synthetic clip.
 
 ![Motion and detection](docs/images/experiments.png)
 

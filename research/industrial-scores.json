@@ -1,0 +1,128 @@
+[
+  {
+    "clip": "warehouse",
+    "frame": 20,
+    "smokeScore": 0.6864,
+    "smoke": true,
+    "matched": [],
+    "two": [],
+    "six": []
+  },
+  {
+    "clip": "warehouse",
+    "frame": 80,
+    "smokeScore": 0.34838,
+    "smoke": true,
+    "matched": [],
+    "two": [],
+    "six": []
+  },
+  {
+    "clip": "warehouse",
+    "frame": 140,
+    "smokeScore": 0.7674,
+    "smoke": true,
+    "matched": [],
+    "two": [],
+    "six": []
+  },
+  {
+    "clip": "mdina",
+    "frame": 20,
+    "smokeScore": 0.0598,
+    "smoke": false,
+    "matched": [
+      false
+    ],
+    "two": [
+      true
+    ],
+    "six": [
+      true
+    ]
+  },
+  {
+    "clip": "mdina",
+    "frame": 80,
+    "smokeScore": 0.06474,
+    "smoke": false,
+    "matched": [
+      false
+    ],
+    "two": [
+      true
+    ],
+    "six": [
+      true
+    ]
+  },
+  {
+    "clip": "mdina",
+    "frame": 140,
+    "smokeScore": 0.01768,
+    "smoke": false,
+    "matched": [
+      false
+    ],
+    "two": [
+      false
+    ],
+    "six": [
+      true
+    ]
+  },
+  {
+    "clip": "antenna",
+    "frame": 20,
+    "smokeScore": 0.00877,
+    "smoke": false,
+    "matched": [
+      true,
+      true
+    ],
+    "two": [
+      true,
+      true
+    ],
+    "six": [
+      true,
+      true
+    ]
+  },
+  {
+    "clip": "antenna",
+    "frame": 80,
+    "smokeScore": 0.00903,
+    "smoke": false,
+    "matched": [
+      true,
+      true
+    ],
+    "two": [
+      true,
+      true
+    ],
+    "six": [
+      true,
+      true
+    ]
+  },
+  {
+    "clip": "antenna",
+    "frame": 140,
+    "smokeScore": 0.00926,
+    "smoke": false,
+    "matched": [
+      true,
+      true
+    ],
+    "two": [
+      true,
+      true
+    ],
+    "six": [
+      true,
+      true
+    ]
+  }
+]

@@ -1,5 +1,21 @@
 let associate = createTracker();
 samples.push(...researchScenes);
+samples.push(
+  {
+    file: "mdina",
+    title: "몰타 공사장 원경",
+    credit: "Frank Vincentz · CC BY-SA 3.0",
+    mode: "ppe",
+    note: "8 s · 960×540 · media/SOURCES.md",
+  },
+  {
+    file: "antenna",
+    title: "옥상 안테나 작업",
+    credit: "Acabashi · CC BY-SA 4.0",
+    mode: "ppe",
+    note: "8 s · 960×540 · media/SOURCES.md",
+  },
+);
 samples.push({
   file: "deck",
   title: "건설 현장 원경",
@@ -163,18 +179,37 @@ async function infer(id, key, t) {
   const baseline = boxes.length;
   if (zoom) {
     // Reuse the captured frame even while playback advances during inference.
-    const cw = Math.min(w, Math.max(h, Math.ceil(w * 0.5625))),
-      ch = Math.min(h, Math.max(w, Math.ceil(h * 0.5625)));
+    const grid = el("layout").value === "grid";
+    const cw = grid
+        ? Math.ceil((w * 3) / 8)
+        : Math.min(w, Math.max(h, Math.ceil(w * 0.5625))),
+      ch = grid
+        ? Math.ceil((h * 2) / 3)
+        : Math.min(h, Math.max(w, Math.ceil(h * 0.5625)));
     const scale = side / Math.max(cw, ch),
       dw = Math.round(cw * scale),
       dh = Math.round(ch * scale);
     const px = Math.floor((side - dw) / 2),
       py = Math.floor((side - dh) / 2);
     const candidates = [];
-    for (const [left, top] of [
-      [0, 0],
-      [w - cw, h - ch],
-    ]) {
+    const windows = grid
+      ? [0, Math.floor((w - cw) / 2), w - cw].flatMap((x) => [
+          [x, 0],
+          [x, h - ch],
+        ])
+      : [
+          [0, 0],
+          [w - cw, h - ch],
+        ];
+    for (const [left, top] of windows) {
+      // Let the stop control run between synchronous WASM calls.
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      if (
+        id !== generation ||
+        !el("zoom").checked ||
+        grid !== (el("layout").value === "grid")
+      )
+        return;
       b.fillStyle = "#727272";
       b.fillRect(0, 0, side, side);
       b.drawImage(frame, left, top, cw, ch, px, py, dw, dh);

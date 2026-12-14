@@ -6,6 +6,42 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [산업현장 영상과 실시간 TCN·SigLIP 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
+
+**AI 시작**을 누르면 실제 산업현장 영상 3편과 실내에서 연출한 낙상 영상 1편이 재생됩니다. 내 영상이나 웹캠으로 시험하려면 해당 채널에서 **YOLO26n · Pose**를 선택하세요. 영상 모델은 처음 사용할 때 약 99MB를 내려받습니다. 결합 분석은 자세 채널에만 적용됩니다.
+
+![산업현장 영상과 실시간 TCN·SigLIP 비교](docs/images/visual.png)
+
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#industrial) · [3 / 30](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+
+브라우저에서 추적 중인 한 사람의 영역을 잘라 다섯 가지 동작 설명과 비교합니다. 같은 프레임에서 TCN 48 점수가 0.50 이상이고, SigLIP이 다른 네 동작보다 바닥에 누운 모습을 더 높게 평가할 때만 두 방식이 모두 양성으로 표시됩니다. 미래 프레임은 사용하지 않습니다. 처리 중에는 새 입력을 건너뛰고 분석 중인 시점보다 1.5초 이상 뒤처진 결과는 버립니다. 점수는 검토용입니다. 사람 영역은 브라우저 밖으로 보내지 않습니다.
+
+**초당 5장 사전 평가** · 전방 낙상은 영상 3.2초, 앉은 상태에서의 낙상은 2.8초에 두 방식이 함께 반응했습니다. 후방 낙상과 절반 크기로 줄인 합성 낙상은 놓쳤습니다. 물건 줍기와 앉기에서는 동시 양성이 없었습니다. 시간은 영상 내 위치이며 탐지 지연이 아닙니다. 브라우저는 처리 속도와 영상 크기 조절 방식에 따라 결과가 달라집니다.
+
+### [몰타 공사장 확대 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=mdina)
+
+| 선택한 관측 지점 | 전체 화면 | 전체 + 2영역 | 전체 + 6영역 |
+|---|---:|---:|---:|
+| 몰타 · 안전모 착용 | 0/3 | 2/3 | 3/3 |
+| 옥상 · 맨머리 | 6/6 | 6/6 | 6/6 |
+
+원거리 확대 비교를 켜고 2개 또는 6개 영역을 선택하세요. 프레임당 3회 또는 7회 추론합니다. 모델 실행 전에 각 영상의 1·4·7초에서 일부 머리 중심을 표시했습니다. 점수 0.35 이상인 같은 분류의 검출 상자 안에 해당 점이 있어야 성공으로 집계했습니다. 표시하지 않은 대상은 채점하지 않았습니다. 정밀도나 안전 규정 위반을 뜻하지 않으며 같은 사람도 여러 번 관측했습니다. 연기 기준 0.10에서는 창고 화재 3장 모두에 반응했고 대조 영상 6장에서는 반응하지 않았습니다. 양성 표본은 한 사건에서 나왔습니다.
+
+[Media](media/industrial.json) · [Labels](research/industrial-truth.json) · [PPE / Smoke](research/industrial-scores.json) · [TCN + SigLIP](research/causal-results.json)
+
+<details><summary>Python 3.12 · Node.js · Chrome · playwright-core</summary>
+
+```sh
+python research/industrial_eval.py
+python research/scene_inputs.py
+node research/causal.cjs
+python research/causal.py
+# quickstart.py + Chrome
+node research/check-visual.cjs
+```
+
+</details>
+
 ## [브라우저에서 분석하는 새 영상 7편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
 
 영상을 열고 **공개 영상으로 실행**을 누르세요. 화재 두 편은 같은 현장을 멀리서 촬영한 서로 다른 구간입니다. 건설 현장 두 편은 안전모를 착용한 작업자가 등장해 헬멧을 놓치거나 미착용으로 오인하는지 확인할 수 있습니다. 연출한 쓰러짐 세 편은 걷다가 앞으로 넘어지는 동작, 뒤로 넘어지는 동작, 침대에 앉아 있다가 넘어지는 동작입니다. 프레임별 정답이 없는 시연용 영상입니다.
@@ -171,7 +207,7 @@ node research/check-scene.cjs
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ko.md)
 
-공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 27편 중 1편은 합성입니다.
+공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 30편 중 1편은 합성입니다.
 
 ![동작과 검출 실험](docs/images/experiments.png)
 

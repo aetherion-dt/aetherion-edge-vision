@@ -131,3 +131,15 @@ The smoke model card lists MIT and a YOLOv8 base. Review upstream terms before r
 - [Smoke](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/tree/343990e42d99a5d27e9f35fc7c80880dc5f43f45) · [SHA-256](../browser-models.json)
 - [TCN 48](../expanded-head.json) · [Alam et al. GMDCSA-24 v2.0](https://zenodo.org/records/12921216) → YOLO26n Pose → TCN · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Simuletic · 80 synthetic stills](https://huggingface.co/datasets/Simuletic/fall-detection-dataset/tree/90eb96768c2ffdee1f531ad194b272a9aee6a10a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Industrial
+
+Muted eight-second excerpts resized to 960×540 at 20 fps, with padding as needed. The head points were annotated manually. The screenshot combines the three excerpts with a staged GMDCSA-24 fall and live overlays. Each adapted video and preview retains the listed license. The screenshot is shared under CC BY-SA 4.0. The vision encoder downloads separately. The repository includes five derived text vectors, not external model weights.
+
+- [warehouse](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · © Huangdan2060 · 7–15 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [mdina](https://commons.wikimedia.org/wiki/File:Malta_-_Mdina_-_Lorenzo_Calleja_ditch_-_Il-Foss_tal-Imdina_(construction)_02_(1)_ies.webm) · © Frank Vincentz · 54–62 s · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [antenna](https://commons.wikimedia.org/wiki/File:Fitting_cellular_network_mobile_phone_antenna_mounts.webm) · © Acabashi · 94–102 s · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [forward](https://zenodo.org/records/12921216) · Alam et al. · CC BY 4.0
+- [visual.png](../docs/images/visual.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SHA-256](industrial.json)
+- [Google SigLIP B/16](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed) · Apache-2.0 · [5 prompts → vectors](../research/visual_prompts.py)
+- [Xenova ONNX](https://huggingface.co/Xenova/siglip-base-patch16-224/tree/4649052661e53c7000355844105f8a1792088239) · [SHA-256](../browser-models.json)
