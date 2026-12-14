@@ -20,6 +20,39 @@
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#scenes) · [SHA-256](media/scenes.json)
 
+## [실시간 자세 점수와 GPU 추론 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
+
+시작 전에 **WebGPU 우선 사용**을 켜고 **낙상 샘플 원속도**를 선택하세요. 각 채널에 실행 방식이 표시됩니다. WebGPU를 사용할 수 없으면 WASM으로 재시도합니다. 시간 간격을 반영하는 합성곱 신경망(TCN)이 사람마다 초당 최대 5회 자세를 분석합니다. 관절이 가려지거나 추적 대상이 바뀌거나 분석 간격이 0.55초를 넘으면 점수 표시가 중단될 수 있습니다. 점수는 사고 확률을 뜻하지 않으며 경보로 사용하지 않습니다.
+
+**사전 평가** · 대상자 1의 영상 16편으로 학습한 모델을 고정하고, 기존에 연구한 GMDCSA-24 대상자 2~4의 72편에서 같은 자세 입력을 초당 5장씩 비교했습니다. 1인 기준 규칙은 낙상 36건 중 11건을 검출했고 일상 동작 36건 중 2건을 오인했습니다. 실시간 방식의 TCN은 낙상 26건을 검출했지만 일상 동작 23건도 낙상으로 분류했습니다. 유효한 관측이 3번 이어진 뒤 점수가 한 번이라도 0.5 이상이면 영상 한 건으로 집계했습니다. 사전 평가는 프레임마다 신뢰도가 가장 높은 한 명을 선택하고 관측이 빠진 시점도 기록합니다. 관제 화면은 사람마다 별도 추적합니다. CAUCAFall v5는 원본 서버의 HTTP 403 응답으로 평가를 보류했습니다.
+
+**처리 시간** · Apple M4 Pro와 Chrome 158에서 YOLO26n Pose를 실행했습니다. 방식별로 3회 예열한 뒤 동일한 20장을 비교했습니다. 워커 처리 시간의 중앙값과 95백분위수는 단일 스레드 WASM에서 174ms와 176ms, WebGPU에서 16ms와 18ms였습니다. 일부 연산에는 CPU가 쓰일 수 있습니다. 영상 디코딩, 모델 로딩, 추적, 화면 출력은 제외했습니다. 검출 기준 0.25에서 20장 모두 검출 수가 일치했습니다. 정확도나 전체 관제 속도를 측정한 수치는 아닙니다.
+
+![실시간 자세 점수와 GPU 추론 비교](docs/images/gap-desk.png)
+
+© Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [TCN](research/gap_results.json) · [WebGPU / WASM](research/runtime-results.json) · [CAUCAFall v5](research/external-four.json)
+
+저장소에 포함한 [gap-head.json](gap-head.json)은 대상자 1의 관절 좌표로 학습한 자체 시계열 모델 계수입니다. 원본 영상은 Alam 외 연구진이 제작했습니다. 외부 검출기 가중치는 별도로 내려받습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+<details>
+<summary>Chrome · playwright-core · Node.js · Python 3.12 · work/six/gap.onnx</summary>
+
+```sh
+# quickstart.py + Chrome
+node research/bench-runtime.cjs
+node research/test-gap.cjs
+# research/locked.py → work/six/gap.onnx
+python research/cohort.py --extend
+python research/drop_eval.py --extract
+python research/export_gap.py
+python research/gap_check.py
+node research/gap_eval.cjs
+# CAUCAFall v5 · optional
+python research/external_four.py /path/to/verified-avi-directory
+```
+
+</details>
+
 ## [4채널 낙상 검토](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
 
 **AI 시작**을 누르세요. 공개 낙상 예제 4편은 자세 변화를 더 자주 관찰하도록 0.25배속으로 재생합니다. 로컬 파일과 카메라는 원속도를 유지합니다. 분석 간격이 0.55초를 넘으면 자세 기록을 끊습니다. 점선은 급격히 내려간 뒤 추적이 끊긴 마지막 위치입니다. 낙상 후보와 따로 검토하세요. 합성 영상은 같은 사람이 두 동작을 한 장면을 좌우로 붙였습니다.
@@ -120,7 +153,7 @@ GMDCSA-24 대상자 2~4의 각 동작 09~12번 영상입니다. 가림 없는 5 
 | RF-DETR Nano · 384 | 275 | 70 | 230 | 29.7% |
 | RF-DETR Nano + ROI | 333 | 96 | 172 | 47.8% |
 
-Python 3로 로컬 서버를 점검하고 데모를 여세요. 브라우저 추론 시 가중치를 별도로 내려받습니다.
+Python 3로 로컬 서버를 점검하고 데모를 여세요. 브라우저 추론 시 외부 모델 가중치를 별도로 내려받습니다.
 
 ```sh
 python3 research/preflight.py
@@ -148,7 +181,7 @@ python3 research/locked.py --extend
 
 © [Acabashi](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.ko.md)
 
-Python 3로 공개 영상 데모를 엽니다. 브라우저 추론 시 가중치를 별도로 내려받습니다. 카메라나 네트워크 스트림은 자동으로 시작하지 않습니다.
+Python 3로 공개 영상 데모를 엽니다. 브라우저 추론 시 외부 모델 가중치를 별도로 내려받습니다. 카메라나 네트워크 스트림은 자동으로 시작하지 않습니다.
 
 ```sh
 python3 quickstart.py
@@ -534,7 +567,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 프로젝트 코드는 [Apache-2.0](LICENSE)으로 제공합니다.
 
 - [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)와 [GMDCSA-24 v2.0 보존 레코드](https://zenodo.org/records/12921216)는 CC BY 4.0입니다. 공개 데모의 클립 및 파생 자료에는 [원본별 이용 조건](media/SOURCES.ko.md)이 적용됩니다.
-- 포즈 추출은 [rtmlib](https://github.com/Tau-J/rtmlib)의 Apache-2.0 소스와 OpenMMLab 체크포인트를 사용합니다. 모델 가중치 파일은 저장소에 포함하지 않습니다.
+- 포즈 추출은 [rtmlib](https://github.com/Tau-J/rtmlib)의 Apache-2.0 소스와 OpenMMLab 체크포인트를 사용합니다. 외부 모델 가중치는 저장소에 포함하지 않습니다.
 
 ## 문서
 

@@ -85,9 +85,65 @@
       async (u) => (await fetch(u)).json(),
     ),
   );
+  let head = null;
+  const report = await fetch("gap-summary.json")
+    .then((r) => r.json())
+    .catch(() => null);
+  function comparison() {
+    if (!report) {
+      $("gapRows").textContent = t("gapFail");
+      return;
+    }
+    $("gapRows").replaceChildren();
+    for (const [key, name] of [
+      ["rule", t("rule")],
+      ["gapStream", "TCN"],
+    ]) {
+      const { tp, fp, fn, tn } = report[key],
+        tr = document.createElement("tr");
+      for (const v of [
+        name,
+        tp + " / " + (tp + fn),
+        fp + " / " + (fp + tn),
+        ((100 * tp) / (tp + fp)).toFixed(1) + "%",
+      ]) {
+        const cell = document.createElement("td");
+        cell.textContent = v;
+        tr.append(cell);
+      }
+      $("gapRows").append(tr);
+    }
+  }
   const initial = Object.keys(meta);
   const safety = Object.keys(extra).filter((k) => extra[k].mode !== "fall");
   Object.assign(labels, {
+    normal: [
+      "Fall samples at 1×",
+      "낙상 샘플 원속도",
+      "転倒サンプルを等速再生",
+    ],
+    gpu: ["Try before WASM", "우선 사용", "優先して使用"],
+    gap: [
+      "Compare pose rules with TCN",
+      "자세 규칙과 TCN 비교",
+      "姿勢ルールとTCNを比較",
+    ],
+    report: [
+      "Offline · GMDCSA-24 · 72 clips · 5 Hz",
+      "사전 평가 · GMDCSA-24 · 72편 · 5 Hz",
+      "事前評価・GMDCSA-24・72本・5 Hz",
+    ],
+    gapNote: [
+      "Live TCN scores appear below each pose feed after three valid samples. They do not trigger alerts. The table uses one person per clip and a separate baseline rule. Scores are not calibrated probabilities.",
+      "자세 채널에서 유효한 관측이 세 번 이어지면 TCN 점수가 표시됩니다. 경보에는 사용하지 않습니다. 표는 한 명씩 나온 영상과 별도 기준 규칙으로 산출했습니다. 점수는 실제 사고 확률이 아닙니다.",
+      "姿勢を3回連続で取得すると各映像の下にTCNスコアを表示します。通知には使いません。表は1人ずつ映る動画と比較用のルールで集計しました。スコアは事故の発生確率ではありません。",
+    ],
+    method: ["Method", "방법", "手法"],
+    detected: ["Falls found", "낙상 검출", "転倒検出"],
+    falseAlarm: ["False alarms", "오탐", "誤検出"],
+    precision: ["Precision", "정밀도", "適合率"],
+    rule: ["Pose rule", "자세 규칙", "姿勢ルール"],
+    gapFail: ["Comparison unavailable", "비교 불가", "比較できません"],
     poseDesk: ["Fall samples", "낙상 예제", "転倒サンプル"],
     safetyDesk: ["Fire & PPE", "화재·보호구", "火災・保護具"],
     paired: [
@@ -113,9 +169,9 @@
       "火災・保護具の位置照合",
     ],
     guide: [
-      "Blue boxes come from crops. Spatial confirmation requires a match in one of the previous two samples within 2 s. Fall samples play at 0.25×. Each person is tracked separately. Gaps over 0.55 s interrupt fall analysis. A dashed box marks the last known position, not a confirmed fall.",
-      "하늘색은 확대 검출입니다. 위치 확인을 켜면 2초 이내 직전 두 번 중 한 번과 위치가 겹쳐야 합니다. 낙상 샘플은 0.25배속입니다. 사람별로 분석하며 간격이 0.55초를 넘으면 판정을 보류합니다. 점선은 추적이 끊긴 마지막 위치이며 낙상을 확정하지 않습니다.",
-      "水色は拡大時の検出です。位置照合では直前2回のうち2秒以内のいずれかと位置が重なる必要があります。転倒サンプルは0.25倍速です。人物ごとに解析し、間隔が0.55秒を超えると判定を保留します。破線は追跡が途切れる前の位置で、転倒が確定したわけではありません。",
+      "Blue boxes come from crops. Spatial confirmation requires a match in one of the previous two samples within 2 s. Fall samples default to 0.25×. Each person is tracked separately. Gaps over 0.55 s interrupt fall analysis. A dashed box marks the last known position, not a confirmed fall.",
+      "하늘색은 확대 검출입니다. 위치 확인을 켜면 2초 이내 직전 두 번 중 한 번과 위치가 겹쳐야 합니다. 낙상 샘플 기본 속도는 0.25배입니다. 사람별로 분석하며 간격이 0.55초를 넘으면 판정을 보류합니다. 점선은 추적이 끊긴 마지막 위치이며 낙상을 확정하지 않습니다.",
+      "水色は拡大時の検出です。位置照合では直前2回のうち2秒以内のいずれかと位置が重なる必要があります。転倒サンプルの初期設定は0.25倍速です。人物ごとに解析し、間隔が0.55秒を超えると判定を保留します。破線は追跡が途切れる前の位置で、転倒が確定したわけではありません。",
     ],
     roof: [
       "Flames between buildings",
@@ -206,6 +262,9 @@
   }
   function reset(c) {
     c.rev++;
+    c.gap = null;
+    c.readout.textContent = "";
+    c.provider = "";
     c.pose = createPoseReview();
     c.confirm = createEvidence();
     c.step = 0;
@@ -274,9 +333,8 @@
         };
         cameras();
       }
-      c.v.defaultPlaybackRate = c.v.playbackRate = poseKeys.includes(key)
-        ? 0.25
-        : 1;
+      c.v.defaultPlaybackRate = c.v.playbackRate =
+        !$("normal").checked && poseKeys.includes(key) ? 0.25 : 1;
       if (ai || !clips.includes(key)) await c.v.play();
     } catch {
       if (rev === c.inputId) {
@@ -299,6 +357,32 @@
       inputs
         .filter((c) => ["fire", "ppe"].includes(c.model.value))
         .forEach(reset);
+  $("normal").onchange = () => {
+    for (const c of inputs)
+      if (poseKeys.includes(c.key)) {
+        c.v.defaultPlaybackRate = c.v.playbackRate = $("normal").checked
+          ? 1
+          : 0.25;
+        reset(c);
+      }
+  };
+  $("gap").onchange = async () => {
+    $("compareGap").hidden = !$("gap").checked;
+    for (const c of inputs) {
+      c.gap = null;
+      c.readout.textContent = "";
+    }
+    if ($("gap").checked && !head) {
+      try {
+        head = await (await fetch("gap-head.json")).json();
+        if (head.layers?.length !== 4) throw Error();
+      } catch {
+        head = null;
+        $("gap").checked = false;
+        $("state").textContent = t("gapFail");
+      }
+    }
+  };
   const requested = new URLSearchParams(location.search).get("clip");
   const pool = poseKeys.includes(requested)
     ? poseKeys
@@ -336,6 +420,10 @@
         ctx: q("canvas").getContext("2d"),
         trace: q(".meter").getContext("2d"),
       };
+    c.readout = document.createElement("small");
+    c.readout.style.cssText =
+      "display:block;color:var(--mint);padding:0 10px;overflow-wrap:anywhere";
+    el.append(c.readout);
     inputs.push(c);
     options(
       c.model,
@@ -455,6 +543,19 @@
   function processFrame({ c, rev, key, sec }, boxes, ms) {
     if (rev !== c.rev || c.error) return;
     const pose = key === "multi" ? c.pose(boxes, sec) : null;
+    c.readout.textContent = "";
+    if (pose && $("gap").checked && head) {
+      if (pose.sparse) c.gap = null;
+      c.gap ??= gapTracks(head);
+      c.gap(pose.people, sec);
+      c.readout.textContent =
+        "TCN · " +
+        (pose.people
+          .map(
+            (b) => "#" + b.id + " " + (b.tcn == null ? "—" : b.tcn.toFixed(2)),
+          )
+          .join("   ") || "—");
+    }
     const spatial = ["fire", "ppe"].includes(key) && $("evidence").checked;
     const draw = pose ? [...pose.people, ...pose.lost] : boxes;
     if (pose) boxes = draw.filter((b) => ["fall", "lost"].includes(b.state));
@@ -494,7 +595,8 @@
       ms +
       " ms" +
       (c.rate ? " · " + c.rate.toFixed(1) + " Hz" : "");
-    c.badge.textContent = "● " + t("current") + "　" + sec.toFixed(1) + "s";
+    c.badge.textContent =
+      "● " + t("current") + " · " + c.provider + "　" + sec.toFixed(1) + "s";
     c.ctx.drawImage(frame, 0, 0);
     c.ctx.strokeStyle = hit ? "#ffc176" : "#5fffd9";
     c.ctx.lineWidth = 3;
@@ -588,12 +690,13 @@
       if (!loaded.has(key)) {
         mode = "loading";
         detail = models[key];
-        worker.postMessage({ key });
+        worker.postMessage({ key, gpu: $("gpu").checked });
         return;
       }
       mode = "live";
       detail = "";
       if (v.currentTime < c.sample) {
+        c.gap = null;
         c.pose = createPoseReview();
         c.confirm = createEvidence();
         c.step = 0;
@@ -637,6 +740,7 @@
     worker?.terminate();
     worker = null;
     loaded.clear();
+    $("gpu").disabled = false;
     $("start").disabled = false;
     inputs.forEach((c) => {
       c.v.pause();
@@ -664,6 +768,7 @@
     ai = true;
     mode = "live";
     detail = "";
+    $("gpu").disabled = true;
     $("start").disabled = true;
     worker = new Worker("dispatch-worker.js");
     worker.onerror = (e) => {
@@ -676,7 +781,10 @@
         return;
       }
       if (data.ready) loaded.add(job.key);
-      else processFrame(job, data.boxes, data.ms);
+      else {
+        job.c.provider = data.provider;
+        processFrame(job, data.boxes, data.ms);
+      }
       job = null;
       next();
     };
@@ -715,6 +823,7 @@
       else if (c.key === "off") c.badge.textContent = "OFF";
       else if (!ai) c.badge.textContent = t("ready");
       else if (!c.at || age > 3500) {
+        c.readout.textContent = "";
         c.badge.textContent = t("stale");
         c.ctx.clearRect(0, 0, 960, 540);
         c.count.textContent = "—";
@@ -724,6 +833,7 @@
     if (selected) $("focus").disabled = inputs[selected.i].rev !== selected.rev;
   }
   function language() {
+    comparison();
     document
       .querySelectorAll("[data-t]")
       .forEach((n) => (n.textContent = t(n.dataset.t)));
@@ -778,6 +888,8 @@
         )
         .join(" ") + '<a href="outputs/dispatch.json">JSON</a>';
   }
+  if (new URLSearchParams(location.search).get("compare") === "tcn")
+    $("gap").click();
   language();
   window.addEventListener("visionlanguage", language);
   cameras();

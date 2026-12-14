@@ -2,7 +2,7 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-公開動画は無音 H.264、960×540、20 FPS に変換し、特記がなければ 2 秒地点をプレビューに使います。ベルリンと炎は冒頭 8 秒です。室内の着座と演技による転倒は安全違反を意味しません。下表の著作者とライセンスを保持してください。コードと重みの条件は別で、重みは同梱しません。再現コマンドは下記にあります。物体検出は入力 640、スコア 0.35、クラス別 NMS 0.5 です。再生時は関節 5–16 で 1.5 秒以内に水平姿勢が 8 回続き、腰が画面高の 10% を超えて下がったか確認します。
+公開動画は無音 H.264、960×540、20 FPS に変換し、特記がなければ 2 秒地点をプレビューに使います。ベルリンと炎は冒頭 8 秒です。室内の着座と演技による転倒は安全違反を意味しません。下表の著作者とライセンスを保持してください。コードと重みの条件は別で、外部モデルの重みは同梱しません。再現コマンドは下記にあります。物体検出は入力 640、スコア 0.35、クラス別 NMS 0.5 です。再生時は関節 5–16 で 1.5 秒以内に水平姿勢が 8 回続き、腰が画面高の 10% を超えて下がったか確認します。
 
 | Clip | Author and original | Terms |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo and Ibrahim A. Hameed, [GMDC
 - [webnn/yolo11n](https://huggingface.co/webnn/yolo11n), model card AGPL-3.0, COCO classes 2, 3, 5 and 7.
 - [sumit96verma/fire_detection](https://huggingface.co/sumit96verma/fire_detection), model card MIT, class 0. Upstream training provenance is limited.
 - [rtmlib](https://github.com/Tau-J/rtmlib) code Apache-2.0, RTMPose-s and YOLOX-tiny weights downloaded via rtmlib. [Checkpoint hashes](../research/experiment-v02.ja.md).
-- Repository code is Apache-2.0. Model cards describe their respective artifacts. Weights are not bundled. Check upstream conditions before distribution. [Revision pins and SHA-256](../research/models.py).
+- Repository code is Apache-2.0. Model cards describe their respective artifacts. Third-party weights are not bundled. Check upstream conditions before distribution. [Revision pins and SHA-256](../research/models.py).
 
 ## Reproduction
 
@@ -81,7 +81,7 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 
 ## 13〜20 · 映像研究ワークスペース
 
-概要の画面は建設映像を縮小して検出枠を追加しました。比較画面には駅の映像を含みます。建設映像・派生物は出典表示と同一条件の共有を維持してください。COCO 評価写真と重みは配布しません。
+概要の画面は建設映像を縮小して検出枠を追加しました。比較画面には駅の映像を含みます。建設映像・派生物は出典表示と同一条件の共有を維持してください。COCO 評価写真と外部モデルの重みは配布しません。
 
 - docs/images/overview.png · © Acabashi · [Moira Close](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - docs/images/range.png · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · CC0
@@ -118,3 +118,7 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - backward.mp4 · backward.jpg · © Alam et al. · [Subject 2/Fall/13.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/13.mp4) · 0–8.9 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - seated.mp4 · seated.jpg · © Alam et al. · [Subject 4/Fall/15.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/15.mp4) · 0–4.85 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [SHA-256](scenes.json) · [docs/images/scenes.ja.png](../docs/images/scenes.ja.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Gap TCN · CC BY 4.0
+
+同梱の [gap-head.json](../gap-head.json) は被験者1の関節座標から学習した独自の時系列モデルの係数です。原映像の著作者は Alam ほかです。外部検出器の重みは別途取得します。 [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX → JSON](../research/export_gap.py)

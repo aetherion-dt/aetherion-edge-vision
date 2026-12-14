@@ -1,0 +1,756 @@
+{
+  "maxError": 0.000030517578125,
+  "valid": 2586,
+  "summary": {
+    "rule": {
+      "tp": 11,
+      "fp": 2,
+      "tn": 34,
+      "fn": 25,
+      "hold": 0
+    },
+    "gapTop3": {
+      "tp": 26,
+      "fp": 23,
+      "tn": 13,
+      "fn": 10,
+      "hold": 0
+    },
+    "gapStream": {
+      "tp": 26,
+      "fp": 23,
+      "tn": 13,
+      "fn": 10,
+      "hold": 0
+    },
+    "intersection": {
+      "tp": 9,
+      "fp": 2,
+      "tn": 34,
+      "fn": 27,
+      "hold": 0
+    }
+  },
+  "rows": [
+    {
+      "key": "2-ADL-01",
+      "valid": 57,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-02",
+      "valid": 59,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-03",
+      "valid": 60,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-04",
+      "valid": 40,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-05",
+      "valid": 54,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-06",
+      "valid": 53,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-07",
+      "valid": 65,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-08",
+      "valid": 69,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-09",
+      "valid": 55,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "2-ADL-10",
+      "valid": 38,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-11",
+      "valid": 50,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "2-ADL-12",
+      "valid": 38,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-01",
+      "valid": 19,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "2-Fall-02",
+      "valid": 23,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "2-Fall-03",
+      "valid": 23,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-04",
+      "valid": 29,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-05",
+      "valid": 13,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "2-Fall-06",
+      "valid": 21,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-07",
+      "valid": 22,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-08",
+      "valid": 31,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-09",
+      "valid": 14,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-10",
+      "valid": 16,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-11",
+      "valid": 49,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "2-Fall-12",
+      "valid": 39,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-01",
+      "valid": 44,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-02",
+      "valid": 46,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-03",
+      "valid": 50,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-04",
+      "valid": 51,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-05",
+      "valid": 26,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-06",
+      "valid": 45,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-07",
+      "valid": 17,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-08",
+      "valid": 25,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-09",
+      "valid": 38,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-10",
+      "valid": 63,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-11",
+      "valid": 61,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-ADL-12",
+      "valid": 54,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-01",
+      "valid": 14,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "3-Fall-02",
+      "valid": 31,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-03",
+      "valid": 28,
+      "decisions": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-04",
+      "valid": 13,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-05",
+      "valid": 47,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-06",
+      "valid": 24,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-07",
+      "valid": 41,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-08",
+      "valid": 9,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "3-Fall-09",
+      "valid": 24,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-10",
+      "valid": 16,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "3-Fall-11",
+      "valid": 45,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "3-Fall-12",
+      "valid": 20,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "4-ADL-01",
+      "valid": 62,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-02",
+      "valid": 53,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-03",
+      "valid": 45,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-04",
+      "valid": 65,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-05",
+      "valid": 33,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-06",
+      "valid": 25,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "4-ADL-07",
+      "valid": 13,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-08",
+      "valid": 62,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-09",
+      "valid": 61,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-10",
+      "valid": 58,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-11",
+      "valid": 54,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-ADL-12",
+      "valid": 43,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-01",
+      "valid": 13,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "4-Fall-02",
+      "valid": 9,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-03",
+      "valid": 22,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-04",
+      "valid": 19,
+      "decisions": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-05",
+      "valid": 37,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-06",
+      "valid": 20,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-07",
+      "valid": 30,
+      "decisions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "4-Fall-08",
+      "valid": 18,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-09",
+      "valid": 31,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-10",
+      "valid": 14,
+      "decisions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-11",
+      "valid": 9,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "key": "4-Fall-12",
+      "valid": 21,
+      "decisions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    }
+  ]
+}

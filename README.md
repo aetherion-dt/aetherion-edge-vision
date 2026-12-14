@@ -20,6 +20,39 @@ Open a clip and select **Run on sample**. The two fire excerpts show the same in
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#scenes) · [SHA-256](media/scenes.json)
 
+## [Compare live pose scores and GPU inference](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
+
+Enable **WebGPU** before starting and select **Fall samples at 1×** for normal playback. Each channel shows its execution provider. If WebGPU is unavailable the worker tries WASM. TCN scores use up to five observations per second per track. Missing joints, a new track or a gap over 0.55 s may interrupt scoring. The scores are uncalibrated and never trigger events.
+
+**Offline comparison** · The frozen time-aware temporal convolutional network (TCN) was trained on 16 clips of subject 1. We replayed the same 5 Hz poses for both methods on 72 previously studied GMDCSA-24 clips from subjects 2–4. The single-person rule found 11/36 falls and flagged 2/36 daily activities. The streaming TCN found 26/36 but flagged 23/36 daily activities. A clip counts once if a score reaches 0.5 after three consecutive valid samples. This evaluation uses the highest-confidence pose per frame and retains missing steps. The live desk tracks each person separately. CAUCAFall v5 is pending because the host returned HTTP 403.
+
+**Runtime** · Apple M4 Pro, Chrome 158, YOLO26n Pose, 20 matched frames after three warm-ups per provider. Median / p95 worker time was 174 / 176 ms for single-thread WASM and 16 / 18 ms for WebGPU. Some operations may use the CPU. Decode, model loading, tracking and display are excluded. The number of detections at 0.25 matched on 20/20 frames. This does not measure accuracy or end-to-end throughput.
+
+![Compare live pose scores and GPU inference](docs/images/gap-desk.png)
+
+© Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [TCN](research/gap_results.json) · [WebGPU / WASM](research/runtime-results.json) · [CAUCAFall v5](research/external-four.json)
+
+The bundled [gap-head.json](gap-head.json) contains the project’s temporal coefficients trained on derived poses from subject 1. Credit Alam et al. for the source videos. External detector weights are downloaded separately. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+<details>
+<summary>Chrome · playwright-core · Node.js · Python 3.12 · work/six/gap.onnx</summary>
+
+```sh
+# quickstart.py + Chrome
+node research/bench-runtime.cjs
+node research/test-gap.cjs
+# research/locked.py → work/six/gap.onnx
+python research/cohort.py --extend
+python research/drop_eval.py --extract
+python research/export_gap.py
+python research/gap_check.py
+node research/gap_eval.cjs
+# CAUCAFall v5 · optional
+python research/external_four.py /path/to/verified-avi-directory
+```
+
+</details>
+
 ## [Four-channel pose review](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
 
 Select **Start AI**. The four public pose clips play at 0.25× to preserve more observations. Local files and cameras run at normal speed. A gap over 0.55 s breaks pose history. Dashed boxes mark the last position after a sudden drop and loss of tracking. Review these separately from fall candidates. The paired clip combines two takes of one actor.
@@ -214,7 +247,7 @@ YOLO26n Pose, highest score ≥0.25, 5 Hz, no face points. The rule checks postu
 
 **11–12 · Local shadow test**　Three CPU ONNX exports passed numerical checks at two lengths. Two clean temporary slots on one Mac switched from frame to gap and back, then rejected corruption. No live switch. The 60 s four-input loopback run used pose only. A separate two-input run recovered ten times in ≤3.113 s. The report measures time until first review, including queueing. A new physical device, 24 h soak, seven-day field run, operator time and independent testing remain open.
 
-Review local train.json and pass its printed digest only after accepting the labels. The public report records the original approval hash. Keep weights and private samples in work/. Use the existing edge environment for the final commands, one at a time.
+Review local train.json and pass its printed digest only after accepting the labels. The public report records the original approval hash. Keep external weights and private samples in work/. Use the existing edge environment for the final commands, one at a time.
 
 ```sh
 uv venv work/six/env --python 3.12
@@ -480,7 +513,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 {"subject":"caucafall:s01","split":"train","pose":"clip-pose.json","events":[[1.3,2.8,"fall"]]}
 ```
 
-**Licensing**　Apache-2.0 covers project code. CAUCAFall v5 and GMDCSA-24 v2.0 list CC BY 4.0. Refer to [individual media and model terms](media/SOURCES.md). Weights are downloaded separately.
+**Licensing**　Apache-2.0 covers project code. CAUCAFall v5 and GMDCSA-24 v2.0 list CC BY 4.0. Refer to [individual media and model terms](media/SOURCES.md). External weights are downloaded separately.
 
 ## Documents
 

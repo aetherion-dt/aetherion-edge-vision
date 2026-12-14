@@ -2,7 +2,7 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 별도 표기가 없으면 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.
+공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 별도 표기가 없으면 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 외부 모델 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.
 
 | Clip | Author and original | Terms |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo and Ibrahim A. Hameed, [GMDC
 - [webnn/yolo11n](https://huggingface.co/webnn/yolo11n), model card AGPL-3.0, COCO classes 2, 3, 5 and 7.
 - [sumit96verma/fire_detection](https://huggingface.co/sumit96verma/fire_detection), model card MIT, class 0. Upstream training provenance is limited.
 - [rtmlib](https://github.com/Tau-J/rtmlib) code Apache-2.0, RTMPose-s and YOLOX-tiny weights downloaded via rtmlib. [Checkpoint hashes](../research/experiment-v02.ko.md).
-- Repository code is Apache-2.0. Model cards describe their respective artifacts. Weights are not bundled. Check upstream conditions before distribution. [Revision pins and SHA-256](../research/models.py).
+- Repository code is Apache-2.0. Model cards describe their respective artifacts. Third-party weights are not bundled. Check upstream conditions before distribution. [Revision pins and SHA-256](../research/models.py).
 
 ## Reproduction
 
@@ -81,7 +81,7 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 
 ## 13~20 · 영상 연구 워크스페이스
 
-개요 캡처는 건설 영상 프레임을 축소하고 검출을 표시했습니다. 비교 캡처에는 역 통로 영상이 포함됩니다. 공사장 영상과 파생물을 공유할 때 출처와 동일조건변경허락을 유지하세요. COCO 평가 사진과 모델 가중치는 배포하지 않습니다.
+개요 캡처는 건설 영상 프레임을 축소하고 검출을 표시했습니다. 비교 캡처에는 역 통로 영상이 포함됩니다. 공사장 영상과 파생물을 공유할 때 출처와 동일조건변경허락을 유지하세요. COCO 평가 사진과 외부 모델 가중치는 배포하지 않습니다.
 
 - docs/images/overview.png · © Acabashi · [Moira Close](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - docs/images/range.png · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · CC0
@@ -118,3 +118,7 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - backward.mp4 · backward.jpg · © Alam et al. · [Subject 2/Fall/13.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/13.mp4) · 0–8.9 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - seated.mp4 · seated.jpg · © Alam et al. · [Subject 4/Fall/15.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/15.mp4) · 0–4.85 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [SHA-256](scenes.json) · [docs/images/scenes.ko.png](../docs/images/scenes.ko.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Gap TCN · CC BY 4.0
+
+저장소에 포함한 [gap-head.json](../gap-head.json)은 대상자 1의 관절 좌표로 학습한 자체 시계열 모델 계수입니다. 원본 영상은 Alam 외 연구진이 제작했습니다. 외부 검출기 가중치는 별도로 내려받습니다. [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX → JSON](../research/export_gap.py)

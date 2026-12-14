@@ -2,21 +2,37 @@
 importScripts("onnx-common.js", "track.js", "scene-policy.js");
 const cdn = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 const nets = new Map();
-async function session(key) {
+const providers = new Map();
+async function session(key, gpu = false) {
   if (key === "person") key = "vehicle";
   if (!nets.has(key)) {
     if (!self.ort) {
-      importScripts(cdn + "ort.min.js");
+      if (gpu && self.navigator.gpu) {
+        try {
+          importScripts(cdn + "ort.webgpu.min.js");
+        } catch {}
+      }
+      if (!self.ort) importScripts(cdn + "ort.min.js");
       ort.env.wasm.numThreads = 1;
       ort.env.wasm.wasmPaths = cdn;
     }
     const bytes = await modelBytes(key);
-    nets.set(
-      key,
-      await ort.InferenceSession.create(bytes, {
-        executionProviders: ["wasm"],
-      }),
-    );
+    const create = (ep) =>
+      ort.InferenceSession.create(bytes, { executionProviders: [ep] });
+    if (gpu && self.navigator.gpu) {
+      try {
+        if (await self.navigator.gpu.requestAdapter()) {
+          nets.set(key, await create("webgpu"));
+          providers.set(key, "WebGPU");
+        }
+      } catch (e) {
+        console.warn("WebGPU unavailable", e.message);
+      }
+    }
+    if (!nets.has(key)) {
+      nets.set(key, await create("wasm"));
+      providers.set(key, "WASM");
+    }
   }
   return nets.get(key);
 }
@@ -91,16 +107,32 @@ async function infer(net, key, frame, step) {
   }
   return kept;
 }
-onmessage = async ({ data: { key, frame, step } }) => {
+onmessage = async ({ data: { key, frame, step, gpu } }) => {
   try {
-    const net = await session(key);
+    const id = key === "person" ? "vehicle" : key;
+    let net = await session(key, gpu);
     if (!frame) {
       postMessage({ ready: true });
       return;
     }
     const start = performance.now();
-    const boxes = await infer(net, key, frame, step);
-    postMessage({ boxes, ms: Math.round(performance.now() - start) });
+    let boxes;
+    try {
+      boxes = await infer(net, key, frame, step);
+    } catch (e) {
+      if (providers.get(id) !== "WebGPU") throw e;
+      try {
+        await net.release();
+      } catch {}
+      nets.delete(id);
+      net = await session(key, false);
+      boxes = await infer(net, key, frame, step);
+    }
+    postMessage({
+      boxes,
+      provider: providers.get(id),
+      ms: Math.round(performance.now() - start),
+    });
   } catch (e) {
     postMessage({ error: String(e.message).slice(0, 130) });
   } finally {

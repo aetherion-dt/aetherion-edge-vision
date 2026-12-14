@@ -19,6 +19,9 @@ def build():
     for extra in [
         "quickstart.py",
         "public-files.json",
+        "research/external-four.json",
+        "research/gap_results.json",
+        "research/runtime-results.json",
         "research/scene_truth.json",
         "research/scene_results.json",
         "LICENSE",

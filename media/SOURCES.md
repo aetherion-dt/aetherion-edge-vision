@@ -29,7 +29,7 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo and Ibrahim A. Hameed, [GMDC
 - [webnn/yolo11n](https://huggingface.co/webnn/yolo11n), model card AGPL-3.0, COCO classes 2, 3, 5 and 7.
 - [sumit96verma/fire_detection](https://huggingface.co/sumit96verma/fire_detection), model card MIT, class 0. Upstream training provenance is limited.
 - [rtmlib](https://github.com/Tau-J/rtmlib) code Apache-2.0, RTMPose-s and YOLOX-tiny weights downloaded via rtmlib. [Checkpoint hashes](../research/experiment-v02.md).
-- Repository code is Apache-2.0. Model cards describe their respective artifacts. Weights are not bundled. Check upstream conditions before distribution. [Revision pins and SHA-256](../research/models.py).
+- Repository code is Apache-2.0. Model cards describe their respective artifacts. Third-party weights are not bundled. Check upstream conditions before distribution. [Revision pins and SHA-256](../research/models.py).
 
 ## Reproduction
 
@@ -80,7 +80,7 @@ We excerpted, resized and muted the sources. The works adaptation, previews and 
 
 ## 13–20 · Research workspace
 
-The overview screenshot contains a resized video frame with detection overlays. The range screenshot shows station footage. Retain attribution and share-alike terms for the construction footage and its adaptations. COCO evaluation photographs and model weights are not distributed.
+The overview screenshot contains a resized video frame with detection overlays. The range screenshot shows station footage. Retain attribution and share-alike terms for the construction footage and its adaptations. COCO evaluation photographs and external model weights are not distributed.
 
 - docs/images/overview.png · © Acabashi · [Moira Close](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - docs/images/range.png · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · CC0
@@ -117,3 +117,7 @@ Each excerpt was muted, resized to fit 960×540 and converted to 20 fps. Thumbna
 - backward.mp4 · backward.jpg · © Alam et al. · [Subject 2/Fall/13.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/13.mp4) · 0–8.9 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - seated.mp4 · seated.jpg · © Alam et al. · [Subject 4/Fall/15.mp4](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/15.mp4) · 0–4.85 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [SHA-256](scenes.json) · [docs/images/scenes.png](../docs/images/scenes.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Gap TCN · CC BY 4.0
+
+The bundled [gap-head.json](../gap-head.json) contains the project’s temporal coefficients trained on derived poses from subject 1. Credit Alam et al. for the source videos. External detector weights are downloaded separately. [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX → JSON](../research/export_gap.py)

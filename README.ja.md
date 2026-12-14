@@ -20,6 +20,39 @@
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#scenes) · [SHA-256](media/scenes.json)
 
+## [姿勢スコアとGPU推論をリアルタイムで比較](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
+
+開始前に **WebGPU を優先して使用** と **転倒サンプルを等速再生** を選択します。各画面に実行方式が表示されます。WebGPU が利用できない場合は WASM で再試行します。時間間隔を考慮する畳み込みネットワーク（TCN）が、人物ごとに毎秒最大5回姿勢を解析します。関節が隠れた場合や追跡対象が変わった場合、解析間隔が0.55秒を超えた場合は表示を中断することがあります。スコアは事故の発生確率ではなく、通知には使いません。
+
+**事前評価** · 被験者1の16本で学習したモデルを固定し、以前の実験でも使った GMDCSA-24 の被験者2〜4の72本で、同じ姿勢データを毎秒5枚ずつ比較しました。1人用のルールは転倒36件中11件を検出し、日常動作36件中2件を誤検出しました。逐次処理のTCNは転倒26件を検出しましたが、日常動作も23件誤検出しました。姿勢を3回連続で取得した後、スコアが一度でも0.5以上になった動画を1件と数えました。事前評価では各フレームで信頼度が最も高い1人を選び、欠測した時点も記録します。監視画面では人物ごとに追跡します。CAUCAFall v5 は配布元が HTTP 403 を返したため未評価です。
+
+**処理時間** · Apple M4 Pro、Chrome 158、YOLO26n Pose を使用しました。各方式で3回の予備実行後、同じ20枚を比較しました。ワーカーの処理時間の中央値と95パーセンタイルは、単一スレッドの WASM で174msと176ms、WebGPU で16msと18msでした。一部の演算はCPUで実行される場合があります。動画のデコード、モデル読み込み、追跡、描画は含みません。しきい値0.25で20枚すべての検出数が一致しました。精度やシステム全体の処理速度を示す値ではありません。
+
+![姿勢スコアとGPU推論をリアルタイムで比較](docs/images/gap-desk.png)
+
+© Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [TCN](research/gap_results.json) · [WebGPU / WASM](research/runtime-results.json) · [CAUCAFall v5](research/external-four.json)
+
+同梱の [gap-head.json](gap-head.json) は被験者1の関節座標から学習した独自の時系列モデルの係数です。原映像の著作者は Alam ほかです。外部検出器の外部モデルの重みは別途取得します。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+<details>
+<summary>Chrome · playwright-core · Node.js · Python 3.12 · work/six/gap.onnx</summary>
+
+```sh
+# quickstart.py + Chrome
+node research/bench-runtime.cjs
+node research/test-gap.cjs
+# research/locked.py → work/six/gap.onnx
+python research/cohort.py --extend
+python research/drop_eval.py --extract
+python research/export_gap.py
+python research/gap_check.py
+node research/gap_eval.cjs
+# CAUCAFall v5 · optional
+python research/external_four.py /path/to/verified-avi-directory
+```
+
+</details>
+
 ## [4画面で転倒候補を確認](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
 
 **AI 開始**を押します。転倒のサンプル4本は姿勢の変化を追いやすくするため0.25倍速で再生します。手元の動画とカメラは通常速度です。解析間隔が0.55秒を超えると姿勢の履歴をリセットします。破線は急な姿勢変化の後に追跡が途切れた直前の位置です。転倒候補とは別に確認してください。合成映像では同じ人物の異なる動作を左右に並べています。
@@ -480,7 +513,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 {"subject":"caucafall:s01","split":"train","pose":"clip-pose.json","events":[[1.3,2.8,"fall"]]}
 ```
 
-**ライセンス**　コードは Apache-2.0、CAUCAFall v5 と GMDCSA-24 v2.0 は CC BY 4.0 です。[映像とモデル別の条件](media/SOURCES.ja.md) を確認してください。重みは別途取得します。
+**ライセンス**　コードは Apache-2.0、CAUCAFall v5 と GMDCSA-24 v2.0 は CC BY 4.0 です。[映像とモデル別の条件](media/SOURCES.ja.md) を確認してください。外部モデルの重みは別途取得します。
 
 ## 資料
 

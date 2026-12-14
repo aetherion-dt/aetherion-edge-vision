@@ -1,0 +1,18 @@
+{
+  "FallBackwardsS1.avi": {
+    "url": "https://data.mendeley.com/public-files/datasets/7w7fccy7ky/files/b2eb220b-2b54-4325-a318-ae213b005abc/file_downloaded",
+    "sha256": "c314121952a73a157bfb06b8434a653dcdcb0e98eb97d77492419e64965246a9"
+  },
+  "KneelS1.avi": {
+    "url": "https://data.mendeley.com/public-files/datasets/7w7fccy7ky/files/ccef399a-8f9b-4ea3-a9a8-3d7ac5ca7544/file_downloaded",
+    "sha256": "010f7f6f03908b72e62ef03fe8c96cbf0a7f4fa1f740f5b3c911f66df8edbbbb"
+  },
+  "PickupobjectS1.avi": {
+    "url": "https://data.mendeley.com/public-files/datasets/7w7fccy7ky/files/d556806f-410a-42e0-af34-e11bccb3cbd6/file_downloaded",
+    "sha256": "507951c796e33524a48d90c05bf340c3d07539b4884a75747ed8470a38d7784f"
+  },
+  "SitDownS1.avi": {
+    "url": "https://data.mendeley.com/public-files/datasets/7w7fccy7ky/files/6bd20e2c-337e-498c-8579-8b97d0b98319/file_downloaded",
+    "sha256": "d76e3235b539f61e7e5774d1bfd4324186281bac6d4b894c722869ab3b40b574"
+  }
+}

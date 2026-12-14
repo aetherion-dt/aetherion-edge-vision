@@ -251,6 +251,37 @@
           <span data-t="evidence"></span
         ></label>
       </div>
+      <div class="flex" style="flex-wrap: wrap; margin: 10px 0">
+        <label
+          ><input type="checkbox" style="width: auto" id="gpu" /> WebGPU ·
+          <span data-t="gpu"></span
+        ></label>
+        <label
+          ><input type="checkbox" style="width: auto" id="gap" />
+          <span data-t="gap"></span
+        ></label>
+        <label
+          ><input type="checkbox" style="width: auto" id="normal" />
+          <span data-t="normal"></span
+        ></label>
+      </div>
+      <div id="compareGap" class="card2 pad" hidden>
+        <strong data-t="report"></strong>
+        <p data-t="gapNote"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-t="method"></th>
+                <th data-t="detected"></th>
+                <th data-t="falseAlarm"></th>
+                <th data-t="precision"></th>
+              </tr>
+            </thead>
+            <tbody id="gapRows"></tbody>
+          </table>
+        </div>
+      </div>
       <small data-t="guide"></small>
       <div class="board">
         <div>
@@ -308,6 +339,7 @@
     <script src="navigation.js"></script>
     <script src="track.js"></script>
     <script src="scene-policy.js"></script>
+    <script src="gap.js"></script>
     <script src="dispatch.js"></script>
   </body>
 </html>

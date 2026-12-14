@@ -1,0 +1,30 @@
+{
+  "rule": {
+    "tp": 11,
+    "fp": 2,
+    "tn": 34,
+    "fn": 25,
+    "hold": 0
+  },
+  "gapTop3": {
+    "tp": 26,
+    "fp": 23,
+    "tn": 13,
+    "fn": 10,
+    "hold": 0
+  },
+  "gapStream": {
+    "tp": 26,
+    "fp": 23,
+    "tn": 13,
+    "fn": 10,
+    "hold": 0
+  },
+  "intersection": {
+    "tp": 9,
+    "fp": 2,
+    "tn": 34,
+    "fn": 27,
+    "hold": 0
+  }
+}
