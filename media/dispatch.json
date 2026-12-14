@@ -1,0 +1,42 @@
+{
+  "deck": {
+    "by": "Acabashi",
+    "source": "https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "start": 1,
+    "seconds": 9,
+    "originalSHA256": "363c0dc47800d27a894a26bbbf570729d5e7c4a190f33fdd092a37aa546c6b46",
+    "sha256": "9c685afd0c28f4588da576f28be3972bb92479b4b8518ba6efd1fab63ddc9af7"
+  },
+  "rig": {
+    "by": "Acabashi",
+    "source": "https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "start": 270,
+    "seconds": 9,
+    "originalSHA256": "2d152eef0a4e541695fbbc7c4784e177d824b6ccc020ea2c91c806bfaf71c5f8",
+    "sha256": "61e6c29c9a5ddd78ce617e0d54b4aa8b95cbbb9579b6d91c991e3b2cd07c6184"
+  },
+  "puri": {
+    "by": "Government of Odisha",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_Wheeler_Parking_at_Puri_for_Suna_Besha_in_2023.webm",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "start": 4,
+    "seconds": 9,
+    "originalSHA256": "9d1296e5baa4c7102f1be715f309b7eb027463412abce1c087794b00c7fe8685",
+    "sha256": "33f48324ce4ff3df88c0c7dedc31178b213bc3e5adf4b8f352b99ed26c7a4ab9"
+  },
+  "gate": {
+    "by": "Sounds of Changes",
+    "source": "https://commons.wikimedia.org/wiki/File:Parking_space_in_Ljubljana.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 2,
+    "seconds": 9,
+    "originalSHA256": "4a3c319e4e39c447ab656f563d7ed01e5343512540279e8ae0ef46b499990bef",
+    "sha256": "47e110cdd0b52b2f6a4671536c95079042db4fd03449aae67aef96832bf9c748"
+  }
+}

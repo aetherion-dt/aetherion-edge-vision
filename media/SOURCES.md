@@ -94,3 +94,13 @@ The overview screenshot contains a resized video frame with detection overlays. 
 - [RF-DETR Nano ONNX](https://huggingface.co/onnx-community/rfdetr_nano-ONNX/tree/eae21cee0687a91bcf9fa071605c48d7705d2d91) · Apache-2.0 · [SHA-256](../browser-models.json)
 - [TrackEval](https://github.com/JonathonLuiten/TrackEval) · HOTA / IDF1 · [synthetic 3D](../research/world.cjs)
 - [M2M100 418M](https://huggingface.co/facebook/m2m100_418M) · local translation drafts / 로컬 번역 초안 / ローカル翻訳草案
+
+## Dispatch
+
+Muted excerpts, scaled to 960×540 at 20 fps with preview stills and a dashboard screenshot. Each excerpt and its still retain their source license. The composite screenshot is offered under CC BY-SA 4.0.
+
+- deck.mp4 · deck.jpg · © Acabashi · [Building construction Moira Close Broadwater Farm Haringey 2025 13.webm](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · 1–10 s · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- rig.mp4 · rig.jpg · © Acabashi · [Building construction Moira Close Broadwater Farm Haringey 2025 21.webm](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · 270–279 s · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- puri.mp4 · puri.jpg · © Government of Odisha · [Two Wheeler Parking at Puri for Suna Besha in 2023.webm](https://commons.wikimedia.org/wiki/File:Two_Wheeler_Parking_at_Puri_for_Suna_Besha_in_2023.webm) · 4–13 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- gate.mp4 · gate.jpg · © Sounds of Changes · [Parking space in Ljubljana.webm](https://commons.wikimedia.org/wiki/File:Parking_space_in_Ljubljana.webm) · 2–11 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [docs/images/dispatch.png](../docs/images/dispatch.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SHA-256](dispatch.json)

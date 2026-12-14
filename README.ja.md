@@ -6,11 +6,34 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [リアルタイム統合監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
+
+**AI 開始**で公開映像4本を解析します。各画面の入力メニューからローカル動画またはカメラを選択してください。使用権限のあるカメラにのみアクセスを許可し、許可後は異なる機器名を選択します。HTTPSまたはlocalhostでブラウザが認識する機器を利用します。ネットワーク配信にはローカルのエッジサービスを使用してください。
+
+![リアルタイム統合監視](docs/images/dispatch.png)
+
+© Acabashi · Government of Odisha · Sounds of Changes · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#dispatch)
+
+1つのワーカーが各チャンネルを順次解析します。人物・車両・ヘルメット未着用・炎から選びます。原映像では連続再生、解析画面では解析時のフレームに枠を描画し、処理時間と直近の解析頻度を表示します。モデルは別途取得します。低速時は短い事象を見逃す可能性があります。
+
+2回連続で条件を満たすと候補を作成し、2回連続で下回ると再検出します。ループごとにリセットします。炎と未着用の基準は1件です。イベントを選択して画像を確認し、確認済みにできます。タブのメモリに最大40枚を保持します。終了して消去を押すとカメラを停止し、一覧を消去します。映像送信や永続識別は行いません。撮影と解析が許可された環境で研究用に限り使用してください。
+
+建設映像は同じ現場の別シーンです。駐車場は夜間の二輪車駐車場と車両ゲートの対照映像です。表は5 Hzの45フレーム中、スコア0.35以上で2件以上検出したフレーム数です。実人数と実距離は未測定です。従来の検索実験は16本を維持します。
+
+| 9 s × 5 Hz | YOLO11n · Person | RF-DETR Nano + ROI · Person | YOLO11n · Vehicle |
+|---|---:|---:|---:|
+| [Deck](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=deck) | 0 | 45 | 0 |
+| [Rig](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=rig) | 44 | 45 | 0 |
+| [Puri](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=puri) | 0 | 12 | 0 |
+| [Gate](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=gate) | 0 | 2 | 43 |
+
+[SHA-256](media/dispatch.json) · [JSON](outputs/dispatch.json) · [Python](research/dispatch.py) · `python3 research/dispatch.py`
+
 ## [21–30 · 動作と検出の実験](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ja.md)
 
-公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。一部の補足文は機械翻訳の草案です。メタデータ検索から原本160本に移動できます。内蔵サンプル16本のうち1本は合成です。
+公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。一部の補足文は機械翻訳の草案です。メタデータ検索から原本160本に移動できます。内蔵サンプル20本のうち1本は合成です。
 
 ![動作と検出の実験](docs/images/experiments.png)
 

@@ -1,6 +1,7 @@
 """Rank public thumbnails, not individuals. No image embeddings are published."""
 
 from pathlib import Path
+from retrieval_set import CLIPS
 import json, subprocess, os
 
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -26,7 +27,7 @@ def run():
     torch.set_num_threads(4)
     model = AutoModel.from_pretrained(folder, local_files_only=True).eval()
     processor = AutoProcessor.from_pretrained(folder, local_files_only=True)
-    paths = sorted(Path("media").glob("*.jpg"))
+    paths = sorted(Path("media", key + ".jpg") for key in CLIPS)
     images = [Image.open(f).convert("RGB") for f in paths]
     batch = processor(
         text=[q for q, _ in queries],

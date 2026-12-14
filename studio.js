@@ -2,7 +2,18 @@
   const $ = (k) => document.getElementById(k),
     main = $("studio"),
     args = new URLSearchParams(location.search);
+  const outdoor = ["deck", "rig", "puri", "gate"];
   const library = [
+    ["deck", "건설 현장 원경", "다중 인원", "Acabashi · CC BY-SA 4.0"],
+    ["rig", "나뭇잎 가림 현장", "다중 인원", "Acabashi · CC BY-SA 4.0"],
+    [
+      "puri",
+      "야간 이륜차 주차장",
+      "다중 인원",
+      "Government of Odisha · CC BY 4.0",
+    ],
+    ["gate", "주차 차단기", "차량", "Sounds of Changes · CC BY 3.0"],
+
     ["works", "건설 현장", "다중 인원", "Acabashi · CC BY-SA 4.0"],
     ["hall", "역사 통로", "다중 인원", "Slleong · CC0"],
     ["crowd", "시부야 군중", "다중 인원", "Basile Morin · CC BY-SA 4.0"],
@@ -37,7 +48,7 @@
     main.innerHTML =
       intro(
         "공개 영상 라이브러리",
-        "16개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
+        "20개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
         action("lab.html#search", "유사 장면 검색 ↗", true),
       ) +
       '<div class="buttons"><input id="q" type="search" placeholder="제목 · 저작자 · 라이선스" aria-label="영상 검색"><select id="group" aria-label="영상 유형">' +
@@ -56,11 +67,17 @@
         list
           .map(([k, name, group, credit]) => {
             const sample = samples.find((a) => a.file === k);
-            const link = sample
-              ? "replay.html#" + sample.id
-              : (k === "paired" ? "field" : "range") + ".html?clip=" + k;
-            const model = sample?.mode || (k === "paired" ? "multi" : "dfine");
-            return `<div class="card2"><a href="${link}"><img loading="lazy" src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div class="flex details"><a href="${link}">리플레이</a><a href="browser.html?model=${model}&clip=${k}">브라우저 AI ↗</a></div></div></div>`;
+            const link = outdoor.includes(k)
+              ? "dispatch.html?clip=" + k
+              : sample
+                ? "replay.html#" + sample.id
+                : (k === "paired" ? "field" : "range") + ".html?clip=" + k;
+            const model = outdoor.includes(k)
+              ? k === "gate"
+                ? "vehicle"
+                : "rf"
+              : sample?.mode || (k === "paired" ? "multi" : "dfine");
+            return `<div class="card2"><a href="${link}"><img loading="lazy" src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div class="flex details"><a href="${link}">${outdoor.includes(k) ? "실시간 통합 관제" : "리플레이"}</a><a href="browser.html?model=${model}&clip=${k}">브라우저 AI ↗</a></div></div></div>`;
           })
           .join("") || "<p>조건에 맞는 영상이 없습니다.</p>";
     }
@@ -242,7 +259,8 @@
       ? intro(
           "영상 분석 개요",
           "공개 영상으로 감지 결과를 확인하고 내 장치에서 직접 실행하세요.",
-          action("catalog.html", "영상 16개") +
+          action("dispatch.html", "실시간 통합 관제") +
+            action("catalog.html", "영상 20개") +
             action(
               "browser.html?model=dfine&clip=works",
               "▶ 브라우저 AI",

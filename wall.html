@@ -234,7 +234,7 @@
     </nav>
   </header>
   <div class="row">
-    <h1>멀티채널 관제</h1>
+    <h1>멀티채널 관제</h1><a id="dispatchLink" hidden href="dispatch.html">실시간 통합 관제 ↗</a>
     <div class="row">
       <button id="all" class="active">▦ 전체</button
       ><button id="focus">선택 채널 확대</button
@@ -610,6 +610,7 @@
         setTimeout(poll, 400);
       }
     }
+    if (!local) $("dispatchLink").hidden = false;
     if (local) {
       $("controls").hidden = $("credits").hidden = true;
       $("home").textContent = "기본 화면";

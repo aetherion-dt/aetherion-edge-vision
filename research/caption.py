@@ -1,6 +1,7 @@
 """Optional local VLM on fixed public previews. Never calls a remote inference service."""
 
 from pathlib import Path
+from retrieval_set import CLIPS
 import json, subprocess, time, os
 
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -56,7 +57,7 @@ def run():
         add_generation_prompt=True,
     )
     data = {}
-    for path in sorted(Path("media").glob("*.jpg")):
+    for path in sorted(Path("media", key + ".jpg") for key in CLIPS):
         start = time.perf_counter()
         inputs = proc(
             text=prompt,

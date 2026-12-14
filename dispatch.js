@@ -1,0 +1,626 @@
+(async () => {
+  const $ = (s) => document.getElementById(s);
+  const labels = {
+    raw: ["Live video", "원본 영상", "原映像"],
+    title: ["Live camera desk", "실시간 통합 관제", "リアルタイム統合監視"],
+    wall: ["Replay wall", "사전 분석 관제", "事前解析画面"],
+    start: ["▶ Start AI", "▶ AI 시작", "▶ AI 開始"],
+    stop: ["Stop & erase", "종료 및 삭제", "終了して消去"],
+    notice: [
+      "Boxes are shown on the last analyzed frame. Two consecutive hits trigger an event. Camera access starts only on selection. Frames stay in this tab. Up to 40 snapshots are kept in memory until cleared. Model files download on demand. Research only.",
+      "상자는 최근 분석 프레임에 표시합니다. 연속 두 번 기준을 충족하면 이벤트를 생성합니다. 카메라는 선택 시에만 연결합니다. 영상은 탭 안에서 처리하며 캡처 최대 40건을 지우기 전까지 메모리에 보관합니다. 모델은 필요할 때 내려받습니다. 연구용입니다.",
+      "枠は直近の解析フレームに表示します。2回連続で条件を満たすとイベントを作成します。カメラは選択時のみ接続。映像はタブ内で処理し、最大40枚を消去までメモリに保持します。モデルは必要時に取得。研究用です。",
+    ],
+    events: ["Events", "이벤트 분석", "イベント分析"],
+    clear: ["Clear", "비우기", "消去"],
+    people: ["People", "사람", "人物"],
+    vehicles: ["Vehicles", "차량", "車両"],
+    pending: ["Pending", "미검토", "未確認"],
+    focus: ["Enlarge channel", "채널 확대", "チャンネル拡大"],
+    close: ["Close", "닫기", "閉じる"],
+    all: ["All channels", "전체 채널", "全チャンネル"],
+    baseline: [
+      "Field samples · offline results",
+      "원거리 샘플 · 사전 측정 결과",
+      "遠距離サンプル・事前測定結果",
+    ],
+    pilot: [
+      "5 Hz · 45 frames per clip. Cells show frames with at least two detections. No reference counts or distance measurements. Browser results can differ.",
+      "영상당 5 Hz로 추출한 45프레임 중 2개 이상 검출된 프레임 수입니다. 정답 인원과 물리적 거리는 미측정이며 브라우저 결과와 다를 수 있습니다.",
+      "各映像5 Hzの45フレーム中、2件以上検出したフレーム数です。実人数と物理距離は未測定で、ブラウザ結果と異なる場合があります。",
+    ],
+    deck: ["Construction · wide", "건설 현장 · 원경", "建設現場・遠景"],
+    rig: [
+      "Construction · foliage",
+      "건설 현장 · 나뭇잎 가림",
+      "建設現場・樹木の遮蔽",
+    ],
+    puri: [
+      "Two-wheeler parking · night",
+      "이륜차 주차장 · 야간",
+      "二輪車駐車場・夜間",
+    ],
+    gate: [
+      "Parking gate · control",
+      "주차 차단기 · 대조군",
+      "駐車ゲート・対照",
+    ],
+    file: ["Local file", "내 영상", "動画ファイル"],
+    cam: ["Connect camera", "카메라 연결", "カメラ接続"],
+    off: ["Disconnect", "연결 해제", "切断"],
+    ready: ["Preview · AI off", "미리보기 · 추론 꺼짐", "プレビュー・推論停止"],
+    loading: [
+      "Loading and verifying models",
+      "모델 다운로드 및 검증 중",
+      "モデル取得・検証中",
+    ],
+    live: [
+      "Browser inference · rotating feeds",
+      "브라우저 실제 추론 · 채널 순환",
+      "ブラウザ推論・順次処理",
+    ],
+    error: ["Input unavailable", "입력 연결 실패", "入力接続失敗"],
+    failed: [
+      "Model error · retry",
+      "모델 오류 · 재시도",
+      "モデルエラー・再試行",
+    ],
+    empty: ["No matching events", "해당 이벤트 없음", "該当イベントなし"],
+    done: ["Reviewed", "검토 완료", "確認済み"],
+    mark: ["Mark reviewed", "검토 완료 처리", "確認済みにする"],
+    undo: ["Reopen", "다시 열기", "再確認"],
+    stale: ["Waiting for frames", "프레임 대기", "フレーム待ち"],
+    ppe: ["No helmet", "안전모 미착용", "未着用"],
+    fire: ["Flame", "불꽃", "炎"],
+    none: ["Select a source", "입력을 선택하세요", "入力を選択してください"],
+    reset: ["Grid", "전체 보기", "一覧"],
+    current: ["Inference", "실제 추론", "推論中"],
+    retry: ["Refresh cameras", "카메라 목록 갱신", "カメラ更新"],
+  };
+  const t = (k) =>
+    labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
+    k;
+  const [meta, pilot] = await Promise.all(
+    ["media/dispatch.json", "outputs/dispatch.json"].map(async (u) =>
+      (await fetch(u)).json(),
+    ),
+  );
+  const clips = Object.keys(meta),
+    inputs = [],
+    events = [],
+    models = {
+      rf: "RF-DETR + ROI",
+      person: "YOLO11n · Person",
+      vehicle: "YOLO11n · Vehicle",
+      ppe: "PPE · YOLO11n",
+      fire: "Fire",
+    };
+  let worker = null,
+    job = null,
+    cursor = 0,
+    mode = "ready",
+    detail = "",
+    devices = [],
+    selected = null,
+    zoom = null,
+    ai = false;
+  const ch = (i) => "CH 0" + (i + 1);
+  function options(el, items, value) {
+    el.replaceChildren(...items.map(([k, v]) => new Option(v, k)));
+    el.value = value;
+  }
+  function sources(c) {
+    const list = clips.map((k) => [k, t(k)]);
+    list.push(
+      ["file", t("file")],
+      ["cam", t("cam")],
+      ...devices.map((v, i) => [
+        v.deviceId,
+        "CAM " + (i + 1) + " · " + (v.label || "USB"),
+      ]),
+      ["off", t("off")],
+    );
+    if (!list.some(([k]) => k === c.key)) list.push([c.key, t("cam")]);
+    options(c.source, list, c.key);
+  }
+  async function cameras() {
+    try {
+      devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+        (d) => d.kind === "videoinput" && d.deviceId,
+      );
+      inputs.forEach(sources);
+    } catch {}
+  }
+  function reset(c) {
+    c.rev++;
+    c.hit = 0;
+    c.miss = 0;
+    c.latched = false;
+    c.history = [];
+    c.at = 0;
+    c.rate = 0;
+    c.sample = -1;
+    c.count.textContent = "—";
+    c.badge.textContent = "—";
+    c.ctx.clearRect(0, 0, 960, 540);
+    c.trace.clearRect(0, 0, 400, 25);
+  }
+  function disconnect(c) {
+    c.inputId++;
+    reset(c);
+    c.v.pause();
+    c.v.srcObject?.getTracks().forEach((tr) => tr.stop());
+    c.v.srcObject = null;
+    c.v.removeAttribute("src");
+    c.v.removeAttribute("poster");
+    c.v.load();
+    if (c.url) URL.revokeObjectURL(c.url);
+    c.url = null;
+    c.key = "off";
+    c.error = false;
+  }
+  async function attach(c, key, file) {
+    disconnect(c);
+    c.key = key;
+    sources(c);
+    const rev = c.inputId;
+    if (key === "off") return;
+    try {
+      if (clips.includes(key)) {
+        c.v.poster = "media/" + key + ".jpg";
+        c.v.src = "media/" + key + ".mp4";
+      } else if (key === "file") {
+        c.url = URL.createObjectURL(file);
+        c.v.src = c.url;
+      } else {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: key === "cam" ? true : { deviceId: { exact: key } },
+        });
+        if (rev !== c.inputId) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          return;
+        }
+        c.v.srcObject = stream;
+        const track = stream.getVideoTracks()[0];
+        track.onended = () => {
+          if (c.v.srcObject === stream) {
+            disconnect(c);
+            sources(c);
+            c.error = true;
+          }
+        };
+        cameras();
+      }
+      if (ai || !clips.includes(key)) await c.v.play();
+    } catch {
+      if (rev === c.inputId) {
+        disconnect(c);
+        sources(c);
+        c.error = true;
+      }
+    }
+  }
+  function enlarge(i) {
+    zoom = i;
+    inputs.forEach((c) => {
+      c.el.hidden = i !== null && c.i !== i;
+      c.expand.textContent = i === null ? "⛶" : t("reset");
+    });
+    $("screens").classList.toggle("single", i !== null);
+  }
+  const requested = new URLSearchParams(location.search).get("clip");
+  const order = clips.includes(requested)
+    ? [requested, ...clips.filter((k) => k !== requested)]
+    : clips;
+  order.forEach((key, i) => {
+    const el = document.createElement("article");
+    el.className = "card2";
+    el.innerHTML =
+      '<div class="bar"><strong class="mono">' +
+      ch(i) +
+      '</strong><select class="src" aria-label="' +
+      ch(i) +
+      ' source"></select><button class="file" aria-label="File">＋</button><input type="file" accept="video/*" hidden><button class="expand" aria-label="Zoom">⛶</button></div><div class="view"><video playsinline muted loop preload="metadata"></video><canvas width="960" height="540"></canvas><small class="badgeLive"></small></div><canvas class="meter" width="400" height="25"></canvas><footer><select class="model" aria-label="' +
+      ch(i) +
+      ' model"></select><output>—</output></footer>';
+    $("screens").append(el);
+    const q = (s) => el.querySelector(s),
+      c = {
+        el,
+        i,
+        key: "off",
+        rev: 0,
+        inputId: 0,
+        v: q("video"),
+        source: q(".src"),
+        model: q(".model"),
+        expand: q(".expand"),
+        badge: q("small"),
+        count: q("output"),
+        ctx: q("canvas").getContext("2d"),
+        trace: q(".meter").getContext("2d"),
+      };
+    inputs.push(c);
+    options(
+      c.model,
+      Object.entries(models),
+      key === "gate" ? "vehicle" : key === "rig" ? "person" : "rf",
+    );
+    c.expand.onclick = () => enlarge(zoom === null ? i : null);
+    c.model.onchange = () => reset(c);
+    c.v.onerror = () => {
+      if (c.v.error && c.key !== "off") {
+        reset(c);
+        c.error = true;
+      }
+    };
+    const pick = () => q("input").click();
+    q(".file").onclick = pick;
+    q("input").onchange = (e) => {
+      const f = e.target.files[0];
+      if (f) attach(c, "file", f);
+      e.target.value = "";
+    };
+    c.source.onchange = () => {
+      const k = c.source.value;
+      if (k === "file") {
+        c.source.value = c.key;
+        pick();
+      } else attach(c, k);
+    };
+    attach(c, key);
+  });
+  function review() {
+    const visible = events.filter(
+      (e) =>
+        (!$("filter").value || String(e.i) === $("filter").value) &&
+        (!$("openOnly").checked || !e.done),
+    );
+    $("stats").textContent =
+      visible.length +
+      " / " +
+      events.length +
+      "　·　" +
+      t("pending") +
+      " " +
+      events.filter((e) => !e.done).length;
+    const title = (e) => ch(e.i) + " · " + t(e.type) + " × " + e.n;
+    $("events").replaceChildren(
+      ...visible.map((e) => {
+        const b = document.createElement("button"),
+          h = document.createElement("b"),
+          s = document.createElement("small");
+        h.textContent = title(e);
+        s.textContent = e.time + " · " + t(e.done ? "done" : "pending");
+        b.append(h, s);
+        b.className = e.done ? "done" : "";
+        b.onclick = () => {
+          selected = e;
+          review();
+        };
+        return b;
+      }),
+    );
+    if (!visible.length) $("events").textContent = t("empty");
+    if (!visible.includes(selected)) selected = null;
+    $("reviewPanel").hidden = !selected;
+    if (selected) {
+      $("shot").src = selected.image;
+      $("description").textContent =
+        title(selected) +
+        " · " +
+        t(selected.source) +
+        " · " +
+        selected.time +
+        " · " +
+        selected.sec.toFixed(1) +
+        " s · " +
+        models[selected.model] +
+        " · ≥ " +
+        selected.limit;
+      $("mark").textContent = t(selected.done ? "undo" : "mark");
+      $("focus").disabled = inputs[selected.i].rev !== selected.rev;
+    } else $("shot").removeAttribute("src");
+  }
+  $("filter").onchange = $("openOnly").onchange = review;
+  $("mark").onclick = () => {
+    selected.done = !selected.done;
+    review();
+  };
+  $("focus").onclick = () => {
+    if (inputs[selected.i].rev !== selected.rev) return;
+    enlarge(selected.i);
+    $("screens").scrollIntoView();
+  };
+  $("close").onclick = () => {
+    selected = null;
+    review();
+  };
+  $("wipe").onclick = () => {
+    snapshot.getContext("2d").clearRect(0, 0, 480, 270);
+    events.length = 0;
+    review();
+  };
+  function cutoff(key) {
+    return Math.max(1, Math.min(100, Math.round(+$(key).value || 1)));
+  }
+  for (const k of ["people", "cars"])
+    $(k).onchange = () => {
+      $(k).value = cutoff(k);
+      inputs.forEach(reset);
+    };
+  const frame = document.createElement("canvas");
+  frame.width = 960;
+  frame.height = 540;
+  const ctx = frame.getContext("2d"),
+    snapshot = document.createElement("canvas");
+  snapshot.width = 480;
+  snapshot.height = 270;
+  function processFrame({ c, rev, key, sec }, boxes, ms) {
+    if (rev !== c.rev || c.error) return;
+    const type = ["rf", "person"].includes(key)
+      ? "people"
+      : key === "vehicle"
+        ? "vehicles"
+        : key;
+    const limit = ["rf", "person"].includes(key)
+      ? cutoff("people")
+      : key === "vehicle"
+        ? cutoff("cars")
+        : 1;
+    const hit = boxes.length >= limit;
+    c.hit = hit ? c.hit + 1 : 0;
+    c.miss = hit ? 0 : c.miss + 1;
+    if (c.miss >= 2) c.latched = false;
+    const now = performance.now();
+    c.rate = c.at ? 1000 / (now - c.at) : 0;
+    c.at = now;
+    c.count.textContent =
+      t(type) +
+      " " +
+      boxes.length +
+      " · " +
+      ms +
+      " ms" +
+      (c.rate ? " · " + c.rate.toFixed(1) + " Hz" : "");
+    c.badge.textContent = "● " + t("current") + "　" + sec.toFixed(1) + "s";
+    c.ctx.drawImage(frame, 0, 0);
+    c.ctx.strokeStyle = hit ? "#ffc176" : "#5fffd9";
+    c.ctx.lineWidth = 3;
+    for (const b of boxes) c.ctx.strokeRect(b.x, b.y, b.r - b.x, b.d - b.y);
+    c.history.push(boxes.length);
+    if (c.history.length > 50) c.history.shift();
+    c.trace.clearRect(0, 0, 400, 25);
+    c.history.forEach((n, i) => {
+      c.trace.fillStyle = n >= limit ? "#eb995a" : "#389f96";
+      c.trace.fillRect(
+        400 - (c.history.length - i) * 8,
+        25,
+        6,
+        -Math.min(24, 2 + n * 3),
+      );
+    });
+    if (hit && c.hit >= 2 && !c.latched) {
+      c.latched = true;
+      const g = snapshot.getContext("2d");
+      g.drawImage(frame, 0, 0, 480, 270);
+      g.drawImage(c.ctx.canvas, 0, 0, 480, 270);
+      events.unshift({
+        i: c.i,
+        rev,
+        source: clips.includes(c.key) || c.key === "file" ? c.key : "cam",
+        time: new Date().toLocaleTimeString("en-GB"),
+        sec,
+        type,
+        limit,
+        model: key,
+        n: boxes.length,
+        image: snapshot.toDataURL("image/jpeg", 0.8),
+        done: false,
+      });
+      if (events.length > 40) events.pop();
+      review();
+    }
+  }
+  const loaded = new Set();
+  function next() {
+    if (!ai || job) return;
+    for (let n = 0; n < inputs.length; n++) {
+      const c = inputs[cursor++ % inputs.length],
+        v = c.v,
+        key = c.model.value;
+      if (c.error || v.readyState < 2 || v.paused || c.sample === v.currentTime)
+        continue;
+      job = { c, key, rev: c.rev, sec: v.currentTime };
+      if (!loaded.has(key)) {
+        mode = "loading";
+        detail = models[key];
+        worker.postMessage({ key });
+        return;
+      }
+      mode = "live";
+      detail = "";
+      if (v.currentTime < c.sample) {
+        c.hit = 0;
+        c.miss = 0;
+        c.latched = false;
+      }
+      c.sample = v.currentTime;
+      const s = Math.min(960 / v.videoWidth, 540 / v.videoHeight),
+        w = v.videoWidth * s,
+        h = v.videoHeight * s;
+      ctx.fillStyle = "#0a101a";
+      ctx.fillRect(0, 0, 960, 540);
+      ctx.drawImage(v, (960 - w) / 2, (540 - h) / 2, w, h);
+      const task = job;
+      createImageBitmap(frame)
+        .then((bitmap) => {
+          if (job !== task) {
+            bitmap.close();
+            return;
+          }
+          worker.postMessage({ key, frame: bitmap }, [bitmap]);
+        })
+        .catch((e) => {
+          if (job === task) fail(e.message);
+        });
+      return;
+    }
+  }
+  function halt() {
+    ai = false;
+    job = null;
+    worker?.terminate();
+    worker = null;
+    loaded.clear();
+    $("start").disabled = false;
+    inputs.forEach((c) => {
+      c.v.pause();
+      reset(c);
+    });
+    ctx.clearRect(0, 0, 960, 540);
+    snapshot.getContext("2d").clearRect(0, 0, 480, 270);
+  }
+  function fail(s) {
+    halt();
+    mode = "failed";
+    detail = s;
+    inputs.forEach((c) => {
+      if (c.v.srcObject) {
+        disconnect(c);
+        sources(c);
+      }
+    });
+    review();
+  }
+  $("start").onclick = () => {
+    if (ai) return;
+    if (inputs.every((c) => c.key === "off"))
+      inputs.forEach((c) => attach(c, order[c.i]));
+    ai = true;
+    mode = "live";
+    detail = "";
+    $("start").disabled = true;
+    worker = new Worker("dispatch-worker.js");
+    worker.onerror = (e) => {
+      if (e.currentTarget === worker) fail(e.message);
+    };
+    worker.onmessage = ({ currentTarget, data }) => {
+      if (currentTarget !== worker || !job) return;
+      if (data.error) {
+        fail(data.error);
+        return;
+      }
+      if (data.ready) loaded.add(job.key);
+      else processFrame(job, data.boxes, data.ms);
+      job = null;
+      next();
+    };
+    inputs.forEach((c) => {
+      if (c.key !== "off" && (c.v.src || c.v.srcObject)) {
+        const r = c.rev;
+        c.v.play().catch(() => {
+          if (r === c.rev) c.error = true;
+        });
+      }
+    });
+  };
+  function stop() {
+    $("raw").checked = false;
+    $("screens").classList.remove("raw");
+    halt();
+    inputs.forEach((c) => {
+      disconnect(c);
+      sources(c);
+    });
+    $("wipe").click();
+    mode = "ready";
+    detail = "";
+    enlarge(null);
+  }
+  $("raw").onchange = () =>
+    $("screens").classList.toggle("raw", $("raw").checked);
+  $("stop").onclick = stop;
+  window.addEventListener("pagehide", stop);
+  function status() {
+    $("state").textContent = t(mode) + " " + detail;
+    let count = 0;
+    for (const c of inputs) {
+      const age = performance.now() - c.at;
+      if (c.error) c.badge.textContent = t("error");
+      else if (c.key === "off") c.badge.textContent = "OFF";
+      else if (!ai) c.badge.textContent = t("ready");
+      else if (!c.at || age > 3500) {
+        c.badge.textContent = t("stale");
+        c.ctx.clearRect(0, 0, 960, 540);
+        c.count.textContent = "—";
+      } else count++;
+    }
+    $("speed").textContent = count + " / 4　·　ONNX Runtime Web";
+    if (selected) $("focus").disabled = inputs[selected.i].rev !== selected.rev;
+  }
+  function language() {
+    document
+      .querySelectorAll("[data-t]")
+      .forEach((n) => (n.textContent = t(n.dataset.t)));
+    options(
+      $("filter"),
+      [["", t("all")], ...inputs.map((c) => [String(c.i), ch(c.i)])],
+      $("filter").value,
+    );
+    inputs.forEach(sources);
+    review();
+    status();
+    enlarge(zoom);
+    $("baseline").innerHTML =
+      "<table><tr><th>CH</th><th>YOLO11n · " +
+      t("people") +
+      "</th><th>YOLO11n · " +
+      t("vehicles") +
+      "</th><th>RF-DETR + ROI · " +
+      t("people") +
+      "</th></tr>" +
+      order
+        .map(
+          (k) =>
+            "<tr><td>" +
+            t(k) +
+            "</td>" +
+            [0, 1, 2]
+              .map(
+                (i) =>
+                  "<td>" +
+                  pilot.rows[k].filter((a) => a[i] >= 2).length +
+                  " / 45</td>",
+              )
+              .join("") +
+            "</tr>",
+        )
+        .join("") +
+      "</table>";
+    $("credits").innerHTML =
+      clips
+        .map(
+          (k) =>
+            '<a href="' +
+            meta[k].source +
+            '">' +
+            t(k) +
+            " · " +
+            meta[k].by +
+            " · " +
+            meta[k].license +
+            " ↗</a>",
+        )
+        .join(" ") + '<a href="outputs/dispatch.json">JSON</a>';
+  }
+  language();
+  window.addEventListener("visionlanguage", language);
+  cameras();
+  navigator.mediaDevices?.addEventListener("devicechange", cameras);
+  setInterval(() => {
+    status();
+    next();
+  }, 300);
+})().catch((e) => (document.getElementById("state").textContent = e.message));

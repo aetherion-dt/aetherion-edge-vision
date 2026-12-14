@@ -2,6 +2,7 @@
 
 import argparse, json
 from pathlib import Path
+from retrieval_set import CLIPS
 import cv2
 import torch
 from PIL import Image
@@ -21,7 +22,7 @@ def main():
     proc = AutoProcessor.from_pretrained(folder, local_files_only=True)
     prompts = [args.query] if args.query else [q for q, _ in queries]
     hits = [[] for _ in prompts]
-    inputs = [args.video] if args.video else sorted(Path("media").glob("*.mp4"))
+    inputs = [args.video] if args.video else sorted(Path("media", key + ".mp4") for key in CLIPS)
     for path in inputs:
         cap = cv2.VideoCapture(str(path))
         if not cap.isOpened():

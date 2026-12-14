@@ -6,11 +6,34 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Live camera desk](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
+
+Select **Start AI** to run four public clips. Use the source menu on each tile for a local video or an available camera. Grant access only to cameras you intend to use. Choose distinct device names after granting permission. HTTPS or localhost is required. The camera menu uses browser media devices. Network streams require the local edge service.
+
+![Live camera desk](docs/images/dispatch.png)
+
+© Acabashi · Government of Odisha · Sounds of Changes · [CC BY-SA 4.0 / Credits](media/SOURCES.md#dispatch)
+
+One worker analyzes channels in turn. Choose person, vehicle, helmet absence or flame detection per channel. Switch to live video for smooth playback. The analysis view shows boxes on the sampled image, processing milliseconds and the latest per-channel sampling rate. Models download separately. Low rates can miss brief events.
+
+Two successive observations at or above the limit create a candidate. Two below the limit rearm it. A new playback loop resets the rule. The threshold for flame and missing helmets is one. Select an event to inspect the capture and mark it reviewed. The tab keeps at most 40 snapshots in memory. Stop and erase disconnects cameras and removes the list. No video upload or persistent identity. Use only with permission. Research use only.
+
+The two construction views are from the same site. The parking examples cover night-time two-wheeler parking and a vehicle gate control. Numbers below count frames with at least two detections out of 45 at 5 Hz, with score ≥ 0.35. There are no reference counts or measured distances. The original retrieval study still uses 16 samples.
+
+| 9 s × 5 Hz | YOLO11n · Person | RF-DETR Nano + ROI · Person | YOLO11n · Vehicle |
+|---|---:|---:|---:|
+| [Deck](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=deck) | 0 | 45 | 0 |
+| [Rig](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=rig) | 44 | 45 | 0 |
+| [Puri](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=puri) | 0 | 12 | 0 |
+| [Gate](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=gate) | 0 | 2 | 43 |
+
+[SHA-256](media/dispatch.json) · [JSON](outputs/dispatch.json) · [Python](research/dispatch.py) · `python3 research/dispatch.py`
+
 ## [21–30 · Motion and detection](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.md)
 
-Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. Some secondary text uses draft machine translations. The catalogue links to 160 source clips by metadata. The 16 bundled samples include one synthetic clip.
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. Some secondary text uses draft machine translations. The catalogue links to 160 source clips by metadata. The 20 bundled samples include one synthetic clip.
 
 ![Motion and detection](docs/images/experiments.png)
 

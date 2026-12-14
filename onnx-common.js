@@ -68,3 +68,30 @@ async function modelBytes(key, signal) {
     throw Error("SHA-256 불일치");
   return new Uint8Array(bytes);
 }
+
+function decodeDFine({ logits, pred_boxes }, w, h, cutoff = 0.35) {
+  const rects = pred_boxes.data,
+    boxes = [],
+    scores = logits.data;
+  for (let i = 0; i < logits.dims[1]; i++) {
+    const offset = i * logits.dims[2],
+      logit = scores[offset + (logits.dims[2] === 91 ? 1 : 0)],
+      p = 1 / (1 + Math.exp(-logit));
+    if (
+      p < cutoff ||
+      scores.subarray(offset, offset + logits.dims[2]).some((v) => v > logit)
+    )
+      continue;
+    const [cx, cy, width, height] = rects.subarray(i * 4, i * 4 + 4);
+    const norm = (x) => Math.max(0, Math.min(1, x));
+    boxes.push({
+      x: w * norm(cx - width / 2),
+      y: h * norm(cy - height / 2),
+      r: w * norm(cx + width / 2),
+      d: h * norm(cy + height / 2),
+      label: "PERSON",
+      p,
+    });
+  }
+  return boxes.sort((a, b) => b.p - a.p);
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Live · Edge Vision</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <style>
+      main {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .board {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(290px, 27%);
+        gap: 16px;
+        align-items: start;
+      }
+      #screens {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      #screens.single {
+        grid-template-columns: 1fr;
+      }
+      .mono,
+      output,
+      small {
+        font:
+          600 12px/1.55 ui-monospace,
+          monospace;
+        letter-spacing: 0.25px;
+      }
+      .mint {
+        color: var(--accent);
+      }
+      #state {
+        color: var(--gold);
+        overflow-wrap: anywhere;
+      }
+      .bar {
+        padding: 9px 12px;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      select,
+      button {
+        font-size: 13px;
+        padding: 7px 9px;
+      }
+      select {
+        min-width: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .bar select {
+        flex: 1;
+      }
+      .bar strong {
+        margin-right: auto;
+      }
+      .view {
+        position: relative;
+        aspect-ratio: 16/9;
+        background: #050a11;
+      }
+      .view canvas,
+      .view video {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: contain;
+      }
+      .view canvas {
+        pointer-events: none;
+      }
+      .badgeLive {
+        position: absolute;
+        left: 9px;
+        top: 9px;
+        background: #05101ede;
+        color: #8eefd6;
+        padding: 4px 7px;
+        border-radius: 4px;
+      }
+      article.active {
+        border-color: var(--accent);
+      }
+      .card2 footer {
+        padding: 0 12px 10px;
+        font-size: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .meter {
+        height: 25px;
+        width: 100%;
+        display: block;
+      }
+      #events {
+        max-height: 370px;
+        overflow: auto;
+        display: grid;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      #events button {
+        text-align: left;
+        border-left: 3px solid var(--gold);
+      }
+      #events .done {
+        border-color: var(--dim);
+        opacity: 0.75;
+      }
+      #events b {
+        display: block;
+      }
+      #events small {
+        color: var(--dim);
+      }
+      #shot {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+      }
+      #shot[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      #reviewPanel {
+        margin: 12px 0;
+      }
+      #reviewPanel p {
+        margin: 8px 0;
+      }
+      #tools {
+        display: grid;
+        gap: 10px;
+      }
+      #tools label {
+        font-size: 13px;
+      }
+      #tools input {
+        width: 55px;
+        font: inherit;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 6px;
+        padding: 6px;
+        color: var(--ink);
+      }
+      #stats {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      #credits {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      #credits a {
+        margin-right: 12px;
+      }
+      #notice {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .sources {
+        margin-top: 6px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        white-space: nowrap;
+      }
+      #screens.single article {
+        max-width: 960px;
+      }
+      h1 {
+        font-size: clamp(22px, 2.1vw, 32px);
+      }
+      @media (max-width: 1250px) {
+        .board {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #events {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(230px, 100%), 1fr)
+          );
+        }
+        #shot {
+          max-width: 540px;
+        }
+      }
+      @media (max-width: 720px) {
+        #screens {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      #screens.raw .view canvas {
+        visibility: hidden;
+      }
+      #screens.raw .badgeLive {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main translate="no">
+      <div class="flex">
+        <div>
+          <div class="mono mint">VISION　/　04 CHANNELS</div>
+          <h1 data-t="title"></h1>
+        </div>
+        <div class="buttons">
+          <a class="action" href="wall.html" data-t="wall"></a
+          ><label
+            ><input type="checkbox" id="raw" />
+            <span data-t="raw"></span></label
+          ><button class="primary" id="start" data-t="start"></button
+          ><button id="stop" data-t="stop"></button>
+        </div>
+      </div>
+      <div class="flex">
+        <span id="state" role="status"></span><small id="speed"></small>
+      </div>
+      <div class="board">
+        <div>
+          <div id="screens"></div>
+          <p id="notice" data-t="notice"></p>
+        </div>
+        <aside class="card2 pad">
+          <div class="flex">
+            <h2 data-t="events"></h2>
+            <button id="wipe" data-t="clear"></button>
+          </div>
+          <div id="tools">
+            <div class="flex">
+              <label
+                ><span data-t="people"></span> ≥
+                <input
+                  id="people"
+                  min="1"
+                  max="100"
+                  value="2"
+                  type="number" /></label
+              ><label
+                ><span data-t="vehicles"></span> ≥
+                <input id="cars" min="1" max="100" value="3" type="number"
+              /></label>
+            </div>
+            <div class="flex">
+              <select id="filter" aria-label="Channel"></select
+              ><label
+                ><input style="width: auto" type="checkbox" id="openOnly" />
+                <span data-t="pending"></span
+              ></label>
+            </div>
+          </div>
+          <p id="stats"></p>
+          <div id="reviewPanel" hidden>
+            <img id="shot" alt="Event" />
+            <p id="description"></p>
+            <div class="buttons">
+              <button id="mark" class="primary"></button
+              ><button id="focus" data-t="focus"></button
+              ><button id="close" data-t="close"></button>
+            </div>
+          </div>
+          <div id="events"></div>
+        </aside>
+      </div>
+      <details class="card2 pad" open>
+        <summary data-t="baseline"></summary>
+        <p data-t="pilot"></p>
+        <div class="scroll" id="baseline"></div>
+        <div id="credits"></div>
+      </details>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="dispatch.js"></script>
+  </body>
+</html>

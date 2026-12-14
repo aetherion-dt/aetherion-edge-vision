@@ -1,4 +1,32 @@
 let associate = createTracker();
+samples.push({
+  file: "deck",
+  title: "건설 현장 원경",
+  mode: "person",
+  credit: "Acabashi · CC BY-SA 4.0",
+  note: "9 s · 960×540 · media/SOURCES.md",
+});
+samples.push({
+  file: "rig",
+  title: "나뭇잎 가림 현장",
+  mode: "person",
+  credit: "Acabashi · CC BY-SA 4.0",
+  note: "9 s · 960×540 · media/SOURCES.md",
+});
+samples.push({
+  file: "puri",
+  title: "야간 이륜차 주차장",
+  mode: "person",
+  credit: "Government of Odisha · CC BY 4.0",
+  note: "9 s · 960×540 · media/SOURCES.md",
+});
+samples.push({
+  file: "gate",
+  title: "주차 차단기",
+  mode: "vehicle",
+  credit: "Sounds of Changes · CC BY 3.0",
+  note: "9 s · 960×540 · media/SOURCES.md",
+});
 for (const [file, title, credit] of [
   ["works", "공사장 · 다중 작업자", "Acabashi · CC BY-SA 4.0"],
   ["hall", "역 통로 · 보행자", "Slleong · CC0"],
@@ -342,33 +370,6 @@ if ([...el("example").options].some((o) => o.value === exampleId)) {
   el("example").value = exampleId;
   choose();
 }
-function decodeDFine({ logits, pred_boxes }, w, h) {
-  const rects = pred_boxes.data,
-    boxes = [],
-    scores = logits.data;
-  for (let i = 0; i < logits.dims[1]; i++) {
-    const offset = i * logits.dims[2],
-      logit = scores[offset + (logits.dims[2] === 91 ? 1 : 0)],
-      p = 1 / (1 + Math.exp(-logit));
-    if (
-      p < 0.35 ||
-      scores.subarray(offset, offset + logits.dims[2]).some((v) => v > logit)
-    )
-      continue;
-    const [cx, cy, width, height] = rects.subarray(i * 4, i * 4 + 4);
-    const norm = (x) => Math.max(0, Math.min(1, x));
-    boxes.push({
-      x: w * norm(cx - width / 2),
-      y: h * norm(cy - height / 2),
-      r: w * norm(cx + width / 2),
-      d: h * norm(cy + height / 2),
-      label: "PERSON",
-      p,
-    });
-  }
-  return boxes.sort((a, b) => b.p - a.p);
-}
-
 el("motion").onchange = () => {
   associate = createTracker(true, el("motion").checked);
 };
