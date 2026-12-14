@@ -14,6 +14,10 @@
 
 ![ブラウザで解析できる新着映像7本](docs/images/scenes.ja.png)
 
+**遠くの対象を拡大して比較** · ブラウザー版で火災またはヘルメットを選び、拡大比較をオンにします。各映像から毎秒5枚、計45枚を抽出しました。全体画像に左右の拡大画像を加えると、クレーンの映像でヘルメット着用の候補が検出されたフレームは37枚から44枚に、屋根の映像で炎の候補が検出されたフレームは39枚から40枚に増えました。作業床のヘルメットと外壁の炎はどちらも45枚のままです。クレーンの映像では未着用の候補も24枚から29枚に増えました。正解データとの照合前のため、誤検出が含まれる可能性があります。
+
+`python research/strip_eval.py work/ab` · ONNX Runtime CPU · `ppe.onnx` / `fire.onnx` ([SHA-256](browser-models.json)) · ≥ 0.35 · 960×540 + 2 × 540×540
+
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#scenes) · [SHA-256](media/scenes.json)
 
 ## [リアルタイム統合監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)

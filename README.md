@@ -14,6 +14,10 @@ Open a clip and select **Run on sample**. The two fire excerpts show the same in
 
 ![Seven new clips for live inference](docs/images/scenes.png)
 
+**Distant objects** · In the browser demo, select Fire or PPE and enable the two extra crops. On 45 frames per clip at 5 Hz, adding both crops raised the number of frames with a helmet candidate from 37 to 44 (crane) and a flame candidate from 39 to 40 (roof). Platform helmets and façade flames stayed at 45. No-helmet flags on the crane clip rose from 24 to 29. These are unverified detections, not accuracy scores.
+
+`python research/strip_eval.py work/ab` · ONNX Runtime CPU · `ppe.onnx` / `fire.onnx` ([SHA-256](browser-models.json)) · ≥ 0.35 · 960×540 + 2 × 540×540
+
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#scenes) · [SHA-256](media/scenes.json)
 
 ## [Live camera desk](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)

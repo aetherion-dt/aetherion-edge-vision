@@ -1,5 +1,15 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "원거리 확대 비교 · 프레임당 3회 추론": [
+    "Check distant objects with two extra crops (3 passes per frame)",
+    "遠くの対象を拡大して比較（1フレームにつき3回推論）",
+  ],
+  "주황색은 전체 화면, 하늘색 점선은 확대 시 추가된 후보입니다. 중복이나 오탐이 있을 수 있습니다.":
+    [
+      "Orange boxes show full-frame detections. Dashed blue boxes show additional candidates from the crops. Some may be duplicates or false alarms.",
+      "全体画像で検出した対象はオレンジの実線、拡大時に追加された候補は水色の破線で表示します。重複や誤検出が含まれることがあります。",
+    ],
+  "확대 추가": ["From crops", "拡大で追加"],
   "새 연구 영상 7편": ["7 new clips", "新着映像7本"],
   개요: ["Overview", "概要"],
   "전체 메뉴": ["Menu", "メニュー"],

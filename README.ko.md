@@ -14,6 +14,10 @@
 
 ![브라우저에서 분석하는 새 영상 7편](docs/images/scenes.ko.png)
 
+**원거리 확대 비교** · 브라우저 데모에서 화재 또는 안전모를 선택하고 확대 비교를 켜세요. 영상마다 초당 5장씩 45장을 분석했습니다. 전체 화면에 좌우 확대 분석을 더하자 크레인 영상에서 안전모 착용 후보가 나온 프레임은 37개에서 44개로, 지붕 영상의 불꽃 후보는 39개에서 40개로 늘었습니다. 작업대의 안전모와 외벽의 불꽃은 각각 45개로 같았습니다. 크레인 영상의 미착용 후보도 24개에서 29개로 늘었습니다. 정답 대조 전이라 오탐이 포함될 수 있습니다.
+
+`python research/strip_eval.py work/ab` · ONNX Runtime CPU · `ppe.onnx` / `fire.onnx` ([SHA-256](browser-models.json)) · ≥ 0.35 · 960×540 + 2 × 540×540
+
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#scenes) · [SHA-256](media/scenes.json)
 
 ## [실시간 통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)

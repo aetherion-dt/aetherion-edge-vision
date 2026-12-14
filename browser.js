@@ -81,6 +81,7 @@ let generation = 0,
   queue = Promise.resolve(),
   controller;
 function stop(clear = true) {
+  if (clear) el("pair").hidden = true;
   generation++;
   controller?.abort();
   video.pause();
@@ -158,6 +159,51 @@ async function infer(id, key, t) {
           s,
           key === "multi" ? 0.1 : 0.35,
         );
+  const zoom = !el("zoomOption").hidden && el("zoom").checked;
+  const baseline = boxes.length;
+  if (zoom) {
+    // Reuse the captured frame even while playback advances during inference.
+    const cw = Math.min(w, Math.max(h, Math.ceil(w * 0.5625))),
+      ch = Math.min(h, Math.max(w, Math.ceil(h * 0.5625)));
+    const scale = side / Math.max(cw, ch),
+      dw = Math.round(cw * scale),
+      dh = Math.round(ch * scale);
+    const px = Math.floor((side - dw) / 2),
+      py = Math.floor((side - dh) / 2);
+    const candidates = [];
+    for (const [left, top] of [
+      [0, 0],
+      [w - cw, h - ch],
+    ]) {
+      b.fillStyle = "#727272";
+      b.fillRect(0, 0, side, side);
+      b.drawImage(frame, left, top, cw, ch, px, py, dw, dh);
+      const pixels = b.getImageData(0, 0, side, side).data;
+      for (let i = 0; i < N; i++)
+        for (let j = 0; j < 3; j++) rgb[j * N + i] = pixels[4 * i + j] / 255;
+      const out = await net.run({
+        [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
+      });
+      if (id !== generation) return;
+      candidates.push(
+        ...decode(
+          out[net.outputNames[0]],
+          key,
+          px - left * scale,
+          py - top * scale,
+          scale,
+        ),
+      );
+    }
+    for (const a of candidates.sort((a, b) => b.p - a.p)) {
+      if (!boxes.some((c) => a.label === c.label && overlap(a, c) > 0.5))
+        boxes.push({ ...a, extra: true });
+    }
+    el("baseCount").textContent = baseline;
+    el("extraCount").textContent = boxes.length - baseline;
+  }
+  if (zoom && !el("zoom").checked) return;
+  el("pair").hidden = !zoom;
   if (key === "multi") boxes = associate(boxes, t, h);
   ctx.drawImage(frame, 0, 0);
   const size = Math.max(12, Math.round(w / 60));
@@ -168,7 +214,12 @@ async function infer(id, key, t) {
       key === "fire" || key === "ppe" || key === "newppe"
         ? "#ffaa57"
         : "#50ffd0";
+    if (a.extra) {
+      ctx.strokeStyle = ctx.fillStyle = "#52caff";
+      ctx.setLineDash([6, 4]);
+    }
     ctx.strokeRect(a.x, a.y, a.r - a.x, a.d - a.y);
+    if (a.extra) ctx.setLineDash([]);
     if (a.points)
       for (const [i, j] of [
         [5, 6],
@@ -349,6 +400,7 @@ function choose() {
   preview();
 }
 function loadExamples() {
+  el("zoomOption").hidden = !["fire", "ppe", "newppe"].includes(mode.value);
   el("motionOption").hidden = mode.value !== "multi";
   el("example").replaceChildren(
     ...samples
@@ -368,6 +420,9 @@ function loadExamples() {
   );
   choose();
 }
+el("zoom").onchange = () => {
+  if (!el("zoom").checked) el("pair").hidden = true;
+};
 mode.onchange = loadExamples;
 el("example").onchange = choose;
 const requested = new URLSearchParams(location.search).get("model");
