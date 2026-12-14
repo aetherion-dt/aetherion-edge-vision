@@ -1,0 +1,18 @@
+{
+  "unit": "Visible class anywhere in a zero-based frame. Single visual review. null excludes ambiguous cases. Bare heads do not imply a PPE requirement.",
+  "frames": [20, 80, 140],
+  "classes": ["FLAME", "HELMET", "NO HELMET"],
+  "labels": {
+    "roof": [1,0,0],
+    "facade": [1,0,0],
+    "crane": [0,1,null],
+    "platform": [0,1,null],
+    "gate": [0,0,0],
+    "night": [0,0,0],
+    "helmet": [0,1,0],
+    "pickup": [0,0,1],
+    "ppe": [0,0,1]
+  },
+  "overrides": {"pickup":[20,60,100],"ppe":[20,60,100]},
+  "fallWindowsSeconds": {"forward":[2,4],"backward":[2,5],"seated":[1,3],"paired":[1,3],"pickup":null,"ppe":null}
+}

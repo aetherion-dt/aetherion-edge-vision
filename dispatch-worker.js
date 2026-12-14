@@ -1,5 +1,5 @@
 // One worker, one frame in flight. Destroying the worker releases all model sessions.
-importScripts("onnx-common.js");
+importScripts("onnx-common.js", "track.js", "scene-policy.js");
 const cdn = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 const nets = new Map();
 async function session(key) {
@@ -28,7 +28,8 @@ async function predict(net, key, frame, x = 0, y = 0, w = 960, h = 540) {
     N = side * side;
   ctx.fillStyle = "#727272";
   ctx.fillRect(0, 0, side, side);
-  ctx.drawImage(frame, x, y, w, h, 0, rf ? 0 : 140, side, rf ? 384 : 360);
+  const pad = rf || w === h ? 0 : 140;
+  ctx.drawImage(frame, x, y, w, h, 0, pad, side, side - 2 * pad);
   const rgba = ctx.getImageData(0, 0, side, side).data,
     rgb = new Float32Array(3 * N);
   for (let i = 0; i < N; i++)
@@ -36,14 +37,30 @@ async function predict(net, key, frame, x = 0, y = 0, w = 960, h = 540) {
   const out = await net.run({
     [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
   });
-  if (!rf)
-    return decode(out[net.outputNames[0]], key, 0, 140, 2 / 3).filter(
-      (b) => key !== "ppe" || b.label === "NO HELMET",
+  if (!rf) {
+    const scale = side / w;
+    return decode(
+      out[net.outputNames[0]],
+      key,
+      -x * scale,
+      pad - y * scale,
+      scale,
+      ["ppe", "fire", "multi"].includes(key) ? 0.1 : 0.35,
     );
+  }
   return decodeDFine(out, w, h, 0.1);
 }
-async function infer(net, key, frame) {
+async function infer(net, key, frame, step) {
   const boxes = await predict(net, key, frame);
+  if (["ppe", "fire"].includes(key)) {
+    const side = step == null ? null : chooseStrip(boxes, step);
+    const extra = side
+      ? await predict(net, key, frame, side === "left" ? 0 : 420, 0, 540, 540)
+      : [];
+    return combineBoxes(boxes, extra).filter(
+      (b) => key !== "ppe" || b.label === "NO HELMET",
+    );
+  }
   if (key !== "rf") return boxes;
   const kept = boxes.filter((b) => b.p >= 0.35);
   const seeds = boxes
@@ -74,7 +91,7 @@ async function infer(net, key, frame) {
   }
   return kept;
 }
-onmessage = async ({ data: { key, frame } }) => {
+onmessage = async ({ data: { key, frame, step } }) => {
   try {
     const net = await session(key);
     if (!frame) {
@@ -82,7 +99,7 @@ onmessage = async ({ data: { key, frame } }) => {
       return;
     }
     const start = performance.now();
-    const boxes = await infer(net, key, frame);
+    const boxes = await infer(net, key, frame, step);
     postMessage({ boxes, ms: Math.round(performance.now() - start) });
   } catch (e) {
     postMessage({ error: String(e.message).slice(0, 130) });

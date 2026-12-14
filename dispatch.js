@@ -7,9 +7,9 @@
     start: ["▶ Start AI", "▶ AI 시작", "▶ AI 開始"],
     stop: ["Stop & erase", "종료 및 삭제", "終了して消去"],
     notice: [
-      "Boxes are shown on the last analyzed frame. Two consecutive hits trigger an event. Camera access starts only on selection. Frames stay in this tab. Up to 40 snapshots are kept in memory until cleared. Model files download on demand. Research only.",
-      "상자는 최근 분석 프레임에 표시합니다. 연속 두 번 기준을 충족하면 이벤트를 생성합니다. 카메라는 선택 시에만 연결합니다. 영상은 탭 안에서 처리하며 캡처 최대 40건을 지우기 전까지 메모리에 보관합니다. 모델은 필요할 때 내려받습니다. 연구용입니다.",
-      "枠は直近の解析フレームに表示します。2回連続で条件を満たすとイベントを作成します。カメラは選択時のみ接続。映像はタブ内で処理し、最大40枚を消去までメモリに保持します。モデルは必要時に取得。研究用です。",
+      "Boxes are shown on the last analyzed frame. Standard mode requires two consecutive hits. Camera access starts only on selection. Frames stay in this tab. Up to 40 snapshots are kept in memory until cleared. Model files download on demand. Research only.",
+      "상자는 최근 분석 프레임에 표시합니다. 기본 모드에서는 연속 두 번 기준을 충족하면 이벤트를 생성합니다. 카메라는 선택 시에만 연결합니다. 영상은 탭 안에서 처리하며 캡처 최대 40건을 지우기 전까지 메모리에 보관합니다. 모델은 필요할 때 내려받습니다. 연구용입니다.",
+      "枠は直近の解析フレームに表示します。標準モードでは2回連続で条件を満たすとイベントを作成します。カメラは選択時のみ接続。映像はタブ内で処理し、最大40枚を消去までメモリに保持します。モデルは必要時に取得。研究用です。",
     ],
     events: ["Events", "이벤트 분석", "イベント分析"],
     clear: ["Clear", "비우기", "消去"],
@@ -88,6 +88,35 @@
   const initial = Object.keys(meta);
   const safety = Object.keys(extra).filter((k) => extra[k].mode !== "fall");
   Object.assign(labels, {
+    poseDesk: ["Fall samples", "낙상 예제", "転倒サンプル"],
+    safetyDesk: ["Fire & PPE", "화재·보호구", "火災・保護具"],
+    paired: [
+      "Composite · fall and pickup (same actor)",
+      "합성 · 낙상과 물건 줍기 (동일인)",
+      "合成映像・転倒と拾い上げ（同一人物）",
+    ],
+    multi: ["Possible fall", "낙상 후보", "転倒の疑い"],
+    lost: [
+      "Track lost after drop",
+      "급강하 후 추적 끊김",
+      "急な姿勢変化後に追跡中断",
+    ],
+    hold: ["Uncertain", "판정 보류", "判定保留"],
+    adaptive: [
+      "Fire/PPE · adaptive crop",
+      "화재·보호구 · 선택 확대",
+      "火災・保護具の部分拡大",
+    ],
+    evidence: [
+      "Fire/PPE · spatial confirmation",
+      "화재·보호구 · 위치 일치 확인",
+      "火災・保護具の位置照合",
+    ],
+    guide: [
+      "Blue boxes come from crops. Spatial confirmation requires a match in one of the previous two samples within 2 s. Fall samples play at 0.25×. Each person is tracked separately. Gaps over 0.55 s interrupt fall analysis. A dashed box marks the last known position, not a confirmed fall.",
+      "하늘색은 확대 검출입니다. 위치 확인을 켜면 2초 이내 직전 두 번 중 한 번과 위치가 겹쳐야 합니다. 낙상 샘플은 0.25배속입니다. 사람별로 분석하며 간격이 0.55초를 넘으면 판정을 보류합니다. 점선은 추적이 끊긴 마지막 위치이며 낙상을 확정하지 않습니다.",
+      "水色は拡大時の検出です。位置照合では直前2回のうち2秒以内のいずれかと位置が重なる必要があります。転倒サンプルは0.25倍速です。人物ごとに解析し、間隔が0.55秒を超えると判定を保留します。破線は追跡が途切れる前の位置で、転倒が確定したわけではありません。",
+    ],
     roof: [
       "Flames between buildings",
       "건물 사이 불꽃 · 원경",
@@ -120,7 +149,14 @@
       "転倒の実演・ベッドに座った状態から",
     ],
   });
-  for (const k of safety) meta[k] = extra[k];
+  const poseKeys = ["paired", "forward", "backward", "seated"];
+  extra.paired = {
+    mode: "fall",
+    source: "https://zenodo.org/records/12921216",
+    by: "Alam et al.",
+    license: "CC BY 4.0",
+  };
+  for (const k of [...safety, ...poseKeys]) meta[k] = extra[k];
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
@@ -130,6 +166,7 @@
       vehicle: "YOLO11n · Vehicle",
       ppe: "PPE · YOLO11n",
       fire: "Fire",
+      multi: "YOLO26n · Pose",
     };
   let worker = null,
     job = null,
@@ -169,6 +206,10 @@
   }
   function reset(c) {
     c.rev++;
+    c.pose = createPoseReview();
+    c.confirm = createEvidence();
+    c.step = 0;
+    c.alerts = new Map();
     c.hit = 0;
     c.miss = 0;
     c.latched = false;
@@ -186,6 +227,7 @@
     reset(c);
     c.v.pause();
     c.v.srcObject?.getTracks().forEach((tr) => tr.stop());
+    c.v.defaultPlaybackRate = c.v.playbackRate = 1;
     c.v.srcObject = null;
     c.v.removeAttribute("src");
     c.v.removeAttribute("poster");
@@ -203,8 +245,9 @@
     if (key === "off") return;
     try {
       if (clips.includes(key)) {
-        if (extra[key]) c.model.value = extra[key].mode;
-        else if (["ppe", "fire"].includes(c.model.value))
+        if (extra[key])
+          c.model.value = poseKeys.includes(key) ? "multi" : extra[key].mode;
+        else if (["ppe", "fire", "multi"].includes(c.model.value))
           c.model.value = key === "gate" ? "vehicle" : "rf";
         c.v.poster = "media/" + key + ".jpg";
         c.v.src = "media/" + key + ".mp4";
@@ -231,6 +274,9 @@
         };
         cameras();
       }
+      c.v.defaultPlaybackRate = c.v.playbackRate = poseKeys.includes(key)
+        ? 0.25
+        : 1;
       if (ai || !clips.includes(key)) await c.v.play();
     } catch {
       if (rev === c.inputId) {
@@ -248,8 +294,17 @@
     });
     $("screens").classList.toggle("single", i !== null);
   }
+  for (const id of ["adaptive", "evidence"])
+    $(id).onchange = () =>
+      inputs
+        .filter((c) => ["fire", "ppe"].includes(c.model.value))
+        .forEach(reset);
   const requested = new URLSearchParams(location.search).get("clip");
-  const pool = safety.includes(requested) ? safety : initial;
+  const pool = poseKeys.includes(requested)
+    ? poseKeys
+    : safety.includes(requested)
+      ? safety
+      : initial;
   const order = pool.includes(requested)
     ? [requested, ...pool.filter((k) => k !== requested)]
     : pool;
@@ -399,7 +454,12 @@
   snapshot.height = 270;
   function processFrame({ c, rev, key, sec }, boxes, ms) {
     if (rev !== c.rev || c.error) return;
-    const type = ["rf", "person"].includes(key)
+    const pose = key === "multi" ? c.pose(boxes, sec) : null;
+    const spatial = ["fire", "ppe"].includes(key) && $("evidence").checked;
+    const draw = pose ? [...pose.people, ...pose.lost] : boxes;
+    if (pose) boxes = draw.filter((b) => ["fall", "lost"].includes(b.state));
+    if (spatial) boxes = c.confirm(boxes, sec);
+    let type = ["rf", "person"].includes(key)
       ? "people"
       : key === "vehicle"
         ? "vehicles"
@@ -410,6 +470,12 @@
         ? cutoff("cars")
         : 1;
     const hit = boxes.length >= limit;
+    if (
+      pose &&
+      pose.lost.length &&
+      !pose.people.some((b) => b.state === "fall")
+    )
+      type = "lost";
     c.hit = hit ? c.hit + 1 : 0;
     c.miss = hit ? 0 : c.miss + 1;
     if (c.miss >= 2) c.latched = false;
@@ -417,7 +483,11 @@
     c.rate = c.at ? 1000 / (now - c.at) : 0;
     c.at = now;
     c.count.textContent =
-      t(type) +
+      (pose &&
+      (pose.sparse || !draw.length || draw.some((b) => b.state === "hold")) &&
+      !hit
+        ? t("hold")
+        : t(type)) +
       " " +
       boxes.length +
       " · " +
@@ -428,7 +498,36 @@
     c.ctx.drawImage(frame, 0, 0);
     c.ctx.strokeStyle = hit ? "#ffc176" : "#5fffd9";
     c.ctx.lineWidth = 3;
-    for (const b of boxes) c.ctx.strokeRect(b.x, b.y, b.r - b.x, b.d - b.y);
+    for (const b of draw) {
+      const g = c.ctx;
+      g.strokeStyle =
+        b.state === "fall"
+          ? "#ff6262"
+          : b.state === "hold" || b.state === "lost"
+            ? "#ffc176"
+            : b.extra
+              ? "#53bfff"
+              : boxes.includes(b)
+                ? "#ffc176"
+                : "#5fffd9";
+      g.setLineDash(b.state === "lost" ? [8, 6] : []);
+      g.strokeRect(b.x, b.y, b.r - b.x, b.d - b.y);
+      if (pose) {
+        g.font = "bold 20px monospace";
+        g.fillStyle = g.strokeStyle;
+        g.fillText(
+          "#" +
+            b.id +
+            " " +
+            (b.state === "observe"
+              ? ""
+              : t(b.state === "fall" ? "multi" : b.state)),
+          b.x,
+          Math.max(22, b.y - 4),
+        );
+      }
+      g.setLineDash([]);
+    }
     c.history.push(boxes.length);
     if (c.history.length > 50) c.history.shift();
     c.trace.clearRect(0, 0, 400, 25);
@@ -441,7 +540,20 @@
         -Math.min(24, 2 + n * 3),
       );
     });
-    if (hit && c.hit >= 2 && !c.latched) {
+    if (pose) {
+      for (const [k, v] of c.alerts) if (sec - v > 2) c.alerts.delete(k);
+      boxes = boxes.filter((b) => !c.alerts.has(b.id + ":" + b.state));
+      for (const b of boxes) c.alerts.set(b.id + ":" + b.state, sec);
+    }
+    const groups = pose
+      ? ["lost", "fall"]
+          .map((state) => boxes.filter((b) => b.state === state))
+          .filter((g) => g.length)
+      : hit && (spatial || c.hit >= 2) && !c.latched
+        ? [boxes]
+        : [];
+    for (const group of groups) {
+      if (pose) type = group[0].state === "lost" ? "lost" : "multi";
       c.latched = true;
       const g = snapshot.getContext("2d");
       g.drawImage(frame, 0, 0, 480, 270);
@@ -455,7 +567,7 @@
         type,
         limit,
         model: key,
-        n: boxes.length,
+        n: group.length,
         image: snapshot.toDataURL("image/jpeg", 0.8),
         done: false,
       });
@@ -482,6 +594,10 @@
       mode = "live";
       detail = "";
       if (v.currentTime < c.sample) {
+        c.pose = createPoseReview();
+        c.confirm = createEvidence();
+        c.step = 0;
+        c.alerts.clear();
         c.hit = 0;
         c.miss = 0;
         c.latched = false;
@@ -500,7 +616,14 @@
             bitmap.close();
             return;
           }
-          worker.postMessage({ key, frame: bitmap }, [bitmap]);
+          worker.postMessage(
+            {
+              key,
+              step: $("adaptive").checked ? c.step++ : null,
+              frame: bitmap,
+            },
+            [bitmap],
+          );
         })
         .catch((e) => {
           if (job === task) fail(e.message);

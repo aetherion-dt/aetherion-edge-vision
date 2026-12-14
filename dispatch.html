@@ -239,6 +239,19 @@
       <div class="flex">
         <span id="state" role="status"></span><small id="speed"></small>
       </div>
+      <div class="flex" style="margin: 12px 0; flex-wrap: wrap">
+        <a class="action" href="?clip=paired" data-t="poseDesk"></a>
+        <a class="action" href="?clip=roof" data-t="safetyDesk"></a>
+        <label
+          ><input style="width: auto" type="checkbox" id="adaptive" />
+          <span data-t="adaptive"></span
+        ></label>
+        <label
+          ><input style="width: auto" type="checkbox" id="evidence" />
+          <span data-t="evidence"></span
+        ></label>
+      </div>
+      <small data-t="guide"></small>
       <div class="board">
         <div>
           <div id="screens"></div>
@@ -293,6 +306,8 @@
       </details>
     </main>
     <script src="navigation.js"></script>
+    <script src="track.js"></script>
+    <script src="scene-policy.js"></script>
     <script src="dispatch.js"></script>
   </body>
 </html>

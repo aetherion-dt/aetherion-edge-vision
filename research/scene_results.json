@@ -1,0 +1,244 @@
+{
+  "full": {
+    "passes": 162,
+    "counts": [
+      {
+        "tp": 6,
+        "fp": 3,
+        "fn": 0,
+        "tn": 18,
+        "precision": 0.6666666666666666,
+        "recall": 1
+      },
+      {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "precision": 1,
+        "recall": 1
+      }
+    ]
+  },
+  "both": {
+    "passes": 486,
+    "counts": [
+      {
+        "tp": 6,
+        "fp": 8,
+        "fn": 0,
+        "tn": 13,
+        "precision": 0.42857142857142855,
+        "recall": 1
+      },
+      {
+        "tp": 9,
+        "fp": 2,
+        "fn": 0,
+        "tn": 16,
+        "precision": 0.8181818181818182,
+        "recall": 1
+      },
+      {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "precision": 1,
+        "recall": 1
+      }
+    ]
+  },
+  "adaptive": {
+    "passes": 267,
+    "counts": [
+      {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 15,
+        "precision": 0.5,
+        "recall": 1
+      },
+      {
+        "tp": 9,
+        "fp": 1,
+        "fn": 0,
+        "tn": 17,
+        "precision": 0.9,
+        "recall": 1
+      },
+      {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "precision": 1,
+        "recall": 1
+      }
+    ]
+  },
+  "fullTemporal": {
+    "passes": 162,
+    "counts": [
+      {
+        "tp": 5,
+        "fp": 1,
+        "fn": 1,
+        "tn": 20,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334
+      },
+      {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "tn": 18,
+        "precision": 1,
+        "recall": 0.7777777777777778
+      },
+      {
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "tn": 15,
+        "precision": 1,
+        "recall": 0.8333333333333334
+      }
+    ]
+  },
+  "adaptiveTemporal": {
+    "passes": 267,
+    "counts": [
+      {
+        "tp": 5,
+        "fp": 5,
+        "fn": 1,
+        "tn": 16,
+        "precision": 0.5,
+        "recall": 0.8333333333333334
+      },
+      {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "tn": 18,
+        "precision": 1,
+        "recall": 0.7777777777777778
+      },
+      {
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "tn": 15,
+        "precision": 1,
+        "recall": 0.8333333333333334
+      }
+    ]
+  },
+  "pose": {
+    "forward": {
+      "n": 33,
+      "multi": 0,
+      "hold": 0,
+      "events": [
+        [
+          3.6,
+          1,
+          345
+        ],
+        [
+          3.8,
+          1,
+          336
+        ],
+        [
+          4,
+          1,
+          325
+        ],
+        [
+          4.2,
+          1,
+          303
+        ],
+        [
+          4.4,
+          1,
+          305
+        ]
+      ],
+      "reviews": [],
+      "secondsFromWindowStart": 1.6
+    },
+    "backward": {
+      "n": 45,
+      "multi": 12,
+      "hold": 29,
+      "events": [
+        [
+          4.6,
+          1,
+          301
+        ],
+        [
+          4.8,
+          1,
+          302
+        ]
+      ],
+      "reviews": [],
+      "secondsFromWindowStart": 2.5999999999999996
+    },
+    "seated": {
+      "n": 25,
+      "multi": 10,
+      "hold": 10,
+      "events": [],
+      "reviews": []
+    },
+    "paired": {
+      "n": 30,
+      "multi": 13,
+      "hold": 0,
+      "events": [],
+      "reviews": [
+        [
+          2.6,
+          2,
+          310
+        ]
+      ]
+    },
+    "pickup": {
+      "n": 36,
+      "multi": 0,
+      "hold": 0,
+      "events": [],
+      "reviews": []
+    },
+    "ppe": {
+      "n": 32,
+      "multi": 0,
+      "hold": 0,
+      "events": [],
+      "reviews": []
+    }
+  },
+  "summary": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "tn": 2,
+    "hold": 39,
+    "frames": 201
+  }
+}

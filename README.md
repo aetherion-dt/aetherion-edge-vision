@@ -20,6 +20,36 @@ Open a clip and select **Run on sample**. The two fire excerpts show the same in
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#scenes) · [SHA-256](media/scenes.json)
 
+## [Four-channel pose review](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
+
+Select **Start AI**. The four public pose clips play at 0.25× to preserve more observations. Local files and cameras run at normal speed. A gap over 0.55 s breaks pose history. Dashed boxes mark the last position after a sudden drop and loss of tracking. Review these separately from fall candidates. The paired clip combines two takes of one actor.
+
+![Four-channel pose review](docs/images/pose-desk.png)
+
+© Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ONNX](browser-models.json)
+
+**Frame precision / recall (%)** · One visual review of 27 frames from nine clips. Exclude six ambiguous bare-head labels. A bare head alone does not establish a violation. A hit anywhere in the frame counts, so incorrect locations can still score. This is a small development set with repeated scenes. The two flame excerpts share one incident.
+
+| Method | Passes | Flame | Helmet | Bare head |
+|---|---:|---:|---:|---:|
+| Full frame | 162 | 66.7 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 |
+| Both crops + full | 486 | 42.9 / 100.0 | 81.8 / 100.0 | 100.0 / 100.0 |
+| Adaptive + full | 267 | 50.0 / 100.0 | 90.0 / 100.0 | 100.0 / 100.0 |
+| Full + spatial check | 162 | 83.3 / 83.3 | 100.0 / 77.8 | 100.0 / 83.3 |
+| Adaptive + spatial check | 267 | 50.0 / 83.3 | 100.0 / 77.8 | 100.0 / 83.3 |
+
+The offline replay uses a 0.35 cutoff. Each scored frame has two preceding samples 0.2 s apart. Adaptive mode adds one crop for a weak, narrow detection or periodically probes alternating sides. The spatial check requires a same-class overlap (IoU ≥ 0.15) in one of the last two observations within 2 s. Full frame with spatial confirmation had fewer flame false positives (3 → 1), but missed one positive. Passes are model calls, not elapsed time.
+
+**Fall review at 5 Hz** · Score only the first candidate per clip against a coarse onset window. Forward and backward falls triggered at 3.6 and 4.6 s. The seated fall and half-scale composite were missed. Neither pickup nor sitting triggered an alert. Precision 2/2, recall 2/4. The composite produced a separate lost-track review at 2.6 s. It simulates smaller subjects and cannot validate real crowds. In 39/201 frames at least one pose was uncertain or no person was tracked. Browser timing varies.
+
+[scene_truth.json](research/scene_truth.json) · [scene_results.json](research/scene_results.json)
+
+```sh
+python research/scene_inputs.py
+node research/scene_eval.cjs
+node research/check-scene.cjs
+```
+
 ## [Live camera desk](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
 
 Select **Start AI** to run four public clips. Use the source menu on each tile for a local video or an available camera. Grant access only to cameras you intend to use. Choose distinct device names after granting permission. HTTPS or localhost is required. The camera menu uses browser media devices. Network streams require the local edge service.
@@ -30,7 +60,7 @@ Select **Start AI** to run four public clips. Use the source menu on each tile f
 
 One worker analyzes channels in turn. Choose person, vehicle, helmet absence or flame detection per channel. Switch to live video for smooth playback. The analysis view shows boxes on the sampled image, processing milliseconds and the latest per-channel sampling rate. Models download separately. Low rates can miss brief events.
 
-Two successive observations at or above the limit create a candidate. Two below the limit rearm it. A new playback loop resets the rule. The threshold for flame and missing helmets is one. Select an event to inspect the capture and mark it reviewed. The tab keeps at most 40 snapshots in memory. Stop and erase disconnects cameras and removes the list. No video upload or persistent identity. Use only with permission. Research use only.
+In standard mode, two successive observations at or above the limit create a candidate. Two below the limit rearm it. A new playback loop resets the rule. The threshold for flame and missing helmets is one. Select an event to inspect the capture and mark it reviewed. The tab keeps at most 40 snapshots in memory. Stop and erase disconnects cameras and removes the list. No video upload or persistent identity. Use only with permission. Research use only.
 
 The two construction views are from the same site. The parking examples cover night-time two-wheeler parking and a vehicle gate control. Numbers below count frames with at least two detections out of 45 at 5 Hz, with score ≥ 0.35. There are no reference counts or measured distances. The original retrieval study still uses 16 samples.
 

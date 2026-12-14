@@ -19,6 +19,8 @@ def build():
     for extra in [
         "quickstart.py",
         "public-files.json",
+        "research/scene_truth.json",
+        "research/scene_results.json",
         "LICENSE",
         "README.md",
         "README.ko.md",
