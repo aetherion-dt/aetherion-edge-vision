@@ -255,6 +255,51 @@
         background: #52351d;
         color: #fff0cf;
       }
+      #healthCards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 12px 0;
+      }
+      #healthCards > div {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #healthCards [data-health="fresh"] {
+        border-top-color: #0eb99c;
+      }
+      #healthCards :is([data-health="stale"], [data-health="error"]) {
+        border-top-color: #ee903c;
+      }
+      #healthCards strong {
+        font-size: 19px;
+      }
+      #reviewTools {
+        display: grid;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      #reviewTools input {
+        width: auto;
+      }
+      #shot[hidden] {
+        display: none;
+      }
+      @media (max-width: 860px) {
+        #healthCards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 500px) {
+        #healthCards > div {
+          font-size: 12px;
+          padding: 7px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -341,6 +386,11 @@
         <summary data-t="helpdesk"></summary>
         <small data-t="guide"></small>
       </details>
+      <details class="card2 pad" id="health">
+        <summary data-t="perf"></summary>
+        <div id="healthCards"></div>
+        <small data-t="perfHint"></small>
+      </details>
       <div id="riskGrid"></div>
       <small data-t="smokeNote"></small>
       <div class="board">
@@ -376,10 +426,26 @@
               ></label>
             </div>
           </div>
+          <div id="reviewTools">
+            <label
+              ><input type="checkbox" id="metadata" />
+              <span data-t="metadata"></span
+            ></label>
+            <select id="verdictFilter"></select>
+            <div class="buttons">
+              <span data-t="saveList"></span><button id="asJson">JSON</button
+              ><button id="asCsv">CSV</button>
+            </div>
+            <small data-t="exportNote"></small>
+          </div>
           <p id="stats"></p>
           <div id="reviewPanel" hidden>
             <img id="shot" alt="Event" />
             <p id="description"></p>
+            <label
+              ><span data-t="verdict"></span
+              ><select id="decision"></select
+            ></label>
             <div class="buttons">
               <button id="mark" class="primary"></button
               ><button id="focus" data-t="focus"></button
@@ -401,6 +467,7 @@
     <script src="scene-policy.js"></script>
     <script src="gap.js"></script>
     <script src="visual-live.js"></script>
+    <script src="telemetry.js"></script>
     <script src="dispatch.js"></script>
   </body>
 </html>

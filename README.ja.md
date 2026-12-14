@@ -6,6 +6,16 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [4チャンネルの監視と確認結果の保存](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
+
+AIを起動し、**チャンネルの状態**を開きます。直近60件について映像上の解析頻度と画像取得から結果受信までの遅延の95パーセンタイルを表示します。解析間隔が1秒を超えた回数も示します。ループや入力変更時にリセットします。
+
+![4チャンネルの監視と確認結果の保存](docs/images/health.png)
+
+Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](media/SOURCES.ja.md) · [Playwright](research/check-health.cjs)
+
+メタデータのみの設定にすると保存済みのイベント画像も破棄します。確認済み・誤報・判断保留を選んで結果を絞り込み、停止前にCSVまたはJSONで保存します。画像、ファイル名、カメラID、実時刻は含みません。JSONにはチャンネル指標も含まれます。保持するのは最大40件で、停止時に消去します。
+
 ## [手元の動画やカメラでモデルを比較](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 モデルの組み合わせと検出対象（人物または車両）を選び、動画を開くかカメラを起動します。縦横比を保った同じ画像を両モデルに渡します。タブを隠すか比較を終了するとカメラを解放します。録音・録画や動画の送信はありません。初回はHugging FaceとjsDelivrに接続します。大きいモデルの組み合わせでは重み約48 MBを取得します。実行前のサンプルには従来の組み合わせの事前解析結果を表示します。

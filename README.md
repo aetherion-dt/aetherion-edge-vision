@@ -6,6 +6,16 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Review four channels and export decisions](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
+
+Open **Channel health** after starting AI. Each channel retains the last 60 analyses. Hz uses video time. P95 includes image transfer and processing. Long gaps count intervals over one second between analyses. A loop or source change resets the window.
+
+![Review four channels and export decisions](docs/images/health.png)
+
+Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](media/SOURCES.md) · [Playwright](research/check-health.cjs)
+
+Choose metadata only to discard event snapshots. Mark an event confirmed, false alarm or uncertain. Filter by channel and decision, then save CSV or JSON before stopping. Both omit images, filenames, camera IDs and wall-clock times. JSON includes channel metrics. Stop clears the list. Retention is limited to 40 events.
+
 ## [Compare models on your own video](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 Choose the model pair and target, then choose a local video or start the webcam. Both models receive the same image with its aspect ratio preserved. The tab releases the camera when hidden or stopped. No audio, video upload or recording. Allow downloads from Hugging Face and jsDelivr. The larger pair needs about 48 MB of weights. Sample replay always uses the original pair until you start inference.

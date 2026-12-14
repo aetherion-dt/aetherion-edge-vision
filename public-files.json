@@ -162,6 +162,7 @@
   "studio.css",
   "studio.js",
   "styles.css",
+  "telemetry.js",
   "track.js",
   "translations.js",
   "trials.js",

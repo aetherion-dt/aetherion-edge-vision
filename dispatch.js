@@ -385,6 +385,7 @@
     if (ai) visual.start();
   };
   function reset(c) {
+    c.quality = qualityWindow();
     visual.clear(c);
     c.rev++;
     c.gap = c.expanded = null;
@@ -578,6 +579,7 @@
     c.visual = document.createElement("small");
     c.visual.className = "visionResult";
     el.append(c.readout, c.visual);
+    c.quality = qualityWindow();
     inputs.push(c);
     options(
       c.model,
@@ -609,6 +611,93 @@
     attach(c, key);
   });
   let category = "";
+  Object.assign(labels, {
+    perf: ["Channel health", "채널 상태", "チャンネルの状態"],
+    perfHint: [
+      "Last 60 samples per channel. Hz uses video time. P95 spans capture to result. Gaps count intervals over 1 s, not lost frames. Resets at loop or source change.",
+      "채널별 최근 60개 표본입니다. Hz는 영상 시간 기준이며 P95는 프레임 캡처부터 결과 수신까지의 지연입니다. 간격은 분석 사이가 1초를 넘은 횟수입니다. 반복 재생이나 소스 변경 시 초기화됩니다.",
+      "各チャンネルの直近60件です。Hzは映像上の時間、P95は画像取得から結果受信までの時間です。間隔は分析が1秒を超えて空いた回数です。ループや入力変更時にリセットします。",
+    ],
+    gaps: ["Gaps > 1 s", "1초 초과 간격", "1秒超の間隔"],
+    latency: ["Latency", "지연", "遅延"],
+    fresh: ["Updated", "갱신", "更新"],
+    waiting: ["Waiting", "대기 중", "待機中"],
+    samplesN: ["Samples", "분석 수", "解析数"],
+    verdict: ["Review decision", "검토 결과", "確認結果"],
+    confirmAlert: ["Confirmed", "확인됨", "確認済み"],
+    falseAlert: ["False alarm", "오경보", "誤報"],
+    uncertain: ["Uncertain", "판단 유보", "判断保留"],
+    allReviews: ["All decisions", "전체 검토 결과", "すべての結果"],
+    exportNote: [
+      "Export filtered events before stopping. No images, filenames, camera IDs or wall-clock times. JSON includes channel metrics.",
+      "중지 전에 필터링된 이벤트를 저장하세요. 이미지, 파일명, 카메라 ID, 실제 시각은 제외합니다. JSON에는 채널 지표가 포함됩니다.",
+      "停止前に絞り込んだイベントを保存してください。画像、ファイル名、カメラID、実時刻は含みません。JSONにはチャンネル指標も含まれます。",
+    ],
+    metadata: [
+      "Keep metadata only · discard snapshots",
+      "메타데이터만 보관 · 캡처 삭제",
+      "メタデータのみ保持・画像を破棄",
+    ],
+    saveList: ["Save filtered events", "검색 결과 저장", "絞り込み結果を保存"],
+  });
+  const decisions = [
+    ["", "allReviews"],
+    ["pending", "pending"],
+    ["reviewed", "done"],
+    ["confirmed", "confirmAlert"],
+    ["false_alarm", "falseAlert"],
+    ["uncertain", "uncertain"],
+  ];
+  const verdict = (e) => e.verdict || (e.done ? "reviewed" : "pending");
+  function health() {
+    return inputs.map((c) => ({
+      channel: c.i + 1,
+      ...c.quality.read(),
+      state: c.error
+        ? "error"
+        : c.key === "off"
+          ? "off"
+          : !ai || !c.at
+            ? "waiting"
+            : performance.now() - c.at > 3500
+              ? "stale"
+              : "fresh",
+    }));
+  }
+  function healthView() {
+    $("healthCards").innerHTML = health()
+      .map(
+        ({ channel, n, hz, p95, median, gaps, state }) =>
+          `<div data-health="${state}"><b>CH ${channel}</b> · ${state === "off" ? "OFF" : t(state)}<br><strong>${hz ?? "—"} Hz</strong>　${t("samplesN")} ${n}<br>${t("latency")} P95　${p95 ?? "—"} ms<br>ONNX P50　${median ?? "—"} ms<br>${t("gaps")}　${gaps}</div>`,
+      )
+      .join("");
+  }
+  function exportList(list, format) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([reviewExport(list, health(), format)], {
+        type: format === "json" ? "application/json" : "text/csv;charset=utf-8",
+      }),
+    );
+    a.download = "events." + format;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  $("verdictFilter").onchange = review;
+  $("decision").onchange = () => {
+    if (!selected) return;
+    selected.verdict = $("decision").value;
+    selected.done = selected.verdict !== "pending";
+    review();
+  };
+  $("metadata").onchange = () => {
+    if ($("metadata").checked) {
+      snapshot.getContext("2d").clearRect(0, 0, 480, 270);
+      events.forEach((e) => (e.image = null));
+    }
+    review();
+  };
+
   function review() {
     $("riskGrid").replaceChildren(
       ...[
@@ -637,9 +726,18 @@
     const visible = events.filter(
       (e) =>
         (!category || e.type === category) &&
+        (!$("verdictFilter").value ||
+          verdict(e) === $("verdictFilter").value) &&
         (!$("filter").value || String(e.i) === $("filter").value) &&
         (!$("openOnly").checked || !e.done),
     );
+    for (const [id, fmt] of [
+      ["asJson", "json"],
+      ["asCsv", "csv"],
+    ]) {
+      $(id).disabled = !visible.length;
+      $(id).onclick = () => exportList(visible, fmt);
+    }
     $("stats").textContent =
       visible.length +
       " / " +
@@ -655,7 +753,8 @@
           h = document.createElement("b"),
           s = document.createElement("small");
         h.textContent = title(e);
-        s.textContent = e.time + " · " + t(e.done ? "done" : "pending");
+        s.textContent =
+          e.time + " · " + t(decisions.find(([k]) => k === verdict(e))[1]);
         b.append(h, s);
         b.className = e.done ? "done" : "";
         b.onclick = () => {
@@ -669,7 +768,10 @@
     if (!visible.includes(selected)) selected = null;
     $("reviewPanel").hidden = !selected;
     if (selected) {
-      $("shot").src = selected.image;
+      $("decision").value = verdict(selected);
+      $("shot").hidden = !selected.image;
+      if (selected.image) $("shot").src = selected.image;
+      else $("shot").removeAttribute("src");
       $("description").textContent =
         title(selected) +
         " · " +
@@ -689,6 +791,7 @@
   $("filter").onchange = $("openOnly").onchange = review;
   $("mark").onclick = () => {
     selected.done = !selected.done;
+    selected.verdict = null;
     review();
   };
   $("focus").onclick = () => {
@@ -720,8 +823,9 @@
     snapshot = document.createElement("canvas");
   snapshot.width = 480;
   snapshot.height = 270;
-  function processFrame({ c, rev, key, sec }, boxes, ms) {
+  function processFrame({ c, rev, key, sec, captured }, boxes, ms) {
     if (rev !== c.rev || c.error) return;
+    c.quality.add(sec, performance.now() - captured, ms);
     const pose = key === "multi" ? c.pose(boxes, sec) : null;
     c.readout.textContent = "";
     if (pose && $("gap").checked && head) {
@@ -859,9 +963,11 @@
     for (const group of groups) {
       if (pose) type = group[0].state === "lost" ? "lost" : "multi";
       c.latched = true;
-      const g = snapshot.getContext("2d");
-      g.drawImage(frame, 0, 0, 480, 270);
-      g.drawImage(c.ctx.canvas, 0, 0, 480, 270);
+      if (!$("metadata").checked) {
+        const g = snapshot.getContext("2d");
+        g.drawImage(frame, 0, 0, 480, 270);
+        g.drawImage(c.ctx.canvas, 0, 0, 480, 270);
+      }
       events.unshift({
         i: c.i,
         rev,
@@ -872,7 +978,9 @@
         limit,
         model: key,
         n: group.length,
-        image: snapshot.toDataURL("image/jpeg", 0.8),
+        image: $("metadata").checked
+          ? null
+          : snapshot.toDataURL("image/jpeg", 0.8),
         done: false,
       });
       if (events.length > 40) events.pop();
@@ -908,6 +1016,7 @@
         c.miss = 0;
         c.latched = false;
       }
+      job.captured = performance.now();
       c.sample = v.currentTime;
       const s = Math.min(960 / v.videoWidth, 540 / v.videoHeight),
         w = v.videoWidth * s,
@@ -1021,6 +1130,7 @@
   $("stop").onclick = stop;
   window.addEventListener("pagehide", stop);
   function status() {
+    healthView();
     $("state").textContent = t(mode) + " " + detail;
     let count = 0;
     for (const c of inputs) {
@@ -1040,6 +1150,11 @@
     if (selected) $("focus").disabled = inputs[selected.i].rev !== selected.rev;
   }
   function language() {
+    const all = decisions.map(([k, v]) => [k, t(v)]);
+    options($("verdictFilter"), all, $("verdictFilter").value);
+    $("verdictFilter").ariaLabel = t("verdict");
+    options($("decision"), all.slice(1), $("decision").value);
+
     comparison();
     visual.paint();
     inputs.forEach((c) => visual.clear(c));

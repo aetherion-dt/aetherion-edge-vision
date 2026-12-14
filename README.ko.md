@@ -6,6 +6,16 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [4채널 관제와 검토 결과 저장](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
+
+AI를 시작한 뒤 **채널 상태**를 펼치세요. 채널별 최근 60회 분석에서 영상 시간 기준 처리 빈도와 캡처부터 결과 수신까지의 지연 P95를 표시합니다. 분석 사이가 1초를 넘으면 간격 횟수가 올라갑니다. 반복 재생이나 소스 변경 시 초기화됩니다.
+
+![4채널 관제와 검토 결과 저장](docs/images/health.png)
+
+Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](media/SOURCES.ko.md) · [Playwright](research/check-health.cjs)
+
+이미지를 남기지 않으려면 메타데이터만 보관을 켜세요. 기존 이벤트 캡처도 삭제됩니다. 확인됨·오경보·판단 유보를 선택하고 채널과 결과로 필터링한 뒤 중지 전에 CSV 또는 JSON으로 저장하세요. 이미지, 파일명, 카메라 ID와 실제 시각은 제외합니다. JSON은 채널 지표를 포함합니다. 최대 40건을 보관하고 중지 시 삭제합니다.
+
 ## [내 영상과 웹캠으로 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 실시간 비교 모델과 검출 대상(사람 또는 차량)을 고른 뒤 동영상을 선택하거나 웹캠을 시작하세요. 화면 비율을 유지한 같은 이미지가 두 모델에 전달됩니다. 탭을 숨기거나 비교를 종료하면 카메라가 해제됩니다. 음성 수집, 영상 업로드, 녹화는 없습니다. 모델과 실행 환경은 Hugging Face와 jsDelivr에서 받습니다. 큰 모델 조합은 가중치 약 48 MB를 받습니다. 실행 전 샘플에는 기존 모델의 사전 결과가 표시됩니다.
