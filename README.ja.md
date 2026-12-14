@@ -4,7 +4,17 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-[4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
+ブラウザでモデルを比較し、4つの映像からイベントを確認できるオープンソースの研究ツールです。インストールせずに36本のサンプルを試せます。ホームの6本は2モデルの同時実行に対応しています。研究や実習にご利用ください。
+
+[**デモを開く**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [映像一覧](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [監視画面](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [研究結果](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [端末の測定](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [セットアップ](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
+
+## [手元の動画やカメラでモデルを比較](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+モデルの組み合わせと検出対象（人物または車両）を選び、動画を開くかカメラを起動します。縦横比を保った同じ画像を両モデルに渡します。タブを隠すか比較を終了するとカメラを解放します。録音・録画や動画の送信はありません。初回はHugging FaceとjsDelivrに接続します。大きいモデルの組み合わせでは重み約48 MBを取得します。実行前のサンプルには従来の組み合わせの事前解析結果を表示します。
+
+![手元の動画やカメラでモデルを比較](docs/images/focus.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ja.md#industrial) · [Playwright](research/check-local.cjs)
 
 ## [4チャンネルの監視と確認結果の保存](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
 
@@ -15,14 +25,6 @@ AIを起動し、**チャンネルの状態**を開きます。直近60件につ
 Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](media/SOURCES.ja.md) · [Playwright](research/check-health.cjs)
 
 メタデータのみの設定にすると保存済みのイベント画像も破棄します。確認済み・誤報・判断保留を選んで結果を絞り込み、停止前にCSVまたはJSONで保存します。画像、ファイル名、カメラID、実時刻は含みません。JSONにはチャンネル指標も含まれます。保持するのは最大40件で、停止時に消去します。
-
-## [手元の動画やカメラでモデルを比較](https://aetherion-dt.github.io/aetherion-edge-vision/)
-
-モデルの組み合わせと検出対象（人物または車両）を選び、動画を開くかカメラを起動します。縦横比を保った同じ画像を両モデルに渡します。タブを隠すか比較を終了するとカメラを解放します。録音・録画や動画の送信はありません。初回はHugging FaceとjsDelivrに接続します。大きいモデルの組み合わせでは重み約48 MBを取得します。実行前のサンプルには従来の組み合わせの事前解析結果を表示します。
-
-![手元の動画やカメラでモデルを比較](docs/images/focus.png)
-
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ja.md#industrial) · [Playwright](research/check-local.cjs)
 
 ## [3つのオフライン評価を比較](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
 
@@ -50,6 +52,24 @@ node research/temporal-trial.cjs
 python3 research/trajectory.py
 python3 research/frame_trial.py
 ```
+
+## [端末での速度測定とオフライン実行](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+機器のページで**測定開始**を押します。オンライン測定にはインストールもカメラも不要です。公開画像3枚を決まった順で使い、モデルごとに1回の準備運転後、12回測定します。個別の測定値はJSONで保存できます。P50とP95はワーカーへの転送を含むブラウザ上の単一ストリームの結果です。
+
+![端末での速度測定とオフライン実行](docs/images/device-bench.png)
+
+オフラインで使うにはPython 3.9以降を用意し、リポジトリのフォルダーで最初のコマンドをオンラインで実行します。残りの2つはオフラインで動作します。[ローカルデモ](http://127.0.0.1:8787/)を開き、終了時はターミナルでCtrl+Cを押してください。
+
+```sh
+python3 offline.py prepare
+python3 offline.py check
+python3 offline.py serve
+```
+
+標準構成はホームの比較、速度測定、車両監視用に93 MBを取得します。全13モデルと実行環境を用意する場合は、3つのコマンドすべてに `--profile all` を追加してください（合計419 MB）。ファイルは `work/offline` に保存され、起動前にSHA-256を確認します。配布ZIPにキャッシュは含みません。サーバーにはこの端末からのみ接続できます。外部の資料や出典を開くにはインターネット接続が必要です。
+
+[ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](research/ort-web.json) · [Playwright](research/check-offline.cjs) · [Hardware](docs/hardware.ja.md) · [Licenses](media/SOURCES.ja.md)
 
 ## [ブラウザで2つのモデルを同時に実行](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 

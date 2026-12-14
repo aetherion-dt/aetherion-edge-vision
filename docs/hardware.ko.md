@@ -2,6 +2,24 @@
 
 [English](hardware.md) · [한국어](hardware.ko.md) · [日本語](hardware.ja.md)
 
+## [내 기기 속도 측정과 오프라인 실행](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+장치 페이지에서 **측정 시작**을 누르세요. 온라인 측정에는 설치나 카메라가 필요 없습니다. 공개 이미지 3장을 정해진 순서로 사용해 모델별로 한 번 예열한 뒤 12회 측정합니다. 개별 측정값은 JSON으로 받을 수 있습니다. P50과 P95는 작업 스레드로 전송하는 시간을 포함한 브라우저 단일 스트림 결과입니다.
+
+![내 기기 속도 측정과 오프라인 실행](images/device-bench.png)
+
+오프라인으로 사용하려면 Python 3.9 이상을 설치하고 저장소 폴더에서 첫 명령을 인터넷에 연결된 상태로 실행하세요. 이후 두 명령은 오프라인에서 작동합니다. [로컬 데모](http://127.0.0.1:8787/)를 열고 종료할 때는 터미널에서 Ctrl+C를 누르세요.
+
+```sh
+python3 offline.py prepare
+python3 offline.py check
+python3 offline.py serve
+```
+
+기본 구성은 첫 화면 비교, 장치 측정과 차량 관제용으로 93 MB를 받습니다. 모델 파일 13개와 실행 환경을 모두 준비하려면 세 명령 각각에 `--profile all`을 붙이세요(총 419 MB). 파일은 `work/offline`에 저장하고 실행 전 SHA-256을 검증합니다. 배포 ZIP에는 캐시가 없습니다. 서버는 이 기기에서만 접속할 수 있습니다. 외부 문서와 출처 링크에는 인터넷이 필요합니다.
+
+[ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](../research/ort-web.json) · [Playwright](../research/check-offline.cjs) · [Licenses](../media/SOURCES.ko.md)
+
 [브라우저 체험](https://aetherion-dt.github.io/aetherion-edge-vision/)은 별도 장비 없이 실행됩니다. 직접 움직임을 측정하려면 먼저 노트북 내장 카메라를 사용하세요. 설치와 테스트는 컴퓨터 한 대에서 끝납니다.
 
 | 사용자 | 구매 후보 | 선택 기준 |

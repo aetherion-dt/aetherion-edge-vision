@@ -1,0 +1,126 @@
+"""Prepare and serve a private, verified ONNX cache on loopback. Python 3.9+."""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+from quickstart import Handler, ROOT, ThreadingHTTPServer, public_path
+
+CACHE = ROOT / 'work' / 'offline'
+CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/'
+HF = 'https://huggingface.co/'
+MODELS = json.loads((ROOT/'browser-models.json').read_bytes())
+RUNTIME = json.loads((ROOT/'research/ort-web.json').read_bytes())
+PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS)}
+
+
+def assets(profile):
+    paths = {'/runtime/'+name:(name,CDN+name,digest) for name,digest in RUNTIME.items()}
+    for key in PROFILES[profile]:
+        path,digest=MODELS[key]
+        paths['/weights/'+path]=(key+'.onnx',HF+path,digest)
+    return paths
+
+
+def verified(file,digest):
+    if not file.is_file() or file.is_symlink():
+        return False
+    sha=hashlib.sha256()
+    with file.open('rb') as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''):
+            sha.update(block)
+    return sha.hexdigest()==digest
+
+
+def prepare(profile,fetch=False):
+    if CACHE.resolve()!=CACHE:
+        raise ValueError('Use a local cache directory without symbolic links')
+    if fetch:
+        CACHE.mkdir(parents=True,exist_ok=True)
+    paths={}
+    for route,(name,url,digest) in assets(profile).items():
+        target=CACHE/name
+        if not verified(target,digest):
+            if not fetch:
+                raise ValueError(f'{name} missing or changed. Run python3 offline.py prepare --profile {profile}')
+            print('Preparing',name,flush=True)
+            with tempfile.TemporaryDirectory(dir=CACHE) as folder:
+                tmp=Path(folder)/'asset'
+                with urlopen(url,timeout=120) as src, tmp.open('wb') as dst:
+                    if urlsplit(src.geturl()).scheme!='https':
+                        raise ValueError('HTTPS required')
+                    shutil.copyfileobj(src,dst)
+                if not verified(tmp,digest):
+                    raise ValueError('SHA-256 mismatch for '+name)
+                os.replace(tmp,target)
+        paths[route]=target
+    return paths
+
+
+class Offline(Handler):
+    def end_headers(self):
+        self.send_header('Content-Security-Policy', "connect-src 'self' blob: data:; media-src 'self' blob:; img-src 'self' blob: data:; worker-src 'self' blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:")
+        super().end_headers()
+
+    def send_head(self):
+        route=urlsplit(self.path).path
+        asset=self.server.assets.get(route)
+        file=public_path(self.path)
+        if asset is not None:
+            if asset.resolve()!=asset or not asset.is_file():
+                self.send_error(404)
+                return
+            stream=asset.open('rb')
+            self.remaining=asset.stat().st_size
+            mime={'.js':'application/javascript','.mjs':'application/javascript',
+                  '.wasm':'application/wasm','.onnx':'application/octet-stream'}[asset.suffix]
+        elif file and file.suffix in ('.html','.js'):
+            base=f'http://127.0.0.1:{self.server.server_port}'
+            content=file.read_text(encoding='utf-8').replace(CDN,base+'/runtime/')
+            if file.name=='onnx-common.js':
+                content=content.replace(HF,base+'/weights/')
+            if file.suffix=='.html':
+                content=content.replace('<title>','<title>[Offline] ')
+            body=content.encode('utf-8')
+            stream=io.BytesIO(body)
+            self.remaining=len(body)
+            mime='application/javascript' if file.suffix=='.js' else 'text/html'
+        else:
+            return super().send_head()
+        self.send_response(200)
+        self.send_header('Content-Type',mime)
+        self.send_header('Content-Length',str(self.remaining))
+        self.send_header('Cache-Control','no-cache')
+        self.end_headers()
+        return stream
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('action',choices=['prepare','check','serve'])
+    cli.add_argument('--profile',choices=PROFILES,default='pair')
+    cli.add_argument('--port',type=int,default=8787)
+    args=cli.parse_args()
+    try:
+        paths=prepare(args.profile,args.action=='prepare')
+    except (OSError,ValueError) as e:
+        cli.exit(1,str(e)+'\n')
+    print('Verified',len(paths),'assets,',sum(p.stat().st_size for p in paths.values()),'bytes')
+    if args.action=='serve':
+        ThreadingHTTPServer.request_queue_size=64
+        with ThreadingHTTPServer(('127.0.0.1',args.port),Offline) as server:
+            server.assets=paths
+            print(f'http://127.0.0.1:{server.server_port}/',flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+
+
+if __name__=='__main__':
+    main()

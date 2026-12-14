@@ -4,7 +4,17 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
+브라우저에서 두 모델을 비교하고 네 개 영상의 이벤트를 검토하는 오픈소스 연구 도구입니다. 설치 없이 샘플 36개를 둘러볼 수 있으며 첫 화면의 6개 장면에서는 두 모델을 직접 실행할 수 있습니다. 연구와 실습에 사용하세요.
+
+[**데모 시작**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [영상 모음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [연구 결과](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [기기 측정](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [설치](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
+
+## [내 영상과 웹캠으로 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+실시간 비교 모델과 검출 대상(사람 또는 차량)을 고른 뒤 동영상을 선택하거나 웹캠을 시작하세요. 화면 비율을 유지한 같은 이미지가 두 모델에 전달됩니다. 탭을 숨기거나 비교를 종료하면 카메라가 해제됩니다. 음성 수집, 영상 업로드, 녹화는 없습니다. 모델과 실행 환경은 Hugging Face와 jsDelivr에서 받습니다. 큰 모델 조합은 가중치 약 48 MB를 받습니다. 실행 전 샘플에는 기존 모델의 사전 결과가 표시됩니다.
+
+![내 영상과 웹캠으로 모델 비교](docs/images/focus.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ko.md#industrial) · [Playwright](research/check-local.cjs)
 
 ## [4채널 관제와 검토 결과 저장](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
 
@@ -15,14 +25,6 @@ AI를 시작한 뒤 **채널 상태**를 펼치세요. 채널별 최근 60회 �
 Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](media/SOURCES.ko.md) · [Playwright](research/check-health.cjs)
 
 이미지를 남기지 않으려면 메타데이터만 보관을 켜세요. 기존 이벤트 캡처도 삭제됩니다. 확인됨·오경보·판단 유보를 선택하고 채널과 결과로 필터링한 뒤 중지 전에 CSV 또는 JSON으로 저장하세요. 이미지, 파일명, 카메라 ID와 실제 시각은 제외합니다. JSON은 채널 지표를 포함합니다. 최대 40건을 보관하고 중지 시 삭제합니다.
-
-## [내 영상과 웹캠으로 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/)
-
-실시간 비교 모델과 검출 대상(사람 또는 차량)을 고른 뒤 동영상을 선택하거나 웹캠을 시작하세요. 화면 비율을 유지한 같은 이미지가 두 모델에 전달됩니다. 탭을 숨기거나 비교를 종료하면 카메라가 해제됩니다. 음성 수집, 영상 업로드, 녹화는 없습니다. 모델과 실행 환경은 Hugging Face와 jsDelivr에서 받습니다. 큰 모델 조합은 가중치 약 48 MB를 받습니다. 실행 전 샘플에는 기존 모델의 사전 결과가 표시됩니다.
-
-![내 영상과 웹캠으로 모델 비교](docs/images/focus.png)
-
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ko.md#industrial) · [Playwright](research/check-local.cjs)
 
 ## [세 가지 실험 결과 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
 
@@ -50,6 +52,24 @@ node research/temporal-trial.cjs
 python3 research/trajectory.py
 python3 research/frame_trial.py
 ```
+
+## [내 기기 속도 측정과 오프라인 실행](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+장치 페이지에서 **측정 시작**을 누르세요. 온라인 측정에는 설치나 카메라가 필요 없습니다. 공개 이미지 3장을 정해진 순서로 사용해 모델별로 한 번 예열한 뒤 12회 측정합니다. 개별 측정값은 JSON으로 받을 수 있습니다. P50과 P95는 작업 스레드로 전송하는 시간을 포함한 브라우저 단일 스트림 결과입니다.
+
+![내 기기 속도 측정과 오프라인 실행](docs/images/device-bench.png)
+
+오프라인으로 사용하려면 Python 3.9 이상을 설치하고 저장소 폴더에서 첫 명령을 인터넷에 연결된 상태로 실행하세요. 이후 두 명령은 오프라인에서 작동합니다. [로컬 데모](http://127.0.0.1:8787/)를 열고 종료할 때는 터미널에서 Ctrl+C를 누르세요.
+
+```sh
+python3 offline.py prepare
+python3 offline.py check
+python3 offline.py serve
+```
+
+기본 구성은 첫 화면 비교, 장치 측정과 차량 관제용으로 93 MB를 받습니다. 모델 파일 13개와 실행 환경을 모두 준비하려면 세 명령 각각에 `--profile all`을 붙이세요(총 419 MB). 파일은 `work/offline`에 저장하고 실행 전 SHA-256을 검증합니다. 배포 ZIP에는 캐시가 없습니다. 서버는 이 기기에서만 접속할 수 있습니다. 외부 문서와 출처 링크에는 인터넷이 필요합니다.
+
+[ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](research/ort-web.json) · [Playwright](research/check-offline.cjs) · [Hardware](docs/hardware.ko.md) · [Licenses](media/SOURCES.ko.md)
 
 ## [브라우저에서 두 모델 동시 실행](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 

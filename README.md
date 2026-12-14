@@ -4,7 +4,17 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
+Compare computer vision models in your browser, review events from four video sources and reproduce the research locally. Start with one of 36 bundled samples. The six scenes on the home page support paired inference. This is an experimental tool for research and teaching.
+
+[**Start here**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Video library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [Live monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [Research results](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [Test your device](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [Setup](docs/hardware.md) · [Licenses](media/SOURCES.md)
+
+## [Compare models on your own video](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+Choose the model pair and target, then choose a local video or start the webcam. Both models receive the same image with its aspect ratio preserved. The tab releases the camera when hidden or stopped. No audio, video upload or recording. Allow downloads from Hugging Face and jsDelivr. The larger pair needs about 48 MB of weights. Sample replay always uses the original pair until you start inference.
+
+![Compare models on your own video](docs/images/focus.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.md#industrial) · [Playwright](research/check-local.cjs)
 
 ## [Review four channels and export decisions](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
 
@@ -15,14 +25,6 @@ Open **Channel health** after starting AI. Each channel retains the last 60 anal
 Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](media/SOURCES.md) · [Playwright](research/check-health.cjs)
 
 Choose metadata only to discard event snapshots. Mark an event confirmed, false alarm or uncertain. Filter by channel and decision, then save CSV or JSON before stopping. Both omit images, filenames, camera IDs and wall-clock times. JSON includes channel metrics. Stop clears the list. Retention is limited to 40 events.
-
-## [Compare models on your own video](https://aetherion-dt.github.io/aetherion-edge-vision/)
-
-Choose the model pair and target, then choose a local video or start the webcam. Both models receive the same image with its aspect ratio preserved. The tab releases the camera when hidden or stopped. No audio, video upload or recording. Allow downloads from Hugging Face and jsDelivr. The larger pair needs about 48 MB of weights. Sample replay always uses the original pair until you start inference.
-
-![Compare models on your own video](docs/images/focus.png)
-
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.md#industrial) · [Playwright](research/check-local.cjs)
 
 ## [Explore three offline studies](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
 
@@ -50,6 +52,24 @@ node research/temporal-trial.cjs
 python3 research/trajectory.py
 python3 research/frame_trial.py
 ```
+
+## [Benchmark your device and run offline](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+
+Try **Run benchmark** on the device page. No camera or installation is needed for the online test. Each model processes three public images in a fixed order, one warm-up and 12 timed passes. Export the individual durations as JSON. P50 and P95 include transfer to the worker. They describe one stream in the browser.
+
+![Benchmark your device and run offline](docs/images/device-bench.png)
+
+For offline use, install Python 3.9 or later and open the repository directory. Run the first command while online. The other commands work without internet. Open [the local demo](http://127.0.0.1:8787/) and press Ctrl+C in the terminal to stop it.
+
+```sh
+python3 offline.py prepare
+python3 offline.py check
+python3 offline.py serve
+```
+
+The default pair profile downloads 93 MB for home comparisons, this benchmark and vehicle monitoring. Add `--profile all` to all three commands for all 13 model files and the runtime (419 MB total). Files stay under `work/offline` and are checked against SHA-256 before serving. The archive excludes this cache. Keep the local server on loopback. External documentation and source links still need internet.
+
+[ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](research/ort-web.json) · [Playwright](research/check-offline.cjs) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
 ## [Run both models in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 

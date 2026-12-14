@@ -260,6 +260,7 @@
        `<tr><td>CH 0${id}</td><td>${r.fps}</td><td>${r.sampled_processing_p95_ms} ms</td><td>${r.dropped}</td></tr>`,
    )
    .join("")}</table></div>`;
+    mountProbe(main);
     $("test").onclick = async () => {
       try {
         const gpu = await navigator.gpu?.requestAdapter();
