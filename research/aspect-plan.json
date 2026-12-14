@@ -1,0 +1,17 @@
+{
+  "question": "How much of the observed source-input gain comes from photos with a frame shape different from common widescreen video?",
+  "status": "Exploratory follow-up to the aggregate Chrome result. Bins fixed before computing their counts. Same 300 evaluation photos. No new inference, no independent field test, no refitting.",
+  "inputs": {
+    "outputs/browser-inputs.json": "45d28dfcf750d61469d734c9a172429eb4cbd39afa07349e4d5acdac8744fc97",
+    "outputs/detector-holdout.json": "5110f869410d05cbdf4e27134d414316ba0a070a705c4030549637b99254663a"
+  },
+  "metadata": "COCO val2017 image width and height, joined on the verified COCO image ID. The browser runner verified decoded dimensions before drawing. No photo content or annotation geometry in the output.",
+  "partition": [
+    "portrait: width < height",
+    "standard: height <= width and 5 * width < 8 * height",
+    "wide: 5 * width >= 8 * height"
+  ],
+  "overlap": "near169 is a subset of wide with abs(9 * width - 16 * height) <= 0.01 * 16 * height. Show its size separately, never add it to totals.",
+  "endpoints": "For each fixed policy report the number of photos, photos with small people, small person annotations, paired totals for small true positives and all person false positives, and the counts of photos with net gains, ties and losses for small true positives.",
+  "limits": "Descriptive counts only. No ranking or extrapolation to widescreen cameras. Aspect ratio, content, resolution and crowding vary jointly. Retain all rows, including negative images and groups with sparse or no observations. No percentages when the denominator is zero."
+}
