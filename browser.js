@@ -99,26 +99,27 @@ async function infer(id, key, t) {
   const start = performance.now(),
     w = frame.width,
     h = frame.height,
+    side = key === "rf" ? 384 : 640,
     s = 640 / Math.max(w, h),
     x = Math.floor((640 - Math.round(w * s)) / 2),
     y = Math.floor((640 - Math.round(h * s)) / 2);
   f.drawImage(video, 0, 0, w, h);
   b.fillStyle = "#727272";
-  b.fillRect(0, 0, 640, 640);
-  if (key === "dfine") b.drawImage(frame, 0, 0, 640, 640);
+  b.fillRect(0, 0, side, side);
+  if (key === "dfine" || key === "rf") b.drawImage(frame, 0, 0, side, side);
   else b.drawImage(frame, x, y, Math.round(w * s), Math.round(h * s));
-  const rgba = b.getImageData(0, 0, 640, 640).data,
-    N = 640 * 640,
+  const rgba = b.getImageData(0, 0, side, side).data,
+    N = side * side,
     rgb = new Float32Array(3 * N);
   for (let i = 0; i < N; i++)
     for (let j = 0; j < 3; j++) rgb[j * N + i] = rgba[4 * i + j] / 255;
   const net = session,
     result = await net.run({
-      [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, 640, 640]),
+      [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
     });
   if (id !== generation) return;
   let boxes =
-    key === "dfine"
+    key === "dfine" || key === "rf"
       ? decodeDFine(result, w, h)
       : decode(
           result[net.outputNames[0]],
@@ -319,6 +320,7 @@ function loadExamples() {
           ({
             multi: "fall",
             dfine: "person",
+            rf: "person",
             newperson: "person",
             newcar: "vehicle",
             newppe: "ppe",
@@ -345,12 +347,12 @@ function decodeDFine({ logits, pred_boxes }, w, h) {
     boxes = [],
     scores = logits.data;
   for (let i = 0; i < logits.dims[1]; i++) {
-    const offset = i * 80,
-      logit = scores[offset],
+    const offset = i * logits.dims[2],
+      logit = scores[offset + (logits.dims[2] === 91 ? 1 : 0)],
       p = 1 / (1 + Math.exp(-logit));
     if (
       p < 0.35 ||
-      scores.subarray(offset + 1, offset + 80).some((v) => v > logit)
+      scores.subarray(offset, offset + logits.dims[2]).some((v) => v > logit)
     )
       continue;
     const [cx, cy, width, height] = rects.subarray(i * 4, i * 4 + 4);

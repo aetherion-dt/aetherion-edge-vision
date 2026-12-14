@@ -86,3 +86,11 @@ The overview screenshot contains a resized video frame with detection overlays. 
 - docs/images/range.png · Slleong · [Kwasa Damansara Station 2](https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm) · CC0
 - [D-FINE Nano ONNX FP32 / INT8](https://huggingface.co/onnx-community/dfine-nano-coco-ONNX/tree/89df95b0e8575ff9879f13351bafe69bbe8e6823) · Apache-2.0 · [SHA-256](../browser-models.json)
 - [COCO val2017](https://cocodataset.org/#termsofuse) · [IDs + SHA-256](../outputs/range.json)
+
+## 21–30
+
+- [Ultralytics Construction-PPE Dataset](https://docs.ultralytics.com/datasets/detect/construction-ppe/) · Ultralytics team · November 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [ZIP](https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip) · SHA-256 `e5817aa9c73f33e525d76ca6bc6af4e4eac9dcea9bcfef1cfd1a71c09fbc1232` · 800 train / 200 val · 48×48 crops → [metrics](../outputs/safety.json)
+- Alam et al. · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [160 links and derived tags](../outputs/catalogue.json) · [Subject 2–4 · 05–08 · ADL + Fall](../outputs/extension.json)
+- [RF-DETR Nano ONNX](https://huggingface.co/onnx-community/rfdetr_nano-ONNX/tree/eae21cee0687a91bcf9fa071605c48d7705d2d91) · Apache-2.0 · [SHA-256](../browser-models.json)
+- [TrackEval](https://github.com/JonathonLuiten/TrackEval) · HOTA / IDF1 · [synthetic 3D](../research/world.cjs)
+- [M2M100 418M](https://huggingface.co/facebook/m2m100_418M) · local translation drafts / 로컬 번역 초안 / ローカル翻訳草案

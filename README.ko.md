@@ -6,6 +6,43 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [21–30 · 동작과 검출 실험](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
+
+[RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ko.md)
+
+공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 일부 보조 문구는 기계 번역 초안입니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 16편 중 1편은 합성입니다.
+
+![동작과 검출 실험](docs/images/experiments.png)
+
+COCO 100장에서 확대를 추가하면 작은 사람 276명 중 정탐은 82건에서 132건, 오탐은 70건에서 96건으로 늘었습니다. 기존 평가 대상 3명의 새 영상에서 시계열 모델은 쓰러짐 12편 중 7편을 찾았고 일상 동작 12편 중 9편을 오탐했습니다. 영상 단위 결과입니다. 현장 경보 지연과 다른 시설에서의 성능은 미검증입니다. 추적 점수는 합성 입력으로만 측정했습니다.
+
+| COCO · score ≥ 0.35 · IoU ≥ 0.5 | TP | FP | FN | Recall · < 1024 px² |
+|---|---:|---:|---:|---:|
+| YOLO26n | 246 | 27 | 259 | 26.4% |
+| D-FINE Nano | 350 | 272 | 155 | 48.6% |
+| RF-DETR Nano · 384 | 275 | 70 | 230 | 29.7% |
+| RF-DETR Nano + ROI | 333 | 96 | 172 | 47.8% |
+
+Python 3로 로컬 서버를 점검하고 데모를 여세요. 브라우저 추론 시 가중치를 별도로 내려받습니다.
+
+```sh
+python3 research/preflight.py
+python3 quickstart.py
+```
+
+[COCO](research/range_eval.py) · [PPE CNN](research/safety_train.py) · [TrackEval 1.3.0](research/world.py) · [GMDCSA-24](research/catalogue.py)
+
+```sh
+node research/world.cjs
+python3 research/world.py
+python3 research/catalogue.py
+python3 research/safety_train.py
+python3 research/range_eval.py
+# GMDCSA-24 · locked.json + work/six/*.onnx
+python3 research/cohort.py --extend
+python3 research/locked.py --extend
+```
+
 ## [13~20 · 영상 연구 워크스페이스](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 [원거리 비교](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [영상 라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [장치 확인](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)

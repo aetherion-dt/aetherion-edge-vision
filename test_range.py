@@ -16,7 +16,8 @@ class RangeTests(unittest.TestCase):
         ids = {s["id"] for s in samples}
         self.assertEqual(len(ids), 100)
         self.assertTrue(ids.isdisjoint(r["id"] for r in read("vehicle-pairs")))
-        for j in range(4):
+        self.assertEqual(len(data["models"]), 6)
+        for j in range(6):
             counts = [s["scores"][j] for s in samples]
             self.assertEqual(sum(a + c for a, b, c, d, e in counts), 505)
             self.assertEqual(sum(d + e for a, b, c, d, e in counts), 276)
@@ -28,7 +29,7 @@ class RangeTests(unittest.TestCase):
         for frames in data["clips"].values():
             for i, r in enumerate(frames):
                 self.assertAlmostEqual(r["t"], i / 5)
-                self.assertEqual(len(r["pairs"]), 4)
+                self.assertEqual(len(r["pairs"]), 6)
 
     def test_filtered(self):
         mon = read("monitor")

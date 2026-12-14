@@ -21,6 +21,7 @@
     ],
     [
       "RESEARCH",
+      ["experiments", "추가 실험", "M4 19h16M5 16l4-6 4 3 6-9"],
       [
         "range",
         "원거리 비교",
@@ -80,7 +81,7 @@
  .top{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:58px;padding:5px 0;margin-bottom:20px}.top b{margin-right:auto}.top button{border:1px solid var(--line);padding:7px 10px}.top span{font-size:12px;color:var(--muted)}
  .git{margin-top:auto;padding-top:18px;font-size:13px}#more,#veil{display:none}
  @media(max-width:1100px){nav{display:none}:host([open]) nav{display:flex}:host([open]) #veil{display:block;background:#050c18a6;position:fixed;inset:0;z-index:1000;border-radius:0}#more{display:flex}.top{margin-bottom:12px;gap:6px}.top b{font-size:13px}.top span{display:none}.top button{font-size:13px;padding:7px}}
- </style><div class="top"><button id="more" aria-label="전체 메뉴" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button><button id="back">${back ? "← 이전" : "⌂ 홈"}</button><span>Edge Vision　/</span><b>${name}</b><button id="theme"></button></div><button id="veil" aria-label="메뉴 닫기"></button>
+ #locale{background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;border-radius:8px;padding:6px;max-width:100px}@media(max-width:550px){.top b{display:none}#locale{margin-left:auto;max-width:82px}} </style><div class="top"><button id="more" aria-label="전체 메뉴" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button><button id="back">${back ? "← 이전" : "⌂ 홈"}</button><span>Edge Vision　/</span><b>${name}</b><select id="locale" aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="theme"></button></div><button id="veil" aria-label="메뉴 닫기"></button>
  <nav aria-label="데모 이동"><a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
  ${pages.map(([group, ...items]) => "<h3>" + group + "</h3>" + items.map(([file, title, d]) => `<a href="${file === "index" ? "./" : file + ".html"}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}${title}</a>`).join("")).join("")}
  <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a></nav>`;
@@ -142,4 +143,13 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
       localStorage.setItem(dir + "theme", day ? "day" : "dark");
     } catch {}
   };
+  function loadScript(src, done) {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = done;
+    document.head.append(script);
+  }
+  loadScript("translations.js", () =>
+    loadScript("i18n.js", () => window.localizeVision(root, dir)),
+  );
 })();

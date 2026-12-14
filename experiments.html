@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vision · Experiments</title>
+    <link rel="stylesheet" href="studio.css" />
+    <style>
+      #studio {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pad {
+        min-width: 0;
+      }
+      #world {
+        width: 100%;
+        display: block;
+        background: #08111c;
+        border-radius: 12px;
+      }
+      #clips {
+        max-height: 235px;
+        overflow: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+        gap: 8px;
+        margin-top: 16px;
+      }
+      #clips a {
+        border: 1px solid var(--line);
+        padding: 12px;
+        border-radius: 8px;
+      }
+      #clock {
+        flex: 1;
+        min-width: 75px;
+      }
+      #studio h1 {
+        margin: 4px 0;
+      }
+      #studio p {
+        line-height: 1.55;
+      }
+      #studio .two {
+        align-items: stretch;
+      }
+      #studio select {
+        max-width: 100%;
+      }
+      #studio table {
+        white-space: nowrap;
+      }
+      .readout {
+        font: 600 14px monospace;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main id="studio" translate="no"><p>Loading…</p></main>
+    <script src="navigation.js"></script>
+    <script src="experiments.js"></script>
+  </body>
+</html>

@@ -6,6 +6,43 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [21–30 · 動作と検出の実験](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
+
+[RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ja.md)
+
+公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。一部の補足文は機械翻訳の草案です。メタデータ検索から原本160本に移動できます。内蔵サンプル16本のうち1本は合成です。
+
+![動作と検出の実験](docs/images/experiments.png)
+
+COCO 100枚で拡大を追加すると、小人物276件中の正検出は82件から132件、誤検出は70件から96件に増えました。同じ評価対象者3人の追加映像で時系列モデルは転倒12本中7本を検出し、日常動作12本中9本を誤検出しました。映像単位の結果です。現場での遅延や別施設での性能は未検証です。追跡指標は合成入力のみで測定しました。
+
+| COCO · score ≥ 0.35 · IoU ≥ 0.5 | TP | FP | FN | Recall · < 1024 px² |
+|---|---:|---:|---:|---:|
+| YOLO26n | 246 | 27 | 259 | 26.4% |
+| D-FINE Nano | 350 | 272 | 155 | 48.6% |
+| RF-DETR Nano · 384 | 275 | 70 | 230 | 29.7% |
+| RF-DETR Nano + ROI | 333 | 96 | 172 | 47.8% |
+
+Python 3でローカルサーバーを点検してデモを開きます。ブラウザ推論時に重みを取得します。
+
+```sh
+python3 research/preflight.py
+python3 quickstart.py
+```
+
+[COCO](research/range_eval.py) · [PPE CNN](research/safety_train.py) · [TrackEval 1.3.0](research/world.py) · [GMDCSA-24](research/catalogue.py)
+
+```sh
+node research/world.cjs
+python3 research/world.py
+python3 research/catalogue.py
+python3 research/safety_train.py
+python3 research/range_eval.py
+# GMDCSA-24 · locked.json + work/six/*.onnx
+python3 research/cohort.py --extend
+python3 research/locked.py --extend
+```
+
 ## [13〜20 · 映像研究ワークスペース](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 [遠距離比較](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [映像ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [端末確認](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)

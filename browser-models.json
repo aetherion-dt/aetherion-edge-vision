@@ -34,5 +34,9 @@
   "int8": [
     "onnx-community/dfine-nano-coco-ONNX/resolve/89df95b0e8575ff9879f13351bafe69bbe8e6823/onnx/model_int8.onnx",
     "ee34d851a43b1300b73b3a5d16c125de0aa8acc1f0ae7035ca0ee7c86885f51c"
+  ],
+  "rf": [
+    "onnx-community/rfdetr_nano-ONNX/resolve/eae21cee0687a91bcf9fa071605c48d7705d2d91/onnx/model.onnx",
+    "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee"
   ]
 }

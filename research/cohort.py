@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+import sys
 import cv2
 from field import model, poses
 
@@ -88,7 +89,7 @@ if __name__ == "__main__":
                     (s, k, i)
                     for s in range(1, 5)
                     for k in ("ADL", "Fall")
-                    for i in range(1, 9 if s == 1 else 5)
+                    for i in range(1, 9 if s == 1 or "--extend" in sys.argv else 5)
                 ],
             )
         )

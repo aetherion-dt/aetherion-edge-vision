@@ -12,11 +12,11 @@ ROOT = Path("work/six")
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
-def cohort(train):
+def cohort(train, extra=False):
     rows = []
     for s in [1] if train else [2, 3, 4]:
         for kind in ("ADL", "Fall"):
-            for n in range(1, 9 if train else 5):
+            for n in range(5, 9) if extra else range(1, 9 if train else 5):
                 name = f"{s}-{kind}-{n:02}"
                 row = json.loads((ROOT / (name + ".json")).read_text())
                 if (row["id"], row["subject"], row["room"], row["label"]) != (
@@ -157,7 +157,13 @@ def run():
         models[kind] = session
     hashes = {k: sha((ROOT / (k + ".onnx")).read_bytes()) for k in models}
     (ROOT / "freeze.json").write_text(json.dumps(hashes))
-    test = cohort(False)
+    score(train, key, models, hashes, False)
+
+
+def score(train, key, models, hashes, extra):
+    test = cohort(False, extra)
+    if extra:
+        assert not {r["sha256"] for r in cohort(False)} & {r["sha256"] for r in test}
     if len({r["sha256"] for r in train + test}) != len(train + test):
         raise ValueError("duplicate")
     for k in ("room", "subject"):
@@ -200,8 +206,24 @@ def run():
         test=manifest(test),
         scores=results,
     )
-    Path("outputs/locked.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path("outputs/extension.json" if extra else "outputs/locked.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":
-    run()
+    if sys.argv[1:] == ["--extend"]:
+        previous = json.loads(Path("outputs/locked.json").read_text())
+        train = cohort(True)
+        key = sha(json.dumps(manifest(train), sort_keys=True).encode())
+        assert key == previous["approved"]
+        models = {}
+        for k, digest in previous["hashes"].items():
+            path = ROOT / (k + ".onnx")
+            assert sha(path.read_bytes()) == digest
+            models[k] = ort.InferenceSession(
+                str(path), providers=["CPUExecutionProvider"]
+            )
+        score(train, key, models, previous["hashes"], True)
+    else:
+        run()

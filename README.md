@@ -6,6 +6,43 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [21–30 · Motion and detection](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
+
+[RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.md)
+
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. Some secondary text uses draft machine translations. The catalogue links to 160 source clips by metadata. The 16 bundled samples include one synthetic clip.
+
+![Motion and detection](docs/images/experiments.png)
+
+Zoom raised small-person hits from 82 to 132 of 276 and false positives from 70 to 96 on 100 COCO images. The temporal classifier detected 7 of 12 falls and flagged 9 of 12 daily activities on new clips of the same three test subjects. These are clip labels. Field alert latency and cross-site performance remain unverified. Tracking scores use synthetic inputs only.
+
+| COCO · score ≥ 0.35 · IoU ≥ 0.5 | TP | FP | FN | Recall · < 1024 px² |
+|---|---:|---:|---:|---:|
+| YOLO26n | 246 | 27 | 259 | 26.4% |
+| D-FINE Nano | 350 | 272 | 155 | 48.6% |
+| RF-DETR Nano · 384 | 275 | 70 | 230 | 29.7% |
+| RF-DETR Nano + ROI | 333 | 96 | 172 | 47.8% |
+
+Run the offline server check with Python 3, then open the demo. Browser inference downloads model weights on demand.
+
+```sh
+python3 research/preflight.py
+python3 quickstart.py
+```
+
+[COCO](research/range_eval.py) · [PPE CNN](research/safety_train.py) · [TrackEval 1.3.0](research/world.py) · [GMDCSA-24](research/catalogue.py)
+
+```sh
+node research/world.cjs
+python3 research/world.py
+python3 research/catalogue.py
+python3 research/safety_train.py
+python3 research/range_eval.py
+# GMDCSA-24 · locked.json + work/six/*.onnx
+python3 research/cohort.py --extend
+python3 research/locked.py --extend
+```
+
 ## [13–20 · Research workspace](https://aetherion-dt.github.io/aetherion-edge-vision/)
 
 [Distance experiment](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [Video library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [Device checks](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)

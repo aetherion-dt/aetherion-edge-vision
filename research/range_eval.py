@@ -15,22 +15,30 @@ def model(key):
     path, digest = MODELS[key]
     loc = download(
         "https://huggingface.co/" + path,
-        (Path("work/next") if key in ("dfine", "int8") else CACHE) / (key + ".onnx"),
+        (
+            Path("work/next")
+            if key in ("dfine", "int8")
+            else Path("work/v1")
+            if key == "rf"
+            else CACHE
+        )
+        / (key + ".onnx"),
         digest,
     )
-    if key not in ("dfine", "int8"):
+    if key not in ("dfine", "int8", "rf"):
         return Detector(loc, [0], 0.1)
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 4
     net = ort.InferenceSession(str(loc), opts, providers=["CPUExecutionProvider"])
 
     def detect(im):
-        x = cv2.dnn.blobFromImage(im, 1 / 255, (640, 640), swapRB=True)
+        side, person = (384, 1) if key == "rf" else (640, 0)
+        x = cv2.dnn.blobFromImage(im, 1 / 255, (side, side), swapRB=True)
         scores, rects = net.run(["logits", "pred_boxes"], {"pixel_values": x})
         out = []
         for logits, (cx, cy, w, h) in zip(scores[0], rects[0]):
-            p = 1 / (1 + np.exp(-logits[0]))
-            if p >= 0.1 and logits.argmax() == 0:
+            p = 1 / (1 + np.exp(-logits[person]))
+            if p >= 0.1 and logits.argmax() == person:
                 out.append(
                     [
                         "person",
@@ -94,14 +102,18 @@ def count(pred, im, anns):
 
 
 def run():
-    nets = [model(k) for k in ["vehicle", "newcar", "dfine"]]
+    nets = [model(k) for k in ["vehicle", "newcar", "dfine", "rf"]]
 
     def predict(im, idx):
-        pairs = [None] * 4
-        for j in range(4):
-            i = (idx + j) % 4
+        pairs = [None] * 6
+        for j in range(6):
+            i = (idx + j) % 6
             start = perf_counter()
-            boxes, crop = zoom(nets[1], im) if i == 3 else (nets[i](im), None)
+            boxes, crop = (
+                zoom(nets[1 if i == 3 else 3], im)
+                if i in (3, 5)
+                else (nets[3 if i == 4 else i](im), None)
+            )
             pairs[i] = dict(
                 ms=round(1000 * (perf_counter() - start), 2), boxes=boxes, crop=crop
             )
@@ -113,7 +125,7 @@ def run():
         path = photo(entry)
         image = cv2.imread(str(path))
         if not j:
-            for i in range(4):
+            for i in range(6):
                 predict(image, i)
         results = predict(image, j)
         samples.append(
@@ -151,7 +163,14 @@ def run():
     Path("outputs/range.json").write_text(
         json.dumps(
             dict(
-                models=["YOLO11n", "YOLO26n", "D-FINE Nano", "YOLO26n + ROI"],
+                models=[
+                    "YOLO11n",
+                    "YOLO26n",
+                    "D-FINE Nano",
+                    "YOLO26n + ROI",
+                    "RF-DETR Nano",
+                    "RF-DETR + ROI",
+                ],
                 samples=samples,
                 clips=clips,
             ),
