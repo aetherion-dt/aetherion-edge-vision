@@ -1,0 +1,34 @@
+{
+  "question": "Is the higher latency observed late in a long session also present in a fresh browser during the same time window?",
+  "motivation": "Exploratory diagnostic specified after observing a wall-clock increase across three overlapping local browser sessions. A single machine, one public clip and one model pair. No causal claims.",
+  "revision": "4e011a9",
+  "run": "Offline study profile. Chrome with two ONNX Runtime Web WASM workers. Source input on mdina, both detectors at 0.35. Toggle B to 0.51 and back after collecting time. Each worker pair receives 30 seconds between seeks.",
+  "long": {
+    "minutes": 450,
+    "order": "frame = 4 * ((7 * slot + 2) mod 40)",
+    "samples": 900
+  },
+  "fresh": [
+    {
+      "minutes": 20,
+      "slots": [
+        760,
+        799
+      ],
+      "target": "after",
+      "offsetSeconds": 5
+    },
+    {
+      "minutes": 20,
+      "slots": [
+        840,
+        879
+      ],
+      "target": "before",
+      "offsetSeconds": -5
+    }
+  ],
+  "alignment": "Time zero is logged by each browser after warm-up. Compare the same frame at equal schedule phase. Require 40 unique frame matches in each block with signed separation within 12 seconds and correct order. Report failures without moving the windows.",
+  "analysis": "Summarize matched fresh minus long differences in elapsed milliseconds by block (median, interquartile range, min/max). Report browser seek-to-display time and each worker time separately. Also report the median with the first measured seek excluded in each block. Check per-frame counts at both cutoffs. No threshold search, p-values or independent sample claims.",
+  "limitations": "One host. Browser processes have shared hardware and overlapping activity. Thermal state, CPU scheduling, video decoding and background activity are not controlled. Only counts, not coordinates, are compared. A small timing difference is not proof of equivalence or absence of memory growth."
+}
