@@ -101,6 +101,45 @@ node research/check-source-local.cjs http://127.0.0.1:8787/
 
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ja) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ja) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
+## 同じ場面を数時間にわたって繰り返し確認すると？
+
+YOLO26sとRT-DETRv4-Sをそれぞれ別のChromeワーカーで動かしました。両モデルの結果を2回確認してから、[建設現場の映像](../media/SOURCES.ja.md)の8秒間で40か所を繰り返し指定し、両方の結果が画面に出るまでの時間を測りました。2つのセッションは同じMacで時間を重ねて実行しました。コードの版、入力方法、測定間隔は異なります。測定値にはシーク、前処理、推論、画面更新、テストツールの待ち時間が含まれます。各行は1つのセッションの記録です。
+
+| 入力と版 | 間隔 | 観測 / 予定 | 中央値（ms） | 95パーセンタイル（ms） | 最大（ms） | 最初の1時間 → 最後の1時間の中央値（ms） |
+|---|---:|---:|---:|---:|---:|---:|
+| 16:9 · b88fc36 | 10 s | 2880 / 2880 | 678 | 938 | 2223 | 620 → 798.5 |
+| Source · 4e011a9 | 30 s | 900 / 900 | 685 | 957.1 | 2736 | 629 → 813 |
+
+どちらのセッションでも測定漏れや次の測定時刻を超える遅れはありませんでした。時点としきい値を固定すると検出枠の数は一定でした。元映像を使ったセッションでは、Bのしきい値を上げると900回中877回で枠の数が変わりました。しきい値を戻すと同じ時点で元の数に戻りました。1本の映像を繰り返し観察したもので、検出の正誤は確認できません。
+
+### 新しいセッションでは待ち時間が短くなるか
+
+複数のセッションで待ち時間が延びたため、[比較する2区間を記録](../research/session-age-plan.json)しました。各区間で元映像を使う同じ版のChromeセッションを新たに開きました。最初の区間では新しいセッションが後に、次の区間では先に同じフレームを解析しました。区間ごとに40か所を対応づけ、時間差は12秒以内としました。差は時点ごとに新しい測定値から既存の値を引いたものです。差の中央値と、2つの中央値を引いた値は異なることがあります。
+
+| 新規セッションの順序 | 時間差 | 既存の中央値（ms） | 新規の中央値（ms） | 差の中央値（ms） | 最初のペアを除いた差（ms） |
+|---|---:|---:|---:|---:|---:|
+| 後に実行 | 10.28–10.294 s | 739.5 | 747.5 | +3.5 | +3 |
+| 先に実行 | 4.106–4.13 s | 917 | 911 | −12 | −12 |
+
+どちらのしきい値でも検出数は一致しました。1台のコンピューター上で他の処理による負荷とセッションの経過時間を切り分けられないため、遅延の原因、メモリリーク、実行時間の同等性までは判断できません。連続再生時の処理速度やイベント検出の遅延は測定していません。
+
+簡単に確認するには、研究用サーバーを起動して最初のコマンド群を実行します。全体を検証する場合は新しいフォルダーを用意し、16:9と元映像の測定をそれぞれ別のターミナルで開始します。元映像の開始行が記録されたら、別のターミナルで比較セッションを実行します。すべて終了してから最後のコマンドを実行します。準備時間の見積もりはChromeの起動時刻にだけ使います。順序が逆になった場合や時間差が12秒を超えた場合、比較スクリプトは処理を中止します。初回の準備に約8秒かかったため、2回目の見積もりを調整しました。比較するフレームの範囲は変えていません。測定時間は機器によって異なります。
+
+~~~sh
+mkdir -p work/endurance
+node research/check-endurance.cjs http://127.0.0.1:8787/ 1 10 work/endurance/short.jsonl source
+python research/summarize_endurance.py work/endurance/short.jsonl
+~~~
+
+~~~sh
+node research/check-endurance.cjs http://127.0.0.1:8787/ 480 10 work/endurance/viewport.jsonl transformer
+node research/check-endurance.cjs http://127.0.0.1:8787/ 450 30 work/endurance/source.jsonl source
+python research/run_session_controls.py http://127.0.0.1:8787/ work/endurance/source.jsonl --warmup 2.75 --second-warmup 7.50
+python research/compare_sessions.py work/endurance/source.jsonl work/endurance/viewport.jsonl work/endurance/fresh-760.jsonl work/endurance/fresh-840.jsonl --output work/endurance/recomputed.json
+~~~
+
+[JSON](../outputs/browser-endurance.json) · [Chrome](../research/check-endurance.cjs) · [Python](../research/compare_sessions.py)
+
 ## データと利用条件
 
 公開するのは測定値とスクリプトです。チェックポイント、変換済みONNX、COCOの画像と正解データは配布していません。コードと重みの利用条件は個別に確認してください。実際の安全判断には使用できません。

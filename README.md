@@ -71,6 +71,8 @@ The comparison view fits each frame to a 960 × 540 canvas. What if the models g
 
 With the local study profile, choose **Source** or **16:9** and start the model pair. Pause a scene with people, then switch B between 0.35 and 0.51. The boxes update on the same frame without another inference. The change in count alone cannot tell you which predictions were correct.
 
+**Repeated seeks in Chrome.** Over 7.5 hours, the source-input session completed 900 paired checks on 40 positions of one public clip. Median seek-to-display time was 685 ms. [Session observations and matched pairs](outputs/browser-endurance.json) · [Timing method and limits](docs/detector-trial.md)
+
 ## Run this checkout locally
 
 From the repository root, use Python 3.9 or later. The local links below follow this checkout even when the hosted demo runs an earlier version.

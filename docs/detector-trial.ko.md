@@ -101,6 +101,45 @@ node research/check-source-local.cjs http://127.0.0.1:8787/
 
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ko) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ko) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
+## 몇 시간 동안 같은 장면을 다시 찾으면 결과가 달라질까요?
+
+YOLO26s와 RT-DETRv4-S를 각각 Chrome 워커 하나에 유지했습니다. 두 모델의 결과가 두 차례 나온 뒤 [공사장 영상](../media/SOURCES.ko.md)의 8초 구간에서 40개 시점을 순환했습니다. 매번 재생 위치를 옮겨 두 결과가 표시될 때까지 걸린 시간을 쟀습니다. 두 세션은 같은 Mac에서 겹쳐 실행됐고 코드 버전과 입력 방식, 측정 간격이 다릅니다. 탐색, 전처리, 추론, 화면 표시, 검사 도구 대기가 모두 포함됩니다. 각 행은 한 세션의 기록입니다.
+
+| 입력과 버전 | 간격 | 관측 / 계획 | 중앙값(ms) | 95백분위(ms) | 최대(ms) | 첫 한 시간 → 마지막 한 시간 중앙값(ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| 16:9 · b88fc36 | 10 s | 2880 / 2880 | 678 | 938 | 2223 | 620 → 798.5 |
+| Source · 4e011a9 | 30 s | 900 / 900 | 685 | 957.1 | 2736 | 629 → 813 |
+
+두 세션 모두 예정된 관측을 빠뜨리거나 다음 간격을 넘긴 경우가 없었습니다. 시점과 기준을 고정하면 상자 수가 유지됐습니다. 원본 모드에서 B의 기준을 높인 900회 중 877회에 상자 수가 달라졌습니다. 기준을 되돌리면 같은 시점에서 처음 상자 수로 돌아왔습니다. 한 영상을 반복 관찰한 수치이므로 검출의 정답 여부는 알 수 없습니다.
+
+### 새로 시작한 세션에서 지연이 줄었을까요?
+
+여러 세션의 지연이 늘어난 것을 보고 [비교할 두 구간을 기록](../research/session-age-plan.json)했습니다. 각 구간에서 원본 모드와 같은 버전의 Chrome 세션을 새로 열었습니다. 첫 구간에서는 신규 세션이 뒤에, 다음 구간에서는 먼저 같은 프레임을 분석했습니다. 두 구간에서 각각 40개 시점을 짝지었고, 시간 차이는 12초 이내로 제한했습니다. 같은 시점의 신규 측정값에서 기존 측정값을 뺀 뒤 중앙값을 구했습니다. 두 중앙값을 뺀 값과 차이가 날 수 있습니다.
+
+| 신규 세션 순서 | 시간 차이 | 기존 중앙값(ms) | 신규 중앙값(ms) | 차이 중앙값(ms) | 첫 쌍 제외(ms) |
+|---|---:|---:|---:|---:|---:|
+| 뒤에 실행 | 10.28–10.294 s | 739.5 | 747.5 | +3.5 | +3 |
+| 먼저 실행 | 4.106–4.13 s | 917 | 911 | −12 | −12 |
+
+두 기준에서 검출 수는 모두 일치했습니다. 같은 컴퓨터의 다른 부하와 세션 유지 시간의 효과를 분리할 수 없어 원인, 메모리 누수, 두 실행의 동등성까지 판단할 수는 없습니다. 연속 재생 처리량이나 실제 이벤트 탐지 지연을 측정한 실험도 아닙니다.
+
+간단히 확인하려면 로컬 연구 서버를 켠 뒤 첫 명령 묶음을 실행하세요. 전체 검증은 새 폴더에서 16:9와 원본 모드를 각각 별도 터미널로 시작합니다. 원본 모드의 시작 행이 기록되면 또 다른 터미널에서 대조 세션을 실행합니다. 모두 종료된 뒤 마지막 명령을 실행하세요. 예상 준비 시간은 Chrome을 여는 시각에만 쓰입니다. 비교 스크립트는 순서가 바뀌거나 두 시점이 12초보다 멀리 떨어지면 중단합니다. 첫 실행의 준비 시간이 약 8초여서 두 번째 실행의 예상치를 보정했습니다. 비교할 프레임 범위는 유지했습니다. 측정 시간은 기기마다 다릅니다.
+
+~~~sh
+mkdir -p work/endurance
+node research/check-endurance.cjs http://127.0.0.1:8787/ 1 10 work/endurance/short.jsonl source
+python research/summarize_endurance.py work/endurance/short.jsonl
+~~~
+
+~~~sh
+node research/check-endurance.cjs http://127.0.0.1:8787/ 480 10 work/endurance/viewport.jsonl transformer
+node research/check-endurance.cjs http://127.0.0.1:8787/ 450 30 work/endurance/source.jsonl source
+python research/run_session_controls.py http://127.0.0.1:8787/ work/endurance/source.jsonl --warmup 2.75 --second-warmup 7.50
+python research/compare_sessions.py work/endurance/source.jsonl work/endurance/viewport.jsonl work/endurance/fresh-760.jsonl work/endurance/fresh-840.jsonl --output work/endurance/recomputed.json
+~~~
+
+[JSON](../outputs/browser-endurance.json) · [Chrome](../research/check-endurance.cjs) · [Python](../research/compare_sessions.py)
+
 ## 데이터와 권리
 
 측정값과 스크립트만 제공합니다. 체크포인트, 변환한 ONNX, COCO 사진과 정답 주석은 배포하지 않습니다. 외부 코드의 라이선스와 가중치의 조건은 각각 확인하세요. 실제 안전 판정에는 사용할 수 없습니다.

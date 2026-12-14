@@ -101,6 +101,45 @@ node research/check-source-local.cjs http://127.0.0.1:8787/
 
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=en) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=en) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
+## How consistent was a browser session over several hours?
+
+We kept YOLO26s and RT-DETRv4-S in separate Chrome workers. After two warm-up results, each session cycled through 40 positions in the same eight-second [Mdina clip](../media/SOURCES.md). We timed each seek until both results were visible. The two sessions overlapped on one Mac and used different revisions. One used a 16:9 canvas and the other used source frames. Times include seeking, preprocessing, workers, display and automation overhead. The rows describe each session separately.
+
+| Input and revision | Interval | Observed / planned | Median, ms | p95, ms | Maximum, ms | First → last hour median, ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 16:9 · b88fc36 | 10 s | 2880 / 2880 | 678 | 938 | 2223 | 620 → 798.5 |
+| Source · 4e011a9 | 30 s | 900 / 900 | 685 | 957.1 | 2736 | 629 → 813 |
+
+No scheduled observations were missed or ran past the next interval. The number of boxes for a given frame stayed the same at each fixed cutoff. In the source session, raising the cutoff on B changed the count in 877 of 900 visits. Restoring it returned the original counts without advancing playback. These are repeated views of one clip. They tell us nothing about whether the boxes were correct.
+
+### Did a new session help?
+
+After noticing an increase in latency, we [fixed two comparison windows](../research/session-age-plan.json). We opened a separate Chrome session for each window using the same source-input build. The new session visited each frame after the existing session in the first window and before it in the second. We matched all 40 frames per window and required a separation of at most 12 seconds. Each difference is fresh minus existing for one position. Reported medians of those differences can differ from the difference of the two medians.
+
+| Fresh session | Gap | Existing median, ms | Fresh median, ms | Median difference, ms | Excluding first pair, ms |
+|---|---:|---:|---:|---:|---:|
+| After | 10.28–10.294 s | 739.5 | 747.5 | +3.5 | +3 |
+| Before | 4.106–4.13 s | 917 | 911 | −12 | −12 |
+
+Counts agreed at both cutoffs. The windows do not isolate session age from other activity on the same computer. They cannot establish a memory leak, equivalent runtimes, continuous video throughput or event latency.
+
+For a short check, start the local study server, create a new directory and run the first block. For the complete experiment, use a fresh folder, start the viewport and source commands in separate terminals and run the controls after the source setup record appears. Leave them running until all sessions finish, then run the final command. Warm-up estimates affect when Chrome is launched. The comparison script rejects an incorrect order or a gap greater than 12 seconds. We updated the second estimate after seeing the first launch take about eight seconds. The matched frame ranges stayed fixed. Timing varies by machine.
+
+~~~sh
+mkdir -p work/endurance
+node research/check-endurance.cjs http://127.0.0.1:8787/ 1 10 work/endurance/short.jsonl source
+python research/summarize_endurance.py work/endurance/short.jsonl
+~~~
+
+~~~sh
+node research/check-endurance.cjs http://127.0.0.1:8787/ 480 10 work/endurance/viewport.jsonl transformer
+node research/check-endurance.cjs http://127.0.0.1:8787/ 450 30 work/endurance/source.jsonl source
+python research/run_session_controls.py http://127.0.0.1:8787/ work/endurance/source.jsonl --warmup 2.75 --second-warmup 7.50
+python research/compare_sessions.py work/endurance/source.jsonl work/endurance/viewport.jsonl work/endurance/fresh-760.jsonl work/endurance/fresh-840.jsonl --output work/endurance/recomputed.json
+~~~
+
+[JSON](../outputs/browser-endurance.json) · [Chrome](../research/check-endurance.cjs) · [Python](../research/compare_sessions.py)
+
 ## Assets and rights
 
 This repository includes measurements and scripts. It does not distribute the checkpoint, ONNX export, COCO photos or labels. Review third-party terms independently. The upstream code license alone does not establish rights for all weights. Research only. No safety certification.
