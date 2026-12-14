@@ -32,7 +32,20 @@ const { chromium } = require("playwright-core"),
         console.log(e.text().slice(0, 145));
     });
     await p.goto(base.href);
-    assert.match(await p.title(), /Offline/);
+    for (const path of ["", "evidence.html", ""]) {
+      if (path || new URL(p.url()).pathname !== "/")
+        await p.goto(new URL(path, base).href);
+      await p.waitForSelector("#locale", { state: "attached" });
+      for (const locale of ["ko", "ja", "en"]) {
+        await p.selectOption("#locale", locale);
+        await p.waitForFunction(
+          (l) => document.documentElement.lang === l,
+          locale,
+        );
+        assert.ok((await p.title()).startsWith("[Offline] "));
+        assert.equal((await p.title()).split("[Offline]").length, 2);
+      }
+    }
     await p.selectOption("#plan", "focus");
     await p.click("#dual");
     await p.waitForFunction(

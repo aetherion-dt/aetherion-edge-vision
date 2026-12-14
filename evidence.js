@@ -1,6 +1,9 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
+  const titlePrefix = document.title.startsWith("[Offline] ")
+    ? "[Offline] "
+    : "";
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   // The Korean column is in the initial, script-independent HTML.
   const text = {
@@ -911,6 +914,7 @@
       if (phrases) el.textContent = t(phrases[0], ko, phrases[1]);
     }
     document.title =
+      titlePrefix +
       t("Detection evidence", "검출 근거", "検出の根拠") +
       " · Aetherion Edge Vision";
     $("brief").href = "findings" + t("", ".ko", ".ja") + ".html";
