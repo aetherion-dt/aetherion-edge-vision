@@ -16,6 +16,28 @@ Choose English, 한국어 or 日本語 in the public demo. Selection stays in th
 
 Zoom raised small-person hits from 82 to 132 of 276 and false positives from 70 to 96 on 100 COCO images. The temporal classifier detected 7 of 12 falls and flagged 9 of 12 daily activities on new clips of the same three test subjects. These are clip labels. Field alert latency and cross-site performance remain unverified. Tracking scores use synthetic inputs only.
 
+### [Fall evidence · TCN × SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/fusion.html)
+
+Select a clip, load its original from GitHub on demand and scrub the 5 Hz graph. The browser verifies SHA-256. No additional RGB clips are bundled. TCN uses the mean of its three highest valid logits. SigLIP compares lying on the floor with standing or walking, sitting, lying on a bed and bending over. Keep a TCN alert if the highest visual margin exceeds the threshold. On the same 24 clips, a zero threshold left all decisions unchanged. Raising it to 1 reduced false alarms but doubled misses. These are exploratory clip decisions, with no event onset labels.
+
+![Fall evidence](docs/images/fusion.png)
+
+| SigLIP Δ | TP | FP | FN | TN |
+|---|---:|---:|---:|---:|
+| TCN | 9 | 6 | 3 | 6 |
+| > 0 | 9 | 6 | 3 | 6 |
+| > 0.5 | 7 | 4 | 5 | 8 |
+| > 1 | 6 | 2 | 6 | 10 |
+
+[JSON](outputs/fusion.json) · [Python](research/fusion.py) · [GMDCSA-24 v2.0 · CC BY 4.0](https://zenodo.org/records/12921216) · [SigLIP · Apache-2.0](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed)
+
+```sh
+# work/six/tcn.onnx + outputs/locked.json
+python3 research/drop_eval.py --extract
+python3 research/search.py --install
+python3 research/fusion.py
+```
+
 ### [Missed falls and false alarms](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
 
 GMDCSA-24 subjects 2–4, clips 09–12 per class. On 12 falls and 12 daily activities at 5 Hz without masking, the frozen TCN missed 3 falls and raised 6 false alarms. The torso-relative descent rule missed 9 and raised 1. This trade-off does not support changing the live default. The lower 20% mask removes keypoints after inference. The test reuses participants and rooms.

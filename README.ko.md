@@ -16,6 +16,28 @@
 
 COCO 100장에서 확대를 추가하면 작은 사람 276명 중 정탐은 82건에서 132건, 오탐은 70건에서 96건으로 늘었습니다. 기존 평가 대상 3명의 새 영상에서 시계열 모델은 쓰러짐 12편 중 7편을 찾았고 일상 동작 12편 중 9편을 오탐했습니다. 영상 단위 결과입니다. 현장 경보 지연과 다른 시설에서의 성능은 미검증입니다. 추적 점수는 합성 입력으로만 측정했습니다.
 
+### [쓰러짐 판정 근거 · TCN × SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/fusion.html)
+
+영상을 선택한 뒤 GitHub에서 원본 한 편을 불러오면 SHA-256을 검증하고 5 Hz 그래프와 함께 재생합니다. 원본은 추가로 배포하지 않습니다. TCN은 유효한 시점의 상위 로짓 3개를 평균합니다. SigLIP은 바닥에 누운 자세를 서기·걷기, 앉기, 침대에 눕기, 몸을 숙여 줍기와 비교합니다. 영상 전체에서 가장 높은 점수 차이가 기준을 넘을 때만 TCN 경보 후보를 유지합니다. 같은 24편에서 기준 0은 판정을 바꾸지 않았고 1은 오탐을 줄였지만 미탐이 두 배로 늘었습니다. 실제 발생 시각 라벨이 없는 영상 단위 탐색 실험입니다.
+
+![쓰러짐 판정 근거](docs/images/fusion.png)
+
+| SigLIP Δ | TP | FP | FN | TN |
+|---|---:|---:|---:|---:|
+| TCN | 9 | 6 | 3 | 6 |
+| > 0 | 9 | 6 | 3 | 6 |
+| > 0.5 | 7 | 4 | 5 | 8 |
+| > 1 | 6 | 2 | 6 | 10 |
+
+[JSON](outputs/fusion.json) · [Python](research/fusion.py) · [GMDCSA-24 v2.0 · CC BY 4.0](https://zenodo.org/records/12921216) · [SigLIP · Apache-2.0](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed)
+
+```sh
+# work/six/tcn.onnx + outputs/locked.json
+python3 research/drop_eval.py --extract
+python3 research/search.py --install
+python3 research/fusion.py
+```
+
 ### [쓰러짐 미탐과 오탐](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
 
 GMDCSA-24 대상자 2~4의 각 동작 09~12번 영상입니다. 가림 없는 5 Hz 조건에서 쓰러짐과 일상 동작 각 12편을 평가했습니다. 기존 TCN은 미탐 3건과 오탐 6건, 몸통 길이를 기준으로 한 하강 규칙은 미탐 9건과 오탐 1건이었습니다. 실시간 기본 설정은 유지했습니다. 하단 20% 가림은 추론 후 관절점을 제거한 조건입니다. 이전 평가와 대상자와 방이 같습니다.

@@ -104,6 +104,7 @@
     const inspect = (id) => {
       const row = rows.find((r) => r.id === id) || rows[0];
       selected = row.id;
+      $("evidence").href="fusion.html?clip="+encodeURIComponent(selected);
       $("inspect").textContent =
         row.id +
         "　/　" +
@@ -146,7 +147,7 @@ ${table(
 <div class="flex"><h2>${t("Missed falls and false alarms", "쓰러짐 미탐과 오탐", "転倒の見逃しと誤検出")}</h2><a href="outputs/drop-eval.json">09–12 · JSON ↗</a></div>
 <p>${t("24 different clips from the same three people. Precomputed clip decisions. Each square represents one clip. Select a square to inspect all three methods.", "같은 대상자 3명의 다른 영상 24편을 사전 판정했습니다. 사각형 하나가 영상 한 편입니다. 선택하면 세 방법의 판정을 확인할 수 있습니다.", "同じ3人の別映像24本の事前判定です。四角を選択すると、その映像に対する3手法の判定が表示されます。")}</p>
 <div class="flex"><select id="stress" aria-label="Sampling and mask">${paired.conditions.map((c) => "<option>" + c.hz + " Hz · " + pct(c.mask) + " " + t("bottom mask", "하단 가림", "下部遮蔽") + "</option>").join("")}</select><select id="who" aria-label="Subject"><option value="0">${t("All participants", "전체 대상자", "全員")}</option>${[2, 3, 4].map((n) => '<option value="' + n + '">S' + n + "</option>").join("")}</select></div>
-<div id="cells"></div><p id="inspect" aria-live="polite"></p>
+<div id="cells"></div><a id="evidence">${t("Review TCN × SigLIP · 5 Hz, unmasked","TCN × SigLIP 근거 보기 · 5 Hz, 가림 없음","TCN × SigLIP の根拠・5 Hz、遮蔽なし")} ↗</a><p id="inspect" aria-live="polite"></p>
 <p>${t("Descent checks shoulder and hip motion relative to upright torso height. Fewer false alarms can mean more missed falls. No alert timing was measured.", "하강 규칙은 선 자세의 몸통 길이를 기준으로 어깨와 골반의 이동을 확인합니다. 오탐이 줄면서 놓치는 쓰러짐이 늘 수 있습니다. 경보 지연은 측정하지 않았습니다.", "下降ルールは直立時の胴体の長さに対する肩と腰の移動を確認します。誤検出の減少とともに見逃しが増える場合があります。警報遅延は未計測です。")}</p></section>
 <div class="two"><section class="card2 pad"><h2>${t("Falls · 24 additional clips", "쓰러짐 · 추가 영상 24편", "転倒・追加映像24本")}</h2>
 <select id="condition" aria-label="Condition">${action.scores

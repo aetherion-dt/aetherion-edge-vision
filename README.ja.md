@@ -16,6 +16,28 @@
 
 COCO 100枚で拡大を追加すると、小人物276件中の正検出は82件から132件、誤検出は70件から96件に増えました。同じ評価対象者3人の追加映像で時系列モデルは転倒12本中7本を検出し、日常動作12本中9本を誤検出しました。映像単位の結果です。現場での遅延や別施設での性能は未検証です。追跡指標は合成入力のみで測定しました。
 
+### [転倒判定の根拠 · TCN × SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/fusion.html)
+
+選択した原本1本をGitHubから取得し、SHA-256を照合して5 Hzのグラフと同期再生します。原本は追加配布しません。TCNは有効なロジット上位3件の平均を使用します。SigLIPは床に横たわる姿勢と、直立・歩行、着座、ベッドで横になる姿勢、身をかがめて拾う姿勢を比較します。映像内の最大スコア差がしきい値を超えた場合だけTCNの候補を残します。同じ24本でしきい値0では判定が変わらず、1では誤検出が減り見逃しが倍増しました。発生時刻の正解ラベルを含まない映像単位の探索実験です。
+
+![転倒判定の根拠](docs/images/fusion.png)
+
+| SigLIP Δ | TP | FP | FN | TN |
+|---|---:|---:|---:|---:|
+| TCN | 9 | 6 | 3 | 6 |
+| > 0 | 9 | 6 | 3 | 6 |
+| > 0.5 | 7 | 4 | 5 | 8 |
+| > 1 | 6 | 2 | 6 | 10 |
+
+[JSON](outputs/fusion.json) · [Python](research/fusion.py) · [GMDCSA-24 v2.0 · CC BY 4.0](https://zenodo.org/records/12921216) · [SigLIP · Apache-2.0](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed)
+
+```sh
+# work/six/tcn.onnx + outputs/locked.json
+python3 research/drop_eval.py --extract
+python3 research/search.py --install
+python3 research/fusion.py
+```
+
 ### [転倒の見逃しと誤検出](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
 
 GMDCSA-24の対象者2〜4、各動作09〜12番を使用しました。遮蔽なしの5 Hzで転倒と日常動作各12本を評価し、既存TCNは見逃し3件と誤検出6件、胴体長を基準にした下降ルールは見逃し9件と誤検出1件でした。ライブの既定設定は維持しました。下部20%の遮蔽は推論後に関節点を除去した条件です。対象者と部屋は以前の評価と同じです。

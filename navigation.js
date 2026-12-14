@@ -21,6 +21,7 @@
     ],
     [
       "RESEARCH",
+      ["fusion", "판정 근거", "M3 12h4l3-8 4 16 3-8h4"],
       ["experiments", "추가 실험", "M4 19h16M5 16l4-6 4 3 6-9"],
       [
         "range",

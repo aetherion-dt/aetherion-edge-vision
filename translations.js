@@ -1732,6 +1732,7 @@ window.visionLabels = {
   "영상 리플레이": ["Video replay", "映像再生"],
   "공간 시뮬레이션": ["Simulation", "空間シミュレーション"],
   "장치 · 설치": ["Setup & devices", "機器と導入"],
+  "판정 근거": ["Fall evidence", "転倒判定の根拠"],
   "추가 실험": ["Experiments", "追加実験"],
   "영상 분석 개요": ["Video analysis", "映像分析"],
   "공개 영상으로 감지 결과를 확인하고 내 장치에서 직접 실행하세요.": [

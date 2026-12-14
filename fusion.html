@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>TCN × SigLIP · 5 Hz</title>
+    <link rel="stylesheet" href="studio.css" />
+    <style>
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      section,
+      .grid > * {
+        min-width: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      #screen {
+        position: relative;
+        aspect-ratio: 16/9;
+        background: radial-gradient(ellipse at 50% 120%, #163649, #08131f 79%);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #b8cedd;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        background: #050b14;
+      }
+      #prompt {
+        max-width: 90%;
+        padding: 12px;
+      }
+      #prompt p {
+        color: #b8cedd;
+        font-size: 14px;
+      }
+      #chart {
+        width: 100%;
+        height: 130px;
+        display: block;
+        cursor: crosshair;
+      }
+      #seek {
+        width: 100%;
+        accent-color: var(--accent);
+        margin: 0;
+      }
+      #limit {
+        accent-color: var(--violet);
+        max-width: 100%;
+      }
+      #legend,
+      output,
+      .mono {
+        font: 600 13px/1.6 monospace;
+      }
+      .mint {
+        color: var(--accent);
+      }
+      .purple {
+        color: var(--violet);
+      }
+      #sweep {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        margin-top: 10px;
+      }
+      #sweep button {
+        padding: 6px;
+        font-size: 12px;
+      }
+      #sweep button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--chip);
+      }
+      #sweep i {
+        display: block;
+        height: 5px;
+        border-radius: 3px;
+        margin: 4px 0;
+      }
+      #summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 14px 0;
+      }
+      #summary div {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      #summary strong {
+        font-size: 24px;
+        display: block;
+      }
+      #clips {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+      #clips button {
+        padding: 7px 0;
+        font: 600 13px monospace;
+      }
+      #clips .bad {
+        background: #522a3c;
+        color: #ffcfda;
+      }
+      #clips .correct {
+        background: #15433b;
+        color: #abf8e3;
+      }
+      #clips [aria-pressed="true"] {
+        outline: 2px solid var(--ink);
+      }
+      #result {
+        margin: 14px 0;
+        font-weight: 600;
+      }
+      #legend {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      #prompt button {
+        margin: 8px;
+      }
+      #meta {
+        line-height: 1.65;
+      }
+      select {
+        max-width: 100%;
+      }
+      #details {
+        color: var(--dim);
+      }
+      @media (max-width: 920px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #screen {
+          min-height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main translate="no">
+      <div class="flex">
+        <div>
+          <div class="mono mint">TCN × SigLIP　/　5 Hz</div>
+          <h1 data-msg="title"></h1>
+        </div>
+        <a href="experiments.html#paired-eval" data-msg="back"></a>
+      </div>
+      <div class="grid">
+        <section class="card2">
+          <div id="screen">
+            <div id="prompt">
+              <p id="meta"></p>
+              <button class="primary" id="fetchClip"></button>
+              <p data-msg="privacy"></p>
+              <p role="status" id="error"></p>
+            </div>
+            <video hidden playsinline controls muted></video>
+          </div>
+          <div class="pad">
+            <div class="flex">
+              <select id="clip" aria-label="Clip"></select
+              ><button id="peak" data-msg="peak"></button
+              ><output id="clock"></output>
+            </div>
+            <canvas id="chart" width="1200" height="240"></canvas
+            ><input id="seek" type="range" min="0" step="1" aria-label="Time" />
+            <div id="legend">
+              <span class="mint" id="pose"></span
+              ><span class="purple" id="rgb"></span>
+            </div>
+            <p data-msg="axis"></p>
+          </div>
+        </section>
+        <section class="card2 pad">
+          <div class="flex">
+            <h2 data-msg="paired"></h2>
+            <button id="reset" data-msg="reset"></button>
+          </div>
+          <p data-msg="method"></p>
+          <div class="flex">
+            <label for="limit" data-msg="margin"></label
+            ><input
+              id="limit"
+              type="range"
+              min="-3"
+              max="5"
+              step=".1"
+              value="0"
+            /><output id="cut"></output>
+          </div>
+          <div id="summary"></div>
+          <div id="sweep"></div>
+          <p data-msg="sweep"></p>
+          <div id="result"></div>
+          <div id="clips"></div>
+          <p data-msg="key"></p>
+          <button id="next" data-msg="next"></button>
+          <p id="details" data-msg="limits"></p>
+        </section>
+      </div>
+      <div class="flex">
+        <a href="https://zenodo.org/records/12921216"
+          >Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 ↗</a
+        ><a id="source">GitHub ↗</a
+        ><a href="outputs/fusion.json">SigLIP · JSON ↗</a>
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="fusion.js"></script>
+  </body>
+</html>

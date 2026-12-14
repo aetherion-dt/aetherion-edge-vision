@@ -59,3 +59,22 @@ class Experiments(unittest.TestCase):
             for row in c["predictions"]:
                 self.assertEqual(len(row), 3)
                 self.assertTrue(all(v is None or isinstance(v, bool) for v in row))
+
+    def test_fusion(self):
+        paired = read("drop-eval")
+        data = read("fusion")
+        self.assertEqual(data["hz"], 5)
+        self.assertEqual(len(data["rows"]), 24)
+        for row, source, base in zip(
+            data["rows"],
+            paired["test"],
+            paired["conditions"][0]["predictions"],
+            strict=True,
+        ):
+            self.assertEqual(row["id"], source["id"])
+            self.assertEqual(len(row["pose"]), len(row["rgb"]))
+            self.assertEqual(row["rgb"][row["peak"]], max(row["rgb"]))
+            valid = sorted(v for v in row["pose"] if v is not None)
+            self.assertGreaterEqual(len(valid), 3)
+            self.assertEqual(sum(valid[-3:]) >= 0, base[0])
+            self.assertEqual(row["combined"], base[0] and max(row["rgb"]) > 0)
