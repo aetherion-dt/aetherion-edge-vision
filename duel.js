@@ -320,6 +320,8 @@ $("run").onclick = async () => {
   stop();
   $("controls").disabled = true;
   try {
+    $("status").textContent = ({ko:"실행 준비 중…",ja:"実行を準備中…"})[document.documentElement.lang] || "Preparing to run…";
+    await loadVisionRuntime();
     ort.env.wasm.numThreads = 1;
     ort.env.wasm.wasmPaths =
       "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
@@ -335,7 +337,7 @@ $("run").onclick = async () => {
     local = null;
     render();
     $("status").textContent =
-      "사전 계산 표시 · 브라우저 실행 실패 " + e.message;
+      (({ko:"실행 실패로 사전 결과를 표시합니다",ja:"実行できないため事前解析の結果を表示します"})[document.documentElement.lang] || "Showing replay after a failed run") + " · " + e.message;
   } finally {
     $("controls").disabled = false;
   }

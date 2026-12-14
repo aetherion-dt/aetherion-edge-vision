@@ -1,4 +1,5 @@
 import hashlib
+import base64
 import tempfile
 import threading
 import unittest
@@ -34,6 +35,19 @@ class OfflineTest(unittest.TestCase):
                     offline.prepare('pair')
                 download.assert_not_called()
 
+    def test_runtime_only_after_explicit_action(self):
+        for filename in ('compare.html', 'browser.html'):
+            self.assertNotIn('cdn.jsdelivr.net', (offline.ROOT / filename).read_text())
+        script = (offline.ROOT / 'onnx-common.js').read_text()
+        sri = base64.b64encode(bytes.fromhex(offline.RUNTIME["ort.min.js"])).decode()
+        self.assertIn("sha256-" + sri, script)
+
+    def test_startup_without_reverse_dns(self):
+        with patch("socket.getfqdn", side_effect=AssertionError("unnecessary DNS")):
+            with offline.ThreadingHTTPServer(('127.0.0.1', 0), offline.Offline) as server:
+                self.assertEqual(server.server_name, "127.0.0.1")
+                self.assertGreater(server.server_port, 0)
+
     def test_routes(self):
         with offline.ThreadingHTTPServer(('127.0.0.1',0),offline.Offline) as server:
             server.assets={}
@@ -41,7 +55,7 @@ class OfflineTest(unittest.TestCase):
             thread=threading.Thread(target=server.serve_forever,daemon=True)
             thread.start()
             try:
-                for filename,expected in [('dispatch-worker.js','runtime'),('onnx-common.js','weights'),('browser.html','runtime')]:
+                for filename,expected in [('dispatch-worker.js','runtime'),('onnx-common.js','weights'),('onnx-common.js','runtime'),('duel.js','runtime'),('browser.js','runtime')]:
                     with urlopen(host+'/'+filename) as res:
                         self.assertIn("connect-src 'self'",res.headers['Content-Security-Policy'])
                         self.assertIn(host+'/'+expected+'/',res.read().decode())

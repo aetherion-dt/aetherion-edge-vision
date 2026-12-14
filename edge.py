@@ -203,7 +203,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Security-Policy", "frame-ancestors 'none'")
         self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            # The viewer can leave the dashboard while its last poll is in flight.
+            return
 
     def account(self):
         user = operations.identify(self.headers.get("Authorization"))

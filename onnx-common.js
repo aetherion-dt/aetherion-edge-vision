@@ -1,3 +1,42 @@
+// Replay and navigation never need the inference library. Fetch it only on
+// an explicit run, with the same pinned digest used by the offline cache.
+let runtimeRequest;
+function loadVisionRuntime() {
+  if (globalThis.ort?.InferenceSession) return Promise.resolve(globalThis.ort);
+  if (runtimeRequest) return runtimeRequest;
+  const url =
+    "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js";
+  runtimeRequest = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.crossOrigin = "anonymous";
+    script.referrerPolicy = "no-referrer";
+    script.integrity = "sha256-kk5Pzf32mszP89Ak1uGtP0HKhY0n/E3Vn8SSfdkz59s=";
+    script.src = url;
+    const fail = () => {
+      clearTimeout(timer);
+      script.remove();
+      runtimeRequest = undefined;
+      reject(
+        Error(
+          {
+            ko: "실행 파일을 불러오지 못했습니다. 연결을 확인하고 다시 실행하세요.",
+            ja: "実行ファイルを読み込めません。接続を確認して再試行してください。",
+          }[document.documentElement.lang] ||
+            "Could not load the runtime. Check the connection and try again.",
+        ),
+      );
+    };
+    const timer = setTimeout(fail, 30000);
+    script.onerror = fail;
+    script.onload = () => {
+      clearTimeout(timer);
+      if (!globalThis.ort?.InferenceSession) return fail();
+      resolve(globalThis.ort);
+    };
+    document.head.append(script);
+  });
+  return runtimeRequest;
+}
 const names = {
   smoke: { 1: "SMOKE" },
   multi: { 0: "PERSON" },

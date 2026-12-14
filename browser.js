@@ -369,7 +369,7 @@ async function start(source) {
   const fail = (e) => {
     if (id === generation) {
       stop();
-      state.textContent = "실행 실패 · " + e.message;
+      state.textContent = (({ko:"실행 실패",ja:"実行できませんでした"})[document.documentElement.lang] || "Run failed") + " · " + e.message;
     }
   };
   state.textContent = "모델 다운로드 및 SHA-256 검증 중…";
@@ -390,6 +390,8 @@ async function start(source) {
           ? "media/" + el("example").value + ".mp4"
           : (url = URL.createObjectURL(source));
     video.onerror = () => fail(Error("영상 형식을 확인하세요"));
+    await loadVisionRuntime();
+    if (id !== generation) return;
     const bytes = await modelBytes(key, signal);
     if (id !== generation) return;
     queue = queue

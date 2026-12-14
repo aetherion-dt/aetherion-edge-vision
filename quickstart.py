@@ -1,6 +1,7 @@
 """Launch a local, public-files-only static demo. No Python dependencies."""
 
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer as HTTPThreads
+from socketserver import TCPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import argparse, webbrowser, json
@@ -25,6 +26,18 @@ def public_path(url):
     if file.parent == ROOT / "outputs" and file.suffix == ".json":
         return file
     return None
+
+
+class ThreadingHTTPServer(HTTPThreads):
+    """The local launcher uses a literal address. No reverse DNS is needed."""
+
+    request_queue_size = 64
+
+    def server_bind(self):
+        if self.server_address[0] != "127.0.0.1":
+            raise ValueError("This demo serves loopback only")
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -83,7 +96,6 @@ if __name__ == "__main__":
     cli.add_argument("--port", type=int, default=8787)
     cli.add_argument("--no-open", action="store_true")
     args = cli.parse_args()
-    ThreadingHTTPServer.request_queue_size = 64
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
         print(url, flush=True)

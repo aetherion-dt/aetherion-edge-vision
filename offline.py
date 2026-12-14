@@ -122,7 +122,6 @@ def main():
         cli.exit(1,str(e)+'\n')
     print('Verified',len(paths),'assets,',sum(p.stat().st_size for p in paths.values()),'bytes')
     if args.action=='serve':
-        ThreadingHTTPServer.request_queue_size=64
         with ThreadingHTTPServer(('127.0.0.1',args.port),Offline) as server:
             server.assets=paths
             print(f'http://127.0.0.1:{server.server_port}/',flush=True)
