@@ -16,6 +16,11 @@
 <div id="transport"><button id="play"></button><input type="range" id="seek" min="0" value="5"><output id="clock"></output></div><div id="own"><b id="localTitle"></b><select id="target"><option value="person"></option><option value="vehicle"></option></select><button id="openLocal"></button><button id="openCam"></button><input type="file" accept="video/*" id="localFile" hidden><small id="privacy"></small><span id="issue" role="alert"></span></div></section>
 <aside id="details"><label id="planLabel" for="plan"></label><select id="plan"><option value="base">YOLO11n / YOLO26n</option><option value="scale">YOLO26n / YOLO26s</option><option value="focus">YOLO26n / YOLO26s + ROI</option></select><button id="dual"></button><small id="progressPair" role="status"></small><strong id="method"></strong><h2 id="name"></h2><div id="scope"></div><div id="metrics"></div><p id="note"></p><a id="desk"></a></aside></div>
 <div class="intro"><h2 id="pick"></h2><a id="gallery" href="catalog.html"></a></div><div id="strip"></div><p><a id="studyLink" href="#trials"></a>　 <a id="scoresLink" href="compare.html"></a>　 <a id="legacy" href="range.html?overview=1"></a></p>`;
+  if (document.querySelector('meta[name="edge-study"][content="rtv4"]')) {
+    $("plan").add(new Option("YOLO26s / RT-DETRv4-S", "transformer"));
+    if (new URLSearchParams(location.search).get("plan") === "transformer")
+      $("plan").value = "transformer";
+  }
   const v = $("film"),
     c = $("marks").getContext("2d"),
     seek = $("seek"),
@@ -164,6 +169,7 @@
     if (document.hidden && local?.cam) stopDual();
   });
   function models() {
+    if (run?.plan === "transformer") return ["A　YOLO26s", "B　RT-DETRv4-S"];
     return run && run.plan !== "base"
       ? ["A　YOLO26n", "B　YOLO26s" + (run.plan === "focus" ? " + ROI" : "")]
       : ["A　YOLO11n", "B　YOLO26n"];
@@ -199,10 +205,16 @@
             "기기 내 실행 · 최초 모델 다운로드 약 21 MB",
             "端末上で実行 · 初回モデル取得 約21 MB",
           );
-    if (!run && $("plan").value !== "base")
+    if (!run && $("plan").value !== "base" && !failed)
       $("progressPair").textContent = $("progressPair").textContent.replace(
         "21 MB",
         "48 MB",
+      );
+    if (!run && !failed && $("plan").value === "transformer")
+      $("progressPair").textContent = t(
+        "Local study · 80 MB of verified graphs. Replay still shows YOLO11n and YOLO26n.",
+        "로컬 연구 · 검증한 모델 80MB. 실행 전에는 YOLO11n과 YOLO26n 결과가 보입니다.",
+        "ローカル実験 · 検証済みのモデル計80 MB。実行前はYOLO11nとYOLO26nの結果を表示します。",
       );
     if (run) {
       $("method").textContent =
@@ -252,13 +264,17 @@
       if (run === r) stopDual(true);
     };
     const keys =
-      r.plan !== "base"
+      r.plan === "transformer"
         ? persons()
-          ? ["newperson", "scalePerson"]
-          : ["newcar", "scaleCar"]
-        : persons()
-          ? ["person", "newperson"]
-          : ["vehicle", "newcar"];
+          ? ["scalePerson", "rtv4Person"]
+          : ["scaleCar", "rtv4Car"]
+        : r.plan !== "base"
+          ? persons()
+            ? ["newperson", "scalePerson"]
+            : ["newcar", "scaleCar"]
+          : persons()
+            ? ["person", "newperson"]
+            : ["vehicle", "newcar"];
     function pump() {
       if (run !== r) return;
       const time = v.currentTime;

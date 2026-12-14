@@ -6,6 +6,7 @@ const providers = new Map();
 async function session(key, gpu = false) {
   if (key === "person") key = "vehicle";
   if (key.startsWith("scale")) key = "scale";
+  if (key.startsWith("rtv4")) key = "rtv4";
   if (!nets.has(key)) {
     if (!self.ort) {
       if (gpu && self.navigator.gpu) {
@@ -50,11 +51,12 @@ async function predict(
   paired = false,
 ) {
   const rf = key === "rf",
+    rtv4 = key.startsWith("rtv4"),
     side = rf ? 384 : key === "smoke" ? 320 : 640,
     N = side * side;
   ctx.fillStyle = "#727272";
   ctx.fillRect(0, 0, side, side);
-  const pad = rf || w === h ? 0 : (side * 140) / 640;
+  const pad = rf || rtv4 || w === h ? 0 : (side * 140) / 640;
   ctx.drawImage(frame, x, y, w, h, 0, pad, side, side - 2 * pad);
   const rgba = ctx.getImageData(0, 0, side, side).data,
     rgb = new Float32Array(3 * N);
@@ -63,6 +65,25 @@ async function predict(
   const out = await net.run({
     [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
   });
+  if (rtv4) {
+    const rows = out[net.outputNames[0]].data;
+    const labels = names[key === "rtv4Person" ? "person" : "vehicle"];
+    const clip = (n) => Math.min(1, Math.max(0, n));
+    const boxes = [];
+    for (let i = 0; i < rows.length; i += 6) {
+      const [l, t, r, b, p, id] = rows.subarray(i, i + 6);
+      if (!labels[id] || p < 0.35) continue;
+      boxes.push({
+        label: labels[id],
+        p,
+        x: w * clip(l),
+        y: h * clip(t),
+        r: w * clip(r),
+        d: h * clip(b),
+      });
+    }
+    return boxes;
+  }
   if (key.startsWith("scale")) return out[net.outputNames[0]].data;
   if (!rf) {
     const scale = side / w;
@@ -185,11 +206,13 @@ async function compareFrame(net, key, frame, mode) {
 }
 onmessage = async ({ data: { key, frame, step, gpu, paired } }) => {
   try {
-    const id = key.startsWith("scale")
-      ? "scale"
-      : key === "person"
-        ? "vehicle"
-        : key;
+    const id = key.startsWith("rtv4")
+      ? "rtv4"
+      : key.startsWith("scale")
+        ? "scale"
+        : key === "person"
+          ? "vehicle"
+          : key;
     let net = await session(key, gpu);
     if (!frame) {
       postMessage({ ready: true });

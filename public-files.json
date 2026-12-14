@@ -127,6 +127,8 @@
   "outputs/captions.json",
   "outputs/catalogue.json",
   "outputs/checks.json",
+  "outputs/detector-holdout.json",
+  "outputs/detector-trial.json",
   "outputs/dispatch.json",
   "outputs/drop-eval.json",
   "outputs/extension.json",

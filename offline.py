@@ -16,7 +16,10 @@ CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/'
 HF = 'https://huggingface.co/'
 MODELS = json.loads((ROOT/'browser-models.json').read_bytes())
 RUNTIME = json.loads((ROOT/'research/ort-web.json').read_bytes())
-PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS)}
+PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS), 'study': tuple(MODELS)}
+# The experimental graph is generated locally. It is never fetched by this server.
+STUDY_ROUTE = '/weights/rtv4-s.onnx'
+STUDY_FILE = ROOT / 'work' / 'evidence' / 'rtv4' / 'rtv4-s.onnx'
 
 
 def assets(profile):
@@ -59,6 +62,11 @@ def prepare(profile,fetch=False):
                     raise ValueError('SHA-256 mismatch for '+name)
                 os.replace(tmp,target)
         paths[route]=target
+    if profile == 'study':
+        digest=json.loads((ROOT/'outputs/detector-trial.json').read_bytes())['weights'][1]
+        if STUDY_FILE.resolve()!=STUDY_FILE or not verified(STUDY_FILE,digest):
+            raise ValueError('Generate the pinned local graph first. See docs/detector-trial.md')
+        paths[STUDY_ROUTE]=STUDY_FILE
     return paths
 
 
@@ -86,6 +94,8 @@ class Offline(Handler):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')
+                if STUDY_ROUTE in self.server.assets:
+                    content=content.replace('<head>', '<head><meta name="edge-study" content="rtv4">', 1)
             body=content.encode('utf-8')
             stream=io.BytesIO(body)
             self.remaining=len(body)

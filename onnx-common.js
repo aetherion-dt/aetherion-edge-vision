@@ -54,10 +54,22 @@ function decode({ data, dims }, key, x, y, s, cutoff = 0.35) {
 }
 async function modelBytes(key, signal) {
   key = { person: "vehicle", newperson: "newcar" }[key] || key;
-  const [path, hash] = (
-    await (await fetch("browser-models.json", { signal })).json()
-  )[key];
-  const res = await fetch("https://huggingface.co/" + path, { signal });
+  let url, hash;
+  if (key === "rtv4") {
+    const study = await (
+      await fetch("outputs/detector-trial.json", { signal })
+    ).json();
+    hash = study.weights[1];
+    url = "./weights/rtv4-s.onnx";
+  } else {
+    const manifest = await (
+      await fetch("browser-models.json", { signal })
+    ).json();
+    const [path, digest] = manifest[key];
+    url = "https://huggingface.co/" + path;
+    hash = digest;
+  }
+  const res = await fetch(url, { signal });
   if (!res.ok) throw Error("HTTP " + res.status);
   const bytes = await res.arrayBuffer();
   if (

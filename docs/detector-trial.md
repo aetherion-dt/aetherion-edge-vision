@@ -1,0 +1,58 @@
+# Does a higher recall survive a false-positive constraint?
+
+[English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
+
+We compared YOLO26s and RT-DETRv4-S (ECCV 2026) on small people. On the held-out sample, changing only the transformer score cutoff from 0.35 to 0.51 removed 322 false positives and 147 correct small-person detections. Pick a cutoff on separate data before judging a model.
+
+## What changed on 300 held-out photos?
+
+| Model | Score | Small people found | Person FP | All-person precision | All-person recall |
+|---|---:|---:|---:|---:|---:|
+| YOLO26s | 0.35 | 284 / 697 (40.7%) | 101 | 89.1% | 61.3% |
+| RT-DETRv4-S | 0.35 | 406 / 697 (58.2%) | 434 | 69.6% | 73.4% |
+| RT-DETRv4-S | 0.51 | 259 / 697 (37.2%) | 112 | 87.7% | 58.9% |
+
+Small means a bounding box area below 1,024 pixels². There were 697 such boxes among 1,353 annotated people. FP counts cover every person size. Each prediction claims at most one remaining box in descending confidence order at IoU ≥ 0.50. No crowd annotations are included.
+
+We fixed YOLO26s at 0.35. On the [development slice](../outputs/detector-trial.json), it produced 113 FP. We then chose the lowest RT-DETRv4-S cutoff from 0.25 to 0.85 in steps of 0.01 meeting that budget. At 0.50 it produced 117 FP, at 0.51 it produced 107. We locked 0.51 before running the [holdout](../outputs/detector-holdout.json). Equal budgets on development data do not imply equal errors on new data.
+
+On held-out images, the calibrated model’s small-person recall minus the baseline was −3.59 percentage points (95% paired image bootstrap interval −6.58 to −0.61). The FP count difference was +11 (interval −9 to +31). We drew 5,000 samples with replacement, seed 2601. Images within each pair stay together. This was an exploratory choice after viewing the development results.
+
+Both slices come from COCO val2017. Each contains 240 photos with small people and 60 without people. For the second slice we excluded earlier image IDs, sorted remaining IDs by SHA-256 of the text ev-holdout-1/ followed by the decimal ID, then verified image digests against the development slice. These are selected photos from a single dataset. This trial does not estimate physical distance, video event rates or official COCO AP.
+
+## Timing and reproducibility
+
+We used the same decoded frames, RGB, 640 × 640, FP32 ONNX Runtime CPU with four intra-op threads. YOLO26s uses letterboxing and its exported NMS. RT-DETRv4-S uses square resize and the top 300 queries. Scores are not calibrated across models. The graph may suppress low-confidence predictions before filtering. We do not round scores before matching.
+
+On development data, we warmed each model on five images and alternated order across three passes per image. Median / p95 of image medians including preprocessing and decoding of model outputs, excluding file I/O and JPEG decoding, were 36.26 / 44.82 ms and 54.78 / 70.14 ms respectively. Browser timing is separate. An earlier [scale trial](../outputs/scale-trial.json) reported 114 baseline FP. At image 260106 we observed a score near the cutoff shift from 0.3492 to 0.3582 between OpenCV 4.12 and 5.1 environments.
+
+Run from the repository root in a fresh environment. The tested export used Python 3.12 on macOS arm64. Keep the pinned checkout clean. The scripts verify hashes and write recomputed results under work/evidence/rtv4 without replacing the published tables. The study server also requires the full offline cache. Start the two models explicitly. Until then the view shows the original recorded pair.
+
+~~~sh
+python3.12 -m venv work/evidence/.venv
+. work/evidence/.venv/bin/activate
+python -m pip install -r research/detector-requirements.txt
+mkdir -p work/evidence/rtv4
+git clone https://github.com/AIMIA-PKU/RT-DETRv4.git work/evidence/rtv4/upstream
+git -C work/evidence/rtv4/upstream checkout --detach 55fefaaed7efe2a5f72d0a18fd4e05965e35c292
+curl -fL 'https://drive.usercontent.google.com/download?id=1jDAVxblqRPEWed7Hxm6GwcEl7zn72U6z&export=download&confirm=t' -o work/evidence/rtv4/rtv4_s.pth
+python research/export_rtv4.py
+python research/detector_trial.py
+python research/detector_holdout.py --development work/evidence/rtv4/recomputed.json
+python -m unittest test_detector_evidence
+~~~
+
+~~~sh
+python offline.py prepare --profile study
+python offline.py serve --profile study --port 8787
+~~~
+
+[YOLO26s × RT-DETRv4-S · localhost](http://127.0.0.1:8787/?clip=mdina&plan=transformer)
+
+[export](../research/export_rtv4.py) · [trial](../research/detector_trial.py) · [holdout](../research/detector_holdout.py) · [Chrome](../research/check-transformer.cjs)
+
+## Assets and rights
+
+This repository includes measurements and scripts. It does not distribute the checkpoint, ONNX export, COCO photos or labels. Review third-party terms independently. The upstream code license alone does not establish rights for all weights. Research only. No safety certification.
+
+[RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
