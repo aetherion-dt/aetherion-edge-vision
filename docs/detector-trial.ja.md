@@ -92,6 +92,13 @@ node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-2.j
 python research/browser_inputs.py work/evidence/inputs-1.json work/evidence/inputs-2.json
 ~~~
 
+縦長映像とカメラのテストにはFFmpegで作った合成パターンとChromeの仮想カメラを使います。個人の映像は不要です。
+
+~~~sh
+node research/check-transformer.cjs http://127.0.0.1:8787/
+node research/check-source-local.cjs http://127.0.0.1:8787/
+~~~
+
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ja) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ja) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
 ## データと利用条件

@@ -92,6 +92,13 @@ node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-2.j
 python research/browser_inputs.py work/evidence/inputs-1.json work/evidence/inputs-2.json
 ~~~
 
+세로 화면과 카메라 검사는 FFmpeg로 만든 합성 패턴과 Chrome의 가상 카메라를 씁니다. 실제 개인 영상은 필요하지 않습니다.
+
+~~~sh
+node research/check-transformer.cjs http://127.0.0.1:8787/
+node research/check-source-local.cjs http://127.0.0.1:8787/
+~~~
+
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ko) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ko) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
 ## 데이터와 권리

@@ -92,6 +92,13 @@ node research/browser-inputs.cjs http://127.0.0.1:8787/ work/evidence/inputs-2.j
 python research/browser_inputs.py work/evidence/inputs-1.json work/evidence/inputs-2.json
 ~~~
 
+The portrait and camera checks use a synthetic pattern generated with FFmpeg and a fake Chrome camera. No personal video is needed.
+
+~~~sh
+node research/check-transformer.cjs http://127.0.0.1:8787/
+node research/check-source-local.cjs http://127.0.0.1:8787/
+~~~
+
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=en) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=en) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
 ## Assets and rights
