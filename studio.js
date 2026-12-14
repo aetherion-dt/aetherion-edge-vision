@@ -5,6 +5,16 @@
   const outdoor = ["deck", "rig", "puri", "gate"];
   const fieldKeys = ["warehouse", "mdina", "antenna"];
   const library = [
+    ["tipper", "덤프트럭", "도로와 주차장", "Ds02006 · Public domain"],
+    ["garage", "기계식 주차장", "도로와 주차장", "Rameshng · CC BY-SA 3.0"],
+    ["paver", "도로 포장 작업", "도로와 주차장", "Alexis Jazz · CC BY 4.0"],
+    [
+      "asphalt",
+      "시야가 흐린 도로",
+      "도로와 주차장",
+      "Antti Makkonen · CC BY 3.0",
+    ],
+
     [
       "warehouse",
       "창사 창고 화재 연기",
@@ -63,8 +73,9 @@
     main.innerHTML =
       intro(
         "공개 영상 라이브러리",
-        "30개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
-        action("catalog.html?set=new", "새 연구 영상 7편") +
+        "34개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
+        action("catalog.html?set=roads", "도로와 주차장") +
+          action("catalog.html?set=new", "새 연구 영상 7편") +
           action("lab.html#search", "유사 장면 검색 ↗", true),
       ) +
       '<div class="buttons"><input id="q" type="search" placeholder="제목 · 저작자 · 라이선스" aria-label="영상 검색"><select id="group" aria-label="영상 유형">' +
@@ -74,6 +85,7 @@
       '</select><small id="count"></small></div><div class="gallery" id="cards"></div>';
     const panel = document.createElement("div");
     if (args.get("set") === "new") $("group").value = "새 연구 영상 7편";
+    if (args.get("set") === "roads") $("group").value = "도로와 주차장";
     if (args.get("set") === "industrial") $("group").value = "산업현장";
     function update() {
       const latest = $("group").value === "새 연구 영상 7편";
@@ -94,6 +106,8 @@
       $("cards").innerHTML =
         list
           .map(([k, name, group, credit]) => {
+            if (group === "도로와 주차장")
+              return `<div class="card2"><a href="index.html?clip=${k}"><img src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div><a href="index.html?clip=${k}">모델 비교</a> <a href="browser.html?model=vehicle&clip=${k}">브라우저 AI ↗</a> <a href="dispatch.html?clip=${k}">실시간 통합 관제</a></div></div></div>`;
             if (fieldKeys.includes(k))
               return `<div class="card2"><a href="dispatch.html?clip=${k}"><img src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div><a href="dispatch.html?clip=${k}">실시간 통합 관제</a> ${k === "warehouse" ? "" : `<a href="browser.html?model=ppe&clip=${k}">브라우저 AI ↗</a>`}</div></div></div>`;
             const sample = samples.find((a) => a.file === k);
@@ -122,6 +136,8 @@
         url.searchParams.set("set", "new");
       else if ($("group").value === "산업현장")
         url.searchParams.set("set", "industrial");
+      else if ($("group").value === "도로와 주차장")
+        url.searchParams.set("set", "roads");
       else url.searchParams.delete("set");
       history.replaceState(null, "", url);
       update();
@@ -304,7 +320,7 @@
           "영상 분석 개요",
           "공개 영상으로 감지 결과를 확인하고 내 장치에서 직접 실행하세요.",
           action("dispatch.html", "실시간 통합 관제") +
-            action("catalog.html", "영상 30개") +
+            action("catalog.html", "영상 34개") +
             action(
               "browser.html?model=dfine&clip=works",
               "▶ 브라우저 AI",
@@ -586,5 +602,5 @@
   const page = document.body.dataset.page;
   if (page === "catalog") catalog().catch(fail);
   else if (page === "devices") devices().catch(fail);
-  else arena(page === "index").catch(fail);
+  else arena(page === "index" || args.get("overview") === "1").catch(fail);
 })();

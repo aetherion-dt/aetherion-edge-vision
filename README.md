@@ -6,13 +6,32 @@
 
 [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Compare two models on the same frame](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+Drag the divider, then scrub through six scenes. The overlays are precomputed at 5 Hz over 260 paired samples. Counts cover the full frame. Bars show median CPU processing time after warm-up. Choose **Run AI in your browser** for local inference with the scene’s browser preset.
+
+![Compare two models on the same frame](docs/images/home-v2.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.md#industrial) · [34 clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 new clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+
+### [One truck, ten frames](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+
+A filled square means a truck detection matched the hand-drawn box (score ≥ 0.25, IoU ≥ 0.50). These are repeated views of one vehicle. False positives elsewhere are unscored. This pilot cannot establish overall accuracy.
+
+| Time (s) | 0 | 0.8 | 1.6 | 2.4 | 3.2 | 4 | 4.8 | 5.6 | 6.4 | 7.2 | Σ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| YOLO11n | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 10/10 |
+| YOLO26n | ■ | ■ | ■ | □ | ■ | ■ | ■ | □ | ■ | □ | 7/10 |
+
+[python3 test_home.py](test_home.py) · [ONNX](research/home_compare.py) · [JSON](outputs/home-compare.json)
+
 ## [Review industrial footage with live TCN + SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
 
 Select **Start AI**. Three real industrial clips play alongside a staged indoor fall. For your own file or webcam, choose **YOLO26n · Pose** on its channel. The optional vision model downloads about 99 MB on first use. Only the pose channel runs the combined check.
 
 ![Review industrial footage with live TCN + SigLIP](docs/images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#industrial) · [3 / 30](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.md#industrial) · [3 / 34](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 The worker compares a crop of one tracked person against five descriptions. A joint signal requires a fresh TCN 48 score ≥0.50 and a positive SigLIP margin for lying on the floor over the other four descriptions. Both refer to the same media timestamp. No future frames are used. Busy workers skip frames, and results more than 1.5 seconds behind the analyzed frame are discarded. Scores are for review only. Crops stay in the browser.
 
@@ -207,7 +226,7 @@ The two construction views are from the same site. The parking examples cover ni
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.md)
 
-Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 30 bundled samples include one synthetic clip.
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 34 bundled samples include one synthetic clip.
 
 ![Motion and detection](docs/images/experiments.png)
 

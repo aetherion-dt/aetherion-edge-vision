@@ -6,13 +6,32 @@
 
 [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [장비](docs/hardware.ko.md) · [라이선스](media/SOURCES.ko.md)
 
+## [같은 프레임에서 두 모델 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+경계를 끌고 재생 위치를 옮겨 여섯 장면을 비교하세요. 두 모델에 같은 프레임 260장을 초당 5장 간격으로 입력해 미리 계산했습니다. 숫자는 화면 전체의 검출 수이고 막대는 예열 후 CPU 처리 시간의 중앙값입니다. **브라우저에서 AI 실행**을 누르면 장면별 기본 모델을 직접 실행할 수 있습니다.
+
+![같은 프레임에서 두 모델 비교하기](docs/images/home-v2.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ko.md#industrial) · [34 개 영상](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 개 신규 영상](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+
+### [덤프트럭 한 대를 10개 프레임에서 확인](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+
+채운 칸은 트럭 검출 박스가 수동으로 표시한 영역과 일치한 경우입니다(점수 ≥ 0.25, IoU ≥ 0.50). 같은 차량을 반복 관찰했고 다른 위치의 오탐은 집계하지 않았습니다. 이 결과만으로 전체 정확도를 판단할 수 없습니다.
+
+| 시각 (s) | 0 | 0.8 | 1.6 | 2.4 | 3.2 | 4 | 4.8 | 5.6 | 6.4 | 7.2 | Σ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| YOLO11n | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 10/10 |
+| YOLO26n | ■ | ■ | ■ | □ | ■ | ■ | ■ | □ | ■ | □ | 7/10 |
+
+[python3 test_home.py](test_home.py) · [ONNX](research/home_compare.py) · [JSON](outputs/home-compare.json)
+
 ## [산업현장 영상과 실시간 TCN·SigLIP 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
 
 **AI 시작**을 누르면 실제 산업현장 영상 3편과 실내에서 연출한 낙상 영상 1편이 재생됩니다. 내 영상이나 웹캠으로 시험하려면 해당 채널에서 **YOLO26n · Pose**를 선택하세요. 영상 모델은 처음 사용할 때 약 99MB를 내려받습니다. 결합 분석은 자세 채널에만 적용됩니다.
 
 ![산업현장 영상과 실시간 TCN·SigLIP 비교](docs/images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#industrial) · [3 / 30](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ko.md#industrial) · [3 / 34](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 브라우저에서 추적 중인 한 사람의 영역을 잘라 다섯 가지 동작 설명과 비교합니다. 같은 프레임에서 TCN 48 점수가 0.50 이상이고, SigLIP이 다른 네 동작보다 바닥에 누운 모습을 더 높게 평가할 때만 두 방식이 모두 양성으로 표시됩니다. 미래 프레임은 사용하지 않습니다. 처리 중에는 새 입력을 건너뛰고 분석 중인 시점보다 1.5초 이상 뒤처진 결과는 버립니다. 점수는 검토용입니다. 사람 영역은 브라우저 밖으로 보내지 않습니다.
 
@@ -207,7 +226,7 @@ node research/check-scene.cjs
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ko.md)
 
-공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 30편 중 1편은 합성입니다.
+공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 34편 중 1편은 합성입니다.
 
 ![동작과 검출 실험](docs/images/experiments.png)
 

@@ -1,5 +1,15 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "도로와 주차장": ["Roads and parking", "道路と駐車場"],
+  "바로 시작": ["Get started", "はじめに"],
+  "관제 센터": ["Monitoring", "監視"],
+  "AI 실험실": ["AI playground", "AI実験室"],
+  "연구 자료": ["Research", "研究資料"],
+  덤프트럭: ["Dump truck", "ダンプトラック"],
+  "기계식 주차장": ["Stacked parking", "機械式駐車場"],
+  "도로 포장 작업": ["Road paving", "道路の舗装作業"],
+  "시야가 흐린 도로": ["Traffic in haze", "かすむ道路"],
+
   "원거리 확대 비교": ["Compare distant objects", "遠くの対象を拡大して比較"],
   "확대 영역": ["Crop layout", "拡大範囲"],
   "2개 영역 · 총 3회 추론": [
@@ -1532,10 +1542,10 @@ window.visionLabels = {
     "Poses extracted offline · both rules run in your browser",
     "姿勢データは事前抽出・両方の判定をブラウザで実行",
   ],
-  "영상 30개": ["30 clips", "映像30本"],
-  "30개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
-    "30 clips including one synthetic example. Training files are separate.",
-    "合成映像1本を含む30本。学習用原本は別管理です。",
+  "영상 34개": ["34 clips", "映像34本"],
+  "34개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
+    "34 clips including one synthetic example. Training files are separate.",
+    "合成映像1本を含む34本。学習用原本は別管理です。",
   ],
   "A는 YOLO11n Pose와 단순 겹침 연결, B는 YOLO26n Pose와 2단계 연결을 씁니다. A는 YOLO11n PPE, B는 YOLO11n과 YOLO26s PPE 및 확대 영역을 함께 사용합니다. B는 작은 미착용 후보를 보류합니다. 모델과 규칙이 함께 달라졌고 같은 표본에서 규칙을 조정해 일반화 성능은 알 수 없습니다.":
     [

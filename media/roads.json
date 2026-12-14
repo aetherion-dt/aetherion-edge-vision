@@ -1,0 +1,46 @@
+{
+  "garage": {
+    "mode": "vehicle",
+    "by": "Rameshng",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_level_parking_operation,_Central_mall,_Bellandur,_Bangalore.ogv",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "start": 14,
+    "seconds": 8,
+    "originalSHA256": "d844a7113dc0424ea954ba38e3d1db15a807d4bce1733649d445cb2d7d7a8825",
+    "sha256": "637fa1a80060efbb16b6fe5b924216d7df41b203bad4d7fd2bc8e24e12d29bdb"
+  },
+  "paver": {
+    "mode": "vehicle",
+    "by": "Alexis Jazz",
+    "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "start": 19,
+    "seconds": 8,
+    "originalSHA256": "e7c588b4bbb72f46ebc983f10efab4ca74501de69e7e9d9532e8083d8cf91625",
+    "sha256": "180306362c4e9c4a130321e0ff4250a6c4585fb157d562b000901f254412793f"
+  },
+  "tipper": {
+    "mode": "vehicle",
+    "by": "Ds02006",
+    "source": "https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv",
+    "license": "Public domain",
+    "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "start": 2,
+    "seconds": 8,
+    "originalSHA256": "030b311d8683fac06313cb580a4618eca2e44f7b2ab582afca1d7a0c8a9b793a",
+    "sha256": "4420743c79413642514935b699ae2afd5b8aa1cfd7eff9a75cda7ec2eae01f0c"
+  },
+  "asphalt": {
+    "mode": "vehicle",
+    "by": "Antti Makkonen",
+    "source": "https://commons.wikimedia.org/wiki/File:Asphalt_Paving_Soundscape.webm",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "start": 59,
+    "seconds": 8,
+    "originalSHA256": "a5b80e17c0c593d7feb7009849fddc39bd60cafb875b4c943fded23de8cabe3c",
+    "sha256": "8a504e3d1e43709b4e27a083eba674016d75bbdc5c406ee0f31887c4791a9e0b"
+  }
+}

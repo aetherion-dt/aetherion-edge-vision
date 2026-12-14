@@ -6,13 +6,32 @@
 
 [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html) · [Browser AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html) · [Replay](https://aetherion-dt.github.io/aetherion-edge-vision/) · [機器](docs/hardware.ja.md) · [ライセンス](media/SOURCES.ja.md)
 
+## [同じフレームで2つのモデルを見比べる](https://aetherion-dt.github.io/aetherion-edge-vision/)
+
+境界線と再生位置を動かし、6つの映像を見比べてください。毎秒5枚、計260枚の同じフレームを両モデルで事前解析しました。数字は画面全体の検出数、棒はウォームアップ後のCPU処理時間の中央値です。**ブラウザでAIを試す**から、映像ごとに設定されたモデルを端末上で実行できます。
+
+![同じフレームで2つのモデルを見比べる](docs/images/home-v2.png)
+
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](media/SOURCES.ja.md#industrial) · [34 本の映像](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 本の追加映像](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+
+### [同じダンプトラックを10フレームで確認](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+
+塗りつぶしたマスは、トラックの検出枠が手作業で付けた正解枠と一致した箇所です（スコア ≥ 0.25、IoU ≥ 0.50）。同一車両の繰り返し観測で、ほかの場所での誤検出は集計していません。全体の精度を示す結果ではありません。
+
+| 時刻 (s) | 0 | 0.8 | 1.6 | 2.4 | 3.2 | 4 | 4.8 | 5.6 | 6.4 | 7.2 | Σ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| YOLO11n | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 10/10 |
+| YOLO26n | ■ | ■ | ■ | □ | ■ | ■ | ■ | □ | ■ | □ | 7/10 |
+
+[python3 test_home.py](test_home.py) · [ONNX](research/home_compare.py) · [JSON](outputs/home-compare.json)
+
 ## [作業現場の映像とリアルタイムのTCN・SigLIP比較](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
 
 **AI 開始**を押すと実際の作業現場の映像3本と室内で転倒を実演した映像1本が再生されます。手元の動画やウェブカメラを使う場合は、該当する画面で **YOLO26n · Pose** を選んでください。画像モデルは初回に約99MBをダウンロードします。併用判定は姿勢解析の画面だけで行います。
 
 ![作業現場の映像とリアルタイムのTCN・SigLIP比較](docs/images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#industrial) · [3 / 30](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](media/SOURCES.ja.md#industrial) · [3 / 34](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 追跡中の人物を1人ずつ切り出し、5種類の説明文と照合します。同じフレームのTCN 48スコアが0.50以上で、かつSigLIPがほかの4つの動作より床に横たわる姿を高く評価した場合に両方が反応したと表示します。後続フレームは参照しません。処理中は新しい入力を飛ばし、解析時点より1.5秒を超えて遅れた結果は破棄します。スコアは確認用です。人物画像はブラウザーの外に送信しません。
 
@@ -207,7 +226,7 @@ node research/check-scene.cjs
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](outputs/extension.json) · [CC BY 4.0](media/SOURCES.ja.md)
 
-公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル30本のうち1本は合成です。
+公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル34本のうち1本は合成です。
 
 ![動作と検出の実験](docs/images/experiments.png)
 

@@ -1,5 +1,37 @@
 let associate = createTracker();
-samples.push(...researchScenes);
+samples.push(
+  ...researchScenes,
+  ...[
+    {
+      file: "tipper",
+      title: "덤프트럭",
+      mode: "vehicle",
+      credit: "Ds02006 · Public domain",
+      note: "8 s · 960×540 · media/SOURCES.md",
+    },
+    {
+      file: "garage",
+      title: "기계식 주차장",
+      mode: "vehicle",
+      credit: "Rameshng · CC BY-SA 3.0",
+      note: "8 s · 960×540 · media/SOURCES.md",
+    },
+    {
+      file: "paver",
+      title: "도로 포장 작업",
+      mode: "vehicle",
+      credit: "Alexis Jazz · CC BY 4.0",
+      note: "8 s · 960×540 · media/SOURCES.md",
+    },
+    {
+      file: "asphalt",
+      title: "시야가 흐린 도로",
+      mode: "vehicle",
+      credit: "Antti Makkonen · CC BY 3.0",
+      note: "8 s · 960×540 · media/SOURCES.md",
+    },
+  ],
+);
 samples.push(
   {
     file: "mdina",

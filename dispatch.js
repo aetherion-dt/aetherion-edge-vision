@@ -80,12 +80,13 @@
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
-  const [meta, pilot, extra, industrial] = await Promise.all(
+  const [meta, pilot, extra, industrial, roads] = await Promise.all(
     [
       "media/dispatch.json",
       "outputs/dispatch.json",
       "media/scenes.json",
       "media/industrial.json",
+      "media/roads.json",
     ].map(async (u) => (await fetch(u)).json()),
   );
   let head = null,
@@ -145,6 +146,12 @@
   }
   const initial = Object.keys(meta);
   const safety = Object.keys(extra).filter((k) => extra[k].mode !== "fall");
+  Object.assign(labels, {
+    tipper: ["Dump truck", "덤프트럭", "ダンプトラック"],
+    garage: ["Stacked parking", "기계식 주차장", "機械式駐車場"],
+    paver: ["Road paving", "도로 포장 작업", "道路の舗装作業"],
+    asphalt: ["Traffic in haze", "시야가 흐린 도로", "かすむ道路"],
+  });
   Object.assign(labels, {
     industrial: ["Industrial footage", "산업현장 영상", "作業現場の映像"],
     warehouse: [
@@ -307,8 +314,8 @@
     license: "CC BY 4.0",
   };
   for (const k of [...safety, ...poseKeys]) meta[k] = extra[k];
-  Object.assign(extra, industrial);
-  Object.assign(meta, industrial);
+  Object.assign(extra, industrial, roads);
+  Object.assign(meta, industrial, roads);
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
@@ -510,15 +517,17 @@
     }
   };
   const requested = new URLSearchParams(location.search).get("clip");
-  const pool = Object.hasOwn(industrial, requested)
-    ? ["warehouse", "mdina", "antenna", "forward"]
-    : requested === "mixed"
-      ? ["roof", "facade", "crane", "forward"]
-      : poseKeys.includes(requested)
-        ? poseKeys
-        : safety.includes(requested)
-          ? safety
-          : initial;
+  const pool = Object.hasOwn(roads, requested)
+    ? Object.keys(roads)
+    : Object.hasOwn(industrial, requested)
+      ? ["warehouse", "mdina", "antenna", "forward"]
+      : requested === "mixed"
+        ? ["roof", "facade", "crane", "forward"]
+        : poseKeys.includes(requested)
+          ? poseKeys
+          : safety.includes(requested)
+            ? safety
+            : initial;
   const order = pool.includes(requested)
     ? [requested, ...pool.filter((k) => k !== requested)]
     : pool;

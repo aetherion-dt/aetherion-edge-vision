@@ -144,3 +144,12 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 - [visual.png](../docs/images/visual.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SHA-256](industrial.json)
 - [Google SigLIP B/16](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed) · Apache-2.0 · [5 prompts → vectors](../research/visual_prompts.py)
 - [Xenova ONNX](https://huggingface.co/Xenova/siglip-base-patch16-224/tree/4649052661e53c7000355844105f8a1792088239) · [SHA-256](../browser-models.json)
+
+## 도로와 주차장
+
+무음 발췌 영상과 미리보기 이미지에 아래 각 원본의 이용 조건을 적용합니다. 960×540 · 20 fps · [SHA-256](roads.json)
+
+- [garage](https://commons.wikimedia.org/wiki/File:Two_level_parking_operation,_Central_mall,_Bellandur,_Bangalore.ogv) · Rameshng · 14–22 s · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [paver](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · Alexis Jazz · 19–27 s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [tipper](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · Ds02006 · 2–10 s · [Public domain](https://creativecommons.org/publicdomain/mark/1.0/)
+- [asphalt](https://commons.wikimedia.org/wiki/File:Asphalt_Paving_Soundscape.webm) · Antti Makkonen · 59–67 s · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)

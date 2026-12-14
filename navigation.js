@@ -54,6 +54,19 @@
       ],
     ],
   ];
+  const links = Object.fromEntries(
+    pages.flatMap((g) => g.slice(1)).map((item) => [item[0], item]),
+  );
+  pages.splice(
+    0,
+    pages.length,
+    ...[
+      ["바로 시작", "index", "browser", "catalog", "devices"],
+      ["관제 센터", "dispatch", "wall", "operations", "review"],
+      ["AI 실험실", "compare", "range", "field", "replay", "pose"],
+      ["연구 자료", "lab", "experiments", "fusion", "simulation"],
+    ].map(([name, ...keys]) => [name, ...keys.map((key) => links[key])]),
+  );
   const current = location.pathname.split("/").pop().split(".")[0] || "index",
     dir = new URL("./", location.href).href;
   const all = pages.flatMap((g) => g.slice(1)),
@@ -131,7 +144,14 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
   }
   function restore() {
     try {
-      theme(localStorage.getItem(dir + "theme") === "day");
+      theme(
+        (localStorage.getItem(dir + "theme") ??
+          (["index", "catalog", "lab", "experiments", "devices"].includes(
+            current,
+          )
+            ? "day"
+            : "night")) === "day",
+      );
     } catch {
       theme(false);
     }
