@@ -311,6 +311,29 @@
           </div>
         </details>
       </section>
+      <article id="input-path" aria-labelledby="inputTitle">
+        <div class="tag">
+          <i></i> CHROME　/　WASM　·　<span id="inputTag"></span>
+        </div>
+        <h2 id="inputTitle"></h2>
+        <p id="inputLead" class="lead"></p>
+        <div class="findings">
+          <div id="inputButtons" role="group">
+            <button disabled data-input="0">YOLO26s　0.35</button>
+            <button disabled data-input="2">RT-DETRv4-S　0.35</button>
+            <button disabled data-input="1">RT-DETRv4-S　0.51</button>
+          </div>
+          <div id="inputSummary" aria-live="polite"></div>
+          <div id="inputFailure" class="error" role="alert" hidden></div>
+          <p id="inputLimit" class="caption"></p>
+          <div class="references">
+            <a id="inputRaw" href="outputs/browser-inputs.json"></a>
+            <a id="inputDoc"></a>
+            <a id="inputPreview" hidden></a>
+            <a id="sourcePreview" hidden></a>
+          </div>
+        </div>
+      </article>
       <footer>
         <p id="ctaNote"></p>
         <a id="brief" data-t="brief" href="findings.ko.html"

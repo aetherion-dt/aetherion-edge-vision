@@ -25,35 +25,68 @@ const base = process.argv[2] || "http://127.0.0.1:8787/";
     if (e.type() === "warning") console.log(e.text().slice(0, 200));
   });
   try {
-    await p.goto(base + "?clip=mdina&plan=transformer");
-    await p.waitForSelector("#plan");
-    assert.equal(await p.inputValue("#plan"), "transformer");
-    for (const clip of ["mdina", "tipper"]) {
-      await p.locator('[data-key="' + clip + '"]').click();
-      await p.click("#dual");
-      await p.waitForFunction(
-        () =>
-          parseInt(document.querySelector("#progressPair").textContent) >= 4 ||
-          document.getElementById("dual").ariaPressed === "false",
-        null,
-        { timeout: 100000 },
-      );
-      assert.equal(await p.getAttribute("#dual", "aria-pressed"), "true");
-      const metrics = await p.innerText("#metrics");
-      assert.match(metrics, /RT-DETRv4-S/);
-      assert.match(metrics, /YOLO26s/);
-      console.log(clip, metrics.replaceAll("\n", " "));
-      assert.ok(
-        (await p.locator("#metrics em").allInnerTexts()).every(
-          (a) => Number(a) > 0,
-        ),
-      );
-      await p.click("#play");
-      await p.waitForFunction(() => document.getElementById("film").paused);
-      if (clip === "mdina" && process.argv[3])
-        await p.screenshot({ path: process.argv[3] });
-      await p.click("#dual");
-      assert.doesNotMatch(await p.innerText("#metrics"), /RT-DETRv4-S/);
+    for (const plan of ["transformer", "source"]) {
+      await p.goto(base + "?clip=mdina&plan=" + plan);
+      await p.waitForSelector("#plan");
+      assert.equal(await p.inputValue("#plan"), plan);
+      await p.waitForSelector("#sourceStudy");
+      for (const clip of ["mdina", "tipper"]) {
+        await p.locator('[data-key="' + clip + '"]').click();
+        await p.click("#dual");
+        await p.waitForFunction(
+          () =>
+            parseInt(document.querySelector("#progressPair").textContent) >=
+              4 || document.getElementById("dual").ariaPressed === "false",
+          null,
+          { timeout: 100000 },
+        );
+        assert.equal(await p.getAttribute("#dual", "aria-pressed"), "true");
+        const metrics = await p.innerText("#metrics");
+        assert.match(metrics, /RT-DETRv4-S/);
+        assert.match(metrics, /YOLO26s/);
+        assert.match(
+          await p.innerText("#note"),
+          plan === "source" ? /source frame/ : /960/,
+        );
+        console.log(plan, clip, metrics.replaceAll("\n", " "));
+        assert.ok(
+          (await p.locator("#metrics em").allInnerTexts()).every(
+            (a) => Number(a) > 0,
+          ),
+        );
+        await p.click("#play");
+        await p.waitForFunction(() => document.getElementById("film").paused);
+        if (clip === "mdina") {
+          const progress = p.locator("#progressPair");
+          const before = parseInt(await progress.innerText());
+          await p.locator("#seek").evaluate((el) => {
+            el.value = "2";
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+          await p.waitForFunction((prev) => {
+            const text = document.getElementById("progressPair").innerText;
+            return parseInt(text) > prev && text.includes("0.40 s");
+          }, before);
+          const frozen = await progress.innerText();
+          const counts = async () =>
+            (await p.locator("#metrics em").allInnerTexts()).map(Number);
+          const low = await counts();
+          const controls = p.locator("#scoreToggle button");
+          await controls.nth(1).click();
+          const high = await counts();
+          assert.equal(high[0], low[0]);
+          assert.ok(high[1] <= low[1]);
+          assert.match(await p.innerText("#scope"), /B ≥ 0.51/);
+          await controls.first().click();
+          assert.deepEqual(await counts(), low);
+          assert.equal(await progress.innerText(), frozen);
+          console.log("Fixed frame", plan, low, high);
+        } else assert.equal(await p.locator("#scoreToggle").isVisible(), false);
+        if (clip === "mdina" && plan === "transformer" && process.argv[3])
+          await p.screenshot({ path: process.argv[3] });
+        await p.click("#dual");
+        assert.doesNotMatch(await p.innerText("#metrics"), /RT-DETRv4-S/);
+      }
     }
     assert([...seen].some((s) => s.endsWith("/rtv4-s.onnx")));
     assert.equal(seen.size, 2);

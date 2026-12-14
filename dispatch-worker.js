@@ -40,6 +40,54 @@ async function session(key, gpu = false) {
 }
 const surface = new OffscreenCanvas(640, 640),
   ctx = surface.getContext("2d", { willReadFrequently: true });
+async function forward(net, side) {
+  const N = side * side;
+  const rgba = ctx.getImageData(0, 0, side, side).data,
+    rgb = new Float32Array(3 * N);
+  for (let i = 0; i < N; i++)
+    for (let k = 0; k < 3; k++) rgb[k * N + i] = rgba[4 * i + k] / 255;
+  return net.run({
+    [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
+  });
+}
+
+// Fit exactly once at model resolution, then map predictions back to the
+// same 960 x 540 picture area used by the comparison overlay.
+async function directFrame(net, key, frame) {
+  if (!/^(scale|rtv4)(Person|Car)$/.test(key))
+    throw new TypeError("Unsupported direct input");
+  const rt = key.startsWith("rtv4");
+  const side = 640,
+    iw = frame.width,
+    ih = frame.height;
+  const scale = side / Math.max(iw, ih);
+  const width = rt ? side : Math.max(1, Math.round(iw * scale));
+  const height = rt ? side : Math.max(1, Math.round(ih * scale));
+  const left = Math.floor((side - width) / 2);
+  const top = Math.floor((side - height) / 2);
+  ctx.fillStyle = "#727272";
+  ctx.fillRect(0, 0, side, side);
+  ctx.drawImage(frame, left, top, width, height);
+  const out = await forward(net, side);
+  const rows = out[net.outputNames[0]].data;
+  const labels = names[key.endsWith("Person") ? "person" : "vehicle"];
+  const fit = Math.min(960 / iw, 540 / ih);
+  const viewW = iw * fit,
+    viewH = ih * fit;
+  const clip = (v) => Math.min(1, Math.max(0, v));
+  const X = (v) =>
+    (960 - viewW) / 2 + viewW * clip(rt ? v : (v - left) / width);
+  const Y = (v) =>
+    (540 - viewH) / 2 + viewH * clip(rt ? v : (v - top) / height);
+  const boxes = [];
+  for (let i = 0; i < rows.length; i += 6) {
+    const [l, t, r, b, p, id] = rows.subarray(i, i + 6);
+    if (!labels[id] || p < 0.35) continue;
+    boxes.push({ label: labels[id], p, x: X(l), y: Y(t), r: X(r), d: Y(b) });
+  }
+  return boxes;
+}
+
 async function predict(
   net,
   key,
@@ -52,19 +100,12 @@ async function predict(
 ) {
   const rf = key === "rf",
     rtv4 = key.startsWith("rtv4"),
-    side = rf ? 384 : key === "smoke" ? 320 : 640,
-    N = side * side;
+    side = rf ? 384 : key === "smoke" ? 320 : 640;
   ctx.fillStyle = "#727272";
   ctx.fillRect(0, 0, side, side);
   const pad = rf || rtv4 || w === h ? 0 : (side * 140) / 640;
   ctx.drawImage(frame, x, y, w, h, 0, pad, side, side - 2 * pad);
-  const rgba = ctx.getImageData(0, 0, side, side).data,
-    rgb = new Float32Array(3 * N);
-  for (let i = 0; i < N; i++)
-    for (let k = 0; k < 3; k++) rgb[k * N + i] = rgba[4 * i + k] / 255;
-  const out = await net.run({
-    [net.inputNames[0]]: new ort.Tensor("float32", rgb, [1, 3, side, side]),
-  });
+  const out = await forward(net, side);
   if (rtv4) {
     const rows = out[net.outputNames[0]].data;
     const labels = names[key === "rtv4Person" ? "person" : "vehicle"];
@@ -144,6 +185,7 @@ async function infer(net, key, frame, step) {
   return kept;
 }
 async function compareFrame(net, key, frame, mode) {
+  if (mode === "source") return directFrame(net, key, frame);
   if (!key.startsWith("scale"))
     return (await predict(net, key, frame, 0, 0, 960, 540, true)).filter(
       (b) => mode === true || b.p >= 0.35,

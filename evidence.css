@@ -954,7 +954,8 @@ main footer {
   margin: 40px 0;
   background: transparent !important;
 }
-#quality h2 {
+#quality h2,
+#input-path h2 {
   margin-top: 9px;
 }
 #variants {
@@ -1019,7 +1020,8 @@ main footer {
 .bands i:first-child {
   background: var(--axis);
 }
-#quality .caption {
+#quality .caption,
+#input-path .caption {
   padding-top: 10px;
   border-top: 1px solid var(--stroke);
 }
@@ -1048,5 +1050,171 @@ main footer {
   }
   .measure b {
     font-size: 16px;
+  }
+}
+
+#input-path {
+  background: transparent !important;
+  margin: 42px 0;
+  scroll-margin-top: 82px;
+}
+#inputButtons,
+.pathDelta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#inputButtons {
+  padding-bottom: 14px;
+}
+#inputButtons button {
+  font-size: 14px;
+  min-height: 40px;
+}
+#inputButtons button[aria-pressed="true"] {
+  background: #007260 !important;
+  color: white !important;
+  border-color: #007260 !important;
+}
+.inputRow {
+  display: grid;
+  grid-template-columns:
+    100px minmax(180px, 1.8fr) minmax(126px, 1.15fr)
+    1fr 1fr;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--stroke);
+  padding: 15px 0;
+  --path-color: var(--secondary);
+}
+.inputRow.direct {
+  --path-color: var(--primary);
+}
+.inputRow b {
+  font-size: 21px;
+  letter-spacing: -0.045em;
+}
+.inputRow.direct b {
+  color: var(--primary);
+}
+.inputRow small,
+.pathStats {
+  color: var(--secondary);
+  display: block;
+  font-size: 13px;
+}
+.inputRow .pathName b {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+.inputRow .pathName small {
+  margin-top: 3px;
+}
+.pathExample {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.modelSquare {
+  display: grid;
+  place-items: center;
+  width: 67px;
+  height: 67px;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 4px,
+    var(--stroke) 4px,
+    var(--stroke) 5px
+  );
+  outline: 1px solid var(--stroke);
+  border-radius: 1px;
+}
+.modelSquare span {
+  display: block;
+  background: var(--path-color);
+  border-radius: 1px;
+}
+.pathDelta {
+  border-radius: 10px;
+  background: var(--soft);
+  padding: 14px 16px;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+.pathDelta strong {
+  color: var(--primary);
+}
+.pathStats {
+  margin: 12px 0;
+}
+#input-path .references {
+  padding-top: 14px;
+}
+#input-path a[hidden] {
+  display: none !important;
+}
+@media (max-width: 920px) {
+  .inputRow {
+    grid-template-columns:
+      89px minmax(130px, 1.45fr) minmax(98px, 1fr) minmax(72px, 0.85fr)
+      minmax(68px, 0.85fr);
+    gap: 8px;
+  }
+  .inputRow b {
+    font-size: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .inputRow {
+    grid-template-columns: minmax(100px, 1.4fr) minmax(62px, 1fr) minmax(
+        62px,
+        1fr
+      );
+    row-gap: 12px;
+  }
+  .inputRow .pathName {
+    grid-column: 2/-1;
+  }
+  .inputRow > div:nth-child(n + 3) {
+    align-self: start;
+  }
+  .inputRow .pathName b {
+    font-size: 15px;
+  }
+  .inputRow small {
+    font-size: 12px;
+  }
+  .pathExample {
+    justify-items: start;
+  }
+  .pathDelta {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #inputButtons button {
+    flex-grow: 1;
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 410px) {
+  .inputRow {
+    grid-template-columns: 1.1fr 0.7fr 0.76fr;
+  }
+  .inputRow b {
+    font-size: 16px;
+  }
+  #inputButtons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #inputButtons button:first-child {
+    grid-column: 1/-1;
+  }
+  #inputButtons button {
+    padding: 8px 4px;
+    font-size: 12px;
   }
 }

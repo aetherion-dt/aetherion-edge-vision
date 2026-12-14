@@ -628,6 +628,193 @@
       qualityChart();
       writeState();
     };
+  let browserReport,
+    inputPolicy = 0;
+  const inputChoices = [...$("inputButtons").querySelectorAll("button")];
+  for (const button of inputChoices)
+    button.onclick = () => {
+      inputPolicy = Number(button.dataset.input);
+      inputChart();
+    };
+  function inputChart() {
+    $("inputTag").textContent = t(
+      "Recorded results",
+      "사전 측정 결과",
+      "測定済みの結果",
+    );
+    $("inputTitle").textContent = t(
+      "Does fitting the frame to the screen change detections?",
+      "AI 분석 전에 16:9에 맞추면 무엇이 달라질까요?",
+      "16:9の画面に合わせると検出結果は変わる？",
+    );
+    $("inputLead").textContent = t(
+      "We used Chrome to run both models on the same 300 photos. Compare a 16:9 video canvas with a direct path from the decoded image. Pick a model and cutoff to see both results.",
+      "평가 사진 300장을 Chrome에서 두 모델로 분석했습니다. 16:9 화면에 한 번 맞춘 경우와 원본에서 바로 변환한 경우를 비교해 보세요. 모델과 점수 기준을 선택하면 두 결과를 함께 볼 수 있습니다.",
+      "評価用の同じ300枚をChromeで解析しました。16:9の画面に収めてから渡す方法と、元画像から直接変換する方法を比較します。モデルとしきい値を選んでください。",
+    );
+    $("inputButtons").ariaLabel = t(
+      "Model and score cutoff",
+      "모델과 점수 기준",
+      "モデルとスコアのしきい値",
+    );
+    $("inputFailure").textContent = t(
+      "Could not load the browser measurements.",
+      "브라우저 측정 결과를 불러오지 못했습니다.",
+      "ブラウザーでの測定結果を読み込めませんでした。",
+    );
+    $("inputLimit").textContent = t(
+      "The diagrams show how much of a 640 × 640 input a 480 × 640 portrait photo would occupy. Results cover all 300 photos. Small means under 1,024 square pixels in the source. False positives include every size. Intervals use 5,000 paired resamples of photos.",
+      "그림은 세로 사진 한 장(480×640)이 모델 입력(640×640)에서 차지하는 영역입니다. 측정값은 300장 전체의 결과입니다. 정답 상자가 원본 기준 1,024px² 미만이면 작다고 분류했습니다. 오탐에는 모든 크기를 포함했습니다. 구간은 사진 단위로 짝지어 5,000회 재표집해 구했습니다.",
+      "図は縦長の写真1枚（480×640）が入力画像（640×640）に占める領域の例です。集計は全300枚が対象です。元画像の正解枠が1,024平方ピクセル未満の人物を小さいとし、誤検出は全サイズを含めました。区間は画像単位の対応を保って5,000回再抽出して求めました。",
+    );
+    $("inputRaw").textContent = t(
+      "Browser results (JSON)",
+      "브라우저 측정값 (JSON)",
+      "ブラウザーの測定結果（JSON）",
+    );
+    $("inputDoc").textContent = t("Reproduce the run", "재현 방법", "再現手順");
+    $("inputDoc").href = $("trialDoc").href;
+    for (const [id, plan] of [
+      ["inputPreview", "transformer"],
+      ["sourcePreview", "source"],
+    ]) {
+      const link = $(id);
+      link.hidden = !localStudy;
+      if (localStudy) {
+        link.href =
+          "./?clip=mdina&plan=" +
+          plan +
+          "&lang=" +
+          document.documentElement.lang;
+        link.textContent =
+          plan === "source"
+            ? t("Try direct input ↗", "원본 입력으로 열기 ↗", "元映像で試す ↗")
+            : t(
+                "Try the 16:9 canvas ↗",
+                "16:9 입력으로 열기 ↗",
+                "16:9で試す ↗",
+              );
+      }
+    }
+    if (!browserReport) return;
+    for (const b of inputChoices) {
+      b.disabled = false;
+      b.setAttribute(
+        "aria-pressed",
+        String(Number(b.dataset.input) === inputPolicy),
+      );
+    }
+    const report = browserReport.summary[inputPolicy];
+    const isRT = inputPolicy !== 0;
+    const small = t(
+      "Small people found",
+      "작은 사람 적중",
+      "小さな人物の正解数",
+    );
+    const fp = t("False positives", "사람 오탐", "人物の誤検出");
+    const rate = t("Recall", "재현율", "再現率");
+    const smallN = browserReport.truth[1];
+    function row(direct) {
+      const [tp, fpN, found] = direct ? report.source : report.viewport;
+      const title = direct
+        ? t("Direct from source", "원본에서 바로 변환", "元画像から直接変換")
+        : t("Via a 16:9 canvas", "16:9 화면을 거쳐 변환", "16:9の画面を経由");
+      const path = direct
+        ? t("Image → model", "원본 → 모델", "元画像 → モデル")
+        : t(
+            "Image → 960 × 540 → model",
+            "원본 → 960×540 → 모델",
+            "元画像 → 960×540 → モデル",
+          );
+      const w = direct ? (isRT ? 640 : 480) : 270,
+        h = direct || isRT ? 640 : 360;
+      const pict =
+        '<div class="modelSquare" aria-hidden="true"><span style="width:' +
+        (100 * w) / 640 +
+        "%;height:" +
+        (100 * h) / 640 +
+        '%"></span></div>';
+      return (
+        '<div class="inputRow ' +
+        (direct ? "direct" : "via") +
+        '"><div class="pathExample">' +
+        pict +
+        "<small>" +
+        w +
+        " × " +
+        h +
+        '</small></div><div class="pathName"><b>' +
+        title +
+        "</b><small>" +
+        path +
+        "</small></div><div><small>" +
+        small +
+        "</small><b>" +
+        found +
+        " / " +
+        smallN +
+        "</b></div><div><small>" +
+        rate +
+        "</small><b>" +
+        ((100 * found) / smallN).toFixed(1) +
+        "%</b></div><div><small>" +
+        fp +
+        "</small><b>" +
+        fpN +
+        "</b></div></div>"
+      );
+    }
+    const change = report.source[2] - report.viewport[2];
+    const sign = (n) => (n > 0 ? "+" + n : String(n).replace("-", "−"));
+    const delta = t(
+      "Direct minus 16:9",
+      "원본 입력 시 변화",
+      "元画像から直接変換した場合の差",
+    );
+    const ci = (a) => " [" + a.map(sign).join(", ") + "]";
+    const pp = t(" pp", "%p", "ポイント");
+    const changed = t(
+      "Photos with different counts",
+      "집계가 달라진 사진",
+      "集計値が変わった画像",
+    );
+    const totals =
+      '<div class="pathDelta"><strong>' +
+      delta +
+      "</strong><span>" +
+      small +
+      "　" +
+      sign(change) +
+      "</span><span>" +
+      fp +
+      "　" +
+      sign(report.fpDelta) +
+      "</span><span>" +
+      changed +
+      "　" +
+      report.changedImages +
+      " / 300</span></div>";
+    const detail =
+      rate +
+      "　" +
+      sign(report.smallDeltaPP) +
+      pp +
+      "　·　95%" +
+      ci(report.smallCI) +
+      "　 /　" +
+      fp +
+      "　" +
+      sign(report.fpDelta) +
+      "　·　95%" +
+      ci(report.fpCI);
+    $("inputSummary").innerHTML =
+      row(false) +
+      row(true) +
+      totals +
+      '<small class="pathStats">' +
+      detail +
+      "</small>";
+  }
   function tune() {
     if (!test || !dev) return;
     const c = test.calibration;
@@ -782,6 +969,7 @@
     renderFrame();
     drawStudy();
     qualityChart();
+    inputChart();
     showError();
   }
   function showError() {
@@ -952,12 +1140,23 @@
       failed = true;
       showError();
     });
+  get("browser-inputs")
+    .then((v) => {
+      browserReport = v;
+      inputChart();
+      if (location.hash === "#input-path")
+        $("input-path").scrollIntoView({ behavior: "instant" });
+    })
+    .catch(() => {
+      browserReport = null;
+      $("inputFailure").hidden = false;
+    });
   get("detector-stress")
     .then((v) => {
       quality = v;
       qualityChart();
-      if (location.hash === "#quality")
-        $("quality").scrollIntoView({ behavior: "instant" });
+      if (["#quality", "#input-path"].includes(location.hash))
+        $(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     })
     .catch(() => {
       quality = null;
@@ -968,7 +1167,7 @@
       test = a;
       dev = b;
       drawStudy();
-      if (["#quality", "#holdout"].includes(location.hash))
+      if (["#quality", "#holdout", "#input-path"].includes(location.hash))
         $(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     })
     .catch(() => {

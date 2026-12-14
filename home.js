@@ -20,8 +20,26 @@
 <div class="intro"><h2 id="pick"></h2><a id="gallery" href="catalog.html"></a></div><div id="strip"></div><p><a id="studyLink" href="#trials"></a>　 <a id="scoresLink" href="compare.html"></a>　 <a id="legacy" href="range.html?overview=1"></a></p>`;
   if (document.querySelector('meta[name="edge-study"][content="rtv4"]')) {
     $("plan").add(new Option("YOLO26s / RT-DETRv4-S", "transformer"));
-    if (new URLSearchParams(location.search).get("plan") === "transformer")
-      $("plan").value = "transformer";
+    $("plan").add(new Option("YOLO26s / RT-DETRv4-S", "source"));
+    const info = document.createElement("a");
+    info.id = "sourceStudy";
+    info.hidden = true;
+    $("progressPair").after(info);
+    $("metrics").insertAdjacentHTML(
+      "beforebegin",
+      '<div id="scoreToggle" role="group" hidden><span></span><button aria-pressed="true">0.35</button><button aria-pressed="false">0.51</button></div>',
+    );
+    for (const [i, button] of [
+      ...$("scoreToggle").querySelectorAll("button"),
+    ].entries()) {
+      button.onclick = () => {
+        if (!run || !persons() || !["source", "transformer"].includes(run.plan))
+          return;
+        run.strict = !!i;
+        liveLabels();
+        paint();
+      };
+    }
   }
   const v = $("film"),
     c = $("marks").getContext("2d"),
@@ -254,7 +272,8 @@
     if (document.hidden && local?.cam) stopDual();
   });
   function models() {
-    if (run?.plan === "transformer") return ["A　YOLO26s", "B　RT-DETRv4-S"];
+    if (["source", "transformer"].includes(run?.plan))
+      return ["A　YOLO26s", "B　RT-DETRv4-S"];
     return run && run.plan !== "base"
       ? ["A　YOLO26n", "B　YOLO26s" + (run.plan === "focus" ? " + ROI" : "")]
       : ["A　YOLO11n", "B　YOLO26n"];
@@ -265,6 +284,44 @@
   };
   function liveLabels() {
     $("plan").disabled = !!run || !!local;
+    const selected = $("plan").value;
+    if ($("sourceStudy")) {
+      const control = $("scoreToggle");
+      control.hidden = !(
+        run?.out &&
+        persons() &&
+        ["source", "transformer"].includes(run.plan)
+      );
+      if (!control.hidden) {
+        const title = t("B · Score cutoff", "B · 점수 기준", "B · しきい値");
+        control.ariaLabel = title;
+        control.querySelector("span").textContent = title;
+        control
+          .querySelectorAll("button")
+          .forEach((b, i) =>
+            b.setAttribute("aria-pressed", String(Boolean(run.strict) === !!i)),
+          );
+        $("scope").textContent =
+          t("Person boxes", "사람 감지 박스 수", "人物の検出枠数") +
+          "　A ≥ 0.35　B ≥ " +
+          (run.strict ? "0.51" : "0.35");
+      }
+      const pair = "YOLO26s / RT-DETRv4-S";
+      $("plan").querySelector('[value="transformer"]').textContent =
+        "16:9 · " + pair;
+      $("plan").querySelector('[value="source"]').textContent =
+        t("Source", "원본", "元映像") + " · " + pair;
+      const link = $("sourceStudy");
+      link.hidden =
+        !!local || !!run || !["source", "transformer"].includes(selected);
+      link.textContent = t(
+        "How input size changes results ↗",
+        "입력 방식에 따른 결과 차이 ↗",
+        "入力方法による結果の違い ↗",
+      );
+      link.href =
+        "evidence.html?lang=" + document.documentElement.lang + "#input-path";
+    }
     $("modeBadge").textContent = run
       ? t("LIVE ON DEVICE", "브라우저 추론", "ブラウザで推論中")
       : local
@@ -304,7 +361,7 @@
         "21 MB",
         "48 MB",
       );
-    if (!run && !failed && $("plan").value === "transformer")
+    if (!run && !failed && ["transformer", "source"].includes(selected))
       $("progressPair").textContent = t(
         "Local study · 80 MB of verified graphs. Replay still shows YOLO11n and YOLO26n.",
         "로컬 연구 · 검증한 모델 80MB. 실행 전에는 YOLO11n과 YOLO26n 결과가 보입니다.",
@@ -318,6 +375,18 @@
         "같은 화면의 두 결과가 모두 도착하면 갱신합니다. 막대는 전처리를 포함한 이번 프레임의 처리 시간입니다. 멈추면 한 장씩 확인할 수 있습니다.",
         "同じ画像の両モデルの結果がそろうと表示を更新します。棒は前処理を含む今回の処理時間です。一時停止して各フレームを確認できます。",
       );
+      if (selected === "source")
+        $("note").textContent = t(
+          "Both workers receive the same source frame before it is fitted to this view. Times include model preprocessing.",
+          "두 모델이 같은 원본 프레임을 직접 받습니다. 처리 시간에는 각 모델의 전처리가 포함됩니다.",
+          "元映像の同じフレームを両モデルに直接渡します。処理時間には各モデルの前処理を含みます。",
+        );
+      if (selected === "transformer")
+        $("note").textContent = t(
+          "Both models use the same frame fitted to a 960 × 540 canvas. Times include model preprocessing.",
+          "두 모델 모두 960×540 화면에 맞춘 프레임을 사용합니다. 처리 시간에는 각 모델의 전처리가 포함됩니다.",
+          "両モデルに960×540の画面に収めたフレームを渡します。処理時間には各モデルの前処理を含みます。",
+        );
     }
   }
   function stopDual(error = false) {
@@ -357,18 +426,17 @@
     const fail = () => {
       if (run === r) stopDual(true);
     };
-    const keys =
-      r.plan === "transformer"
+    const keys = ["transformer", "source"].includes(r.plan)
+      ? persons()
+        ? ["scalePerson", "rtv4Person"]
+        : ["scaleCar", "rtv4Car"]
+      : r.plan !== "base"
         ? persons()
-          ? ["scalePerson", "rtv4Person"]
-          : ["scaleCar", "rtv4Car"]
-        : r.plan !== "base"
-          ? persons()
-            ? ["newperson", "scalePerson"]
-            : ["newcar", "scaleCar"]
-          : persons()
-            ? ["person", "newperson"]
-            : ["vehicle", "newcar"];
+          ? ["newperson", "scalePerson"]
+          : ["newcar", "scaleCar"]
+        : persons()
+          ? ["person", "newperson"]
+          : ["vehicle", "newcar"];
     function pump() {
       if (run !== r) return;
       const time = v.currentTime;
@@ -377,15 +445,41 @@
         return;
       }
       r.last = time;
-      const ctx = r.buf.getContext("2d"),
-        scale = Math.min(960 / v.videoWidth, 540 / v.videoHeight),
-        w = v.videoWidth * scale,
-        h = v.videoHeight * scale;
-      ctx.fillStyle = "#111";
-      ctx.fillRect(0, 0, 960, 540);
-      ctx.drawImage(v, (960 - w) / 2, (540 - h) / 2, w, h);
+      function display(src, width, height) {
+        const ctx = r.buf.getContext("2d"),
+          scale = Math.min(960 / width, 540 / height),
+          w = width * scale,
+          h = height * scale;
+        ctx.fillStyle = "#111";
+        ctx.fillRect(0, 0, 960, 540);
+        ctx.drawImage(src, (960 - w) / 2, (540 - h) / 2, w, h);
+      }
       r.pending = [];
       r.timer = setTimeout(fail, 15000);
+      // Freeze one video frame before giving either worker a transferable bitmap.
+      if (r.plan === "source") {
+        createImageBitmap(v)
+          .then(async (frame) => {
+            let copy;
+            try {
+              if (run !== r) return;
+              display(frame, frame.width, frame.height);
+              copy = await createImageBitmap(frame);
+              if (run !== r) return;
+              for (const [i, image] of [frame, copy].entries())
+                r.workers[i].postMessage(
+                  { frame: image, key: keys[i], paired: r.plan },
+                  [image],
+                );
+            } finally {
+              frame.close();
+              copy?.close();
+            }
+          })
+          .catch(fail);
+        return;
+      }
+      display(v, v.videoWidth, v.videoHeight);
       for (const [i, w] of r.workers.entries()) {
         createImageBitmap(r.buf)
           .then((image) => {
@@ -487,7 +581,12 @@
     }
     const { frames } = data[key],
       median = run ? run.ms : data[key].median,
-      pair = run ? run.out : frames[idx],
+      pair =
+        run?.strict && run.out
+          ? [run.out[0], run.out[1].filter((b) => b[1] >= 0.51)]
+          : run
+            ? run.out
+            : frames[idx],
       x = split.value * 9.6;
     c.clearRect(0, 0, 960, 540);
     if ((run && !pair) || (local && !run)) {

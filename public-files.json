@@ -131,6 +131,7 @@
   "navigation.js",
   "onnx-common.js",
   "operations.html",
+  "outputs/browser-inputs.json",
   "outputs/captions.json",
   "outputs/catalogue.json",
   "outputs/checks.json",

@@ -50,6 +50,34 @@ const base = process.argv[2] || "http://127.0.0.1:8787/";
     assert.match(await p.innerText("#results"), /112/);
     const held = await p.innerText("#results");
     await p.waitForSelector("#pairedChanges .qRow");
+    const browser = require("../outputs/browser-inputs.json");
+    await p.waitForSelector("#inputSummary .inputRow");
+    for (const i of [2, 1, 0]) {
+      await p.click('#inputButtons [data-input="' + i + '"]');
+      const measurement = browser.summary[i];
+      for (const [path, values] of [
+        ["via", measurement.viewport],
+        ["direct", measurement.source],
+      ]) {
+        const text = await p.innerText("#inputSummary ." + path);
+        assert.ok(text.includes(values[2] + " / " + browser.truth[1]));
+        assert.ok(text.includes(String(values[1])));
+      }
+      const direct = await p.innerText("#inputSummary .direct .pathExample");
+      assert.match(direct, i === 0 ? /480 × 640/ : /640 × 640/);
+      assert.ok(
+        (await p.innerText(".pathDelta")).includes(
+          measurement.changedImages + " / 300",
+        ),
+      );
+    }
+    const study = await p.locator('meta[name="edge-study"]').count();
+    assert.equal(await p.locator("#sourcePreview").isVisible(), Boolean(study));
+    if (study)
+      assert.match(
+        await p.getAttribute("#sourcePreview", "href"),
+        /plan=source/,
+      );
     const q = require("../outputs/detector-stress.json");
     for (const { key, cells } of q.summary.slice(1).reverse()) {
       await p.click('#variants [data-key="' + key + '"]');
