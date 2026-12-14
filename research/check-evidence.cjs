@@ -145,6 +145,52 @@ const base = process.argv[2] || "http://127.0.0.1:8787/";
         ),
       );
     }
+    const audit = require("../outputs/browser-aspects.json");
+    await p.waitForSelector("#shapeMetrics .shapeCell");
+    assert.equal(
+      await p.getAttribute("#shapeChoice [aria-pressed=true]", "data-shape"),
+      "near169",
+    );
+    for (const shape of ["portrait", "wide", "near169", "standard"]) {
+      await p.click('[data-shape="' + shape + '"]');
+      const current = new URL(p.url());
+      assert.equal(current.searchParams.get("shape") ?? "near169", shape);
+      assert.equal(current.hash, "#frame-shape");
+      const data = audit.groups[shape];
+      const cells = p.locator("#shapeMetrics .shapeCell");
+      assert.equal(await cells.count(), 3);
+      for (const [j, index] of [0, 2, 1].entries()) {
+        const expected = data.results[index],
+          cell = cells.nth(j);
+        assert.deepEqual(
+          await cell.locator(".shapeBar b").allTextContents(),
+          expected.smallTP.map((v) => v + " / " + data.small),
+        );
+        assert.equal(
+          await cell.locator("p b").innerText(),
+          expected.personFP.join(" → "),
+        );
+        assert.equal(
+          await cell.locator("small b").innerText(),
+          [expected.gained, expected.tied, expected.lost].join(" / "),
+        );
+      }
+    }
+    await p.reload();
+    await p.waitForSelector('[data-shape="standard"][aria-pressed="true"]');
+    const pattern = "**/outputs/browser-aspects.json";
+    await p.route(
+      pattern,
+      (route) =>
+        route.fulfill({ json: { ...audit, paths: ["source", "viewport"] } }),
+      { times: 1 },
+    );
+    await p.goto(base + "evidence.html?shape=unknown#frame-shape");
+    await p.waitForSelector("#shapeFailure");
+    assert.equal(await p.locator("#shapeChoice :enabled").count(), 0);
+    await p.click("#shapeFailure button");
+    await p.waitForSelector('[data-shape="near169"][aria-pressed="true"]');
+    assert.ok(await p.isHidden("#shapeFailure"));
     await p.goto(base + "evidence.html?frame=0");
     await p.waitForFunction(
       () => document.querySelector("#paint").children.length === 3,

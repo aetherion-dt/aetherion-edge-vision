@@ -101,6 +101,30 @@ node research/check-source-local.cjs http://127.0.0.1:8787/
 
 [Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=en) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=en) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
+## Where did the additional matches come from?
+
+**How much carries over to 16:9 cameras?** Of the net gain of 93 matches with YOLO26s, 91 came from photos narrower than 1.6 times their height. Just eight photos were within 1% of 16:9. On those eight, YOLO26s matched 5 of 15 small figures with either input. That sample is too small to predict gains on widescreen video.
+
+We grouped the same 300 photos by their original width divided by height. Each model column gives **correct small detections / all person false positives** for the 16:9 canvas → direct input. The first three rows partition the sample. The last row is part of the third and should not be counted twice.
+
+| Width / height | Photos | Small annotations | YOLO26s 0.35 | RT-DETRv4-S 0.35 | RT-DETRv4-S 0.51 |
+|---|---:|---:|---:|---:|---:|
+| < 1 | 58 | 125 | 26 / 14 → 47 / 20 | 47 / 71 → 73 / 80 | 25 / 17 → 49 / 19 |
+| 1 ≤ w/h < 1.6 | 226 | 538 | 155 / 70 → 225 / 73 | 267 / 255 → 324 / 313 | 154 / 59 → 199 / 74 |
+| ≥ 1.6 | 16 | 34 | 9 / 12 → 11 / 12 | 14 / 29 → 13 / 34 | 8 / 13 → 8 / 18 |
+| ↳ 16:9 ±1% | 8 | 15 | 5 / 10 → 5 / 10 | 7 / 23 → 7 / 28 | 5 / 12 → 5 / 15 |
+
+For YOLO26s, 76 photos had more correct small detections with direct input, 4 had fewer and 220 had the same number. Identical counts need not refer to the same people or boxes. A narrow photo can occupy less of the square input after the intermediate canvas step. Content, resolution and crowding also vary. This follow-up is descriptive. It does not isolate the effect of shape.
+
+![Eight photos near 16:9, with matched counts and false positives shown separately for three settings](images/guide/aspect.jpg)
+
+[Compare frame shapes](http://127.0.0.1:8787/evidence.html?lang=en#frame-shape) · [Counts](../outputs/browser-aspects.json) · [Plan](../research/aspect-plan.json) · [Run the audit](../research/aspect_audit.py)
+
+~~~sh
+python3 research/aspect_audit.py --metadata work/ab/val.json --check
+python3 -m unittest test_aspect_audit
+~~~
+
 ## How consistent was a browser session over several hours?
 
 We kept YOLO26s and RT-DETRv4-S in separate Chrome workers. After two warm-up results, each session cycled through 40 positions in the same eight-second [Mdina clip](../media/SOURCES.md). We timed each seek until both results were visible. The two sessions overlapped on one Mac and used different revisions. One used a 16:9 canvas and the other used source frames. Times include seeking, preprocessing, workers, display and automation overhead. The rows describe each session separately.

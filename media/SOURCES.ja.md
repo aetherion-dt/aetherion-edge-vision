@@ -189,7 +189,7 @@ jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)
 | monitor · CH 03 | [warehouse](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · Huangdan2060 | 7–15 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | monitor · CH 04 | [roof](https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm) · Local Black Biz | 16–25 s | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 
-recallとqualityの画面は集計値を表示しています。4種類のSVGは[トラックの正解枠](../outputs/truck-reference.json)、[検出結果](../outputs/home-compare.json)、[調整用画像の処理時間](../outputs/detector-trial.json)、[評価結果](../outputs/detector-holdout.json)、[画質の実験](../outputs/detector-stress.json)から作図しました。この資料にCOCOの写真や外部モデルの重みは含まれていません。コードとグラフには本プロジェクトのライセンスが、外部の映像にはそれぞれの利用条件が適用されます。
+recallとqualityの画面には集計結果を表示しています。inputとaspectには[ブラウザーでの測定結果](../outputs/browser-inputs.json)と[縦横比別の集計](../outputs/browser-aspects.json)を示しています。4種類のSVGは[トラックの正解枠](../outputs/truck-reference.json)、[検出結果](../outputs/home-compare.json)、[調整用画像の処理時間](../outputs/detector-trial.json)、[評価結果](../outputs/detector-holdout.json)、[画質の実験](../outputs/detector-stress.json)から作図しました。この資料にCOCOの写真や外部モデルの重みは含まれていません。コードとグラフには本プロジェクトのライセンスが、外部の映像にはそれぞれの利用条件が適用されます。
 
 再撮影にはChrome、Node.js、playwright-core 1.66.0を使用します。別々のターミナルで通常版をポート8787、準備済みのオフライン版のallまたはstudyプロファイルをポート8788で起動します。公開サンプルだけを開き、全4チャンネルの推論結果がそろってから、表示内容に合わせて撮影します。イベント数や処理時間、映像の時点は実行ごとに変わります。以下の例では一時フォルダーに保存します。
 

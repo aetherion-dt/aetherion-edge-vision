@@ -1218,3 +1218,180 @@ main footer {
     font-size: 12px;
   }
 }
+
+#frame-shape {
+  margin: 42px 0;
+  scroll-margin-top: 82px;
+  background: transparent !important;
+}
+#frame-shape h2 {
+  margin-top: 9px;
+}
+#shapeChoice {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#shapeChoice button {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  text-align: left;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 5px;
+  min-height: 76px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#shapeChoice i {
+  grid-row: 1/3;
+  display: block;
+  justify-self: center;
+  width: 32px;
+  aspect-ratio: 1.27;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+#shapeChoice [data-shape="portrait"] i {
+  width: 23px;
+  aspect-ratio: 0.73;
+}
+#shapeChoice [data-shape="wide"] i {
+  width: 38px;
+  aspect-ratio: 1.9;
+}
+#shapeChoice [data-shape="near169"] i {
+  width: 36px;
+  aspect-ratio: 16/9;
+  box-shadow: 0 0 0 3px #0072604a;
+}
+#shapeChoice [data-shape="near169"] {
+  border-style: dashed;
+}
+#shapeChoice [aria-pressed="true"] {
+  background: #007260 !important;
+  color: white !important;
+  border-color: #007260 !important;
+}
+#shapeChoice button small {
+  font-size: 13px;
+  color: inherit;
+  font-weight: 500;
+}
+#shapeMetrics > p {
+  margin: 20px 0 12px;
+}
+.shapeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.shapeCell {
+  background: var(--soft);
+  padding: clamp(13px, 1.5vw, 20px);
+  border-radius: 12px;
+}
+.shapeCell h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+.shapeCell p {
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--stroke);
+  font-size: 14px;
+}
+.shapeCell p b,
+.shapeCell small b {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.shapeCell small {
+  display: block;
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 7px;
+}
+.shapeBar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 7px;
+  font-size: 14px;
+}
+.shapeBar span {
+  min-width: 72px;
+}
+.shapeBar b {
+  min-width: 74px;
+  text-align: right;
+}
+.shapeBar > div {
+  border-radius: 4px;
+  background: var(--stroke);
+  height: 9px;
+  overflow: hidden;
+}
+.shapeBar i {
+  background: var(--axis);
+  height: 100%;
+  display: block;
+}
+.shapeBar + .shapeBar i {
+  background: var(--primary);
+}
+.shapeBar + .shapeBar b {
+  color: var(--primary);
+}
+#frame-shape .references {
+  margin: 15px 0 0;
+}
+@media (max-width: 980px) {
+  #shapeChoice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shapeGrid {
+    grid-template-columns: 1fr;
+  }
+  .shapeCell h3 {
+    margin-bottom: 8px;
+  }
+  .shapeCell p {
+    margin-top: 10px;
+    padding-top: 7px;
+  }
+}
+@media (max-width: 530px) {
+  #shapeChoice button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    padding: 9px 5px;
+    font-size: 13px;
+    word-break: normal;
+  }
+  #shapeChoice b {
+    order: 1;
+  }
+  #shapeChoice small {
+    order: 2;
+  }
+  #shapeChoice i {
+    margin-bottom: 3px;
+    max-height: 29px;
+  }
+  .shapeBar {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .shapeBar b {
+    min-width: 67px;
+  }
+  #frame-shape h2 {
+    font-size: 23px;
+  }
+}

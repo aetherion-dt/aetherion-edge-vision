@@ -69,6 +69,8 @@ The comparison view fits each frame to a 960 × 540 canvas. What if the models g
 
 [Inspect the browser measurements](http://127.0.0.1:8787/evidence.html?lang=en#input-path) · [Counts by image](outputs/browser-inputs.json) · [Protocol](research/browser-input-plan.json)
 
+**How much carries over to 16:9 cameras?** Of the net gain of 93 matches with YOLO26s, 91 came from photos narrower than 1.6 times their height. Just eight photos were within 1% of 16:9. On those eight, YOLO26s matched 5 of 15 small figures with either input. That sample is too small to predict gains on widescreen video. [Compare frame shapes](http://127.0.0.1:8787/evidence.html?lang=en#frame-shape) · [Counts](outputs/browser-aspects.json)
+
 With the local study profile, choose **Source** or **16:9** and start the model pair. Pause a scene with people, then switch B between 0.35 and 0.51. The boxes update on the same frame without another inference. The change in count alone cannot tell you which predictions were correct.
 
 **Repeated seeks in Chrome.** Over 7.5 hours, the source-input session completed 900 paired checks on 40 positions of one public clip. Median seek-to-display time was 685 ms. [Session observations and matched pairs](outputs/browser-endurance.json) · [Timing method and limits](docs/detector-trial.md)

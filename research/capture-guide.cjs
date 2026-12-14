@@ -1,5 +1,5 @@
 // Actual Chrome viewports. The only inputs are existing public extracts.
-// Usage: node research/capture-guide.cjs http://127.0.0.1:8787/ http://127.0.0.1:8788/ [folder]
+// Usage: node research/capture-guide.cjs http://127.0.0.1:8787/ http://127.0.0.1:8788/ [folder] [--evidence-only]
 // First origin serves quickstart.py. Second uses offline.py with --profile all or study.
 // The event list, video position and worker timings on a live desk will vary.
 const { chromium } = require("playwright-core");
@@ -8,7 +8,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const offline = new URL(process.argv[3] || "http://127.0.0.1:8788/");
-const folder = process.argv[4] || "docs/images/guide";
+const partial = process.argv.includes("--evidence-only");
+const folder =
+  process.argv[4] && process.argv[4] !== "--evidence-only"
+    ? process.argv[4]
+    : "docs/images/guide";
 for (const site of [base, offline]) assert.equal(site.hostname, "127.0.0.1");
 fs.mkdirSync(folder, { recursive: true });
 (async () => {
@@ -138,6 +142,12 @@ fs.mkdirSync(folder, { recursive: true });
       await capture("quality", "#quality");
       await page.waitForSelector("#inputSummary .inputRow");
       await capture("input", "#input-path");
+      await page.waitForSelector("#shapeMetrics .shapeCell");
+      await capture("aspect", "#frame-shape");
+      if (partial) {
+        await ctx.close();
+        continue;
+      }
       await navigate("?clip=tipper&frame=112", "#gapMap .current", 1440, 950);
       await page.waitForFunction(() => {
         const v = document.querySelector("#film");

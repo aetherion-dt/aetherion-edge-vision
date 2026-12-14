@@ -7,6 +7,28 @@
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   // The Korean column is in the initial, script-independent HTML.
   const text = {
+    jumpInputs: ["04　Browser input", "04　ブラウザー入力"],
+    jumpShape: ["05　Aspect ratio", "05　縦横比"],
+    shapeTag: ["Follow-up analysis", "追加分析"],
+    shapeHeading: ["What about 16:9 video?", "16:9の映像でも差が出る？"],
+    shapeLead: [
+      "Only 8 of the 300 photos were close to 16:9. Choose the aspect ratio of the original photos to compare the two input paths.",
+      "評価用の300枚のうち、16:9に近い写真は8枚だけでした。元の写真の縦横比を選び、2通りの入力方法で結果がどう変わるか比べてください。",
+    ],
+    portraitShape: ["Portrait", "縦長"],
+    standardShape: ["Square to landscape", "正方形から横長"],
+    wideShape: ["Wide", "ワイド"],
+    nearShape: ["Of those, 16:9 ±1%", "うち16:9 ±1%"],
+    shapeFailure: [
+      "Could not load the aspect ratio breakdown.",
+      "縦横比別の集計を読み込めませんでした。",
+    ],
+    shapeLimit: [
+      "Width divided by height defines three groups. The ratios are below 1, from 1 up to but excluding 1.6, and 1.6 or above. The last button shows a subset of the third group within 1% of 16:9. This analysis reuses the same photos. Scene content and resolution vary too, so these counts cannot isolate the effect of aspect ratio. Camera footage needs separate testing.",
+      "横幅を高さで割った値が1未満、1以上1.6未満、1.6以上の3組に分けました。最後のボタンは3組目のうち、16:9との相対差が1%以内の写真だけを表示します。同じ写真を分類し直したもので、被写体や解像度も異なるため、縦横比だけの影響は判断できません。実際のカメラ映像での検証が必要です。",
+    ],
+    shapeJson: ["Counts by aspect ratio (JSON)", "縦横比別の集計（JSON）"],
+    returnInputs: ["Back to all photos ↑", "全画像の比較に戻る ↑"],
     brief: ["Read the research note →", "実験の概要を読む →"],
     eyebrow: ["Model evaluation", "モデル評価"],
     title: ["Where the models disagree", "2つのモデルで判定が分かれる瞬間"],
@@ -818,6 +840,153 @@
       detail +
       "</small>";
   }
+  let shapeData;
+  const shapeButtons = [...$("shapeChoice").querySelectorAll("button")];
+  const selectedShape = params.get("shape");
+  let shape = shapeButtons.some((b) => b.dataset.shape === selectedShape)
+    ? selectedShape
+    : "near169";
+  for (const b of shapeButtons)
+    b.onclick = () => {
+      shape = b.dataset.shape;
+      const u = new URL(location.href);
+      if (shape === "near169") u.searchParams.delete("shape");
+      else u.searchParams.set("shape", shape);
+      u.hash = "frame-shape";
+      history.replaceState(history.state, "", u);
+      drawShapes();
+    };
+  function drawShapes() {
+    if (!shapeData) return;
+    const photos = (n) => t(n + " photos", n + "장", n + "枚");
+    for (const b of shapeButtons) {
+      const key = b.dataset.shape;
+      b.disabled = false;
+      b.setAttribute("aria-pressed", String(key === shape));
+      b.querySelector("small").textContent = photos(
+        shapeData.groups[key].photos,
+      );
+    }
+    const group = shapeData.groups[shape];
+    const { small: n, withSmall: k } = group;
+    const all = k === group.photos;
+    const copy = t(
+      (all
+        ? "Across all " + k + " photos"
+        : "In " + k + " of the " + group.photos + " photos") +
+        ", annotators marked " +
+        n +
+        " small figures. The bars show how many each model found.",
+      (all ? "사진 " + k + "장 모두에" : group.photos + "장 중 " + k + "장에") +
+        " 사람이 작게 찍혔습니다. 기준 상자 " +
+        n +
+        "개 중 각 모델이 찾아낸 수를 막대로 비교하세요.",
+      (all ? "全" + k + "枚に" : group.photos + "枚のうち" + k + "枚に") +
+        "小さく写る人物の正解枠が計" +
+        n +
+        "件あります。棒の長さは正しく検出できた件数を示します。",
+    );
+    const names = ["YOLO26s　0.35", "RT-DETRv4-S　0.51", "RT-DETRv4-S　0.35"];
+    function bar(value, direct) {
+      const path = direct
+        ? t("Direct", "원본 입력", "直接入力")
+        : t("16:9 fit", "16:9 맞춤", "16:9に調整");
+      return (
+        '<div class="shapeBar"><span>' +
+        path +
+        '</span><div><i style="width:' +
+        (n ? (value * 100) / n : 0) +
+        '%"></i></div><b>' +
+        value +
+        " / " +
+        n +
+        "</b></div>"
+      );
+    }
+    const fp = t(
+      "All person false positives",
+      "전체 사람 오탐",
+      "人物の誤検出（全体）",
+    );
+    const change = t(
+      "Photos with more / the same / fewer correct detections of small figures",
+      "적중 수가 늘어난 / 같은 / 줄어든 사진 수",
+      "正解数が増えた／変わらない／減った写真の枚数",
+    );
+    const cells = [0, 2, 1].map((i) => {
+      const entry = group.results[i];
+      return (
+        '<div class="shapeCell"><h3>' +
+        names[i] +
+        "</h3>" +
+        bar(entry.smallTP[0], false) +
+        bar(entry.smallTP[1], true) +
+        "<p>" +
+        fp +
+        "　<b>" +
+        entry.personFP.join(" → ") +
+        "</b></p>" +
+        "<small>" +
+        change +
+        "　<b>" +
+        [entry.gained, entry.tied, entry.lost].join(" / ") +
+        "</b></small></div>"
+      );
+    });
+    $("shapeMetrics").innerHTML =
+      "<p>" + copy + '</p><div class="shapeGrid">' + cells.join("") + "</div>";
+  }
+  // The chart labels are tied to the exact order of the recorded runs.
+  function verifiedGroups(data) {
+    const count = (n) => Number.isSafeInteger(n) && n >= 0;
+    const pair = (xs) =>
+      Array.isArray(xs) && xs.length === 2 && xs.every(count);
+    if (
+      data.policies.join("|") !==
+        "YOLO26s at 0.35|RT-DETRv4-S at 0.51|RT-DETRv4-S at 0.35" ||
+      data.paths.join("|") !== "viewport|source"
+    )
+      throw new Error("Input policy order");
+    const { portrait, standard, wide, near169 } = data.groups;
+    if (
+      near169.photos !== 8 ||
+      portrait.photos + standard.photos + wide.photos !== 300
+    )
+      throw new Error("Wrong cohort");
+    for (const g of [portrait, standard, wide, near169]) {
+      if (
+        ![g.photos, g.withSmall, g.small].every(count) ||
+        g.withSmall > g.photos ||
+        g.withSmall > g.small ||
+        g.results.length !== 3
+      )
+        throw new Error("Invalid photo counts");
+      for (const r of g.results) {
+        if (
+          !pair(r.smallTP) ||
+          !pair(r.personFP) ||
+          Math.max(...r.smallTP) > g.small ||
+          ![r.gained, r.tied, r.lost].every(count) ||
+          r.gained + r.tied + r.lost !== g.photos
+        )
+          throw new Error("Invalid matched counts");
+      }
+    }
+    return data;
+  }
+  async function loadShapes() {
+    $("shapeFailure").hidden = true;
+    try {
+      shapeData = verifiedGroups(await get("browser-aspects"));
+      drawShapes();
+      if (location.hash === "#frame-shape")
+        $("frame-shape").scrollIntoView({ behavior: "instant" });
+    } catch {
+      shapeData = null;
+      $("shapeFailure").hidden = false;
+    }
+  }
+  $("shapeFailure").querySelector("button").onclick = loadShapes;
   function tune() {
     if (!test || !dev) return;
     const c = test.calibration;
@@ -974,6 +1143,7 @@
     drawStudy();
     qualityChart();
     inputChart();
+    drawShapes();
     showError();
   }
   function showError() {
@@ -1101,6 +1271,7 @@
     showError();
   };
   translate();
+  loadShapes();
   // An 8 s, 3.5 MiB public extract. A blob lets plain static servers without
   // HTTP Range support seek just as precisely as the offline server.
   let clipUrl;
@@ -1148,8 +1319,8 @@
     .then((v) => {
       browserReport = v;
       inputChart();
-      if (location.hash === "#input-path")
-        $("input-path").scrollIntoView({ behavior: "instant" });
+      if (["#input-path", "#frame-shape"].includes(location.hash))
+        $(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     })
     .catch(() => {
       browserReport = null;
@@ -1159,7 +1330,7 @@
     .then((v) => {
       quality = v;
       qualityChart();
-      if (["#quality", "#input-path"].includes(location.hash))
+      if (["#quality", "#input-path", "#frame-shape"].includes(location.hash))
         $(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     })
     .catch(() => {
@@ -1171,7 +1342,11 @@
       test = a;
       dev = b;
       drawStudy();
-      if (["#quality", "#holdout", "#input-path"].includes(location.hash))
+      if (
+        ["#quality", "#holdout", "#input-path", "#frame-shape"].includes(
+          location.hash,
+        )
+      )
         $(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     })
     .catch(() => {
