@@ -57,6 +57,9 @@ class PairedSessions(unittest.TestCase):
         setup = dict(kind="setup", minutes=450, cadence=30, plan="source", clip="mdina", start=mark.isoformat())
         plan = json.loads(PLAN.read_bytes())
         a, b = schedule(setup, plan, 2.75)
+        early, adjusted = schedule(setup, plan, 2.75, 7.5)
+        self.assertEqual(early, a)
+        self.assertEqual(adjusted, (840, b[1]-4.75, 20))
         self.assertEqual(a, (760, mark.timestamp()+760*30+5-2.75, 20))
         self.assertEqual(b, (840, mark.timestamp()+840*30-5-2.75, 20))
         with self.assertRaises(ValueError):
