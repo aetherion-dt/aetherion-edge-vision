@@ -1,5 +1,5 @@
 // Low-duty, time-based Chromium soak. Keeps one worker pair alive across seeks.
-// Usage: node research/check-endurance.cjs http://127.0.0.1:8787/ minutes cadenceSeconds report.jsonl
+// Usage: node research/check-endurance.cjs http://127.0.0.1:8787/ minutes cadenceSeconds report.jsonl [transformer|source]
 const { chromium } = require("playwright-core");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
@@ -7,6 +7,8 @@ const url = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const minutes = Number(process.argv[3] || 1),
   cadence = Number(process.argv[4] || 10);
 const file = process.argv[5] || "work/evidence/checks/endurance.jsonl";
+const plan = process.argv[6] || "transformer";
+assert.ok(["transformer", "source"].includes(plan));
 assert.equal(url.hostname, "127.0.0.1");
 assert.ok(Number.isFinite(minutes) && minutes > 0 && minutes <= 600);
 assert.ok(Number.isFinite(cadence) && cadence >= 2 && cadence <= 60);
@@ -33,8 +35,8 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       return r.continue();
     });
     p.on("pageerror", (e) => errors.push(e.name));
-    await p.goto(new URL("?clip=mdina&plan=transformer", url).href);
-    assert.equal(await p.inputValue("#plan"), "transformer");
+    await p.goto(new URL("?clip=mdina&plan=" + plan, url).href);
+    assert.equal(await p.inputValue("#plan"), plan);
     await p.click("#dual");
     await p.waitForFunction(
       () => parseInt(document.querySelector("#progressPair").textContent) >= 2,
@@ -46,6 +48,7 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       end = start + minutes * 60000;
     put({
       kind: "setup",
+      plan,
       minutes,
       cadence,
       browser: b.version(),
@@ -95,6 +98,40 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       });
       last = report.n;
       const elapsed = Date.now() - t;
+      if (plan === "source") {
+        // Check the postprocessing controls separately from the seek time.
+        const toggled = await p.evaluate(() => {
+          const buttons = document.querySelectorAll("#scoreToggle button");
+          const counts = () =>
+            [...document.querySelectorAll("#metrics em")].map((el) =>
+              Number(el.innerText),
+            );
+          const stamp = () => document.getElementById("progressPair").innerText;
+          const original = stamp();
+          if (!buttons[0].getClientRects().length)
+            throw Error("Missing cutoff controls");
+          buttons[1].click();
+          const strict = counts();
+          const high = buttons[1].getAttribute("aria-pressed");
+          buttons[0].click();
+          return {
+            strict,
+            high,
+            restored: counts(),
+            same: original === stamp(),
+            low: buttons[0].getAttribute("aria-pressed"),
+          };
+        });
+        assert.equal(toggled.same, true);
+        assert.equal(toggled.high, "true");
+        assert.equal(toggled.low, "true");
+        assert.deepEqual(toggled.restored, report.hits);
+        assert.equal(toggled.strict[0], report.hits[0]);
+        assert.ok(
+          toggled.strict[1] >= 0 && toggled.strict[1] <= report.hits[1],
+        );
+        report.strictHits = toggled.strict[1];
+      }
       if (
         !report.workers ||
         report.hits.length !== 2 ||

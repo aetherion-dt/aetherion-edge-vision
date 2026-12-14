@@ -54,6 +54,19 @@ class EnduranceReport(unittest.TestCase):
         del records[-2]
         self.assertEqual(summarize(records)["missed"], 1)
 
+    def test_source_rescore(self):
+        records = trace()
+        records[0]["plan"] = "source"
+        for sample in records[1:-1]:
+            sample["strictHits"] = 6
+        a = summarize(records, include_samples=True)
+        self.assertEqual(a["rescored"], a["rescoreChanged"])
+        self.assertEqual(a["samples"][0][-1], 6)
+        self.assertEqual(len(a["columns"]), len(a["samples"][0]))
+        records[2]["strictHits"] = 8
+        with self.assertRaises(ValueError):
+            summarize(records)
+
     def test_count_drift(self):
         records = trace()
         records[41]["hits"][1] = 8

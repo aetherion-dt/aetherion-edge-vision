@@ -33,6 +33,8 @@ def summarize(records, partial=False, include_samples=False):
     require(len(records) >= 2 and records[0]["kind"] == "setup", "Missing setup")
     setup = records[0]
     require(setup["clip"] == "mdina" and setup["provider"] == "WASM", "Wrong study")
+    plan = setup.get("plan", "transformer")
+    require(plan in ("transformer", "source"), "Unknown input policy")
     target = setup["minutes"] * 60_000
     interval = setup["cadence"] * 1_000
     require(0 < target <= 36_000_000 and 2_000 <= interval <= 60_000, "Bad schedule")
@@ -68,7 +70,12 @@ def summarize(records, partial=False, include_samples=False):
             row["skipped"] == misses and row["violations"] == violations,
             f"Counter mismatch at row {n}",
         )
-        visits[row["frame"]][tuple(row["hits"])] += 1
+        hits = tuple(row["hits"])
+        if plan == "source":
+            strict = row.get("strictHits")
+            require(natural(strict) and strict <= hits[1], f"Invalid rescore at row {n}")
+            hits += (strict,)
+        visits[row["frame"]][hits] += 1
     if finished:
         done = records[-1]
         require(
@@ -94,6 +101,7 @@ def summarize(records, partial=False, include_samples=False):
     result = {
         "status": "partial" if not finished else "review" if missing or violations or varied else "complete",
         "clip": setup["clip"],
+        "plan": plan,
         "browser": setup["browser"],
         "provider": setup["provider"],
         "workers": ["YOLO26s", "RT-DETRv4-S"],
@@ -116,6 +124,9 @@ def summarize(records, partial=False, include_samples=False):
         "changedFrames": varied,
         "frameCounts": counts,
     }
+    if plan == "source":
+        result["rescored"] = observed
+        result["rescoreChanged"] = sum(r["strictHits"] < r["hits"][1] for r in samples)
     if include_samples:
         result["columns"] = [
             "slot", "offset_ms", "elapsed_ms", "worker_a_ms", "worker_b_ms",
@@ -125,6 +136,10 @@ def summarize(records, partial=False, include_samples=False):
             [r["slot"], r["offset"], r["elapsed"], *r["ms"], *r["hits"], r["heap"]]
             for r in samples
         ]
+        if plan == "source":
+            result["columns"].append("hits_b_at_0.51")
+            for row, r in zip(result["samples"], samples):
+                row.append(r["strictHits"])
     return result
 
 
