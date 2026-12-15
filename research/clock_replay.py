@@ -86,7 +86,10 @@ def worker_sources():
         "research/check-workers.cjs", "research/check-worker-results.cjs",
         "outputs/worker-study.json", "public-files.json",
     }
-    return shared_ui({key: inventory[key] for key in required}, trace, study.MEASURED)
+    files = {key: inventory[key] for key in required}
+    files[study.RUNNER] = study.measured_source(trace, study.RUNNER)
+    files[study.RUNNER_ARCHIVE.relative_to(ROOT).as_posix()] = files[study.RUNNER]
+    return shared_ui(files, trace, study.MEASURED)
 
 
 def stage(name="clock-v1", root=ROOT, *, slots=False, workers=False):

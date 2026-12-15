@@ -66,6 +66,19 @@ def design():
     return schedule
 
 
+RUNNER = "research/measure-workers.cjs"
+RUNNER_SHA = "1844b2fed4b492f43351094f528ed21a2343030c87ba03b0c59c3c906f2d0cff"
+RUNNER_ARCHIVE = ROOT / "research/worker-v1/measure-workers.cjs.txt"
+
+
+def measured_source(data, name):
+    """Use the original short-session runner only for the corresponding revision."""
+    if name == RUNNER and data["revision"] == MEASURED:
+        check(data["sourceSHA256"][name] == RUNNER_SHA, "Incorrect short-session runner")
+        return RUNNER_ARCHIVE
+    return clock.measured_ui(data, name, MEASURED)
+
+
 def check_sources(data, use_git=False):
     check(type(data) is dict and set(data) == slots.STUDY_KEYS, "Unexpected study fields")
     check(integer(data["schema"]) and data["schema"] == 1, "Unexpected schema")
@@ -81,7 +94,7 @@ def check_sources(data, use_git=False):
             raw = subprocess.check_output(["git", "cat-file", "blob", revision + ":" + name], cwd=ROOT)
             digest = hashlib.sha256(raw).hexdigest()
         else:
-            path = clock.measured_ui(data, name, MEASURED)
+            path = measured_source(data, name)
             check(path.resolve() == path and path.is_file(), "Missing or redirected input")
             digest = sha(path)
         check(digest == sources[name], "Changed worker experiment input " + name)
@@ -103,7 +116,7 @@ def assets_for(channels):
     return valid
 
 
-def parse(run, slot, cell):
+def parse(run, slot, cell, *, horizon=LENGTH):
     """Rows follow display order. Jobs on different workers may overlap."""
     block, feeds, count = cell
     channels = {int(c) for c in feeds}
@@ -141,7 +154,7 @@ def parse(run, slot, cell):
             check(eligible, "Score without eligible pose")
         if kind in ("other", "empty", "occluded"):
             check(not eligible, "Unexpected eligible pose")
-        check(all(integer(t, -LENGTH) for t in row[4:8]) and 0 <= shown < LENGTH
+        check(all(integer(t, -horizon) for t in row[4:8]) and 0 <= shown < horizon
               and start <= received <= shown and start - 1000 <= done <= received + 1000,
               "Time outside observation or out of order")
         check(not parsed or shown >= parsed[-1]["shownUS"], "Display updates out of order")

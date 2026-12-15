@@ -7,23 +7,53 @@ const { createHash } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require("playwright-core");
 const plan = require("./worker-plan.json");
-const schedule = plan.blocks.flatMap((block, i) =>
-  block.flatMap((pair) => {
-    const [feeds, sequence] = pair.split(":");
-    assert(plan.feeds.includes(feeds) && ["12", "21"].includes(sequence));
-    return Array.from(sequence, (n) => ({
+// Add --endurance after the work directory name to run four 30-minute sessions.
+if (require.main === module) {
+  assert(
+    process.argv.length <= 5 &&
+      (!process.argv[4] || process.argv[4] === "--endurance"),
+  );
+}
+const endurance =
+  process.argv[4] === "--endurance"
+    ? require("./worker-endurance-plan.json")
+    : null;
+if (endurance) {
+  assert.equal(endurance.durationMS, 1800000);
+  assert.equal(endurance.windowMS, plan.durationMS);
+  assert.deepEqual(
+    endurance.assignments.map(({ block, feeds, workers }) => [
+      block,
       feeds,
-      workers: Number(n),
-      block: i + 1,
-    }));
-  }),
-);
-assert.equal(schedule.length, 56);
+      workers,
+    ]),
+    [
+      [1, "1234", 1],
+      [1, "1234", 2],
+      [2, "1234", 2],
+      [2, "1234", 1],
+    ],
+  );
+}
+const schedule = endurance
+  ? endurance.assignments
+  : plan.blocks.flatMap((block, i) =>
+      block.flatMap((pair) => {
+        const [feeds, sequence] = pair.split(":");
+        assert(plan.feeds.includes(feeds) && ["12", "21"].includes(sequence));
+        return Array.from(sequence, (n) => ({
+          feeds,
+          workers: Number(n),
+          block: i + 1,
+        }));
+      }),
+    );
+assert.equal(schedule.length, endurance ? 4 : 56);
 const ids = schedule.map(({ feeds, workers }) => feeds + "-" + workers);
 assert.deepEqual(ids, ids.slice().reverse());
 const spec = {
   ...require("./frame-clock-plan.json"),
-  durationMS: plan.durationMS,
+  durationMS: endurance ? endurance.durationMS : plan.durationMS,
   warmupEach: plan.warmupEach,
 };
 assert.deepEqual(spec.models, plan.channels);
@@ -39,6 +69,7 @@ const dest = path.resolve("work", run);
 const names = [
   "research/frame-clock-plan.json",
   "research/measure-workers.cjs",
+  ...(endurance ? ["research/worker-endurance-plan.json"] : []),
   "research/slot-plan.json",
   "research/worker-plan.json",
   "research/slot_windows.py",
@@ -111,6 +142,20 @@ function observe({ spec, feeds, workers }) {
   };
   const minimum = zero.slice(),
     seen = zero.slice();
+  if (spec.durationMS > 60000) {
+    trial.minutes = Array.from({ length: spec.durationMS / 60000 }, () => ({
+      cuts: zero.slice(),
+      discards: zero.slice(),
+    }));
+  }
+  function observed(kind, index) {
+    const now = performance.now();
+    if (!active(now)) return;
+    trial[kind][index]++;
+    if (trial.minutes) {
+      trial.minutes[Math.floor((now - trial.start) / 60000)][kind][index]++;
+    }
+  }
   window.clockTrial = trial;
   for (const method of ["enumerateDevices", "getUserMedia"]) {
     if (navigator.mediaDevices)
@@ -130,12 +175,12 @@ function observe({ spec, feeds, workers }) {
   window.addEventListener("vision:boundary", ({ detail: r }) => {
     if (r.reason === "loop" && r.channel >= 1 && r.channel <= 4) {
       const i = r.channel - 1;
-      if (active(performance.now())) trial.cuts[i]++;
+      observed("cuts", i);
       minimum[i] = Math.max(minimum[i], seen[i] + 1);
     } else if (active(performance.now())) trial.wrong++;
   });
   window.addEventListener("vision:discard", ({ detail: r }) => {
-    if (active(performance.now())) trial.discards[r.channel - 1]++;
+    observed("discards", r.channel - 1);
   });
   window.addEventListener("vision:sample", ({ detail: r }) => {
     if (active(r.shown)) trial.samples++;
@@ -340,28 +385,58 @@ async function trial({ feeds, workers, block }, slot) {
     });
     await p.waitForTimeout(plan.settleMS);
     console.log("Measuring", slot, feeds, workers);
-    const observations = await p.evaluate(async (ms) => {
-      const trial = window.clockTrial;
-      trial.start = performance.now();
-      while (performance.now() < trial.start + ms) {
-        await new Promise((resolve) =>
-          setTimeout(resolve, Math.ceil(trial.start + ms - performance.now())),
-        );
-      }
-      const { rows, cuts, discards, stale, wrong, hidden, samples } = trial;
-      return {
-        rows,
-        cuts,
-        discards,
-        stale,
-        wrong,
-        hidden,
-        samples,
-        running:
-          document.getElementById("start").disabled &&
-          document.getElementById("frameClock").open,
-      };
-    }, spec.durationMS);
+    // Progress stays local. Do not poll the DOM or change the trial clock.
+    let pulse;
+    if (endurance) {
+      const boot = Date.now();
+      pulse = setInterval(
+        () =>
+          console.log(
+            "Elapsed minutes",
+            slot,
+            Math.floor((Date.now() - boot) / 60000),
+          ),
+        300000,
+      );
+      pulse.unref();
+    }
+    const observations = await p
+      .evaluate(async (ms) => {
+        const trial = window.clockTrial;
+        trial.start = performance.now();
+        while (performance.now() < trial.start + ms) {
+          await new Promise((resolve) =>
+            setTimeout(
+              resolve,
+              Math.ceil(trial.start + ms - performance.now()),
+            ),
+          );
+        }
+        const { rows, cuts, discards, stale, wrong, hidden, samples } = trial;
+        return {
+          rows,
+          cuts,
+          discards,
+          stale,
+          wrong,
+          hidden,
+          samples,
+          ...(trial.minutes ? { minutes: trial.minutes } : {}),
+          running:
+            document.getElementById("start").disabled &&
+            document.getElementById("frameClock").open,
+        };
+      }, spec.durationMS)
+      .finally(() => clearInterval(pulse));
+    if (endurance) {
+      assert.equal(observations.minutes.length, 30);
+      for (const field of ["cuts", "discards"])
+        for (let i = 0; i < 4; i++)
+          assert.equal(
+            observations.minutes.reduce((n, m) => n + m[field][i], 0),
+            observations[field][i],
+          );
+    }
     await p.click("#stop");
     await p.waitForFunction(() =>
       [...document.querySelectorAll("#wkBoard .wk-main")].every(

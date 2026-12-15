@@ -91,3 +91,5 @@ python3 research/verify_workers.py --run local-workers
 ~~~
 
 The measurements contain channel numbers, update categories and times relative to each run. They contain no images, personal identifiers or device names. Video, code, runtime and model terms are separate. [Apache-2.0](../LICENSE) · [Media and model terms](../media/SOURCES.md) · [Hardware](hardware.md)
+
+[Can four channels keep up for half an hour?](worker-endurance.md)

@@ -91,3 +91,5 @@ python3 research/verify_workers.py --run local-workers
 ~~~
 
 측정 기록은 채널 번호, 갱신 종류와 실행별 상대 시각을 담습니다. 사진·인물 식별자·기기명은 저장하지 않습니다. 영상, 코드, 런타임, 모델의 이용 조건은 각각 다릅니다. [Apache-2.0](../LICENSE) · [영상과 모델 이용 조건](../media/SOURCES.ko.md) · [장비 안내](hardware.ko.md)
+
+[네 채널을 30분 동안 계속 처리할 수 있을까요?](worker-endurance.ko.md)

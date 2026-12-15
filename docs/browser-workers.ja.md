@@ -91,3 +91,5 @@ python3 research/verify_workers.py --run local-workers
 ~~~
 
 記録にはチャンネル番号、更新の種類、試行開始からの相対時刻が含まれます。画像、個人の識別子、機器名は保存しません。映像、コード、ランタイム、モデルにはそれぞれの利用条件があります。 [Apache-2.0](../LICENSE) · [映像とモデルの利用条件](../media/SOURCES.ja.md) · [機器の選び方](hardware.ja.md)
+
+[4チャンネルを30分間、安定して処理できるか](worker-endurance.ja.md)

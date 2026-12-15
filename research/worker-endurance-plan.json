@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "question": "On this Mac and Chrome build with four public feeds, do the timing and observation criteria hold in every consecutive minute of a half-hour run?",
+  "context": "Follow-up to the seven-combination short study. Its results motivated this design. Prior runs, test fixtures, previews and harness checks are not pooled. No actual safety event is scored.",
+  "reference": "research/worker-plan.json",
+  "durationMS": 1800000,
+  "windowMS": 60000,
+  "assignments": [
+    {
+      "block": 1,
+      "feeds": "1234",
+      "workers": 1
+    },
+    {
+      "block": 1,
+      "feeds": "1234",
+      "workers": 2
+    },
+    {
+      "block": 2,
+      "feeds": "1234",
+      "workers": 2
+    },
+    {
+      "block": 2,
+      "feeds": "1234",
+      "workers": 1
+    }
+  ],
+  "control": "Two adjacent pairs in opposite orders. Each run uses one new foreground Chrome at 1440 by 1024. Same four public clips, real WASM, 1x playback, fixed channels, video and model assets, no queue, one thread per worker. Reuse the short study's three-update warm-up and four-second settling rule. No other inference or browser test while recording. No fixed cooldown. Log interruptions or a change of machine separately. Temperatures and other system load are uncontrolled.",
+  "validity": "Same timing checks, asset allowlist and strict cleanup as the 56-run study. Visibility, hidden tabs, stale results, wrong source/worker, missing frame timestamps, device requests, per-worker overlaps and premature stops invalidate the trial. Never replace a valid run due to its performance. Keep any invalid attempt's reason and the point of restart, never silently splice. Report absent channels or absent minutes as failures. Use only unbroken 30-minute runs for full summaries.",
+  "primary": "Split by DOM update time into 30 consecutive non-overlapping 60-second intervals per run. Do not reset the model, playback or scoring state between intervals. Include prior in-flight work by the display timestamp. Clip the first and last sub-segment at the first and last in-bin observation. Do not include an observation from a different minute to fill a gap or window. A worker setup sustains the criterion here only if both valid runs meet the same 16 checks in every single minute. Keep each individual check and failure minute. Do not convert the minutes into independent replicates or use overall averages to replace a failing minute.",
+  "comparison": "Match the same minute number within each block. Use the 60-second study's exact rational criteria and the paired one-worker reference. Four timing checks use per-channel in-segment playhead gaps, count of visible scores per eligible updates and rate of new scores. The 12 observation checks use the two clocks, three other feeds, and at least one or at least two distinct observations per second. Split at loops and timestamp reversals. No denominator or a zero observation share fails. Up to five percentage points of loss from the corresponding reference is allowed.",
+  "secondary": "Show consecutive minute pass results, worst and median minute, first and last five minute averages of visible fraction and output count, and first/last five differences. Also report each run's longest wall-time gap between displays per channel including minute crossings, plus first and last unobserved margins, loop cuts and discards. Show capture-to-DOM P95. Keep the source settings fixed regardless of outcomes.",
+  "limits": "One machine, repeated scenes and a short two-hour crossover cannot identify effects of sustained load, heating or energy use. No camera, file input, new event annotations, real-time service guarantee, device recommendation based solely on this result or change of default."
+}

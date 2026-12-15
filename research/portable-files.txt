@@ -274,6 +274,9 @@ docs/pose-actions.md
 docs/reserved-turns.ja.md
 docs/reserved-turns.ko.md
 docs/reserved-turns.md
+docs/worker-endurance.ja.md
+docs/worker-endurance.ko.md
+docs/worker-endurance.md
 edge.py
 journal.html
 journal.py
@@ -518,6 +521,7 @@ research/validation-protocol.ko.md
 research/validation-protocol.md
 research/verify_aerial.py
 research/verify_browser_timing.py
+research/verify_endurance.py
 research/verify_frame_clock.py
 research/verify_slots.py
 research/verify_viewport.py
@@ -531,8 +535,10 @@ research/viewport-runs.json
 research/visual24.json
 research/visual_prompts.py
 research/wall_check.py
+research/worker-endurance-plan.json
 research/worker-plan.json
 research/worker-runs.json
+research/worker-v1/measure-workers.cjs.txt
 research/world.cjs
 research/world.py
 test_action_study.py
@@ -574,4 +580,5 @@ test_stream_report.py
 test_trials.py
 test_video_input_report.py
 test_viewport.py
+test_worker_endurance.py
 test_workers.py
