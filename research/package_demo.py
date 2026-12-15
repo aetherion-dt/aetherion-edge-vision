@@ -32,6 +32,7 @@ def build():
         "research/alert-plan.json",
         "research/paired-alert-plan.json",
         "research/alert-playback-plan.json",
+        "research/field-intake-plan.json",
         "research/ort-web.json",
         "research/cadence-plan.json",
         "research/opportunity-plan.json",
