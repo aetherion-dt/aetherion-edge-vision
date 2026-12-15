@@ -63,6 +63,124 @@
         </nav>
       </noscript>
     </main>
+    <script id="clockEvidence" type="application/json">
+{
+  "overall": {
+    "updates": 1406,
+    "paired": 1406,
+    "outside": 1057,
+    "offset": {
+      "p50": 91100,
+      "p95": 182500
+    },
+    "elapsed": {
+      "p50": 174000,
+      "p95": 182300
+    },
+    "fresh": 312
+  },
+  "gap": {
+    "eligiblePairs": 484,
+    "missingFramePairs": 0,
+    "breakBoth": 152,
+    "breakPlayheadOnly": 4,
+    "breakFrameOnly": 3,
+    "continuousBoth": 325
+  },
+  "cuts": 116,
+  "discards": 27,
+  "trials": [
+    {
+      "slot": 1,
+      "policy": "round",
+      "updates": 354,
+      "paired": 354,
+      "outside": 265,
+      "offset": {
+        "p50": 73000,
+        "p95": 180300
+      },
+      "elapsed": {
+        "p50": 171800,
+        "p95": 182800
+      },
+      "fresh": 0,
+      "perChannel": [
+        90,
+        88,
+        88,
+        88
+      ]
+    },
+    {
+      "slot": 2,
+      "policy": "deadline",
+      "updates": 351,
+      "paired": 351,
+      "outside": 265,
+      "offset": {
+        "p50": 92000,
+        "p95": 185900
+      },
+      "elapsed": {
+        "p50": 174200,
+        "p95": 181800
+      },
+      "fresh": 157,
+      "perChannel": [
+        58,
+        59,
+        59,
+        175
+      ]
+    },
+    {
+      "slot": 3,
+      "policy": "deadline",
+      "updates": 349,
+      "paired": 349,
+      "outside": 280,
+      "offset": {
+        "p50": 95800,
+        "p95": 198000
+      },
+      "elapsed": {
+        "p50": 174600,
+        "p95": 182400
+      },
+      "fresh": 155,
+      "perChannel": [
+        58,
+        59,
+        59,
+        173
+      ]
+    },
+    {
+      "slot": 4,
+      "policy": "round",
+      "updates": 352,
+      "paired": 352,
+      "outside": 247,
+      "offset": {
+        "p50": 60200,
+        "p95": 181900
+      },
+      "elapsed": {
+        "p50": 172200,
+        "p95": 182400
+      },
+      "fresh": 0,
+      "perChannel": [
+        89,
+        88,
+        87,
+        88
+      ]
+    }
+  ]
+}
+    </script>
     <script src="navigation.js"></script>
     <script src="timing-labels.js"></script>
     <script src="timing.js"></script>

@@ -1,0 +1,985 @@
+{
+  "schema": 1,
+  "scope": "public-clip-browser-clock-pilot",
+  "revision": "f5e81e5c063588ff28f5059beef89d4feecee6b4",
+  "platform": "darwin",
+  "arch": "arm64",
+  "chrome": "159.0.8154.59",
+  "durationMS": 60000,
+  "observationUnit": "one synchronous display update",
+  "thresholdUS": 25000,
+  "signedDirection": "frame minus playhead",
+  "provider": "WASM",
+  "measuredSources": 44,
+  "analysisSHA256": "e0aa2181d0ce589100cdbbdc92c63b3b597bb3b56359214c0ce727a16f9f8b47",
+  "summary": {
+    "updates": 1406,
+    "paired": 1406,
+    "unavailable": 0,
+    "distinctFramesWithinSegments": 1406,
+    "repeatedWithinSegments": 0,
+    "regressionsWithinSegments": 0,
+    "signedFrameMinusPlayheadUS": {
+      "p50": -91200,
+      "p95": 6400
+    },
+    "absoluteDifferenceUS": {
+      "p50": 91100,
+      "p95": 182500
+    },
+    "halfFrameOrMore": 1057,
+    "maximumAbsoluteUS": 365000,
+    "captureToCompletionUS": {
+      "p50": 173600,
+      "p95": 182000
+    },
+    "completionToDomUS": {
+      "p50": 300,
+      "p95": 600
+    },
+    "captureToDomUS": {
+      "p50": 174000,
+      "p95": 182300
+    },
+    "kinds": {
+      "building": 54,
+      "new": 312,
+      "other": 882,
+      "sparse": 158
+    }
+  },
+  "trials": [
+    {
+      "slot": 1,
+      "policy": "round",
+      "cuts": [
+        6,
+        7,
+        6,
+        9
+      ],
+      "discards": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "summary": {
+        "updates": 354,
+        "paired": 354,
+        "unavailable": 0,
+        "distinctFramesWithinSegments": 354,
+        "repeatedWithinSegments": 0,
+        "regressionsWithinSegments": 0,
+        "signedFrameMinusPlayheadUS": {
+          "p50": -74400,
+          "p95": 2100
+        },
+        "absoluteDifferenceUS": {
+          "p50": 73000,
+          "p95": 180300
+        },
+        "halfFrameOrMore": 265,
+        "maximumAbsoluteUS": 288500,
+        "captureToCompletionUS": {
+          "p50": 171500,
+          "p95": 182700
+        },
+        "completionToDomUS": {
+          "p50": 100,
+          "p95": 400
+        },
+        "captureToDomUS": {
+          "p50": 171800,
+          "p95": 182800
+        },
+        "kinds": {
+          "building": 9,
+          "other": 266,
+          "sparse": 79
+        }
+      },
+      "exploratoryPoseGap": {
+        "eligiblePairs": 78,
+        "missingFramePairs": 0,
+        "breakBoth": 76,
+        "breakPlayheadOnly": 2,
+        "breakFrameOnly": 0,
+        "continuousBoth": 0
+      },
+      "channels": [
+        {
+          "updates": 90,
+          "paired": 90,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 90,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -25200,
+            "p95": 6000
+          },
+          "absoluteDifferenceUS": {
+            "p50": 24700,
+            "p95": 61300
+          },
+          "halfFrameOrMore": 45,
+          "maximumAbsoluteUS": 77500,
+          "captureToCompletionUS": {
+            "p50": 180400,
+            "p95": 184600
+          },
+          "completionToDomUS": {
+            "p50": 100,
+            "p95": 200
+          },
+          "captureToDomUS": {
+            "p50": 180500,
+            "p95": 184700
+          },
+          "kinds": {
+            "other": 90
+          }
+        },
+        {
+          "updates": 88,
+          "paired": 88,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 88,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -25300,
+            "p95": 11700
+          },
+          "absoluteDifferenceUS": {
+            "p50": 25300,
+            "p95": 64900
+          },
+          "halfFrameOrMore": 46,
+          "maximumAbsoluteUS": 87200,
+          "captureToCompletionUS": {
+            "p50": 154400,
+            "p95": 157100
+          },
+          "completionToDomUS": {
+            "p50": 100,
+            "p95": 300
+          },
+          "captureToDomUS": {
+            "p50": 154600,
+            "p95": 157300
+          },
+          "kinds": {
+            "other": 88
+          }
+        },
+        {
+          "updates": 88,
+          "paired": 88,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 88,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -160700,
+            "p95": -130400
+          },
+          "absoluteDifferenceUS": {
+            "p50": 159300,
+            "p95": 245300
+          },
+          "halfFrameOrMore": 86,
+          "maximumAbsoluteUS": 288500,
+          "captureToCompletionUS": {
+            "p50": 151000,
+            "p95": 154000
+          },
+          "completionToDomUS": {
+            "p50": 100,
+            "p95": 300
+          },
+          "captureToDomUS": {
+            "p50": 151100,
+            "p95": 154000
+          },
+          "kinds": {
+            "other": 88
+          }
+        },
+        {
+          "updates": 88,
+          "paired": 88,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 88,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -160000,
+            "p95": -129500
+          },
+          "absoluteDifferenceUS": {
+            "p50": 159700,
+            "p95": 185700
+          },
+          "halfFrameOrMore": 88,
+          "maximumAbsoluteUS": 240200,
+          "captureToCompletionUS": {
+            "p50": 174200,
+            "p95": 178300
+          },
+          "completionToDomUS": {
+            "p50": 300,
+            "p95": 500
+          },
+          "captureToDomUS": {
+            "p50": 174600,
+            "p95": 178500
+          },
+          "kinds": {
+            "building": 9,
+            "sparse": 79
+          }
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "policy": "deadline",
+      "cuts": [
+        7,
+        7,
+        7,
+        9
+      ],
+      "discards": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "summary": {
+        "updates": 351,
+        "paired": 351,
+        "unavailable": 0,
+        "distinctFramesWithinSegments": 351,
+        "repeatedWithinSegments": 0,
+        "regressionsWithinSegments": 0,
+        "signedFrameMinusPlayheadUS": {
+          "p50": -92000,
+          "p95": 10800
+        },
+        "absoluteDifferenceUS": {
+          "p50": 92000,
+          "p95": 185900
+        },
+        "halfFrameOrMore": 265,
+        "maximumAbsoluteUS": 365000,
+        "captureToCompletionUS": {
+          "p50": 173800,
+          "p95": 181400
+        },
+        "completionToDomUS": {
+          "p50": 300,
+          "p95": 600
+        },
+        "captureToDomUS": {
+          "p50": 174200,
+          "p95": 181800
+        },
+        "kinds": {
+          "building": 18,
+          "new": 157,
+          "other": 176
+        }
+      },
+      "exploratoryPoseGap": {
+        "eligiblePairs": 165,
+        "missingFramePairs": 0,
+        "breakBoth": 0,
+        "breakPlayheadOnly": 0,
+        "breakFrameOnly": 3,
+        "continuousBoth": 162
+      },
+      "channels": [
+        {
+          "updates": 58,
+          "paired": 58,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 58,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -17000,
+            "p95": 19900
+          },
+          "absoluteDifferenceUS": {
+            "p50": 21300,
+            "p95": 69800
+          },
+          "halfFrameOrMore": 22,
+          "maximumAbsoluteUS": 84500,
+          "captureToCompletionUS": {
+            "p50": 180600,
+            "p95": 182700
+          },
+          "completionToDomUS": {
+            "p50": 200,
+            "p95": 400
+          },
+          "captureToDomUS": {
+            "p50": 180800,
+            "p95": 182900
+          },
+          "kinds": {
+            "other": 58
+          }
+        },
+        {
+          "updates": 59,
+          "paired": 59,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 59,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -16900,
+            "p95": 23400
+          },
+          "absoluteDifferenceUS": {
+            "p50": 20200,
+            "p95": 58800
+          },
+          "halfFrameOrMore": 24,
+          "maximumAbsoluteUS": 76300,
+          "captureToCompletionUS": {
+            "p50": 154600,
+            "p95": 157400
+          },
+          "completionToDomUS": {
+            "p50": 200,
+            "p95": 400
+          },
+          "captureToDomUS": {
+            "p50": 154800,
+            "p95": 157600
+          },
+          "kinds": {
+            "other": 59
+          }
+        },
+        {
+          "updates": 59,
+          "paired": 59,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 59,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -118900,
+            "p95": -4600
+          },
+          "absoluteDifferenceUS": {
+            "p50": 118900,
+            "p95": 281200
+          },
+          "halfFrameOrMore": 52,
+          "maximumAbsoluteUS": 335700,
+          "captureToCompletionUS": {
+            "p50": 151300,
+            "p95": 153800
+          },
+          "completionToDomUS": {
+            "p50": 200,
+            "p95": 400
+          },
+          "captureToDomUS": {
+            "p50": 151500,
+            "p95": 154100
+          },
+          "kinds": {
+            "other": 59
+          }
+        },
+        {
+          "updates": 175,
+          "paired": 175,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 175,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -119500,
+            "p95": -25400
+          },
+          "absoluteDifferenceUS": {
+            "p50": 119500,
+            "p95": 207200
+          },
+          "halfFrameOrMore": 167,
+          "maximumAbsoluteUS": 365000,
+          "captureToCompletionUS": {
+            "p50": 174400,
+            "p95": 177500
+          },
+          "completionToDomUS": {
+            "p50": 400,
+            "p95": 600
+          },
+          "captureToDomUS": {
+            "p50": 174800,
+            "p95": 178000
+          },
+          "kinds": {
+            "building": 18,
+            "new": 157
+          }
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "policy": "deadline",
+      "cuts": [
+        7,
+        7,
+        6,
+        9
+      ],
+      "discards": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "summary": {
+        "updates": 349,
+        "paired": 349,
+        "unavailable": 0,
+        "distinctFramesWithinSegments": 349,
+        "repeatedWithinSegments": 0,
+        "regressionsWithinSegments": 0,
+        "signedFrameMinusPlayheadUS": {
+          "p50": -95800,
+          "p95": 1100
+        },
+        "absoluteDifferenceUS": {
+          "p50": 95800,
+          "p95": 198000
+        },
+        "halfFrameOrMore": 280,
+        "maximumAbsoluteUS": 353400,
+        "captureToCompletionUS": {
+          "p50": 174200,
+          "p95": 182100
+        },
+        "completionToDomUS": {
+          "p50": 300,
+          "p95": 600
+        },
+        "captureToDomUS": {
+          "p50": 174600,
+          "p95": 182400
+        },
+        "kinds": {
+          "building": 18,
+          "new": 155,
+          "other": 176
+        }
+      },
+      "exploratoryPoseGap": {
+        "eligiblePairs": 163,
+        "missingFramePairs": 0,
+        "breakBoth": 0,
+        "breakPlayheadOnly": 0,
+        "breakFrameOnly": 0,
+        "continuousBoth": 163
+      },
+      "channels": [
+        {
+          "updates": 58,
+          "paired": 58,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 58,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -28600,
+            "p95": 9200
+          },
+          "absoluteDifferenceUS": {
+            "p50": 28200,
+            "p95": 63400
+          },
+          "halfFrameOrMore": 33,
+          "maximumAbsoluteUS": 81400,
+          "captureToCompletionUS": {
+            "p50": 181200,
+            "p95": 185100
+          },
+          "completionToDomUS": {
+            "p50": 200,
+            "p95": 300
+          },
+          "captureToDomUS": {
+            "p50": 181400,
+            "p95": 185400
+          },
+          "kinds": {
+            "other": 58
+          }
+        },
+        {
+          "updates": 59,
+          "paired": 59,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 59,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -19500,
+            "p95": 15300
+          },
+          "absoluteDifferenceUS": {
+            "p50": 20900,
+            "p95": 68900
+          },
+          "halfFrameOrMore": 25,
+          "maximumAbsoluteUS": 82200,
+          "captureToCompletionUS": {
+            "p50": 154800,
+            "p95": 156800
+          },
+          "completionToDomUS": {
+            "p50": 200,
+            "p95": 400
+          },
+          "captureToDomUS": {
+            "p50": 155000,
+            "p95": 156900
+          },
+          "kinds": {
+            "other": 59
+          }
+        },
+        {
+          "updates": 59,
+          "paired": 59,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 59,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -112100,
+            "p95": -11500
+          },
+          "absoluteDifferenceUS": {
+            "p50": 112100,
+            "p95": 318100
+          },
+          "halfFrameOrMore": 55,
+          "maximumAbsoluteUS": 353400,
+          "captureToCompletionUS": {
+            "p50": 151600,
+            "p95": 154500
+          },
+          "completionToDomUS": {
+            "p50": 200,
+            "p95": 500
+          },
+          "captureToDomUS": {
+            "p50": 151800,
+            "p95": 154600
+          },
+          "kinds": {
+            "other": 59
+          }
+        },
+        {
+          "updates": 173,
+          "paired": 173,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 173,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -122300,
+            "p95": -53500
+          },
+          "absoluteDifferenceUS": {
+            "p50": 122300,
+            "p95": 219300
+          },
+          "halfFrameOrMore": 167,
+          "maximumAbsoluteUS": 308100,
+          "captureToCompletionUS": {
+            "p50": 174900,
+            "p95": 178200
+          },
+          "completionToDomUS": {
+            "p50": 400,
+            "p95": 600
+          },
+          "captureToDomUS": {
+            "p50": 175300,
+            "p95": 178600
+          },
+          "kinds": {
+            "building": 18,
+            "new": 155
+          }
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "policy": "round",
+      "cuts": [
+        6,
+        7,
+        7,
+        9
+      ],
+      "discards": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "summary": {
+        "updates": 352,
+        "paired": 352,
+        "unavailable": 0,
+        "distinctFramesWithinSegments": 352,
+        "repeatedWithinSegments": 0,
+        "regressionsWithinSegments": 0,
+        "signedFrameMinusPlayheadUS": {
+          "p50": -61500,
+          "p95": 12000
+        },
+        "absoluteDifferenceUS": {
+          "p50": 60200,
+          "p95": 181900
+        },
+        "halfFrameOrMore": 247,
+        "maximumAbsoluteUS": 321500,
+        "captureToCompletionUS": {
+          "p50": 171700,
+          "p95": 182100
+        },
+        "completionToDomUS": {
+          "p50": 300,
+          "p95": 600
+        },
+        "captureToDomUS": {
+          "p50": 172200,
+          "p95": 182400
+        },
+        "kinds": {
+          "building": 9,
+          "other": 264,
+          "sparse": 79
+        }
+      },
+      "exploratoryPoseGap": {
+        "eligiblePairs": 78,
+        "missingFramePairs": 0,
+        "breakBoth": 76,
+        "breakPlayheadOnly": 2,
+        "breakFrameOnly": 0,
+        "continuousBoth": 0
+      },
+      "channels": [
+        {
+          "updates": 89,
+          "paired": 89,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 89,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -18800,
+            "p95": 19000
+          },
+          "absoluteDifferenceUS": {
+            "p50": 22300,
+            "p95": 53600
+          },
+          "halfFrameOrMore": 38,
+          "maximumAbsoluteUS": 73400,
+          "captureToCompletionUS": {
+            "p50": 180500,
+            "p95": 183200
+          },
+          "completionToDomUS": {
+            "p50": 300,
+            "p95": 400
+          },
+          "captureToDomUS": {
+            "p50": 180800,
+            "p95": 183500
+          },
+          "kinds": {
+            "other": 89
+          }
+        },
+        {
+          "updates": 88,
+          "paired": 88,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 88,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -17600,
+            "p95": 20100
+          },
+          "absoluteDifferenceUS": {
+            "p50": 20700,
+            "p95": 59100
+          },
+          "halfFrameOrMore": 37,
+          "maximumAbsoluteUS": 74500,
+          "captureToCompletionUS": {
+            "p50": 154200,
+            "p95": 157100
+          },
+          "completionToDomUS": {
+            "p50": 300,
+            "p95": 500
+          },
+          "captureToDomUS": {
+            "p50": 154600,
+            "p95": 157300
+          },
+          "kinds": {
+            "other": 88
+          }
+        },
+        {
+          "updates": 87,
+          "paired": 87,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 87,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -159800,
+            "p95": -139500
+          },
+          "absoluteDifferenceUS": {
+            "p50": 159800,
+            "p95": 198800
+          },
+          "halfFrameOrMore": 85,
+          "maximumAbsoluteUS": 279800,
+          "captureToCompletionUS": {
+            "p50": 151000,
+            "p95": 152500
+          },
+          "completionToDomUS": {
+            "p50": 300,
+            "p95": 500
+          },
+          "captureToDomUS": {
+            "p50": 151300,
+            "p95": 152900
+          },
+          "kinds": {
+            "other": 87
+          }
+        },
+        {
+          "updates": 88,
+          "paired": 88,
+          "unavailable": 0,
+          "distinctFramesWithinSegments": 88,
+          "repeatedWithinSegments": 0,
+          "regressionsWithinSegments": 0,
+          "signedFrameMinusPlayheadUS": {
+            "p50": -158400,
+            "p95": -134200
+          },
+          "absoluteDifferenceUS": {
+            "p50": 158200,
+            "p95": 183900
+          },
+          "halfFrameOrMore": 87,
+          "maximumAbsoluteUS": 321500,
+          "captureToCompletionUS": {
+            "p50": 174500,
+            "p95": 176800
+          },
+          "completionToDomUS": {
+            "p50": 500,
+            "p95": 700
+          },
+          "captureToDomUS": {
+            "p50": 175200,
+            "p95": 177300
+          },
+          "kinds": {
+            "building": 9,
+            "sparse": 79
+          }
+        }
+      ]
+    }
+  ],
+  "exploratoryPoseGap": {
+    "eligiblePairs": 484,
+    "missingFramePairs": 0,
+    "breakBoth": 152,
+    "breakPlayheadOnly": 4,
+    "breakFrameOnly": 3,
+    "continuousBoth": 325
+  },
+  "channels": [
+    {
+      "channel": 1,
+      "clip": "roof",
+      "updates": 295,
+      "paired": 295,
+      "unavailable": 0,
+      "distinctFramesWithinSegments": 295,
+      "repeatedWithinSegments": 0,
+      "regressionsWithinSegments": 0,
+      "signedFrameMinusPlayheadUS": {
+        "p50": -22500,
+        "p95": 14500
+      },
+      "absoluteDifferenceUS": {
+        "p50": 23200,
+        "p95": 61300
+      },
+      "halfFrameOrMore": 138,
+      "maximumAbsoluteUS": 84500,
+      "captureToCompletionUS": {
+        "p50": 180700,
+        "p95": 183800
+      },
+      "completionToDomUS": {
+        "p50": 200,
+        "p95": 400
+      },
+      "captureToDomUS": {
+        "p50": 180900,
+        "p95": 184100
+      },
+      "kinds": {
+        "other": 295
+      }
+    },
+    {
+      "channel": 2,
+      "clip": "tipper",
+      "updates": 294,
+      "paired": 294,
+      "unavailable": 0,
+      "distinctFramesWithinSegments": 294,
+      "repeatedWithinSegments": 0,
+      "regressionsWithinSegments": 0,
+      "signedFrameMinusPlayheadUS": {
+        "p50": -20300,
+        "p95": 16900
+      },
+      "absoluteDifferenceUS": {
+        "p50": 21500,
+        "p95": 62400
+      },
+      "halfFrameOrMore": 132,
+      "maximumAbsoluteUS": 87200,
+      "captureToCompletionUS": {
+        "p50": 154500,
+        "p95": 157100
+      },
+      "completionToDomUS": {
+        "p50": 200,
+        "p95": 400
+      },
+      "captureToDomUS": {
+        "p50": 154700,
+        "p95": 157400
+      },
+      "kinds": {
+        "other": 294
+      }
+    },
+    {
+      "channel": 3,
+      "clip": "crane",
+      "updates": 293,
+      "paired": 293,
+      "unavailable": 0,
+      "distinctFramesWithinSegments": 293,
+      "repeatedWithinSegments": 0,
+      "regressionsWithinSegments": 0,
+      "signedFrameMinusPlayheadUS": {
+        "p50": -150800,
+        "p95": -23000
+      },
+      "absoluteDifferenceUS": {
+        "p50": 150800,
+        "p95": 271800
+      },
+      "halfFrameOrMore": 278,
+      "maximumAbsoluteUS": 353400,
+      "captureToCompletionUS": {
+        "p50": 151100,
+        "p95": 153800
+      },
+      "completionToDomUS": {
+        "p50": 200,
+        "p95": 400
+      },
+      "captureToDomUS": {
+        "p50": 151400,
+        "p95": 154000
+      },
+      "kinds": {
+        "other": 293
+      }
+    },
+    {
+      "channel": 4,
+      "clip": "forward",
+      "updates": 524,
+      "paired": 524,
+      "unavailable": 0,
+      "distinctFramesWithinSegments": 524,
+      "repeatedWithinSegments": 0,
+      "regressionsWithinSegments": 0,
+      "signedFrameMinusPlayheadUS": {
+        "p50": -141000,
+        "p95": -64000
+      },
+      "absoluteDifferenceUS": {
+        "p50": 140500,
+        "p95": 195600
+      },
+      "halfFrameOrMore": 509,
+      "maximumAbsoluteUS": 365000,
+      "captureToCompletionUS": {
+        "p50": 174500,
+        "p95": 177800
+      },
+      "completionToDomUS": {
+        "p50": 400,
+        "p95": 600
+      },
+      "captureToDomUS": {
+        "p50": 175000,
+        "p95": 178200
+      },
+      "kinds": {
+        "building": 54,
+        "new": 312,
+        "sparse": 158
+      }
+    }
+  ],
+  "cuts": 116,
+  "discards": 27,
+  "stale": 0,
+  "traceSHA256": "555f6f03379e64c0ac0532230312efbb69a5931898059588b56c2608addf71b5"
+}

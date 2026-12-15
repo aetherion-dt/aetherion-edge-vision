@@ -237,6 +237,7 @@ outputs/GMDCSA24-PILOT.ko.md
 outputs/GMDCSA24-PILOT.md
 outputs/browser-endurance.json
 outputs/four-streams.json
+outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
 public-files.json
 quickstart.py
@@ -289,6 +290,7 @@ research/check-field.cjs
 research/check-findings.cjs
 research/check-four-streams.cjs
 research/check-frame-clock-unit.cjs
+research/check-frame-clock.cjs
 research/check-health.cjs
 research/check-language-links.cjs
 research/check-layout.cjs
@@ -346,6 +348,7 @@ research/field_candidates.py
 research/field_intake.py
 research/fire_distance.py
 research/frame-clock-plan.json
+research/frame-clock-runs.json
 research/frame_trial.py
 research/full_cohort.py
 research/fusion.py
@@ -430,6 +433,7 @@ research/validation-protocol.ja.md
 research/validation-protocol.ko.md
 research/validation-protocol.md
 research/verify_browser_timing.py
+research/verify_frame_clock.py
 research/video-input-plan.json
 research/video-inputs.cjs
 research/video_input_frames.py
@@ -456,6 +460,7 @@ test_expanded.py
 test_experiments.py
 test_field_candidates.py
 test_field_intake.py
+test_frame_clock.py
 test_home.py
 test_industrial.py
 test_journal.py
