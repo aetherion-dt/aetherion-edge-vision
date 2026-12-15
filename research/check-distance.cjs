@@ -101,6 +101,11 @@ const out = "docs/images/cadence";
         );
         assert.equal(link.searchParams.get("clip"), k);
         assert.equal(link.searchParams.get("model"), spec[k].mode);
+        assert.equal(link.searchParams.get("lang"), lang);
+        assert.equal(
+          await row.locator("img").getAttribute("alt"),
+          await row.locator("h3").innerText(),
+        );
       }
       await checkWidth(lang, "#cards");
       if (record) {
@@ -131,6 +136,7 @@ const out = "docs/images/cadence";
       );
       assert.equal(await p.locator("#scenePicker").inputValue(), "distance");
       assert.equal(new URL(p.url()).searchParams.get("clip"), "distance");
+      assert.equal(new URL(p.url()).searchParams.get("lang"), lang);
       assert(await p.isVisible("#distanceNote"));
       assert.deepEqual(
         await p

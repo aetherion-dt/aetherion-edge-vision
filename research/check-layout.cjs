@@ -79,7 +79,22 @@ fs.mkdirSync(output, { recursive: true });
       const active = await p
         .locator("#demo-menu nav [aria-current]")
         .getAttribute("href");
-      assert.equal(active, file === "index.html" ? "./" : file, file);
+      const activeURL = new URL(active, base);
+      assert.equal(
+        activeURL.pathname,
+        new URL(file === "index.html" ? "./" : file, base).pathname,
+        file,
+      );
+      await p.waitForFunction(
+        () =>
+          window.visionText &&
+          document.documentElement.lang ===
+            new URL(
+              document
+                .querySelector("#demo-menu")
+                .shadowRoot.querySelector("nav [aria-current]").href,
+            ).searchParams.get("lang"),
+      );
       await p.waitForTimeout(190);
       result.push({
         file,

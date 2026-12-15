@@ -132,6 +132,40 @@ window.localizeVision = function (root, dir) {
     if (field) n.setAttribute(field, value);
     else n.data = value;
   }
+  // A link should open in the same language in a new tab, even if browser
+  // storage is blocked. Only carry the language, never the current query.
+  function localLink(n) {
+    if (!n.matches?.("a[href]:not([download]):not([hreflang])")) return;
+    const raw = n.getAttribute("href");
+    if (!raw || raw.startsWith("#")) return;
+    const sources =
+      /^https:\/\/github\.com\/aetherion-dt\/aetherion-edge-vision\/blob\/main\/media\/SOURCES(?:\.(?:ko|ja))?\.md$/;
+    if (sources.test(raw)) {
+      const dest = raw.replace(
+        /(?:\.(?:ko|ja))?\.md$/,
+        (lang === "en" ? "" : "." + lang) + ".md",
+      );
+      if (dest !== raw) n.setAttribute("href", dest);
+      return;
+    }
+    let dest;
+    try {
+      dest = new URL(raw, document.baseURI);
+    } catch {
+      return;
+    }
+    if (
+      dest.protocol !== location.protocol ||
+      dest.origin !== location.origin ||
+      new URL("./", dest).href !== dir ||
+      !/\/(?:[a-z][a-z0-9-]*\.html)?$/.test(dest.pathname) ||
+      /\/findings\.html$/.test(dest.pathname) ||
+      dest.searchParams.get("lang") === lang
+    )
+      return;
+    dest.searchParams.set("lang", lang);
+    n.setAttribute("href", raw.split(/[?#]/, 1)[0] + dest.search + dest.hash);
+  }
   function walk(n) {
     if (n.nodeType === 3) {
       if (
@@ -143,6 +177,7 @@ window.localizeVision = function (root, dir) {
       return;
     }
     if (n.nodeType === 1) {
+      if (n.localName === "a") localLink(n);
       if (n.matches("textarea")) {
         for (const a of attrs) update(n, a);
         return;
@@ -156,11 +191,13 @@ window.localizeVision = function (root, dir) {
     }
     for (const c of n.childNodes) walk(c);
   }
-  const attrs = ["placeholder", "title", "aria-label"];
+  const attrs = ["placeholder", "title", "aria-label", "alt"];
   const watch = new MutationObserver((rows) => {
     for (const r of rows) {
-      if (r.type === "attributes") update(r.target, r.attributeName);
-      else if (r.type === "characterData") walk(r.target);
+      if (r.type === "attributes") {
+        if (r.attributeName === "href") localLink(r.target);
+        else update(r.target, r.attributeName);
+      } else if (r.type === "characterData") walk(r.target);
       else r.addedNodes.forEach(walk);
     }
   });
@@ -173,7 +210,7 @@ window.localizeVision = function (root, dir) {
         childList: true,
         subtree: true,
         characterData: true,
-        attributeFilter: attrs,
+        attributeFilter: [...attrs, "href"],
       });
     }
     window.dispatchEvent(new Event("visionlanguage"));
@@ -181,7 +218,7 @@ window.localizeVision = function (root, dir) {
   select.onchange = () => {
     lang = select.value;
     const here = new URL(location.href);
-    if (here.searchParams.has("lang")) {
+    if (here.searchParams.get("lang") !== lang) {
       here.searchParams.set("lang", lang);
       history.replaceState(history.state, "", here);
     }

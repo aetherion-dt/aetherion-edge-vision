@@ -153,7 +153,10 @@
   });
   get("back").onclick = () => {
     if (back && history.length > 1) history.back();
-    else location.assign("./");
+    else
+      location.assign(
+        "./?lang=" + encodeURIComponent(document.documentElement.lang),
+      );
   };
   const style = document.createElement("style");
   style.textContent = `
