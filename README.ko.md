@@ -160,6 +160,8 @@ Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예�
 
 **화재와 안전모 채널에서는 관측 기회가 줄었습니다.** 입력 프레임 시각으로 계산한 1초 내 두 번 관측 기회는 순환에서 화재 46.6~47.4%, 안전모 46.7~47.3%였습니다. 순번 예약에서는 두 채널 모두 0%였습니다. 60초 동안 화재는 42~43회, 안전모는 45회 분석했습니다. 두 번 관측하는 기준은 차량에만 적용했고, 화재와 안전모에는 입력 간격 기준을 적용했습니다.
 
+**1초에 두 번 볼 기회가 0%여도 분석은 계속됐습니다.** 순번 예약 네 차례에서 입력 프레임 시각으로 계산하니, 1초 안에 한 번 이상 관측할 기회는 화재 69.6~69.8%, 차량 100%, 안전모 69.7~70.3%였습니다. 기준이 되는 시작 가능 시간은 영상마다 다릅니다. [0.25~2초 구간 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+
 반복 재생한 영상에는 차량 사건의 정답 구간이 없어 실제로 놓친 사건 수를 알 수 없습니다. 기본값은 순환으로 유지합니다.
 
 [![네 처리 방식과 네 묶음의 결과, 선택한 실행의 여섯 기준 충족 여부](docs/images/reserved-turns/matrix.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)

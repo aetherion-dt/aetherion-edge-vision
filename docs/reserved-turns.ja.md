@@ -43,6 +43,26 @@ Mac 1台で4通りの処理順を比較しました。**処理枠を予約した
 
 **火災とヘルメットの映像では観測の機会が減りました。** 同じく入力フレームの時刻で計算すると、1秒間に2回以上取得できた割合は、順送りでは火災が46.6〜47.4%、ヘルメットが46.7〜47.3%でした。処理枠を予約すると、どちらも0%になりました。60秒間の更新は火災が42〜43回、ヘルメットが45回でした。2回の観測を求めたのは車両だけで、火災とヘルメットには入力間隔の基準を設けています。
 
+## 短い区間で1回以上、2回以上観測できた割合
+
+**結果を見た後の追加分析です。** チャンネル間の差に着目し、同じ16回の記録を再集計しました。区間の長さを変えても元の6項目の判定は変わらず、推論もやり直しません。2回以上の区間は1回以上にも含みます。1ループの最初と最後の標本の間に選択した長さの区間を取れなければ、ダッシュで示します。
+
+**1秒間に2回取得できた割合が0%でも、映像の解析は続いていました。** 処理枠を予約した4回について入力フレームの時刻で集計すると、1秒間に1回以上取得できた割合は火災が69.6〜69.8%、車両が100%、ヘルメットが69.7〜70.3%でした。分母となる開始可能な時間幅は映像によって異なります。
+
+[0.25〜2秒を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ja&study=slots&policy=reserve&windowMs=1000) · [全480通り](../outputs/slot-windows.json) · [集計コード](../research/slot_windows.py)
+
+[![火災・車両・ヘルメットの各映像について1回以上と2回以上の観測機会を比べる画面](images/reserved-turns/windows.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+
+表は1組目の3回目に処理枠を予約したときの値です。各欄は1回以上、2回以上の順に示しています。ライブ表示は直近の最大60秒間の再生位置を使います。区間の長さを変更すると、モデルを再起動せずに棒グラフだけを再計算します。
+
+|区間|火災, %|車両, %|ヘルメット, %|
+|---:|---:|---:|---:|
+|250 ms|15.5 / 0.0|34.5 / 0.0|15.6 / 0.0|
+|500 ms|32.2 / 0.0|71.9 / 0.0|32.3 / 0.0|
+|1000 ms|69.7 / 0.0|100.0 / 45.1|69.7 / 0.0|
+|1500 ms|100.0 / 8.3|100.0 / 100.0|100.0 / 8.9|
+|2000 ms|100.0 / 40.9|100.0 / 100.0|100.0 / 41.8|
+
 ## 手順と6つの判定基準
 
 変えたのは処理順です。公開映像4本を等速再生し、予約方式では8回のうち姿勢に4回、車両に2回、火災とヘルメットに各1回を割り当てました。チャンネルの順番は **4 → 2 → 4 → 1 → 4 → 2 → 4 → 3** です。新しいフレームがなければ次に進むため、処理回数を保証するものではありません。同じ映像でも処理順ごとに読み取るフレームは異なります。
@@ -70,7 +90,8 @@ Python 3.10以降があれば、モデルやネット接続なしで結果とウ
 
 ~~~sh
 python3 research/verify_slots.py
-python3 -m unittest -q test_slots
+python3 research/slot_windows.py
+python3 -m unittest -q test_slots test_slot_windows
 ~~~
 
 ## 手元の端末で計測する
@@ -83,14 +104,23 @@ python3 offline.py prepare --profile all
 python3 offline.py serve --profile all --port 8787
 ~~~
 
-別のターミナルも同じルートで開きます。最初の2つの動作確認は16回の計測に含めません。タブを表示したままにし、測定ごとに別の作業フォルダー名を選んでください。観測時間の16分に加えて、起動と準備の時間がかかります。
+別のターミナルも同じルートで開きます。最初の3つの動作確認は16回の計測に含めません。タブを表示したままにし、測定ごとに別の作業フォルダー名を選んでください。観測時間の16分に加えて、起動と準備の時間がかかります。
 
 ~~~sh
 export NODE_PATH="$PWD/work/repeat-tools/node_modules"
 node research/check-slot-order.cjs
+node research/check-window-counts.cjs
 node research/check-slots.cjs http://127.0.0.1:8787/
 node research/measure-slots.cjs http://127.0.0.1:8787/ local-slots
 python3 research/verify_slots.py --run local-slots
 ~~~
 
 スクリーンショットには操作画面と計測値を掲載しています。リポジトリのコードは[Apache-2.0](../LICENSE)です。重みと元の映像にはそれぞれ別の利用条件があります。各更新の記録には時刻と状態だけを残しました。
+
+## 計測当時の画面で再実行する
+
+ライブの区間選択は16回の実験後に追加しました。当時の画面で試すには、プロジェクトのルートで次のコマンドを実行します。51個の入力ファイルを検証し、既存のファイルを上書きせずに work/slot-v1 を作成します。このフォルダーでオフラインの準備とサーバー起動を行います。別のターミナルではプロジェクトのルートで上記と同様に NODE_PATH を設定し、work/slot-v1 に移って最後の2つのコマンドで計測と検証を行います。新しい画面用の動作確認は現行版で実行してください。
+
+~~~sh
+python3 research/clock_replay.py --slots
+~~~

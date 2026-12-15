@@ -43,6 +43,26 @@ The clips have no vehicle incident labels. The measurements cannot tell us how o
 
 **Other feeds lost sampling opportunities.** With round robin, the same two-frame measure was 46.6–47.4% for fire and 46.7–47.3% for hard hats. With reserved turns, it fell to 0% on both. The feeds still updated 42–43 and 45 times per minute, respectively. Only the vehicle feed had a two-sample requirement. All other feeds had gap limits.
 
+## One or two observations in a short window
+
+**Follow-up analysis.** We revisited the same 16 runs after seeing the trade-off. Changing the window does not change the original six criteria or trigger new inference. The two bars overlap because two samples also count as at least one. A dash means that no complete window fit between the first and last sample of a continuous segment.
+
+**Zero windows with two observations does not mean the feed stopped.** In the four reserved runs, 69.6–69.8% of eligible one-second windows contained at least one fire-feed frame, 100% contained a vehicle-feed frame and 69.7–70.3% contained a hard-hat-feed frame. These shares use input frame timestamps. The available start time can differ across feeds.
+
+[Explore 0.25 to 2 seconds](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [Try it live](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=en&study=slots&policy=reserve&windowMs=1000) · [All 480 combinations](../outputs/slot-windows.json) · [Calculation](../research/slot_windows.py)
+
+[![Three channels with separate bars for one or more observations and two or more](images/reserved-turns/windows.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+
+The table shows run 03 in group 1 with reserved turns. Each pair gives the percentages for at least one and at least two observations, in that order. The live monitor uses playhead time and up to 60 seconds of recent observations. Changing the duration recomputes these bars without restarting the model.
+
+|Window|Fire, %|Vehicle, %|Hard hat, %|
+|---:|---:|---:|---:|
+|250 ms|15.5 / 0.0|34.5 / 0.0|15.6 / 0.0|
+|500 ms|32.2 / 0.0|71.9 / 0.0|32.3 / 0.0|
+|1000 ms|69.7 / 0.0|100.0 / 45.1|69.7 / 0.0|
+|1500 ms|100.0 / 8.3|100.0 / 100.0|100.0 / 8.9|
+|2000 ms|100.0 / 40.9|100.0 / 100.0|100.0 / 41.8|
+
 ## Protocol and six checks
 
 Only the order of work changed. In the reserved sequence, the four public clips run at 1×. Pose gets four of eight turns and the vehicle feed gets two. Fire and hard hats alternate in the other two turns. In channel numbers the cycle is **4 → 2 → 4 → 1 → 4 → 2 → 4 → 3**. If a new frame is unavailable, the worker skips ahead. The capacity is not guaranteed. Different orders can see different frames of the same media.
@@ -70,7 +90,8 @@ Python 3.10 or later is enough to recompute the report and compare every cell ag
 
 ~~~sh
 python3 research/verify_slots.py
-python3 -m unittest -q test_slots
+python3 research/slot_windows.py
+python3 -m unittest -q test_slots test_slot_windows
 ~~~
 
 ## Measure on your device
@@ -83,14 +104,23 @@ python3 offline.py prepare --profile all
 python3 offline.py serve --profile all --port 8787
 ~~~
 
-Use a second terminal at the same root. The first two checks are excluded from the 16 measured runs. Keep the tab visible. Choose a new directory name for each independent run. The 16 observation periods take 16 minutes plus warm-up and launch time.
+Use a second terminal at the same root. The first three checks are excluded from the 16 measured runs. Keep the tab visible. Choose a new directory name for each independent run. The 16 observation periods take 16 minutes plus warm-up and launch time.
 
 ~~~sh
 export NODE_PATH="$PWD/work/repeat-tools/node_modules"
 node research/check-slot-order.cjs
+node research/check-window-counts.cjs
 node research/check-slots.cjs http://127.0.0.1:8787/
 node research/measure-slots.cjs http://127.0.0.1:8787/ local-slots
 python3 research/verify_slots.py --run local-slots
 ~~~
 
 The screenshots show controls and aggregated timings. The repository code is under [Apache-2.0](../LICENSE). Model weights and source videos have their own licenses. The traces store timing fields and status labels only.
+
+## Run the original panel
+
+The live window controls were added after the scheduled comparison. To use the original panel instead, run the following command in the project root. It verifies the 51 measured inputs and creates a separate folder called work/slot-v1 without replacing existing files. Start the offline preparation and server in that folder. From a second terminal at the project root, set the same NODE_PATH as above, switch to work/slot-v1 and run only the last two commands for measurement and verification. The current panel checks require the current interface.
+
+~~~sh
+python3 research/clock_replay.py --slots
+~~~

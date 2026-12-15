@@ -82,6 +82,7 @@
         "#frame-time",
         "#viewport-test",
         "#reserve",
+        "#sampling",
         "#method",
         "#swap",
         ...Array.from({ length: 8 }, (_, i) => "#swap-" + (i + 1)),
@@ -89,7 +90,7 @@
       ].includes(location.hash)
     )
       url.hash = location.hash;
-    if (url.hash === "#reserve") SlotResults.params(url);
+    if (url.hash === "#reserve" || url.hash === "#sampling") SlotResults.params(url);
     history.replaceState(history.state, "", url);
     const copy = $("copyRun");
     if (copy) copy.textContent = t("copy");
@@ -1234,6 +1235,7 @@
             "frame-time",
             "viewport-test",
             "reserve",
+            "sampling",
           ].includes(initialAnchor)
         ? $(initialAnchor)
         : null;

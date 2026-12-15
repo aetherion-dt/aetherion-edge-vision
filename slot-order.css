@@ -20,7 +20,7 @@
 }
 #slotPanel .sl-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 8px 18px;
 }
 #slotPanel .sl-grid > div {
@@ -54,9 +54,6 @@
   height: 100%;
   background: var(--accent);
 }
-#slotPanel .sl-track [data-sl="vehicleFill"] {
-  background: var(--violet);
-}
 #slotPanel .sl-stream {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -88,28 +85,201 @@
   font-weight: 600;
   text-underline-offset: 3px;
 }
-@media (max-width: 880px) {
-  #slotPanel .sl-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+#slotPanel .sl-grid > div + div {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+#slotPanel .sl-track {
+  grid-column: 1/-1;
+}
+#slotPanel [data-sl="poseHint"] {
+  grid-column: 1/-1;
+}
+:where(#slotPanel, #sampling) .sw-panel {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  --sw-track: color-mix(in srgb, var(--line) 78%, var(--surface));
+}
+.sw-panel .sw-size {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sw-panel .sw-size b {
+  margin-inline-end: 10px;
+}
+:is(#slotPanel, #timing) .sw-size button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 36px;
+  padding: 6px 14px;
+  font: 600 13px/1.35 system-ui;
+}
+:is(#slotPanel, #timing) .sw-size button[aria-pressed="true"] {
+  background: var(--chip);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+:is(#slotPanel, #timing) .sw-size button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sw-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sw-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  background: color-mix(in srgb, var(--surface) 96%, var(--ink));
+}
+.sw-card .sw-row {
+  display: grid;
+  grid-template-columns: minmax(73px, auto) minmax(38px, 1fr) 60px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--dim);
+}
+.sw-row strong {
+  color: var(--ink);
+  text-align: end;
+  font: 650 14px/1.4 system-ui;
+}
+.sw-card .sw-track {
+  height: 9px;
+  border-radius: 4px;
+  background: var(--sw-track);
+  overflow: hidden;
+}
+.sw-track i {
+  height: 100%;
+  display: block;
+  border-radius: 3px;
+  background: var(--accent);
+}
+[data-sw-kind="double"] .sw-track i {
+  background: var(--violet);
+}
+:is(#slotPanel, #timing) .sw-card small {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+:is(#slotPanel, #timing) .sw-card > b {
+  font-size: 14px;
+}
+#slotPanel .sw-size {
+  margin-top: 3px;
+}
+#slotPanel .sw-size b {
+  color: var(--dim);
+}
+@media (max-width: 1030px) {
+  .sw-card {
+    padding: 10px;
   }
-  #slotPanel .sl-grid > div:first-child {
+  .sw-card .sw-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 6px;
+  }
+  .sw-row .sw-track {
     grid-column: 1/-1;
+    grid-row: 2;
+    height: 6px;
   }
-  #slotPanel .sl-grid b {
-    font-size: 13px;
+}
+@media (max-width: 740px) {
+  #slotPanel .sl-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
   }
   #slotPanel .sl-stream span {
     height: 30px;
   }
-}
-@media (max-width: 490px) {
-  #slotPanel .sl-grid {
-    gap: 12px;
-  }
   #slotPanel .sl-grid > div + div {
-    grid-template-rows: minmax(41px, auto) auto auto auto;
+    gap: 4px 12px;
+  }
+  #slotPanel .sl-grid b {
+    font-size: 13px;
   }
   #slotPanel [data-sl="keys"] {
     font-size: 12px;
+  }
+  .sw-cards {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .sw-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .sw-card .sw-row {
+    grid-column: 1/-1;
+    grid-template-columns: 88px minmax(38px, 1fr) 57px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .sw-card .sw-track {
+    grid-column: auto;
+    grid-row: auto;
+    height: 8px;
+  }
+  .sw-card small {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: end;
+  }
+  .sw-size b {
+    width: 100%;
+    font-size: 13px;
+  }
+  .sw-panel .sw-size {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .sw-size b {
+    grid-column: 1/-1;
+  }
+  :is(#slotPanel, #timing) .sw-size button {
+    font-size: 12px;
+    min-height: 40px;
+    padding: 6px 2px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+}
+@media (max-width: 385px) {
+  .sw-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sw-card small {
+    grid-row: auto;
+    grid-column: 1;
+    text-align: start;
+  }
+  .sw-card .sw-row {
+    grid-template-columns: 86px minmax(25px, 1fr) 56px;
+    gap: 5px;
+  }
+  .sw-row strong {
+    font-size: 12px;
+  }
+  :is(#slotPanel, #timing) .sw-size button {
+    font-size: 11px;
   }
 }

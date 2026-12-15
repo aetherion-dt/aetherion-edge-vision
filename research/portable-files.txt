@@ -225,6 +225,9 @@ docs/images/reserved-turns/live.ko.jpg
 docs/images/reserved-turns/matrix.ja.jpg
 docs/images/reserved-turns/matrix.jpg
 docs/images/reserved-turns/matrix.ko.jpg
+docs/images/reserved-turns/windows.ja.jpg
+docs/images/reserved-turns/windows.jpg
+docs/images/reserved-turns/windows.ko.jpg
 docs/images/review.png
 docs/images/road.png
 docs/images/scenes.ja.png
@@ -269,6 +272,7 @@ outputs/browser-endurance.json
 outputs/four-streams.json
 outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
+outputs/slot-windows.json
 outputs/viewport-study.json
 public-files.json
 quickstart.py
@@ -346,6 +350,7 @@ research/check-transformer.cjs
 research/check-trials.cjs
 research/check-video-inputs.cjs
 research/check-visual.cjs
+research/check-window-counts.cjs
 research/check_edge_pages.py
 research/clock-v1/dispatch.html.txt
 research/clock-v1/dispatch.js.txt
@@ -461,6 +466,9 @@ research/site-scale-plan.json
 research/site_scale.py
 research/slot-plan.json
 research/slot-runs.json
+research/slot-v1/slot-order.css.txt
+research/slot-v1/slot-order.js.txt
+research/slot_windows.py
 research/smoke-probe.json
 research/stress-plan.json
 research/strip_eval.py
@@ -524,6 +532,7 @@ test_recorded_sessions.py
 test_scenes.py
 test_session_comparison.py
 test_site_scale.py
+test_slot_windows.py
 test_slots.py
 test_stream_report.py
 test_trials.py

@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 const study = require("../outputs/slot-study.json");
+const windows = require("../outputs/slot-windows.json");
 const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 assert.equal(base.origin + "/", base.href);
 assert.equal(base.protocol, "http:");
@@ -158,17 +159,48 @@ async function main() {
       String(chosen.slot),
     );
     await p.setViewportSize({ width: 1440, height: 1024 });
+    await p.click(".sr-look");
+    for (const ms of windows.durationsMS) {
+      await p.click('#sw-bars [data-sw-length="' + ms + '"]');
+      const values = windows.runs[chosen.slot - 1].playhead.map(
+        (row) => row[windows.durationsMS.indexOf(ms)],
+      );
+      const shown = await p
+        .locator("#sw-bars .sw-row strong")
+        .allTextContents();
+      assert.deepEqual(
+        shown,
+        values.flatMap(([span, ...covered]) =>
+          covered.map((n) =>
+            !span
+              ? "—"
+              : n > 0 && (n * 100) / span < 0.05
+                ? "<0.1%"
+                : n < span && (n * 100) / span >= 99.95
+                  ? ">99.9%"
+                  : ((100 * n) / span).toFixed(1) + "%",
+          ),
+        ),
+      );
+    }
+    assert.equal(new URL(p.url()).hash, "#sampling");
+    await p.click('#sw-bars [data-sw-length="1500"]');
     assert.equal(await p.evaluate(() => requests), 0);
     assert.deepEqual(errors, []);
     allowVideo = true;
     const target = new URL(
-      await p.locator("#sr-live").getAttribute("href"),
+      await p.locator("#sw-launch").getAttribute("href"),
       base,
     );
     target.searchParams.set("measure", "1");
     await p.goto(target.href);
     await p.waitForSelector("#slotPanel");
     assert.equal(await p.inputValue("#policy"), "reserve");
+    const pressed = () =>
+      p
+        .locator('#slotPanel .sw-size [aria-pressed="true"]')
+        .getAttribute("data-sw-length");
+    assert.equal(await pressed(), "1500");
     assert.deepEqual(
       await p.locator(".sl-stream span").allTextContents(),
       study.reserve.map(String),
@@ -191,6 +223,32 @@ async function main() {
     const report = await p.evaluate(() => samples);
     assert.equal(new Set(report.map((x) => x[2])).size, 4);
     assert(report.every((r) => r[0] === "reserve" && r[1] === "WASM"));
+    for (const ms of [250, 500, 1000, 1500, 2000]) {
+      const selector = '#slotPanel [data-sw-length="' + ms + '"]';
+      const before = await p.evaluate(() => samples.length);
+      await p.click(selector);
+      await p.waitForFunction((n) => samples.length > n, before);
+      assert.equal(await pressed(), String(ms));
+      assert.equal(new URL(p.url()).searchParams.get("windowMs"), String(ms));
+      assert(await p.locator("#start").isDisabled());
+      assert.equal(await p.inputValue("#policy"), "reserve");
+      assert(
+        await p
+          .locator(".sl-stream span")
+          .evaluateAll((items) =>
+            items.every((el) => /^[1-4]$/.test(el.textContent)),
+          ),
+      );
+      assert(
+        await p
+          .locator("#slotPanel .sw-row strong")
+          .evaluateAll(
+            (items) =>
+              items.length === 6 &&
+              items.every((el) => el.textContent.endsWith("%")),
+          ),
+      );
+    }
     await p.selectOption("#policy", "round");
     await p.waitForFunction(
       () => samples.filter((s) => s[0] === "round").length >= 12,
@@ -218,6 +276,10 @@ async function main() {
       () => document.querySelector("[data-sl=poseValue]").textContent === "—",
     );
     assert.equal(await p.evaluate(() => requests), 0);
+    assert.deepEqual(
+      await p.locator("#slotPanel .sw-row strong").allTextContents(),
+      Array(6).fill("—"),
+    );
     await p.click("#returnTiming");
     await p.waitForSelector("#sr-selected");
     assert.equal(new URL(p.url()).hash, "#reserve");
@@ -225,6 +287,13 @@ async function main() {
     assert.equal(new URL(p.url()).searchParams.get("lang"), "ko");
     assert.equal(new URL(p.url()).searchParams.get("group"), "3");
     assert.equal(new URL(p.url()).searchParams.get("basis"), "playhead");
+    assert.equal(new URL(p.url()).searchParams.get("windowMs"), "2000");
+    assert.equal(
+      await p
+        .locator("#sw-bars [aria-pressed=true]")
+        .getAttribute("data-sw-length"),
+      "2000",
+    );
     assert.equal(
       await p.locator("#sr-selected").getAttribute("data-selected"),
       String(chosen.slot),

@@ -569,3 +569,105 @@ html.day #timing #reserve {
     margin-top: 12px;
   }
 }
+
+#timing .sr-look {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.4;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  justify-self: start;
+}
+#timing #sampling {
+  display: grid;
+  gap: 13px;
+  padding: clamp(14px, 2vw, 29px);
+  scroll-margin-top: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#timing #sampling h2,
+#timing #sampling p {
+  margin: 0;
+}
+#timing #sampling p {
+  line-height: 1.58;
+  font-size: 14px;
+}
+#timing #sampling :is(.sw-choose, .sw-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+}
+#timing #sampling .sw-choose {
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+#timing #sampling label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  color: var(--label);
+  font-size: 13px;
+  font-weight: 630;
+}
+#timing #sampling select {
+  max-width: 100%;
+  width: auto;
+  font-size: 14px;
+  padding: 7px 10px;
+  color: var(--ink);
+  background: var(--inset);
+  border-color: var(--line);
+}
+#timing #sampling #sw-read {
+  margin-inline-start: auto;
+  font-size: 13px;
+  color: var(--sky);
+}
+#timing #sampling .sw-cards b {
+  font-size: 15px;
+}
+#timing #sampling .sw-tip {
+  font-size: 13px;
+}
+#timing #sampling .sw-actions {
+  font-size: 14px;
+}
+#timing #sampling #sw-launch {
+  background: var(--accent);
+  color: var(--surface);
+  padding: 10px 13px;
+  border-radius: 10px;
+}
+#timing #sampling .sw-actions small {
+  font-size: 13px;
+}
+#timing #sampling .sw-actions > a:last-child {
+  margin-inline-start: auto;
+}
+@media (max-width: 700px) {
+  #timing #sampling label {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    width: 100%;
+  }
+  #timing #sampling select {
+    width: 100%;
+    min-height: 42px;
+  }
+  #timing #sampling #sw-read {
+    margin-inline-start: 0;
+  }
+  #timing #sampling .sw-actions {
+    display: grid;
+  }
+  #timing #sampling .sw-actions > a {
+    text-align: center;
+  }
+  #timing #sampling .sw-actions > a:last-child {
+    margin-inline-start: 0;
+  }
+}

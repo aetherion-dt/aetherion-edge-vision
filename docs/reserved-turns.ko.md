@@ -43,6 +43,26 @@ Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예�
 
 **화재와 안전모 채널에서는 관측 기회가 줄었습니다.** 입력 프레임 시각으로 계산한 1초 내 두 번 관측 기회는 순환에서 화재 46.6~47.4%, 안전모 46.7~47.3%였습니다. 순번 예약에서는 두 채널 모두 0%였습니다. 60초 동안 화재는 42~43회, 안전모는 45회 분석했습니다. 두 번 관측하는 기준은 차량에만 적용했고, 화재와 안전모에는 입력 간격 기준을 적용했습니다.
 
+## 한 번 이상 관측한 구간과 두 번 이상 관측한 구간
+
+**사후 탐색입니다.** 채널별 차이를 확인한 뒤 같은 16회 기록을 다시 분석했습니다. 구간 길이를 바꿔도 기존 여섯 기준의 판정은 바뀌지 않으며 추론을 새로 실행하지 않습니다. 두 번 이상 본 구간은 한 번 이상 본 구간에도 포함됩니다. 한 번의 재생 안에서 첫 표본부터 마지막 표본까지 선택한 구간을 채울 수 없으면 대시를 표시합니다.
+
+**1초에 두 번 볼 기회가 0%여도 분석은 계속됐습니다.** 순번 예약 네 차례에서 입력 프레임 시각으로 계산하니, 1초 안에 한 번 이상 관측할 기회는 화재 69.6~69.8%, 차량 100%, 안전모 69.7~70.3%였습니다. 기준이 되는 시작 가능 시간은 영상마다 다릅니다.
+
+[0.25~2초 구간 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [실시간으로 확인](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ko&study=slots&policy=reserve&windowMs=1000) · [전체 480개 조합](../outputs/slot-windows.json) · [계산 코드](../research/slot_windows.py)
+
+[![화재·차량·안전모별로 한 번 이상과 두 번 이상 관측할 기회를 나란히 보여주는 화면](images/reserved-turns/windows.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+
+아래 표는 순번 예약 첫 묶음의 3번째 실행입니다. 각 칸은 1회 이상과 2회 이상을 이 순서로 표시합니다. 실시간 관제에서는 최근 최대 60초의 재생 위치를 사용합니다. 구간 길이를 바꾸면 모델을 다시 시작하지 않고 막대만 다시 계산합니다.
+
+|구간|화재, %|차량, %|안전모, %|
+|---:|---:|---:|---:|
+|250 ms|15.5 / 0.0|34.5 / 0.0|15.6 / 0.0|
+|500 ms|32.2 / 0.0|71.9 / 0.0|32.3 / 0.0|
+|1000 ms|69.7 / 0.0|100.0 / 45.1|69.7 / 0.0|
+|1500 ms|100.0 / 8.3|100.0 / 100.0|100.0 / 8.9|
+|2000 ms|100.0 / 40.9|100.0 / 100.0|100.0 / 41.8|
+
 ## 실험 절차와 판정 기준 6개
 
 변경한 것은 처리 순서입니다. 공개 영상 네 편을 1배속으로 재생했습니다. 순번 예약은 여덟 번 중 자세에 네 번, 차량에 두 번을 배정하고 화재와 안전모를 나머지 한 번씩 처리합니다. 채널 순서는 **4 → 2 → 4 → 1 → 4 → 2 → 4 → 3**입니다. 새 프레임이 없으면 다음 순번으로 넘어갑니다. 채널별 처리량은 보장되지 않습니다. 같은 영상을 써도 처리 순서에 따라 실제로 읽는 프레임은 달라집니다.
@@ -70,7 +90,8 @@ Python 3.10 이상에서 모델이나 네트워크 없이 결과와 웹 도표�
 
 ~~~sh
 python3 research/verify_slots.py
-python3 -m unittest -q test_slots
+python3 research/slot_windows.py
+python3 -m unittest -q test_slots test_slot_windows
 ~~~
 
 ## 다른 기기에서 측정하기
@@ -83,14 +104,23 @@ python3 offline.py prepare --profile all
 python3 offline.py serve --profile all --port 8787
 ~~~
 
-두 번째 터미널에서도 같은 루트에서 시작합니다. 처음 두 점검은 16회 실험에서 제외합니다. 측정 중에는 탭을 보이는 상태로 두세요. 새로 측정할 때마다 다른 작업 폴더 이름을 사용합니다. 실제 관찰 16분에 실행과 준비 시간이 추가됩니다.
+두 번째 터미널에서도 같은 루트에서 시작합니다. 처음 세 점검은 16회 실험에서 제외합니다. 측정 중에는 탭을 보이는 상태로 두세요. 새로 측정할 때마다 다른 작업 폴더 이름을 사용합니다. 실제 관찰 16분에 실행과 준비 시간이 추가됩니다.
 
 ~~~sh
 export NODE_PATH="$PWD/work/repeat-tools/node_modules"
 node research/check-slot-order.cjs
+node research/check-window-counts.cjs
 node research/check-slots.cjs http://127.0.0.1:8787/
 node research/measure-slots.cjs http://127.0.0.1:8787/ local-slots
 python3 research/verify_slots.py --run local-slots
 ~~~
 
 캡처에는 조작 화면과 집계한 측정값을 담았습니다. 저장소 코드는 [Apache-2.0](../LICENSE)입니다. 모델 가중치와 원본 영상에는 각각 별도 조건이 적용됩니다. 개별 갱신에는 시간과 상태 정보만 기록했습니다.
+
+## 실험 당시 화면으로 재측정하기
+
+실시간 구간 선택 기능은 16회 실험 뒤에 추가했습니다. 당시 화면을 사용하려면 프로젝트 루트에서 아래 명령을 실행하세요. 입력 파일 51개를 대조하고 기존 파일을 덮어쓰지 않는 별도 폴더 work/slot-v1을 만듭니다. 그 폴더에서 오프라인 준비와 서버 실행 명령을 사용하세요. 두 번째 터미널에서는 프로젝트 루트에서 위와 같이 NODE_PATH를 설정한 뒤 work/slot-v1로 이동해 마지막 두 명령으로 측정하고 검산합니다. 새 화면용 점검은 현재 버전에서 실행하세요.
+
+~~~sh
+python3 research/clock_replay.py --slots
+~~~

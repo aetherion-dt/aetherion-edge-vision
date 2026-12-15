@@ -42,14 +42,35 @@ def sources():
     return files, {**pilot["sourceSHA256"], **followup["sourceSHA256"]}
 
 
-def stage(name="clock-v1", root=ROOT):
+def slot_sources():
+    if __package__:
+        from . import verify_slots as slots
+    else:
+        import verify_slots as slots
+    trace = clock.read(slots.TRACES)
+    clock.require(trace["revision"] == slots.MEASURED, "Unexpected channel experiment")
+    clock.require(slots.derive(slots.TRACES) == slots.REPORT.read_bytes(), "Check scheduling report")
+    inventory = package_demo.inventory()
+    required = set(package_demo.PUBLIC) | slots.SOFTWARE | {
+        "LICENSE", "media/SOURCES.md", "media/SOURCES.ko.md", "media/SOURCES.ja.md",
+        "research/verify_frame_clock.py", "research/verify_slots.py",
+        "research/slot-runs.json", "public-files.json",
+    }
+    files = {key: inventory[key] for key in required}
+    for key in slots.PANEL:
+        files[key] = slots.local_source(trace, key)
+        files["research/slot-v1/"+key+".txt"] = files[key]
+    return files, trace["sourceSHA256"]
+
+
+def stage(name="clock-v1", root=ROOT, *, slots=False):
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,39}", name):
         raise ValueError("Use a short folder name, for example clock-v1")
     work = root / "work"
     dest = work / name
     if work.resolve() != work or dest.is_symlink() or dest.exists():
         raise ValueError("Choose a new directory inside work/ with no symbolic links")
-    inputs, expected = sources()
+    inputs, expected = slot_sources() if slots else sources()
     work.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=work) as temp:
         folder = Path(temp) / "replay"
@@ -67,9 +88,11 @@ def stage(name="clock-v1", root=ROOT):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("name", nargs="?", default="clock-v1")
+    cli.add_argument("name", nargs="?")
+    cli.add_argument("--slots", action="store_true", help="Restore the panel used in the 16-run scheduling study")
+    args = cli.parse_args()
     try:
-        directory, count = stage(cli.parse_args().name)
+        directory, count = stage(args.name or ("slot-v1" if args.slots else "clock-v1"), slots=args.slots)
     except (OSError, ValueError, KeyError) as e:
         sys.exit(str(e))
     print("Historical reproduction only. Use the four bundled public clips.")

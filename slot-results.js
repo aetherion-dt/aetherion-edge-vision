@@ -2,7 +2,42 @@
 const SlotResults = (() => {
   const node = document.getElementById("slotEvidence");
   const data = node ? JSON.parse(node.textContent) : null;
+  const more = document.getElementById("windowEvidence");
+  const windows =
+    more && typeof SlotOrder.windowPanel === "function"
+      ? JSON.parse(more.textContent)
+      : null;
   const labels = {
+    look: [
+      "Compare shorter and longer windows",
+      "구간 길이를 바꿔 보기",
+      "区間の長さを変えて比較",
+    ],
+    post: [
+      "Follow-up analysis · saved observations",
+      "사후 탐색 · 저장된 관측 기록",
+      "事後分析・保存済みの観測記録",
+    ],
+    lookTitle: [
+      "One sample or two in a short interval?",
+      "짧은 구간에 한 번 볼까요, 두 번 볼까요?",
+      "短い区間で1回、2回と観測できる割合は？",
+    ],
+    lookNote: [
+      "Change the window to reanalyse the same 16 recordings. This does not change the six original checks, which always use a one-second vehicle window. The bars count opportunities to sample the feed, regardless of what the model found.",
+      "앞의 16회 기록을 구간 길이만 바꿔 다시 계산합니다. 기존 여섯 기준의 차량 관측 구간은 1초로 고정돼 있습니다. 막대는 모델이 무엇을 찾았는지와 관계없이 영상을 분석할 기회를 나타냅니다.",
+      "先ほどの16回の記録を、区間の長さだけ変えて再集計します。元の6項目の判定では車両の観測区間を1秒に固定しています。棒はモデルの検出結果に関係なく、映像を解析する機会を表します。",
+    ],
+    lookLive: [
+      "Try this window live",
+      "같은 길이로 직접 실행",
+      "同じ長さでブラウザから試す",
+    ],
+    lookClock: [
+      "Live results use the playhead.",
+      "실시간 값은 재생 위치를 사용합니다.",
+      "ライブの集計には再生位置を使います。",
+    ],
     jump: ["Pose and vehicles", "자세와 차량", "姿勢と車両"],
     title: [
       "Can we keep motion scores and sample the vehicle feed twice in a second?",
@@ -177,7 +212,7 @@ const SlotResults = (() => {
   const mark = (ok) =>
     `<span class="sr-flag" data-ok="${ok}"><span aria-hidden="true">${ok ? "✓" : "×"}</span> <span class="sr-hide">${t(ok ? "met" : "missed")}</span></span>`;
   const q = new URLSearchParams(location.search);
-  // On a normal same-origin return, recover just two display preferences.
+  // On a normal same-origin return, recover only the display preferences.
   // Never forward a referring URL or persist anything about the input.
   if (
     data &&
@@ -191,7 +226,7 @@ const SlotResults = (() => {
       from.pathname === new URL("dispatch.html", location.href).pathname &&
       from.searchParams.get("study") === "slots"
     ) {
-      for (const k of ["group", "basis"])
+      for (const k of ["group", "basis", "windowMs"])
         if (!q.has(k) && from.searchParams.has(k))
           q.set(k, from.searchParams.get(k));
     }
@@ -201,10 +236,12 @@ const SlotResults = (() => {
     ? q.get("order")
     : "reserve";
   let basis = q.get("basis") === "playhead" ? "playhead" : "frame";
+  let windowMs = windows ? SlotOrder.sliceSize(q.get("windowMs")) : 1000;
   const clocks = ["frame", "playhead"];
   const pick = (key, n) =>
     data.runs.find((r) => r.policy === key && r.block === n);
   function params(url) {
+    if (windows) url.searchParams.set("windowMs", windowMs);
     for (const [key, val] of Object.entries({ order, group: block, basis }))
       url.searchParams.set(key, val);
   }
@@ -273,7 +310,8 @@ const SlotResults = (() => {
        <div class="sr-cost"><h4>${t("others")}</h4>
        <small>${t(basis)} · ${t("round")} → ${t(order)}</small>
        <div class="sr-costs">${costs}</div>
-       ${reduced ? `<p>${t("zero")}</p>` : ""}</div>
+       ${reduced ? `<p>${t("zero")}</p>` : ""}
+       ${windows ? `<a class="sr-look" href="#sampling">${t("look")} ↓</a>` : ""}</div>
        <div class="sr-turns" aria-label="${t("reserve")}" role="group">${data.reserve.map((n) => `<span data-role="${n}">${t(["", "fire", "vehicle", "ppe", "motion"][n])}</span>`).join("")}</div>
        <p class="sr-short">${t("orderGuide")}</p>
        </div>`;
@@ -351,7 +389,9 @@ const SlotResults = (() => {
       "&amp;layout=four&amp;provider=WASM&amp;group=" +
       block +
       "&amp;basis=" +
-      basis;
+      basis +
+      "&amp;windowMs=" +
+      windowMs;
     return `<div id="sr-selected" tabindex="-1" role="group" aria-label="${t(order)} · ${t("group")} ${block}" data-selected="${r.slot}">
       <div class="sr-chosen">
          <div><small>${t("group")} ${r.block}　/　${t("run")} ${String(r.slot).padStart(2, "0")}</small><h3>${t(order)}</h3></div>
@@ -378,6 +418,80 @@ const SlotResults = (() => {
     </div>`;
   }
 
+  function windowSection() {
+    if (
+      !windows ||
+      windows.traceSHA256 !== data.traceSHA256 ||
+      windows.durationsMS.join(",") !== SlotOrder.sizes.join(",")
+    )
+      return "";
+    const control = (name, id, keys, caption) => `<label><span>${t(name)}</span>
+      <select id="${id}">${keys.map((k) => `<option value="${k}">${caption(k)}</option>`).join("")}</select></label>`;
+    return `<section id="sampling" class="timingPanel" aria-labelledby="sw-title">
+        <div class="sectionTag">07　/　${t("post")}</div>
+        <h2 id="sw-title">${t("lookTitle")}</h2>
+        <p>${t("lookNote")}</p>
+        <div class="sw-choose">
+        ${control("order", "sw-order", data.policies, t)}
+        ${control("group", "sw-group", [1, 2, 3, 4], (x) => x)}
+        ${control("time", "sw-basis", clocks, t)}
+        <b id="sw-read" role="status"></b>
+        </div>
+        <div id="sw-bars"></div>
+        <div class="sw-actions">
+          <a id="sw-launch">${t("lookLive")} ↗</a>
+          <small>${t("lookClock")}</small>
+          <a href="#reserve">↑ ${t("back")}</a>
+        </div>
+      </section>`;
+  }
+  function mountWindows(root) {
+    const area = $("sampling");
+    if (!area) return () => {};
+    const panel = SlotOrder.windowPanel($("sw-bars"), windowMs, (ms) => {
+      windowMs = ms;
+      syncSelection();
+    });
+    function syncSelection() {
+      const u = new URL(location.href);
+      params(u);
+      u.hash = "sampling";
+      history.replaceState(history.state, "", u);
+      const details = $("sr-details").open;
+      root.innerHTML = content();
+      $("sr-details").open = details;
+      paint();
+    }
+    area.addEventListener("change", (e) => {
+      const { id, value } = e.target;
+      if (id === "sw-order" && data.policies.includes(value)) order = value;
+      else if (id === "sw-group" && [1, 2, 3, 4].includes(+value))
+        block = +value;
+      else if (id === "sw-basis" && clocks.includes(value)) basis = value;
+      else return;
+      syncSelection();
+    });
+    function paint() {
+      $("sw-order").value = order;
+      $("sw-group").value = String(block);
+      $("sw-basis").value = basis;
+      const r = pick(order, block);
+      const ix = windows.durationsMS.indexOf(windowMs);
+      const series = windows.runs[r.slot - 1];
+      if (series.slot !== r.slot || ix < 0) return;
+      panel.update(series[basis].map((channel) => channel[ix]));
+      $("sw-read").textContent =
+        t("run") +
+        " " +
+        String(r.slot).padStart(2, "0") +
+        "　·　" +
+        windowMs / 1000 +
+        " s";
+      $("sw-launch").href = $("sr-live").href;
+    }
+    paint();
+    return paint;
+  }
   function content() {
     return `<div class="sr-top"><div class="sectionTag">06　/　${t("tag")}　·　WASM　·　16 × 60 s</div>
       <h2 id="sr-title">${t("title")}</h2>
@@ -389,13 +503,14 @@ const SlotResults = (() => {
   }
   function section() {
     return data
-      ? `<section id="reserve" class="timingPanel" aria-labelledby="sr-title">${content()}</section>`
+      ? `<section id="reserve" class="timingPanel" aria-labelledby="sr-title">${content()}</section>${windowSection()}`
       : "";
   }
   function mount() {
     if (!data) return;
     const root = $("reserve");
     if (!root) return;
+    const paint = mountWindows(root);
     root.addEventListener("click", async (e) => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -444,6 +559,7 @@ const SlotResults = (() => {
       history.replaceState(history.state, "", url);
       root.innerHTML = content();
       $("sr-details").open = wasOpen;
+      paint();
       root.querySelector(next).focus({ preventScroll: true });
       const r = pick(order, block);
       $("sr-notice").textContent = [

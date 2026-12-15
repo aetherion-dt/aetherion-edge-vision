@@ -160,6 +160,8 @@ On one Mac, **reserved turns met all six criteria in all four groups**. The shar
 
 **Other feeds lost sampling opportunities.** With round robin, the same two-frame measure was 46.6–47.4% for fire and 46.7–47.3% for hard hats. With reserved turns, it fell to 0% on both. The feeds still updated 42–43 and 45 times per minute, respectively. Only the vehicle feed had a two-sample requirement. All other feeds had gap limits.
 
+**Zero windows with two observations does not mean the feed stopped.** In the four reserved runs, 69.6–69.8% of eligible one-second windows contained at least one fire-feed frame, 100% contained a vehicle-feed frame and 69.7–70.3% contained a hard-hat-feed frame. These shares use input frame timestamps. The available start time can differ across feeds. [Explore 0.25 to 2 seconds](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+
 The clips have no vehicle incident labels. The measurements cannot tell us how often a detector missed an event. Round robin remains the default.
 
 [![Four orders in four matched groups and the six checks for the selected run](docs/images/reserved-turns/matrix.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve)

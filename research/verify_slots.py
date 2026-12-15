@@ -19,6 +19,12 @@ PLAN = read(ROOT / "research/slot-plan.json")
 LIMITS = PLAN["thresholds"]
 TRACES = ROOT / "research/slot-runs.json"
 REPORT = ROOT / "outputs/slot-study.json"
+MEASURED = "5c0155c589857380f740fbe63cc1bb3f1d7ad79d"
+ARCHIVE = ROOT / "research/slot-v1"
+PANEL = {
+    "slot-order.css": "4a2e51999fdb295e6823c7c0c18c5c3b899846b8f2ce1668d4e431b9f4fab2fc",
+    "slot-order.js": "d0dbbbf35fbb71488f6bd1727c17f3e13aa73efc4f44458ac11ee98b44b4a517",
+}
 SOFTWARE = clock.SOFTWARE.difference({"research/measure-frame-clock.cjs", "public-files.json"}) | {
     "slot-order.css", "slot-order.js", "research/slot-plan.json",
     "research/opportunity-plan.json", "research/measure-slots.cjs",
@@ -45,6 +51,17 @@ def check_design():
             "Evaluation criteria changed")
 
 
+def local_source(data, name):
+    """The live panel changed after these runs. Use it only for new measurements."""
+    if data["revision"] == MEASURED and name in PANEL:
+        path = ARCHIVE / (name + ".txt")
+        require(path.resolve() == path and path.is_file() and
+                data["sourceSHA256"][name] == PANEL[name] == sha(path),
+                "Changed scheduling snapshot")
+        return path
+    return ROOT / name
+
+
 def check_sources(data, git_sources):
     require(type(data) is dict and set(data) == STUDY_KEYS, "Unexpected study fields")
     require(integer(data["schema"]) and data["schema"] == 1, "Wrong schema")
@@ -60,7 +77,7 @@ def check_sources(data, git_sources):
             blob = subprocess.check_output(["git", "cat-file", "blob", rev+":"+name], cwd=ROOT)
             digest = hashlib.sha256(blob).hexdigest()
         else:
-            path = ROOT / name
+            path = local_source(data, name)
             require(path.resolve() == path, "Input symlink")
             digest = sha(path)
         require(digest == data["sourceSHA256"][name], "Changed study source " + name)
