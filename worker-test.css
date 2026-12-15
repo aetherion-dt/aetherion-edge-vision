@@ -1,0 +1,209 @@
+#wkModes a[aria-current] {
+  cursor: default;
+}
+.wk-mode #screens .wk-off :is(.expand, .badgeLive, footer .model) {
+  display: none !important;
+}
+.wk-mode #screens .wk-off .wk-muted {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--surface);
+  color: var(--dim);
+  font-size: 14px;
+  padding: 12px;
+}
+/* The experiment accepts only the fixed public feeds. */
+.wk-mode
+  :is(
+    #scenesBar,
+    #settings,
+    #analysisOptions,
+    #policyLabel,
+    #notice,
+    #openReserve,
+    #returnTiming,
+    #policyHint,
+    #cadenceBar,
+    #screens .file
+  ) {
+  display: none !important;
+}
+.wk-mode #screens :is(.model, .src):disabled {
+  color: var(--ink);
+  opacity: 1;
+}
+#workerLab {
+  margin: 12px 0;
+  padding: clamp(14px, 1.45vw, 22px);
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+#workerLab .wk-head,
+#workerLab .wk-picker,
+#wkBoard > div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
+}
+#workerLab h2 {
+  font-size: clamp(18px, 1.65vw, 25px);
+  margin: 4px 0 0;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+#workerLab :is(p, small) {
+  font-size: 13px;
+  margin: 0;
+  color: var(--dim);
+}
+#workerLab :is(.wk-head small, .wk-head a) {
+  font-weight: 680;
+  font-size: 14px;
+  color: var(--accent);
+}
+#workerLab .wk-picker {
+  justify-content: flex-start;
+  gap: 10px;
+}
+#workerLab :is(label, select, button, #wkModes a) {
+  font-size: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+#workerLab label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#workerLab label span {
+  flex-shrink: 0;
+}
+#workerLab .wk-picker label:last-child {
+  margin-inline-start: auto;
+}
+#workerLab select {
+  width: auto;
+  min-height: 40px;
+}
+#wkModes {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--chip);
+  border-radius: 12px;
+  padding: 3px;
+}
+#wkModes a {
+  font-weight: 670;
+  color: var(--dim);
+  text-decoration: none;
+  background: var(--surface);
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-align: center;
+}
+#wkModes a[aria-current] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--chip);
+}
+#wkBoard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+#wkBoard > div {
+  --tick: var(--accent);
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: inset 0 3px 0 var(--tick);
+  padding: 14px;
+}
+#wkBoard > div[data-worker="2"] {
+  --tick: var(--violet);
+}
+#wkBoard > div > div {
+  font-size: 14px;
+  gap: 4px;
+}
+#wkBoard > div > div:first-child {
+  color: var(--tick);
+  font-size: 15px;
+}
+#wkBoard canvas {
+  display: block;
+  width: 100%;
+  height: 21px;
+  border-radius: 4px;
+  background: var(--chip);
+}
+#wkBoard strong {
+  font-size: clamp(21px, 1.75vw, 28px);
+  font-weight: 730;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+#wkHint {
+  color: var(--ink);
+}
+#workerLab :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 930px) {
+  #workerLab .wk-picker label:last-child {
+    margin-inline-start: 0;
+  }
+  #wkBoard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  #workerLab .wk-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  #wkModes a,
+  #workerLab select {
+    flex: 1;
+  }
+  #workerLab button {
+    width: 100%;
+    min-height: 40px;
+  }
+  #workerLab .wk-picker label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  #workerLab .wk-picker label:last-child {
+    margin: 0;
+  }
+  #wkBoard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #wkBoard > div {
+    padding: 12px;
+  }
+}

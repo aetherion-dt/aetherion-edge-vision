@@ -270,5 +270,7 @@
   "visual-live.js",
   "visual-prompts.json",
   "visual-worker.js",
-  "wall.html"
+  "wall.html",
+  "worker-test.css",
+  "worker-test.js"
 ]

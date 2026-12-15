@@ -169,23 +169,24 @@
   };
   preparing();
   window.addEventListener("visionlanguage", preparing);
-  const optional = (file) => fetch(file).then((r) => r.json()).catch(() => null);
+  const optional = (file) =>
+    fetch(file)
+      .then((r) => r.json())
+      .catch(() => null);
   const [meta, pilot, extra, industrial, roads, fires, distant, report, more] =
-    await Promise.all(
-      [
-        ...[
-          "media/dispatch.json",
-          "outputs/dispatch.json",
-          "media/scenes.json",
-          "media/industrial.json",
-          "media/roads.json",
-          "media/fire-distance.json",
-          "media/distance.json",
-        ].map(async (u) => (await fetch(u)).json()),
-        optional("gap-summary.json"),
-        optional("expanded-report.json"),
-      ],
-    ).finally(() => window.removeEventListener("visionlanguage", preparing));
+    await Promise.all([
+      ...[
+        "media/dispatch.json",
+        "outputs/dispatch.json",
+        "media/scenes.json",
+        "media/industrial.json",
+        "media/roads.json",
+        "media/fire-distance.json",
+        "media/distance.json",
+      ].map(async (u) => (await fetch(u)).json()),
+      optional("gap-summary.json"),
+      optional("expanded-report.json"),
+    ]).finally(() => window.removeEventListener("visionlanguage", preparing));
   let head = null,
     expanded = null;
   function comparison() {
@@ -429,11 +430,9 @@
       smoke: "Smoke · YOLOv8n",
       multi: "YOLO26n · Pose",
     };
-  let worker = null,
-    job = null,
-    scheduler = Cadence.scheduler(),
-    retryTimer = null,
-    timeout = null,
+  // Each lane owns its canvas, in-flight job, scheduler and Worker. The
+  // default monitor uses one. A second is opt-in for fixed public clips only.
+  let lanes = [],
     mode = "ready",
     detail = "",
     devices = [],
@@ -507,7 +506,13 @@
   const timingLayout = Object.hasOwn(timingInputs, query.get("layout"))
     ? query.get("layout")
     : "four";
-  const canReserve = timingLab && timingLayout === "four";
+  const workerTest =
+    timingLab && query.get("study") === "workers"
+      ? await (
+          await import("./worker-test.js")
+        ).install(query, timingInputs.four)
+      : null;
+  const canReserve = !workerTest && timingLab && timingLayout === "four";
   if (canReserve) {
     const option = new Option(t("reserveOrder"), "reserve");
     option.dataset.t = "reserveOrder";
@@ -527,8 +532,9 @@
   const reserved = () => canReserve && $("policy").value === "reserve";
   const orderName = () =>
     reserved() && slotSet() ? "reserve" : Cadence.policy($("policy").value);
-  $("policy").value =
-    canReserve && query.get("policy") === "reserve"
+  $("policy").value = workerTest
+    ? "round"
+    : canReserve && query.get("policy") === "reserve"
       ? "reserve"
       : Cadence.policy(query.get("policy"));
   const slotPanel = canReserve
@@ -541,10 +547,16 @@
   let turns = SlotOrder.scheduler();
   if (timingLab) {
     $("normal").checked = $("metadata").checked = true;
-    $("gpu").checked = query.get("provider") === "WebGPU";
+    $("gpu").checked = !workerTest && query.get("provider") === "WebGPU";
   }
   $("policy").onchange = () => {
-    scheduler = Cadence.scheduler();
+    if (workerTest) {
+      $("policy").value = "round";
+      return;
+    }
+    lanes.forEach((lane) => {
+      lane.scheduler = Cadence.scheduler();
+    });
     if (reserved()) slotPanel.enable();
     inputs.forEach(reset);
     const url = new URL(location.href);
@@ -747,6 +759,7 @@
     paintMotion(c);
   }
   async function attach(c, key, file) {
+    if (workerTest && key !== workerTest.order[c.i]) return;
     if (synthetic && key !== "off" && (key !== "signal" || c.i !== 0)) return;
     if (ai) signal("boundary", { channel: c.i + 1, reason: "input" });
     disconnect(c);
@@ -843,7 +856,12 @@
       }
   };
   let gapRevision = 0;
-  $("reloadGap").onclick = () => $("gap").click();
+  $("reloadGap").onclick = () => {
+    if (!workerTest) return $("gap").click();
+    // The study keeps this setting locked, including during a file retry.
+    $("gap").checked = true;
+    $("gap").onchange();
+  };
   $("gap").onchange = async () => {
     const request = ++gapRevision;
     $("gapOutage").hidden = true;
@@ -925,7 +943,8 @@
       compareTiming.searchParams.set("order", $("policy").value);
     }
     $("returnTiming").href = compareTiming.href;
-    $("returnTiming").hidden = !timingLab;
+    $("returnTiming").hidden = !timingLab || !!workerTest;
+    if (workerTest) $("compareTiming").href = workerTest.results();
   }
   function syncOptions() {
     syncTimingLink();
@@ -947,7 +966,11 @@
   $("toEvents").onclick = () => jump($("eventDesk"));
   $("toVideo").onclick = () => {
     $("screens")
-      .querySelector("article:not([hidden]) .src")
+      .querySelector(
+        workerTest
+          ? "article:not([hidden]):not(.wk-off) .expand"
+          : "article:not([hidden]) .src",
+      )
       ?.focus({ preventScroll: true });
     $("screens").scrollIntoView({ block: "start" });
   };
@@ -968,11 +991,13 @@
                 : safety.includes(requested)
                   ? safety
                   : initial;
-  const order = synthetic
-    ? ["off", "off", "off", "off"]
-    : pool.includes(requested)
-      ? [requested, ...pool.filter((k) => k !== requested)]
-      : pool;
+  const order = workerTest
+    ? workerTest.order
+    : synthetic
+      ? ["off", "off", "off", "off"]
+      : pool.includes(requested)
+        ? [requested, ...pool.filter((k) => k !== requested)]
+        : pool;
   order.forEach((key, i) => {
     const el = document.createElement("article");
     el.className = "card2";
@@ -1031,7 +1056,10 @@
       }
     };
     const pick = () => q("input").click();
-    q(".file").onclick = pick;
+    if (workerTest) {
+      c.source.disabled = c.model.disabled = true;
+      q(".file").hidden = q("input").disabled = true;
+    } else q(".file").onclick = pick;
     q("input").onchange = (e) => {
       const f = e.target.files[0];
       if (f) attach(c, "file", f);
@@ -1381,16 +1409,22 @@
       $(k).value = cutoff(k);
       inputs.forEach(reset);
     };
-  const frame = document.createElement("canvas");
-  frame.width = 960;
-  frame.height = 540;
-  const ctx = frame.getContext("2d"),
-    snapshot = document.createElement("canvas");
+  const snapshot = document.createElement("canvas");
   snapshot.width = 480;
   snapshot.height = 270;
   function processFrame(task, boxes, ms, completed, provider) {
-    const { c, rev, segment, key, sec, captured, pressure, loop, policy } =
-      task;
+    const {
+      c,
+      rev,
+      segment,
+      key,
+      sec,
+      captured,
+      pressure,
+      loop,
+      policy,
+      frame,
+    } = task;
     const received = performance.now();
     if (
       !FrameClock.current(task) ||
@@ -1565,6 +1599,10 @@
     c.timing.add(row);
     if (slotPanel?.active && slotSet() && publicVideo(c))
       slotPanel.record(row, segment);
+    if (workerTest && publicVideo(c)) {
+      row.worker = task.worker;
+      workerTest.record(row, segment, task.frameUS);
+    }
     signal("sample", row);
     if (cameraCheck) {
       cameraCheck.result(row);
@@ -1614,9 +1652,13 @@
       review();
     }
   }
-  const loaded = new Set();
   function next() {
-    if (!ai || job) return;
+    if (!ai) return;
+    for (const lane of lanes) offer(lane);
+  }
+  function offer(lane) {
+    if (!ai || !lane.worker || lane.job) return;
+    const { frame, ctx } = lane;
     // Keep only the latest available input. No frame queue during model loads.
     const now = performance.now(),
       policy = orderName();
@@ -1632,6 +1674,7 @@
         rate: v.playbackRate || 1,
         frames,
         ready:
+          (!workerTest || workerTest.assigned(c.i) === lane.number) &&
           !c.error &&
           c.key !== "off" &&
           !cameraUnavailable(c) &&
@@ -1649,25 +1692,30 @@
     const selected =
       policy === "reserve"
         ? turns.pick(slots)
-        : scheduler.pick(slots, policy, now);
+        : lane.scheduler.pick(slots, policy, now);
     if (!selected) {
-      if (!retryTimer)
-        retryTimer = requestAnimationFrame(() => {
-          retryTimer = null;
-          next();
+      if (!lane.retry)
+        lane.retry = requestAnimationFrame(() => {
+          lane.retry = null;
+          offer(lane);
         });
       return;
     }
     const c = inputs[selected.i],
       v = c.v,
       key = c.model.value;
-    const loading = !loaded.has(key);
-    timeout = setTimeout(() => fail(t("timeout")), loading ? 120000 : 45000);
+    const loading = !lane.loaded.has(key);
+    lane.timeout = setTimeout(
+      () => {
+        if (lane.worker) fail(t("timeout"));
+      },
+      loading ? 120000 : 45000,
+    );
     if (loading) {
       mode = "loading";
       detail = models[key];
-      job = { c, key };
-      worker.postMessage({ key, gpu: $("gpu").checked });
+      lane.job = { c, key };
+      lane.worker.postMessage({ key, gpu: $("gpu").checked });
       return;
     }
     mode = "live";
@@ -1675,8 +1723,8 @@
     if (v.currentTime < c.sample) {
       boundary(c);
       if (c.reader) {
-        clearTimeout(timeout);
-        next();
+        clearTimeout(lane.timeout);
+        offer(lane);
         return;
       }
     }
@@ -1684,7 +1732,9 @@
     c.last = captured;
     c.sample = v.currentTime;
     c.frameCount = slots[c.i].frames;
-    const task = (job = {
+    const task = (lane.job = {
+      frame,
+      worker: lane.number,
       c,
       key,
       rev: c.rev,
@@ -1710,7 +1760,7 @@
       task.frameUS = FrameClock.capture(
         direct || v,
         (input) => ctx.drawImage(input, (960 - w) / 2, (540 - h) / 2, w, h),
-        task.stamp !== null,
+        task.stamp !== null || !!workerTest,
       );
     } catch (error) {
       fail(error.message);
@@ -1720,11 +1770,11 @@
     }
     createImageBitmap(frame)
       .then((bitmap) => {
-        if (job !== task) {
+        if (lane.job !== task) {
           bitmap.close();
           return;
         }
-        worker.postMessage(
+        lane.worker.postMessage(
           {
             key,
             step: $("adaptive").checked && !task.pressure ? c.step++ : null,
@@ -1734,28 +1784,29 @@
         );
       })
       .catch((e) => {
-        if (job === task) fail(e.message);
+        if (lane.job === task) fail(e.message);
       });
   }
   function halt() {
-    clearTimeout(timeout);
-    cancelAnimationFrame(retryTimer);
-    retryTimer = null;
-    scheduler = Cadence.scheduler();
-    visual.stop();
     ai = false;
-    job = null;
-    worker?.terminate();
-    worker = null;
-    loaded.clear();
-    $("gpu").disabled = false;
+    for (const lane of lanes) {
+      clearTimeout(lane.timeout);
+      cancelAnimationFrame(lane.retry);
+      lane.job = null;
+      lane.worker.terminate();
+      lane.worker = null;
+      lane.ctx.clearRect(0, 0, 960, 540);
+    }
+    lanes = [];
+    workerTest?.clear();
+    visual.stop();
+    $("gpu").disabled = !!workerTest;
     $("start").disabled = false;
     inputs.forEach((c) => {
       stopCameraReader(c);
       c.v.pause();
       reset(c);
     });
-    ctx.clearRect(0, 0, 960, 540);
     snapshot.getContext("2d").clearRect(0, 0, 480, 270);
   }
   function fail(s) {
@@ -1772,6 +1823,45 @@
     review();
     status();
   }
+  function createLane(number) {
+    const frame = document.createElement("canvas");
+    frame.width = 960;
+    frame.height = 540;
+    const lane = {
+      frame,
+      number,
+      ctx: frame.getContext("2d"),
+      loaded: new Set(),
+      job: null,
+      timeout: null,
+      retry: null,
+      scheduler: Cadence.scheduler(),
+      worker: new Worker("dispatch-worker.js"),
+    };
+    lane.worker.onerror = (e) => {
+      if (e.currentTarget === lane.worker) fail(e.message);
+    };
+    lane.worker.onmessage = ({ currentTarget, data }) => {
+      if (currentTarget !== lane.worker || !lane.job) return;
+      clearTimeout(lane.timeout);
+      if (data.error) {
+        fail(data.error);
+        return;
+      }
+      if (data.ready) lane.loaded.add(lane.job.key);
+      else
+        processFrame(
+          lane.job,
+          data.boxes,
+          data.ms,
+          data.completed,
+          data.provider,
+        );
+      lane.job = null;
+      offer(lane);
+    };
+    return lane;
+  }
   $("start").onclick = () => {
     if (ai) return;
     if (synthetic && !inputs[0].v.srcObject?.active) return;
@@ -1784,24 +1874,13 @@
     detail = "";
     $("gpu").disabled = true;
     $("start").disabled = true;
-    worker = new Worker("dispatch-worker.js");
-    worker.onerror = (e) => {
-      if (e.currentTarget === worker) fail(e.message);
-    };
-    worker.onmessage = ({ currentTarget, data }) => {
-      if (currentTarget !== worker || !job) return;
-      clearTimeout(timeout);
-      if (data.error) {
-        fail(data.error);
-        return;
-      }
-      if (data.ready) loaded.add(job.key);
-      else {
-        processFrame(job, data.boxes, data.ms, data.completed, data.provider);
-      }
-      job = null;
-      next();
-    };
+    try {
+      for (let i = 1; i <= (workerTest?.count || 1); i++)
+        lanes.push(createLane(i));
+    } catch (error) {
+      fail(error.message);
+      return;
+    }
     inputs.forEach((c) => {
       if (c.key !== "off" && (c.v.src || c.v.srcObject)) {
         const r = c.rev;
@@ -1842,6 +1921,7 @@
   });
   function status() {
     cameraCheck?.refresh(inputs[0], ai, mode);
+    workerTest?.paint(ai);
     const state = t(mode) + (detail ? " " + detail : "");
     if ($("state").textContent !== state) $("state").textContent = state;
     let count = 0;
@@ -1885,6 +1965,7 @@
     if (selected) $("focus").disabled = inputs[selected.i].rev !== selected.rev;
   }
   function language() {
+    workerTest?.language();
     const all = decisions.map(([k, v]) => [k, t(v)]);
     options($("verdictFilter"), all, $("verdictFilter").value);
     $("verdictFilter").ariaLabel = t("verdict");
@@ -1993,7 +2074,9 @@
   }
   if (!synthetic && (timingLab || query.get("compare") === "tcn"))
     $("gap").click();
-  if (!synthetic && query.get("compare") === "live") $("visual").click();
+  if (!synthetic && !workerTest && query.get("compare") === "live")
+    $("visual").click();
+  if (workerTest) workerTest.lock();
   syncOptions();
   showSettings(!timingLab && !!advanced.querySelector("input:checked"));
   language();
@@ -2016,7 +2099,7 @@
       sync: status,
     });
     await cameraCheck.begin();
-  } else if (!slotPanel?.active) {
+  } else if (!workerTest && !slotPanel?.active) {
     cameras();
     navigator.mediaDevices?.addEventListener("devicechange", cameras);
   }

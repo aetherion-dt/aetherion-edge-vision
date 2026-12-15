@@ -22,6 +22,7 @@ REPORT = ROOT / "outputs/slot-study.json"
 MEASURED = "5c0155c589857380f740fbe63cc1bb3f1d7ad79d"
 ARCHIVE = ROOT / "research/slot-v1"
 PANEL = {
+    "dispatch.js": "892f4ebb5c4f5d02af40f5b9c1a6efd7b79e04b6caf02267dfef213dab623309",
     "slot-order.css": "4a2e51999fdb295e6823c7c0c18c5c3b899846b8f2ce1668d4e431b9f4fab2fc",
     "slot-order.js": "d0dbbbf35fbb71488f6bd1727c17f3e13aa73efc4f44458ac11ee98b44b4a517",
 }

@@ -351,6 +351,7 @@ research/check-trials.cjs
 research/check-video-inputs.cjs
 research/check-visual.cjs
 research/check-window-counts.cjs
+research/check-workers.cjs
 research/check_edge_pages.py
 research/clock-v1/dispatch.html.txt
 research/clock-v1/dispatch.js.txt
@@ -411,6 +412,7 @@ research/locked.py
 research/measure-frame-clock.cjs
 research/measure-slots.cjs
 research/measure-viewport.cjs
+research/measure-workers.cjs
 research/media_audit.py
 research/model_duel.py
 research/models.py
@@ -466,6 +468,7 @@ research/site-scale-plan.json
 research/site_scale.py
 research/slot-plan.json
 research/slot-runs.json
+research/slot-v1/dispatch.js.txt
 research/slot-v1/slot-order.css.txt
 research/slot-v1/slot-order.js.txt
 research/slot_windows.py
