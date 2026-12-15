@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Channel timing in a browser · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Compare the timing of three channel schedules on public clips in Chrome with WASM and WebGPU. Inspect motion score updates and longer gaps across four feeds."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/timing.html"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="timing.css" />
+  </head>
+  <body>
+    <main id="timing" translate="no">
+      <noscript>
+        <h1>Channel timing in a browser</h1>
+        <p>
+          We ran 62 trials of three ways of scheduling browser inference on a
+          single Mac using prerecorded clips. A gap over 550 ms in the video
+          resets the pose sequence. In two short four-channel WASM runs, a
+          motion score appeared on 0% of eligible pose updates with round robin
+          and on 87.1% and 89.6% with adaptive scheduling.
+        </p>
+        <p>
+          The adaptive schedule reduced the opportunities to observe the vehicle
+          feed. WebGPU met the timing targets in both 30-minute runs. WASM met
+          them once. These measurements describe access to recent motion scores.
+          See the <a href="fall-study.html">fall study</a>
+          for detection results.
+        </p>
+        <p>
+          <a href="outputs/cadence.json">Download the 62 main runs</a> ·
+          <a href="outputs/crossover.json">Download the eight channel swaps</a>
+        </p>
+        <nav aria-label="Methods and data sources">
+          <a
+            lang="en"
+            hreflang="en"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/channel-cadence.md"
+            >Methods and results</a
+          >
+          ·
+          <a
+            lang="ko"
+            hreflang="ko"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/channel-cadence.ko.md"
+            >실험 방법과 결과</a
+          >
+          ·
+          <a
+            lang="ja"
+            hreflang="ja"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/channel-cadence.ja.md"
+            >実験方法と結果</a
+          >
+        </nav>
+      </noscript>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="timing-labels.js"></script>
+    <script src="timing.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1392 @@
+/* Recorded timing lab. Color is paired with text, height or a line pattern. */
+#timing {
+  --sheet: #0c1522;
+  --inset: #0b1421;
+  --rail: #273752;
+  --neutral: #8fa2be;
+  --sky: #86c8ff;
+  --label: #bacbdd;
+  --faint: rgba(130, 157, 192, 0.23);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  position: relative;
+  margin: 25px auto 0;
+  max-width: 1340px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-break: strict;
+}
+html.day #timing {
+  --sheet: #fff;
+  --inset: #f0f5fb;
+  --rail: #d8e4f1;
+  --neutral: #59708a;
+  --sky: #115fa3;
+  --label: #354e6a;
+  --faint: rgba(39, 67, 99, 0.22);
+}
+#timing [hidden] {
+  display: none !important;
+}
+#timing * {
+  min-width: 0;
+}
+#timing :is(h1, h2, h3, b, strong) {
+  color: var(--ink);
+}
+#timing :is(p, small, label, summary) {
+  color: var(--dim);
+}
+#timing :is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+#timing a {
+  color: var(--accent);
+  font-weight: 650;
+}
+#timing a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#timing :is(p, h1, h2, h3) {
+  text-wrap: pretty;
+}
+#timing:lang(ko) :is(p, h1, h2, h3) {
+  word-break: keep-all;
+}
+#timing h1 {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 720;
+  letter-spacing: -0.043em;
+  margin-top: 9px;
+  line-height: 1.2;
+}
+#timing h2 {
+  font-size: clamp(19px, 1.75vw, 25px);
+  letter-spacing: -0.035em;
+  line-height: 1.36;
+}
+#timing h3 {
+  font-size: clamp(17px, 1.54vw, 22px);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+#timing p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 8px;
+  max-width: 93ch;
+}
+#timing :is(.key, .notes, small) {
+  font-size: 12.5px;
+}
+#timing :is(button, select) {
+  min-height: 38px;
+  height: auto;
+  line-height: 1.35;
+}
+#timing button {
+  white-space: normal;
+}
+#timing #pending {
+  margin-top: 80px;
+  min-height: 440px;
+}
+#pending button {
+  margin: 15px 12px 0 0;
+}
+#timing
+  :where(
+    .timingHero,
+    .recordStamp,
+    .quickLinks,
+    #settingsBar,
+    .whatControls,
+    .headingRow,
+    .key,
+    .nameRow,
+    .runTiming,
+    .mainStat,
+    .trendSelect,
+    .references,
+    #readMinute,
+    .otherGaps
+  ) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+#timing .timingHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 18px;
+  align-items: baseline;
+  margin: 0 0 20px;
+}
+#timing .timingHero h1 {
+  grid-area: 2/1/3/-1;
+  margin-top: 4px;
+}
+#timing .timingHero p {
+  grid-row: 3;
+  grid-column: 1/-1;
+  margin-top: 1px;
+  max-width: none;
+  color: var(--label);
+  font-size: 15px;
+}
+.recordStamp {
+  font-size: 13px;
+  color: var(--dim);
+}
+#timing .recordStamp b {
+  font-weight: 650;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.recordStamp b:before {
+  content: "";
+  height: 10px;
+  width: 12px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  box-shadow:
+    0 3px 0 -2px var(--inset),
+    0 4px 0 -2px currentColor;
+}
+#timing .quickLinks {
+  justify-content: flex-end;
+  font-size: 13px;
+  align-self: center;
+  grid-area: 1/2;
+}
+#timing .quickLinks a {
+  color: var(--label);
+  font-weight: 550;
+}
+#timing .quickLinks a:hover {
+  color: var(--accent);
+}
+#timing #copyRun {
+  padding: 6px 10px;
+  font-size: 12px;
+  min-height: 32px;
+}
+#copyText {
+  max-width: 162px;
+}
+.timingPanel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: 0 5px 14px rgb(0 0 0/0.035);
+}
+#timing #settingsBar {
+  padding: 12px 16px;
+  gap: 14px 25px;
+  align-items: end;
+  border-radius: 14px;
+}
+.choice,
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 7px 10px;
+}
+#timing .pick > span,
+.choice > span {
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 600;
+}
+.choice > div {
+  background: var(--inset);
+  display: flex;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 10px;
+}
+#timing .choice button {
+  min-height: 32px;
+  background: transparent;
+  color: var(--label);
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+}
+#timing .choice button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--chip);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+html.day #timing .choice button[aria-pressed="true"] {
+  color: white !important;
+  background: #006a59 !important;
+  border-color: #006a59 !important;
+}
+html.day #timing .choice button[aria-pressed="false"]:not(:hover) {
+  background: none !important;
+  border-color: transparent !important;
+}
+#timing select {
+  font-size: 14px;
+  padding: 7px 24px 7px 11px;
+  width: auto;
+  background-color: var(--inset);
+  border-color: var(--line);
+}
+#timing :is(.choice button:hover, select:hover) {
+  border-color: var(--accent);
+}
+#timing #signal,
+#timing caption {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.feedRow {
+  display: flex;
+  gap: 14px 28px;
+  margin: 16px 2px 0;
+  flex-wrap: wrap;
+}
+#timing .srcChip {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--label);
+  font-weight: 570;
+}
+#timing .srcChip:hover {
+  color: var(--accent);
+}
+.srcChip img {
+  width: 66px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  flex: none;
+}
+#timing .srcChip small {
+  font: 550 11px var(--mono);
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 2px;
+}
+#timing .srcChip span span {
+  color: var(--dim);
+}
+#timing .signalNotice {
+  margin-top: 16px;
+  background: var(--inset);
+  border-left: 3px solid var(--gold);
+  padding: 10px 15px;
+  max-width: none;
+}
+#timing .headingRow {
+  justify-content: space-between;
+  margin: 26px 0 12px;
+  gap: 10px;
+}
+#timing .topic {
+  display: inline-block;
+  color: var(--accent);
+  font: 630 13px var(--mono);
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  margin-right: 13px;
+}
+#timing .key {
+  gap: 8px 14px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+#timing .key b {
+  font-weight: 600;
+  color: var(--label);
+}
+.key span {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+}
+.key i {
+  height: 15px;
+  width: 3px;
+  display: inline-block;
+  border-radius: 2px;
+}
+.stroke-fresh {
+  background: var(--accent);
+}
+.key .stroke-reuse {
+  height: 11px;
+  background: var(--violet);
+}
+.key .stroke-missing {
+  height: 6px;
+  background: var(--neutral);
+}
+.key .stroke-loop {
+  border-left: 2px dashed var(--gold);
+  width: 2px;
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.policyCard {
+  padding: 20px 20px 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nameRow {
+  justify-content: space-between;
+}
+.caseId {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+#timing .policyCard > p {
+  margin-top: 6px;
+  font-size: 13px;
+  min-height: 3em;
+  line-height: 1.5;
+}
+#timing .mainStat {
+  gap: 2px 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 14px;
+}
+#timing .mainStat strong {
+  font-size: clamp(33px, 3.2vw, 49px);
+  color: var(--accent);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+#timing .mainStat span {
+  text-align: right;
+  font-weight: 620;
+  line-height: 1.3;
+  font-size: 15px;
+}
+#timing .mainStat small {
+  font-weight: 480;
+  font-size: 12px;
+}
+.strip {
+  background: var(--inset);
+  border-radius: 10px;
+  padding: 10px 12px 7px;
+  margin-top: auto;
+}
+.strip svg {
+  width: 100%;
+  display: block;
+  height: 59px;
+  overflow: visible;
+  fill: none;
+}
+.strip path,
+.trendPlot path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.8px;
+}
+.strip .ink-new {
+  stroke: var(--accent);
+}
+.strip .ink-reuse {
+  stroke: var(--violet);
+}
+.strip .ink-missing {
+  stroke: var(--neutral);
+}
+.strip .ink-loop {
+  stroke: var(--gold);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.5px;
+}
+.strip .cross,
+.trendPlot .guidePath {
+  stroke: var(--faint);
+  stroke-width: 1px;
+}
+.strip div,
+.plotAxis {
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--mono);
+}
+.readings {
+  margin: 12px 0 10px;
+}
+.readings > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0 7px;
+}
+.readings > div + div {
+  border-top: 1px solid var(--line);
+}
+.readings dt {
+  color: var(--dim);
+  font-size: 13px;
+}
+.readings dd {
+  font-size: 15px;
+  font-weight: 640;
+  margin: 0;
+}
+#timing .runTiming {
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--label);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 13px 0 14px;
+  border-top: 1px solid var(--line);
+}
+#timing .runTiming:hover,
+.runTiming span {
+  color: var(--accent);
+}
+.runTiming span {
+  font-size: 18px;
+  line-height: 1;
+}
+#timing .notes {
+  max-width: 120ch;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+#timing .comparison + .notes {
+  margin-top: 14px;
+}
+#timing details {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+#timing summary {
+  font-size: 14px;
+  font-weight: 640;
+  padding: 12px 0;
+  color: var(--label);
+}
+#timing summary:hover {
+  color: var(--accent);
+}
+.scrollTable {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 5px 0 14px;
+}
+#timing :is(th, td) {
+  text-align: right;
+  padding: 9px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#timing th:first-child {
+  text-align: left;
+}
+#timing thead {
+  background: var(--inset);
+}
+#timing #saveTab {
+  margin: 14px 0 8px;
+}
+#timing section {
+  scroll-margin-top: 12px;
+  padding: clamp(18px, 2vw, 32px);
+  margin-top: 18px;
+}
+#timing section > p {
+  max-width: 104ch;
+}
+.sectionTag {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+#timing .whatControls {
+  margin: 18px 0 14px;
+  gap: 10px 20px;
+}
+#windowRun {
+  font-size: 13px;
+  color: var(--label);
+  font-weight: 650;
+  padding: 10px 0;
+}
+.interval {
+  display: grid;
+  grid-template-columns: minmax(185px, 21%) 1fr;
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+#timing .interval .srcChip img {
+  height: 55px;
+  width: 90px;
+}
+.sampleLine {
+  display: grid;
+  grid-template-columns: 115px minmax(50px, 1fr) 57px 112px;
+  align-items: center;
+  gap: 14px;
+  min-height: 26px;
+  font-size: 13px;
+  color: var(--label);
+}
+.sampleLine b,
+.sampleLine small {
+  text-align: right;
+}
+.gauge {
+  border-radius: 4px;
+  background: var(--rail);
+  height: 9px;
+  overflow: hidden;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--sky);
+}
+.pose .gauge i {
+  background: var(--violet);
+}
+.deadline .gauge i {
+  background: var(--accent);
+}
+#coverageRows {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+#longRuns,
+.overall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+#longRuns button {
+  text-align: left;
+  line-height: 1.5;
+  background: var(--inset);
+  border-radius: 11px;
+  display: grid;
+  gap: 4px;
+}
+#longRuns button[aria-pressed="true"] {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+#longRuns button b {
+  font-size: 14px;
+  line-height: 1.3;
+}
+#longRuns button span {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--gold);
+}
+#longRuns .success {
+  color: var(--accent);
+}
+html.day #longRuns button:hover :is(b, span) {
+  color: white;
+}
+#timing .overall {
+  gap: 16px;
+}
+.goal {
+  display: grid;
+  gap: 3px;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  font-size: 13px;
+  color: var(--dim);
+}
+.goal strong {
+  font-size: clamp(21px, 2.1vw, 32px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+#timing .goal small {
+  color: var(--gold);
+  font-weight: 600;
+}
+#timing .goal[data-level="pass"] small {
+  color: var(--accent);
+}
+#timing .otherGaps {
+  font-size: 13px;
+  color: var(--dim);
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+#timing .trendSelect {
+  margin: 19px 0 10px;
+}
+#targetLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--label);
+}
+#targetLabel:before {
+  content: "";
+  width: 25px;
+  border-top: 2px dashed var(--gold);
+}
+#timing #minuteOutput {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 630;
+}
+.trendPlot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 6px 0 10px;
+}
+#chartScale {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  justify-content: space-between;
+  height: 180px;
+  padding: 9px 0;
+  color: var(--dim);
+  font: 11px var(--mono);
+}
+#chart {
+  cursor: crosshair;
+  position: relative;
+}
+#chartLine {
+  height: 180px;
+  width: 100%;
+  display: block;
+  fill: none;
+}
+.trendLine {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#chartLine .trendLine {
+  stroke-width: 2.4px;
+}
+#chartLine .goalLine {
+  stroke: var(--gold);
+  stroke-dasharray: 5 6;
+}
+#selectedTime {
+  stroke: var(--violet);
+}
+#pin {
+  height: 12px;
+  width: 12px;
+  background: var(--surface);
+  border: 3px solid var(--violet);
+  border-radius: 100%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.seek {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--label);
+  padding: 5px 0;
+}
+.seek span {
+  flex: none;
+}
+.seek input {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 27px;
+  cursor: pointer;
+}
+#timing #readMinute {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--inset);
+  font-size: 13px;
+  color: var(--label);
+}
+#readMinute span b {
+  padding-left: 5px;
+}
+#timing #longData > p {
+  font-size: 13px;
+}
+#timing .totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 34px;
+}
+.totals > div {
+  border: 0 !important;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+.totals dd {
+  font-size: 18px;
+}
+#timing .rig {
+  font: 12px/1.7 var(--mono);
+  margin: 14px 0 20px;
+}
+.references {
+  font-size: 13px;
+}
+#timing .timingFooter {
+  margin: 20px 0 0;
+}
+@media (max-width: 1320px) {
+  #timing #settingsBar {
+    gap: 12px 16px;
+  }
+  #timing .policyCard > p {
+    min-height: 3.15em;
+  }
+  .choice,
+  .pick {
+    flex-direction: column;
+    align-items: start;
+  }
+  #timing .policyCard {
+    padding-inline: 15px;
+  }
+  .comparison {
+    gap: 12px;
+  }
+  #timing .mainStat strong {
+    font-size: 33px;
+  }
+  #timing .mainStat small {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 1170px) {
+  #timing .quickLinks {
+    grid-area: 4/1/5/-1;
+    justify-content: start;
+    margin-top: 5px;
+  }
+  #timing .timingHero {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .recordStamp {
+    align-self: start;
+  }
+  #timing .quickLinks {
+    align-self: start;
+  }
+}
+@media (max-width: 980px) and (min-width: 821px),
+  (min-width: 1101px) and (max-width: 1200px) {
+  #timing .mainStat {
+    flex-direction: column;
+    align-items: start;
+  }
+  #timing .mainStat span {
+    text-align: left;
+  }
+  #timing .mainStat br {
+    display: none;
+  }
+  #timing .mainStat small {
+    padding-inline-start: 6px;
+  }
+  .policyCard .nameRow {
+    gap: 6px;
+  }
+  .caseId {
+    font-size: 10px;
+  }
+  .sampleLine {
+    grid-template-columns: 100px minmax(0, 1fr) 56px 112px;
+  }
+}
+@media (max-width: 820px) {
+  #timing {
+    margin-top: 18px;
+  }
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+  #timing .policyCard > p {
+    min-height: 0;
+  }
+  #timing .mainStat span {
+    font-size: 14px;
+  }
+  #timing .mainStat strong {
+    font-size: 37px;
+  }
+  .feedRow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .interval {
+    grid-template-columns: 1fr;
+  }
+  #timing .interval .srcChip img {
+    height: 39px;
+    width: 68px;
+  }
+  #longRuns,
+  .overall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #timing .trendSelect {
+    align-items: end;
+  }
+  .choice,
+  .pick {
+    gap: 5px;
+  }
+  #timing .topic {
+    display: block;
+    margin-bottom: 7px;
+  }
+  #timing .headingRow {
+    margin-top: 22px;
+  }
+  #timing .key {
+    font-size: 12px;
+  }
+  #timing .whatControls {
+    align-items: start;
+  }
+  #timing .key b {
+    width: 100%;
+  }
+  #timing section > p,
+  #timing .timingHero p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 610px) {
+  #timing #settingsBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr);
+    gap: 11px 12px;
+    padding: 13px;
+  }
+  #settingsBar .choice:first-child {
+    grid-area: 1/1/2/2;
+  }
+  #settingsBar .pick:has(#pick-repeat) {
+    grid-area: 1/2/2/3;
+  }
+  #settingsBar .pick:has(#pick-layout) {
+    grid-column: 1/-1;
+  }
+  #settingsBar #whichFeed {
+    grid-column: 1/-1;
+  }
+  #timing .pick,
+  #timing .choice,
+  #timing .pick select,
+  .choice > div {
+    width: 100%;
+  }
+  #timing .pick select {
+    padding-right: 5px;
+    font-size: 13px;
+  }
+  #timing .choice > div button {
+    font-size: 12.5px;
+    flex: 1;
+    padding-inline: 5px;
+  }
+  #timing .timingHero {
+    margin-bottom: 14px;
+  }
+  #timing .recordStamp,
+  #timing .quickLinks {
+    font-size: 12px;
+    gap: 6px 12px;
+  }
+  #timing .quickLinks a {
+    padding-block: 6px;
+  }
+  #timing .srcChip {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .srcChip img {
+    width: 49px;
+    height: 34px;
+  }
+  .sampleLine {
+    grid-template-columns: 92px minmax(0, 1fr) 48px;
+    gap: 4px 10px;
+    font-size: 12px;
+  }
+  .sampleLine small {
+    grid-column: 2/4;
+    margin-bottom: 6px;
+    font-size: 11px !important;
+  }
+  #timing .whatControls .choice button {
+    padding-inline: 1px;
+    font-size: 12px;
+  }
+  #windowRun {
+    font-size: 12px;
+  }
+  #longRuns {
+    gap: 8px;
+  }
+  #longRuns button {
+    padding: 10px;
+  }
+  #longRuns button b,
+  #longRuns button span {
+    font-size: 12px;
+  }
+  #timing .goal small {
+    font-size: 11px;
+  }
+  #timing .nameRow {
+    gap: 6px;
+  }
+  #timing section {
+    padding: 15px;
+  }
+  #timing .trendSelect {
+    gap: 9px;
+  }
+  #timing #minuteOutput,
+  #targetLabel {
+    font-size: 12px;
+  }
+  .plotAxis {
+    font-size: 10px;
+  }
+  .readings > div {
+    padding: 4px 0;
+  }
+  #timing .mainStat {
+    margin: 9px 0 11px;
+  }
+  #chartScale {
+    font-size: 10px;
+  }
+  #timing .otherGaps {
+    gap: 8px;
+  }
+  .otherGaps b {
+    width: 100%;
+  }
+  .otherGaps span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 369px) {
+  #timing .choice > div button {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+  #timing #settingsBar {
+    gap: 9px;
+    padding: 10px;
+  }
+  #timing #settingsBar .pick select {
+    font-size: 12px;
+    padding-left: 6px;
+  }
+  #timing .whatControls .choice button {
+    font-size: 10.5px;
+  }
+  #timing .srcChip img {
+    width: 42px;
+  }
+  #timing .mainStat small {
+    font-size: 11px;
+  }
+  #timing .mainStat strong {
+    font-size: 31px;
+  }
+  #timing section {
+    padding: 13px;
+  }
+  #timing .mainStat {
+    gap: 5px;
+  }
+}
+@media (forced-colors: active) {
+  #timing button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  .gauge i {
+    background: CanvasText;
+  }
+  .strip path,
+  #chartLine path {
+    stroke: CanvasText;
+  }
+}
+.mobileRead {
+  display: none;
+}
+@media (max-width: 820px) {
+  .mobileRead {
+    display: grid;
+    gap: 0;
+    border-block: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .mobileRead > div,
+  .mobileRead > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) 1fr 0.89fr;
+    align-items: center;
+    padding: 8px 2px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .mobileRead > div {
+    color: var(--dim);
+    font-size: 12px;
+  }
+  .mobileRead > a {
+    border-top: 1px solid var(--line);
+    min-height: 42px;
+  }
+  .mobileRead > * :not(:first-child) {
+    text-align: right;
+  }
+  .policyCard {
+    scroll-margin-top: 9px;
+  }
+  #timing .headingRow {
+    margin-top: 17px;
+  }
+}
+@media (max-width: 369px) {
+  .mobileRead > a {
+    font-size: 11.5px;
+  }
+  .mobileRead > div {
+    font-size: 11px;
+  }
+}
+.traceControls {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 13px var(--mono);
+}
+#timing #tracePlay {
+  font:
+    600 12.5px/1.3 system-ui,
+    sans-serif;
+  min-width: 99px;
+  min-height: 34px;
+  padding: 7px 10px;
+  background: var(--chip);
+  color: var(--accent);
+}
+#traceClock {
+  flex: 1;
+  margin: 0;
+  min-height: 30px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#traceText {
+  min-width: 6.4ch;
+  text-align: right;
+}
+.strip svg {
+  cursor: crosshair;
+}
+.traceMark {
+  stroke: var(--ink);
+}
+.mobileTrace {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 16px;
+  font-size: 12px;
+  margin: 6px 0 10px;
+  color: var(--dim);
+}
+.mobileTrace > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.mobileTrace > span:first-child {
+  display: none;
+}
+.mobileTrace b {
+  font-weight: 600;
+}
+@media (max-width: 820px) {
+  .mobileTrace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 14px;
+    margin: 8px 0 15px;
+  }
+  .mobileTrace > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11.5px;
+    text-align: center;
+    justify-content: start;
+  }
+  .mobileTrace > span:first-child {
+    display: block;
+    flex-basis: 100%;
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .traceControls {
+    gap: 7px;
+  }
+  #timing #tracePlay {
+    min-width: 84px;
+    font-size: 12px;
+  }
+}
+.swapLegend,
+.swapRow summary,
+.swapPair,
+.swapLane,
+.swapLegend span {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+}
+.swapLegend {
+  grid-template-columns: 1fr 1fr 1.4fr;
+  margin: 18px 0 10px;
+  font-size: 14px;
+  color: var(--label);
+  font-weight: 650;
+}
+.swapLegend span {
+  display: flex;
+  gap: 8px;
+}
+.swapLegend span:last-child {
+  justify-self: end;
+  text-align: right;
+}
+.swapLegend span:nth-child(-n + 2):before {
+  content: "";
+  width: 15px;
+  height: 8px;
+  border-radius: 6px;
+  background: var(--accent);
+  flex: none;
+}
+.swapLegend span:nth-child(2):before {
+  background: var(--sky);
+}
+#timing .swapRow {
+  margin: 0;
+  border-bottom: 1px solid var(--rail);
+}
+#timing .swapRow summary {
+  position: relative;
+  grid-template-columns: minmax(148px, 0.78fr) 3.1fr minmax(115px, 0.8fr);
+  padding: 11px 12px 11px 29px;
+  border-radius: 8px;
+  list-style: none;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+#timing .swapRow summary::-webkit-details-marker {
+  display: none;
+}
+#timing .swapRow summary:before {
+  content: "+";
+  position: absolute;
+  left: 7px;
+  font: 700 17px var(--mono);
+  color: var(--accent);
+}
+#timing .swapRow[open] summary:before {
+  content: "−";
+}
+#timing .swapRow[open] summary,
+#timing .swapRow summary:hover {
+  background: var(--inset);
+}
+.swapTrial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+}
+.swapPair {
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 22px;
+}
+.swapPair > span > small {
+  display: none;
+}
+.swapLane {
+  grid-template-columns: auto 1fr 55px;
+  color: var(--label);
+  gap: 10px;
+  font: 13px var(--mono);
+}
+.swapLane b,
+.swapGap {
+  text-align: right;
+}
+.swapLane .smallBar,
+.swapLane .smallBar i {
+  display: block;
+  height: 9px;
+  border-radius: 7px;
+  background: var(--rail);
+}
+.swapLane .smallBar i {
+  background: var(--accent);
+}
+.swapLane.backward .smallBar i {
+  background: var(--sky);
+}
+#timing .swapGap {
+  font-size: 15px;
+}
+#timing #swap .scrollTable {
+  margin: 4px 0 14px;
+}
+#timing .swapRow table {
+  table-layout: fixed;
+}
+#timing .swapRow :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+#timing .swapRow th {
+  text-wrap: balance;
+}
+:lang(ko) #timing .swapRow th {
+  word-break: keep-all;
+}
+#timing .swapChannel {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+#timing .swapRow th:first-child {
+  width: 39%;
+  font-weight: 550;
+}
+#timing .swapRow thead th:nth-child(2) {
+  color: var(--accent);
+}
+#timing .swapRow thead th:nth-child(3) {
+  color: var(--sky);
+}
+@media (max-width: 620px) {
+  #timing .swapChannel {
+    display: block;
+  }
+  #timing .swapRow :is(th, td) {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+  #timing .swapRow th:first-child {
+    width: 34%;
+  }
+}
+@media (max-width: 1020px) {
+  #timing .swapRow summary {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .swapPair {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 680px) {
+  .swapPair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .swapPair > span {
+    display: grid;
+    grid-template-columns: minmax(65px, 0.6fr) 1.8fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .swapPair > span > small {
+    display: block;
+  }
+  .swapLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+  }
+  #timing .swapRow summary {
+    padding: 12px 2px;
+  }
+  #timing .swapRow summary:before {
+    top: 13px;
+    left: 3px;
+  }
+  .swapTrial {
+    padding-left: 19px;
+  }
+  #timing .swapGap {
+    font-size: 13px;
+  }
+  .swapLane {
+    gap: 6px;
+    font-size: 12px;
+    grid-template-columns: auto 1fr 45px;
+  }
+}

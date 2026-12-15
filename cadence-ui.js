@@ -9,6 +9,16 @@ const CadenceUI = (() => {
       "간격 자동 조정 · 실험",
       "間隔を自動調整・実験",
     ],
+    returnTiming: [
+      "View recorded runs ↗",
+      "측정 결과 보기 ↗",
+      "計測結果を見る ↗",
+    ],
+    compareTiming: [
+      "Compare recorded timings on one Mac ↗",
+      "한 대의 Mac에서 측정한 채널별 결과 비교 ↗",
+      "Mac 1台で計測した更新間隔を比較 ↗",
+    ],
     cadenceDesk: ["Timing lab", "입력 간격 실험", "処理間隔の実験"],
     gapOutage: [
       "Motion scores unavailable. Other models can still run.",
@@ -30,6 +40,12 @@ const CadenceUI = (() => {
       "A frame stays current for 3.5 s. A gap over 0.55 s in the video breaks the pose sequence. Motion counts cover the last 60 updates across loops, excluding gaps at the joins. A new TCN 16 score takes precedence over reuse within an update. Scores are for review and do not trigger alerts.",
       "분석 화면은 갱신 후 3.5초까지 최신으로 표시합니다. 자세 입력 사이가 영상 기준 0.55초를 넘으면 시계열을 다시 쌓습니다. 최근 60회 집계에서 반복 재생 경계의 간격은 뺍니다. 한 번에 새 점수와 이전 점수가 함께 나오면 새 점수로 한 번 셉니다. TCN 16 점수는 검토용이며 경보를 발생시키지 않습니다.",
       "解析画面は更新から3.5秒間は最新と表示します。映像上で姿勢の入力間隔が0.55秒を超えると、時系列を最初から取り直します。直近60回の集計ではループの境目の間隔を除きます。新旧のスコアが同時に表示された場合は新規1回と数えます。TCN 16のスコアは確認用で、アラートには使いません。",
+    ],
+    scoreDisplay: ["Score visible", "점수 표시율", "スコア表示率"],
+    forEligible: [
+      "Only updates with a usable pose enter the denominator. Both new and reused scores count as visible.",
+      "사용할 수 있는 자세가 한 명이라도 있는 갱신을 분모로 삼고, 새 점수와 재표시한 점수를 모두 셉니다.",
+      "少なくとも1人の姿勢を解析できた更新を分母とし、新しいスコアと再表示の両方を数えます。",
     ],
     countsNew: ["New", "새 점수", "新規"],
     countsOld: ["Reused", "재표시", "再表示"],
@@ -101,6 +117,18 @@ const CadenceUI = (() => {
       : t("motionLine") + "　" + label(t, kind);
     if (kind !== "new" && kind !== "reused") c.readout.textContent = "";
   }
+  function visibleShare({ eligible, fresh, reused }) {
+    if (!eligible) return "—";
+    const visible = fresh + reused;
+    return (
+      ((100 * visible) / eligible).toFixed(1) +
+      "% (" +
+      visible +
+      "/" +
+      eligible +
+      ")"
+    );
+  }
   function strip(c, t) {
     const seq = c.timing.pattern();
     if (!seq.length) return "";
@@ -132,11 +160,18 @@ const CadenceUI = (() => {
       ticks +
       '</svg><span class="tickCounts">' +
       counts +
-      "</span>"
+      '<span class="visibleShare" title="' +
+      t("forEligible") +
+      '">' +
+      t("scoreDisplay") +
+      " <b>" +
+      visibleShare(c.timing.read()) +
+      "</b></span></span>"
     );
   }
   function panel(t, c) {
-    const { gapP95, domP95, fresh, reused } = c.timing.read();
+    const stats = c.timing.read();
+    const { gapP95, domP95, fresh, reused } = stats;
     const ms = (value) => (value === null ? "—" : value + " ms");
     const row = (item, value) =>
       "<div><span>" + item + "</span><b>" + value + "</b></div>";
@@ -148,6 +183,7 @@ const CadenceUI = (() => {
       (kind === "other"
         ? ""
         : row(t("updates"), fresh + " / " + reused) +
+          row(t("scoreDisplay"), visibleShare(stats)) +
           '<span class="scoreState" data-kind="' +
           kind +
           '">' +
@@ -156,5 +192,6 @@ const CadenceUI = (() => {
       "</div>"
     );
   }
-  return { labels, install, label, paint, panel, strip };
+  return { labels, install, label, paint, panel, strip, visibleShare };
 })();
+if (typeof module !== "undefined") module.exports = CadenceUI;

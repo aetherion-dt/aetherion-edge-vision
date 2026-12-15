@@ -439,7 +439,20 @@
   const timingLab = requested === "cadence";
   const orderName = () => Cadence.policy($("policy").value);
   $("policy").value = Cadence.policy(query.get("policy"));
-  if (timingLab) $("normal").checked = $("metadata").checked = true;
+  const timingInputs = {
+    one: ["off", "off", "off", "forward"],
+    two: ["roof", "off", "off", "forward"],
+    four: ["roof", "tipper", "crane", "forward"],
+    dual: ["roof", "tipper", "backward", "forward"],
+    swapped: ["roof", "tipper", "forward", "backward"],
+  };
+  const timingLayout = Object.hasOwn(timingInputs, query.get("layout"))
+    ? query.get("layout")
+    : "four";
+  if (timingLab) {
+    $("normal").checked = $("metadata").checked = true;
+    $("gpu").checked = query.get("provider") === "WebGPU";
+  }
   $("policy").onchange = () => {
     scheduler = Cadence.scheduler();
     inputs.forEach(reset);
@@ -646,7 +659,36 @@
     $("settings").setAttribute("aria-expanded", String(open));
     advanced.hidden = !open;
   }
+  function syncTimingLink() {
+    const compareTiming = new URL("timing.html", location.href);
+    compareTiming.searchParams.set("lang", document.documentElement.lang);
+    if (timingLab) {
+      const swap = query.get("swapTrial");
+      const exchange = timingLayout === "swapped" || timingLayout === "dual";
+      compareTiming.searchParams.set(
+        "layout",
+        exchange ? "dual" : timingLayout,
+      );
+      if (exchange && /^[1-8]$/.test(swap)) {
+        compareTiming.hash = "swap-" + swap;
+      } else {
+        if (query.get("repeat") === "2")
+          compareTiming.searchParams.set("repeat", "2");
+        if (exchange && query.get("focus") === "3")
+          compareTiming.searchParams.set("focus", "3");
+        if (timingLayout === "swapped") compareTiming.hash = "swap";
+      }
+      compareTiming.searchParams.set(
+        "provider",
+        $("gpu").checked ? "WebGPU" : "WASM",
+      );
+    }
+    $("compareTiming").href = compareTiming.href;
+    $("returnTiming").href = compareTiming.href;
+    $("returnTiming").hidden = !timingLab;
+  }
   function syncOptions() {
+    syncTimingLink();
     const count = advanced.querySelectorAll("input:checked").length;
     $("optionCount").textContent = count ? " · " + count : "";
   }
@@ -680,7 +722,7 @@
           : requested === "mixed"
             ? ["roof", "facade", "crane", "forward"]
             : timingLab
-              ? ["roof", "tipper", "crane", "forward"]
+              ? timingInputs[timingLayout]
               : poseKeys.includes(requested)
                 ? poseKeys
                 : safety.includes(requested)
@@ -1530,6 +1572,7 @@
       $("filter").value,
     );
     inputs.forEach(sources);
+    syncTimingLink();
     $("presets").ariaLabel = t("presets");
     const preset = distanceLab
       ? "distance"

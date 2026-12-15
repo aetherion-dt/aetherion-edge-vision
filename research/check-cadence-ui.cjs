@@ -136,6 +136,11 @@ assert.equal(base.hostname, "127.0.0.1");
       "Forced fallback did not use WASM",
     );
     await score();
+    await p.waitForFunction(() =>
+      /\d+\.\d% \(\d+\/\d+\)/.test(
+        document.querySelector("#posePulse .visibleShare")?.textContent || "",
+      ),
+    );
     // A policy change cannot let a previously captured result re-seed the TCN.
     await p.selectOption("#policy", "pose");
     await clear();

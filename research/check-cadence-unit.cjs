@@ -11,6 +11,7 @@ const {
   estimate,
 } = require("../cadence");
 const { gapTracks } = require("../gap");
+const { visibleShare, strip, labels } = require("../cadence-ui");
 const head = require("../gap-head.json");
 const expanded = require("../expanded-head.json");
 
@@ -148,6 +149,22 @@ for (let i = 1; i <= 70; i++) add(0.1 + 0.4 * i, "new");
 assert.equal(w.read().gapP95, 400);
 assert.deepEqual(w.pattern(), Array(60).fill(2));
 assert.equal(w.read().fresh, 60);
+assert.equal(visibleShare(w.read()), "100.0% (60/60)");
+const mix = counters();
+assert.equal(visibleShare(mix.read()), "—");
+for (const [i, kind] of [
+  "empty",
+  "occluded",
+  "building",
+  "new",
+  "reused",
+].entries()) {
+  mix.add({ kind, media: i / 4, captured: 0, shown: 10, eligible: i > 1 });
+}
+assert.equal(visibleShare(mix.read()), "66.7% (2/3)");
+const fragment = strip({ timing: mix }, (k) => labels[k][0]);
+assert(fragment.includes("66.7% (2/3)"));
+assert(fragment.includes("No score <b>3</b>"));
 console.log(
   "Channel order, overload, motion labels, both TCN heads and clock boundaries verified",
 );
