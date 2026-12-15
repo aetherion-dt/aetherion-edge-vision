@@ -187,6 +187,7 @@ python3 quickstart.py --no-open --port 8787
 - **オフラインで使う**　[機材とセットアップ](docs/hardware.ja.md)を参考に、利用するプロファイルのファイルをあらかじめダウンロードし、キャッシュを検証します。
 - **RT-DETRv4-Sを動かす**　通常版では研究の集計結果を表示します。実際に推論するには[実験手順](docs/detector-trial.ja.md)に従い、公式チェックポイントを変換して `study` プロファイルを起動してください。外部モデルの重みはリポジトリに含まれません。
 - **検証する**　`python3 -m unittest test_home test_detector_evidence test_offline` と `python3 research/render_guide.py --check` で正解枠、集計値、配信対象とグラフを確認できます。[ブラウザーテスト](research/check-evidence.cjs) · [撮影用スクリプト](research/capture-guide.cjs)
+- **検証用ZIPを作る**　Python 3.10以上で `python3 research/package_demo.py --check` を実行し、ファイルと文書内のリンクを確認します。`--check` を外すと、デモと[公開済みの測定記録](data/browser-timing-v1/README.ja.md)を含むZIPが `work/release/` に作成されます。展開後に `python3 research/verify_browser_timing.py` を実行すると、集計を再現できます。非公開の資料やモデルの重みは含みません。
 
 [動作と転倒区間の分析](docs/pose-actions.ja.md)にはPython 3.12、NumPy、Nodeを使います。`python -m unittest test_action_study test_alert_study test_cadence` でオフライン検査を実行し、`python3 research/render_fall_brief.py` で概要ページを再生成できます。[PDFと共有用プレビュー](research/print-fall-brief.cjs)、[ブラウザー画面の取得](research/capture-studies.cjs)にはChromeと `playwright-core` が必要です。
 

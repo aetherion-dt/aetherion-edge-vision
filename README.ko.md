@@ -187,6 +187,7 @@ python3 quickstart.py --no-open --port 8787
 - **오프라인 실행**　[장비와 설치 안내](docs/hardware.ko.md)에서 기본 모델과 전체 모델의 캐시 준비 방법을 확인하세요. 외부 접속 없이 실행하려면 먼저 해당 프로필의 다운로드와 검증을 마쳐야 합니다.
 - **RT-DETRv4-S 실추론**　기본 실행 화면에서는 이 연구의 집계값을 살펴볼 수 있습니다. 직접 추론하려면 [연구 환경](docs/detector-trial.ko.md)에서 공식 체크포인트를 변환하고 `study` 프로필을 실행하세요. 공개 배포물에는 가중치가 없습니다.
 - **검증**　`python3 -m unittest test_home test_detector_evidence test_offline`과 `python3 research/render_guide.py --check`로 기준 상자, 집계값, 로컬 제공 범위와 도표를 확인합니다. [브라우저 검사](research/check-evidence.cjs) · [화면 재촬영](research/capture-guide.cjs)
+- **검증용 ZIP 만들기**　Python 3.10 이상에서 `python3 research/package_demo.py --check`로 파일과 문서 링크를 검사합니다. `--check`를 빼고 실행하면 `work/release/`에 데모와 [공개 측정 자료](data/browser-timing-v1/README.ko.md)를 담은 ZIP이 생성됩니다. 압축을 푼 뒤 `python3 research/verify_browser_timing.py`로 검산하세요. 개인 자료와 모델 가중치는 포함하지 않습니다.
 
 [동작·낙상 구간 분석](docs/pose-actions.ko.md)은 Python 3.12와 NumPy, Node를 사용합니다. `python -m unittest test_action_study test_alert_study test_cadence`로 오프라인 검사를 실행하고 `python3 research/render_fall_brief.py`로 웹 연구 요약을 다시 만듭니다. [PDF·공유용 미리보기](research/print-fall-brief.cjs)와 [실제 브라우저 캡처](research/capture-studies.cjs)에는 Chrome과 `playwright-core`가 필요합니다.
 

@@ -422,6 +422,7 @@ work/arena/bin/python research/search.py --install
 work/arena/bin/python research/moments.py
 work/arena/bin/python research/moments.py --query "people walking at a train station"
 python3 -m unittest test_range
+python3 research/package_demo.py --check
 python3 research/package_demo.py
 ```
 
