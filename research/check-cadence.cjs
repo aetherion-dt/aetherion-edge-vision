@@ -14,7 +14,9 @@ const suite = process.argv[3] || "smoke";
 const dest = path.resolve(process.argv[4] || "work/cadence-smoke");
 assert.equal(root.hostname, "127.0.0.1");
 assert.equal(root.pathname, "/");
-assert(["smoke", "regression", "matrix", "soak"].includes(suite));
+assert(["smoke", "regression", "matrix", "soak", "crossover"].includes(suite));
+const crossover =
+  suite === "crossover" ? require("./crossover-plan.json") : null;
 assert(
   dest.startsWith(path.resolve("work") + path.sep),
   "Store traces in the ignored work directory",
@@ -54,6 +56,7 @@ function sources() {
       "research/ort-web.json",
       "research/check-cadence.cjs",
       "research/cadence-plan.json",
+      ...(crossover ? ["research/crossover-plan.json"] : []),
       ...Object.keys(spec.models).map((k) => "media/" + k + ".mp4"),
     ].map((f) => [f, digest(f)]),
   );
@@ -98,6 +101,14 @@ function tasks() {
       const entries = spec.block.slice();
       if (reverse) entries.reverse();
       entries.forEach((c) => add(provider, c, spec.trialSeconds, i + 1));
+    });
+  if (crossover)
+    spec.blockOrder.forEach(([provider, reverse], i) => {
+      const order = crossover.order.slice();
+      if (reverse) order.reverse();
+      order.forEach((layout) =>
+        add(provider, [layout, crossover.policy], spec.trialSeconds, i + 1),
+      );
     });
   if (suite === "soak")
     spec.blockOrder.forEach(([provider], i) =>
@@ -268,7 +279,8 @@ async function trial(task) {
     await p.waitForSelector("#screens article .src");
     await p.evaluate(observePage);
     const src = p.locator("#screens .src");
-    const clips = spec.inputs[layout];
+    const clips =
+      crossover?.layout === layout ? crossover.clips : spec.inputs[layout];
     for (let i = 0; i < 4; i++)
       if ((await src.nth(i).inputValue()) !== (clips[i] || "off"))
         await src.nth(i).selectOption(clips[i] || "off");

@@ -47,6 +47,23 @@ class TimingTests(unittest.TestCase):
             order[provider] = batch[:12]
         self.assertEqual(order["WASM"], order["WebGPU"][::-1])
 
+    def test_counterbalanced_followup_and_truncated_loops(self):
+        jobs = c.designed_jobs("crossover")
+        self.assertEqual(len(jobs), 8)
+        for provider in ("WASM", "WebGPU"):
+            a = [j["layout"] for j in jobs if j["provider"] == provider]
+            self.assertEqual(set(a), {"dual", "swapped"})
+            self.assertEqual(a[2:], a[:2][::-1])
+        self.assertEqual(c.PLAN["inputs"]["dual"][2:], c.CROSS["clips"][2:][::-1])
+        rows = [sample(2, "new"), sample(.03, loop=1), sample(.2, "new"), sample(.4, "new"),
+                sample(.07, loop=1), sample(.2), sample(.05, loop=1), sample(.36, "new")]
+        report = c.complete_loops(rows)
+        self.assertEqual(report["complete"], 2)
+        self.assertEqual(report["withoutFresh"], 1)
+        self.assertEqual(report["firstNewMS"]["p50"], 170)
+        with self.assertRaisesRegex(ValueError, "separate"):
+            c.summarize(Path(), ("matrix", "crossover"))
+
     def test_single_count_and_two_denominators(self):
         rows = [
             sample(0, "building"), sample(.25, "new", reused=1, held=1),

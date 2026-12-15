@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = json.loads((ROOT / "research/cadence-plan.json").read_bytes())
 OPPORTUNITY = json.loads((ROOT / "research/opportunity-plan.json").read_bytes())
+CROSS = json.loads((ROOT / "research/crossover-plan.json").read_bytes())
 FIELDS = ("channel media captured completed received shown compute provider policy kind "
           "loop eligible held sparse fresh reused domScore domLabel pressure limited").split()
 BOOL_FIELDS = FIELDS[10:]
@@ -175,6 +176,25 @@ def history(rows):
     return minutes
 
 
+def complete_loops(rows):
+    segments = []
+    active = None
+    for row in rows:
+        if row["loop"]:
+            if active:
+                segments.append(active)
+            active = []
+        if active is not None:
+            active.append(row)
+    waits = []
+    for segment in segments:
+        first = next((r for r in segment if r["fresh"]), None)
+        if first is not None:
+            waits.append((first["media"]-segment[0]["media"])*1000)
+    return dict(complete=len(segments), withoutFresh=len(segments)-len(waits),
+                firstNewMS=quantiles(waits))
+
+
 def designed_jobs(suite):
     jobs = []
 
@@ -186,6 +206,10 @@ def designed_jobs(suite):
     if suite == "regression":
         for label in PLAN["regression"]:
             add(PLAN["regressionProvider"], PLAN["checks"][label], PLAN["trialSeconds"], key=label)
+    elif suite == "crossover":
+        for i, (provider, reverse) in enumerate(PLAN["blockOrder"], start=1):
+            for layout in CROSS["order"][::(-1 if reverse else 1)]:
+                add(provider, (layout, CROSS["policy"]), PLAN["trialSeconds"], i)
     elif suite in {"matrix", "soak"}:
         for i, (provider, reverse) in enumerate(PLAN["blockOrder"], start=1):
             if suite == "soak":
@@ -201,7 +225,8 @@ def designed_jobs(suite):
 def summarize_run(raw, job, suite):
     check(raw["task"] == job, "Trial configuration differs from the plan")
     check(raw["fields"] == FIELDS, "Trace schema changed")
-    clips = PLAN["inputs"][job["layout"]]
+    clips = (CROSS["clips"] if suite == "crossover" and job["layout"] == CROSS["layout"]
+             else PLAN["inputs"][job["layout"]])
     seconds = job["seconds"]
     check(raw["rows"] and len(raw["config"]) == 4, "Missing channel data")
     check(not any(raw[k] for k in ["blocked", "pageErrors", "unexpected", "hidden", "stopped"])
@@ -253,6 +278,8 @@ def summarize_run(raw, job, suite):
         stat.update(channel=idx+1, clip=clip, loops=raw["cuts"][idx], discarded=raw["discard"][idx])
         check(abs(stat["loops"]-sum(r["loop"] for r in rows)) <= 1,
               "Unexplained loop boundary")
+        if suite == "crossover" and model == "multi":
+            stat["cycles"] = complete_loops(rows)
         if suite == "matrix":
             stat["preview"] = preview(rows)
         if job["layout"] == "four" and model != "multi":
@@ -268,7 +295,8 @@ def summarize_run(raw, job, suite):
     return output
 
 
-def summarize(root, suites=("regression", "matrix", "soak")):
+def summarize(root, suites=("regression", "matrix", "soak"), measured=ROOT):
+    check("crossover" not in suites or len(suites) == 1, "Keep the follow-up separate")
     stamp = None
     reports = {}
     browsers = set()
@@ -282,8 +310,11 @@ def summarize(root, suites=("regression", "matrix", "soak")):
         check(data["suite"] == suite and data["jobs"] == designed_jobs(suite), "Design or order mismatch")
         plan_path = "research/cadence-plan.json"
         check(data["sources"][plan_path] == sha(ROOT/plan_path), "Plan hash mismatch")
-        check(data["sources"]["research/check-cadence.cjs"] == sha(ROOT/"research/check-cadence.cjs"),
+        check(data["sources"]["research/check-cadence.cjs"] == sha(measured/"research/check-cadence.cjs"),
               "Browser harness changed")
+        if suite == "crossover":
+            key = "research/crossover-plan.json"
+            check(data["sources"][key] == sha(ROOT/key), "Follow-up plan changed")
         runs = []
         check(len(list(loc.glob("*.json.gz"))) == len(data["jobs"]), f"Incomplete {suite}")
         for job in data["jobs"]:
@@ -313,8 +344,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path, help="Directory with regression/, matrix/ and soak/")
     cli.add_argument("output", type=Path)
-    cli.add_argument("--suite", action="append", choices=["regression", "matrix", "soak"])
+    cli.add_argument("--suite", action="append", choices=["regression", "matrix", "soak", "crossover"])
+    cli.add_argument("--measured", type=Path, default=ROOT,
+                     help="Source tree where the measurement driver ran")
     args = cli.parse_args()
-    result = summarize(args.root, args.suite or ("regression", "matrix", "soak"))
+    result = summarize(args.root, args.suite or ("regression", "matrix", "soak"), args.measured)
     args.output.write_text(json.dumps(result, separators=(",", ":")) + "\n", encoding="utf-8")
     print(result["trials"], "trials,", result["updates"], "displayed updates")

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "Exploratory follow-up specified after seeing the first 36 short trials. Keep it separate from the original comparison and 30-minute targets.",
+  "question": "Does the difference in TCN 16 visibility between the two pose inputs persist when the recordings exchange channel positions?",
+  "layout": "swapped",
+  "clips": ["roof", "tipper", "forward", "backward"],
+  "policy": "deadline",
+  "order": ["dual", "swapped"],
+  "design": "Use the same 75-second window, repeated 1x playback, 550 ms continuity rule, eligibility definition and four backend blocks as cadence-plan.json. Reverse the two layouts in blocks 2 and 4. Start a fresh browser for each run. Report all eight trials. Do not pool these observations with the first 48.",
+  "primaryDescription": "Show forward minus backward visibility in percentage points for every run, ordered by backend and orientation. Check whether the sign persists after the swap. Show pose gap P95 and fresh rate by channel. The two excerpts have different frame rates and loop lengths and come from the same participant.",
+  "secondaryDescription": "For complete loops only, report reset count and median time in media milliseconds from the first displayed sample of the loop to the first fresh score in that loop. Count loops without any fresh score separately. Exclude the initial and final partial loops. Do not infer a causal effect of the action, camera position, pose model, playback frame rate or identity.",
+  "limits": "These measurements concern scheduling and score availability. There is no ground truth for correct fall detection here. Two repetitions are not independent participants. Neither a timing target nor a statistical significance test applies to this follow-up."
+}
