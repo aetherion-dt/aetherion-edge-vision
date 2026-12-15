@@ -6,6 +6,8 @@
 
 In two follow-up studies we [checked frame timestamps](frame-clock.md) in four runs and [varied the scroll position](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test) in six more. We keep those results separate from the 70 runs below.
 
+[Follow-up with four processing orders](reserved-turns.md) · [Reserved turns](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve)
+
 **The monitor can show a recent frame while the motion model has lost its history.** The display treats a result as recent for 3.5 seconds. A gap of more than 550 ms in video time clears the motion history for that track. In the two short four-channel WASM trials with the default rotation, the pose feed updated but displayed no TCN score. Adapting the schedule let the browser show a score on 87.1% and 89.6% of eligible updates. The other feeds were sampled less often. We kept rotation as the default.
 
 [![Recorded 75-second trials with three channel orders and an eight-second timeline.](images/cadence/timing.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=en)

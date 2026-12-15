@@ -4,7 +4,7 @@
 
 **Two detectors found the same truck. Why did only one get credit?** Inspect their boxes on a single frame, run models on your own video, or review events across four channels. Aetherion Edge Vision is an open-source computer vision lab for research and teaching.
 
-[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
+[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)　/　[Explore the four processing orders](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#reserve)
 
 **Fall alert replay**　[Start at 3.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76)　·　[View the skeleton without loading video](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose)　·　[Change the alarm duration](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
 
@@ -153,6 +153,18 @@ We ran fire, vehicle, hard hat and pose models on four public videos. For each c
 We recorded **3,172 updates** in Chrome with WASM on one Mac. The median absolute difference was larger offscreen in **all 24 pairs** across six sessions and four channels. The median increase by channel ranged from **139.8 to 141.5 ms**. Detection accuracy and alert latency need separate tests.
 
 [Compare scroll positions](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test) · [Explore four separate timing runs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#frame-time) · [Measure in this browser](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en) · [Methods and verification](docs/frame-clock.md)
+
+## Can we keep motion scores and still sample the vehicle feed twice in a second?
+
+On one Mac, **reserved turns met all six criteria in all four groups**. The share of one-second windows containing at least two distinct vehicle frames was 45.1–45.4% with reserved turns and 46.8–47.5% with round robin. A motion score appeared on 155 of 173 eligible pose updates (89.6%) in each reserved run. Round robin showed no motion scores in these four runs.
+
+**Other feeds lost sampling opportunities.** With round robin, the same two-frame measure was 46.6–47.4% for fire and 46.7–47.3% for hard hats. With reserved turns, it fell to 0% on both. The feeds still updated 42–43 and 45 times per minute, respectively. Only the vehicle feed had a two-sample requirement. All other feeds had gap limits.
+
+The clips have no vehicle incident labels. The measurements cannot tell us how often a detector missed an event. Round robin remains the default.
+
+[![Four orders in four matched groups and the six checks for the selected run](docs/images/reserved-turns/matrix.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve)
+
+[Compare 16 recorded runs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve) · [Run the models in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=en) · [Protocol and channel trade-offs](docs/reserved-turns.md)
 
 ## Can a newer detector find more people when they occupy very few pixels?
 

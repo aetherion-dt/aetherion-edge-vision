@@ -4,7 +4,7 @@
 
 **한 장면을 두 모델이 다르게 판단한 이유를 직접 확인해 보세요.** 공개 영상 40편을 재생하거나, 내 기기에서 동영상과 웹캠에 AI를 실행하고, 최대 4개 채널의 이벤트를 검토할 수 있습니다. 에테리온이 연구와 교육을 위해 공개하는 컴퓨터 비전 프로젝트입니다.
 
-[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
+[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)　/　[네 처리 순서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#reserve)
 
 **낙상 경보 비교**　[뒤로 넘어지는 3.80초 열기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)　·　[영상 없이 스켈레톤만](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)　·　[경보 종료 시점 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
 
@@ -153,6 +153,18 @@ python3 -B research/verify_browser_timing.py
 한 대의 Mac에서 Chrome과 WASM으로 **3,172회** 갱신을 기록했습니다. 6회 × 4채널 **24쌍 모두** 화면 밖에서 두 시각의 절대 차이가 더 컸습니다. 채널별로 계산한 증가분의 중앙값은 **139.8~141.5ms**였습니다. 이 수치로 탐지 정확도나 경보 지연을 판단할 수는 없습니다.
 
 [스크롤 위치별 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test) · [별도 실험 4회의 채널별 그래프](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#frame-time) · [내 브라우저에서 측정](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko) · [실험 방법과 검증 명령](docs/frame-clock.ko.md)
+
+## 자세 점수와 차량 관측 기회를 함께 지킬 수 있을까요?
+
+Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예약은 네 묶음 모두에서 여섯 기준을 충족했습니다.** 차량 영상에서 1초 안에 서로 다른 프레임을 두 번 이상 볼 기회는 순번 예약이 45.1~45.4%, 순환이 46.8~47.5%였습니다. 순번 예약에서는 매회 판독 가능한 자세 갱신 173건 중 155건(89.6%)에 점수가 표시됐습니다. 이번 순환 방식 네 차례에서는 자세 점수가 한 번도 표시되지 않았습니다.
+
+**화재와 안전모 채널에서는 관측 기회가 줄었습니다.** 입력 프레임 시각으로 계산한 1초 내 두 번 관측 기회는 순환에서 화재 46.6~47.4%, 안전모 46.7~47.3%였습니다. 순번 예약에서는 두 채널 모두 0%였습니다. 60초 동안 화재는 42~43회, 안전모는 45회 분석했습니다. 두 번 관측하는 기준은 차량에만 적용했고, 화재와 안전모에는 입력 간격 기준을 적용했습니다.
+
+반복 재생한 영상에는 차량 사건의 정답 구간이 없어 실제로 놓친 사건 수를 알 수 없습니다. 기본값은 순환으로 유지합니다.
+
+[![네 처리 방식과 네 묶음의 결과, 선택한 실행의 여섯 기준 충족 여부](docs/images/reserved-turns/matrix.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)
+
+[사전 측정 16회 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve) · [브라우저에서 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ko) · [실험 방법과 채널별 차이](docs/reserved-turns.ko.md)
 
 ## 새 모델은 작게 찍힌 사람을 더 잘 찾을까요?
 

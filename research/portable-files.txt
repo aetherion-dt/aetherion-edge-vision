@@ -219,6 +219,12 @@ docs/images/paired-check.png
 docs/images/pilot-results.svg
 docs/images/pose-desk.png
 docs/images/range.png
+docs/images/reserved-turns/live.ja.jpg
+docs/images/reserved-turns/live.jpg
+docs/images/reserved-turns/live.ko.jpg
+docs/images/reserved-turns/matrix.ja.jpg
+docs/images/reserved-turns/matrix.jpg
+docs/images/reserved-turns/matrix.ko.jpg
 docs/images/review.png
 docs/images/road.png
 docs/images/scenes.ja.png
@@ -244,6 +250,9 @@ docs/notebook.md
 docs/pose-actions.ja.md
 docs/pose-actions.ko.md
 docs/pose-actions.md
+docs/reserved-turns.ja.md
+docs/reserved-turns.ko.md
+docs/reserved-turns.md
 edge.py
 journal.html
 journal.py
@@ -330,6 +339,7 @@ research/check-scene.cjs
 research/check-signal.cjs
 research/check-site-scale.cjs
 research/check-slot-order.cjs
+research/check-slots.cjs
 research/check-source-local.cjs
 research/check-timing.cjs
 research/check-transformer.cjs
@@ -450,6 +460,7 @@ research/signal_eval.py
 research/site-scale-plan.json
 research/site_scale.py
 research/slot-plan.json
+research/slot-runs.json
 research/smoke-probe.json
 research/stress-plan.json
 research/strip_eval.py
@@ -468,6 +479,7 @@ research/validation-protocol.ko.md
 research/validation-protocol.md
 research/verify_browser_timing.py
 research/verify_frame_clock.py
+research/verify_slots.py
 research/verify_viewport.py
 research/video-input-plan.json
 research/video-inputs.cjs
@@ -512,6 +524,7 @@ test_recorded_sessions.py
 test_scenes.py
 test_session_comparison.py
 test_site_scale.py
+test_slots.py
 test_stream_report.py
 test_trials.py
 test_video_input_report.py

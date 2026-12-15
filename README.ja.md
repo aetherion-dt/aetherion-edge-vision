@@ -4,7 +4,7 @@
 
 **同じトラックを検出したのに、なぜ片方だけが正解になるのでしょうか。** 1コマずつ検出枠を見比べたり、手元の動画でモデルを動かしたり、4つの映像から気になる場面を探したりできます。エテリオンが研究・教育向けに公開している画像認識の実験環境です。
 
-[**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
+[**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)　/　[4通りの処理順を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#reserve)
 
 **転倒アラートの比較**　[後方への転倒を3.80秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)　·　[映像を読み込まずに骨格だけを見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)　·　[警報の長さを変える](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)
 
@@ -153,6 +153,18 @@ python3 -B research/verify_browser_timing.py
 1台のMacでChromeとWASMを使い、**3,172回**の更新を記録しました。6回の計測で4チャンネルを比較したところ、**24組すべて**で画面外のほうが時刻のずれが大きくなりました。増加幅の中央値はチャンネル別に **139.8〜141.5ms** でした。検出精度や通知の遅れについては別途検証が必要です。
 
 [表示位置ごとの結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test) · [別の実験で4回計測した値](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#frame-time) · [このブラウザーで計測](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja) · [実験方法と検証手順](docs/frame-clock.ja.md)
+
+## 姿勢スコアを保ちながら車両の観測機会を確保できるか
+
+Mac 1台で4通りの処理順を比較しました。**処理枠を予約した場合は、4組すべてで6項目の基準を満たしました。** 車両映像の異なるフレームを1秒間に2回以上取得できた割合は、予約時が45.1〜45.4%、順送りが46.8〜47.5%でした。予約時には毎回、判定できた姿勢の更新173回のうち155回（89.6%）でスコアが表示されました。今回の順送りでは4回とも姿勢スコアが表示されませんでした。
+
+**火災とヘルメットの映像では観測の機会が減りました。** 同じく入力フレームの時刻で計算すると、1秒間に2回以上取得できた割合は、順送りでは火災が46.6〜47.4%、ヘルメットが46.7〜47.3%でした。処理枠を予約すると、どちらも0%になりました。60秒間の更新は火災が42〜43回、ヘルメットが45回でした。2回の観測を求めたのは車両だけで、火災とヘルメットには入力間隔の基準を設けています。
+
+繰り返し再生した映像には、車両イベントの正解区間がありません。実際に見逃した件数は分からないため、初期設定は順送りのままです。
+
+[![4通りの処理順を4組で比較した一覧と、選んだ実行の6項目の判定](docs/images/reserved-turns/matrix.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)
+
+[計測済みの16回を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve) · [手元のブラウザで実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ja) · [実験方法と各チャンネルへの影響](docs/reserved-turns.ja.md)
 
 ## 新しいモデルは小さく写った人物をより多く検出できるか
 
