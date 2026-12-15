@@ -25,7 +25,7 @@ Open **Channel health** after starting AI. Each channel retains the last 60 anal
 
 ![Review four channels and export decisions](images/health.png)
 
-Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](../media/SOURCES.md) · [Playwright](../research/check-health.cjs)
+Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · Sounds of Changes · [CC BY-SA 3.0 / Credits](../media/SOURCES.md) · [Playwright](../research/check-health.cjs)
 
 Choose metadata only to discard event snapshots. Mark an event confirmed, false alarm or uncertain. Filter by channel and decision, then save CSV or JSON before stopping. Both omit images, filenames, camera IDs and wall-clock times. JSON includes channel metrics. Stop clears the list. Retention is limited to 40 events.
 

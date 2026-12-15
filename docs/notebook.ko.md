@@ -25,7 +25,7 @@ AI를 시작한 뒤 **채널 상태**를 펼치세요. 채널별 최근 60회 �
 
 ![4채널 관제와 검토 결과 저장](images/health.png)
 
-Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](../media/SOURCES.ko.md) · [Playwright](../research/check-health.cjs)
+Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · Sounds of Changes · [CC BY-SA 3.0 / Credits](../media/SOURCES.ko.md) · [Playwright](../research/check-health.cjs)
 
 이미지를 남기지 않으려면 메타데이터만 보관을 켜세요. 기존 이벤트 캡처도 삭제됩니다. 확인됨·오경보·판단 유보를 선택하고 채널과 결과로 필터링한 뒤 중지 전에 CSV 또는 JSON으로 저장하세요. 이미지, 파일명, 카메라 ID와 실제 시각은 제외합니다. JSON은 채널 지표를 포함합니다. 최대 40건을 보관하고 중지 시 삭제합니다.
 

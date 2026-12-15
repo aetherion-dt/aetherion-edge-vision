@@ -25,7 +25,7 @@ AIを起動し、**チャンネルの状態**を開きます。直近60件につ
 
 ![4チャンネルの監視と確認結果の保存](images/health.png)
 
-Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · [CC BY-SA 3.0 / Credits](../media/SOURCES.ja.md) · [Playwright](../research/check-health.cjs)
+Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · Sounds of Changes · [CC BY-SA 3.0 / Credits](../media/SOURCES.ja.md) · [Playwright](../research/check-health.cjs)
 
 メタデータのみの設定にすると保存済みのイベント画像も破棄します。確認済み・誤報・判断保留を選んで結果を絞り込み、停止前にCSVまたはJSONで保存します。画像、ファイル名、カメラID、実時刻は含みません。JSONにはチャンネル指標も含まれます。保持するのは最大40件で、停止時に消去します。
 

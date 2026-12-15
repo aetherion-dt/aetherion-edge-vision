@@ -43,7 +43,7 @@ samples.push(
       file: "asphalt",
       title: "시야가 흐린 도로",
       mode: "vehicle",
-      credit: "Antti Makkonen · CC BY 3.0",
+      credit: "Antti Makkonen · Sounds of Changes · CC BY 3.0",
       note: "8 s · 960×540 · media/SOURCES.md",
     },
   ],

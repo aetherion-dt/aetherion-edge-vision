@@ -26,7 +26,7 @@
       "asphalt",
       "시야가 흐린 도로",
       "도로와 주차장",
-      "Antti Makkonen · CC BY 3.0",
+      "Antti Makkonen · Sounds of Changes · CC BY 3.0",
     ],
 
     [
@@ -99,6 +99,7 @@
         .join("") +
       '</select><small id="count"></small></div><div class="gallery" id="cards"></div>';
     const panel = document.createElement("div");
+    const showOrigins = window.bindClipOrigins?.(library);
     if (args.get("set") === "new") $("group").value = "새 연구 영상 7편";
     if (args.get("set") === "roads") $("group").value = "도로와 주차장";
     if (args.get("set") === "fires") $("group").value = "원거리 화재";
@@ -145,6 +146,7 @@
             return `<div class="card2"><a href="${link}"><img loading="lazy" src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div class="flex details">${live ? (live.mode === "fall" ? "" : `<a href="dispatch.html?clip=${k}">실시간 통합 관제</a>`) : `<a href="${link}">${outdoor.includes(k) ? "실시간 통합 관제" : "리플레이"}</a>`}<a href="browser.html?model=${model}&clip=${k}">브라우저 AI ↗</a></div></div></div>`;
           })
           .join("") || "<p>조건에 맞는 영상이 없습니다.</p>";
+      showOrigins?.(list);
     }
     $("group").onchange = () => {
       const url = new URL(location.href);

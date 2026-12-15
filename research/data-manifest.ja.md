@@ -1,11 +1,45 @@
-# データ一覧
+# 公開映像の出典と評価履歴
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
-CAUCAFall v5（2025 年 3 月 18 日）は 10 人、転倒 5 種と日常動作 5 種、23 FPS、1080×960 です。被験者別に開発し、動画は同梱しません。GMDCSA-24 v2.0（2024 年 7 月 26 日）は 4 人、3 家庭、H.264 動画 160 件です。CSV とハッシュで分類数を照合します。参加者1の16本を学習に使い、固定後に参加者2〜4の[24本](../outputs/locked.json)を評価しました。この分割は今後、探索用です。
+2026年12月15日確認 · [クリップごとの記録](../media/provenance.json) · [著作者と利用条件](../media/SOURCES.ja.md) · [評価手順](validation-protocol.ja.md)
 
-両データは CC BY 4.0 です。[出典と変更](../media/SOURCES.ja.md) を付けた GMDCSA の 3 抜粋とそのうち2本の合成映像を収録します。同意範囲は別途確認します。URL、DOI、取得時刻、SHA-256、形式、サイズ、FPS、件数を記録し、被験者を仮名化します。映像と関節データを分離し、合成表示を付け、重みを Apache-2.0 のコード配布から除外します。
+**公開中の36本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。
 
-- <https://data.mendeley.com/datasets/7w7fccy7ky/5>
-- <https://doi.org/10.1016/j.dib.2024.110892>
-- <https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos>
+| 項目 | 確認した範囲 |
+|---|---|
+| 再生用ファイル | 合計280.55秒。960×540、20 fps、音声なしのH.264です。MP4とプレビュー各36点のSHA-256を記録しました。 |
+| 元ファイル32本 | Wikimedia Commonsの26本とGMDCSA-24の6本です。同じ映像から複数の区間を切り出した例や、2本を並べて合成した例があります。 |
+| 関連する映像をまとめた26グループ | 同じ元ファイル、撮影場所、データセット上の参加者、合成元のいずれかでつながる映像をまとめました。元ファイル9本は場所を特定していません。グループ数から独立した現場数は判断できません。 |
+| 原本との照合 | 31本は全体を照合しました。`works` は[原本](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm)の全298,529,662バイトのうち先頭30,000,001バイトを、配信元の同じ範囲と比較しました。`verifiedSHA256` の対象は `verifiedBytes` に示した範囲です。 |
+
+例えば `deck` と `platform` は同じ映像の別の区間です。同じ工事現場の `works`、`rig`、`crane` もこのグループに含めました。`roof` と `facade`、`crowd` と `crossing` も、それぞれ元ファイルが共通です。`paired` は同じ参加者が転倒と物を拾う動作を実演した映像を左右に並べた**合成映像**です。
+
+## データセットの版と公開範囲
+
+- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5) · 2025年3月18日 · [DOI](https://doi.org/10.17632/7w7fccy7ky.5) · Eraso ほか · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。参加者10人が5種類の転倒と5種類の日常動作を実演しました。提供元による撮影条件は1080×960、23 fpsです。[AVI 100本の一覧](cauca5.json)にあるファイル名、参加者、動作、配布URL、ハッシュをMendeleyの第5版と照合しました。[過去の外部評価](../outputs/temporal-trial.json)で使用しましたが、映像は同梱していません。
+- [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · 2024年7月26日 · [DOI](https://doi.org/10.5281/zenodo.12921216) · Alam ほか。データの配布元には [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、リポジトリの [LICENSE](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/LICENSE) にはMITと記載されています。映像にはデータ配布元の条件を適用します。[対象バージョン](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/tree/d3edb5d8d5c1d047270c11139396796469d08fbc)のCSV 8件と[ファイル一覧](../outputs/catalogue.json)を照合した結果、日常動作81本、転倒79本でした。[論文の表22](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/)によると、参加者2と3は同じ部屋で撮影しています。原本の仕様にはばらつきがあり、`backward` は640×480、平均約14.95 fpsです。
+- GMDCSA-24から切り出した `fall`、`pickup`、`ppe`（座る動作の対照例）、`forward`、`backward`、`seated` の6本に合成映像1本を加えた計7本を公開しています。データセット全体や外部検出器の重みは同梱していません。
+
+## 学習履歴を確認する理由
+
+| 姿勢の時系列モデル | 学習用 | 当時の評価用 |
+|---|---|---|
+| [TCN 16](../outputs/locked.json) | 参加者1の16本 | 参加者2〜4の24本 |
+| [TCN 48](../expanded-report.json) | 参加者1〜3の48本 | 参加者4の24本 |
+
+それぞれの実験内では、学習用と評価用で参加者、撮影した部屋、元ファイルの重複はありません。一方、最初の評価に使った16本を次のモデルの学習に使いました。両方の評価に含まれる映像も8本あるため、評価件数を単純に足すと二重に数えることになります。
+
+`fall` の原本は両モデルの学習と `paired` の合成に使いました。処理時間の測定に使う `forward` と `backward` には、TCN 48の学習映像と同じ参加者が別の場面で登場します。この実験で測るのはスコアの更新頻度です。参加者の区別には公開データのラベルを使い、顔や体の特徴による照合は行いません。
+
+## 再利用と検証
+
+[プロジェクトのコード](../LICENSE)はApache-2.0です。同梱した [TCN 16](../gap-head.json) と [TCN 48](../expanded-head.json) の係数にはCC BY 4.0と明記しています。[外部モデル](../browser-models.json)は個別の条件を確認してください。映像を再利用する際は原著作者と、切り出し、消音、サイズ変更、合成、表示の重ね合わせなどの変更点を明示してください。[継承](https://creativecommons.org/licenses/by-sa/4.0/)の条件がある場合は該当する版に従ってください。パブリックドメインの表記は配布元の説明に基づきます。本人の同意、プライバシー、利用地域での扱いは別途確認が必要です。
+
+~~~sh
+python3 research/media_audit.py
+python3 -m unittest test_media_audit
+python3 research/media_audit.py --remote --cauca
+~~~
+
+最初の2つのコマンドはオフラインで実行できます。最後のコマンドはcurlで公開メタデータとCSVのみを取得して照合します。手元にある原本は `<origin-key>.src` という名前で保存し、`--originals` にフォルダーを指定すると検証できます。個人の映像やカメラの識別子を公開用の一覧に含めないでください。

@@ -1,11 +1,45 @@
-# Dataset manifest
+# Clip provenance and evaluation history
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
-CAUCAFall v5 (18 March 2025) covers 10 participants, five fall types and five daily actions at 23 FPS, 1080×960. Reserve it for subject-separated development. No CAUCAFall clips are bundled. GMDCSA-24 v2.0 (26 July 2024) covers four people in three homes and 160 H.264 files. Reconcile class counts against CSV and file hashes. After freezing the binary classifiers, we evaluated a [24-clip subset](../outputs/locked.json) from subjects 2–4. Subject 1 supplied 16 training clips. This split is now exploratory and must not serve as a fresh external evaluation.
+Reviewed 15 December 2026 · [Clip ledger](../media/provenance.json) · [Credits and terms](../media/SOURCES.md) · [Validation protocol](validation-protocol.md)
 
-Both records list CC BY 4.0. Three GMDCSA excerpts and a composite made from two of them are included with [credits and changes](../media/SOURCES.md). Review consent separately. Record URL, DOI, acquisition time, SHA-256, codec, size, FPS and counts. Pseudonymize subjects, separate media from derived poses, label synthetic scenes and keep weights outside the Apache-2.0 source distribution.
+**All 36 examples have already been examined.** We use them for demonstrations and repeatable diagnostics. We exclude them from any new test of generalization to unseen sites. The [library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en) links each excerpt to its source and related clips.
 
-- <https://data.mendeley.com/datasets/7w7fccy7ky/5>
-- <https://doi.org/10.1016/j.dib.2024.110892>
-- <https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos>
+| Inventory | What we checked |
+|---|---|
+| Playback files | 280.55 seconds of silent H.264 at 960×540 and 20 fps. The ledger records SHA-256 for each of 36 MP4s and 36 previews. |
+| 32 original files | 26 from Wikimedia Commons and six from GMDCSA-24. Some supplied several excerpts. Two excerpts also appear together in a composite. |
+| 26 groups of related clips | We connected clips that share a file, documented location, dataset participant or parent clip. Nine originals have no assigned site. The group count cannot establish how many independent sites are represented. |
+| Source verification | We checked 31 files in full. For `works`, we matched the first 30,000,001 bytes against the corresponding range of the [298,529,662-byte original](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm). Each `verifiedSHA256` covers exactly `verifiedBytes`. |
+
+For example, `deck` and `platform` come from different parts of the same recording. We grouped them with `works`, `rig` and `crane` from the same construction site. The pairs `roof` and `facade`, and `crowd` and `crossing`, also share a source within each pair. The **composite** `paired` shows the same participant performing a staged fall and picking up an object, side by side.
+
+## Releases and distribution
+
+- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5) · 18 March 2025 · [DOI](https://doi.org/10.17632/7w7fccy7ky.5) · Eraso et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ten participants performed five types of falls and five everyday actions. The publisher describes capture at 1080×960 and 23 fps. We checked filenames, participant and action labels, download URLs and hashes for [100 AVIs](cauca5.json) against the version 5 records. They were used in an [earlier external evaluation](../outputs/temporal-trial.json). No CAUCAFall videos are bundled.
+- [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · 26 July 2024 · [DOI](https://doi.org/10.5281/zenodo.12921216) · Alam et al. The archive specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The repository's [LICENSE](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/LICENSE) lists MIT. We follow the data record for video use. Eight CSVs in the [pinned release](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/tree/d3edb5d8d5c1d047270c11139396796469d08fbc) match the [file inventory](../outputs/catalogue.json), with 81 everyday activities and 79 falls. Participants 2 and 3 shared a room, as documented in [Table 22](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/). Source formats vary. The original for `backward` is 640×480 at about 14.95 fps on average.
+- The six GMDCSA-24 excerpts are `fall`, `pickup`, `ppe` (the seated control), `forward`, `backward` and `seated`. The composite brings the total to seven. The repository excludes the full source collections and third-party detector weights.
+
+## Why prior use matters
+
+| Temporal pose model | Training | Evaluation at the time |
+|---|---|---|
+| [TCN 16](../outputs/locked.json) | 16 clips from participant 1 | 24 from participants 2–4 |
+| [TCN 48](../expanded-report.json) | 48 clips from participants 1–3 | 24 from participant 4 |
+
+Within each study, training and evaluation shared no participants, rooms or source files. Across studies, 16 of the first evaluation clips later appeared in training. Eight clips appeared in both evaluations. Adding the two evaluation counts would double-count those eight.
+
+The source of `fall` appears in both training sets and in `paired`. The timing trials use `forward` and `backward`, separate recordings of a participant represented in TCN 48 training. These trials measure how often scores update. The grouping relies on published dataset labels and does not use face or body matching.
+
+## Reuse and verification
+
+The [project code](../LICENSE) uses Apache-2.0. The included [TCN 16](../gap-head.json) and [TCN 48](../expanded-head.json) coefficients carry CC BY 4.0 notices. Check the terms of each [external model](../browser-models.json). Credit the creators and describe changes such as trimming, muting, resizing, compositing and overlays. Follow the applicable version of [ShareAlike](https://creativecommons.org/licenses/by-sa/4.0/) for adaptations. Public domain labels record the rationale on each source page. Review consent, privacy and jurisdiction separately.
+
+~~~sh
+python3 research/media_audit.py
+python3 -m unittest test_media_audit
+python3 research/media_audit.py --remote --cauca
+~~~
+
+The first two commands run offline. The last uses curl to compare public metadata and CSVs only. To verify originals you already hold, name each file `<origin-key>.src` and pass its directory with `--originals`. Keep personal recordings and camera identifiers out of the public inventory.

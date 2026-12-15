@@ -1,39 +1,45 @@
-# 데이터 매니페스트
+# 공개 영상의 출처와 평가 이력
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
-## CAUCAFall
+2026년 12월 15일 검토 · [영상별 기록](../media/provenance.json) · [저작자 및 이용 조건](../media/SOURCES.ko.md) · [평가 계획](validation-protocol.ko.md)
 
-- 원본: https://data.mendeley.com/datasets/7w7fccy7ky/5
-- 고정 버전: v5, 2025-03-18 공개, DOI `10.17632/7w7fccy7ky.5`
-- 원본 페이지 표기 라이선스: CC BY 4.0
-- 구성: 대상자 10명, 낙상 5종과 ADL 5종(걷기, 뛰기/홉, 물건 줍기, 앉기, 무릎 꿇기), 행동별 AVI·PNG 프레임·TXT 분할 라벨. 원본 설명은 23 fps, 1080×960 촬영이라고 명시한다.
-- 연구 용도: 개발/내부 검증. 대상자 단위 분리 필수. 이번 프로토타입에는 사람 영상을 포함하지 않음.
-- 공개 데모 배포 판단: CC BY 4.0은 출처 표시 하에 재배포를 허용하지만, 사람 영상의 맥락·초상·동의 범위를 별도 존중한다. 따라서 공개 빌드에는 기본적으로 원본 영상을 번들하지 않고, 필요한 최소 클립을 선정한 뒤 출처/변경 표시/동의 범위를 재검토하거나 사용자 로컬 불러오기를 사용한다.
+**클립 36편은 모두 이미 검토한 자료입니다.** 데모와 재현 실험에 쓰며, 새 현장에서의 성능을 입증하는 평가에서는 제외합니다. [라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)에서 각 장면의 원본과 관련 클립을 확인할 수 있습니다.
 
-## GMDCSA-24
+| 항목 | 확인한 범위 |
+|---|---|
+| 재생 파일 | 총 280.55초, 960×540, 20fps, H.264 무음. MP4 36개와 미리보기 36개의 SHA-256을 기록했습니다. |
+| 원본 32개 | Wikimedia Commons 26개와 GMDCSA-24 6개입니다. 서로 다른 구간을 발췌하거나 두 영상을 합친 경우가 있습니다. |
+| 관련 영상 26개 그룹 | 원본, 촬영 장소, 데이터셋의 참여자 구분, 합성 관계 가운데 하나라도 겹치면 연결했습니다. 원본 9개에는 장소를 배정하지 않았습니다. 그룹 수로 독립 현장 수를 추산할 수 없습니다. |
+| 원본 검증 | 31개는 전체 파일을 확인했습니다. `works`는 [원본](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) 298,529,662바이트 중 앞 30,000,001바이트를 서버 응답과 대조했습니다. `verifiedSHA256`은 `verifiedBytes`만큼의 해시입니다. |
 
-- 논문/설명: https://doi.org/10.1016/j.dib.2024.110892
-- 원본 저장소: https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos
-- 보존 레코드: Zenodo v2.0, 2024-07-26, DOI `10.5281/zenodo.12921216`
-- Zenodo 레코드 라이선스: CC BY 4.0. 논문도 CC BY 4.0.
-- 구성: 4명, 3개 가정 환경, 160 MP4, 30 fps H.264, 약 1.95 GB. 논문 본문의 요약 수치(낙상/ADL 81/79)와 일부 디렉터리 집계가 반대로 보고된 사례가 있어, 실제 내려받은 v2.0 파일 트리와 CSV를 해시 고정한 뒤 수량을 재검증한다.
-- 대상자 1의 16편을 학습하고 동결 후 대상자 2~4의 [24편](../outputs/locked.json)을 평가했다. 이 분할은 이후 탐색용으로만 사용한다.
-- 공개 데모 배포 판단: 대상자 1의 세 클립과 그중 두 편의 합성 영상에 [출처와 변경 사항](../media/SOURCES.ko.md)을 표시해 포함한다.
+예를 들어 `deck`과 `platform`은 같은 파일의 다른 구간입니다. 두 영상은 같은 공사장에서 촬영한 `works`, `rig`, `crane`과도 한 그룹입니다. `roof`와 `facade`, `crowd`와 `crossing` 역시 각각 같은 원본에서 나왔습니다. `paired`는 한 참여자가 연기한 낙상과 물건 줍기를 나란히 배치한 **합성 영상**입니다.
 
-## 공개물의 라이선스 층 분리
+## 데이터셋 버전과 공개 범위
 
-| 층 | 현재 상태 | 배포 원칙 |
+- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5) · 2025년 3월 18일 · [DOI](https://doi.org/10.17632/7w7fccy7ky.5) · Eraso 외 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 참여자 10명, 낙상 5종과 일상 동작 5종입니다. 제공자는 1080×960, 23fps 촬영으로 설명합니다. [AVI 100개 목록](cauca5.json)의 파일명, 대상자, 행동, 다운로드 주소, 해시를 Mendeley의 버전 5 기록과 대조했습니다. [기존 외부 평가](../outputs/temporal-trial.json)에 사용했으며 사람 영상은 저장소에 넣지 않았습니다.
+- [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) · 2024년 7월 26일 · [DOI](https://doi.org/10.5281/zenodo.12921216) · Alam 외 · 데이터 레코드는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), 코드 저장소의 [LICENSE](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/LICENSE)는 MIT입니다. 영상에는 데이터 레코드의 조건을 따릅니다. [고정 버전](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/tree/d3edb5d8d5c1d047270c11139396796469d08fbc)의 CSV 8개와 [파일 목록](../outputs/catalogue.json)을 대조한 결과 일상 동작 81편, 낙상 79편입니다. [논문 표 22](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/)에 따르면 참여자 2와 3은 같은 방을 썼습니다. 원본 규격도 다릅니다. `backward`의 원본은 640×480, 평균 약 14.95fps입니다.
+- GMDCSA-24 발췌본은 `fall`, `pickup`, `ppe`(실제 내용은 앉기), `forward`, `backward`, `seated` 여섯 편입니다. 합성본 한 편을 더해 일곱 편을 공개합니다. 전체 원본과 외부 검출기 가중치는 포함하지 않습니다.
+
+## 학습 이력을 확인하는 이유
+
+| 자세 시계열 모델 | 학습 | 당시 평가 |
 |---|---|---|
-| 데이터/클립 | CAUCAFall v5 CC BY 4.0; GMDCSA-24 Zenodo v2.0 CC BY 4.0 | 사람 영상은 기본 미번들, 로컬 불러오기 우선 |
-| 이 프로토타입 코드 | Apache-2.0 | 저장소의 LICENSE 참조 |
-| 모델 가중치 | OpenMMLab 체크포인트를 로컬 추론에 사용 | 게시물에서 제외. 출처와 해시는 실험 문서에 기록 |
-| 합성 포즈 | 이 저장소에서 생성한 좌표 | 화면에 항상 ‘합성’ 표시 |
+| [TCN 16](../outputs/locked.json) | 참여자 1의 16편 | 참여자 2~4의 24편 |
+| [TCN 48](../expanded-report.json) | 참여자 1~3의 48편 | 참여자 4의 24편 |
 
-## 로컬 반입 체크리스트
+두 실험 모두 각 실험 안에서는 학습과 평가의 참여자·촬영 방·파일이 겹치지 않습니다. 다만 첫 평가의 16편을 다음 모델의 학습에 다시 사용했고, 두 평가에 공통으로 들어간 영상은 8편입니다. 평가 표본 수를 더하면 중복됩니다.
 
-1. 출처 URL, 버전 태그/DOI, 다운로드 시각, 압축파일 SHA-256을 기록한다.
-2. 압축 해제 후 파일 목록·클립 수·코덱·FPS·해상도를 스크립트로 검증한다.
-3. 대상자 ID는 split에만 쓰고 공개 화면/결과 파일에는 가명화한다.
-4. 원본 영상과 파생 스켈레톤을 분리 보관하고, 스켈레톤 전용 내보내기에 원본 경로·파일명·영구 식별자를 넣지 않는다.
-5. 파생 주석/포즈 파일에는 원 데이터 귀속과 변환 도구 버전만 남긴다.
+`fall` 원본은 두 모델의 학습에 들어갔고 `paired`에도 쓰였습니다. 4채널 시간 측정용 `forward`와 `backward`는 TCN 48 학습에 참여한 사람이 다른 동작을 연기한 영상입니다. 점수가 얼마나 자주 갱신되는지 확인하는 용도입니다. 얼굴이나 신체 특징으로 사람을 대조하지 않습니다.
+
+## 재사용과 재검증
+
+프로젝트 [코드](../LICENSE)는 Apache-2.0입니다. 제공한 [TCN 16](../gap-head.json)과 [TCN 48](../expanded-head.json) 계수에는 CC BY 4.0을 표시했습니다. [외부 모델](../browser-models.json)은 모델별 조건을 확인하세요. 발췌·음소거·크기 변경·합성·화면 표시 등 변경 내용을 원저작자와 함께 밝히고, [동일조건변경허락](https://creativecommons.org/licenses/by-sa/4.0/) 자료를 가공할 때는 해당 버전의 조건을 따르세요. 퍼블릭 도메인은 각 파일의 출처에 적힌 근거를 기록한 것입니다. 인물의 동의, 사생활, 사용 지역의 조건은 별도 검토가 필요합니다.
+
+~~~sh
+python3 research/media_audit.py
+python3 -m unittest test_media_audit
+python3 research/media_audit.py --remote --cauca
+~~~
+
+앞의 두 명령은 로컬에서 실행합니다. 마지막 명령은 curl로 공개 메타데이터와 CSV만 대조합니다. 이미 가지고 있는 원본은 파일명을 `<origin-key>.src`로 맞춘 뒤 `--originals`로 폴더를 지정해 검사할 수 있습니다. 자체 영상과 카메라 식별자는 공개 목록에 추가하지 않습니다.

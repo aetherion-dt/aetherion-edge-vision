@@ -1,0 +1,1245 @@
+{
+  "schema": 1,
+  "reviewedOn": "2026-12-15",
+  "scope": "published-diagnostics",
+  "newHoldoutCount": 0,
+  "transform": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "audio": false,
+    "encoding": "H.264",
+    "preview": "JPEG"
+  },
+  "datasets": {
+    "cauca": {
+      "version": "5",
+      "doi": "10.17632/7w7fccy7ky.5",
+      "release": "2025-03-18",
+      "record": "https://data.mendeley.com/datasets/7w7fccy7ky/5",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "inventory": "research/cauca5.json",
+      "inventorySHA256": "832049aee153af511cdc9a29ba0d1089cf42b13e5feff5d4216270fd52d88c1f",
+      "evaluated": 100,
+      "bundled": 0
+    },
+    "gmd": {
+      "version": "2.0",
+      "doi": "10.5281/zenodo.12921216",
+      "release": "2024-07-26",
+      "record": "https://zenodo.org/records/12921216",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "archiveMD5": "49bf4eb15a84cc84cb0a4f9c6ddd59e6",
+      "tag": "v2.0",
+      "commit": "d3edb5d8d5c1d047270c11139396796469d08fbc",
+      "repositoryLicense": "MIT",
+      "repositoryNotice": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/LICENSE",
+      "roomKey": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11416611/",
+      "csvBlobs": {
+        "Subject 1/ADL.csv": "37fa2dd0be81c9e0797c5d836a0292da2fbbae80",
+        "Subject 1/Fall.csv": "40898f777c8d638cb1e7f42cdcc248ecd17c047c",
+        "Subject 2/ADL.csv": "f6dda2fa71c3713f44f67dcc114734201dabed0f",
+        "Subject 2/Fall.csv": "7e5948a55920e36f9dfbe09f26b82872e579ff1c",
+        "Subject 3/ADL.csv": "0da3100053e0c81e941e21c3c55bd39cf7d27bc3",
+        "Subject 3/Fall.csv": "3ba8e56da365392689da0f755ef0f7a5542b5545",
+        "Subject 4/ADL.csv": "4bfee7bf891512d552ed21deff7cbdce40696e5f",
+        "Subject 4/Fall.csv": "ccd21f4e4e552caca9bbfb67d823569c0e2f9254"
+      },
+      "inventory": "outputs/catalogue.json",
+      "inventorySHA256": "adc63c541deba8c8c6ebb7fc08cb3f1ce1fcafb4f47f3a8cfb85ba16bbf33af9",
+      "seen": 160,
+      "folderCounts": {
+        "ADL": 81,
+        "Fall": 79
+      },
+      "bundled": 6
+    }
+  },
+  "origins": {
+    "wc-165740711": {
+      "url": "https://commons.wikimedia.org/wiki/File:Fitting_cellular_network_mobile_phone_antenna_mounts.webm",
+      "revision": 1300452110,
+      "fileVersion": "2025-05-21T11:34:31Z",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 34068939,
+      "sourceSHA1": "a2ab8227a91908f274d340fa498824b71ddeff5c",
+      "verifiedBytes": 34068939,
+      "verifiedSHA256": "5aa9f3ab9addaec068f5105a9feb75f7cf18ef9944f87f7f15891a8d76e165cb",
+      "location": null
+    },
+    "wc-75051566": {
+      "url": "https://commons.wikimedia.org/wiki/File:Asphalt_Paving_Soundscape.webm",
+      "revision": 1031519123,
+      "fileVersion": "2018-12-14T13:12:05Z",
+      "author": "Antti Makkonen",
+      "credit": "Sounds of Changes",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 106168037,
+      "sourceSHA1": "84790b2b1797431d0bd504ba1e40666264af553a",
+      "verifiedBytes": 106168037,
+      "verifiedSHA256": "a5b80e17c0c593d7feb7009849fddc39bd60cafb875b4c943fded23de8cabe3c",
+      "location": null
+    },
+    "wc-187540382": {
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm",
+      "revision": 1316777914,
+      "fileVersion": "2026-03-31T11:46:27Z",
+      "author": "LarsMueller",
+      "license": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "reuse": "waiver",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 7898472,
+      "sourceSHA1": "71ca6c93bebb57b4d1c82f9b0a44318cee6d0468",
+      "verifiedBytes": 7898472,
+      "verifiedSHA256": "91d52597960827b9aa6709ebbfcf5047160f83c31331d1f47efddd7d915d3d10",
+      "location": "berlin-a100"
+    },
+    "wc-78012677": {
+      "url": "https://commons.wikimedia.org/wiki/File:House_Fire._A_firefighter_training_exercise.webm",
+      "revision": 1073441861,
+      "fileVersion": "2019-04-14T01:48:41Z",
+      "author": "Vandross01",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 140631946,
+      "sourceSHA1": "dc70ed1aa7ae6329a7f064ef89585fa093922ff7",
+      "verifiedBytes": 140631946,
+      "verifiedSHA256": "39a717cb05ff68b4b7e87158af6c1a55b8c91c9c13d764e48f0d4589f8f19697",
+      "location": null
+    },
+    "wc-163178973": {
+      "url": "https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm",
+      "revision": 1300460812,
+      "fileVersion": "2025-04-04T17:24:09Z",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 192515448,
+      "sourceSHA1": "7c4650b89014cb4f1fed8f4b122e4e1be7a615b0",
+      "verifiedBytes": 192515448,
+      "verifiedSHA256": "2aa2e3f900a8deb612b90cade2577b7289542c5ffc9b7aacd14a36d688d2203d",
+      "location": "moira-close"
+    },
+    "wc-81678205": {
+      "url": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_(video).webm",
+      "revision": 1154429684,
+      "fileVersion": "2019-08-28T15:13:43Z",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 57744273,
+      "sourceSHA1": "d6b663956b4ba8e2fe846359f2f6adc197e57ccf",
+      "verifiedBytes": 57744273,
+      "verifiedSHA256": "b002bee56f416eddcc4dc3fb78079fe1ef4b13d47bf925930ee20a22a7487cde",
+      "location": "shibuya-crossing"
+    },
+    "wc-165546409": {
+      "url": "https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm",
+      "revision": 1300433045,
+      "fileVersion": "2025-05-18T17:41:11Z",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 152513787,
+      "sourceSHA1": "b7d0774ea63747d21d601aad56fd8f6e9198b148",
+      "verifiedBytes": 152513787,
+      "verifiedSHA256": "363c0dc47800d27a894a26bbbf570729d5e7c4a190f33fdd092a37aa546c6b46",
+      "location": "moira-close"
+    },
+    "wc-78012408": {
+      "url": "https://commons.wikimedia.org/wiki/File:House_on_fire_in_Lithonia_GA_9-25-2017.webm",
+      "revision": 1220391442,
+      "fileVersion": "2019-04-14T01:09:29Z",
+      "author": "Local Black Biz",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "sourceBytes": 74126543,
+      "sourceSHA1": "d6414ed1cbfbb8aae0b32d3ec4dedae8779f0644",
+      "verifiedBytes": 74126543,
+      "verifiedSHA256": "a8bcef249eeaca78c0729ea7cf0ec09799dd85ab01519525fd44582ab914cc7e",
+      "location": "lithonia"
+    },
+    "wc-92793578": {
+      "url": "https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_08.ogv",
+      "revision": 1253198868,
+      "fileVersion": "2020-08-01T10:06:57Z",
+      "author": "Mostafameraji",
+      "license": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "reuse": "waiver",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 28489309,
+      "sourceSHA1": "63ec517498d34755550d997f16ceeb38bd737887",
+      "verifiedBytes": 28489309,
+      "verifiedSHA256": "8794cd8b78d9d4179635b0b62ddebd2e943eecdad11efa3255c11579b9e17b38",
+      "location": null
+    },
+    "wc-16171311": {
+      "url": "https://commons.wikimedia.org/wiki/File:Two_level_parking_operation,_Central_mall,_Bellandur,_Bangalore.ogv",
+      "revision": 1275602328,
+      "fileVersion": "2011-08-21T07:06:04Z",
+      "author": "Rameshng",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reuse": "share-alike",
+      "size": [
+        640,
+        480
+      ],
+      "sourceBytes": 4052978,
+      "sourceSHA1": "ce9d1b138669556aff33ecaeae82de35d0dcb495",
+      "verifiedBytes": 4052978,
+      "verifiedSHA256": "d844a7113dc0424ea954ba38e3d1db15a807d4bce1733649d445cb2d7d7a8825",
+      "location": "bellandur"
+    },
+    "wc-81894312": {
+      "url": "https://commons.wikimedia.org/wiki/File:Parking_space_in_Ljubljana.webm",
+      "revision": 1137936369,
+      "fileVersion": "2019-09-05T08:13:08Z",
+      "author": "Sounds of Changes",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 10148888,
+      "sourceSHA1": "86fb138075e58ea59254ee582e7026507f695064",
+      "verifiedBytes": 10148888,
+      "verifiedSHA256": "4a3c319e4e39c447ab656f563d7ed01e5343512540279e8ae0ef46b499990bef",
+      "location": "ljubljana"
+    },
+    "wc-37137566": {
+      "url": "https://commons.wikimedia.org/wiki/File:Grozny_Publishing_House_on_fire.webm",
+      "revision": 1286042339,
+      "fileVersion": "2014-12-04T14:27:49Z",
+      "author": "Media News",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        640,
+        360
+      ],
+      "sourceBytes": 1504103,
+      "sourceSHA1": "7db334e9bc140fc3860b853b766cd255e2556f7f",
+      "verifiedBytes": 1504103,
+      "verifiedSHA256": "3681362e60d986ae2b3c9765d602ad684f54c19ff5a56283b1b521e90b98d7b0",
+      "location": "grozny"
+    },
+    "wc-120169041": {
+      "url": "https://commons.wikimedia.org/wiki/File:Kwasa_Damansara_Station_2.webm",
+      "revision": 678018984,
+      "fileVersion": "2022-07-07T04:03:42Z",
+      "author": "Slleong",
+      "license": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "reuse": "waiver",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 19951983,
+      "sourceSHA1": "240fd759323e0c40c2db5c6b58ff16dc9e6f6998",
+      "verifiedBytes": 19951983,
+      "verifiedSHA256": "4b7a4fce643a781a7e810ad6e915ca7f67fbcb271420494efd81ace451bcff85",
+      "location": "kwasa-damansara"
+    },
+    "wc-47068341": {
+      "url": "https://commons.wikimedia.org/wiki/File:A_construction_framer_talks_about_protecting_his_crew_from_falls.webm",
+      "revision": 1302574909,
+      "fileVersion": "2016-11-02T14:14:45Z",
+      "author": "NIOSH",
+      "credit": "National Institute for Occupational Safety and Health",
+      "license": "Public domain (US)",
+      "terms": "https://commons.wikimedia.org/wiki/File:A_construction_framer_talks_about_protecting_his_crew_from_falls.webm",
+      "reuse": "pd-us",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 53223060,
+      "sourceSHA1": "c22c34254bac6c1630ff3ff3dba2ae181b0b0706",
+      "verifiedBytes": 53223060,
+      "verifiedSHA256": "017422936ccbab19830136730acec895fb788a06b6e1b195a3cb300530d2728a",
+      "location": null
+    },
+    "wc-116592200": {
+      "url": "https://commons.wikimedia.org/wiki/File:Jane_M._Byrne_Interchange_Traffic.webm",
+      "revision": 1258963771,
+      "fileVersion": "2022-04-02T04:03:19Z",
+      "author": "Sea Cow",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 68914193,
+      "sourceSHA1": "843bef9b3e7f3ca038f544ce74bde219c1f321eb",
+      "verifiedBytes": 68914193,
+      "verifiedSHA256": "f9cc9b37426aa60bc4f12f1fcfd64c577d805543cf8be45e3fcd7795f6bce3a1",
+      "location": "byrne-interchange"
+    },
+    "wc-37243335": {
+      "url": "https://commons.wikimedia.org/wiki/File:Malta_-_Mdina_-_Lorenzo_Calleja_ditch_-_Il-Foss_tal-Imdina_(construction)_02_(1)_ies.webm",
+      "revision": 752753144,
+      "fileVersion": "2014-12-11T12:53:16Z",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 88109988,
+      "sourceSHA1": "dce3faf92ff43a9f7da0341e08e0b4ab61af66dd",
+      "verifiedBytes": 88109988,
+      "verifiedSHA256": "990f8dfa5196c39e15662c480c98e0fe86380b2080d5cdeda80b624c3dcad89c",
+      "location": "mdina-ditch"
+    },
+    "wc-143479347": {
+      "url": "https://commons.wikimedia.org/wiki/File:Cars_Passing_by_at_Night.webm",
+      "revision": 1115223205,
+      "fileVersion": "2024-01-03T17:59:07Z",
+      "author": "Maximilian Schönherr",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        3840,
+        2160
+      ],
+      "sourceBytes": 3827853,
+      "sourceSHA1": "5d72933f921bcd3dda2a16ba73405deaead8a2fe",
+      "verifiedBytes": 3827853,
+      "verifiedSHA256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+      "location": null
+    },
+    "wc-198394225": {
+      "url": "https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm",
+      "revision": 1269449350,
+      "fileVersion": "2026-08-29T10:13:52Z",
+      "author": "Supercircuits",
+      "license": "Public domain",
+      "terms": "https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm",
+      "reuse": "pd-automated",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 67736771,
+      "sourceSHA1": "d1115753bffc8967898779dfedfa5fe609bdb530",
+      "verifiedBytes": 67736771,
+      "verifiedSHA256": "ff14641c693dbd1e78b1d22042876b5d3a4068c3301be8d07e504dd592debfaa",
+      "location": null
+    },
+    "wc-204582114": {
+      "url": "https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm",
+      "revision": 1313825532,
+      "fileVersion": "2026-12-10T02:33:06Z",
+      "author": "Alexis Jazz",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        3840,
+        2160
+      ],
+      "sourceBytes": 57758093,
+      "sourceSHA1": "bd89b5b718db66a6f68058c083a0489adc3b89c4",
+      "verifiedBytes": 57758093,
+      "verifiedSHA256": "e7c588b4bbb72f46ebc983f10efab4ca74501de69e7e9d9532e8083d8cf91625",
+      "location": "las-vegas"
+    },
+    "wc-133744712": {
+      "url": "https://commons.wikimedia.org/wiki/File:Two_Wheeler_Parking_at_Puri_for_Suna_Besha_in_2023.webm",
+      "revision": 939022349,
+      "fileVersion": "2023-06-29T15:24:56Z",
+      "author": "Government of Odisha",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "sourceBytes": 3677911,
+      "sourceSHA1": "785b5d4ba1fbad2607503d1a458063981b5f2234",
+      "verifiedBytes": 3677911,
+      "verifiedSHA256": "9d1296e5baa4c7102f1be715f309b7eb027463412abce1c087794b00c7fe8685",
+      "location": "puri-parking"
+    },
+    "wc-165760259": {
+      "url": "https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm",
+      "revision": 1300475712,
+      "fileVersion": "2025-05-21T17:04:59Z",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 109171558,
+      "sourceSHA1": "c2afa0a5d5371eebfc6fa0184db3a1c7d426a978",
+      "verifiedBytes": 109171558,
+      "verifiedSHA256": "2d152eef0a4e541695fbbc7c4784e177d824b6ccc020ea2c91c806bfaf71c5f8",
+      "location": "moira-close"
+    },
+    "wc-146312004": {
+      "url": "https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm",
+      "revision": 1134075726,
+      "fileVersion": "2024-03-12T13:17:03Z",
+      "author": "Akum20",
+      "license": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "reuse": "waiver",
+      "size": [
+        1080,
+        1920
+      ],
+      "sourceBytes": 6674729,
+      "sourceSHA1": "e0529f1f504c8c9978ea6dcd1fa3cb9370ce67b0",
+      "verifiedBytes": 6674729,
+      "verifiedSHA256": "f7cbf03f56e0a864ddba057c47b8a67c57f176e10e04995c59e14d8ab00024d7",
+      "location": null
+    },
+    "wc-6324762": {
+      "url": "https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv",
+      "revision": 845315504,
+      "fileVersion": "2009-03-24T04:34:27Z",
+      "author": "Ds02006",
+      "license": "Public domain",
+      "terms": "https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv",
+      "reuse": "pd-declaration",
+      "size": [
+        320,
+        240
+      ],
+      "sourceBytes": 2064108,
+      "sourceSHA1": "a129777daa4785527f501524d77a2677af5beb7c",
+      "verifiedBytes": 2064108,
+      "verifiedSHA256": "030b311d8683fac06313cb580a4618eca2e44f7b2ab582afca1d7a0c8a9b793a",
+      "location": null
+    },
+    "wc-106350925": {
+      "url": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm",
+      "revision": 1172753940,
+      "fileVersion": "2021-06-07T10:10:22Z",
+      "author": "Huangdan2060",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        2160,
+        3840
+      ],
+      "sourceBytes": 120688752,
+      "sourceSHA1": "7e5442ff4b6edab1d19ccbfe6a843ed4432d9326",
+      "verifiedBytes": 120688752,
+      "verifiedSHA256": "22ff7b88d8555ad4106960572a72d5973a065c6db9c4ee429d2dcc34728313af",
+      "location": "changsha"
+    },
+    "wc-77989854": {
+      "url": "https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm",
+      "revision": 1031482868,
+      "fileVersion": "2019-04-13T09:08:51Z",
+      "author": "Marius Nilsen",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "reuse": "attribution",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 319132715,
+      "sourceSHA1": "10c1ebe7f68cc93baa5fcdf28a9cbc96070e1861",
+      "verifiedBytes": 319132715,
+      "verifiedSHA256": "6c26e3ffb0b609be544d7908b1439e7f2d776e8dec4ec2c335f982b4d73726f4",
+      "location": "windsor"
+    },
+    "wc-165663582": {
+      "url": "https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm",
+      "revision": 1300510859,
+      "fileVersion": "2025-05-20T12:01:43Z",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reuse": "share-alike",
+      "size": [
+        1920,
+        1080
+      ],
+      "sourceBytes": 298529662,
+      "sourceSHA1": "393b0cc406733258f6303435219510622ac4fe10",
+      "verifiedBytes": 30000001,
+      "verifiedSHA256": "55276840568d2acfa7507b37e9657d307333cf61003f770e84a43422eaf9b6a0",
+      "location": "moira-close"
+    },
+    "gmd-fall": {
+      "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%201/Fall/05.mp4",
+      "dataset": "gmd",
+      "path": "Subject 1/Fall/05.mp4",
+      "gitBlob": "4e13ed24f6c2af7062b64b1920ef706c51efe94b",
+      "author": "Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "avgFPS": "5220000/175729",
+      "sourceBytes": 5872655,
+      "verifiedBytes": 5872655,
+      "verifiedSHA256": "1aad4e2ee93b5498283fdc4a0478a5913dffc2ac8e2538574cd821ffb1b485f1",
+      "location": "gmd-room-1",
+      "trainClip": [
+        "16",
+        "48"
+      ],
+      "trainParticipant": [
+        "16",
+        "48"
+      ]
+    },
+    "gmd-pickup": {
+      "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%201/ADL/15.mp4",
+      "dataset": "gmd",
+      "path": "Subject 1/ADL/15.mp4",
+      "gitBlob": "903da9245132cf70c10124edd0625c958f702cb8",
+      "author": "Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "avgFPS": "6360000/215077",
+      "sourceBytes": 7233079,
+      "verifiedBytes": 7233079,
+      "verifiedSHA256": "2cf0d421cfd8e34280bf02afc67a4f1d1abee3cd87a23f11e69ef393fedc6fdb",
+      "location": "gmd-room-1",
+      "trainClip": [],
+      "trainParticipant": [
+        "16",
+        "48"
+      ]
+    },
+    "gmd-ppe": {
+      "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%201/ADL/13.mp4",
+      "dataset": "gmd",
+      "path": "Subject 1/ADL/13.mp4",
+      "gitBlob": "47068d10cf263c6a6c5f9954a7d46fc90bd999ef",
+      "author": "Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "avgFPS": "116875/3941",
+      "sourceBytes": 6219096,
+      "verifiedBytes": 6219096,
+      "verifiedSHA256": "406dd142be0bf973302caabf38f1109d939b5f0154ef88158b3adc5a50859d51",
+      "location": "gmd-room-1",
+      "trainClip": [],
+      "trainParticipant": [
+        "16",
+        "48"
+      ]
+    },
+    "gmd-forward": {
+      "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/17.mp4",
+      "dataset": "gmd",
+      "path": "Subject 2/Fall/17.mp4",
+      "gitBlob": "cd27e0f072418fbe9ef8d07b5b8c25efae825de5",
+      "author": "Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "avgFPS": "5820000/194921",
+      "sourceBytes": 6754763,
+      "verifiedBytes": 6754763,
+      "verifiedSHA256": "6dac7d85d2cca8c4ca334b416fbe1e52c059ae71769a5aa72c0671beb58c45fa",
+      "location": "gmd-room-2",
+      "trainClip": [],
+      "trainParticipant": [
+        "48"
+      ]
+    },
+    "gmd-backward": {
+      "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%202/Fall/13.mp4",
+      "dataset": "gmd",
+      "path": "Subject 2/Fall/13.mp4",
+      "gitBlob": "dfc8b89268975d8200782a2d396309dfe76c13b0",
+      "author": "Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        640,
+        480
+      ],
+      "avgFPS": "16625/1112",
+      "sourceBytes": 1617503,
+      "verifiedBytes": 1617503,
+      "verifiedSHA256": "1d98ea500dd2d74e281d4e60f23d882d122dad868d7a8db5113b24c01c99ef7e",
+      "location": "gmd-room-2",
+      "trainClip": [],
+      "trainParticipant": [
+        "48"
+      ]
+    },
+    "gmd-seated": {
+      "url": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/d3edb5d8d5c1d047270c11139396796469d08fbc/Subject%204/Fall/15.mp4",
+      "dataset": "gmd",
+      "path": "Subject 4/Fall/15.mp4",
+      "gitBlob": "fd98b031b3a758ef77ac683e56df46a1ab991f54",
+      "author": "Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "size": [
+        1280,
+        720
+      ],
+      "avgFPS": "1087500/36371",
+      "sourceBytes": 5091720,
+      "verifiedBytes": 5091720,
+      "verifiedSHA256": "4a1867bbff15a80893f081419b2953bb55b0fccb29e66c80c809dd8e0c02144f",
+      "location": "gmd-room-3",
+      "trainClip": [],
+      "trainParticipant": []
+    }
+  },
+  "clips": {
+    "antenna": {
+      "origin": [
+        "wc-165740711"
+      ],
+      "start": 94,
+      "frames": 159,
+      "sha256": "4db0a8173de7d56b49bb397747161f546041cc8f9a9c48d4ed94d1859d9ddc8f",
+      "previewSHA256": "14be6be325d7c19bed36db4b2abd392da7cfecb549caab4808c8cbf5bc4d367b",
+      "group": "wc-165740711",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "asphalt": {
+      "origin": [
+        "wc-75051566"
+      ],
+      "start": 59,
+      "frames": 160,
+      "sha256": "8a504e3d1e43709b4e27a083eba674016d75bbdc5c406ee0f31887c4791a9e0b",
+      "previewSHA256": "6a8e1e4a95b7eb383e80ee4d04bef00d88200768660f55ef6b3191db10350fe1",
+      "group": "wc-75051566",
+      "exposure": [
+        "public-demo",
+        "detector-comparison",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "backward": {
+      "origin": [
+        "gmd-backward"
+      ],
+      "start": 0,
+      "frames": 178,
+      "sha256": "3c5de58300a31095e6c654c561ce714a33ce86ca57a4f4f7540786c5e5d82d60",
+      "previewSHA256": "4233e450a4f7a6d121d663ebe36f77f9f9b573b56937a55cdd83b223ba7bc8c0",
+      "group": "gmd-room-2",
+      "exposure": [
+        "public-demo",
+        "cadence",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "berlin": {
+      "origin": [
+        "wc-187540382"
+      ],
+      "start": 0,
+      "frames": 160,
+      "sha256": "5db00ad5864377efbd180a52b5cbb6c35f598be9e1fd98a475250bc0fb6698c7",
+      "previewSHA256": "9c39b908245842c374fcb0ba8df76d96905d9f804e70af5ce922f3cdaee07b9c",
+      "group": "berlin-a100",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "burn": {
+      "origin": [
+        "wc-78012677"
+      ],
+      "start": 38,
+      "frames": 160,
+      "sha256": "2d4d567314a06e7f5500359a21a3e8a6fb2e82104ef3da360617d3d390b7476c",
+      "previewSHA256": "059582d154ee334dc610bd790e67c5eb87c6bdf6a3cfd01486657c14ae579921",
+      "group": "wc-78012677",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "crane": {
+      "origin": [
+        "wc-163178973"
+      ],
+      "start": 91,
+      "frames": 180,
+      "sha256": "7179d6101a3ced812fbf616106dd6315160bdd6d4178def09e0312beb49adb16",
+      "previewSHA256": "e2650aeca30720a3848d821c85b687421cfe4bd52f7194e1606e52cb330bd3bb",
+      "group": "moira-close",
+      "exposure": [
+        "public-demo",
+        "cadence",
+        "long-playback",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "crossing": {
+      "origin": [
+        "wc-81678205"
+      ],
+      "start": 54.5,
+      "frames": 80,
+      "sha256": "f7c04b4f75bff7a0a7295f7c621023108fd33c104b751ae76db2ab445fefcfe1",
+      "previewSHA256": "38f60c8109da1501a7429fdab7a4a457fca13fecc1f07b7f33cea02ebfb0ebed",
+      "group": "shibuya-crossing",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "crowd": {
+      "origin": [
+        "wc-81678205"
+      ],
+      "start": 0,
+      "frames": 240,
+      "sha256": "f59b39b531a8d97b3f17830abf4a782217f031f3b01db0551fbe800bbc4e1e8e",
+      "previewSHA256": "a2aadb6cdb9d5e764d3576dbd85cb206c7e0394a1fabcb7cc01266c3da9a563b",
+      "group": "shibuya-crossing",
+      "exposure": [
+        "public-demo",
+        "detector-comparison",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "deck": {
+      "origin": [
+        "wc-165546409"
+      ],
+      "start": 1,
+      "frames": 180,
+      "sha256": "9c685afd0c28f4588da576f28be3972bb92479b4b8518ba6efd1fab63ddc9af7",
+      "previewSHA256": "d8dd81c73fe42b94d40df483ea84de2536f5a6456db8de5937f89d29567ee52e",
+      "group": "moira-close",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "facade": {
+      "origin": [
+        "wc-78012408"
+      ],
+      "start": 248,
+      "frames": 180,
+      "sha256": "53a0eb766cc2e0799b527b7fd973e3a60f5d41106e8cc6d800dbe715ef881bc7",
+      "previewSHA256": "f45b738da3fd9abf8c9c884977976ff23cc874fb16ce9c72ecdab4b1dd9874f0",
+      "group": "lithonia",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "fall": {
+      "origin": [
+        "gmd-fall"
+      ],
+      "start": 0,
+      "frames": 117,
+      "sha256": "6ac59c4bbc521e9818655c9f2ed22188e036780123ce1422a40dd65b42ef8022",
+      "previewSHA256": "1f3576121a5ec416211457cdb808c67dd531c4b12149eb5729419ba3cfc8ea43",
+      "group": "gmd-room-1",
+      "exposure": [
+        "public-demo",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "fire": {
+      "origin": [
+        "wc-92793578"
+      ],
+      "start": 0,
+      "frames": 160,
+      "sha256": "85faee6a6e9e0a9d0c86452e14febf5d37b677017baa40359afe70d4f0db9947",
+      "previewSHA256": "c8a2e5dbfa5288f187c2b8706f9db70f9d36d5afafc5e87d3a64e178e62a8367",
+      "group": "wc-92793578",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "forward": {
+      "origin": [
+        "gmd-forward"
+      ],
+      "start": 0,
+      "frames": 130,
+      "sha256": "78042d96342284e78c043f6f74c64b6759dbcc64048d26d4e13b23784ee4eefb",
+      "previewSHA256": "7641dc1d98bc3b1e1ebd5b76f1adf7b00b091152a82206cd915961a697054b8a",
+      "group": "gmd-room-2",
+      "exposure": [
+        "public-demo",
+        "cadence",
+        "long-playback",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "garage": {
+      "origin": [
+        "wc-16171311"
+      ],
+      "start": 14,
+      "frames": 160,
+      "sha256": "637fa1a80060efbb16b6fe5b924216d7df41b203bad4d7fd2bc8e24e12d29bdb",
+      "previewSHA256": "5e011b23e00119bf88e492c9517e788e6e990e1639438c8706ec0411dc2f788f",
+      "group": "bellandur",
+      "exposure": [
+        "public-demo",
+        "detector-comparison",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "gate": {
+      "origin": [
+        "wc-81894312"
+      ],
+      "start": 2,
+      "frames": 180,
+      "sha256": "47e110cdd0b52b2f6a4671536c95079042db4fd03449aae67aef96832bf9c748",
+      "previewSHA256": "627533e0bf73f7b2aa8db6c3fc3524654d1836710f6cfc8d30a2695498a58eb9",
+      "group": "ljubljana",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "grozny": {
+      "origin": [
+        "wc-37137566"
+      ],
+      "start": 3,
+      "frames": 160,
+      "sha256": "85d84ac449a82963a777df1458e7e67f031d84e3d39ee39f3e660a469ae4413a",
+      "previewSHA256": "6069b520172b1eaa703caa9ab570aeff46d15de8d676a6d7ed2db4002ad5187b",
+      "group": "grozny",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "hall": {
+      "origin": [
+        "wc-120169041"
+      ],
+      "start": 9,
+      "frames": 160,
+      "sha256": "ef359221ccb32db96b19773bbea5ed5a7c096e636c81349921e70d7be9950038",
+      "previewSHA256": "0deec94cdb77e7fcc207cc8e61a2f0f961289e1a3a43335bbfb98758549b464c",
+      "group": "kwasa-damansara",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "helmet": {
+      "origin": [
+        "wc-47068341"
+      ],
+      "start": 109,
+      "frames": 159,
+      "sha256": "38f01f06c204da72c7f403af96491edf3564118095e9a53f90235bcaae337ac0",
+      "previewSHA256": "d5c74c60b48fa44a0938b6f62fc9f3112d1afe6987e13d45d056127b3f3d96c1",
+      "group": "wc-47068341",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "junction": {
+      "origin": [
+        "wc-116592200"
+      ],
+      "start": 4,
+      "frames": 160,
+      "sha256": "29d836ab57b8589a49317d46c2a7252c9f8c58e6cf2d9348a7b2a05592f011fa",
+      "previewSHA256": "28eee8061a43423d25bc326a15e79e9bd2cd7227949ab3cfc4c9fad2cdd286c0",
+      "group": "byrne-interchange",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "mdina": {
+      "origin": [
+        "wc-37243335"
+      ],
+      "start": 54,
+      "frames": 160,
+      "sha256": "eaf3bb7deb54f6d614cd0a0b153492dedc09168000d24774bca93ec3b161b00b",
+      "previewSHA256": "ee9c56cf05c1ffc51a31d133f49e7154074cbe2107faa5e0bd742ace8fa03daa",
+      "group": "mdina-ditch",
+      "exposure": [
+        "public-demo",
+        "detector-comparison",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "night": {
+      "origin": [
+        "wc-143479347"
+      ],
+      "start": 6,
+      "frames": 160,
+      "sha256": "280e8e1a387dae685e68cd5758c6b6fd581ce42fd0aaf9d5ae20311168088025",
+      "previewSHA256": "448e35efc2ad27a3cc890916786807ec5b3a0ba51a12a00f1d59de08390d80a9",
+      "group": "wc-143479347",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "paired": {
+      "origin": [
+        "gmd-fall",
+        "gmd-pickup"
+      ],
+      "start": 0,
+      "frames": 117,
+      "sha256": "5f794ffe8fe423da3abf727046f60fb861de648a44058ef6a68e016e3afdc2e8",
+      "previewSHA256": "42a85b07b9927dc58d7a99e8e88b3b83414c2b1d8ded58beffc3d380dec67700",
+      "group": "gmd-room-1",
+      "exposure": [
+        "public-demo",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic",
+      "composition": [
+        "fall",
+        "pickup"
+      ]
+    },
+    "parking": {
+      "origin": [
+        "wc-198394225"
+      ],
+      "start": 8,
+      "frames": 120,
+      "sha256": "3268475875c86e2a8f4e8eddf3363aee5050186327700824241a49376dc4281e",
+      "previewSHA256": "4ee7b230b2bc22262482114782d010d9482b09c1433e5e2730f5502acbd26aab",
+      "group": "wc-198394225",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "paver": {
+      "origin": [
+        "wc-204582114"
+      ],
+      "start": 19,
+      "frames": 160,
+      "sha256": "180306362c4e9c4a130321e0ff4250a6c4585fb157d562b000901f254412793f",
+      "previewSHA256": "98450130c60d007954389b769d2a68bf76e589de9c2bc7615874cc4458c8e27e",
+      "group": "las-vegas",
+      "exposure": [
+        "public-demo",
+        "detector-comparison",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "pickup": {
+      "origin": [
+        "gmd-pickup"
+      ],
+      "start": 0,
+      "frames": 143,
+      "sha256": "b57988f250b65fe059a2575288ee14d4e3311168a063ee1bffc38b7775655bf4",
+      "previewSHA256": "35cf77fc90b8f3c0dbb6e42c01c1a7e92e196d556d5c9e9abf060a29439f59c0",
+      "group": "gmd-room-1",
+      "exposure": [
+        "public-demo",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "platform": {
+      "origin": [
+        "wc-165546409"
+      ],
+      "start": 209,
+      "frames": 180,
+      "sha256": "780e67bca18d68c8614f0d06ae91663cc3e08d3d7fa0e9e8afedf82aba9e44f6",
+      "previewSHA256": "eec9d68bb8631a5a304d889176a8603807d1a0cf159520f258cd321543324aed",
+      "group": "moira-close",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "ppe": {
+      "origin": [
+        "gmd-ppe"
+      ],
+      "start": 0,
+      "frames": 126,
+      "sha256": "377a3a4812a64c367f8f6a3c13f7cb626e5aa140294fc4e7113fde12d7dc354f",
+      "previewSHA256": "90ea76fcf347c4c2ef1561c20f2c93423b79005d047d9325343abb84dfb8ea21",
+      "group": "gmd-room-1",
+      "exposure": [
+        "public-demo",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "puri": {
+      "origin": [
+        "wc-133744712"
+      ],
+      "start": 4,
+      "frames": 180,
+      "sha256": "33f48324ce4ff3df88c0c7dedc31178b213bc3e5adf4b8f352b99ed26c7a4ab9",
+      "previewSHA256": "7051d8833307903b94382f7035cda0a62b1854e6d1de46c3d5336391975a863b",
+      "group": "puri-parking",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "rig": {
+      "origin": [
+        "wc-165760259"
+      ],
+      "start": 270,
+      "frames": 180,
+      "sha256": "61e6c29c9a5ddd78ce617e0d54b4aa8b95cbbb9579b6d91c991e3b2cd07c6184",
+      "previewSHA256": "6b3140b68128a9f3c2da5c56b0323ecd80db05c34a385d64e3b0bde1462fc9fb",
+      "group": "moira-close",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "roof": {
+      "origin": [
+        "wc-78012408"
+      ],
+      "start": 16,
+      "frames": 180,
+      "sha256": "b5eb1d4498d0bb022376385ab7ee64c291d18d07c100a10810b0ad38891d131e",
+      "previewSHA256": "1476b2cbb0bb8102275e216d00589661e207986ee0e5cabd4e82ecb9b5bd01b0",
+      "group": "lithonia",
+      "exposure": [
+        "public-demo",
+        "cadence",
+        "long-playback",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "seated": {
+      "origin": [
+        "gmd-seated"
+      ],
+      "start": 0,
+      "frames": 97,
+      "sha256": "2f43b5acc42f53d9d2f757f01723c6422f08827b598d732160c930cdd38e604c",
+      "previewSHA256": "0f57292962050d26bd9b368edf4d6d5f35146e72db69edd230936e33bd5f0ac6",
+      "group": "gmd-room-3",
+      "exposure": [
+        "public-demo",
+        "pose-development",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "site": {
+      "origin": [
+        "wc-146312004"
+      ],
+      "start": 0,
+      "frames": 105,
+      "sha256": "f593a5a8c690283d7c422cebf724ac04c1727e3e97faa472a90e216488c113e7",
+      "previewSHA256": "96fa4695f72058dcdaa52dd3cf576cd8f321bbc5f281f85683dcb71e7d406816",
+      "group": "wc-146312004",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "tipper": {
+      "origin": [
+        "wc-6324762"
+      ],
+      "start": 2,
+      "frames": 160,
+      "sha256": "4420743c79413642514935b699ae2afd5b8aa1cfd7eff9a75cda7ec2eae01f0c",
+      "previewSHA256": "d5ebcd0aec0e92ab9c216410a796d8329acbf1fec97cea1d4018136843a8ec0a",
+      "group": "wc-6324762",
+      "exposure": [
+        "public-demo",
+        "detector-comparison",
+        "cadence",
+        "long-playback",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "warehouse": {
+      "origin": [
+        "wc-106350925"
+      ],
+      "start": 7,
+      "frames": 160,
+      "sha256": "7667a8acb566a9329caf394bdac5972f35baae289b490d45d600cd67bd9c3912",
+      "previewSHA256": "8118f0b56e5bf6e807786ec4ea2b22d9caa05bdfbf56e5366733b550f5b42c8c",
+      "group": "changsha",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "windsor": {
+      "origin": [
+        "wc-77989854"
+      ],
+      "start": 0,
+      "frames": 160,
+      "sha256": "3e193a2445365d698c2e5d0edd7fdb19fa992292fe138a2108b32219d1919fcf",
+      "previewSHA256": "7f1e01dabe12b77d762b112d4c86c70bb01f7c7a7b105667016d26612246960d",
+      "group": "windsor",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "works": {
+      "origin": [
+        "wc-165663582"
+      ],
+      "start": 0,
+      "frames": 160,
+      "sha256": "85fe7ac780c49d5fafe245f7deb9ab4c04a8ceb5d38ca8c3d4cec4893d019531",
+      "previewSHA256": "ebfc147dbf393ec0aa7422364de039cf0e3c5eca03a4c7f4c51b665d86668a92",
+      "group": "moira-close",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    }
+  }
+}
