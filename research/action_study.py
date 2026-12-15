@@ -34,7 +34,12 @@ class Head:
 
     def scores(self, x):
         z = np.clip((x[:, :len(self.mean)] - self.mean)/self.scale, -4, 4)
-        return z @ self.coefficients + self.intercept
+        return product(z, self.coefficients) + self.intercept
+
+
+def product(a, b):
+    """Small dense contractions without platform-dependent BLAS dispatch."""
+    return np.einsum("...i,ij->...j", a, b, optimize=False)
 
 
 def fit(clips, clean, train, method):
@@ -50,21 +55,26 @@ def fit(clips, clean, train, method):
         y.extend([label]*len(values))
         weights.extend([1/(K*by_label[label]*len(values))]*len(values))
     x, y, w = np.vstack(x), np.eye(K)[y], np.array(weights)
-    mu = w @ x
-    scale = np.maximum(.05, np.sqrt(w @ ((x-mu)**2)))
+    mu = product(w, x)
+    scale = np.maximum(.05, np.sqrt(product(w, (x-mu)**2)))
     z = np.clip((x-mu)/scale, -4, 4)
-    mx, my = w @ z, w @ y
+    mx, my = product(w, z), product(w, y)
     left = (w[:, None]*(z-mx)).T
-    beta = np.linalg.solve(left @ (z-mx) + PLAN["penalty"]*np.eye(dim), left @ (y-my))
-    head = Head(mu, scale, beta, my-mx @ beta)
+    gram = product(left, z-mx) + PLAN["penalty"]*np.eye(dim)
+    rhs = product(left, y-my)
+    beta = np.linalg.solve(gram, rhs)
+    source.require(np.isfinite(beta).all() and np.allclose(product(gram, beta), rhs, atol=1e-10, rtol=1e-10),
+                   "Unexpected fitting residual")
+    head = Head(mu, scale, beta, my-product(mx, beta))
     return head, len(train)-len(selected)
 
 
 def decide(scores):
     if len(scores) < PLAN["pool"]:
         return K, "short"
-    recent = np.sort(scores, axis=0)[-PLAN["pool"]:]
-    pooled = recent.mean(axis=0)
+    source.require(np.isfinite(scores).all(), "Non-finite decision input")
+    largest = np.sort(scores, axis=0)[-PLAN["pool"]:]
+    pooled = largest.mean(axis=0)
     order = np.argsort(-pooled, kind="stable")
     if pooled[order[0]]-pooled[order[1]] < PLAN["minMargin"]:
         return K, "margin"

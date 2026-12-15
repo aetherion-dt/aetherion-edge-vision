@@ -98,6 +98,27 @@ class ActionTest(unittest.TestCase):
         np.testing.assert_allclose(a.mean, b.mean, atol=1e-10)
         np.testing.assert_allclose(a.coefficients, b.coefficients, atol=1e-10)
 
+    def test_augmented_least_squares_matches_centered_solution(self):
+        data = [Clip(i, i % K, []) for i in range(K + 1)]
+        rng = np.random.default_rng(1)
+        x = [rng.normal(size=(5+i, DIMS["trend"])) for i in range(K+1)]
+        d = DIMS["instant"]
+        head, _ = fit(data, x, list(range(len(data))), "instant")
+        raw = np.vstack(x)[:, :d]
+        weights = np.concatenate([np.full(len(v), 1 / (K*len(v)*(2 if c.label == 0 else 1)))
+                                  for c, v in zip(data, x)])
+        target = np.vstack([np.tile(np.eye(K)[c.label], (len(v), 1)) for c, v in zip(data, x)])
+        z = np.clip((raw - head.mean)/head.scale, -4, 4)
+        norm = np.sqrt(weights)[:, None]
+        design = np.column_stack((z, np.ones(len(z))))
+        penalty = np.column_stack((np.eye(d), np.zeros(d)))*np.sqrt(PLAN["penalty"])
+        params = np.linalg.lstsq(np.vstack((design*norm, penalty)),
+                                 np.vstack((target*norm, np.zeros((d, K)))), rcond=None)[0]
+        np.testing.assert_allclose(params[:-1], head.coefficients, atol=1e-10)
+        np.testing.assert_allclose(params[-1], head.intercept, atol=1e-10)
+        with self.assertRaisesRegex(ValueError, "Non-finite"):
+            decide(np.full((5, K), np.nan))
+
     def test_holds_count_against_recall(self):
         truth = np.array([0, 0, 1, 1])
         a, b = np.array([2, 0, 1, 1]), np.array([0, 0, 0, 0])

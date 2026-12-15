@@ -93,7 +93,7 @@ def describe(history):
     context = np.concatenate((now, mean, std))
     slope = np.zeros(centered.shape[1])
     if len(time) > 1:
-        slope = np.clip((time @ centered)/(time @ time), -5, 5)
+        slope = np.clip(np.sum(time[:, None]*centered, axis=0)/np.sum(time*time), -5, 5)
     return np.concatenate((context, slope))
 
 
