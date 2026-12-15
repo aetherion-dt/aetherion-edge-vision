@@ -4,7 +4,7 @@
 
 **同じトラックを検出したのに、なぜ片方だけが正解になるのでしょうか。** 1コマずつ検出枠を見比べたり、手元の動画でモデルを動かしたり、4つの映像から気になる場面を探したりできます。エテリオンが研究・教育向けに公開している画像認識の実験環境です。
 
-[**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像36本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
+[**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
@@ -51,13 +51,21 @@
 
 上の画面とは別に、1台のMacで公開映像4本を等速で35分間再生しました。表示の更新は計11,986回、各チャンネルで毎秒1.426–1.428回でした。更新間隔が1秒を超えたのは4チャンネルで計11回、最長は1.58秒でした。更新の合間に短い出来事を見逃す可能性があります。[測定値](outputs/four-streams.json) · [方法と限界](docs/detector-trial.ja.md)
 
+## 遠くの被写体が見えにくくなるのはどんなとき？
+
+[倉庫、鉄道の作業現場、空港の通路、駐車場を並べて表示](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=ja)し、**AI 開始**を押します。柱の陰から再び現れる作業員に注目してください。駐車場では日陰と日なたで車の見え方を比べてみましょう。空港では移動しながら、駐車場ではドローンを上空の一点にとどめて撮影しています。各映像は8秒ごとに繰り返します。 [1本ずつ見る](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ja)
+
+[![荷物で一部が隠れた作業員、鉄道の作業現場、空港の動く歩道、上空から見た駐車場を並べたライブラリ画面](docs/images/cadence/distance.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ja)
+
+*4本の映像から切り出したフレームを縮小して表示した実際のライブラリ画面。* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](media/SOURCES.ja.md#distance)
+
 ## 映像は流れているのに、姿勢のスコアが消えるのはなぜ？
 
 [処理間隔の実験](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ja)で **AI 開始** を押します。チャンネル4を見ながら、**処理順** を **順送り** から **姿勢優先** または **間隔を自動調整** に切り替えてください。解析画面は更新後3.5秒まで最新と表示されますが、映像上で姿勢データの間隔が0.55秒を超えると、時系列データを蓄え直します。直近60回の記録では、TCN 16が新たに計算したスコアと前回の値の再表示を区別しています。処理順を変えると集計がリセットされます。
 
 映像は等速で再生し、ブラウザーで推論します。更新頻度が上がると動きを捉える機会が増えます。動作を正しく判定できたかどうかは別途検証します。[計測計画](research/cadence-plan.json)
 
-**どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[公開クリップ36本の利用履歴](research/data-manifest.ja.md)には、元ファイル32本と関連する映像をまとめた26グループを記録しました。いずれも確認済みのため、初めて見る現場での評価からは除外します。
+**どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[公開クリップ40本の利用履歴](research/data-manifest.ja.md)には、元ファイル36本と関連する映像をまとめた30グループを記録しました。いずれも確認済みのため、初めて見る現場での評価からは除外します。
 
 ## 新しいモデルは小さく写った人物をより多く検出できるか
 

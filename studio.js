@@ -5,6 +5,7 @@
   const outdoor = ["deck", "rig", "puri", "gate"];
   const fieldKeys = ["warehouse", "mdina", "antenna"];
   const library = [
+    ...distanceScenes.map((s) => [s.file, s.title, "원거리 현장", s.credit]),
     ...[
       [
         "windsor",
@@ -87,8 +88,9 @@
     main.innerHTML =
       intro(
         "공개 영상 라이브러리",
-        "36개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
-        action("catalog.html?set=roads", "도로와 주차장") +
+        "40개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리",
+        action("catalog.html?set=distance", "원거리 현장 4편") +
+          action("catalog.html?set=roads", "도로와 주차장") +
           action("catalog.html?set=fires", "원거리 화재") +
           action("catalog.html?set=new", "새 연구 영상 7편") +
           action("lab.html#search", "유사 장면 검색 ↗", true),
@@ -99,14 +101,23 @@
         .join("") +
       '</select><small id="count"></small></div><div class="gallery" id="cards"></div>';
     const panel = document.createElement("div");
+    const guide = document.createElement("aside");
+    guide.className = "distanceIntro card2 pad";
+    guide.innerHTML =
+      "<p>8초씩 재생하는 실제 영상입니다. AI 시작을 누르면 이 기기에서 분석합니다. 작업자의 보호구 착용 여부와 사고 발생 여부는 확인되지 않았습니다.</p>" +
+      action("dispatch.html?clip=distance", "원거리 4채널 열기", true);
+    $("cards").before(guide);
     const showOrigins = window.bindClipOrigins?.(library);
+    if (args.get("set") === "distance") $("group").value = "원거리 현장";
     if (args.get("set") === "new") $("group").value = "새 연구 영상 7편";
     if (args.get("set") === "roads") $("group").value = "도로와 주차장";
     if (args.get("set") === "fires") $("group").value = "원거리 화재";
     if (args.get("set") === "industrial") $("group").value = "산업현장";
     function update() {
       const latest = $("group").value === "새 연구 영상 7편";
-      panel.hidden = latest || $("group").value === "산업현장";
+      guide.hidden = $("group").value !== "원거리 현장";
+      $("cards").classList.toggle("distanceSet", !guide.hidden);
+      panel.hidden = !guide.hidden || latest || $("group").value === "산업현장";
       if (panel.hidden) $("resultVideo")?.pause();
       const list = library.filter(
         (a) =>
@@ -123,6 +134,18 @@
       $("cards").innerHTML =
         list
           .map(([k, name, group, credit]) => {
+            const scene = distanceScenes.find((s) => s.file === k);
+            if (scene) {
+              const wall = "dispatch.html?clip=" + k;
+              const live =
+                "browser.html?model=" + scene.modes[0] + "&clip=" + k;
+              return `<div class="card2 distanceCard">
+                <a href="${wall}"><img src="media/${k}.jpg" alt="${name}" width="960" height="540"></a>
+                <div class="pad"><div class="distanceTopic"><span class="badge">${scene.focus}</span><span>08 s</span></div>
+                <h3>${name}</h3><small>${credit}</small><p>${scene.note}</p>
+                <div class="flex details"><a href="${wall}">실시간 통합 관제</a><a href="${live}">브라우저 AI ↗</a></div></div>
+              </div>`;
+            }
             if (group === "도로와 주차장")
               return `<div class="card2"><a href="index.html?clip=${k}"><img src="media/${k}.jpg" alt="${name}"></a><div class="pad"><span class="badge">${group}</span><h3>${name}</h3><small>${credit}</small><div><a href="index.html?clip=${k}">모델 비교</a> <a href="browser.html?model=vehicle&clip=${k}">브라우저 AI ↗</a> <a href="dispatch.html?clip=${k}">실시간 통합 관제</a></div></div></div>`;
             if (fieldKeys.includes(k) || group === "원거리 화재")
@@ -152,6 +175,8 @@
       const url = new URL(location.href);
       if ($("group").value === "새 연구 영상 7편")
         url.searchParams.set("set", "new");
+      else if ($("group").value === "원거리 현장")
+        url.searchParams.set("set", "distance");
       else if ($("group").value === "산업현장")
         url.searchParams.set("set", "industrial");
       else if ($("group").value === "도로와 주차장")
@@ -181,7 +206,7 @@
       ]
         .map((t, i) => opt(i, t))
         .join("") +
-      '</select></div><p>SigLIP · 초당 한 장씩 비교한 사전 검색입니다. 각 영상에서 점수가 가장 높은 시점을 엽니다.</p><div class="two"><video id="resultVideo" controls playsinline muted style="display:block;background:#040a10;width:100%;aspect-ratio:16/9;border-radius:10px"></video><div><div id="peaks" style="display:grid;gap:6px"></div><p id="origin"></p></div></div>';
+      '</select></div><p>기존 영상 16편에서 초당 한 프레임씩 SigLIP으로 미리 검색했습니다. 결과를 선택하면 해당 영상에서 점수가 가장 높은 시점으로 이동합니다.</p><div class="two"><video id="resultVideo" controls playsinline muted style="display:block;background:#040a10;width:100%;aspect-ratio:16/9;border-radius:10px"></video><div><div id="peaks" style="display:grid;gap:6px"></div><p id="origin"></p></div></div>';
     main.children[1].before(panel);
     function rank() {
       const list = searches[+$("prompt").value].peaks;
@@ -341,7 +366,7 @@
           "영상 분석 개요",
           "공개 영상으로 감지 결과를 확인하고 내 장치에서 직접 실행하세요.",
           action("dispatch.html", "실시간 통합 관제") +
-            action("catalog.html", "영상 36개") +
+            action("catalog.html", "영상 40개") +
             action(
               "browser.html?model=dfine&clip=works",
               "▶ 브라우저 AI",

@@ -199,3 +199,26 @@ python3 research/render_guide.py --check
 ~~~
 
 [モデルとデータの詳細](../docs/detector-trial.ja.md) · [Playwright](../research/capture-guide.cjs) · [SVG](../research/render_guide.py) · [SHA-256](../docs/images/guide/sha256.txt)
+
+<a id="distance"></a>
+
+## 遠景映像4本の出典
+
+いずれも音声を除き、960×540、20 fpsに変換しました。開始時点から8秒を切り出し、先頭を0としてプレビューのフレーム番号を示しています。画角を保ち、空港の映像は画素の縦横比を補正しました。保護具の着用や事故の有無を確認した正解ラベルはありません。
+
+| クリップ | 撮影者と元映像 | 抜粋区間（秒） | プレビューのフレーム番号 | 抜粋とプレビューの利用条件 |
+|---|---|---:|---:|---|
+| [docks](docks.mp4) | domdomegg · [Amazon warehouse BHX4 loading docks 1](https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm) | 4–12 | [101](docks.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [railcrew](railcrew.mp4) | ŠJů, Wikimedia Commons · [Bubeneč, zastávka Praha-Podbaba, kolejový jeřáb EDK 750](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) | 57–65 | [100](railcrew.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [passage](passage.mp4) | Frank Vincentz · [Frankfurt aM - airport - tunnel (1) 02 ies](https://commons.wikimedia.org/wiki/File:Frankfurt_aM_-_airport_-_tunnel_(1)_02_ies.ogv) | 2–10 | [89](passage.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [aerial](aerial.mp4) | Lukas Sevcik · [Sc3_Parking lot.mp4](https://zenodo.org/records/10663664) | 1–9 | [88](aerial.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+空港の映像は2つのライセンスからCC BY-SA 3.0を選び、抜粋とプレビューにも同じ条件を適用しました。4本の縮小画像に説明を添えた[ライブラリのスクリーンショット](../docs/images/cadence/distance.ja.jpg)には[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)を適用します。
+
+駐車場の映像はLukas Sevcikが2024年2月15日に公開した[UHDデータセット](https://doi.org/10.5281/zenodo.10663664)のSc3です。[撮影方法を記載した論文](https://www.mdpi.com/2079-9292/13/5/904)によると、ドローンを上空の一点にとどめて撮影しています。撮影地点の特定はしていません。
+
+手元に元ファイルがある場合は、[出典の記録](provenance.json)のキーに合わせて名前を付け、プロジェクトのルートで実行します。作成時のFFmpegは8.1.1です。エンコーダーのビルドによってハッシュ値が異なる場合があります。
+
+```sh
+python3 research/extract_distance.py /path/to/originals /path/to/new-directory
+```

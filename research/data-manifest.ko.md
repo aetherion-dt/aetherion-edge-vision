@@ -4,14 +4,16 @@
 
 2026년 12월 15일 검토 · [영상별 기록](../media/provenance.json) · [저작자 및 이용 조건](../media/SOURCES.ko.md) · [평가 계획](validation-protocol.ko.md)
 
-**클립 36편은 모두 이미 검토한 자료입니다.** 데모와 재현 실험에 쓰며, 새 현장에서의 성능을 입증하는 평가에서는 제외합니다. [라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)에서 각 장면의 원본과 관련 클립을 확인할 수 있습니다.
+**클립 40편은 모두 이미 검토한 자료입니다.** 데모와 재현 실험에 쓰며, 새 현장에서의 성능을 입증하는 평가에서는 제외합니다. [라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)에서 각 장면의 원본과 관련 클립을 확인할 수 있습니다.
 
 | 항목 | 확인한 범위 |
 |---|---|
-| 재생 파일 | 총 280.55초, 960×540, 20fps, H.264 무음. MP4 36개와 미리보기 36개의 SHA-256을 기록했습니다. |
-| 원본 32개 | Wikimedia Commons 26개와 GMDCSA-24 6개입니다. 서로 다른 구간을 발췌하거나 두 영상을 합친 경우가 있습니다. |
-| 관련 영상 26개 그룹 | 원본, 촬영 장소, 데이터셋의 참여자 구분, 합성 관계 가운데 하나라도 겹치면 연결했습니다. 원본 9개에는 장소를 배정하지 않았습니다. 그룹 수로 독립 현장 수를 추산할 수 없습니다. |
-| 원본 검증 | 31개는 전체 파일을 확인했습니다. `works`는 [원본](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) 298,529,662바이트 중 앞 30,000,001바이트를 서버 응답과 대조했습니다. `verifiedSHA256`은 `verifiedBytes`만큼의 해시입니다. |
+| 재생 파일 | 총 312.55초, 960×540, 20fps, H.264 무음. MP4 40개와 미리보기 40개의 SHA-256을 기록했습니다. |
+| 원본 36개 | Wikimedia Commons 29개, GMDCSA-24 6개, Zenodo의 UHD 데이터셋 1개입니다. 서로 다른 구간을 발췌하거나 두 영상을 합친 경우가 있습니다. |
+| 관련 영상 30개 그룹 | 원본, 촬영 장소, 데이터셋의 참여자 구분, 합성 관계 가운데 하나라도 겹치면 연결했습니다. 원본 10개에는 장소를 배정하지 않았습니다. 그룹 수로 독립 현장 수를 추산할 수 없습니다. |
+| 원본 검증 | 35개는 전체 파일을 확인했습니다. `works`는 [원본](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) 298,529,662바이트 중 앞 30,000,001바이트를 서버 응답과 대조했습니다. `verifiedSHA256`은 `verifiedBytes`만큼의 해시입니다. |
+
+추가한 네 편의 이용 조건은 [원거리 영상 출처](../media/SOURCES.ko.md#distance)에 정리했습니다. 공항 통로는 이동 촬영, 주차장은 드론 촬영으로 고정 카메라와 시점이 다릅니다. 어떤 조건에서 검출이 어려운지 살펴보는 용도입니다. 기존 SigLIP 장면 검색은 처음 선정한 16편을 대상으로 합니다.
 
 예를 들어 `deck`과 `platform`은 같은 파일의 다른 구간입니다. 두 영상은 같은 공사장에서 촬영한 `works`, `rig`, `crane`과도 한 그룹입니다. `roof`와 `facade`, `crowd`와 `crossing` 역시 각각 같은 원본에서 나왔습니다. `paired`는 한 참여자가 연기한 낙상과 물건 줍기를 나란히 배치한 **합성 영상**입니다.
 

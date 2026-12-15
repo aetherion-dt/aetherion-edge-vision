@@ -1,5 +1,47 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "기둥과 화물에 가린 사람": ["Partial occlusion", "柱や荷物による遮蔽"],
+  "작게 보이는 머리": ["Small heads in frame", "小さく映る頭部"],
+  "낮은 대비": ["Low contrast", "背景とのコントラスト"],
+  "건물 그림자": ["Building shadows", "日なたと建物の陰"],
+  "원거리 현장": ["Distant views", "遠方の被写体"],
+  "원거리 4채널 열기": ["Open all four views", "4本を並べて見る"],
+  "원거리 현장 4편": ["4 distant views", "遠景映像4本"],
+  "8초씩 재생하는 실제 영상입니다. AI 시작을 누르면 이 기기에서 분석합니다. 작업자의 보호구 착용 여부와 사고 발생 여부는 확인되지 않았습니다.":
+    [
+      "Each real clip loops every eight seconds. Select Start AI to run the models on this device. There are no verified labels for protective equipment or incidents.",
+      "実写映像を各8秒間、繰り返し再生します。「AI 開始」でお使いの端末での解析が始まります。保護具の着用や事故の有無を確認したデータはありません。",
+    ],
+  "물류센터 하역장": ["Warehouse loading docks", "物流倉庫の荷さばき場"],
+  "프라하 철도 작업장": ["Rail crew in Prague", "プラハの鉄道作業現場"],
+  "공항 무빙워크 · 이동 촬영": [
+    "Airport walkway · moving camera",
+    "空港の動く歩道・移動撮影",
+  ],
+  "드론으로 본 주차장": [
+    "Parking lot from a drone",
+    "ドローンで撮影した駐車場",
+  ],
+  "작업자가 기둥과 화물 뒤로 지나갑니다. 같은 사람이 다시 나타날 때 추적이 이어지는지 확인해 보세요.":
+    [
+      "Watch what happens to the track when a worker disappears behind a column or a pallet and comes back into view.",
+      "作業員が柱や荷物の陰から再び現れたときに、追跡が続くかどうかを確認できます。",
+    ],
+  "머리가 작게 보입니다. 화면을 확대해도 안전모 착용 여부가 불분명할 수 있습니다.":
+    [
+      "Heads occupy only a few pixels. Even a closer crop may leave helmet use unclear.",
+      "頭部が小さく映るため、拡大してもヘルメットの着用を判断できない場合があります。",
+    ],
+  "촬영자도 이동합니다. 어두운 옷과 배경이 겹칠 때 먼 곳의 보행자가 어떻게 보이는지 살펴보세요.":
+    [
+      "The camera moves too. Look at the distant walkers when their dark clothing blends into the background.",
+      "撮影者も移動しています。遠くの歩行者の服が暗い背景に溶け込む場面に注目してください。",
+    ],
+  "드론이 한곳에 머물며 찍은 장면입니다. 건물 그늘과 햇빛 아래의 차량을 비교해 보세요.":
+    [
+      "The drone holds its position. Compare cars in the shadow of the building with those in sunlight.",
+      "上空の一点にとどまって撮影した映像です。建物の陰と日なたで車の見え方を比べられます。",
+    ],
   "검출 근거": ["Detection evidence", "検出の根拠"],
   "원거리 화재": ["Distant fires", "遠方の火災"],
   "윈저 주차장 차량 화재": [
@@ -248,10 +290,10 @@ window.visionLabels = {
   "건물 소방 훈련": ["Building fire drill", "建物の消防訓練"],
   "파란 타일 방": ["Blue tiled room", "青いタイルの部屋"],
   "작은 불꽃": ["Small flame", "小さな炎"],
-  "SigLIP · 초당 한 장씩 비교한 사전 검색입니다. 각 영상에서 점수가 가장 높은 시점을 엽니다.":
+  "기존 영상 16편에서 초당 한 프레임씩 SigLIP으로 미리 검색했습니다. 결과를 선택하면 해당 영상에서 점수가 가장 높은 시점으로 이동합니다.":
     [
-      "SigLIP · precomputed at one frame per second. Open the best match in each video.",
-      "SigLIP・毎秒1枚で事前計算。各映像で最も一致する時点を開きます。",
+      "This search covers the original 16 clips. SigLIP scored one frame per second in advance. Select a result to jump to the best match in that clip.",
+      "当初の16本を対象に、毎秒1枚の画像をSigLIPで事前に解析しました。結果を選ぶと、その映像で最もスコアが高い場面に移動します。",
     ],
   "후보 있는 시점": ["Samples with detections", "検出がある時点"],
   "후보 타임라인": ["Detection timeline", "検出タイムライン"],
@@ -1553,10 +1595,10 @@ window.visionLabels = {
     "Poses extracted offline · both rules run in your browser",
     "姿勢データは事前抽出・両方の判定をブラウザで実行",
   ],
-  "영상 36개": ["36 clips", "映像36本"],
-  "36개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
-    "36 clips including one synthetic example. Training files are separate.",
-    "合成映像1本を含む36本。学習用原本は別管理です。",
+  "영상 40개": ["40 clips", "映像40本"],
+  "40개 구간 · 합성 영상 1개 포함 · 학습용 원본은 별도 관리": [
+    "40 clips including one synthetic example. Training files are separate.",
+    "合成映像1本を含む40本。学習用原本は別管理です。",
   ],
   "A는 YOLO11n Pose와 단순 겹침 연결, B는 YOLO26n Pose와 2단계 연결을 씁니다. A는 YOLO11n PPE, B는 YOLO11n과 YOLO26s PPE 및 확대 영역을 함께 사용합니다. B는 작은 미착용 후보를 보류합니다. 모델과 규칙이 함께 달라졌고 같은 표본에서 규칙을 조정해 일반화 성능은 알 수 없습니다.":
     [

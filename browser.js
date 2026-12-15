@@ -125,6 +125,10 @@ for (const clip of ["works", "hall", "crowd", "night", "parking", "helmet"]) {
       note: "불꽃이 없는 대조 영상입니다. " + item.note,
     });
 }
+for (const {file, title, credit, modes, note} of distanceScenes) {
+  for (const mode of modes)
+    samples.push({file, title, credit, mode, note});
+}
 const el = (id) => document.getElementById(id),
   video = document.querySelector("video"),
   mode = el("mode"),

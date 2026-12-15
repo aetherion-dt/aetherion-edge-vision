@@ -2,9 +2,9 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
-**한 장면을 두 모델이 다르게 판단한 이유를 직접 확인해 보세요.** 공개 영상 36편을 재생하거나, 내 기기에서 동영상과 웹캠에 AI를 실행하고, 최대 4개 채널의 이벤트를 검토할 수 있습니다. 에테리온이 연구와 교육을 위해 공개하는 컴퓨터 비전 프로젝트입니다.
+**한 장면을 두 모델이 다르게 판단한 이유를 직접 확인해 보세요.** 공개 영상 40편을 재생하거나, 내 기기에서 동영상과 웹캠에 AI를 실행하고, 최대 4개 채널의 이벤트를 검토할 수 있습니다. 에테리온이 연구와 교육을 위해 공개하는 컴퓨터 비전 프로젝트입니다.
 
-[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 36편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
+[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
@@ -51,13 +51,21 @@
 
 위 화면과 별도로, Mac 한 대에서 화재·차량·작업자·쓰러짐 재연 영상 4편을 1배속으로 35분 재생했습니다. 결과가 총 11,986회 갱신됐고, 채널별로 초당 1.426–1.428회였습니다. 네 채널을 합쳐 갱신 간격이 1초를 넘긴 경우는 11번이었고 최장 간격은 1.58초였습니다. 그사이 짧은 사건은 놓칠 수 있습니다. [측정값](outputs/four-streams.json) · [방법과 한계](docs/detector-trial.ko.md)
 
+## 원거리에서 무엇이 잘 보이지 않을까요?
+
+[물류센터·철도 작업장·공항 통로·주차장을 함께 열고](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=ko) **AI 시작**을 누르세요. 기둥 뒤에서 다시 나타나는 작업자를 찾아보세요. 주차장에서는 그늘과 햇빛 아래의 차를 비교해 보세요. 공항은 이동하면서, 주차장은 드론이 한곳에 머물며 촬영했습니다. 네 영상은 각각 8초마다 처음부터 재생됩니다. [영상 한 편씩 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ko)
+
+[![물류센터에서 일부 가려진 작업자, 철도 작업장, 공항 무빙워크, 상공에서 본 주차장을 담은 라이브러리 화면](docs/images/cadence/distance.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ko)
+
+*원본 4편에서 발췌한 프레임을 축소한 실제 라이브러리 화면.* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](media/SOURCES.ko.md#distance)
+
 ## 영상은 나오는데 자세 점수는 왜 사라질까요?
 
 [입력 간격 실험](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ko)에서 **AI 시작**을 누르세요. 4번 채널을 보면서 **처리 순서**를 **순환**에서 **자세 우선** 또는 **간격 자동 조정**으로 바꿔 보세요. 분석한 화면은 3.5초까지 최신으로 표시하지만, 자세 입력 사이가 영상 기준 0.55초를 넘으면 시계열을 다시 쌓습니다. 최근 60회 기록은 TCN 16이 새로 계산한 점수와 이전 점수의 재표시를 구분합니다. 순서를 바꾸면 집계가 초기화됩니다.
 
 영상은 1배속으로 재생하고 AI는 브라우저에서 실행합니다. 갱신이 잦을수록 동작을 관찰할 기회가 늘어납니다. 실제로 동작을 맞혔는지는 별도로 평가합니다. [측정 계획](research/cadence-plan.json)
 
-**이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [공개 영상 36편의 이력](research/data-manifest.ko.md)에는 원본 32개와 연관 그룹 26개가 기록돼 있습니다. 모두 이미 검토한 영상이므로 처음 접하는 현장에 대한 평가에서는 제외합니다.
+**이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [공개 영상 40편의 이력](research/data-manifest.ko.md)에는 원본 36개와 연관 그룹 30개가 기록돼 있습니다. 모두 이미 검토한 영상이므로 처음 접하는 현장에 대한 평가에서는 제외합니다.
 
 ## 새 모델은 작게 찍힌 사람을 더 잘 찾을까요?
 

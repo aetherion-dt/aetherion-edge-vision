@@ -4,14 +4,16 @@
 
 2026年12月15日確認 · [クリップごとの記録](../media/provenance.json) · [著作者と利用条件](../media/SOURCES.ja.md) · [評価手順](validation-protocol.ja.md)
 
-**公開中の36本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。
+**公開中の40本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。
 
 | 項目 | 確認した範囲 |
 |---|---|
-| 再生用ファイル | 合計280.55秒。960×540、20 fps、音声なしのH.264です。MP4とプレビュー各36点のSHA-256を記録しました。 |
-| 元ファイル32本 | Wikimedia Commonsの26本とGMDCSA-24の6本です。同じ映像から複数の区間を切り出した例や、2本を並べて合成した例があります。 |
-| 関連する映像をまとめた26グループ | 同じ元ファイル、撮影場所、データセット上の参加者、合成元のいずれかでつながる映像をまとめました。元ファイル9本は場所を特定していません。グループ数から独立した現場数は判断できません。 |
-| 原本との照合 | 31本は全体を照合しました。`works` は[原本](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm)の全298,529,662バイトのうち先頭30,000,001バイトを、配信元の同じ範囲と比較しました。`verifiedSHA256` の対象は `verifiedBytes` に示した範囲です。 |
+| 再生用ファイル | 合計312.55秒。960×540、20 fps、音声なしのH.264です。MP4とプレビュー各40点のSHA-256を記録しました。 |
+| 元ファイル36本 | Wikimedia Commonsが29本、GMDCSA-24が6本、ZenodoのUHDデータセットが1本です。同じ映像から複数の区間を切り出した例や、2本を並べて合成した例があります。 |
+| 関連する映像をまとめた30グループ | 同じ元ファイル、撮影場所、データセット上の参加者、合成元のいずれかでつながる映像をまとめました。元ファイル10本は場所を特定していません。グループ数から独立した現場数は判断できません。 |
+| 原本との照合 | 35本は全体を照合しました。`works` は[原本](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm)の全298,529,662バイトのうち先頭30,000,001バイトを、配信元の同じ範囲と比較しました。`verifiedSHA256` の対象は `verifiedBytes` に示した範囲です。 |
+
+追加した4本の利用条件は[遠景映像の出典](../media/SOURCES.ja.md#distance)にまとめました。空港の移動撮影と駐車場の空撮は、固定カメラと視点が異なります。検出が難しくなる条件を調べるための映像です。SigLIPによる場面検索は、当初選んだ16本が対象です。
 
 例えば `deck` と `platform` は同じ映像の別の区間です。同じ工事現場の `works`、`rig`、`crane` もこのグループに含めました。`roof` と `facade`、`crowd` と `crossing` も、それぞれ元ファイルが共通です。`paired` は同じ参加者が転倒と物を拾う動作を実演した映像を左右に並べた**合成映像**です。
 

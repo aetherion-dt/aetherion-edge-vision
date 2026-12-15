@@ -7,7 +7,7 @@
 
 **Aetherion Co., Ltd. · 에테리온**
 
-Compare computer vision models in your browser, review events from four video sources and reproduce the research locally. Start with one of 36 bundled samples. The six scenes on the home page support paired inference. This is an experimental tool for research and teaching.
+Compare computer vision models in your browser, review events from four video sources and reproduce the research locally. Start with one of 40 bundled samples. The six scenes on the home page support paired inference. This is an experimental tool for research and teaching.
 
 [**Start here**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Video library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [Live monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [Research results](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [Test your device](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [Setup](hardware.md) · [Licenses](../media/SOURCES.md)
 
@@ -99,7 +99,7 @@ Drag the divider, then scrub through six scenes. The overlays are precomputed at
 
 ![Compare two models on the same frame](images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.md#industrial) · [36 clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 new clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.md#industrial) · [40 clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 road clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
 
 ### [One truck, ten frames](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
 
@@ -118,7 +118,7 @@ Select **Start AI**. Three real industrial clips play alongside a staged indoor 
 
 ![Review industrial footage with live TCN + SigLIP](images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.md#industrial) · [3 / 36](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.md#industrial) · [3 / 40](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
 
 The worker compares a crop of one tracked person against five descriptions. A joint signal requires a fresh TCN 48 score ≥0.50 and a positive SigLIP margin for lying on the floor over the other four descriptions. Both refer to the same media timestamp. No future frames are used. Busy workers skip frames, and results more than 1.5 seconds behind the analyzed frame are discarded. Scores are for review only. Crops stay in the browser.
 
@@ -313,7 +313,7 @@ The two construction views are from the same site. The parking examples cover ni
 
 [RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.md)
 
-Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 36 bundled samples include one synthetic clip.
+Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 40 bundled samples include one synthetic clip.
 
 ![Motion and detection](images/experiments.png)
 

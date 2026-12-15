@@ -39,11 +39,11 @@ assert.equal(input.hostname, "127.0.0.1");
     const modal = p.locator("#originPanel");
     await open("lang=ko");
     await trigger("deck").waitFor();
-    assert.equal(await p.locator(".sourceButton").count(), 36);
+    assert.equal(await p.locator(".sourceButton").count(), 40);
     assert.deepEqual(await p.locator(".ledgerStats b").allTextContents(), [
+      "40",
       "36",
-      "32",
-      "26",
+      "30",
     ]);
     await trigger("deck").press("Enter");
     await modal.waitFor();
@@ -110,7 +110,7 @@ assert.equal(input.hostname, "127.0.0.1");
     unavailable = true;
     await open("origin=__proto__&lang=en");
     await p.waitForSelector("#ledgerSummary button");
-    assert.equal(await p.locator("#cards img").count(), 36);
+    assert.equal(await p.locator("#cards img").count(), 40);
     unavailable = false;
     await p.click("#ledgerSummary button");
     await trigger("crane").waitFor();

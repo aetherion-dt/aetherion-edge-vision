@@ -638,9 +638,9 @@
       ) +
       " · Aetherion Edge Vision";
     document.querySelector('meta[name="description"]').content = t(
-      "Compare predictions on the same frame. Explore 36 sample clips, review events on four channels and run models on your device.",
-      "같은 프레임의 검출 결과를 비교하세요. 공개 영상 36편과 4채널 관제를 살펴보고 내 기기에서 모델을 실행할 수 있습니다.",
-      "同じフレームの検出結果を比較できます。公開映像36本と4チャンネルの監視画面を試し、手元の端末でモデルを実行できます。",
+      "Compare predictions on the same frame. Explore 40 sample clips, review events on four channels and run models on your device.",
+      "같은 프레임의 검출 결과를 비교하세요. 공개 영상 40편과 4채널 관제를 살펴보고 내 기기에서 모델을 실행할 수 있습니다.",
+      "同じフレームの検出結果を比較できます。公開映像40本と4チャンネルの監視画面を試し、手元の端末でモデルを実行できます。",
     );
   }
   localMeta();
@@ -691,7 +691,7 @@
       t("Open monitor", "통합 관제로 이동", "監視画面を開く") + " →";
     $("pick").textContent = t("Choose a scene", "장면 선택", "映像を選ぶ");
     $("gallery").textContent =
-      t("All 36 clips", "전체 영상 36개", "全36本を見る") + " →";
+      t("All 40 clips", "전체 영상 40개", "全40本を見る") + " →";
     $("studyLink").textContent =
       t("Research results", "연구 결과", "研究結果") + " ↓";
     $("scoresLink").textContent =

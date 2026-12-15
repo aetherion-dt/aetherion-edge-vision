@@ -16,11 +16,29 @@ class ProvenanceTests(TestCase):
     def test_published_files_and_known_exposure(self):
         self.assertTrue(public_path("/media/provenance.json").is_file())
         self.assertEqual(verify(self.data), dict(
-            clips=36, origins=32, knownGroups=26, partial=1, unknownLocations=9,
-            excerptsSeconds=280.55, earlierTestInLaterTraining=16, sharedTest=8
+            clips=40, origins=36, knownGroups=30, partial=1, unknownLocations=10,
+            excerptsSeconds=312.55, earlierTestInLaterTraining=16, sharedTest=8
         ))
         self.assertTrue(all(c["split"] == "diagnostic" for c in self.clips.values()))
         self.assertEqual(self.data["newHoldoutCount"], 0)
+
+    def test_new_views_are_credited_and_reproducible(self):
+        from research.extract_distance import CUTS
+
+        for key, (ref, start, frame) in CUTS.items():
+            c = self.clips[key]
+            self.assertEqual((c["origin"], c["start"], c["posterFrame"]), ([ref], start, frame))
+            self.assertTrue(public_path("/media/" + key + ".mp4").is_file())
+        for ref, field, value in [
+            ("zenodo-10663664-sc3", "sourceMD5", "broken"),
+            ("wc-37834420", "author", "wrong"),
+            ("wc-28148082", "terms", "https://example.org/"),
+        ]:
+            with self.subTest(ref=ref):
+                bad = deepcopy(self.data)
+                bad["origins"][ref][field] = value
+                with self.assertRaises(ValueError):
+                    verify(bad)
 
     def test_transitive_families(self):
         groups = components(self.clips, self.origins)

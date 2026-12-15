@@ -495,3 +495,70 @@ summary {
 #focus canvas:fullscreen {
   object-fit: contain;
 }
+
+.distanceIntro:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.distanceIntro p {
+  flex: 1 1 32rem;
+  margin: 0;
+  line-height: 1.55;
+}
+.gallery .distanceCard > a img {
+  height: auto;
+}
+#cards .distanceCard .distanceTopic {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#cards .distanceCard p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 4px 0 12px;
+}
+#cards .distanceCard .details {
+  margin-top: auto;
+  gap: 4px 14px;
+}
+#cards .distanceCard .details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+  color: var(--accent);
+}
+#cards .distanceCard .sourceButton {
+  margin-top: 9px;
+}
+@media (max-width: 550px) {
+  #cards .distanceCard .details a {
+    min-height: 42px;
+  }
+}
+.gallery.distanceSet {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1120px) {
+  .gallery.distanceSet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  .gallery.distanceSet {
+    grid-template-columns: 1fr;
+  }
+  .distanceSet .distanceCard .pad {
+    padding: 14px;
+  }
+  .distanceSet .distanceCard h3 {
+    font-size: 18px;
+  }
+}

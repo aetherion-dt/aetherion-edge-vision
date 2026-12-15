@@ -138,3 +138,40 @@ const researchScenes = [
     note: "연출된 연구 영상입니다. 관절이 가려지면 판정을 보류할 수 있습니다.",
   },
 ];
+
+// These four excerpts are for live experiments only. Modes mark compatible
+// inputs for the demo menu. There are no event or compliance annotations.
+const distanceScenes = [
+  {
+    file: "docks",
+    focus: "기둥과 화물에 가린 사람",
+    title: "물류센터 하역장",
+    credit: "domdomegg · CC BY 4.0",
+    modes: ["person", "ppe", "fall"],
+    note: "작업자가 기둥과 화물 뒤로 지나갑니다. 같은 사람이 다시 나타날 때 추적이 이어지는지 확인해 보세요.",
+  },
+  {
+    file: "railcrew",
+    focus: "작게 보이는 머리",
+    title: "프라하 철도 작업장",
+    credit: "ŠJů, Wikimedia Commons · CC BY 4.0",
+    modes: ["ppe", "person", "fall"],
+    note: "머리가 작게 보입니다. 화면을 확대해도 안전모 착용 여부가 불분명할 수 있습니다.",
+  },
+  {
+    file: "passage",
+    focus: "낮은 대비",
+    title: "공항 무빙워크 · 이동 촬영",
+    credit: "Frank Vincentz · CC BY-SA 3.0",
+    modes: ["person", "fall"],
+    note: "촬영자도 이동합니다. 어두운 옷과 배경이 겹칠 때 먼 곳의 보행자가 어떻게 보이는지 살펴보세요.",
+  },
+  {
+    file: "aerial",
+    focus: "건물 그림자",
+    title: "드론으로 본 주차장",
+    credit: "Lukas Sevcik · CC BY 4.0",
+    modes: ["vehicle", "person"],
+    note: "드론이 한곳에 머물며 찍은 장면입니다. 건물 그늘과 햇빛 아래의 차량을 비교해 보세요.",
+  },
+];

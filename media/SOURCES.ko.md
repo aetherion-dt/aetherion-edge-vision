@@ -199,3 +199,26 @@ python3 research/render_guide.py --check
 ~~~
 
 [모델과 데이터 설명](../docs/detector-trial.ko.md) · [Playwright](../research/capture-guide.cjs) · [SVG](../research/render_guide.py) · [SHA-256](../docs/images/guide/sha256.txt)
+
+<a id="distance"></a>
+
+## 원거리 영상 네 편
+
+영상 네 편을 음성 없이 960×540, 20fps로 변환했습니다. 시작 시점부터 8초씩 발췌했고, 미리보기 프레임 번호는 발췌본의 첫 프레임을 0으로 셉니다. 원본 전체 화각을 유지하고 공항 통로 영상의 픽셀 종횡비를 보정했습니다. 보호구 착용이나 사고 여부를 판정할 정답 표시는 없습니다.
+
+| 클립 | 촬영자와 원본 | 발췌 구간(초) | 미리보기 프레임 | 클립과 미리보기 이용 조건 |
+|---|---|---:|---:|---|
+| [docks](docks.mp4) | domdomegg · [Amazon warehouse BHX4 loading docks 1](https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm) | 4–12 | [101](docks.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [railcrew](railcrew.mp4) | ŠJů, Wikimedia Commons · [Bubeneč, zastávka Praha-Podbaba, kolejový jeřáb EDK 750](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) | 57–65 | [100](railcrew.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [passage](passage.mp4) | Frank Vincentz · [Frankfurt aM - airport - tunnel (1) 02 ies](https://commons.wikimedia.org/wiki/File:Frankfurt_aM_-_airport_-_tunnel_(1)_02_ies.ogv) | 2–10 | [89](passage.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [aerial](aerial.mp4) | Lukas Sevcik · [Sc3_Parking lot.mp4](https://zenodo.org/records/10663664) | 1–9 | [88](aerial.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+공항 통로는 두 라이선스 중 CC BY-SA 3.0을 선택해 클립과 미리보기에 그대로 적용했습니다. [라이브러리 화면 캡처](../docs/images/cadence/distance.ko.jpg)에는 네 편에서 발췌해 축소한 프레임과 설명이 들어갑니다. 캡처에는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 적용합니다.
+
+주차장 영상은 Lukas Sevcik이 2024년 2월 15일 공개한 [UHD 데이터셋](https://doi.org/10.5281/zenodo.10663664)의 Sc3입니다. [촬영 방법을 설명한 논문](https://www.mdpi.com/2079-9292/13/5/904)에 따르면 드론이 공중에서 한곳에 머물며 촬영했습니다. 정확한 장소는 지정하지 않았습니다.
+
+원본이 있다면 [출처 기록](provenance.json)의 원본 키에 맞춰 파일 이름을 지정하고 프로젝트 최상위 폴더에서 실행하세요. 여기서는 FFmpeg 8.1.1을 사용했습니다. 인코더 빌드에 따라 출력 파일의 해시가 달라질 수 있습니다.
+
+```sh
+python3 research/extract_distance.py /path/to/originals /path/to/new-directory
+```

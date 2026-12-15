@@ -1,0 +1,46 @@
+{
+  "docks": {
+    "mode": "person",
+    "by": "domdomegg",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "start": 4,
+    "seconds": 8,
+    "originalSHA256": "ca784d69572bc5a7d5e3746d3922bff5cb875c77b35d309d9835d54dc3e5b5f5",
+    "sha256": "45cde848bae68d0c1f1feb117a61fd40c919555e09d64bcfb697d1266cf26f0e"
+  },
+  "railcrew": {
+    "mode": "ppe",
+    "by": "ŠJů, Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "start": 57,
+    "seconds": 8,
+    "originalSHA256": "7ca6a391c5bb853d6e00e392394b178e2d81fbeac19f4363c2c937ced473458e",
+    "sha256": "f6412ef2b7021f273af11fc5dd6a2196e8e0102785bbd8160cc9bd270ba45aef"
+  },
+  "passage": {
+    "mode": "person",
+    "by": "Frank Vincentz",
+    "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_aM_-_airport_-_tunnel_(1)_02_ies.ogv",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "start": 2,
+    "seconds": 8,
+    "originalSHA256": "a6ff029f0160873b503efcb56c550b3860fce6ca7b02308df2c6e86348f24fda",
+    "sha256": "4fde031d839152d9cba7919ef99ebbb284e3fa50a266d3a4aa816497b0f75bf8"
+  },
+  "aerial": {
+    "mode": "vehicle",
+    "by": "Lukas Sevcik",
+    "source": "https://zenodo.org/records/10663664",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "start": 1,
+    "seconds": 8,
+    "originalSHA256": "a32ed0aba8498d35aecb6ec0a1d7b493572cc1d7442e09b486a60e9f6ed17408",
+    "sha256": "ad0aca190313657e6a5b557df18b50c78281d0df41cee58589a1bf876e36aaec"
+  }
+}

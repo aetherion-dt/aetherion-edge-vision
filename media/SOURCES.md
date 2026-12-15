@@ -198,3 +198,26 @@ python3 research/render_guide.py --check
 ~~~
 
 [Model and data notes](../docs/detector-trial.md) · [Playwright](../research/capture-guide.cjs) · [SVG](../research/render_guide.py) · [SHA-256](../docs/images/guide/sha256.txt)
+
+<a id="distance"></a>
+
+## Distant views
+
+These four silent excerpts are displayed at 960×540, 20 fps. Starts are inclusive. The poster number is zero-based in the excerpt. We kept the whole view and corrected the airport file’s non-square pixels for display. No labels confirm protective equipment use or an incident.
+
+| Clip | Author and original | Excerpt in seconds | Poster frame | Terms for excerpt and preview |
+|---|---|---:|---:|---|
+| [docks](docks.mp4) | domdomegg · [Amazon warehouse BHX4 loading docks 1](https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm) | 4–12 | [101](docks.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [railcrew](railcrew.mp4) | ŠJů, Wikimedia Commons · [Bubeneč, zastávka Praha-Podbaba, kolejový jeřáb EDK 750](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) | 57–65 | [100](railcrew.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [passage](passage.mp4) | Frank Vincentz · [Frankfurt aM - airport - tunnel (1) 02 ies](https://commons.wikimedia.org/wiki/File:Frankfurt_aM_-_airport_-_tunnel_(1)_02_ies.ogv) | 2–10 | [89](passage.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [aerial](aerial.mp4) | Lukas Sevcik · [Sc3_Parking lot.mp4](https://zenodo.org/records/10663664) | 1–9 | [88](aerial.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+For the walkway we chose the CC BY-SA 3.0 option. The excerpt and its preview remain under those terms. The [catalogue screenshot](../docs/images/cadence/distance.jpg) incorporates all four resized frames with captions and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Sc3 comes from Lukas Sevcik, [UHD database focus on smart cities and smart transport](https://doi.org/10.5281/zenodo.10663664), 15 February 2024. The [acquisition paper](https://www.mdpi.com/2079-9292/13/5/904) describes a drone holding its position. We leave the exact site unassigned.
+
+To reproduce the cuts with local originals named by the [ledger](provenance.json), run the following from the project root. We used FFmpeg 8.1.1. Encoders can differ across builds.
+
+```sh
+python3 research/extract_distance.py /path/to/originals /path/to/new-directory
+```

@@ -372,6 +372,11 @@
         color: var(--accent);
         border-color: var(--accent);
       }
+      #distanceNote {
+        margin: 8px 0 0;
+        color: var(--dim);
+        font: 14px/1.5 system-ui;
+      }
       #settings {
         color: var(--accent);
       }
@@ -676,6 +681,7 @@
       <div id="scenesBar">
         <select id="scenePicker"></select>
         <nav id="presets">
+          <a class="action" href="?clip=distance" data-t="distanceDesk"></a>
           <a class="action" href="?clip=tipper" data-t="roadDesk"></a>
           <a class="action" href="?clip=windsor" data-t="fireDesk"></a>
           <a class="action" href="?clip=warehouse" data-t="industrial"></a
@@ -693,6 +699,7 @@
           <span class="caret" aria-hidden="true">⌄</span>
         </button>
       </div>
+      <p id="distanceNote" hidden data-t="distanceNote"></p>
       <div class="card2 pad" id="analysisOptions" hidden>
         <div class="settingsGrid">
           <label

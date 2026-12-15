@@ -4,7 +4,7 @@
 
 **Two detectors found the same truck. Why did only one get credit?** Inspect their boxes on a single frame, run models on your own video, or review events across four channels. Aetherion Edge Vision is an open-source computer vision lab for research and teaching.
 
-[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[36 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
+[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
@@ -51,13 +51,21 @@ Flames, smoke, missing helmets and falls are **candidates for human review**. Th
 
 In a separate test on one Mac, four public clips played at 1× for 35 minutes. The monitor displayed 11,986 results, or 1.426–1.428 updates/s per channel. Across all four channels, 11 gaps exceeded one second. The longest lasted 1.58 seconds. Short events can fall between updates. [Timing data](outputs/four-streams.json) · [Method and limits](docs/detector-trial.md)
 
+## Inspect four distant views
+
+Open [the loading docks, rail yard, airport walkway and parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=en). Select **Start AI**. Follow a worker behind a column, then compare cars in shadow and in sunlight. The walkway camera is moving. The drone stays in place. Each clip loops independently every eight seconds. [Open one clip](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=en)
+
+[![The library cards show a partly obscured loading dock, railway crew, moving walkway and parking lot seen from above](docs/images/cadence/distance.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=en)
+
+*Four source frames resized for the catalogue.* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](media/SOURCES.md#distance)
+
 ## Why can the video keep playing when the motion score disappears?
 
 [Open the timing lab](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=en) and select **Start AI**. Watch channel 4, then switch **Channel order** from **Round robin** to **Pose first** or **Adaptive**. A gap longer than 550 ms in the video breaks the pose sequence. The image can still look current for up to 3.5 seconds. The monitor shows the last 60 updates and distinguishes a new TCN 16 score from a repeated value. Changing the order clears the counters.
 
 The lab runs models in your browser at normal playback speed. Faster updates give the model more chances to observe a movement. We measure detection accuracy separately. [Test plan](research/cadence-plan.json)
 
-**Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 36 clips, 32 source files and 26 groups. All have been reviewed and are excluded from future tests on unseen sites.
+**Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 40 clips, 36 source files and 30 groups. All have been reviewed and are excluded from future tests on unseen sites.
 
 ## Can a newer detector find more people when they occupy very few pixels?
 

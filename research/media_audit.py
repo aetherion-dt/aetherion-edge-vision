@@ -8,7 +8,7 @@ publisher metadata and CSVs. --originals accepts a private directory containing
 import argparse
 import csv
 from collections import Counter, defaultdict
-from hashlib import sha1, sha256
+from hashlib import md5, sha1, sha256
 from io import StringIO
 import json
 from pathlib import Path
@@ -154,6 +154,9 @@ def verify_original(key, source, path):
     require(sha256(data).hexdigest() == source["verifiedSHA256"], f"Original digest at {key}")
     if source.get("gitBlob"):
         require(git_blob(data) == source["gitBlob"], f"Git blob mismatch at {key}")
+    elif key == "zenodo-10663664-sc3":
+        require(md5(data, usedforsecurity=False).hexdigest() == source["sourceMD5"],
+                "Zenodo publisher digest changed")
     elif path.stat().st_size == total:
         full = sha1()
         with path.open("rb") as f:
@@ -181,6 +184,12 @@ def verify(ledger, originals=None):
         if k.startswith("wc-"):
             require(s["revision"] and s["fileVersion"] and
                     re.fullmatch(r"[0-9a-f]{40}", s["sourceSHA1"]), f"Unpinned source {k}")
+        if k == "zenodo-10663664-sc3":
+            require(s["doi"] == "10.5281/zenodo.10663664" and
+                    s["sourceFile"] == "Sc3_Parking lot.mp4" and
+                    s["verifiedBytes"] == s["sourceBytes"] and s["license"] == "CC BY 4.0" and
+                    re.fullmatch(r"[0-9a-f]{32}", s["sourceMD5"]),
+                    "Unpinned Sc3 source or rights")
         if "BY-SA" in s["license"]:
             require(s["reuse"] == "share-alike", f"Missing share-alike condition for {k}")
         if originals is not None:
@@ -193,12 +202,20 @@ def verify(ledger, originals=None):
         if c.get("composition"):
             expected = [ref for parent in c["composition"] for ref in clips[parent]["origin"]]
             require(c["origin"] == expected, f"Missing parent source for {k}")
-    for manifest in ("dispatch", "industrial", "scenes", "roads", "fire-distance"):
+    for manifest in ("dispatch", "industrial", "scenes", "roads", "fire-distance", "distance"):
         for k, item in read("media/" + manifest + ".json").items():
             src = sources[clips[k]["origin"][0]]
             require(item["originalSHA256"] == src["verifiedSHA256"] and
                     item["sha256"] == clips[k]["sha256"] and item["license"] == src["license"],
                     f"Source disagreement for {k}")
+            if manifest == "distance":
+                require(item["terms"] == src["terms"] and item["by"] == src["author"] and
+                        item["source"] == src["url"] and item["start"] == clips[k]["start"] and
+                        0 <= clips[k]["posterFrame"] < clips[k]["frames"] and
+                        item["seconds"] * ledger["transform"]["fps"] == clips[k]["frames"],
+                        f"Excerpt or attribution mismatch at {k}")
+    require(set(read("media/distance.json")) == {"docks", "railcrew", "passage", "aerial"},
+            "Incomplete distant views")
     for item in read("media/field-manifest.json"):
         key = item["id"]
         require(item["sha256"]["mp4"] == clips[key]["sha256"] and
@@ -243,6 +260,18 @@ def verify_publishers(ledger):
             if page["lastrevid"] != pinned["revision"]:
                 print(f"Description revised since the review. Check Commons page {key} for credit changes.")
     require(seen == set(wc), "Incomplete Commons response")
+
+    sc = ledger["origins"]["zenodo-10663664-sc3"]
+    record = json.loads(fetch("https://zenodo.org/api/records/10663664"))
+    require(record["doi"] == sc["doi"] and
+            record["metadata"]["license"]["id"] == "cc-by-4.0" and
+            record["metadata"]["publication_date"] == sc["release"] and
+            record["metadata"]["creators"][0]["name"] == "Sevcik, Lukas",
+            "Review Sc3 metadata and terms")
+    file, = [v for v in record["files"] if v["key"] == sc["sourceFile"]]
+    require(file["id"] == sc["fileID"] and file["size"] == sc["sourceBytes"] and
+            file["checksum"] == "md5:" + sc["sourceMD5"], "Recheck Sc3 version")
+    print("Matched the Zenodo Sc3 file, checksum and license.")
 
     spec = ledger["datasets"]["gmd"]
     repo = "ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos"
@@ -301,7 +330,7 @@ def verify_cauca(ledger):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--originals", type=Path, help="Private directory of <origin-key>.src files")
-    parser.add_argument("--remote", action="store_true", help="Check Commons metadata and GMDCSA tags and CSVs")
+    parser.add_argument("--remote", action="store_true", help="Check Commons and Zenodo metadata, GMDCSA tags and CSVs")
     parser.add_argument("--cauca", action="store_true", help="Check the 100 Mendeley file records")
     opts = parser.parse_args()
     data = read("media/provenance.json")

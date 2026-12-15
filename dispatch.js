@@ -2,6 +2,32 @@
   const $ = (s) => document.getElementById(s);
   const labels = {
     raw: ["Raw video", "원본 영상", "元の映像"],
+    distanceDesk: ["Distant views", "원거리 현장", "遠景"],
+    distanceNote: [
+      "Four real eight-second excerpts. The walkway camera moves and the drone hovers. Start AI to inspect small objects. Helmet use and incidents have no verified labels.",
+      "실제 영상에서 8초씩 발췌했습니다. 공항에서는 이동하며, 주차장에서는 드론이 한곳에 머물며 촬영했습니다. AI 시작을 눌러 작은 물체를 살펴보세요. 보호구 착용과 사고 여부는 확인되지 않았습니다.",
+      "各8秒の実写映像です。空港では移動しながら、駐車場ではドローンを上空に静止させて撮影しています。「AI 開始」で小さな被写体の検出を試せます。保護具の着用や事故の有無は未確認です。",
+    ],
+    docks: [
+      "Warehouse loading docks",
+      "물류센터 하역장",
+      "物流倉庫の荷さばき場",
+    ],
+    railcrew: [
+      "Rail crew in Prague",
+      "프라하 철도 작업장",
+      "プラハの鉄道作業現場",
+    ],
+    passage: [
+      "Airport walkway · moving camera",
+      "공항 무빙워크 · 이동 촬영",
+      "空港の動く歩道・移動撮影",
+    ],
+    aerial: [
+      "Parking lot from a drone",
+      "드론으로 본 주차장",
+      "ドローンで撮影した駐車場",
+    ],
     roadDesk: ["Roads", "도로·주차장", "道路・駐車場"],
     fireDesk: ["Fire", "화재 원경", "遠方の火災"],
     originalDesk: [
@@ -105,16 +131,18 @@
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
-  const [meta, pilot, extra, industrial, roads, fires] = await Promise.all(
-    [
-      "media/dispatch.json",
-      "outputs/dispatch.json",
-      "media/scenes.json",
-      "media/industrial.json",
-      "media/roads.json",
-      "media/fire-distance.json",
-    ].map(async (u) => (await fetch(u)).json()),
-  );
+  const [meta, pilot, extra, industrial, roads, fires, distant] =
+    await Promise.all(
+      [
+        "media/dispatch.json",
+        "outputs/dispatch.json",
+        "media/scenes.json",
+        "media/industrial.json",
+        "media/roads.json",
+        "media/fire-distance.json",
+        "media/distance.json",
+      ].map(async (u) => (await fetch(u)).json()),
+    );
   let head = null,
     expanded = null;
   const report = await fetch("gap-summary.json")
@@ -350,8 +378,8 @@
     license: "CC BY 4.0",
   };
   for (const k of [...safety, ...poseKeys]) meta[k] = extra[k];
-  Object.assign(extra, industrial, roads, fires);
-  Object.assign(meta, industrial, roads, fires);
+  Object.assign(extra, industrial, roads, fires, distant);
+  Object.assign(meta, industrial, roads, fires, distant);
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
@@ -405,6 +433,9 @@
   const visual = makeVisualReview(inputs, t);
   const query = new URLSearchParams(location.search);
   const requested = query.get("clip");
+  const distanceLab =
+    requested === "distance" || Object.hasOwn(distant, requested);
+  $("distanceNote").hidden = !distanceLab;
   const timingLab = requested === "cadence";
   const orderName = () => Cadence.policy($("policy").value);
   $("policy").value = Cadence.policy(query.get("policy"));
@@ -638,21 +669,23 @@
       ?.focus({ preventScroll: true });
     $("screens").scrollIntoView({ block: "start" });
   };
-  const pool = Object.hasOwn(fires, requested)
-    ? ["windsor", "grozny", "warehouse", "roof"]
-    : Object.hasOwn(roads, requested)
-      ? Object.keys(roads)
-      : Object.hasOwn(industrial, requested)
-        ? ["warehouse", "mdina", "antenna", "forward"]
-        : requested === "mixed"
-          ? ["roof", "facade", "crane", "forward"]
-          : timingLab
-            ? ["roof", "tipper", "crane", "forward"]
-            : poseKeys.includes(requested)
-              ? poseKeys
-              : safety.includes(requested)
-                ? safety
-                : initial;
+  const pool = distanceLab
+    ? Object.keys(distant)
+    : Object.hasOwn(fires, requested)
+      ? ["windsor", "grozny", "warehouse", "roof"]
+      : Object.hasOwn(roads, requested)
+        ? Object.keys(roads)
+        : Object.hasOwn(industrial, requested)
+          ? ["warehouse", "mdina", "antenna", "forward"]
+          : requested === "mixed"
+            ? ["roof", "facade", "crane", "forward"]
+            : timingLab
+              ? ["roof", "tipper", "crane", "forward"]
+              : poseKeys.includes(requested)
+                ? poseKeys
+                : safety.includes(requested)
+                  ? safety
+                  : initial;
   const order = pool.includes(requested)
     ? [requested, ...pool.filter((k) => k !== requested)]
     : pool;
@@ -1498,17 +1531,19 @@
     );
     inputs.forEach(sources);
     $("presets").ariaLabel = t("presets");
-    const preset = Object.hasOwn(roads, requested)
-      ? "tipper"
-      : Object.hasOwn(fires, requested)
-        ? "windsor"
-        : Object.hasOwn(industrial, requested)
-          ? "warehouse"
-          : poseKeys.includes(requested)
-            ? "paired"
-            : safety.includes(requested)
-              ? "roof"
-              : requested;
+    const preset = distanceLab
+      ? "distance"
+      : Object.hasOwn(roads, requested)
+        ? "tipper"
+        : Object.hasOwn(fires, requested)
+          ? "windsor"
+          : Object.hasOwn(industrial, requested)
+            ? "warehouse"
+            : poseKeys.includes(requested)
+              ? "paired"
+              : safety.includes(requested)
+                ? "roof"
+                : requested;
     for (const link of presets) {
       const u = new URL(link.href);
       u.searchParams.set("lang", document.documentElement.lang);

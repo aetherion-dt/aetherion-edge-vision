@@ -671,6 +671,86 @@
       "location": "gmd-room-3",
       "trainClip": [],
       "trainParticipant": []
+    },
+    "wc-79797460": {
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm",
+      "revision": 929950166,
+      "fileVersion": "2019-06-19T15:07:49Z",
+      "sourceSHA1": "ac8b625f55984ed49a3075e6b52af1eb217c9713",
+      "size": [
+        1920,
+        1080
+      ],
+      "author": "domdomegg",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "avgFPS": "119/4",
+      "sourceBytes": 5861837,
+      "verifiedBytes": 5861837,
+      "verifiedSHA256": "ca784d69572bc5a7d5e3746d3922bff5cb875c77b35d309d9835d54dc3e5b5f5",
+      "location": "bhx4"
+    },
+    "wc-37834420": {
+      "url": "https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm",
+      "revision": 836118434,
+      "fileVersion": "2015-01-13T00:55:39Z",
+      "sourceSHA1": "a247d19045568f29d7d1472207b54d17056f8332",
+      "size": [
+        1920,
+        1080
+      ],
+      "author": "ŠJů, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "avgFPS": "25/1",
+      "sourceBytes": 5309157,
+      "verifiedBytes": 5309157,
+      "verifiedSHA256": "7ca6a391c5bb853d6e00e392394b178e2d81fbeac19f4363c2c937ced473458e",
+      "location": "praha-podbaba"
+    },
+    "wc-28148082": {
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_aM_-_airport_-_tunnel_(1)_02_ies.ogv",
+      "revision": 1260122518,
+      "fileVersion": "2013-09-08T15:21:49Z",
+      "sourceSHA1": "da34d166a4af500452bbf73b4b2885b7e9f60a70",
+      "size": [
+        1920,
+        1080
+      ],
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reuse": "share-alike",
+      "avgFPS": "25/1",
+      "sourceBytes": 22788322,
+      "verifiedBytes": 22788322,
+      "verifiedSHA256": "a6ff029f0160873b503efcb56c550b3860fce6ca7b02308df2c6e86348f24fda",
+      "location": "frankfurt-airport-tunnel",
+      "sampleAspectRatio": "4:3"
+    },
+    "zenodo-10663664-sc3": {
+      "url": "https://zenodo.org/records/10663664",
+      "doi": "10.5281/zenodo.10663664",
+      "release": "2024-02-15",
+      "revision": 4,
+      "sourceFile": "Sc3_Parking lot.mp4",
+      "fileID": "f288b3ea-62d1-449f-899f-c40f268f7856",
+      "sourceMD5": "e94d1c5de7f525fe8b584916cb2596f5",
+      "size": [
+        3840,
+        2160
+      ],
+      "author": "Lukas Sevcik",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "attribution",
+      "avgFPS": "50/1",
+      "sourceBytes": 150293007,
+      "verifiedBytes": 150293007,
+      "verifiedSHA256": "a32ed0aba8498d35aecb6ec0a1d7b493572cc1d7442e09b486a60e9f6ed17408",
+      "location": null
     }
   },
   "clips": {
@@ -1235,6 +1315,70 @@
       "sha256": "85fe7ac780c49d5fafe245f7deb9ab4c04a8ceb5d38ca8c3d4cec4893d019531",
       "previewSHA256": "ebfc147dbf393ec0aa7422364de039cf0e3c5eca03a4c7f4c51b665d86668a92",
       "group": "moira-close",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "docks": {
+      "origin": [
+        "wc-79797460"
+      ],
+      "start": 4,
+      "frames": 160,
+      "posterFrame": 101,
+      "sha256": "45cde848bae68d0c1f1feb117a61fd40c919555e09d64bcfb697d1266cf26f0e",
+      "previewSHA256": "16772f6f69b36bc991da394778e4d9ace771a3349a39bf7e3a3fbec3c9df87d1",
+      "group": "bhx4",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "railcrew": {
+      "origin": [
+        "wc-37834420"
+      ],
+      "start": 57,
+      "frames": 160,
+      "posterFrame": 100,
+      "sha256": "f6412ef2b7021f273af11fc5dd6a2196e8e0102785bbd8160cc9bd270ba45aef",
+      "previewSHA256": "00080420c0bcbc6efd2ae026f6179c63a9d8e7a40f5b24034209f04c85cb53da",
+      "group": "praha-podbaba",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "passage": {
+      "origin": [
+        "wc-28148082"
+      ],
+      "start": 2,
+      "frames": 160,
+      "posterFrame": 89,
+      "sha256": "4fde031d839152d9cba7919ef99ebbb284e3fa50a266d3a4aa816497b0f75bf8",
+      "previewSHA256": "500c067e5aaa92a2ebae2a3bc4a1f6190d75c198204bc0f789a2b008425187a8",
+      "group": "frankfurt-airport-tunnel",
+      "exposure": [
+        "public-demo",
+        "seen"
+      ],
+      "split": "diagnostic"
+    },
+    "aerial": {
+      "origin": [
+        "zenodo-10663664-sc3"
+      ],
+      "start": 1,
+      "frames": 160,
+      "posterFrame": 88,
+      "sha256": "ad0aca190313657e6a5b557df18b50c78281d0df41cee58589a1bf876e36aaec",
+      "previewSHA256": "d58a074d3a0a59ce38e1ea34aaa0b104ec199cb9006b69964dc28f1721e20324",
+      "group": "sc3",
       "exposure": [
         "public-demo",
         "seen"

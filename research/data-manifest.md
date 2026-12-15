@@ -4,14 +4,16 @@
 
 Reviewed 15 December 2026 · [Clip ledger](../media/provenance.json) · [Credits and terms](../media/SOURCES.md) · [Validation protocol](validation-protocol.md)
 
-**All 36 examples have already been examined.** We use them for demonstrations and repeatable diagnostics. We exclude them from any new test of generalization to unseen sites. The [library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en) links each excerpt to its source and related clips.
+**All 40 examples have already been examined.** We use them for demonstrations and repeatable diagnostics. We exclude them from any new test of generalization to unseen sites. The [library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en) links each excerpt to its source and related clips.
 
 | Inventory | What we checked |
 |---|---|
-| Playback files | 280.55 seconds of silent H.264 at 960×540 and 20 fps. The ledger records SHA-256 for each of 36 MP4s and 36 previews. |
-| 32 original files | 26 from Wikimedia Commons and six from GMDCSA-24. Some supplied several excerpts. Two excerpts also appear together in a composite. |
-| 26 groups of related clips | We connected clips that share a file, documented location, dataset participant or parent clip. Nine originals have no assigned site. The group count cannot establish how many independent sites are represented. |
-| Source verification | We checked 31 files in full. For `works`, we matched the first 30,000,001 bytes against the corresponding range of the [298,529,662-byte original](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm). Each `verifiedSHA256` covers exactly `verifiedBytes`. |
+| Playback files | 312.55 seconds of silent H.264 at 960×540 and 20 fps. The ledger records SHA-256 for each of 40 MP4s and 40 previews. |
+| 36 original files | 29 from Wikimedia Commons, six from GMDCSA-24 and one from the UHD dataset on Zenodo. Some supplied several excerpts. Two excerpts also appear together in a composite. |
+| 30 groups of related clips | We connected clips that share a file, documented location, dataset participant or parent clip. Ten originals have no assigned site. The group count cannot establish how many independent sites are represented. |
+| Source verification | We checked 35 files in full. For `works`, we matched the first 30,000,001 bytes against the corresponding range of the [298,529,662-byte original](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm). Each `verifiedSHA256` covers exactly `verifiedBytes`. |
+
+Four additional sources are listed in [Distant views](../media/SOURCES.md#distance). The airport walkthrough and the drone shot have different viewpoints from a fixed camera. Use them to explore failure cases. The original SigLIP moment search still covers its frozen set of 16 clips.
 
 For example, `deck` and `platform` come from different parts of the same recording. We grouped them with `works`, `rig` and `crane` from the same construction site. The pairs `roof` and `facade`, and `crowd` and `crossing`, also share a source within each pair. The **composite** `paired` shows the same participant performing a staged fall and picking up an object, side by side.
 
