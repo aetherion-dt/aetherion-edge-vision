@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "base": "6605f5df7aaff58b23f8df06058a955c458eff35",
+  "question": "On one browser, does giving pose its own worker preserve both the motion score and sampling opportunities for every other active feed, across two, three and four public videos?",
+  "scope": "Prospective engineering comparison on the same previously seen public video loops. The 16-run turn study and the additional window analysis informed this design. Exclude them from the comparisons. No new scenes or incident labels.",
+  "feeds": [
+    "1234",
+    "124",
+    "134",
+    "234",
+    "14",
+    "24",
+    "34"
+  ],
+  "channels": [
+    "fire",
+    "vehicle",
+    "ppe",
+    "multi"
+  ],
+  "mapping": "Use the four media inputs, channel positions, viewport, settings, model files, 20 fps and timestamps from research/frame-clock-plan.json. Keep pose on channel 4. A missing channel stays off. Never request a camera, enumerate devices, retain snapshots or load a user file in either arm.",
+  "methods": {
+    "1": "One single-threaded WASM worker. Round robin across all enabled inputs.",
+    "2": "Two single-threaded WASM workers. One cycles across enabled channels 1 to 3. The second handles only channel 4. Same frame geometry, model, thresholds and single-frame-in-flight rule per worker. No queued frames."
+  },
+  "blocks": [
+    [
+      "1234:12",
+      "14:21",
+      "234:12",
+      "24:21",
+      "134:12",
+      "34:21",
+      "124:12"
+    ],
+    [
+      "134:21",
+      "24:12",
+      "124:21",
+      "34:12",
+      "1234:21",
+      "14:12",
+      "234:21"
+    ],
+    [
+      "234:12",
+      "14:21",
+      "1234:12",
+      "34:21",
+      "124:12",
+      "24:21",
+      "134:12"
+    ],
+    [
+      "124:21",
+      "34:12",
+      "134:21",
+      "24:12",
+      "234:21",
+      "14:12",
+      "1234:21"
+    ]
+  ],
+  "order": "Read each string as active channels followed by worker counts in their running order. Reverse the first 28 trials exactly for the second half. Within each block test every set with adjacent shared and split runs. Each set has two shared-first and two split-first pairs. One new foreground Chrome at a time. Fixed local inputs served from loopback.",
+  "warmupEach": 3,
+  "settleMS": 4000,
+  "durationMS": 60000,
+  "columns": [
+    "channel",
+    "segment",
+    "playheadUS",
+    "frameUS",
+    "capturedUS",
+    "completedUS",
+    "receivedUS",
+    "shownUS",
+    "kind",
+    "eligible",
+    "worker"
+  ],
+  "protocol": "After at least three updates per active channel, center the videos, allow four seconds to settle, then keep every DOM update in the 60-second interval including in-flight work started before zero. Use integer microseconds and the clock study's 1 ms cross-context tolerance. Distinguish workers by local ordinal. No wall time, pixels, boxes, tracks, device names or file paths.",
+  "criteria": {
+    "poseP95US": 500000,
+    "visiblePerEligible": 0.85,
+    "newPerSecond": 1.5,
+    "otherP95US": 1500000,
+    "windowUS": 1000000,
+    "allowedLossPP": 5
+  },
+  "timing": "Check per run. Within segments use nearest-rank playhead-gap P95. Check pose P95 and the worst P95 of all other active feeds. Count visible scores as new or reused per eligible update, and count new scores per 60 seconds. Also report frame gaps.",
+  "coverage": "For every enabled non-pose channel, on both playhead and the actual input frame clock, compare one or more AND two or more distinct samples in a 1 s window using the continuous within-segment start-time measure in research/slot_windows.py. Split at loops and reversals. Both shares must be positive with positive spans. Allow at most 5 percentage points of loss per share versus the paired one-worker run, comparing exact fractions. Report absolute shares and denominators, including the reference.",
+  "decision": "A run meets the study criteria only when all four timing checks and every coverage check for all active feeds pass. Apply the same tests to the one-worker reference against itself. Require 4/4 runs separately for each channel set and worker count. Only report a count as consistent on this host if EVERY tested set of that size meets this rule. No inference for other mixes, devices or sustained use. Keep the default unchanged.",
+  "cost": "Compare updates per run, median and P95 capture-to-DOM time, discarded responses, and the overlap of accepted in-flight intervals from capture to receipt within the timed interval. Count loop boundaries separately. Overlap is wall time for tasks that were later displayed. It excludes discarded work and is neither CPU utilization nor proof of parallel kernel execution.",
+  "validity": "Reject missed or incorrect DOM states, stale updates, hidden tabs, nonvisible or non-1x active videos, input changes, absent channels, wrong or unverified runtime or source files, missing or invalid frame timestamps, device access, wrong worker assignment, overlapping jobs on the same worker, unexpected requests, failed cleanup or browser errors. Keep all completed trials irrespective of result. Repeat an invalid trial in its original position and disclose the reason. Exclude harness checks and tests of setup.",
+  "limits": "The two-worker arm can use more CPU or memory. Resource and thermal costs are unmeasured. Coverage is conditional on observed continuous spans and cannot measure accuracy, event recall or safety. The same public loops are played, but each arm samples different frames."
+}

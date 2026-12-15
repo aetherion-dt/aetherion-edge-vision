@@ -498,6 +498,7 @@ research/viewport-runs.json
 research/visual24.json
 research/visual_prompts.py
 research/wall_check.py
+research/worker-plan.json
 research/world.cjs
 research/world.py
 test_action_study.py
