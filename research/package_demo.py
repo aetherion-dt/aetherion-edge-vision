@@ -29,6 +29,8 @@ def build():
         "research/external-four.json",
         "research/cauca5.json",
         "research/ort-web.json",
+        "research/cadence-plan.json",
+        "research/opportunity-plan.json",
         "research/gap_results.json",
         "research/runtime-results.json",
         "research/scene_truth.json",

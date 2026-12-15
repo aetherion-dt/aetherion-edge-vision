@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "role": "Exploratory secondary analysis of sampling coverage, added after viewing early regression timings. Not a detector metric or promotion gate.",
+  "durationsMS": [
+    250,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "frames": [
+    1,
+    2
+  ],
+  "population": "Non-pose channels in the four-channel 1× workload. Treat each channel separately. Use all displayed samples and only uninterrupted, within-loop media time. Exclude time before the first and after the last measured sample of each segment.",
+  "denominator": "For each duration L, weight each segment by the available interval of starts [first, last − L]. The candidate start is uniform over the union of all such intervals. If no segment is long enough, report null.",
+  "numerator": "For k required observations, union the start intervals [sample[j+k-1] − L, sample[j]] clipped to the available interval of each segment. This is a continuous measure. Samples exactly on endpoints do not affect its length.",
+  "limits": "This describes opportunity to see a hypothetical interval. There are no synthetic video frames or annotated incident onsets. Seeing two samples does not imply either is a correct detection or that an alert was delivered."
+}
