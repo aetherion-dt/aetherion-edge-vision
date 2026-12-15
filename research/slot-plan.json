@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "base": "cbc5155d4d0dec3fd97b5a44d65f3abd63245421",
+  "question": "On one four-channel WASM workload, can reserving turns keep the motion-score timing targets and preserve opportunities to sample one second of vehicle video twice?",
+  "scope": "Prospective comparison on four previously seen public loops on one Mac. Exploratory engineering evidence. The earlier timing studies informed this design and are not controls for these runs.",
+  "inputs": "Use research/frame-clock-plan.json clips, models, frames, fps and configuration unchanged. Give every video full viewport visibility. Compare the same playback and models, not identical sampled frames.",
+  "policies": ["round", "pose", "deadline", "reserve"],
+  "blocks": [
+    ["round", "pose", "reserve", "deadline"],
+    ["pose", "deadline", "round", "reserve"],
+    ["deadline", "reserve", "pose", "round"],
+    ["reserve", "round", "deadline", "pose"]
+  ],
+  "order": "Four balanced sequences. Each policy occupies each position once and follows every other policy once within blocks. Launch one fresh Chrome per cell with WASM. No concurrent trials. Match each policy to the round-robin run in the same block.",
+  "reserve": [4, 2, 4, 1, 4, 2, 4, 3],
+  "rule": "For one pose, one vehicle and two other feeds, alternate pose and non-pose turns. Every second non-pose turn is a vehicle turn. Rotate between the two remaining feeds. Skip inputs that are not ready. Keep one worker and no frame queue. Do not change playback, detectors, score reuse or thresholds.",
+  "warmupEach": 3,
+  "settleMS": 4000,
+  "durationMS": 60000,
+  "columns": ["channel", "segment", "playheadUS", "frameUS", "capturedUS", "completedUS", "receivedUS", "shownUS", "kind", "eligible"],
+  "recording": "After at least three updates on each channel, centre all four videos, settle, then count all displayed updates in [0,60000) ms. At every observation require all four videos fully visible, the expected provider and order, and the displayed score and status to agree with the event. Keep exact microseconds as defined in the clock pilot. Record no pixels, identity, boxes, device names or file inputs.",
+  "thresholds": {
+    "poseP95US": 500000,
+    "visiblePerEligible": 0.85,
+    "newPerSecond": 1.5,
+    "otherP95US": 1500000,
+    "windowUS": 1000000,
+    "allowedLossPP": 5
+  },
+  "timing": "Apply the four existing criteria per run. Use nearest-rank p95 for within-segment playhead gaps, the maximum over the three other channels, (new + reused) / eligible for visible motion scores, and new / 60 for fresh updates. Preserve the full duration including all loop boundaries. Report PTS gaps separately.",
+  "vehicle": "For each channel separately, use the continuous union in research/opportunity-plan.json at two distinct observations in one second. Compute on playhead and on the timestamp of the actual drawn frame separately. Collapse equal times inside a segment and never bridge cuts. Give each possible start time equal weight. Report denominators. Comparisons use unrounded ratios.",
+  "decision": "In each of the four blocks, require all four timing targets and a vehicle share at least the within-block round share minus 5 percentage points on BOTH clocks. Require nonzero vehicle opportunity and positive available duration for each comparison. Show fire and PPE opportunities, all failures, individual runs, cuts and discards. Do not pool or promote any default. A pass only demonstrates this four-channel test. If any reserve run fails, do not infer the supported count from this study. Check lower loads in a separate follow-up.",
+  "validity": "Reject unexpected requests, inputs, non-WASM samples, hidden tabs, stale segments, out-of-view feeds, missing PTS, inconsistent DOM readings, browser errors, source changes or failed cleanup. Keep completed cells irrespective of outcomes. Repeat invalid cells in their original position with a recorded reason. Exclude harness checks.",
+  "interpretation": "Sampling opportunity is not event recall. Loop boundaries and in-flight discards can shorten the observable span. Two observations need not be correct detections. No test of physical cameras, thermal limits, other devices, long-run reliability or incident accuracy."
+}
