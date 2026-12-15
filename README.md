@@ -6,6 +6,8 @@
 
 [**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
 
+**New research**　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en)
+
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
 <picture>
@@ -51,6 +53,22 @@ Flames, smoke, missing helmets and falls are **candidates for human review**. Th
 
 In a separate test on one Mac, four public clips played at 1× for 35 minutes. The monitor displayed 11,986 results, or 1.426–1.428 updates/s per channel. Across all four channels, 11 gaps exceeded one second. The longest lasted 1.58 seconds. Short events can fall between updates. [Timing data](outputs/four-streams.json) · [Method and limits](docs/detector-trial.md)
 
+## Does an alert cover the fall?
+
+[![The same 61 falls scored four ways. The selected motion method matched 34, had insufficient overlap on 20 and never alerted on seven.](docs/images/cadence/alerts.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=trend&iou=0.3&lang=en)
+
+**Try changing one thing.** Open the [interval comparison](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.3&lang=en) with TCN 16 selected. Lower the required overlap from **0.3 to 0.1**. The same alerts now match 10 falls instead of zero. In the fall clips, 48 of 55 alerts were too short to meet the original criterion even with perfect placement.
+
+| Question | Current pose | Motion trend |
+|---|---:|---:|
+| [Four actions](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=en) · mean recall, CAUCAFall v5 | 77% | 73% |
+| Same clips with joints in the bottom 35% of the image hidden | 32.5% | 40% |
+| [Fall intervals](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · matches at temporal IoU ≥ 0.3 | 34 / 61 | 34 / 61 |
+| Alerts without a match, including extra alerts | 85 | 105 |
+| Estimated median delay among matches | 0.65 s | 0.60 s |
+
+The first test holds out two of ten participants at a time. It scores falls, sitting, kneeling and picking up an object equally, including abstentions. The second uses 126 previously examined GMDCSA-24 clips and v2.1 annotations. It estimates video time on a 200 ms grid. The 50 ms difference cannot establish faster inference. [Study design and limits](docs/pose-actions.md) · [Clip counts](outputs/action-study.json) · [Event counts](outputs/alert-study.json)
+
 ## Inspect four distant views
 
 Open [the loading docks, rail yard, airport walkway and parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=en). Select **Start AI**. Follow a worker behind a column, then compare cars in shadow and in sunlight. The walkway camera is moving. The drone stays in place. Each clip loops independently every eight seconds. [Open one clip](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=en)
@@ -59,11 +77,17 @@ Open [the loading docks, rail yard, airport walkway and parking lot](https://aet
 
 *Four source frames resized for the catalogue.* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](media/SOURCES.md#distance)
 
+**How small is a hard hat after resizing?** On the SARD v1 annotation grid, at 640 pixels wide the median projected height is **7.67 pixels**. With one coordinate convention, 50.94% of the 2,245,512 helmet boxes are shorter than 8 pixels. Counting the bottom coordinate too changes this to 46.22%. These are annotation rows, often from adjacent frames. [Change the width and counting rule](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&limit=8&lang=en) · [Assumptions and data](docs/input-resolution.md)
+
 ## Why can the video keep playing when the motion score disappears?
 
 [Open the timing lab](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=en) and select **Start AI**. Watch channel 4, then switch **Channel order** from **Round robin** to **Pose first** or **Adaptive**. A gap longer than 550 ms in the video breaks the pose sequence. The image can still look current for up to 3.5 seconds. The monitor shows the last 60 updates and distinguishes a new TCN 16 score from a repeated value. Changing the order clears the counters.
 
-The lab runs models in your browser at normal playback speed. Faster updates give the model more chances to observe a movement. We measure detection accuracy separately. [Test plan](research/cadence-plan.json)
+[![Three ways to schedule four video feeds. The trace distinguishes newly computed scores from repeated values.](docs/images/cadence/timing.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&layout=four&repeat=1&lang=en)
+
+**The cost of keeping a score on screen.** On one M4 Pro, the two 75-second WASM runs showed a motion score on **0%** of eligible pose updates in rotation and **87.1% / 89.6%** with adaptive scheduling. The share of one-second windows with two vehicle observations fell from **37.5% / 43.4% to zero**. Rotation remains the default.
+
+[Explore the 30-minute runs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&metric=coverage&minute=11&lang=en#long). WebGPU met all four targets twice. WASM met them once. This measures how often the model gets a usable sequence. See the separate fall test above for accuracy. [Swap the two pose feeds](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=en#swap) · [Results, method and screenshot credits](docs/channel-cadence.md) · [62 runs](outputs/cadence.json) · [8 follow-ups](outputs/crossover.json)
 
 **Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 40 clips, 36 source files and 30 groups. All have been reviewed and are excluded from future tests on unseen sites.
 
@@ -95,6 +119,16 @@ With the local study profile, choose **Source** or **16:9** and start the model 
 
 **Repeated seeks in Chrome.** Over 7.5 hours, the source-input session completed 900 paired checks on 40 positions of one public clip. Median seek-to-display time was 685 ms. [Session observations and matched pairs](outputs/browser-endurance.json) · [Timing method and limits](docs/detector-trial.md)
 
+## Does a smaller frame change what the detector sees?
+
+[![At two seconds in a London construction clip, YOLO26s returned three person boxes from the original and one from the public MP4. Both overlays use the same public frame.](docs/images/cadence/video.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
+
+**London, 2 seconds.** The count dropped from three to one when YOLO26s went through a [960 × 540 canvas](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=en), before video compression. At the [parking area, 4 seconds](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=en), each side had 27 vehicle boxes, but only 26 pairs matched. Try the split view or select a box to zoom in on both sides.
+
+Six videos, two fixed times per excerpt. Switching from the original to the public file changed the count on **9 of 12** frames for YOLO26s (0.35) and **8 of 12** for RT-DETRv4-S (0.51). There are no reference boxes here to tell us which detections were correct. The initial view uses saved predictions. **Run this frame here** loads YOLO26s on your device and compares its result with the stored output on the public clip. RT-DETRv4-S runs locally in the study profile.
+
+[All 216 comparisons](outputs/video-agreement.json) · [Methods and credits](docs/input-resolution.md#video) · [View the clip’s source](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=works&lang=en). Screenshot adapted from Acabashi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Run this checkout locally
 
 From the repository root, use Python 3.9 or later. The local links below follow this checkout even when the hosted demo runs an earlier version.
@@ -108,6 +142,8 @@ python3 quickstart.py --no-open --port 8787
 - **Offline use**　Follow the [hardware and setup guide](docs/hardware.md). Prepare and verify a cache for the chosen profile while online before disconnecting.
 - **Live RT-DETRv4-S inference**　The standard build shows the study’s aggregate results. To run the weights, [export the official checkpoint locally](docs/detector-trial.md) and start the `study` profile. Third-party weights are excluded from this repository.
 - **Verification**　Run `python3 -m unittest test_home test_detector_evidence test_offline` and `python3 research/render_guide.py --check` to check annotations, aggregates, serving boundaries and plots. [Browser test](research/check-evidence.cjs) · [Capture script](research/capture-guide.cjs)
+
+To check the [action and alert analyses](docs/pose-actions.md), use Python 3.12 with NumPy and Node. The offline tests run with `python -m unittest test_action_study test_alert_study test_cadence`. Rebuild the research pages with `python3 research/render_fall_brief.py`. Chrome and `playwright-core` are needed for [PDFs and preview cards](research/print-fall-brief.cjs) and [real browser captures](research/capture-studies.cjs).
 
 ## Privacy and reuse
 

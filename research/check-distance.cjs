@@ -123,7 +123,7 @@ const out = "docs/images/cadence";
         spec.aerial.source,
       );
       await p.keyboard.press("Escape");
-      await p.locator(".distanceIntro a").click();
+      await p.locator(".distanceIntro a[href*='clip=distance']").click();
       await p.waitForSelector("#screens .src");
       await p.waitForFunction(
         (l) =>

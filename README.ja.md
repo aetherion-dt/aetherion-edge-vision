@@ -6,6 +6,8 @@
 
 [**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
 
+**新しい研究**　[直前の動きで転倒を見分けやすくなるか](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [2ページのPDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf) · [転倒アラートを比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [4映像の計測結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja)
+
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
 <picture>
@@ -51,6 +53,22 @@
 
 上の画面とは別に、1台のMacで公開映像4本を等速で35分間再生しました。表示の更新は計11,986回、各チャンネルで毎秒1.426–1.428回でした。更新間隔が1秒を超えたのは4チャンネルで計11回、最長は1.58秒でした。更新の合間に短い出来事を見逃す可能性があります。[測定値](outputs/four-streams.json) · [方法と限界](docs/detector-trial.ja.md)
 
+## 転倒の時間帯にアラートが出たか
+
+[![再現した転倒61件を4手法で評価した画面。動きを見る手法は34件が一致し、20件は重なり不足、7件はアラートなし。](docs/images/cadence/alerts.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=trend&iou=0.3&lang=ja)
+
+**条件を1つだけ変えてみましょう。** TCN 16を選んだ[区間の比較画面](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.3&lang=ja)で、時間帯の重なりの下限を**0.3から0.1に**下げます。アラートは同じでも検出数は0件から10件に変わります。転倒動画のアラート55件のうち48件は、時刻が合っても元の基準に届かない短さでした。
+
+| 比較した項目 | その時点の姿勢 | 動きの傾向 |
+|---|---:|---:|
+| [4動作の分類](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=ja) · CAUCAFall v5の平均再現率 | 77% | 73% |
+| 同じ動画で画面下部35%の関節を隠した場合 | 32.5% | 40% |
+| [転倒区間](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · 時間IoU 0.3以上での検出数 | 34 / 61 | 34 / 61 |
+| 重複を含む、一致しなかったアラート数 | 85 | 105 |
+| 一致したアラートの遅れの推定中央値 | 0.65秒 | 0.60秒 |
+
+最初の実験では10人のうち毎回2人を学習から外して評価しました。転倒、座る、ひざまずく、物を拾う動作を同じ重みで平均し、保留も分母に含めます。次の実験では、過去に見たGMDCSA-24の動画126本とv2.1の時刻情報を使いました。200ミリ秒刻みの標本から推定した遅れなので、50ミリ秒の差から推論速度は比較できません。[設計と限界](docs/pose-actions.ja.md) · [動画の集計](outputs/action-study.json) · [区間の集計](outputs/alert-study.json)
+
 ## 遠くの被写体が見えにくくなるのはどんなとき？
 
 [倉庫、鉄道の作業現場、空港の通路、駐車場を並べて表示](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=ja)し、**AI 開始**を押します。柱の陰から再び現れる作業員に注目してください。駐車場では日陰と日なたで車の見え方を比べてみましょう。空港では移動しながら、駐車場ではドローンを上空の一点にとどめて撮影しています。各映像は8秒ごとに繰り返します。 [1本ずつ見る](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ja)
@@ -59,11 +77,17 @@
 
 *4本の映像から切り出したフレームを縮小して表示した実際のライブラリ画面。* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](media/SOURCES.ja.md#distance)
 
+**縮小したヘルメットは何ピクセルに見える？** SARD v1の注釈を幅640ピクセルに換算すると、高さの中央値は**7.67ピクセル**です。ヘルメットの注釈2,245,512件のうち高さ8ピクセル未満は50.94%で、下端の画素を含めると46.22%になります。同じ対象が複数フレームで数えられています。[幅と数え方を変更](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&limit=8&lang=ja) · [計算の前提とデータ](docs/input-resolution.ja.md)
+
 ## 映像は流れているのに、姿勢のスコアが消えるのはなぜ？
 
 [処理間隔の実験](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ja)で **AI 開始** を押します。チャンネル4を見ながら、**処理順** を **順送り** から **姿勢優先** または **間隔を自動調整** に切り替えてください。解析画面は更新後3.5秒まで最新と表示されますが、映像上で姿勢データの間隔が0.55秒を超えると、時系列データを蓄え直します。直近60回の記録では、TCN 16が新たに計算したスコアと前回の値の再表示を区別しています。処理順を変えると集計がリセットされます。
 
-映像は等速で再生し、ブラウザーで推論します。更新頻度が上がると動きを捉える機会が増えます。動作を正しく判定できたかどうかは別途検証します。[計測計画](research/cadence-plan.json)
+[![同じ4映像を3通りの順序で処理した画面。下の時間軸で新しいスコアと前の値の再表示を区別できます。](docs/images/cadence/timing.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&layout=four&repeat=1&lang=ja)
+
+**姿勢のスコアを保つと、ほかの映像にどんな影響がある？** M4 Pro 1台でWASMを使い、75秒ずつ2回計測しました。有効な姿勢更新のうち、スコアが表示された割合は順送りでは2回とも **0%**、自動調整では **87.1%、89.6%** でした。一方、車両の映像を2回以上観測できる1秒間の割合は **37.5%、43.4%からいずれも0%** に下がりました。初期設定は順送りのままです。
+
+[30分間の連続計測](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&metric=coverage&minute=11&lang=ja#long)で4項目すべてを満たしたのは、WebGPUで2回、WASMで1回でした。ここでは連続した入力をどの程度確保できるかを測っています。転倒の検出結果は上の区間評価をご覧ください。[姿勢映像の順番を入れ替える](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=ja#swap) · [結果・方法と画像の出典](docs/channel-cadence.ja.md) · [本実験62回](outputs/cadence.json) · [追加8回](outputs/crossover.json)
 
 **どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[公開クリップ40本の利用履歴](research/data-manifest.ja.md)には、元ファイル36本と関連する映像をまとめた30グループを記録しました。いずれも確認済みのため、初めて見る現場での評価からは除外します。
 
@@ -95,6 +119,16 @@
 
 **長時間の動作確認**　1本の公開映像の40か所を、元映像モードで7時間30分にわたり計900回確認しました。シークから両方の結果が表示されるまでの時間の中央値は685msでした。[セッション別の結果](outputs/browser-endurance.json) · [測定方法と限界](docs/detector-trial.ja.md)
 
+## 映像を縮小すると検出結果は変わる？
+
+[![ロンドンの工事現場の2秒時点。YOLO26sが元動画で検出した人物の枠3個と、公開版で検出した1個を同じ公開フレームに重ねた画面です。](docs/images/cadence/video.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ja)
+
+**ロンドンの工事現場の2秒時点**では、圧縮する前の[960 × 540のキャンバスを経由した段階](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ja)で、YOLO26sの人物の枠はすでに3個から1個に減っていました。[駐車場の4秒時点](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ja)では車両の枠は両側とも27個ですが、対応するのは26組です。画面を重ねたり、枠を選んで両方を同時に拡大したりできます。
+
+動画6本でそれぞれ2つの時点を固定しました。元動画を直接入力した場合と公開版で枠の数が変わったのは、YOLO26s（0.35）では **12枚中9枚**、RT-DETRv4-S（0.51）では **12枚中8枚** です。どちらの検出が正しいかを判定する正解枠はありません。最初は保存済みの結果を表示します。**このフレームで実行** を押すと、お使いの端末でYOLO26sを実行し、公開版の保存結果と比較できます。RT-DETRv4-Sはローカルの研究モードで実行できます。
+
+[全216件の比較結果](outputs/video-agreement.json) · [計測方法と出典](docs/input-resolution.ja.md#video) · [映像の来歴を見る](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=works&lang=ja)。画面の画像はAcabashi氏の原作を加工したもので、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) が適用されます。
+
 ## ローカルで実行する
 
 リポジトリを取得し、ルートで以下のコマンドを実行します。Python 3.9以上が必要です。公開デモのバージョンが異なる場合も、下のローカルリンクで手元のコードの動作を確認できます。
@@ -108,6 +142,8 @@ python3 quickstart.py --no-open --port 8787
 - **オフラインで使う**　[機材とセットアップ](docs/hardware.ja.md)を参考に、利用するプロファイルのファイルをあらかじめダウンロードし、キャッシュを検証します。
 - **RT-DETRv4-Sを動かす**　通常版では研究の集計結果を表示します。実際に推論するには[実験手順](docs/detector-trial.ja.md)に従い、公式チェックポイントを変換して `study` プロファイルを起動してください。外部モデルの重みはリポジトリに含まれません。
 - **検証する**　`python3 -m unittest test_home test_detector_evidence test_offline` と `python3 research/render_guide.py --check` で正解枠、集計値、配信対象とグラフを確認できます。[ブラウザーテスト](research/check-evidence.cjs) · [撮影用スクリプト](research/capture-guide.cjs)
+
+[動作と転倒区間の分析](docs/pose-actions.ja.md)にはPython 3.12、NumPy、Nodeを使います。`python -m unittest test_action_study test_alert_study test_cadence` でオフライン検査を実行し、`python3 research/render_fall_brief.py` で概要ページを再生成できます。[PDFと共有用プレビュー](research/print-fall-brief.cjs)、[ブラウザー画面の取得](research/capture-studies.cjs)にはChromeと `playwright-core` が必要です。
 
 ## プライバシーと利用条件
 

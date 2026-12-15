@@ -56,13 +56,16 @@ fs.mkdirSync(output, { recursive: true });
         waitUntil: "domcontentloaded",
       });
       assert.equal(response.status(), 200, file);
-      if (file.startsWith("findings")) {
+      if (file.startsWith("findings") || file.startsWith("fall-study")) {
         const lang = await p.getAttribute("html", "lang");
         assert.equal(
           await p.getAttribute('nav [aria-current="page"]', "href"),
           file,
         );
-        assert.equal(await p.locator("table tbody tr").count(), 3);
+        assert.equal(
+          await p.locator("table tbody tr").count(),
+          file.startsWith("fall-study") ? 4 : 3,
+        );
         const meta = JSON.parse(
           await p.textContent('script[type="application/ld+json"]'),
         );

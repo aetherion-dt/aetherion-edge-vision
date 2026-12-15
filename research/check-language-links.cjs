@@ -52,7 +52,7 @@ assert.equal(base.hostname, "127.0.0.1");
     };
     await p.goto(new URL("catalog.html?set=distance&lang=ja", base).href);
     await lang("ja");
-    await p.locator(".distanceIntro a").click();
+    await p.locator(".distanceIntro a[href*='clip=distance']").click();
     await lang("ja");
     assert.equal(new URL(p.url()).searchParams.get("clip"), "distance");
     await p.goBack();

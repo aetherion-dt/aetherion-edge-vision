@@ -6,6 +6,8 @@
 
 [**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
 
+**새 연구**　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko)
+
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
 <picture>
@@ -51,6 +53,22 @@
 
 위 화면과 별도로, Mac 한 대에서 화재·차량·작업자·쓰러짐 재연 영상 4편을 1배속으로 35분 재생했습니다. 결과가 총 11,986회 갱신됐고, 채널별로 초당 1.426–1.428회였습니다. 네 채널을 합쳐 갱신 간격이 1초를 넘긴 경우는 11번이었고 최장 간격은 1.58초였습니다. 그사이 짧은 사건은 놓칠 수 있습니다. [측정값](outputs/four-streams.json) · [방법과 한계](docs/detector-trial.ko.md)
 
+## 알림이 낙상 시간대에 울렸을까요?
+
+[![재연 낙상 61건을 네 방식으로 분석한 실제 웹 화면. 시계열 방식에서 일치 34건, 시간 겹침 부족 20건, 알림 없음 7건입니다.](docs/images/cadence/alerts.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=trend&iou=0.3&lang=ko)
+
+**조건 하나만 바꿔 보세요.** TCN 16을 선택한 [구간 비교 화면](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.3&lang=ko)에서 최소 시간 겹침 비율을 **0.3에서 0.1로** 낮춥니다. 같은 알림인데도 탐지 건수가 0건에서 10건으로 바뀝니다. 낙상 영상에서 나온 알림 55건 중 48건은 시간을 정확히 맞춰도 처음 기준을 채울 수 없을 만큼 짧았습니다.
+
+| 비교 항목 | 순간 자세 | 시계열 변화 |
+|---|---:|---:|
+| [네 동작 구분](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=ko) · CAUCAFall v5 평균 재현율 | 77% | 73% |
+| 같은 영상에서 화면 하단 35%에 있는 관절을 숨긴 경우 | 32.5% | 40% |
+| [낙상 구간](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · 시간 IoU 0.3 이상으로 탐지한 건수 | 34 / 61 | 34 / 61 |
+| 일치하지 않은 알림 수 · 중복 알림 포함 | 85 | 105 |
+| 일치한 알림의 추정 지연 중앙값 | 0.65초 | 0.60초 |
+
+첫 실험은 10명 중 매번 2명을 학습에서 제외해 평가합니다. 쓰러짐·앉기·무릎 꿇기·물건 줍기에 같은 비중을 주고 보류도 분모에 넣었습니다. 두 번째는 이전에 살펴본 GMDCSA-24 영상 126편과 v2.1 시각 주석을 사용합니다. 200ms 간격의 표본으로 추정한 지연이므로 50ms 차이로 추론 속도의 우열을 판단할 수 없습니다. [설계와 한계](docs/pose-actions.ko.md) · [영상 단위 집계](outputs/action-study.json) · [구간 단위 집계](outputs/alert-study.json)
+
 ## 원거리에서 무엇이 잘 보이지 않을까요?
 
 [물류센터·철도 작업장·공항 통로·주차장을 함께 열고](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=ko) **AI 시작**을 누르세요. 기둥 뒤에서 다시 나타나는 작업자를 찾아보세요. 주차장에서는 그늘과 햇빛 아래의 차를 비교해 보세요. 공항은 이동하면서, 주차장은 드론이 한곳에 머물며 촬영했습니다. 네 영상은 각각 8초마다 처음부터 재생됩니다. [영상 한 편씩 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ko)
@@ -59,11 +77,17 @@
 
 *원본 4편에서 발췌한 프레임을 축소한 실제 라이브러리 화면.* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](media/SOURCES.ko.md#distance)
 
+**줄여 보면 안전모는 몇 픽셀일까요?** SARD v1의 주석을 너비 640픽셀로 환산하면 안전모 높이 중앙값이 **7.67픽셀**입니다. 주석 2,245,512개 중 8픽셀 미만인 비율은 50.94%입니다. 아래쪽 끝 픽셀까지 세면 46.22%로 달라집니다. 같은 대상을 여러 프레임에 걸쳐 표시한 주석도 포함합니다. [너비와 집계 기준 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&limit=8&lang=ko) · [계산 가정과 자료](docs/input-resolution.ko.md)
+
 ## 영상은 나오는데 자세 점수는 왜 사라질까요?
 
 [입력 간격 실험](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ko)에서 **AI 시작**을 누르세요. 4번 채널을 보면서 **처리 순서**를 **순환**에서 **자세 우선** 또는 **간격 자동 조정**으로 바꿔 보세요. 분석한 화면은 3.5초까지 최신으로 표시하지만, 자세 입력 사이가 영상 기준 0.55초를 넘으면 시계열을 다시 쌓습니다. 최근 60회 기록은 TCN 16이 새로 계산한 점수와 이전 점수의 재표시를 구분합니다. 순서를 바꾸면 집계가 초기화됩니다.
 
-영상은 1배속으로 재생하고 AI는 브라우저에서 실행합니다. 갱신이 잦을수록 동작을 관찰할 기회가 늘어납니다. 실제로 동작을 맞혔는지는 별도로 평가합니다. [측정 계획](research/cadence-plan.json)
+[![같은 영상 네 편을 세 가지 순서로 분석한 실제 화면. 아래 시간축은 새 점수와 이전 점수를 구분합니다.](docs/images/cadence/timing.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&layout=four&repeat=1&lang=ko)
+
+**자세 점수를 유지하는 동안 다른 채널에서는 어떤 일이 생길까요?** M4 Pro 한 대에서 WASM으로 75초씩 두 번 측정했습니다. 유효한 자세 갱신 중 점수가 보인 비율은 순환 방식에서 두 번 모두 **0%**, 간격 자동 조정에서 **87.1%, 89.6%였습니다.** 대신 차량을 두 번 이상 관측할 수 있는 1초 구간의 비율이 **37.5%, 43.4%에서 모두 0%로 줄었습니다.** 기본값은 순환으로 유지했습니다.
+
+[30분 연속 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&metric=coverage&minute=11&lang=ko#long)에서 WebGPU는 두 번, WASM은 한 번 네 가지 목표를 충족했습니다. 모델이 연속된 입력을 얼마나 자주 확보했는지 보여 주는 측정입니다. 낙상 탐지 결과는 위의 구간 평가에서 확인하세요. [두 자세 영상의 채널 맞바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=ko#swap) · [결과·방법·캡처 출처](docs/channel-cadence.ko.md) · [본 실험 62회](outputs/cadence.json) · [추가 실험 8회](outputs/crossover.json)
 
 **이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [공개 영상 40편의 이력](research/data-manifest.ko.md)에는 원본 36개와 연관 그룹 30개가 기록돼 있습니다. 모두 이미 검토한 영상이므로 처음 접하는 현장에 대한 평가에서는 제외합니다.
 
@@ -95,6 +119,16 @@
 
 **장시간 확인**　공개 영상 한 편의 40개 시점을 원본 모드에서 7시간 30분 동안 900회 확인했습니다. 재생 위치를 바꾼 뒤 두 결과가 표시될 때까지 걸린 시간의 중앙값은 685ms였습니다. [세션별 결과](outputs/browser-endurance.json) · [검증 방법과 한계](docs/detector-trial.ko.md)
 
+## 영상을 줄이면 검출 결과도 달라질까요?
+
+[![런던 공사장 2초 지점. YOLO26s가 원본에서 찾은 사람 상자 3개와 공개본에서 찾은 1개를 같은 공개 영상 위에 표시한 화면입니다.](docs/images/cadence/video.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
+
+**런던 공사장 2초 지점**에서 YOLO26s의 사람 상자는 압축하기 전 [960 × 540 캔버스를 거칠 때](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ko) 이미 3개에서 1개로 줄었습니다. [주차장 4초 지점](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ko)에서는 양쪽에 차량 상자가 27개씩 있었지만 짝을 이룬 건 26쌍이었습니다. 화면을 겹쳐 보거나 상자를 선택해 두 화면을 함께 확대해 보세요.
+
+영상 6편에서 시점을 두 곳씩 고정했습니다. 원본을 직접 입력했을 때와 공개본을 입력했을 때 상자 수가 달라진 프레임은 YOLO26s(0.35)에서 **12개 중 9개**, RT-DETRv4-S(0.51)에서 **12개 중 8개**였습니다. 어느 쪽이 맞았는지 판단할 정답 상자는 없습니다. 처음에는 저장된 결과를 보여 줍니다. **이 프레임 직접 실행**을 누르면 내 기기에서 YOLO26s를 실행하고 공개 영상의 저장된 결과와 비교합니다. RT-DETRv4-S 직접 실행은 로컬 연구 모드에서 지원합니다.
+
+[216개 비교 결과](outputs/video-agreement.json) · [측정 방법과 출처](docs/input-resolution.ko.md#video) · [영상 이력 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=works&lang=ko). 캡처는 Acabashi의 원본을 가공했으며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다.
+
 ## 로컬 실행과 재현
 
 저장소를 내려받아 최상위 폴더에서 Python 3.9 이상으로 실행합니다. 공개 사이트와 내려받은 코드의 버전이 다르면 아래 로컬 주소에서 같은 화면을 확인할 수 있습니다.
@@ -108,6 +142,8 @@ python3 quickstart.py --no-open --port 8787
 - **오프라인 실행**　[장비와 설치 안내](docs/hardware.ko.md)에서 기본 모델과 전체 모델의 캐시 준비 방법을 확인하세요. 외부 접속 없이 실행하려면 먼저 해당 프로필의 다운로드와 검증을 마쳐야 합니다.
 - **RT-DETRv4-S 실추론**　기본 실행 화면에서는 이 연구의 집계값을 살펴볼 수 있습니다. 직접 추론하려면 [연구 환경](docs/detector-trial.ko.md)에서 공식 체크포인트를 변환하고 `study` 프로필을 실행하세요. 공개 배포물에는 가중치가 없습니다.
 - **검증**　`python3 -m unittest test_home test_detector_evidence test_offline`과 `python3 research/render_guide.py --check`로 기준 상자, 집계값, 로컬 제공 범위와 도표를 확인합니다. [브라우저 검사](research/check-evidence.cjs) · [화면 재촬영](research/capture-guide.cjs)
+
+[동작·낙상 구간 분석](docs/pose-actions.ko.md)은 Python 3.12와 NumPy, Node를 사용합니다. `python -m unittest test_action_study test_alert_study test_cadence`로 오프라인 검사를 실행하고 `python3 research/render_fall_brief.py`로 웹 연구 요약을 다시 만듭니다. [PDF·공유용 미리보기](research/print-fall-brief.cjs)와 [실제 브라우저 캡처](research/capture-studies.cjs)에는 Chrome과 `playwright-core`가 필요합니다.
 
 ## 개인정보와 이용 조건
 

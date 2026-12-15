@@ -36,6 +36,12 @@
       ],
       ["field", "다중 추적", "M4 17l4-6 5 3 6-9 M16 5h3v3 M4 20h16"],
       ["compare", "모델 비교", "M3 5h18v14H3z M12 2v20 M6 9h3 M15 14h3"],
+      [
+        "inputs",
+        "영상 입력 실험",
+        "M4 3h4M16 3h4M3 4v4M3 16v4M21 4v4M21 16v4M4 21h4M16 21h4M7 7h10v10H7zM12 7v10M7 12h10",
+      ],
+      ["timing", "채널 갱신 비교", "M3 12h3l2-7 4 14 3-10 2 3h4 M3 3v18h18"],
       ["lab", "연구 검증실", "M9 3h6 M10 3v7L4 20h16L14 10V3 M8 14h8"],
       [
         "pose",
@@ -69,7 +75,15 @@
       ["바로 시작", "index", "evidence", "browser", "catalog", "devices"],
       ["관제 센터", "dispatch", "wall", "operations", "review"],
       ["AI 실험실", "compare", "range", "field", "replay", "pose"],
-      ["연구 자료", "lab", "experiments", "fusion", "simulation"],
+      [
+        "연구 자료",
+        "timing",
+        "inputs",
+        "lab",
+        "experiments",
+        "fusion",
+        "simulation",
+      ],
     ].map(([name, ...keys]) => [name, ...keys.map((key) => links[key])]),
   );
   const current = location.pathname.split("/").pop().split(".")[0] || "index",
@@ -190,6 +204,7 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
           ([
             "index",
             "evidence",
+            "inputs",
             "catalog",
             "lab",
             "experiments",

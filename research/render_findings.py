@@ -449,7 +449,8 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     site = {("findings" + suffix + ".html"): render(lang) for lang, suffix in LOCALES.items()}
-    urls = ["", "evidence.html", *site]
+    urls = ["", "evidence.html", "timing.html", "inputs.html", *site,
+            *("fall-study" + suffix + ".html" for suffix in LOCALES.values())]
     site["sitemap.xml"] = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

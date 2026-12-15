@@ -105,6 +105,7 @@
     guide.className = "distanceIntro card2 pad";
     guide.innerHTML =
       "<p>8초씩 재생하는 실제 영상입니다. AI 시작을 누르면 이 기기에서 분석합니다. 작업자의 보호구 착용 여부와 사고 발생 여부는 확인되지 않았습니다.</p>" +
+      action("inputs.html?view=scale", "안전모는 몇 픽셀일까요?") +
       action("dispatch.html?clip=distance", "원거리 4채널 열기", true);
     $("cards").before(guide);
     const showOrigins = window.bindClipOrigins?.(library);

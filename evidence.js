@@ -699,6 +699,10 @@
     );
     $("inputDoc").textContent = t("Reproduce the run", "재현 방법", "再現手順");
     $("inputDoc").href = $("trialDoc").href;
+    $("clipStudy").textContent = t("Inspect boxes on six clips", "영상 6편의 검출 상자 비교", "映像6本で検出枠を比較");
+    $("scaleStudy").textContent = t("How small is a helmet?", "안전모는 몇 픽셀일까요?", "ヘルメットは何ピクセル？");
+    $("clipStudy").href = "inputs.html?view=video&lang=" + document.documentElement.lang;
+    $("scaleStudy").href = "inputs.html?view=scale&lang=" + document.documentElement.lang;
     for (const [id, plan] of [
       ["inputPreview", "transformer"],
       ["sourcePreview", "source"],
