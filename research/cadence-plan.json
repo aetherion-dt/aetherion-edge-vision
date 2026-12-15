@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "question": "How often can the browser show a motion score without starving other inputs?",
+  "scope": "One foreground tab per fresh Chrome launch, browser inference on repeated public clips. Diagnostic timing only. No event annotations, detection accuracy, independent sites or camera hardware tests.",
+  "trialSeconds": 75,
+  "soakSeconds": 1800,
+  "warmup": "After each active channel has updated and CH4 has delivered at least three pose updates. Exclude model loading.",
+  "config": {
+    "width": 1440,
+    "height": 1024,
+    "gap": true,
+    "metadata": true,
+    "evidence": false,
+    "recover": false,
+    "adaptive": false,
+    "visual": false,
+    "speed": 1
+  },
+  "inputs": {
+    "one": [
+      null,
+      null,
+      null,
+      "forward"
+    ],
+    "two": [
+      "roof",
+      null,
+      null,
+      "forward"
+    ],
+    "four": [
+      "roof",
+      "tipper",
+      "crane",
+      "forward"
+    ],
+    "dual": [
+      "roof",
+      "tipper",
+      "backward",
+      "forward"
+    ],
+    "quarter": [
+      "roof",
+      "tipper",
+      "crane",
+      "forward"
+    ]
+  },
+  "models": {
+    "roof": "fire",
+    "tipper": "vehicle",
+    "crane": "ppe",
+    "forward": "multi",
+    "backward": "multi"
+  },
+  "speedException": "In the quarter control only, CH4 plays at 0.25×.",
+  "checks": {
+    "A": [
+      "four",
+      "round"
+    ],
+    "B": [
+      "one",
+      "round"
+    ],
+    "C": [
+      "quarter",
+      "round"
+    ],
+    "L": [
+      "four",
+      "pose"
+    ],
+    "R": [
+      "four",
+      "round"
+    ]
+  },
+  "regression": "ABCCBALRRL",
+  "regressionProvider": "WASM",
+  "blockOrder": [
+    [
+      "WASM",
+      false
+    ],
+    [
+      "WebGPU",
+      true
+    ],
+    [
+      "WebGPU",
+      false
+    ],
+    [
+      "WASM",
+      true
+    ]
+  ],
+  "block": [
+    [
+      "four",
+      "round"
+    ],
+    [
+      "dual",
+      "pose"
+    ],
+    [
+      "one",
+      "deadline"
+    ],
+    [
+      "two",
+      "round"
+    ],
+    [
+      "dual",
+      "deadline"
+    ],
+    [
+      "one",
+      "pose"
+    ],
+    [
+      "two",
+      "deadline"
+    ],
+    [
+      "four",
+      "pose"
+    ],
+    [
+      "one",
+      "round"
+    ],
+    [
+      "two",
+      "pose"
+    ],
+    [
+      "four",
+      "deadline"
+    ],
+    [
+      "dual",
+      "round"
+    ]
+  ],
+  "soak": [
+    "four",
+    "deadline"
+  ],
+  "soakGate": {
+    "maxPoseGapP95": 500,
+    "minVisiblePerEligible": 0.85,
+    "minFreshPerSecond": 1.5,
+    "maxOtherGapP95": 1500
+  },
+  "rules": [
+    "Compare the requested provider with the actual per-result ONNX session label. Tab must remain visible. Record fallbacks separately.",
+    "Count within-loop intervals between positive video.currentTime observations at capture, in ms. Exclude intervals across playback resets and across runs. Use nearest-rank quantiles per trial.",
+    "Count one update per displayed result. A pose update is eligible if any tracked person is not held. A finite TCN 16 value counts once as visible. A new TCN 16 value takes precedence over any reused scores. Divide new values by total wall-clock seconds, including loop restarts.",
+    "Report no-score share separately from the pose hold share and from empty inputs. A sparse pose update is separated from the prior pose input by over 550 ms. These are not event-level abstentions.",
+    "Shown time means synchronous DOM and canvas submission. It does not measure scan-out. Keep the media, capture, worker completion, receipt and display clocks distinct. Count in-flight work discarded across loops separately.",
+    "Retain all completed trials, including missed targets. No tuning of the models, decision thresholds or score sampler. Pass the timing gate separately on both repeats per provider. Recheck other channels for missed short events before considering any default change."
+  ]
+}

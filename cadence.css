@@ -1,0 +1,249 @@
+#policyLabel {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--dim);
+  font-size: 13px;
+  margin-inline-start: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+#policyLabel span {
+  flex: none;
+}
+#policy {
+  font: 600 13px/1.4 system-ui;
+  padding: 6px 7px;
+  min-width: 0;
+  width: auto;
+  color: var(--ink);
+}
+#cadenceBar:not([hidden]) {
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--dim);
+}
+#posePulse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-variant-numeric: tabular-nums;
+}
+#posePulse span {
+  color: var(--ink);
+}
+#posePulse b {
+  margin-inline-end: 8px;
+}
+#reduceExtras {
+  color: var(--gold);
+}
+#health p,
+#health > small {
+  font: 13px/1.65 system-ui;
+  letter-spacing: 0;
+  color: var(--dim);
+  margin: 7px 0 0;
+}
+#healthCards .cadenceStats {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 3px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.cadenceStats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 1px 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.cadenceStats b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.scoreState {
+  font-weight: 650;
+}
+.motion:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  align-items: center;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--line) 35%, transparent);
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font: 600 12px/1.55 system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.motion .poseScore {
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.poseScore:empty {
+  display: none;
+}
+#screens .motion[data-kind="new"],
+#posePulse [data-kind="new"],
+.scoreState[data-kind="new"] {
+  color: var(--accent);
+}
+#screens .motion[data-kind="reused"],
+#posePulse [data-kind="reused"],
+.scoreState[data-kind="reused"] {
+  color: var(--violet);
+}
+#screens
+  .motion:is(
+    [data-kind="sparse"],
+    [data-kind="occluded"],
+    [data-kind="stale"],
+    [data-kind="error"]
+  ),
+#posePulse
+  :is(
+    [data-kind="sparse"],
+    [data-kind="occluded"],
+    [data-kind="stale"],
+    [data-kind="error"]
+  ),
+.scoreState:is(
+  [data-kind="sparse"],
+  [data-kind="occluded"],
+  [data-kind="stale"],
+  [data-kind="error"]
+) {
+  color: var(--gold);
+}
+@media (max-width: 740px) {
+  #policyLabel {
+    margin-inline-start: 0;
+    font-size: 12px;
+  }
+  #policy {
+    font-size: 12px;
+    min-height: 34px;
+  }
+  #cadenceBar:not([hidden]) {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  #healthCards .cadenceStats {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #healthCards .cadenceStats > div {
+    display: grid;
+  }
+}
+#posePulse .motionFeed,
+#posePulse .tickCounts {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  min-width: 0;
+}
+#posePulse .motionFeed {
+  flex: 1 1 auto;
+}
+#posePulse .now {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#posePulse .tickCounts {
+  gap: 4px 14px;
+  font-size: 12px;
+}
+#posePulse svg {
+  width: clamp(112px, 19vw, 240px);
+  max-width: 100%;
+  height: 18px;
+  overflow: visible;
+}
+#posePulse .tickCounts b {
+  margin-inline-end: 0;
+}
+#posePulse .newScore {
+  color: var(--accent);
+}
+#posePulse .oldScore {
+  color: var(--violet);
+}
+#posePulse .noScore,
+#labSlow {
+  color: var(--gold);
+}
+#posePulse path {
+  stroke: currentColor;
+  stroke-width: 2.7;
+}
+@media (max-width: 540px) {
+  #runState {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 6px;
+  }
+  #runState #speed {
+    margin-inline-start: auto;
+  }
+  #policyLabel {
+    grid-column: 1;
+    gap: 5px;
+  }
+  #policyLabel span {
+    font-size: 11.5px;
+  }
+  #toEvents {
+    grid-column: 2;
+  }
+  #scenesBar {
+    padding-top: 5px;
+  }
+  #health > summary {
+    padding: 2px 0;
+    min-height: 27px;
+  }
+  #riskNote {
+    line-height: 1.42;
+  }
+  #posePulse .motionFeed {
+    gap: 4px 12px;
+  }
+  #posePulse .now {
+    width: 100%;
+  }
+  #posePulse .tickCounts {
+    gap: 4px 8px;
+    font-size: 11.5px;
+  }
+  #posePulse svg {
+    width: 98px;
+  }
+  #cadenceBar:not([hidden]) {
+    gap: 3px;
+  }
+}
+#gapOutage:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--gold);
+  font-size: 13px;
+}

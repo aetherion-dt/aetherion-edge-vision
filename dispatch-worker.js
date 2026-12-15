@@ -279,6 +279,8 @@ onmessage = async ({ data: { key, frame, step, gpu, paired } }) => {
     }
     postMessage({
       boxes,
+      // Convert the worker clock to the window's monotonic time base on receipt.
+      completed: performance.timeOrigin + performance.now(),
       provider: providers.get(id),
       ms: Math.round(performance.now() - start),
     });

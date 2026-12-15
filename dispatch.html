@@ -643,6 +643,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="cadence.css" />
   </head>
   <body>
     <main translate="no">
@@ -662,6 +663,14 @@
       </div>
       <div class="flex" id="runState">
         <span id="state" role="status"></span><small id="speed"></small>
+        <label id="policyLabel"
+          ><span data-t="orderTitle"></span>
+          <select id="policy" aria-describedby="policyHint">
+            <option value="round" data-t="roundOrder"></option>
+            <option value="pose" data-t="poseOrder"></option>
+            <option value="deadline" data-t="deadlineOrder"></option>
+          </select>
+        </label>
         <button id="toEvents" data-t="jumpEvents"></button>
       </div>
       <div id="scenesBar">
@@ -673,6 +682,7 @@
           ><a class="action" href="?clip=mixed" data-t="mixed"></a>
           <a class="action" href="?clip=paired" data-t="poseDesk"></a>
           <a class="action" href="?clip=roof" data-t="safetyDesk"></a>
+          <a class="action" href="?clip=cadence" data-t="cadenceDesk"></a>
         </nav>
         <button
           id="settings"
@@ -744,10 +754,22 @@
           <small data-t="guide"></small>
         </details>
       </div>
+      <div id="gapOutage" hidden>
+        <span role="status" data-t="gapOutage"></span>
+        <button id="reloadGap" data-t="reloadGap"></button>
+      </div>
+      <div id="cadenceBar" hidden>
+        <span id="cadenceIntro" data-t="cadenceIntro"></span>
+        <span id="posePulse"></span>
+        <span id="labSlow" data-t="labSlow" hidden></span>
+        <span id="reduceExtras" data-t="reduceExtras" hidden></span>
+      </div>
       <details id="health">
         <summary><span data-t="perf"></span> <span id="pulse"></span></summary>
         <div id="healthCards"></div>
         <small data-t="perfHint"></small>
+        <p id="policyHint" data-t="policyHint"></p>
+        <p data-t="motionHint"></p>
       </details>
       <div id="riskGrid"></div>
       <small id="riskNote" data-t="smokeNote"></small>
@@ -827,6 +849,8 @@
     <script src="gap.js"></script>
     <script src="visual-live.js"></script>
     <script src="telemetry.js"></script>
+    <script src="cadence.js"></script>
+    <script src="cadence-ui.js"></script>
     <script src="dispatch.js"></script>
   </body>
 </html>

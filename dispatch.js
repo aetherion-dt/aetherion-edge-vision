@@ -67,6 +67,11 @@
     file: ["Local file", "내 영상", "動画ファイル"],
     cam: ["Connect camera", "카메라 연결", "カメラ接続"],
     off: ["Disconnect", "연결 해제", "切断"],
+    timeout: [
+      "The worker timed out. Start AI to retry.",
+      "추론 응답이 없습니다. AI 시작을 눌러 다시 시도하세요.",
+      "推論がタイムアウトしました。AI 開始で再試行できます。",
+    ],
     ready: ["Preview · AI off", "미리보기 · 추론 꺼짐", "プレビュー・推論停止"],
     loading: [
       "Loading and verifying models",
@@ -74,9 +79,9 @@
       "モデル取得・検証中",
     ],
     live: [
-      "Browser inference · rotating feeds",
-      "브라우저 실제 추론 · 채널 순환",
-      "ブラウザ推論・順次処理",
+      "Running in this browser",
+      "브라우저 실제 추론 중",
+      "ブラウザで推論中",
     ],
     error: ["Input unavailable", "입력 연결 실패", "入力接続失敗"],
     failed: [
@@ -96,6 +101,7 @@
     current: ["Inference", "실제 추론", "推論中"],
     retry: ["Refresh cameras", "카메라 목록 갱신", "カメラ更新"],
   };
+  Object.assign(labels, CadenceUI.labels);
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
@@ -229,7 +235,7 @@
     mixed: ["Four hazards", "위험 유형 4종", "4種類のリスク"],
     smoke: ["Smoke candidate", "연기 후보", "煙の候補"],
     smokeNote: [
-      "Counts show retained events. Select a category to filter. Experimental smoke threshold 0.10. Glare can trigger false alerts. Not a fire alarm.",
+      "Select a count to filter saved events. Smoke threshold 0.10. Glare may trigger false alerts. Never use as a fire alarm.",
       "보관 중인 이벤트 수입니다. 항목을 누르면 필터링합니다. 연기 실험 기준은 0.10이며 빛 번짐에도 반응할 수 있습니다. 화재 경보기로 사용하지 마세요.",
       "保存中のイベント数です。項目を選ぶと絞り込めます。煙の検出は試験用のしきい値0.10で、光のにじみにも反応します。火災警報器としては使用できません。",
     ],
@@ -360,7 +366,9 @@
     };
   let worker = null,
     job = null,
-    cursor = 0,
+    scheduler = Cadence.scheduler(),
+    retryTimer = null,
+    timeout = null,
     mode = "ready",
     detail = "",
     devices = [],
@@ -395,6 +403,21 @@
     } catch {}
   }
   const visual = makeVisualReview(inputs, t);
+  const query = new URLSearchParams(location.search);
+  const requested = query.get("clip");
+  const timingLab = requested === "cadence";
+  const orderName = () => Cadence.policy($("policy").value);
+  $("policy").value = Cadence.policy(query.get("policy"));
+  if (timingLab) $("normal").checked = $("metadata").checked = true;
+  $("policy").onchange = () => {
+    scheduler = Cadence.scheduler();
+    inputs.forEach(reset);
+    const url = new URL(location.href);
+    url.searchParams.set("policy", orderName());
+    history.replaceState(null, "", url);
+    status();
+    next();
+  };
   $("visual").onchange = () => {
     if (!$("visual").checked) {
       visual.stop();
@@ -403,10 +426,11 @@
     if (!$("gap").checked) $("gap").click();
     if (ai) visual.start();
   };
-  function reset(c) {
-    c.quality = qualityWindow();
+  function clearSequence(c) {
+    c.segment++;
+    c.motionKind = "waiting";
+    c.stale = false;
     visual.clear(c);
-    c.rev++;
     c.gap = c.expanded = null;
     c.readout.textContent = "";
     c.provider = "";
@@ -417,13 +441,33 @@
     c.hit = 0;
     c.miss = 0;
     c.latched = false;
-    c.history = [];
-    c.at = 0;
-    c.rate = 0;
     c.sample = -1;
+    c.frameCount = 0;
+    c.reviewTime = -1;
+    c.at = 0;
     c.count.textContent = "—";
-    c.badge.textContent = "—";
     c.ctx.clearRect(0, 0, 960, 540);
+    paintMotion(c);
+  }
+  function boundary(c) {
+    clearSequence(c);
+    c.quality = qualityWindow();
+    signal("boundary", { channel: c.i + 1, reason: "loop" });
+    c.loop = true;
+    c.motionKind = "loop";
+    c.badge.textContent = t("waiting");
+    paintMotion(c);
+  }
+  function reset(c) {
+    c.rev++;
+    c.timing = Cadence.counters();
+    c.quality = qualityWindow();
+    c.last = c.cost = 0;
+    c.loop = c.limited = false;
+    clearSequence(c);
+    c.history = [];
+    c.rate = 0;
+    c.badge.textContent = "—";
     c.trace.clearRect(0, 0, 400, 25);
   }
   function disconnect(c) {
@@ -440,8 +484,10 @@
     c.url = null;
     c.key = "off";
     c.error = false;
+    paintMotion(c);
   }
   async function attach(c, key, file) {
+    if (ai) signal("boundary", { channel: c.i + 1, reason: "input" });
     disconnect(c);
     c.key = key;
     sources(c);
@@ -484,6 +530,7 @@
       }
       c.v.defaultPlaybackRate = c.v.playbackRate =
         !$("normal").checked && poseKeys.includes(key) ? 0.25 : 1;
+      paintMotion(c);
       if (ai || !clips.includes(key)) await c.v.play();
     } catch {
       if (rev === c.inputId) {
@@ -519,37 +566,40 @@
         reset(c);
       }
   };
+  let gapRevision = 0;
+  $("reloadGap").onclick = () => $("gap").click();
   $("gap").onchange = async () => {
+    const request = ++gapRevision;
+    $("gapOutage").hidden = true;
     if (!$("gap").checked && $("visual").checked) {
       $("visual").checked = false;
       visual.stop();
     }
     $("compareGap").hidden = !$("gap").checked;
     $("compareGap").open = !$("visual").checked;
-    for (const c of inputs) {
-      c.gap = c.expanded = null;
-      c.readout.textContent = "";
-    }
+    inputs.filter((c) => c.model.value === "multi").forEach(reset);
     if ($("gap").checked && !head) {
       try {
-        [head, expanded] = await Promise.all(
+        const weights = await Promise.all(
           ["gap-head.json", "expanded-head.json"].map(async (file) =>
             (await fetch(file)).json(),
           ),
         );
-        if (head.layers?.length !== 4 || expanded.layers?.length !== 4)
-          throw Error();
+        if (request !== gapRevision) return;
+        if (weights.some((w) => w.layers?.length !== 4)) throw Error();
+        [head, expanded] = weights;
       } catch {
-        head = null;
+        if (request !== gapRevision) return;
+        head = expanded = null;
         $("gap").checked = false;
         $("visual").checked = false;
         visual.stop();
         $("compareGap").hidden = true;
-        $("state").textContent = t("gapFail");
+        $("gapOutage").hidden = false;
+        syncOptions();
       }
     }
   };
-  const requested = new URLSearchParams(location.search).get("clip");
   const presets = $("presets").querySelectorAll("a");
   const advanced = $("analysisOptions");
   $("scenePicker").onchange = () => {
@@ -596,11 +646,13 @@
         ? ["warehouse", "mdina", "antenna", "forward"]
         : requested === "mixed"
           ? ["roof", "facade", "crane", "forward"]
-          : poseKeys.includes(requested)
-            ? poseKeys
-            : safety.includes(requested)
-              ? safety
-              : initial;
+          : timingLab
+            ? ["roof", "tipper", "crane", "forward"]
+            : poseKeys.includes(requested)
+              ? poseKeys
+              : safety.includes(requested)
+                ? safety
+                : initial;
   const order = pool.includes(requested)
     ? [requested, ...pool.filter((k) => k !== requested)]
     : pool;
@@ -622,6 +674,7 @@
         i,
         key: "off",
         rev: 0,
+        segment: 0,
         inputId: 0,
         v: q("video"),
         source: q(".src"),
@@ -632,13 +685,10 @@
         ctx: q("canvas").getContext("2d"),
         trace: q(".meter").getContext("2d"),
       };
-    c.readout = document.createElement("small");
-    c.readout.style.cssText =
-      "display:block;color:var(--mint);padding:0 10px;overflow-wrap:anywhere";
+    CadenceUI.install(c);
     c.visual = document.createElement("small");
     c.visual.className = "visionResult";
-    el.append(c.readout, c.visual);
-    c.quality = qualityWindow();
+    el.append(c.visual);
     inputs.push(c);
     options(
       c.model,
@@ -647,6 +697,16 @@
     );
     c.expand.onclick = () => enlarge(zoom === null ? i : null);
     c.model.onchange = () => reset(c);
+    c.v.addEventListener("pause", () => {
+      if (ai && c.v.paused && c.key !== "off") {
+        reset(c);
+        c.motionKind = "paused";
+        paintMotion(c);
+      }
+    });
+    c.v.addEventListener("seeking", () => {
+      if (ai && c.sample >= 0) boundary(c);
+    });
     c.v.onerror = () => {
       if (c.v.error && c.key !== "off") {
         reset(c);
@@ -708,22 +768,97 @@
     ["uncertain", "uncertain"],
   ];
   const verdict = (e) => e.verdict || (e.done ? "reviewed" : "pending");
+  function signal(kind, detail) {
+    if (query.get("measure") === "1")
+      window.dispatchEvent(
+        new CustomEvent("vision:" + kind, { detail: Object.freeze(detail) }),
+      );
+  }
+
+  function paintMotion(c) {
+    const kind =
+      c.model.value !== "multi" || c.key === "off"
+        ? "other"
+        : c.error
+          ? "error"
+          : !$("gap").checked
+            ? "disabled"
+            : !ai
+              ? "waiting"
+              : !head
+                ? "loading"
+                : c.motionKind;
+    CadenceUI.paint(c, t, kind);
+    const chip = $("posePulse").querySelector('[data-slot="' + c.i + '"]');
+    if (chip && chip.dataset.kind !== kind) {
+      chip.dataset.kind = kind;
+      chip.textContent = kind === "other" ? "" : CadenceUI.label(t, kind);
+    }
+  }
+
+  function motionSummary() {
+    const active = inputs.filter((c) => !c.motion.hidden);
+    const limited = inputs.some((c) => c.limited);
+    $("cadenceBar").hidden =
+      !timingLab && !limited && !(active.length && $("gap").checked && ai);
+    $("reduceExtras").hidden = !limited;
+    $("cadenceIntro").hidden = !timingLab || ai;
+    $("labSlow").hidden =
+      !ai ||
+      !$("gap").checked ||
+      !active.length ||
+      !inputs.some((c) => {
+        const m = c.timing.read();
+        return m.n >= 12 && m.gapP95 > (c.model.value === "multi" ? 500 : 1500);
+      });
+    const chips = active
+      .map((c) => {
+        const kind = c.motion.dataset.kind;
+        return (
+          '<span class="motionFeed"><span class="now"><b>' +
+          ch(c.i) +
+          ' · TCN 16</b><span data-slot="' +
+          c.i +
+          '" data-kind="' +
+          kind +
+          '">' +
+          CadenceUI.label(t, kind) +
+          "</span></span>" +
+          (ai && $("gap").checked ? CadenceUI.strip(c, t) : "") +
+          "</span>"
+        );
+      })
+      .join("");
+    if (motionSummary.previous !== chips) {
+      motionSummary.previous = chips;
+      $("posePulse").innerHTML = chips;
+    }
+  }
+
   function health() {
     return inputs.map((c) => ({
       channel: c.i + 1,
       ...c.quality.read(),
+      timing: {
+        ...c.timing.read(),
+        policy: orderName(),
+        motion: c.motion.dataset.kind,
+      },
       state: c.error
         ? "error"
         : c.key === "off"
           ? "off"
-          : !ai || !c.at
-            ? "waiting"
-            : performance.now() - c.at > 3500
-              ? "stale"
-              : "fresh",
+          : c.stale
+            ? "stale"
+            : !ai || !c.at
+              ? "waiting"
+              : performance.now() - c.at > Cadence.screenMS
+                ? "stale"
+                : "fresh",
     }));
   }
   function healthView() {
+    motionSummary();
     const snapshot = health();
     const signals = snapshot
       .map(({ channel, state }) => {
@@ -749,7 +884,7 @@
     $("healthCards").innerHTML = snapshot
       .map(
         ({ channel, n, hz, p95, median, gaps, state }) =>
-          `<div data-health="${state}"><b>CH ${channel}</b> · ${state === "off" ? "OFF" : t(state)}<br><strong>${hz ?? "—"} Hz</strong>　${t("samplesN")} ${n}<br>${t("latency")} P95　${p95 ?? "—"} ms<br>ONNX P50　${median ?? "—"} ms<br>${t("gaps")}　${gaps}</div>`,
+          `<div data-health="${state}"><b>CH ${channel}</b> · ${t("frameLine")} ${state === "off" ? "OFF" : t(state)}<br><strong>${hz ?? "—"} Hz</strong>　${t("samplesN")} ${n}<br>${t("latency")} P95　${p95 ?? "—"} ms<br>ONNX P50　${median ?? "—"} ms<br>${t("gaps")}　${gaps}${CadenceUI.panel(t, inputs[channel - 1])}</div>`,
       )
       .join("");
   }
@@ -914,9 +1049,26 @@
     snapshot = document.createElement("canvas");
   snapshot.width = 480;
   snapshot.height = 270;
-  function processFrame({ c, rev, key, sec, captured }, boxes, ms) {
-    if (rev !== c.rev || c.error) return;
-    c.quality.add(sec, performance.now() - captured, ms);
+  function processFrame(
+    { c, rev, segment, key, sec, captured, pressure, loop, policy },
+    boxes,
+    ms,
+    completed,
+  ) {
+    const received = performance.now();
+    if (rev !== c.rev || segment !== c.segment || c.error) {
+      signal("discard", {
+        channel: c.i + 1,
+        reason: rev === c.rev ? "boundary" : "reset",
+      });
+      return;
+    }
+    c.quality.add(sec, received - captured, ms);
+    c.cost = Cadence.estimate(c.cost, received - captured);
+    c.limited =
+      pressure &&
+      ((["fire", "ppe"].includes(key) && $("adaptive").checked) ||
+        (key === "multi" && $("visual").checked));
     const pose = key === "multi" ? c.pose(boxes, sec) : null;
     c.readout.textContent = "";
     if (pose && $("gap").checked && head) {
@@ -937,9 +1089,10 @@
         state,
       }));
       c.expanded(copies, sec);
-      if ($("visual").checked) visual.offer(c, sec, copies, frame);
+      if (pressure) visual.clear(c);
+      else if ($("visual").checked) visual.offer(c, sec, copies, frame);
       c.readout.textContent =
-        "TCN · " +
+        "TCN 16 / 48 · " +
         (pose.people
           .map(
             (b, i) =>
@@ -952,6 +1105,11 @@
           )
           .join("   ") || "—");
     }
+    const motion = Cadence.classify(pose, $("gap").checked, !!head);
+    c.stale = false;
+    c.motionKind = motion.kind;
+    c.reviewTime = sec;
+    paintMotion(c);
     const spatial = ["fire", "ppe"].includes(key) && $("evidence").checked;
     const draw = pose ? [...pose.people, ...pose.lost] : boxes;
     if (pose) boxes = draw.filter((b) => ["fall", "lost"].includes(b.state));
@@ -1039,6 +1197,24 @@
         -Math.min(24, 2 + n * 3),
       );
     });
+    // "shown" is the synchronous DOM/canvas update, not a compositor timestamp.
+    const row = {
+      channel: c.i + 1,
+      policy,
+      provider: c.provider,
+      media: sec,
+      captured,
+      completed: completed - performance.timeOrigin,
+      received,
+      shown: performance.now(),
+      compute: ms,
+      loop,
+      pressure,
+      limited: c.limited,
+      ...motion,
+    };
+    c.timing.add(row);
+    signal("sample", row);
     if (pose) {
       for (const [k, v] of c.alerts) if (sec - v > 2) c.alerts.delete(k);
       boxes = boxes.filter((b) => !c.alerts.has(b.id + ":" + b.state));
@@ -1081,63 +1257,100 @@
   const loaded = new Set();
   function next() {
     if (!ai || job) return;
-    for (let n = 0; n < inputs.length; n++) {
-      const c = inputs[cursor++ % inputs.length],
-        v = c.v,
-        key = c.model.value;
-      if (c.error || v.readyState < 2 || v.paused || c.sample === v.currentTime)
-        continue;
-      job = { c, key, rev: c.rev, sec: v.currentTime };
-      if (!loaded.has(key)) {
-        mode = "loading";
-        detail = models[key];
-        worker.postMessage({ key, gpu: $("gpu").checked });
-        return;
-      }
-      mode = "live";
-      detail = "";
-      if (v.currentTime < c.sample) {
-        visual.clear(c);
-        c.gap = c.expanded = null;
-        c.pose = createPoseReview($("recover").checked);
-        c.confirm = createEvidence();
-        c.step = 0;
-        c.alerts.clear();
-        c.hit = 0;
-        c.miss = 0;
-        c.latched = false;
-      }
-      job.captured = performance.now();
-      c.sample = v.currentTime;
-      const s = Math.min(960 / v.videoWidth, 540 / v.videoHeight),
-        w = v.videoWidth * s,
-        h = v.videoHeight * s;
-      ctx.fillStyle = "#0a101a";
-      ctx.fillRect(0, 0, 960, 540);
-      ctx.drawImage(v, (960 - w) / 2, (540 - h) / 2, w, h);
-      const task = job;
-      createImageBitmap(frame)
-        .then((bitmap) => {
-          if (job !== task) {
-            bitmap.close();
-            return;
-          }
-          worker.postMessage(
-            {
-              key,
-              step: $("adaptive").checked ? c.step++ : null,
-              frame: bitmap,
-            },
-            [bitmap],
-          );
-        })
-        .catch((e) => {
-          if (job === task) fail(e.message);
+    // Keep only the latest available input. No frame queue during model loads.
+    const now = performance.now(),
+      policy = orderName();
+    const slots = inputs.map((c) => {
+      const v = c.v;
+      const q = v.getVideoPlaybackQuality?.();
+      const frames = q ? q.totalVideoFrames - q.droppedVideoFrames : 0;
+      return {
+        i: c.i,
+        pose: c.model.value === "multi",
+        cost: c.cost,
+        last: c.last,
+        rate: v.playbackRate || 1,
+        frames,
+        ready:
+          !c.error &&
+          c.key !== "off" &&
+          v.readyState >= 2 &&
+          !v.paused &&
+          !v.seeking &&
+          c.sample !== v.currentTime &&
+          (!frames || frames !== c.frameCount),
+      };
+    });
+    const selected = scheduler.pick(slots, policy, now);
+    if (!selected) {
+      if (!retryTimer)
+        retryTimer = requestAnimationFrame(() => {
+          retryTimer = null;
+          next();
         });
       return;
     }
+    const c = inputs[selected.i],
+      v = c.v,
+      key = c.model.value;
+    const loading = !loaded.has(key);
+    timeout = setTimeout(() => fail(t("timeout")), loading ? 120000 : 45000);
+    if (loading) {
+      mode = "loading";
+      detail = models[key];
+      job = { c, key };
+      worker.postMessage({ key, gpu: $("gpu").checked });
+      return;
+    }
+    mode = "live";
+    detail = "";
+    if (v.currentTime < c.sample) boundary(c);
+    const captured = performance.now();
+    c.last = captured;
+    c.sample = v.currentTime;
+    c.frameCount = slots[c.i].frames;
+    const task = (job = {
+      c,
+      key,
+      rev: c.rev,
+      segment: c.segment,
+      sec: c.sample,
+      loop: c.loop,
+      captured,
+      policy,
+      pressure: selected.pressure,
+    });
+    c.loop = false;
+    const s = Math.min(960 / v.videoWidth, 540 / v.videoHeight),
+      w = v.videoWidth * s,
+      h = v.videoHeight * s;
+    ctx.fillStyle = "#0a101a";
+    ctx.fillRect(0, 0, 960, 540);
+    ctx.drawImage(v, (960 - w) / 2, (540 - h) / 2, w, h);
+    createImageBitmap(frame)
+      .then((bitmap) => {
+        if (job !== task) {
+          bitmap.close();
+          return;
+        }
+        worker.postMessage(
+          {
+            key,
+            step: $("adaptive").checked && !task.pressure ? c.step++ : null,
+            frame: bitmap,
+          },
+          [bitmap],
+        );
+      })
+      .catch((e) => {
+        if (job === task) fail(e.message);
+      });
   }
   function halt() {
+    clearTimeout(timeout);
+    cancelAnimationFrame(retryTimer);
+    retryTimer = null;
+    scheduler = Cadence.scheduler();
     visual.stop();
     ai = false;
     job = null;
@@ -1157,6 +1370,7 @@
     halt();
     mode = "failed";
     detail = s;
+    signal("boundary", { channel: 0, reason: "worker" });
     inputs.forEach((c) => {
       if (c.v.srcObject) {
         disconnect(c);
@@ -1164,12 +1378,14 @@
       }
     });
     review();
+    status();
   }
   $("start").onclick = () => {
     if (ai) return;
     if (inputs.every((c) => c.key === "off"))
       inputs.forEach((c) => attach(c, order[c.i]));
     ai = true;
+    signal("boundary", { channel: 0, reason: "start" });
     if ($("visual").checked) visual.start();
     mode = "live";
     detail = "";
@@ -1181,6 +1397,7 @@
     };
     worker.onmessage = ({ currentTarget, data }) => {
       if (currentTarget !== worker || !job) return;
+      clearTimeout(timeout);
       if (data.error) {
         fail(data.error);
         return;
@@ -1188,7 +1405,7 @@
       if (data.ready) loaded.add(job.key);
       else {
         job.c.provider = data.provider;
-        processFrame(job, data.boxes, data.ms);
+        processFrame(job, data.boxes, data.ms, data.completed);
       }
       job = null;
       next();
@@ -1203,6 +1420,7 @@
     });
   };
   function stop() {
+    if (ai) signal("boundary", { channel: 0, reason: "stop" });
     $("raw").checked = false;
     $("screens").classList.remove("raw");
     halt();
@@ -1214,6 +1432,7 @@
     $("wipe").click();
     mode = "ready";
     detail = "";
+    status();
     enlarge(null);
   }
   $("raw").onchange = () =>
@@ -1221,22 +1440,38 @@
   $("stop").onclick = stop;
   window.addEventListener("pagehide", stop);
   function status() {
-    healthView();
-    $("state").textContent = t(mode) + " " + detail;
+    const state = t(mode) + (detail ? " " + detail : "");
+    if ($("state").textContent !== state) $("state").textContent = state;
     let count = 0;
     for (const c of inputs) {
       const age = performance.now() - c.at;
       if (c.error) c.badge.textContent = t("error");
       else if (c.key === "off") c.badge.textContent = "OFF";
       else if (!ai) c.badge.textContent = t("ready");
-      else if (!c.at || age > 3500) {
+      else if (!c.at || age > Cadence.screenMS) {
+        if (c.at) {
+          clearSequence(c);
+          c.motionKind = "stale";
+          c.stale = true;
+        }
         c.readout.textContent = "";
         visual.clear(c);
         c.badge.textContent = t("stale");
         c.ctx.clearRect(0, 0, 960, 540);
         c.count.textContent = "—";
-      } else count++;
+      } else {
+        count++;
+        if (
+          c.model.value === "multi" &&
+          (c.v.paused || c.v.currentTime - c.reviewTime > Cadence.continuity)
+        ) {
+          c.motionKind = c.v.paused ? "paused" : "sparse";
+          visual.clear(c);
+        }
+      }
+      paintMotion(c);
     }
+    healthView();
     $("state").dataset.on = ai && count > 0 ? "yes" : "no";
     if ($("speed").dataset.count !== String(count)) {
       $("speed").dataset.count = String(count);
@@ -1348,12 +1583,10 @@
         )
         .join(" ") + '<a href="outputs/dispatch.json">JSON</a>';
   }
-  if (new URLSearchParams(location.search).get("compare") === "tcn")
-    $("gap").click();
-  if (new URLSearchParams(location.search).get("compare") === "live")
-    $("visual").click();
+  if (timingLab || query.get("compare") === "tcn") $("gap").click();
+  if (query.get("compare") === "live") $("visual").click();
   syncOptions();
-  showSettings(!!advanced.querySelector("input:checked"));
+  showSettings(!timingLab && !!advanced.querySelector("input:checked"));
   language();
   window.addEventListener("visionlanguage", language);
   cameras();
