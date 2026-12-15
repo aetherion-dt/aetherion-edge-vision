@@ -363,6 +363,7 @@ research/jetson.py
 research/lab-requirements.txt
 research/locked.py
 research/measure-frame-clock.cjs
+research/measure-viewport.cjs
 research/media_audit.py
 research/model_duel.py
 research/models.py
@@ -438,6 +439,7 @@ research/video-input-plan.json
 research/video-inputs.cjs
 research/video_input_frames.py
 research/video_input_report.py
+research/viewport-plan.json
 research/visual24.json
 research/visual_prompts.py
 research/wall_check.py

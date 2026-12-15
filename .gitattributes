@@ -74,3 +74,5 @@ telemetry.js text eol=lf
 track.js text eol=lf
 translations.js text eol=lf
 visual-live.js text eol=lf
+research/measure-viewport.cjs text eol=lf
+research/viewport-plan.json text eol=lf
