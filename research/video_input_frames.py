@@ -39,7 +39,7 @@ def source_file(folder, clip):
     origin = LEDGER["origins"][source]
     path = folder / (source + ".src")
     limit = origin["verifiedBytes"]
-    check(path.stat().st_size in (limit, origin["sourceBytes"]), "Unexpected original size")
+    check(path.stat().st_size == limit, "Use exactly the bytes verified for this study")
     h = sha256()
     with path.open("rb") as stream:
         while limit:
