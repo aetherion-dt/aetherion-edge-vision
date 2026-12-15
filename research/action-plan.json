@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "Exploratory clip classification. Source labels, aggregate cache completeness and previous binary results were already known. Fix these choices before fitting the new comparisons. This study is neither a fresh holdout nor an event detector.",
+  "question": "Given the same usable poses, how often can current shape and a short causal history distinguish falls, sitting, kneeling and picking up an object? What changes with missing lower joints and half-rate sampling?",
+  "classes": ["fall", "sit", "kneel", "pickup", "other"],
+  "actions": {
+    "Fall backwards": "fall",
+    "Fall forward": "fall",
+    "Fall left": "fall",
+    "Fall right": "fall",
+    "Fall sitting": "fall",
+    "Sit down": "sit",
+    "Kneel": "kneel",
+    "Pick up object": "pickup",
+    "Walk": "other",
+    "Hop": "other"
+  },
+  "primary": "Mean of the four class recalls (fall, sit, kneel, pickup) on all held-out CAUCAFall v5 clips at the cached 5 Hz rate. Count abstentions in the class denominators. Compare trend minus instant in percentage points. Fit five labels including an other class. Report the full confusion matrix and all other results as descriptive diagnostics.",
+  "heldOut": [[1, 6], [2, 7], [3, 8], [4, 9], [5, 10]],
+  "transfer": "Refit once per method on all 100 unperturbed CAUCAFall clips, then collapse the five predictions to fall or daily activity, preserving abstentions. Evaluate the separate GMDCSA-24 v2.0 clips from participants 2–4 only, 128 clips. Participant 1 was the early pilot. These data have been seen in earlier studies. No use of GMDCSA clips in these fits or model selection.",
+  "inputs": {
+    "cauca": {"clips": 100, "samples": 5006, "absent": 713, "sha256": "b7491403fd69aa0bd3ce06d7d7f90e5a74768c12ad6388037fc170500af067e4"},
+    "gmd": {"clips": 128, "samples": 5467, "absent": 429, "sha256": "9fc411e8a06a2f1fa6e01dcbf9c1267c84df4dede99c283ce7955306976c4a3e"},
+    "hash": "For each source in catalogue order, feed source SHA-256, a space, compact JSON of samples, and LF to SHA-256. A fresh extraction can differ. Do not silently replace the published input digest.",
+    "poseModel": "YOLO26n Pose ONNX",
+    "weightsSHA256": "1ae2d703adde222642da15936666b990ce91505cc57845c66dbcefc2e72f96e9",
+    "files": {
+      "research/cauca5.json": "832049aee153af511cdc9a29ba0d1089cf42b13e5feff5d4216270fd52d88c1f",
+      "outputs/catalogue.json": "adc63c541deba8c8c6ebb7fc08cb3f1ce1fcafb4f47f3a8cfb85ba16bbf33af9",
+      "outputs/temporal-trial.json": "de6556671647df7dba5e4afd36f567f3037f6ca1002965fda46b2d5ca7aeb778",
+      "research/cohort.py": "4ea36fa71ec5fab7b494299b239c464e0f1b0d44a01e2d8cd7a368af85b5c737",
+      "research/field.py": "0c768797fccbeafbd4087399245c4d99782eb303266a14a4ab5428523cc9c447",
+      "research/external_all.py": "d5586f0ece5cf891b8824ebf31e2cfac629fac4217761cf8ada1fa685da23f1f"
+    }
+  },
+  "rate": 5,
+  "conditions": [
+    {"name": "full", "stride": 1, "phase": 0, "bottom": 0},
+    {"name": "even", "stride": 2, "phase": 0, "bottom": 0},
+    {"name": "odd", "stride": 2, "phase": 1, "bottom": 0},
+    {"name": "lower", "stride": 1, "phase": 0, "bottom": 0.35},
+    {"name": "lowerEven", "stride": 2, "phase": 0, "bottom": 0.35},
+    {"name": "lowerOdd", "stride": 2, "phase": 1, "bottom": 0.35}
+  ],
+  "selection": "Both shoulders and hips must meet the joint cutoff and remain above any lower mask. Require torso length at least 0.025 frame heights. Keep all clips even if no pose is usable. Use original time indices and no interpolation. A gap beyond 550 ms resets history. Masks operate only on cached joints. These conditions do not simulate a new RGB inference.",
+  "jointCutoff": 0.3,
+  "minTorso": 0.025,
+  "historySeconds": 1.5,
+  "resetSeconds": 0.55,
+  "methods": ["instant", "context", "trend"],
+  "features": {
+    "instant": "Current torso tilt, shoulder and hip span, lower limb and hand geometry, knee angle and availability indicators. No video index, absolute position, identity or future observations.",
+    "context": "Instant features plus per-feature mean and standard deviation over the available causal window, and the standard deviation of vertical shoulder and hip position divided by mean torso length. No explicit direction of change.",
+    "trend": "Context features plus signed least-squares time slopes in that same window for posture, vertical shoulder and hip motion. Use zero slopes for a single point. Magnitudes clipped at 5 units/s."
+  },
+  "fit": "Fit separate five-output ridge regressions with one-hot clip labels shared by usable poses, equal class weight, equal clip weight within class and equal sample weight within clip. Use only clean poses in each training fold. Drop training clips with fewer than three usable poses and report their count. Apply weighted training means and standard deviations, floor 0.05, clamp standardized inputs to [-4,4]. Solve by centering both X and Y so the intercept is unpenalized. Weights sum to 1. Do not tune by test results.",
+  "penalty": 0.1,
+  "prediction": "Each method produces scores at the same times. Average each class's largest three scores across the clip. Hold the whole clip if fewer than three poses are usable or if the gap between the two largest pooled scores is less than 0.05. No probability or alert-time claim. Full-clip pooling is shared by all methods, so only the features are causal.",
+  "pool": 3,
+  "minMargin": 0.05,
+  "uncertainty": "For the primary contrast, draw 10 participants with replacement from the 10 already-scored participants, 5000 times with NumPy default_rng. Report the percentile 95% interval without refitting. It describes variation among these participants only. Show paired wins, losses and ties including holds as unsuccessful. Do not pool repeated perturbations or compute an interval from the three transfer participants.",
+  "bootstrap": {"draws": 5000, "seed": 151226},
+  "privacy": "Publish aggregate confusion counts, confidence interval, split design and file checksums only. No per-record pose, tracking key, face, source recording, new weights or participant-level scores are exported."
+}
