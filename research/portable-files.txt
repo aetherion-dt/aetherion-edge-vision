@@ -329,6 +329,7 @@ research/check-scale.cjs
 research/check-scene.cjs
 research/check-signal.cjs
 research/check-site-scale.cjs
+research/check-slot-order.cjs
 research/check-source-local.cjs
 research/check-timing.cjs
 research/check-transformer.cjs
@@ -393,6 +394,7 @@ research/jetson.py
 research/lab-requirements.txt
 research/locked.py
 research/measure-frame-clock.cjs
+research/measure-slots.cjs
 research/measure-viewport.cjs
 research/media_audit.py
 research/model_duel.py
@@ -447,6 +449,7 @@ research/shadow.py
 research/signal_eval.py
 research/site-scale-plan.json
 research/site_scale.py
+research/slot-plan.json
 research/smoke-probe.json
 research/stress-plan.json
 research/strip_eval.py

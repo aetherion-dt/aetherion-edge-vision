@@ -159,7 +159,7 @@
     current: ["Inference", "실제 추론", "推論中"],
     retry: ["Refresh cameras", "카메라 목록 갱신", "カメラ更新"],
   };
-  Object.assign(labels, CadenceUI.labels);
+  Object.assign(labels, CadenceUI.labels, SlotOrder.labels);
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
@@ -497,8 +497,6 @@
       return "active";
     },
   );
-  const orderName = () => Cadence.policy($("policy").value);
-  $("policy").value = Cadence.policy(query.get("policy"));
   const timingInputs = {
     one: ["off", "off", "off", "forward"],
     two: ["roof", "off", "off", "forward"],
@@ -509,16 +507,51 @@
   const timingLayout = Object.hasOwn(timingInputs, query.get("layout"))
     ? query.get("layout")
     : "four";
+  const canReserve = timingLab && timingLayout === "four";
+  if (canReserve) {
+    const option = new Option(t("reserveOrder"), "reserve");
+    option.dataset.t = "reserveOrder";
+    $("policy").add(option);
+  }
+  const slotModels = ["fire", "vehicle", "ppe", "multi"];
+  const slotSet = () =>
+    canReserve &&
+    inputs.length === 4 &&
+    inputs.every(
+      (c, i) =>
+        c.key === timingInputs.four[i] &&
+        c.model.value === slotModels[i] &&
+        !c.url &&
+        !c.v.srcObject,
+    );
+  const reserved = () => canReserve && $("policy").value === "reserve";
+  const orderName = () =>
+    reserved() && slotSet() ? "reserve" : Cadence.policy($("policy").value);
+  $("policy").value =
+    canReserve && query.get("policy") === "reserve"
+      ? "reserve"
+      : Cadence.policy(query.get("policy"));
+  const slotPanel = canReserve
+    ? SlotOrder.mount(
+        $("slotPanel"),
+        t,
+        reserved() || query.get("study") === "slots",
+      )
+    : null;
+  let turns = SlotOrder.scheduler();
   if (timingLab) {
     $("normal").checked = $("metadata").checked = true;
     $("gpu").checked = query.get("provider") === "WebGPU";
   }
   $("policy").onchange = () => {
     scheduler = Cadence.scheduler();
+    if (reserved()) slotPanel.enable();
     inputs.forEach(reset);
     const url = new URL(location.href);
-    url.searchParams.set("policy", orderName());
+    url.searchParams.set("policy", $("policy").value);
+    if (slotPanel?.active) url.searchParams.set("study", "slots");
     history.replaceState(null, "", url);
+    syncTimingLink();
     status();
     next();
   };
@@ -566,6 +599,10 @@
     paintMotion(c);
   }
   function reset(c) {
+    if (slotPanel) {
+      turns = SlotOrder.scheduler();
+      slotPanel.clear();
+    }
     c.rev++;
     c.timing = Cadence.counters();
     c.quality = qualityWindow();
@@ -879,6 +916,14 @@
       );
     }
     $("compareTiming").href = compareTiming.href;
+    $("openReserve").hidden = !canReserve || slotPanel.active;
+    $("openReserve").href =
+      "?clip=cadence&policy=reserve&study=slots&lang=" +
+      document.documentElement.lang;
+    if (slotPanel?.active) {
+      compareTiming.hash = "reserve";
+      compareTiming.searchParams.set("order", $("policy").value);
+    }
     $("returnTiming").href = compareTiming.href;
     $("returnTiming").hidden = !timingLab;
   }
@@ -1069,6 +1114,7 @@
   }
 
   function motionSummary() {
+    slotPanel?.draw(ai, slotSet(), orderName(), performance.now());
     const active = inputs.filter((c) => !c.motion.hidden);
     const limited = inputs.some((c) => c.limited);
     $("cadenceBar").hidden =
@@ -1517,6 +1563,8 @@
       ...motion,
     };
     c.timing.add(row);
+    if (slotPanel?.active && slotSet() && publicVideo(c))
+      slotPanel.record(row, segment);
     signal("sample", row);
     if (cameraCheck) {
       cameraCheck.result(row);
@@ -1598,7 +1646,10 @@
               : !cameraOutOfView(c)),
       };
     });
-    const selected = scheduler.pick(slots, policy, now);
+    const selected =
+      policy === "reserve"
+        ? turns.pick(slots)
+        : scheduler.pick(slots, policy, now);
     if (!selected) {
       if (!retryTimer)
         retryTimer = requestAnimationFrame(() => {
@@ -1965,7 +2016,7 @@
       sync: status,
     });
     await cameraCheck.begin();
-  } else {
+  } else if (!slotPanel?.active) {
     cameras();
     navigator.mediaDevices?.addEventListener("devicechange", cameras);
   }

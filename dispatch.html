@@ -650,6 +650,7 @@
     </style>
     <link rel="stylesheet" href="fall-review.css" />
     <link rel="stylesheet" href="cadence.css" />
+    <link rel="stylesheet" href="slot-order.css" />
     <link rel="stylesheet" href="frame-clock.css" />
   </head>
   <body>
@@ -771,10 +772,12 @@
       <div id="cadenceBar" hidden>
         <span id="cadenceIntro" data-t="cadenceIntro"></span>
         <span id="posePulse"></span>
+        <a id="openReserve" href="?clip=cadence&amp;policy=reserve&amp;study=slots" data-t="reserveLive" hidden></a>
         <a id="returnTiming" href="timing.html" data-t="returnTiming" hidden></a>
         <span id="labSlow" data-t="labSlow" hidden></span>
         <span id="reduceExtras" data-t="reduceExtras" hidden></span>
       </div>
+      <section id="slotPanel" hidden translate="no"></section>
       <section id="cameraCheck" hidden translate="no" aria-labelledby="sc-heading"></section>
       <details id="frameClock" translate="no" hidden></details>
       <details id="health">
@@ -877,6 +880,7 @@
     <script src="telemetry.js"></script>
     <script src="cadence.js"></script>
     <script src="cadence-ui.js"></script>
+    <script src="slot-order.js"></script>
     <script src="frame-clock.js"></script>
     <script src="fall-review-labels.js"></script>
     <script src="fall-player.js"></script>
