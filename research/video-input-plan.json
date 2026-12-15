@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "purpose": "Exploratory diagnostic on six previously reviewed sources. Separate matched pixel transforms, encoded replicas and the published clips. No reference annotations, model ranking, event labels, unique site claim or camera deployment claim.",
+  "inputs": [
+    {"clip": "works", "task": "Person", "matrix": "bt709", "crf": 20},
+    {"clip": "mdina", "task": "Person", "matrix": "bt601", "crf": 19},
+    {"clip": "parking", "task": "Car", "matrix": "bt709", "crf": 21},
+    {"clip": "hall", "task": "Person", "matrix": "bt709", "crf": 20},
+    {"clip": "windsor", "task": "Car", "matrix": "bt601", "crf": 19},
+    {"clip": "warehouse", "task": "Person", "matrix": "bt601", "crf": 19}
+  ],
+  "ticks": [40, 80],
+  "fps": 20,
+  "selection": "Two fixed timestamps at 2 s and 4 s from the start of each excerpt, chosen before running the comparison. Use FFmpeg accurate input seeking at the ledger offset and fps=20 to select source frames. Compare the same nominal index in the public file. Keep a local +/-2 frame alignment check. Never move a timestamp to improve agreement.",
+  "color": "Use the BT.709 matrix for tagged BT.709 sources. Assume BT.601 for missing matrix tags. All lanes use limited-range YUV420 to full-range RGB with the same matrix per scene, without a display profile. The actual browser video decoder can yield different pixels.",
+  "branches": {
+    "direct": "Original RGB frame, decoded by FFmpeg. One browser draw to each detector's native input.",
+    "viewport": "The same RGB frame fitted to 960 by 540 on RGB 17 in a Chrome canvas before model-specific resizing.",
+    "fit": "FFmpeg bicubic fit to 960 by 540 in YUV420, black padding, before the encoder. Scale, interpolation, padding, rounding and color processing may all differ from the viewport branch.",
+    "replica": "Decode a fresh H.264 encode of the fit branch over the full excerpt, with the CRF stored in the public file. Compare to fit for the codec effect in this controlled path.",
+    "shipped": "Decode the published H.264 file. Only call it an exact reconstruction when all decoded YUV frames match. A discrepancy is a residual, never assigned to compression alone.",
+    "crop": "One fixed crop covering the central half of each source dimension, processed directly. Compare only boxes whose centers are inside that region, clipping both sets at the crop boundary. The other 75% of the area is excluded."
+  },
+  "pairs": [
+    ["direct", "viewport"],
+    ["viewport", "fit"],
+    ["fit", "replica"],
+    ["replica", "shipped"],
+    ["direct", "shipped"],
+    ["direct", "crop"]
+  ],
+  "detectors": [
+    {"key": "scale", "name": "YOLO26s", "cutoffs": [0.35], "sha256": "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80"},
+    {"key": "rtv4", "name": "RT-DETRv4-S", "cutoffs": [0.51, 0.35], "sha256": "377e66aff187f6b6b69d51932eebd7dc0303e914f470f05759eca929a8cd8360"}
+  ],
+  "detectorInputs": "Actual ONNX Runtime Web worker in Chrome, WASM, single thread. Capture a transient copy of the 640 by 640 RGBA buffer that supplies RGB/255. YOLO uses RGB 114 letterboxing. RT-DETR resizes to a square. Preserve zero-area predictions after clipping as unmatched. Person is the PERSON class. Car includes CAR, TRUCK, BUS and MOTO. These are object models even for the two fire clips.",
+  "pixelMetrics": "For each detector and pair record the SHA-256 of the interleaved RGB bytes, differing pixel count and mean absolute channel difference in 8-bit levels across all 640 by 640 pixels. Report separate values for the original content region where applicable. The center crop covers a different field of view. Do not compute pointwise differences between direct and crop.",
+  "agreement": "In full-source normalized coordinates, match boxes of the same class at IoU >= 0.50, in descending IoU order with ties resolved by left then right index. No reference side is ground truth. Report counts on each side, matched, unmatched, and coordinates. Separate equal counts with unmatched boxes from complete nonempty matches. Empty on both sides is a separate outcome. Count observations per model, not independent videos.",
+  "limits": "Development sample, two frames per video. Parking and Windsor use vehicle classes. The other four use person. Fire, smoke, head protection, pose and tracking performance are not evaluated. No footage, cropped patches, IDs or raw tensors are exported."
+}

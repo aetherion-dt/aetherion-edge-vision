@@ -64,6 +64,7 @@ class TimingTests(unittest.TestCase):
         rows = [sample(0), sample(.55), sample(.01, loop=1), sample(.61, "sparse")]
         data = c.channel_stats(rows, True, 10)
         self.assertEqual(data["nGaps"], 2)
+        self.assertEqual(data["over550"], 1)
         self.assertEqual(data["gapMS"], dict(p50=550, p95=600, max=600))
         self.assertEqual(c.quantiles(range(1, 21))["p95"], 19)
         self.assertIsNone(c.quantiles([])["p95"])

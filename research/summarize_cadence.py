@@ -120,7 +120,8 @@ def channel_stats(rows, pose, seconds):
                 check((delta > 0.55) == bool(r["sparse"]), "Continuity state does not match media time")
     arrival = [r["shown"] - p["shown"] for p, r in zip(rows, rows[1:])]
     stats = dict(n=len(rows), hz=fraction(len(rows), seconds), nGaps=len(gaps),
-                 gapMS=quantiles(gaps), over1000=sum(x > 1000 for x in gaps),
+                 gapMS=quantiles(gaps), over550=sum(x > 550 for x in gaps),
+                 over1000=sum(x > 1000 for x in gaps),
                  arrivalMS=quantiles(arrival),
                  computeMS=quantiles(r["compute"] for r in rows),
                  completeMS=quantiles(r["completed"]-r["captured"] for r in rows),
