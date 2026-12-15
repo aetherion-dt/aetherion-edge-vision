@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "purpose": "Exploratory fall alarm timing on previously examined data. The original class labels, earlier clip scores and timestamp formatting problems are already known. Fix event definitions before the first run. No deployment threshold selection.",
+  "repository": "ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos",
+  "revisions": {
+    "v2.0": "d3edb5d8d5c1d047270c11139396796469d08fbc",
+    "v2.1": "5abac7693229900cf80f722e878fbb119211fc1c"
+  },
+  "source": "Alam et al., GMDCSA-24 v2.1, https://zenodo.org/records/13354453, CC BY 4.0. Verify both Git trees against all 160 v2.0 video blob IDs. Parse only the six v2.1 annotation tables for participants 2, 3 and 4. Do not republish source tables, recordings, joints or track keys.",
+  "annotations": {
+    "Subject 2/ADL.csv": "c83c19c116e14d82f644040dc07bb14474486c501cb760275a7397837798ea04",
+    "Subject 2/Fall.csv": "b6829461084e99183014ac72447ebd6879038e1093a23054f396de4426fbde60",
+    "Subject 3/ADL.csv": "e98afe16fb80677a06b7dd19769611cfed13e59eb0f85a7668ae22baf15bc3c2",
+    "Subject 3/Fall.csv": "02a9a5f5c5f0b178510f6e512cf200b8f8a626ecea5c61a1e713046d73046470",
+    "Subject 4/ADL.csv": "9b9a4aef43725126d8f8d9cf04a393ba98dfea9f30554e6391cc0584ea661c2d",
+    "Subject 4/Fall.csv": "d8cbc7f404dcf0cf674f18fa4c963a382aa64e7c93f2053194915bd0bdb5b4e5"
+  },
+  "files": {
+    "research/action-plan.json": "15c820156caf5544b75d1a5dad5fead1e61bca7077293b8d1bc452cc7bf0a272",
+    "research/action_study.py": "d66a06bd9e86ee0a407a45ca4fa2dc416f65e97d3708455f5047e26c19cca332",
+    "research/action_features.py": "84641edfbc874656bb7dba25ded48678574d037c5c2a6a7a4407b3da0423dca1",
+    "research/action_inputs.py": "95352cf499a76cbe8eade50f49a39d73f7cc733575bb7a572f8ecbcae398380d",
+    "gap.js": "0c7fa91af29ff8dab219f79446897a89b0bfcd799ba2dcb3bff1ba462e8244dd",
+    "gap-head.json": "332063f30a68eed864f74d13878bf9eed640b0118403e9013959ee821749cec9",
+    "outputs/locked.json": "7dbc72264a72f7513c0317fa6d30952258faf517587ed5495f1e248f94714400"
+  },
+  "population": "The 128 GMDCSA transfer clips from action-plan.json. Exclude two fall clips with no explicit start to end pair (one missing separator, one missing timing). Keep all 65 ADL negatives. Verify counts. No interpretation of non-fall subactions. Do not exclude a missing model decision.",
+  "reference": "Extract Fall or Falling plus direction and explicit numeric start to end in seconds. Ignore direction for the binary target. Union overlapping or touching fall phases. Intersect with the nominal recording window. Report exclusions, joins and truncated boundaries. Require at most one reference fall per retained clip.",
+  "clock": "Nominal sample index times 200 ms from the original 5 Hz cache. No interpolation or recovered presentation timestamps. Use half-open intervals. A decision spans one sampled step, capped at N times 200 ms. Phase 1 leaves the first 200 ms unsampled. Delays are estimates in video time, independent of processing latency.",
+  "conditions": "All six sampling and lower joint masking conditions in action-plan.json. Apply the same 12 joints and common shoulder, hip, torso and confidence checks at each retained tick. No whole-clip pooling. Never use a future sample. Clear history on gaps over 550 ms between usable poses.",
+  "methods": [
+    "instant",
+    "trend",
+    "geometry",
+    "tcn16"
+  ],
+  "primary": "Compare instant and trend as defined by action-plan.json. Fit on the same 100 clean CAUCAFall clips. At each usable tick select the largest score, hold for a top-two margin below 0.05 and collapse decided non-falls. Count precision, recall, first-alert minus reference onset and all holds. No tuning on GMDCSA.",
+  "controls": "Geometry uses the earlier horizontal torso rule (absolute horizontal shoulder-to-hip displacement in frame heights greater than the vertical and greater than 0.045). TCN 16 is the original gap-head fitted on participant 1 of GMDCSA, with different training data. Feed usable poses only, hold the first two after a reset and call nonnegative logits a fall. TCN 48 is ineligible because training includes participants 2 and 3.",
+  "match": "Merge positive prediction spans no more than 300 ms apart per clip. For each reference choose the highest temporal IoU satisfying the threshold, earliest on ties. With at most one reference per clip this maximizes the number of pairs. Count all unmatched predictions including fragments as false alarms. Count all misses including undecided reference events.",
+  "mergeMS": 300,
+  "thresholds": [
+    0.3,
+    0.1,
+    0.5
+  ],
+  "metrics": "Pool event counts. Report daily-activity alarms and affected clips separately. Timed positive matches use linear quartiles, p90, early count and on-or-after-onset median. Hold rate counts abstentions over sampled ticks. A reference has no decision if no sampled instant in it received any decision. Also count completely unsampled events. Separate gap, warm-up and low-margin holds. Keep unavailable rates null. No subject interval from only three participants.",
+  "limits": "Short, staged clips may include time spent lying down in the positive interval. Earlier data exposure, label and frame timing uncertainty, distinct training sets and a shared room limit inference. No multiperson matching, clinical conclusions or extrapolation to field hours."
+}
