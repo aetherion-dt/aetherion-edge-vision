@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "doi": "10.5281/zenodo.21216709",
+  "planSHA256": "0075853369897105ba9535433838409071a4abc07e6b6fcecc5fb5c2ce6a8dd8",
+  "annotationFrames": 13755,
+  "classes": [
+    "person",
+    "car"
+  ],
+  "frames": [
+    {
+      "series": 1,
+      "frame": 0,
+      "sha256": "73328bc171445328522abbc8c5f74d38d455b1d3dd06b10decaae108cc8dd177",
+      "boxes": [
+        15,
+        37
+      ],
+      "acrossCenter": [
+        0,
+        2
+      ],
+      "maxEdgeDifferencePX": 0.00128
+    },
+    {
+      "series": 2,
+      "frame": 0,
+      "sha256": "668b0e7e15b519b4cbaa6fcf3e6459a2eda9c18a198ddb44ece7534792e05f2b",
+      "boxes": [
+        17,
+        42
+      ],
+      "acrossCenter": [
+        0,
+        3
+      ],
+      "maxEdgeDifferencePX": 0.00136
+    },
+    {
+      "series": 3,
+      "frame": 0,
+      "sha256": "123e7835c2a8def87f8cc88c37969855ab8aea154da947b654eec9a0e5b8ef81",
+      "boxes": [
+        15,
+        53
+      ],
+      "acrossCenter": [
+        0,
+        2
+      ],
+      "maxEdgeDifferencePX": 0.00128
+    },
+    {
+      "series": 4,
+      "frame": 0,
+      "sha256": "2d57e0a024290bf917c1f9f7587d107487e96edefbe103d7b503672f40735570",
+      "boxes": [
+        15,
+        52
+      ],
+      "acrossCenter": [
+        2,
+        3
+      ],
+      "maxEdgeDifferencePX": 0.00128
+    },
+    {
+      "series": 5,
+      "frame": 0,
+      "sha256": "70cbf291d0e81abada2cfa55daf6c2a6e323c714c1a561c196b9b8f3e8b6bdd5",
+      "boxes": [
+        15,
+        54
+      ],
+      "acrossCenter": [
+        0,
+        6
+      ],
+      "maxEdgeDifferencePX": 0.00144
+    },
+    {
+      "series": 6,
+      "frame": 0,
+      "sha256": "444885aa01dcd88e11fd70864eb8536f61f89d965067f3804ef0255d888d87c1",
+      "boxes": [
+        15,
+        50
+      ],
+      "acrossCenter": [
+        0,
+        2
+      ],
+      "maxEdgeDifferencePX": 0.00128
+    },
+    {
+      "series": 7,
+      "frame": 0,
+      "sha256": "52adacf7a9aea0f2fc8f24d4128f8d46e9b9641fb2fba5a60625b871d1851ae8",
+      "boxes": [
+        26,
+        108
+      ],
+      "acrossCenter": [
+        0,
+        4
+      ],
+      "maxEdgeDifferencePX": 0.00136
+    },
+    {
+      "series": 8,
+      "frame": 0,
+      "sha256": "3150c96d7f25e4808b745651b2fa9592b369bc258e0239abeb17d57e0e71dc9b",
+      "boxes": [
+        9,
+        43
+      ],
+      "acrossCenter": [
+        0,
+        3
+      ],
+      "maxEdgeDifferencePX": 0.00128
+    },
+    {
+      "series": 9,
+      "frame": 0,
+      "sha256": "53df5c1c581045ea0efc8bf61300f36812f148ae0eef8c5461800630152efbf1",
+      "boxes": [
+        15,
+        49
+      ],
+      "acrossCenter": [
+        0,
+        3
+      ],
+      "maxEdgeDifferencePX": 0.00128
+    },
+    {
+      "series": 10,
+      "frame": 0,
+      "sha256": "f48ca59d900959c51632fa6156fde082f06ff19670763de64ec0228c3f487718",
+      "boxes": [
+        14,
+        55
+      ],
+      "acrossCenter": [
+        0,
+        6
+      ],
+      "maxEdgeDifferencePX": 0.00136
+    },
+    {
+      "series": 11,
+      "frame": 0,
+      "sha256": "85b0c8be2a8ff54c9c2ee71c04d0f82837d3980e336d10380deaa4dcd7beb278",
+      "boxes": [
+        21,
+        136
+      ],
+      "acrossCenter": [
+        1,
+        18
+      ],
+      "maxEdgeDifferencePX": 0.00144
+    }
+  ]
+}

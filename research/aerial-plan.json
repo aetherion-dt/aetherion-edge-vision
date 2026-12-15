@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "title": "People and cars in an overhead parking scene with a small inference budget",
+  "purpose": "Exploratory, paired transfer check on one frame per recording. Not an independent field split, benchmark ranking, event evaluation, ground-distance estimate, unique-person count or evaluation of a complete video.",
+  "source": {
+    "name": "Aerial Dataset for Car and Person Detection",
+    "authors": [
+      "Alexandros Vasileiadis",
+      "Antonis Savva",
+      "Christos Kyrkou"
+    ],
+    "record": 21216709,
+    "doi": "10.5281/zenodo.21216709",
+    "version": "v1",
+    "date": "2026-07-06",
+    "releaseURL": "https://zenodo.org/records/21216709",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "acquisition": {
+    "width": 1920,
+    "height": 1080,
+    "annotations": [
+      {
+        "name": "PASCAL.zip",
+        "bytes": 41647822,
+        "md5": "e9cea6a2b4c32653bd4d6dc06cb53b39",
+        "sha256": "5431ae35d31e6b444b3a084cb595b5afbef49c9008474c955db39ef44abf9a92"
+      },
+      {
+        "name": "YOLO.zip",
+        "bytes": 21653986,
+        "md5": "c96e37d0b7ecfa191551778d4cf8c780",
+        "sha256": "99fff0f5ff6103c6a7857dd46701efb7ec62422f68970a42aabd829732335bfc"
+      }
+    ],
+    "groups": [
+      {
+        "name": "40m-random-walking.zip",
+        "bytes": 4075202145,
+        "md5": "54d2d9de7013add76e160ec165bdbab1",
+        "series": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "name": "60m-random-walking.zip",
+        "bytes": 3822722122,
+        "md5": "af6668283dc1cc4bf69bf7568d716a31",
+        "series": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "60m-crowd-moving-forward.zip",
+        "bytes": 3596615038,
+        "md5": "78a9c23e431e4a34f35d3e673d45c3e3",
+        "series": [
+          11
+        ]
+      }
+    ],
+    "frameCounts": [
+      955,
+      946,
+      957,
+      956,
+      928,
+      1026,
+      937,
+      979,
+      946,
+      1046,
+      4079
+    ]
+  },
+  "exposure": "Before fixing this protocol, we read metadata, central archive indexes and example annotation headers and counts, including midpoint class counts. No image or model output was inspected for selection. First stored image is a bandwidth-limited, nonrandom rule. Do not present it as a representative or blind sample.",
+  "sampling": "For each of the 11 nested ZIPs, read the first regular frame image in physical archive order, skipping directory or metadata entries only. Match the image index to the same sequence and frame number in both label formats. Never choose a different frame based on annotations, visibility or performance. Use only bounded ranges. If any stream, geometry, checksum or label mapping cannot be established, withhold the comparison and report why.",
+  "integrity": "Verify publisher metadata and both complete annotation hashes. Check the partial image archive indexes, member headers, integrity of selected members and image dimensions. Publish reproducible hashes and counts without pixels, individual boxes, trajectories or identifiers. Ranged reads cannot verify whole image archive digests. No camera, biometric matching or external inference.",
+  "targets": [
+    "person",
+    "car"
+  ],
+  "coco": [
+    0,
+    2
+  ],
+  "labels": [
+    "Human",
+    "Car"
+  ],
+  "groundTruth": "Match continuous XYXY PASCAL coordinates to the normalized YOLO rows. Check matching class counts and coordinates to within 1 pixel after clipping to the image edges. Count all valid boxes regardless of occlusion. Use the PASCAL geometry for evaluation. Report any format or rotation discrepancies. Do not infer true omissions in the dataset from model outputs.",
+  "models": [
+    {
+      "id": "vehicle",
+      "name": "YOLO11n",
+      "file": "work/offline/vehicle.onnx",
+      "sha256": "7d8fd1717d9d5bbab6986cd134afb620649c7a394303d55b1e09fc00804cc5c1",
+      "geometry": "letterbox",
+      "weightLicense": "AGPL-3.0 per webnn/yolo11n"
+    },
+    {
+      "id": "scale",
+      "name": "YOLO26s",
+      "file": "work/offline/scale.onnx",
+      "sha256": "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80",
+      "geometry": "letterbox",
+      "weightLicense": "AGPL-3.0 per qtpose/yolo26s-detect-onnx"
+    },
+    {
+      "id": "rtv4",
+      "name": "RT-DETRv4-S",
+      "file": "work/evidence/rtv4/rtv4-s.onnx",
+      "sha256": "377e66aff187f6b6b69d51932eebd7dc0303e914f470f05759eca929a8cd8360",
+      "geometry": "square",
+      "weightLicense": "Local export only. No separate redistribution rights assumed. Upstream implementation Apache-2.0."
+    }
+  ],
+  "layouts": [
+    {
+      "id": "full",
+      "calls": 1,
+      "description": "One view of the full 1920 by 1080 image."
+    },
+    {
+      "id": "halves",
+      "calls": 2,
+      "description": "Two disjoint 960 by 1080 halves split at x = 960."
+    },
+    {
+      "id": "squares",
+      "calls": 2,
+      "description": "Two 1080 by 1080 crops starting at x = 0 and 840. Keep detections from the left crop with center x < 960, and from the right with center x >= 960. Each crop sees 120 pixels beyond its half."
+    },
+    {
+      "id": "grid",
+      "calls": 9,
+      "description": "Nine disjoint 640 by 360 tiles, in row-major order. A descriptive high-cost reference."
+    }
+  ],
+  "inference": "Run fixed ONNX models on CPU at 640 by 640. Use the established app preprocessing per model, bilinear resize and RGB scaled to [0,1]. YOLO11n uses best class and class-wise NMS at IoU 0.5. The two end-to-end models use their decoded outputs. Clip to crop edges, transform to image coordinates and keep valid positive boxes. No additional NMS across crops. Count duplicates as errors under one-to-one matching.",
+  "thresholds": [
+    0.15,
+    0.35,
+    0.51,
+    0.65
+  ],
+  "primaryThreshold": 0.35,
+  "matchIoU": 0.5,
+  "assignment": "Per image and class, sort by decreasing raw confidence with deterministic ties. Match to the unmatched reference of highest IoU if IoU >= 0.5. Keep all false positives. Report undefined precision or recall as unavailable when its denominator is zero.",
+  "primary": "For each model compare two overlapping squares with the full image for people at 0.35. Pool matched, extra and missed boxes across the 11 frames. Report per-frame differences and how many reference boxes were gained or lost. Report changes in false positives alongside recall. Do not select a best model on this small sample.",
+  "secondary": "Compare the two equal-cost layouts to separate overlap and aspect ratio effects from the extra model call. Report cars, the nine-tile reference, thresholds 0.15, 0.51 and 0.65, and targets crossing the x = 960 split. The same numeric cutoff does not equalize false-positive budgets. The previous 0.51 setting comes from a separate COCO person calibration.",
+  "timing": "Serial CPUExecutionProvider with one inference thread and one OpenCV thread. Exclude loads, image decoding and scoring. Use two unscored warm-up calls per model, then three measurements per image and layout with rotating order. Require equal results across repeated passes. Report the median per-image duration, then median over the 11 image medians. No simultaneous browser experiment or hardware generalization.",
+  "limits": "Repeated location and subjects, overhead geometry, small cluster count, public annotations without our own independent review and a deterministic first-archive-member sample. Descriptive counts only. No event or site claims, no deployment threshold change and no image redistribution."
+}
