@@ -291,3 +291,147 @@ window.timingLabels = {
   ],
   monitor: ["Open the live monitor", "실시간 관제 열기", "ライブ監視を開く"],
 };
+
+Object.assign(window.timingLabels, {
+  clockLink: ["Frame time", "프레임 시각", "フレーム時刻"],
+  clockTitle: [
+    "Is the playhead at the frame the AI used?",
+    "재생 위치와 AI가 본 프레임의 시각은 같을까요?",
+    "再生位置とAIが読み取ったフレームの時刻は同じ？",
+  ],
+  clockLab: [
+    "Separate pilot · 1 Mac · Chrome · WASM · 4 × 60 s",
+    "별도 실험 · Mac 1대 · Chrome · WASM · 60초씩 4회",
+    "別の実験・Mac 1台・Chrome・WASM・60秒 × 4回",
+  ],
+  clockIntro: [
+    "For each update we read the timestamp from the exact image copied for inference, then compared it with the player position at capture. At 20 fps a frame lasts 50 ms.",
+    "AI에 복사한 프레임의 시각과 같은 순간 플레이어가 가리킨 위치를 비교했습니다. 이 영상은 초당 20프레임이므로 한 프레임은 50ms입니다.",
+    "推論に使ったフレームの時刻と、取得時のプレーヤーの再生位置を比べました。動画は毎秒20フレームなので、1フレームは50ミリ秒です。",
+  ],
+  clockLaunch: [
+    "Measure in this browser",
+    "이 브라우저에서 측정",
+    "このブラウザで計測",
+  ],
+  clockMeasure: [
+    "Frame and playhead readings",
+    "프레임과 재생 위치를 대조한 횟수",
+    "フレームと再生位置の照合回数",
+  ],
+  clockAbs: [
+    "Median absolute difference",
+    "절대 차이의 중앙값",
+    "時刻差の中央値（絶対値）",
+  ],
+  clockP95: [
+    "95th percentile",
+    "절대 차이의 95백분위수",
+    "絶対差の95パーセンタイル",
+  ],
+  clockHalf: ["At least 25 ms apart", "차이가 25ms 이상", "25ミリ秒以上の差"],
+  clockChannel: [
+    "Choose a channel to compare four runs",
+    "채널별로 네 번의 측정 비교",
+    "チャンネル別に4回の計測を比較",
+  ],
+  clockPose: ["Pose", "자세", "姿勢"],
+  clockUpdates: ["Updates in 60 s", "60초간 갱신 횟수", "60秒間の更新回数"],
+  clockOffset: [
+    "Median absolute difference",
+    "절대 차이의 중앙값",
+    "絶対差の中央値",
+  ],
+  clockExplain: [
+    "Adaptive scheduling gave the pose channel more updates and the other three fewer. Update counts describe opportunities to analyze a frame. They do not measure detection accuracy.",
+    "간격을 자동으로 조정한 두 회차에서 자세 채널은 더 자주, 나머지 세 채널은 덜 자주 갱신됐습니다. 갱신 횟수는 프레임을 분석할 기회를 나타냅니다. 검출 정확도는 따로 평가해야 합니다.",
+    "間隔を自動調整した2回では、姿勢の更新回数が増え、ほかの3チャンネルでは減りました。更新回数はフレームを解析する機会の数です。検出精度は別途評価が必要です。",
+  ],
+  clockDelay: [
+    "Capture to UI update · median",
+    "입력부터 화면 갱신까지 · 중앙값",
+    "取得から画面更新までの中央値",
+  ],
+  clockCaveat: [
+    "Elapsed processing time ends with the page update. It is measured on a different clock from the video timeline. The two numbers should not be added.",
+    "처리 시간은 입력을 가져와 페이지에 결과를 쓸 때까지입니다. 영상 속 시각 차이와는 기준이 달라 두 값을 더할 수 없습니다.",
+    "処理時間はフレームを取得してからページに結果を書き込むまでです。映像内の時刻差とは基準が異なるため、2つを足すことはできません。",
+  ],
+  clockGuide: [
+    "Method, limitations and commands",
+    "실험 방법·한계·재현 명령",
+    "実験方法・限界・再現手順",
+  ],
+  clockReport: ["Four runs · JSON", "4회 집계 JSON", "4回の集計 JSON"],
+  clockRecords: ["Update records", "갱신 기록", "更新記録"],
+  clockSlot: ["Run", "회차", "計測順"],
+  clockDisclaimer: [
+    "Recorded measurements",
+    "저장된 실측 결과",
+    "記録済みの計測結果",
+  ],
+});
+
+Object.assign(window.timingLabels, {
+  vLink: ["Viewport test", "스크롤 실험", "スクロール実験"],
+  vTitle: [
+    "What changes when a channel scrolls out of view?",
+    "화면 밖으로 밀려난 채널의 프레임 시각은 어떻게 달라질까요?",
+    "スクロールで見えなくなるとフレーム時刻は変わる？",
+  ],
+  vPilot: [
+    "Follow-up · 6 orders · 18 blocks × 30 s · round robin",
+    "후속 실험 · 여섯 가지 순서 · 30초씩 18구간 · 순환 방식",
+    "追加実験・6通りの順序・30秒 × 18区間・順送り",
+  ],
+  vIntro: [
+    "We kept the four videos, models and channel order fixed, then scrolled the monitor. Select the visible row to inspect the measured median absolute difference between the frame and the playhead.",
+    "영상·모델·처리 순서를 그대로 두고 관제 화면을 스크롤했습니다. 보이는 줄을 바꾸면서 프레임 시각과 재생 위치의 절대 차이가 어떻게 달라지는지 확인하세요.",
+    "4本の動画、モデル、処理順を固定し、監視画面をスクロールしました。表示する段を切り替えて、フレーム時刻と再生位置の差の絶対値を比べてください。",
+  ],
+  vPosition: ["Visible channels", "화면에 보이는 채널", "画面内のチャンネル"],
+  vTop: ["Top two", "위 두 채널", "上段のみ"],
+  vBottom: ["Bottom two", "아래 두 채널", "下段のみ"],
+  vAll: ["All four", "네 채널 전체", "4つすべて"],
+  vSessions: ["Session", "실행 선택", "計測の選択"],
+  vSummary: ["Median of 6 runs", "6회 중앙값", "6回の中央値"],
+  vOne: ["Session", "실행", "計測"],
+  vChosen: ["Inside viewport", "화면 안", "画面内"],
+  vOutside: ["Outside viewport", "화면 밖", "画面外"],
+  vCount: ["updates", "회 갱신", "回の更新"],
+  vPairs: [
+    "Same channel, two scroll positions",
+    "같은 채널에서 스크롤 위치만 바꾼 결과",
+    "同じチャンネルで表示位置を変えた結果",
+  ],
+  vOff: ["Outside", "화면 밖", "画面外"],
+  vOn: ["Inside", "화면 안", "画面内"],
+  vChange: ["Paired change", "쌍별 차이", "対応差"],
+  vChannel: ["Channel", "채널", "チャンネル"],
+  vDirection: [
+    "paired comparisons had a larger median difference outside the viewport.",
+    "쌍에서 화면 밖일 때 시각 차이의 중앙값이 더 컸습니다.",
+    "組で画面外のほうが時刻差の中央値が大きくなりました。",
+  ],
+  vHelp: [
+    "The diagram shows recorded values. Each card gives the median absolute difference and update count. The summary takes the median of six session medians and sums the counts.",
+    "도식에 표시된 값은 저장된 측정값입니다. 각 칸에 절대 차이의 중앙값과 갱신 횟수를 표시합니다. 6회 요약에서는 회차별 중앙값의 중앙값을 쓰고 횟수는 합산합니다.",
+    "図は記録済みの値です。各欄には絶対差の中央値と更新回数を示します。6回分の表示では、各回の中央値からさらに中央値を取り、回数は合計します。",
+  ],
+  vPairRule: [
+    "Each pair compares the two single-row views. We subtract the visible median from the offscreen median within each session before taking the median of those differences. The all-visible view is the control.",
+    "한 줄씩 보이는 두 조건을 짝지었습니다. 회차별로 화면 밖 중앙값에서 화면 안 중앙값을 뺀 뒤 차이의 중앙값을 구했습니다. 네 채널을 모두 보이는 조건은 별도로 비교합니다.",
+    "上段のみと下段のみの条件を対にしました。各回の画面外の中央値から画面内の中央値を引き、その差の中央値を示します。4つとも表示した条件は別に比較します。",
+  ],
+  vScope: [
+    "One Mac and one version of Chrome. We checked video rectangles at each update. The measurements cannot identify a browser mechanism or predict how many events a model will detect.",
+    "Mac 한 대와 Chrome 한 버전에서 매 갱신마다 영상 영역의 위치를 확인했습니다. 브라우저 내부 원인이나 사건 검출률은 이 측정으로 판단할 수 없습니다.",
+    "1台のMacと1つのChromeバージョンで、更新ごとに映像領域の位置を確認しました。ブラウザ内部の仕組みや事象の検出率はこの計測では判断できません。",
+  ],
+  vReport: [
+    "Paired results · JSON",
+    "쌍별 비교 결과 JSON",
+    "対応のある比較結果 JSON",
+  ],
+  vRecords: ["18 blocks of readings", "18구간 측정 기록", "18区間の計測記録"],
+});

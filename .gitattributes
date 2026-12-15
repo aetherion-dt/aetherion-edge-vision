@@ -76,3 +76,6 @@ translations.js text eol=lf
 visual-live.js text eol=lf
 research/measure-viewport.cjs text eol=lf
 research/viewport-plan.json text eol=lf
+outputs/viewport-study.json text eol=lf
+research/verify_viewport.py text eol=lf
+research/viewport-runs.json text eol=lf

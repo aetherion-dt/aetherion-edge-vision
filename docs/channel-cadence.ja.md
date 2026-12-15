@@ -4,6 +4,8 @@
 
 [計測結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ja) · [自分の端末で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&lang=ja) · [転倒検出の評価はこちら](pose-actions.ja.md#intervals)
 
+追加実験では[推論に使ったフレームの時刻](frame-clock.ja.md)を4回計測し、さらに6回の計測で[表示位置による違い](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test)を調べました。このページで扱う70回の集計には含めていません。
+
 **画面には直近の解析結果が残っていても、動きの履歴が途切れることがあります。** 画面では3.5秒以内の結果を新しいものとして扱います。一方、映像内で姿勢の入力間隔が550ミリ秒を超えると、その軌跡の履歴を消去します。4映像をWASMで順番に処理した短時間の計測では、2回とも姿勢の画面は更新されてもTCNのスコアが表示されませんでした。間隔を自動調整すると、有効な更新の87.1%と89.6%でスコアが表示されましたが、他の映像を観測する頻度は下がりました。初期設定は順送りのままです。
 
 [![同じ4映像で3つの処理順を比較した75秒の集計と冒頭8秒のタイムライン](images/cadence/timing.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ja)

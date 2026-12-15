@@ -873,6 +873,162 @@
     }
     swapContent();
   }
+  // A separate experiment. Its four runs are not pooled with the earlier schedules.
+  const clockProof = JSON.parse($("clockEvidence").textContent);
+  let chosenClock = choose("clockChannel", [1, 2, 3, 4], 4);
+  const clockNames = ["fire", "vehicle", "ppe", "clockPose"];
+  const clockName = (i) => channel(i) + " · " + t(clockNames[i - 1]);
+  function clockSection() {
+    const data = clockProof.overall;
+    const suffix = lang() === "en" ? "" : "." + lang();
+    const stat = (key, value, extra = "") =>
+      `<div><dt>${t(key)}</dt><dd>${value}${extra}</dd></div>`;
+    return `<section id="frame-time" class="timingPanel" aria-labelledby="clockHeading">
+      <div class="ck-top">
+      <div><div class="sectionTag">04　/　${t("clockDisclaimer")}　·　${t("clockLab")}</div>
+      <h2 id="clockHeading">${t("clockTitle")}</h2></div>
+      <a class="runTiming" id="startClocks" href="dispatch.html?clip=cadence&amp;policy=deadline&amp;clock=1&amp;lang=${lang()}">${t("clockLaunch")} ↗</a></div>
+      <p>${t("clockIntro")}</p>
+      <dl class="ck-stats">
+        ${stat("clockMeasure", en(data.paired))}
+        ${stat("clockAbs", ms(data.offset.p50 / 1000))}
+        ${stat("clockP95", ms(data.offset.p95 / 1000))}
+        ${stat("clockHalf", pct(data.outside / data.paired), `<small>${en(data.outside)} / ${en(data.paired)}</small>`)}
+      </dl>
+      <div class="ck-top">
+        <h3 id="ck-focus">${t("clockChannel")}</h3>
+        <div class="ck-pick" role="group" aria-labelledby="ck-focus">
+          ${clockNames.map((_, index) => `<button type="button" data-clock-pick="${index + 1}">${clockName(index + 1)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="ck-table" id="clockRows" aria-live="polite"></div>
+      <p class="ck-reading">${t("clockExplain")}</p>
+      <div class="ck-delay"><span>${t("clockDelay")} <b>${ms(data.elapsed.p50 / 1000)}</b></span>
+        <p>${t("clockCaveat")}</p></div>
+      <div class="ck-links">
+        <a href="${git}blob/main/docs/frame-clock${suffix}.md">${t("clockGuide")} ↗</a>
+        <a href="${git}blob/main/outputs/frame-clock.json">${t("clockReport")} ↗</a>
+        <a href="${git}blob/main/research/frame-clock-runs.json">${t("clockRecords")} ↗</a>
+      </div>
+    </section>`;
+  }
+  function compareClock() {
+    const controls = $("frame-time").querySelectorAll("[data-clock-pick]");
+    for (const b of controls) {
+      b.setAttribute(
+        "aria-pressed",
+        String(+b.dataset.clockPick === chosenClock),
+      );
+    }
+    const rows = clockProof.trials;
+    const cell = (n, label, metric, full) =>
+      `<div class="ck-cell ck-${metric}"><small>${t(metric === "offset" ? "clockOffset" : "clockUpdates")}</small><div class="ck-bar" aria-hidden="true"><i style="width:${(100 * n) / full}%"></i></div><b>${label}</b></div>`;
+    $("clockRows").innerHTML =
+      `<div class="ck-head"><b>${clockName(chosenClock)}</b><span>${t("clockUpdates")}</span><span>${t("clockOffset")}</span></div>` +
+      rows
+        .map((r) => {
+          const c = r.perChannel[chosenClock - 1];
+          return `<div class="ck-row" data-trial="${r.slot}"><span><small>${String(r.slot).padStart(2, "0")}</small> ${t(r.policy)}</span>
+          ${cell(c.updates, en(c.updates), "updates", 200)}
+          ${cell(c.offset, ms(c.offset / 1000), "offset", 200000)}
+          </div>`;
+        })
+        .join("");
+  }
+
+  // The follow-up sweeps all three scroll positions on the same channel.
+  const viewProof = $("viewportEvidence")
+    ? JSON.parse($("viewportEvidence").textContent)
+    : null;
+  let viewChoice = "top",
+    chosenSession = 0;
+  const viewPositions = ["top", "all", "bottom"];
+  const positionLabel = (k) =>
+    t({ top: "vTop", all: "vAll", bottom: "vBottom" }[k]);
+  function viewSection() {
+    if (!viewProof) return "";
+    const suffix = lang() === "en" ? "" : "." + lang();
+    return `<section id="viewport-test" class="timingPanel" aria-labelledby="vp-title">
+      <div class="sectionTag">05　/　${t("vPilot")}</div>
+      <h2 id="vp-title">${t("vTitle")}</h2>
+      <p>${t("vIntro")}</p>
+      <div class="vp-actions">
+        <div role="group" aria-label="${t("vPosition")}">${viewPositions.map((k) => `<button type="button" data-viewport="${k}">${positionLabel(k)}</button>`).join("")}</div>
+        <label><span>${t("vSessions")}</span> <select id="vp-session">
+          <option value="0">${t("vSummary")}</option>
+          ${viewProof.orders.map((_, i) => `<option value="${i + 1}">${t("vOne")} ${i + 1}</option>`).join("")}
+        </select></label>
+      </div>
+      <div id="vp-data" aria-live="polite"></div>
+      <p class="vp-foot">${t("vScope")}</p>
+      <div class="ck-links">
+        <a href="${git}blob/main/docs/frame-clock${suffix}.md">${t("clockGuide")} ↗</a>
+        <a href="${git}blob/main/outputs/viewport-study.json">${t("vReport")} ↗</a>
+        <a href="${git}blob/main/research/viewport-runs.json">${t("vRecords")} ↗</a>
+      </div>
+    </section>`;
+  }
+  function showViewport() {
+    if (!viewProof) return;
+    const panel = $("viewport-test");
+    for (const b of panel.querySelectorAll("[data-viewport]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.viewport === viewChoice));
+    }
+    $("vp-session").value = String(chosenSession);
+    const current = (c) => (chosenSession ? c.runs[chosenSession - 1] : c);
+    const amount = (n, sign = false) =>
+      n === null ? "—" : (sign && n > 0 ? "+" : "") + fixed(n / 1000, n % 100 === 0 ? 1 : 2);
+    const timeline = chosenSession
+      ? viewProof.orders[chosenSession - 1].map(positionLabel).join(" → ")
+      : t("vSummary");
+    const tiles = viewProof.channels
+      .map((c) => {
+        const k = c.channel,
+          visible =
+            viewChoice === "all" || (viewChoice === "top" ? k <= 2 : k > 2);
+        const r =
+          current(c)[
+            viewChoice === "all" ? "all" : visible ? "visible" : "outside"
+          ];
+        return `<div class="vp-tile" data-visible="${visible}" data-vp-channel="${k}">
+       <b>${clockName(k)}</b>
+       <span class="vp-state">${t(visible ? "vChosen" : "vOutside")}</span>
+       <strong>${r.offset === null ? "—" : amount(r.offset) + " ms"}</strong>
+       <small>${en(r.n)}${lang() === "en" ? " " : ""}${t("vCount")}</small>
+      </div>`;
+      })
+      .join("");
+    const entries = viewProof.channels
+      .map((c) => {
+        const d = current(c);
+        return `<tr><th scope="row">${channel(c.channel)}</th>
+        <td>${amount(d.visible.offset)}</td><td>${amount(d.outside.offset)}</td>
+        <td>${amount(d.pairedUS, true)}</td></tr>`;
+      })
+      .join("");
+    const shifts = viewProof.channels
+      .map((c) => current(c).pairedUS)
+      .filter(Number.isFinite);
+    const more = chosenSession
+      ? shifts.filter((n) => n > 0).length
+      : viewProof.totals.larger;
+    const pairs = chosenSession ? shifts.length : viewProof.totals.comparisons;
+    $("vp-data").innerHTML = `<div class="vp-layout">
+      <div class="vp-graph">
+        <div class="vp-line"><b>${t("clockDisclaimer")}</b><span>${timeline}</span></div>
+        <div class="vp-grid" data-position="${viewChoice}">${tiles}</div>
+        <p>${t("vHelp")}</p>
+      </div>
+      <div class="vp-diff">
+        <table><caption>${t("vPairs")} · ms</caption>
+         <thead><tr><th scope="col">${t("vChannel")}</th><th scope="col">${t("vOn")}</th><th scope="col">${t("vOff")}</th><th scope="col">${t("vChange")}</th></tr></thead>
+         <tbody>${entries}</tbody></table>
+        <div class="vp-score"><strong>${more} / ${pairs}</strong><span>${t("vDirection")}</span></div>
+        <p>${t("vPairRule")}</p>
+      </div>
+    </div>`;
+  }
+
   function methods() {
     const release = git + "releases/download/browser-timing-v1/";
     const path = lang() === "en" ? "" : "." + lang();
@@ -928,6 +1084,8 @@
           <a href="#window">${t("jumpWindow")} ↓</a>
           <a href="#long">${t("jumpLong")} ↓</a>
           <a href="#swap">${t("jumpSwap")} ↓</a>
+          <a href="#frame-time">${t("clockLink")} ↓</a>
+          ${viewProof ? `<a href="#viewport-test">${t("vLink")} ↓</a>` : ""}
           <a href="#method">${t("jumpMethod")} ↓</a>
           <button id="copyRun" type="button" aria-live="polite">${t("copy")}</button>
         </div>
@@ -976,8 +1134,12 @@
         <h2 id="swapTitle">${t("swapTitle")}</h2>
         <p>${t("swapIntro")}</p><div id="swapContent"></div>
       </section>
+      ${clockSection()}
+      ${viewSection()}
       <section id="method" class="timingPanel">${methods()}</section>
       <p class="timingFooter">${t("accuracy")}</p>`;
+    compareClock();
+    showViewport();
     $("copyRun").onclick = share;
     sync();
     comparison();
@@ -1004,6 +1166,16 @@
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (viewPositions.includes(b.dataset.viewport)) {
+      viewChoice = b.dataset.viewport;
+      showViewport();
+      return;
+    }
+    if (b.dataset.clockPick) {
+      chosenClock = +b.dataset.clockPick;
+      compareClock();
+      return;
+    }
     if (b.dataset.switch) {
       const name = b.dataset.switch;
       set(
@@ -1025,6 +1197,11 @@
     }
   });
   root.addEventListener("change", (e) => {
+    if (e.target.id === "vp-session") {
+      chosenSession = +e.target.value;
+      showViewport();
+      return;
+    }
     const key = e.target.dataset.setting;
     if (key)
       set(
@@ -1042,7 +1219,14 @@
     if (!window.visionText && document.readyState !== "complete") return;
     const target = /^swap-[1-8]$/.test(initialAnchor)
       ? $(initialAnchor) || $("swap")
-      : ["long", "window", "method", "swap"].includes(initialAnchor)
+      : [
+            "long",
+            "window",
+            "method",
+            "swap",
+            "frame-time",
+            "viewport-test",
+          ].includes(initialAnchor)
         ? $(initialAnchor)
         : null;
     initialAnchor = "";

@@ -136,6 +136,16 @@ python3 -B research/verify_browser_timing.py
 
 **Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 40 clips, 36 source files and 30 groups. All have been reviewed and are excluded from future tests on unseen sites.
 
+## What changes when a video scrolls out of view?
+
+We ran fire, vehicle, hard hat and pose models on four public videos. For each channel we compared **the timestamp of the frame sent to the model with the player position**. Open the chart and switch between the top row, all four channels and the bottom row.
+
+[![Measured differences between frame time and playhead for four channels with only the top row in view](docs/images/frame-clock/viewport.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test)
+
+We recorded **3,172 updates** in Chrome with WASM on one Mac. The median absolute difference was larger offscreen in **all 24 pairs** across six sessions and four channels. The median increase by channel ranged from **139.8 to 141.5 ms**. Detection accuracy and alert latency need separate tests.
+
+[Compare scroll positions](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test) · [Explore four separate timing runs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#frame-time) · [Measure in this browser](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en) · [Methods and verification](docs/frame-clock.md)
+
 ## Can a newer detector find more people when they occupy very few pixels?
 
 We ran [RT-DETRv4-S, ECCV 2026](https://arxiv.org/abs/2510.25257) and YOLO26s on the same COCO val2017 photographs. We used 300 images to select score cutoffs, then evaluated on 300 other images with distinct IDs and file hashes. We counted a person in the small-object group when the reference box covered less than 1,024 square pixels.

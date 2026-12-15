@@ -95,6 +95,9 @@ docs/detector-trial.md
 docs/fall-review.ja.md
 docs/fall-review.ko.md
 docs/fall-review.md
+docs/frame-clock.ja.md
+docs/frame-clock.ko.md
+docs/frame-clock.md
 docs/hardware.ja.md
 docs/hardware.ko.md
 docs/hardware.md
@@ -148,6 +151,15 @@ docs/images/field-tracks.png
 docs/images/field.png
 docs/images/flame.png
 docs/images/focus.png
+docs/images/frame-clock/channels.ja.jpg
+docs/images/frame-clock/channels.jpg
+docs/images/frame-clock/channels.ko.jpg
+docs/images/frame-clock/live.ja.jpg
+docs/images/frame-clock/live.jpg
+docs/images/frame-clock/live.ko.jpg
+docs/images/frame-clock/viewport.ja.jpg
+docs/images/frame-clock/viewport.jpg
+docs/images/frame-clock/viewport.ko.jpg
 docs/images/fusion.png
 docs/images/gap-desk.png
 docs/images/guide/aspect.ja.jpg
@@ -239,6 +251,7 @@ outputs/browser-endurance.json
 outputs/four-streams.json
 outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
+outputs/viewport-study.json
 public-files.json
 quickstart.py
 research/action-plan.json
@@ -276,6 +289,7 @@ research/check-alerts.cjs
 research/check-cadence-ui.cjs
 research/check-cadence-unit.cjs
 research/check-cadence.cjs
+research/check-clock-charts.cjs
 research/check-device.cjs
 research/check-dispatch.cjs
 research/check-distance.cjs
@@ -435,11 +449,13 @@ research/validation-protocol.ko.md
 research/validation-protocol.md
 research/verify_browser_timing.py
 research/verify_frame_clock.py
+research/verify_viewport.py
 research/video-input-plan.json
 research/video-inputs.cjs
 research/video_input_frames.py
 research/video_input_report.py
 research/viewport-plan.json
+research/viewport-runs.json
 research/visual24.json
 research/visual_prompts.py
 research/wall_check.py
@@ -480,3 +496,4 @@ test_site_scale.py
 test_stream_report.py
 test_trials.py
 test_video_input_report.py
+test_viewport.py

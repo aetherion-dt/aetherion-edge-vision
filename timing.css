@@ -1429,3 +1429,483 @@ html.day #longRuns button:hover :is(b, span) {
     grid-template-columns: auto 1fr 45px;
   }
 }
+
+/* Four independent browser launches, separate from the archived timing data. */
+#frame-time {
+  --ck-space: clamp(12px, 1.3vw, 22px);
+  overflow-wrap: anywhere;
+}
+#frame-time :is(.ck-top, .ck-links, .ck-pick, .ck-delay) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+#frame-time .ck-top {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+#frame-time .ck-top h2 {
+  margin: 0;
+  line-height: 1.35;
+}
+#frame-time .ck-top .runTiming {
+  width: auto;
+  margin: 0;
+  padding: 11px 15px;
+  background: var(--chip);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: var(--accent);
+}
+#frame-time .ck-top .runTiming:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+#frame-time .ck-top h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+#frame-time .ck-pick {
+  gap: 6px;
+}
+#frame-time .ck-pick button {
+  font-size: 13px;
+  min-height: 40px;
+  padding: 9px 12px;
+}
+#frame-time .ck-pick [aria-pressed="true"] {
+  color: var(--surface) !important;
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+#frame-time .ck-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 23px;
+}
+#frame-time .ck-stats > div {
+  display: grid;
+  background: var(--inset);
+  border-radius: 12px;
+  padding: var(--ck-space);
+  border: 1px solid var(--line);
+  align-content: start;
+}
+#frame-time .ck-stats dt {
+  color: var(--label);
+  font-size: 13px;
+  min-height: 2.7em;
+  line-height: 1.35;
+}
+#frame-time .ck-stats dd {
+  color: var(--ink);
+  margin: 8px 0 0;
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+}
+#frame-time .ck-stats > :nth-child(2) dd {
+  color: var(--violet);
+}
+#frame-time .ck-stats > :last-child dd {
+  color: var(--accent);
+}
+#frame-time .ck-stats small {
+  display: block;
+  letter-spacing: normal;
+  font-weight: 500;
+  color: var(--dim);
+  font-size: 12px;
+  margin-top: 4px;
+}
+#frame-time .ck-table {
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+}
+#frame-time :is(.ck-head, .ck-row) {
+  display: grid;
+  grid-template-columns: minmax(125px, 19%) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ck-space);
+  align-items: center;
+  padding: 12px var(--ck-space);
+}
+#frame-time .ck-head {
+  font-size: 13px;
+  color: var(--label);
+  background: var(--inset);
+  font-weight: 600;
+}
+#frame-time .ck-row {
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+#frame-time .ck-row > span small {
+  color: var(--dim);
+  margin-inline-end: 7px;
+}
+#frame-time .ck-cell {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(28px, 1fr) 56px;
+  gap: 7px;
+}
+#frame-time .ck-offset {
+  grid-template-columns: minmax(28px, 1fr) 85px;
+}
+#frame-time .ck-cell small {
+  display: none;
+  font-size: 12px;
+  color: var(--label);
+}
+#frame-time .ck-cell b {
+  text-align: right;
+  color: var(--ink);
+}
+#frame-time .ck-bar {
+  height: 11px;
+  background: var(--rail);
+  border-radius: 3px;
+}
+#frame-time .ck-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+#frame-time .ck-offset .ck-bar i {
+  background: var(--violet);
+}
+#frame-time .ck-reading {
+  margin: 12px 0;
+  color: var(--label);
+}
+#frame-time .ck-delay {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0;
+  padding: 14px 0;
+  font-size: 13px;
+  color: var(--label);
+}
+#frame-time .ck-delay b {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+  margin-top: 3px;
+}
+#frame-time .ck-delay p {
+  flex: 1 1 320px;
+}
+#frame-time .ck-links a {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 620;
+}
+#frame-time .ck-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 870px) {
+  #frame-time .ck-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #frame-time .ck-stats dt {
+    min-height: 0;
+  }
+  #frame-time .ck-stats dd {
+    font-size: 22px;
+  }
+}
+@media (max-width: 680px) {
+  #frame-time .ck-pick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  #frame-time .ck-head {
+    display: block;
+  }
+  #frame-time .ck-head span {
+    display: none;
+  }
+  #frame-time .ck-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  #frame-time .ck-row .ck-cell {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 12px;
+  }
+  #frame-time .ck-cell small {
+    display: block;
+  }
+  #frame-time .ck-cell b {
+    grid-area: 1/2/2/3;
+    font-size: 14px;
+  }
+  #frame-time .ck-bar {
+    grid-area: 2/1/3/-1;
+    height: 7px;
+  }
+}
+@media (max-width: 410px) {
+  #frame-time .ck-pick button {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+  #frame-time .ck-stats {
+    gap: 6px;
+  }
+  #frame-time .ck-stats > div {
+    padding: 10px;
+  }
+  #frame-time .ck-stats dd {
+    font-size: 18px;
+  }
+  #frame-time .ck-stats dt {
+    font-size: 12px;
+  }
+}
+
+#viewport-test {
+  --vp-gap: clamp(12px, 1.4vw, 20px);
+  overflow-wrap: anywhere;
+}
+#viewport-test
+  :is(
+    .vp-actions,
+    .vp-actions [role="group"],
+    .vp-line,
+    .vp-score,
+    .ck-links,
+    label
+  ) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#viewport-test .vp-actions {
+  margin: 18px 0;
+  justify-content: space-between;
+}
+#viewport-test .vp-actions [role="group"] {
+  gap: 6px;
+}
+#viewport-test :is(button, select) {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 9px 14px;
+}
+#viewport-test [aria-pressed="true"] {
+  background: var(--accent) !important;
+  color: var(--surface) !important;
+  border-color: var(--accent) !important;
+}
+#viewport-test .vp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--vp-gap);
+}
+#viewport-test :is(.vp-graph, .vp-diff) {
+  background: var(--inset);
+  padding: var(--vp-gap);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  height: 100%;
+}
+#viewport-test .vp-line {
+  justify-content: space-between;
+  color: var(--label);
+  font-size: 13px;
+  min-height: 1.65em;
+  margin-bottom: 12px;
+}
+#viewport-test .vp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  gap: 10px;
+  padding: 6px;
+}
+#viewport-test .vp-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 13px;
+  border: 2px solid var(--accent);
+  background: var(--chip);
+}
+#viewport-test .vp-grid[data-position="top"]::before {
+  bottom: calc(50% - 1px);
+}
+#viewport-test .vp-grid[data-position="bottom"]::before {
+  top: calc(50% - 1px);
+}
+#viewport-test .vp-tile {
+  padding: 12px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+#viewport-test .vp-tile[data-visible="false"] {
+  background: var(--inset);
+  border: 1px dashed var(--neutral);
+}
+#viewport-test .vp-tile b {
+  color: var(--ink);
+  font-size: 14px;
+}
+#viewport-test .vp-tile .vp-state {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 640;
+}
+#viewport-test .vp-tile[data-visible="false"] .vp-state {
+  color: var(--label);
+}
+#viewport-test .vp-tile strong {
+  font-size: clamp(21px, 2.1vw, 30px);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+#viewport-test .vp-tile[data-visible="false"] strong {
+  color: var(--gold);
+}
+#viewport-test .vp-tile small {
+  font-size: 12px;
+}
+#viewport-test :is(.vp-graph, .vp-diff) p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--label);
+  text-wrap: pretty;
+}
+#viewport-test table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+}
+#timing #viewport-test caption {
+  position: static;
+  height: auto;
+  width: auto;
+  clip-path: none;
+  white-space: normal;
+  overflow: visible;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  text-align: start;
+  padding-bottom: 10px;
+}
+#viewport-test :is(th, td) {
+  white-space: normal;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+#viewport-test thead th {
+  color: var(--label);
+  font-size: 13px;
+}
+#viewport-test tbody td:last-child {
+  color: var(--accent);
+  font-weight: 680;
+}
+#viewport-test .vp-score {
+  color: var(--ink);
+  font-size: 14px;
+  margin-top: 14px;
+  background: var(--chip);
+  padding: 12px;
+  border-radius: 10px;
+}
+#viewport-test .vp-score strong {
+  color: var(--accent);
+  font-size: 22px;
+  white-space: nowrap;
+}
+#viewport-test .vp-score span {
+  flex: 1 1 160px;
+}
+#viewport-test .vp-foot {
+  margin: 14px 0;
+  color: var(--label);
+}
+#viewport-test .ck-links a {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 620;
+}
+@media (max-width: 1120px) {
+  #viewport-test .vp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  #viewport-test .vp-actions [role="group"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  #viewport-test :is(button, select) {
+    padding: 7px 6px;
+    font-size: 13px;
+  }
+  #viewport-test .vp-actions label {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  #viewport-test .vp-grid {
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+  }
+  #viewport-test .vp-tile {
+    padding: 9px;
+  }
+  #viewport-test .vp-tile b {
+    font-size: 13px;
+  }
+  #viewport-test :is(th, td) {
+    padding: 9px 3px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 410px) {
+  #timing #viewport-test {
+    padding: 12px;
+  }
+  #viewport-test .vp-tile {
+    padding: 9px 7px;
+  }
+  #viewport-test .vp-tile strong {
+    font-size: 18px;
+  }
+  #viewport-test :is(th, td, thead th) {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  #viewport-test .vp-actions button {
+    font-size: 12px;
+  }
+}

@@ -96,6 +96,11 @@ def verify_trial(run, slot):
     require(type(run) is dict and set(run) == RUN_KEYS, "Unexpected measurement fields")
     require(integer(run["slot"]) and run["slot"] == slot
             and run["policy"] == PLAN["order"][slot-1], "Trial order changed")
+    return verify_updates(run, slot, PLAN["durationMS"])
+
+
+def verify_updates(run, slot, duration_ms):
+    """Validate one contiguous clock block after its study-specific design checks."""
     require(all(integer(run[k]) and run[k] == 0 for k in ("stale", "wrong", "hidden"))
             and run["cleared"] is True and run["running"] is True, "Invalid execution")
     for k in ("cuts", "discards"):
@@ -128,7 +133,7 @@ def verify_trial(run, slot):
                 "Unexpected motion state")
         require(all(integer(r[k], -60_000_000) for k in fields[4:8]), "Invalid timestamp")
         a, b, c, d = row[4:8]
-        require(0 <= d < 1000*PLAN["durationMS"] and a <= c <= d and a-1000 <= b <= c+1000,
+        require(0 <= d < 1000*duration_ms and a <= c <= d and a-1000 <= b <= c+1000,
                 "Clock order or observation window changed")
         require(not parsed or a >= parsed[-1]["shownUS"], "Overlapping worker jobs")
         if channel in last:
@@ -241,7 +246,8 @@ def web_summary(result):
     return dict(overall=short(result["summary"]), gap=result["exploratoryPoseGap"],
                 cuts=result["cuts"], discards=result["discards"],
                 trials=[dict(slot=t["slot"], policy=t["policy"], **short(t["summary"]),
-                             perChannel=[c["updates"] for c in t["channels"]])
+                             perChannel=[dict(updates=c["updates"], offset=c["absoluteDifferenceUS"]["p50"])
+                                         for c in t["channels"]])
                         for t in result["trials"]])
 
 

@@ -4,6 +4,8 @@
 
 [측정 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ko) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&lang=ko) · [낙상 탐지 결과 별도 확인](pose-actions.ko.md#intervals)
 
+추가 실험에서 [AI가 읽은 프레임 시각](frame-clock.ko.md)을 4회 측정하고, 별도 6회에 걸쳐 [스크롤 위치를 바꿔 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test)했습니다. 두 실험은 이 문서의 기존 70회 집계와 분리했습니다.
+
 **화면에 최근 분석 결과가 보여도 시계열 모델은 이전 자세를 잃을 수 있습니다.** 화면에서는 3.5초까지 최근 결과로 취급합니다. 하지만 영상 속 시간 기준으로 550ms 넘게 자세 입력이 끊기면 해당 경로의 시계열을 초기화합니다. 4채널 WASM 단기 실험 두 번 모두 기본 순환 방식에서는 자세 화면이 갱신돼도 TCN 점수가 한 번도 뜨지 않았습니다. 간격을 자동 조정하자 유효한 자세 갱신 중 87.1%, 89.6%에서 점수가 보였습니다. 다른 채널을 관측하는 빈도는 낮아졌습니다. 기본값은 순환으로 유지했습니다.
 
 [![같은 4채널에서 처리 순서 세 가지의 75초 측정값과 첫 8초 타임라인을 비교한 화면](images/cadence/timing.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ko)

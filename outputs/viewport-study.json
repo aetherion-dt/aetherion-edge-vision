@@ -1,0 +1,876 @@
+{
+  "schema": 1,
+  "scope": "exploratory-viewport-crossover",
+  "revision": "ff84d761521cc3e319d243c2b451d07703dcaa3c",
+  "platform": "darwin",
+  "arch": "arm64",
+  "chrome": "159.0.8154.59",
+  "provider": "WASM",
+  "policy": "round",
+  "sessions": 6,
+  "blocks": 18,
+  "blockMS": 30000,
+  "measuredSources": 46,
+  "totals": {
+    "checks": 3172,
+    "cuts": 264,
+    "discards": 69,
+    "paired": 3172,
+    "updates": 3172,
+    "comparisons": 24,
+    "larger": 24
+  },
+  "channels": [
+    {
+      "channel": 1,
+      "clip": "roof",
+      "sessions": [
+        {
+          "slot": 1,
+          "visible": {
+            "updates": 46,
+            "paired": 46,
+            "unavailable": 0,
+            "outside25": 24,
+            "absoluteUS": 26000,
+            "domUS": 180100
+          },
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 10,
+            "absoluteUS": 12900,
+            "domUS": 181300
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 165000,
+            "domUS": 181000
+          },
+          "outsideMinusVisibleUS": 139000,
+          "outsideMinusAllUS": 152100
+        },
+        {
+          "slot": 2,
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 162500,
+            "domUS": 181400
+          },
+          "visible": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 16,
+            "absoluteUS": 15300,
+            "domUS": 181300
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 23400,
+            "domUS": 180900
+          },
+          "outsideMinusVisibleUS": 147200,
+          "outsideMinusAllUS": 139100
+        },
+        {
+          "slot": 3,
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 22,
+            "absoluteUS": 26000,
+            "domUS": 181600
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 166500,
+            "domUS": 181500
+          },
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 22,
+            "absoluteUS": 22500,
+            "domUS": 182500
+          },
+          "outsideMinusVisibleUS": 144000,
+          "outsideMinusAllUS": 140500
+        },
+        {
+          "slot": 4,
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 161400,
+            "domUS": 181000
+          },
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 18,
+            "absoluteUS": 20300,
+            "domUS": 181200
+          },
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 9,
+            "absoluteUS": 14900,
+            "domUS": 181000
+          },
+          "outsideMinusVisibleUS": 146500,
+          "outsideMinusAllUS": 141100
+        },
+        {
+          "slot": 5,
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 29,
+            "absoluteUS": 31900,
+            "domUS": 181100
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 162700,
+            "domUS": 181100
+          },
+          "all": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 7,
+            "absoluteUS": 14200,
+            "domUS": 181600
+          },
+          "outsideMinusVisibleUS": 130800,
+          "outsideMinusAllUS": 148500
+        },
+        {
+          "slot": 6,
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 13,
+            "absoluteUS": 16900,
+            "domUS": 182200
+          },
+          "visible": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 25,
+            "absoluteUS": 27100,
+            "domUS": 181400
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 44,
+            "absoluteUS": 164800,
+            "domUS": 181000
+          },
+          "outsideMinusVisibleUS": 137700,
+          "outsideMinusAllUS": 147900
+        }
+      ],
+      "conditions": {
+        "visible": {
+          "updates": 267,
+          "paired": 267,
+          "unavailable": 0,
+          "outside25": 125,
+          "medianOfMediansUS": 24250,
+          "medianOfDomMediansUS": 181200
+        },
+        "all": {
+          "updates": 261,
+          "paired": 261,
+          "unavailable": 0,
+          "outside25": 90,
+          "medianOfMediansUS": 18600,
+          "medianOfDomMediansUS": 181450
+        },
+        "outside": {
+          "updates": 270,
+          "paired": 270,
+          "unavailable": 0,
+          "outside25": 269,
+          "medianOfMediansUS": 163750,
+          "medianOfDomMediansUS": 181050
+        }
+      },
+      "comparisons": 6,
+      "larger": 6,
+      "smaller": 0,
+      "tied": 0,
+      "medianPairedDifferenceUS": 141500,
+      "medianOutsideMinusAllUS": 144500
+    },
+    {
+      "channel": 2,
+      "clip": "tipper",
+      "sessions": [
+        {
+          "slot": 1,
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 21,
+            "absoluteUS": 24700,
+            "domUS": 154400
+          },
+          "all": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 23,
+            "absoluteUS": 25000,
+            "domUS": 154500
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 162300,
+            "domUS": 154800
+          },
+          "outsideMinusVisibleUS": 137600,
+          "outsideMinusAllUS": 137300
+        },
+        {
+          "slot": 2,
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 168300,
+            "domUS": 155000
+          },
+          "visible": {
+            "updates": 42,
+            "paired": 42,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 19300,
+            "domUS": 154900
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 19,
+            "absoluteUS": 19100,
+            "domUS": 154700
+          },
+          "outsideMinusVisibleUS": 149000,
+          "outsideMinusAllUS": 149200
+        },
+        {
+          "slot": 3,
+          "all": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 26,
+            "absoluteUS": 28200,
+            "domUS": 155400
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 168600,
+            "domUS": 155300
+          },
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 21,
+            "absoluteUS": 22800,
+            "domUS": 155600
+          },
+          "outsideMinusVisibleUS": 145800,
+          "outsideMinusAllUS": 140400
+        },
+        {
+          "slot": 4,
+          "outside": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 43,
+            "absoluteUS": 161000,
+            "domUS": 154800
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 15,
+            "absoluteUS": 17800,
+            "domUS": 155000
+          },
+          "visible": {
+            "updates": 46,
+            "paired": 46,
+            "unavailable": 0,
+            "outside25": 22,
+            "absoluteUS": 22000,
+            "domUS": 154700
+          },
+          "outsideMinusVisibleUS": 139000,
+          "outsideMinusAllUS": 143200
+        },
+        {
+          "slot": 5,
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 26,
+            "absoluteUS": 26500,
+            "domUS": 155300
+          },
+          "outside": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 42,
+            "absoluteUS": 165900,
+            "domUS": 155300
+          },
+          "all": {
+            "updates": 41,
+            "paired": 41,
+            "unavailable": 0,
+            "outside25": 21,
+            "absoluteUS": 26400,
+            "domUS": 155300
+          },
+          "outsideMinusVisibleUS": 139400,
+          "outsideMinusAllUS": 139500
+        },
+        {
+          "slot": 6,
+          "all": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 16,
+            "absoluteUS": 15500,
+            "domUS": 155400
+          },
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 22,
+            "absoluteUS": 24800,
+            "domUS": 155000
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 165500,
+            "domUS": 155000
+          },
+          "outsideMinusVisibleUS": 140700,
+          "outsideMinusAllUS": 150000
+        }
+      ],
+      "conditions": {
+        "visible": {
+          "updates": 266,
+          "paired": 266,
+          "unavailable": 0,
+          "outside25": 132,
+          "medianOfMediansUS": 23750,
+          "medianOfDomMediansUS": 154950
+        },
+        "all": {
+          "updates": 264,
+          "paired": 264,
+          "unavailable": 0,
+          "outside25": 120,
+          "medianOfMediansUS": 22050,
+          "medianOfDomMediansUS": 155150
+        },
+        "outside": {
+          "updates": 266,
+          "paired": 266,
+          "unavailable": 0,
+          "outside25": 265,
+          "medianOfMediansUS": 165700,
+          "medianOfDomMediansUS": 155000
+        }
+      },
+      "comparisons": 6,
+      "larger": 6,
+      "smaller": 0,
+      "tied": 0,
+      "medianPairedDifferenceUS": 140050,
+      "medianOutsideMinusAllUS": 141800
+    },
+    {
+      "channel": 3,
+      "clip": "crane",
+      "sessions": [
+        {
+          "slot": 1,
+          "outside": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 42,
+            "absoluteUS": 157800,
+            "domUS": 150900
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 23,
+            "absoluteUS": 27200,
+            "domUS": 151700
+          },
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 16,
+            "absoluteUS": 17900,
+            "domUS": 151500
+          },
+          "outsideMinusVisibleUS": 139900,
+          "outsideMinusAllUS": 130600
+        },
+        {
+          "slot": 2,
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 12,
+            "absoluteUS": 13100,
+            "domUS": 151900
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 157800,
+            "domUS": 151800
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 22600,
+            "domUS": 151800
+          },
+          "outsideMinusVisibleUS": 144700,
+          "outsideMinusAllUS": 135200
+        },
+        {
+          "slot": 3,
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 29,
+            "absoluteUS": 30300,
+            "domUS": 152200
+          },
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 21,
+            "absoluteUS": 23700,
+            "domUS": 152300
+          },
+          "outside": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 45,
+            "absoluteUS": 164000,
+            "domUS": 152300
+          },
+          "outsideMinusVisibleUS": 140300,
+          "outsideMinusAllUS": 133700
+        },
+        {
+          "slot": 4,
+          "visible": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 25,
+            "absoluteUS": 26000,
+            "domUS": 151500
+          },
+          "all": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 17,
+            "absoluteUS": 19300,
+            "domUS": 151800
+          },
+          "outside": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 44,
+            "absoluteUS": 161400,
+            "domUS": 151500
+          },
+          "outsideMinusVisibleUS": 135400,
+          "outsideMinusAllUS": 142100
+        },
+        {
+          "slot": 5,
+          "outside": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 43,
+            "absoluteUS": 162300,
+            "domUS": 151400
+          },
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 25,
+            "absoluteUS": 30400,
+            "domUS": 152200
+          },
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 10,
+            "absoluteUS": 15400,
+            "domUS": 152500
+          },
+          "outsideMinusVisibleUS": 131900,
+          "outsideMinusAllUS": 146900
+        },
+        {
+          "slot": 6,
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 16,
+            "absoluteUS": 19500,
+            "domUS": 151800
+          },
+          "outside": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 43,
+            "absoluteUS": 163000,
+            "domUS": 152400
+          },
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 16,
+            "absoluteUS": 22000,
+            "domUS": 151600
+          },
+          "outsideMinusVisibleUS": 141000,
+          "outsideMinusAllUS": 143500
+        }
+      ],
+      "conditions": {
+        "visible": {
+          "updates": 261,
+          "paired": 261,
+          "unavailable": 0,
+          "outside25": 115,
+          "medianOfMediansUS": 22850,
+          "medianOfDomMediansUS": 151750
+        },
+        "all": {
+          "updates": 262,
+          "paired": 262,
+          "unavailable": 0,
+          "outside25": 115,
+          "medianOfMediansUS": 21050,
+          "medianOfDomMediansUS": 151800
+        },
+        "outside": {
+          "updates": 264,
+          "paired": 264,
+          "unavailable": 0,
+          "outside25": 262,
+          "medianOfMediansUS": 161850,
+          "medianOfDomMediansUS": 151650
+        }
+      },
+      "comparisons": 6,
+      "larger": 6,
+      "smaller": 0,
+      "tied": 0,
+      "medianPairedDifferenceUS": 140100,
+      "medianOutsideMinusAllUS": 138650
+    },
+    {
+      "channel": 4,
+      "clip": "forward",
+      "sessions": [
+        {
+          "slot": 1,
+          "outside": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 42,
+            "absoluteUS": 154900,
+            "domUS": 174700
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 22,
+            "absoluteUS": 24600,
+            "domUS": 174500
+          },
+          "visible": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 10,
+            "absoluteUS": 16000,
+            "domUS": 175400
+          },
+          "outsideMinusVisibleUS": 138900,
+          "outsideMinusAllUS": 130300
+        },
+        {
+          "slot": 2,
+          "visible": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 18,
+            "absoluteUS": 20400,
+            "domUS": 175200
+          },
+          "outside": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 43,
+            "absoluteUS": 160500,
+            "domUS": 175100
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 19900,
+            "domUS": 175000
+          },
+          "outsideMinusVisibleUS": 140100,
+          "outsideMinusAllUS": 140600
+        },
+        {
+          "slot": 3,
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 28,
+            "absoluteUS": 34100,
+            "domUS": 175200
+          },
+          "visible": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 19400,
+            "domUS": 175400
+          },
+          "outside": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 43,
+            "absoluteUS": 162800,
+            "domUS": 175700
+          },
+          "outsideMinusVisibleUS": 143400,
+          "outsideMinusAllUS": 128700
+        },
+        {
+          "slot": 4,
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 24000,
+            "domUS": 175000
+          },
+          "all": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 17,
+            "absoluteUS": 21000,
+            "domUS": 175000
+          },
+          "outside": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 43,
+            "absoluteUS": 160100,
+            "domUS": 175200
+          },
+          "outsideMinusVisibleUS": 136100,
+          "outsideMinusAllUS": 139100
+        },
+        {
+          "slot": 5,
+          "outside": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 44,
+            "absoluteUS": 164200,
+            "domUS": 175300
+          },
+          "visible": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 14,
+            "absoluteUS": 15500,
+            "domUS": 175600
+          },
+          "all": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 21,
+            "absoluteUS": 24300,
+            "domUS": 175200
+          },
+          "outsideMinusVisibleUS": 148700,
+          "outsideMinusAllUS": 139900
+        },
+        {
+          "slot": 6,
+          "all": {
+            "updates": 43,
+            "paired": 43,
+            "unavailable": 0,
+            "outside25": 15,
+            "absoluteUS": 16900,
+            "domUS": 175300
+          },
+          "outside": {
+            "updates": 44,
+            "paired": 44,
+            "unavailable": 0,
+            "outside25": 44,
+            "absoluteUS": 160900,
+            "domUS": 174800
+          },
+          "visible": {
+            "updates": 45,
+            "paired": 45,
+            "unavailable": 0,
+            "outside25": 20,
+            "absoluteUS": 21400,
+            "domUS": 175300
+          },
+          "outsideMinusVisibleUS": 139500,
+          "outsideMinusAllUS": 144000
+        }
+      ],
+      "conditions": {
+        "visible": {
+          "updates": 265,
+          "paired": 265,
+          "unavailable": 0,
+          "outside25": 102,
+          "medianOfMediansUS": 19900,
+          "medianOfDomMediansUS": 175350
+        },
+        "all": {
+          "updates": 264,
+          "paired": 264,
+          "unavailable": 0,
+          "outside25": 123,
+          "medianOfMediansUS": 22650,
+          "medianOfDomMediansUS": 175100
+        },
+        "outside": {
+          "updates": 262,
+          "paired": 262,
+          "unavailable": 0,
+          "outside25": 259,
+          "medianOfMediansUS": 160700,
+          "medianOfDomMediansUS": 175150
+        }
+      },
+      "comparisons": 6,
+      "larger": 6,
+      "smaller": 0,
+      "tied": 0,
+      "medianPairedDifferenceUS": 139800,
+      "medianOutsideMinusAllUS": 139500
+    }
+  ],
+  "analysisSHA256": "9e2cc08b452d9248712762a1fc709a655f793a504a7c38b74a3d64c1eee681bd",
+  "clockAnalysisSHA256": "ac0d4f8b8c615626d2a4c5e535fb146e48313da6f8abad4e0ceec21c5b1703ee",
+  "traceSHA256": "57c25270cda250d13aa1137af8b09b9f272587265c9fdd1a74e8164bf8e5764f"
+}

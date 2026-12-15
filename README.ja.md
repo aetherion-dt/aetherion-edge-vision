@@ -136,6 +136,16 @@ python3 -B research/verify_browser_timing.py
 
 **どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[公開クリップ40本の利用履歴](research/data-manifest.ja.md)には、元ファイル36本と関連する映像をまとめた30グループを記録しました。いずれも確認済みのため、初めて見る現場での評価からは除外します。
 
+## スクロールで画面の外に出た映像はどうなる？
+
+4本の公開動画で火災・車両・ヘルメット・姿勢の各モデルを動かし、**AIが読み取ったフレームの時刻とプレーヤーの再生位置**を照らし合わせました。下の画面を開いて、上段のみ、4つすべて、下段のみと表示を切り替えると、同じチャンネルの値を比べられます。
+
+[![上段だけを表示したときのフレーム時刻と再生位置のずれを4チャンネルで比較した計測画面](docs/images/frame-clock/viewport.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test)
+
+1台のMacでChromeとWASMを使い、**3,172回**の更新を記録しました。6回の計測で4チャンネルを比較したところ、**24組すべて**で画面外のほうが時刻のずれが大きくなりました。増加幅の中央値はチャンネル別に **139.8〜141.5ms** でした。検出精度や通知の遅れについては別途検証が必要です。
+
+[表示位置ごとの結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test) · [別の実験で4回計測した値](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#frame-time) · [このブラウザーで計測](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja) · [実験方法と検証手順](docs/frame-clock.ja.md)
+
 ## 新しいモデルは小さく写った人物をより多く検出できるか
 
 [ECCV 2026のRT-DETRv4-S](https://arxiv.org/abs/2510.25257)とYOLO26sを、同じCOCO val2017の画像で実行しました。300枚でしきい値を決め、画像IDもファイルのハッシュも重複しない別の300枚で評価しました。正解枠の面積が1,024平方ピクセル未満の人物を「小さく写った人物」としています。

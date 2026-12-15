@@ -136,6 +136,16 @@ python3 -B research/verify_browser_timing.py
 
 **이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [공개 영상 40편의 이력](research/data-manifest.ko.md)에는 원본 36개와 연관 그룹 30개가 기록돼 있습니다. 모두 이미 검토한 영상이므로 처음 접하는 현장에 대한 평가에서는 제외합니다.
 
+## 화면 밖으로 스크롤한 채널에서 어떤 차이가 날까요?
+
+공개 영상 4편으로 화재·차량·안전모·자세 모델을 실행했습니다. 같은 채널이 화면 안에 있을 때와 밖에 있을 때, **AI가 읽은 프레임의 시각과 플레이어 재생 위치**가 얼마나 다른지 비교했습니다. 아래 화면에서 위쪽 두 채널, 전체, 아래쪽 두 채널을 번갈아 선택해 보세요.
+
+[![위 두 채널만 보이는 관제 화면에서 네 채널의 프레임 시각과 재생 위치가 얼마나 다른지 비교한 실측 결과](docs/images/frame-clock/viewport.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test)
+
+한 대의 Mac에서 Chrome과 WASM으로 **3,172회** 갱신을 기록했습니다. 6회 × 4채널 **24쌍 모두** 화면 밖에서 두 시각의 절대 차이가 더 컸습니다. 채널별로 계산한 증가분의 중앙값은 **139.8~141.5ms**였습니다. 이 수치로 탐지 정확도나 경보 지연을 판단할 수는 없습니다.
+
+[스크롤 위치별 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test) · [별도 실험 4회의 채널별 그래프](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#frame-time) · [내 브라우저에서 측정](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko) · [실험 방법과 검증 명령](docs/frame-clock.ko.md)
+
 ## 새 모델은 작게 찍힌 사람을 더 잘 찾을까요?
 
 [ECCV 2026 RT-DETRv4-S](https://arxiv.org/abs/2510.25257)와 YOLO26s를 같은 COCO val2017 사진에서 실행했습니다. 300장으로 점수 기준을 정한 뒤 ID와 파일 해시가 겹치지 않는 다른 300장으로 평가했습니다. 정답 상자의 면적이 1,024px² 미만일 때 작게 찍힌 사람으로 분류했습니다.
