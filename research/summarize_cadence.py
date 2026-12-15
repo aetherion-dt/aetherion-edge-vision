@@ -30,6 +30,36 @@ def sha(file):
     return sha256(file.read_bytes()).hexdigest()
 
 
+def measured_sources(suite):
+    names = set("""
+        dispatch.html dispatch.js dispatch-worker.js navigation.js studio.css
+        cadence.js cadence-ui.js cadence.css telemetry.js gap.js gap-head.json expanded-head.json
+        scene-policy.js track.js visual-live.js onnx-common.js browser-models.json i18n.js
+        translations.js public-files.json media/scenes.json media/roads.json media/dispatch.json
+        media/industrial.json media/fire-distance.json offline.py quickstart.py research/ort-web.json
+        research/check-cadence.cjs research/cadence-plan.json
+    """.split())
+    if suite == "crossover":
+        names.add("research/crossover-plan.json")
+    return names | {f"media/{clip}.mp4" for clip in PLAN["models"]}
+
+
+def verify_sources(data, suite, measured):
+    # Never accept an incomplete inventory or a source path supplied by a trace.
+    expected = measured_sources(suite)
+    check(set(data["sources"]) == expected, "Unexpected measurement source list")
+    check(data["sources"]["research/cadence-plan.json"] == sha(ROOT/"research/cadence-plan.json"),
+          "Plan hash mismatch")
+    if suite == "crossover":
+        key = "research/crossover-plan.json"
+        check(data["sources"][key] == sha(ROOT/key), "Follow-up plan changed")
+    base = measured.resolve()
+    for key in sorted(expected):
+        path = base / key
+        check(path.resolve() == path and path.is_file() and sha(path) == data["sources"][key],
+              f"Measured file changed or missing: {key}")
+
+
 def fraction(a, b):
     return round(a / b, 6) if b else None
 
@@ -308,13 +338,7 @@ def summarize(root, suites=("regression", "matrix", "soak"), measured=ROOT):
         stamp = stamp or identity
         check(stamp == identity, "Cannot pool different builds")
         check(data["suite"] == suite and data["jobs"] == designed_jobs(suite), "Design or order mismatch")
-        plan_path = "research/cadence-plan.json"
-        check(data["sources"][plan_path] == sha(ROOT/plan_path), "Plan hash mismatch")
-        check(data["sources"]["research/check-cadence.cjs"] == sha(measured/"research/check-cadence.cjs"),
-              "Browser harness changed")
-        if suite == "crossover":
-            key = "research/crossover-plan.json"
-            check(data["sources"][key] == sha(ROOT/key), "Follow-up plan changed")
+        verify_sources(data, suite, measured)
         runs = []
         check(len(list(loc.glob("*.json.gz"))) == len(data["jobs"]), f"Incomplete {suite}")
         for job in data["jobs"]:

@@ -158,7 +158,7 @@ class TimingTests(unittest.TestCase):
         with TemporaryDirectory() as root:
             path = Path(root) / "regression"
             path.mkdir()
-            hub = ("research/cadence-plan.json", "research/check-cadence.cjs")
+            hub = c.measured_sources("regression")
             case = dict(revision="0" * 40, suite="regression", jobs=c.designed_jobs("regression"),
                         sources={file: c.sha(c.ROOT / file) for file in hub})
             manifest = path / "manifest.json"
@@ -170,7 +170,17 @@ class TimingTests(unittest.TestCase):
                     json.dump(dict(single_channel_fixture(), hardware=None, chrome="test"), stream)
             with self.assertRaisesRegex(ValueError, "configuration"):
                 c.summarize(path.parent, ["regression"])
-            case["sources"][hub[0]] = "changed"
+            for key in ("media/forward.mp4", "dispatch.js", "gap-head.json"):
+                with self.subTest(key=key):
+                    with self.assertRaisesRegex(ValueError, "Measured file changed"):
+                        c.verify_sources({"sources": {**case["sources"], key: "changed"}},
+                                         "regression", c.ROOT)
+            with self.assertRaisesRegex(ValueError, "source list"):
+                c.verify_sources({"sources": {**case["sources"], "../extra": "injected"}},
+                                 "regression", c.ROOT)
+            with self.assertRaisesRegex(ValueError, "source list"):
+                c.verify_sources(case, "crossover", c.ROOT)
+            case["sources"]["research/cadence-plan.json"] = "changed"
             manifest.write_text(json.dumps(case))
             with self.assertRaisesRegex(ValueError, "Plan hash"):
                 c.summarize(path.parent, ["regression"])
