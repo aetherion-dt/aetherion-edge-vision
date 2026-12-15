@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "basis": "9669a9f787fb3a2778067b4f67c430dbddbd21d7",
+  "purpose": "Register candidate field recordings before looking at predictions. This is a collection goal. Reaching it cannot establish accuracy, safety or permission to publish.",
+  "classes": ["industrial", "parking", "corridor"],
+  "collection": {
+    "originalFamiliesPerClass": 8,
+    "sitesPerClass": 3,
+    "reservedSitesPerClass": 1,
+    "shortEdgePixels": 1080,
+    "longEdgePixels": 1920,
+    "additionalQuietMS": 21600000
+  },
+  "exposure": "A custodian must verify rights, removal procedures, site and participant separation, derivatives, clock alignment and image scale. A data source previously seen by the model team is development only. Unknown provenance cannot enter this register.",
+  "separation": "Keep recordings, sites, acquisition sessions, overlapping participant pools and all near-duplicate families together. The register uses opaque study-local grouping codes, never a person identifier. Exact-file checks supplement manual investigation of common ancestry.",
+  "quiet": "Use separate unseen recordings for the uneventful denominator. Union half-open intervals on a shared session clock across cameras. Do not count gaps, repeats, time outside the recording or a second view of the same time. Report event-free hours only after review.",
+  "sampling": {
+    "seed": "field-intake-20261216-v1",
+    "numerator": 1,
+    "denominator": 5,
+    "strata": ["scene", "split", "purpose"],
+    "unit": "one registered interval, with all ambiguous cases added",
+    "rule": "Sort by the SHA-256 of the fixed seed and the interval key. Round the sample count up independently in every stratum. Two independent, prediction-blind reviews are required for selected intervals. Preserve disagreement before adjudication."
+  },
+  "limits": "This preflight checks local files and declared groupings. It cannot verify consent, a lack of prior exposure, annotation accuracy or independent human judgement. Freeze the final model, code, thresholds and protocol separately before any held-out run.",
+  "history": {
+    "media/provenance.json": "e8e44a10c6fec7f6418bc9dc5b38e46e29221c558ec2e78a6449b1dab32e8011",
+    "research/cauca5.json": "832049aee153af511cdc9a29ba0d1089cf42b13e5feff5d4216270fd52d88c1f",
+    "outputs/temporal-trial.json": "de6556671647df7dba5e4afd36f567f3037f6ca1002965fda46b2d5ca7aeb778",
+    "outputs/catalogue.json": "adc63c541deba8c8c6ebb7fc08cb3f1ce1fcafb4f47f3a8cfb85ba16bbf33af9",
+    "research/media_audit.py": "796325fe8478829f6dae618ade17c2c85580a957bfb5b572af264e1904c4e957"
+  }
+}
