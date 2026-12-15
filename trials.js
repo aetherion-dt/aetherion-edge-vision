@@ -85,8 +85,22 @@ ${actions
   })
   .join("")}</div></div></section>`;
   }
+  let unavailable = false;
   function draw() {
-    if (!scale || !pose) return;
+    if (!scale || !pose) {
+      panel.textContent = unavailable
+        ? t(
+            "Results unavailable",
+            "평가 결과를 불러올 수 없습니다",
+            "評価結果を読み込めません",
+          )
+        : t(
+            "Loading recorded results…",
+            "측정 결과를 불러오는 중…",
+            "計測結果を読み込んでいます…",
+          );
+      return;
+    }
     const names = ["YOLO26n", "YOLO26s", "YOLO26s + ROI"];
     const metrics = [
       t("Small-person recall", "작은 사람 재현율", "小さな人物の再現率"),
@@ -155,6 +169,8 @@ ${[metrics[1], metrics[2], metrics[3], t("Hold rate", "보류율", "保留率")]
       };
   }
   addEventListener("visionlanguage", draw);
+  panel.setAttribute("aria-busy", "true");
+  draw();
   try {
     [scale, pose, events] = await Promise.all(
       ["scale", "temporal", "frame"].map((k) =>
@@ -163,10 +179,10 @@ ${[metrics[1], metrics[2], metrics[3], t("Hold rate", "보류율", "保留率")]
     );
     draw();
   } catch {
-    panel.textContent = t(
-      "Results unavailable",
-      "평가 결과를 불러올 수 없습니다",
-      "評価結果を読み込めません",
-    );
+    unavailable = true;
+    scale = undefined;
+    draw();
+  } finally {
+    panel.setAttribute("aria-busy", "false");
   }
 })();

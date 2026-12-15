@@ -128,6 +128,45 @@ async function checkLinks(p, lang) {
           document.querySelector("#researchNow").getBoundingClientRect().top,
         ) < 55,
     );
+    // Keep a report pending until a direct link has landed on desktop.
+    // The anchor must not depend on the order in which the files arrive.
+    await p.setViewportSize({ width: 1440, height: 1000 });
+    let release;
+    const pending = new Promise((resolve) => {
+      release = resolve;
+    });
+    await p.route("**/outputs/scale-trial.json", async (route) => {
+      await pending;
+      await route.continue();
+    });
+    const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
+    const inPlace = () =>
+      document.querySelector("#researchNow").getBoundingClientRect().top;
+    try {
+      await p.goto(new URL("?lang=ko#researchNow", base).href);
+      await p.waitForSelector("#trials[aria-busy=true]");
+      await p.waitForSelector("#openLocal");
+      await p.waitForFunction(
+        () => !!window.visionText && document.documentElement.lang === "ko",
+      );
+      assert(Math.abs(await p.evaluate(inPlace)) < 55);
+    } finally {
+      release();
+    }
+    await p.waitForSelector("#studyPick");
+    assert(Math.abs(await p.evaluate(inPlace)) < 55);
+    await p.unroute("**/outputs/scale-trial.json");
+    await p.route("**/outputs/scale-trial.json", (route) =>
+      route.fulfill({ status: 503, body: "Unavailable" }),
+    );
+    await p.reload();
+    await p.waitForSelector('#trials[aria-busy="false"]');
+    assert.match(await p.innerText("#trials"), /평가 결과/);
+    await p.selectOption("#locale", "ja");
+    await p.waitForFunction(() =>
+      document.querySelector("#trials").textContent.includes("読み込めません"),
+    );
+    assert.equal(await p.locator("#studyLinks a").count(), 3);
     assert.deepEqual(errors, []);
     console.log(
       "Study metrics, graphic data, deep links, cohorts, six widths and three locales OK",
