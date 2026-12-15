@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video input lab · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Compare object sizes, detect changes in boxes across six videos, and explore how posture and past motion distinguish four actions on participant-separated clips."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="inputs.css" />
+    <link rel="stylesheet" href="inputs-actions.css" />
+    <link rel="stylesheet" href="inputs-alerts.css" />
+  </head>
+  <body>
+    <main id="inputsLab" translate="no">
+      <div id="inputsNav"></div>
+      <div id="inputsBody"></div>
+      <noscript>
+        <h1>Video input lab</h1>
+        <nav aria-label="Fall study">
+          <a hreflang="en" lang="en" href="fall-study.html">Fall study</a> ·
+          <a hreflang="ko" lang="ko" href="fall-study.ko.html"
+            >낙상 연구 요약</a
+          >
+          ·
+          <a hreflang="ja" lang="ja" href="fall-study.ja.html"
+            >転倒研究の概要</a
+          >
+        </nav>
+        <p>
+          On 100 CAUCAFall v5 clips, the mean recall across falls, sitting,
+          kneeling and picking up an object was 77% using current posture and
+          73% with recent motion. These figures count abstentions in the
+          denominator and describe whole clips.
+          <a href="outputs/action-study.json">Download the action study</a>.
+          <a href="outputs/alert-study.json"
+            >Compare timed fall alerts on 126 separate GMDCSA recordings</a
+          >.
+        </p>
+        <p>
+          For six public videos, we held the detector and its score threshold
+          fixed and changed how it received twelve frames. YOLO26s and
+          RT-DETRv4-S each ran on six input paths. No reference boxes were
+          available. Compare
+          <a href="outputs/video-agreement.json">box agreement</a> and
+          <a href="outputs/video-inputs.json">input measurements</a>.
+        </p>
+        <nav aria-label="Methods and data sources">
+          <a
+            lang="en"
+            hreflang="en"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/input-resolution.md"
+            >Methods and results</a
+          >
+          ·
+          <a
+            lang="ko"
+            hreflang="ko"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/input-resolution.ko.md"
+            >실험 방법과 결과</a
+          >
+          ·
+          <a
+            lang="ja"
+            hreflang="ja"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/input-resolution.ja.md"
+            >実験方法と結果</a
+          >
+        </nav>
+        <p>
+          Explore how much of a small object remains after resizing a video. The
+          geometric calculation uses aggregate SARD annotations on an assumed
+          1920×1080 grid. A height threshold is a way to describe a
+          distribution. It does not predict detector accuracy.
+        </p>
+        <a href="outputs/site-scale.json">Download the aggregated counts</a> ·
+        <a href="https://zenodo.org/records/23457780"
+          >SARD release and credits</a
+        >
+        ·
+        <a href="catalog.html?set=distance">See four separate public clips</a>
+      </noscript>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="inputs-labels.js"></script>
+    <script src="inputs-scale.js"></script>
+    <script src="inputs-video-labels.js"></script>
+    <script src="inputs-boxes.js"></script>
+    <script src="inputs-preview.js"></script>
+    <script src="inputs-video.js"></script>
+    <script src="inputs-actions-labels.js"></script>
+    <script src="inputs-actions.js"></script>
+    <script src="inputs-alerts-labels.js"></script>
+    <script src="inputs-alerts.js"></script>
+    <script src="inputs.js"></script>
+  </body>
+</html>

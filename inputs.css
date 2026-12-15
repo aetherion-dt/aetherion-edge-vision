@@ -1,0 +1,1576 @@
+/* Shared controls across the input and pose studies. */
+#inputsLab {
+  --paper: #101c2e;
+  --pale: #0c1523;
+  --labels: #c3d3e7;
+  --stroke: #344860;
+  --ghost: #829ab6;
+  --primary: #6be2c5;
+  --secondary: #91c9ff;
+  --caution: #ffbe73;
+  --wash: #133735;
+  --bar: #5088b6;
+  --dot: rgba(140, 170, 202, 0.24);
+  --code: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  max-width: 1300px;
+  margin: 22px auto 44px;
+  color: var(--ink);
+  line-break: strict;
+  font-variant-numeric: tabular-nums;
+}
+html.day #inputsLab {
+  --paper: #ffffff;
+  --pale: #f3f7fc;
+  --labels: #374e65;
+  --stroke: #c6d5e6;
+  --ghost: #506986;
+  --primary: #046b59;
+  --secondary: #155e98;
+  --caution: #a04a00;
+  --wash: #e1f6f0;
+  --bar: #7a9fc2;
+  --dot: rgba(35, 82, 121, 0.19);
+}
+#inputsLab * {
+  min-width: 0;
+}
+#inputsLab [hidden] {
+  display: none !important;
+}
+#inputsLab :is(h1, h2, h3, b, strong, code) {
+  color: var(--ink);
+}
+#inputsLab :is(p, span, small, button, dd, dt, b, a) {
+  overflow-wrap: anywhere;
+}
+#inputsLab :is(label, small, p, dt) {
+  color: var(--labels);
+}
+#inputsLab :is(p, dd, dt) {
+  line-height: 1.57;
+}
+#inputsLab :is(dl, dd, dt, p) {
+  margin: 0;
+}
+#inputsLab a {
+  color: var(--primary);
+  font-weight: 650;
+}
+#inputsLab a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#inputsLab :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
+}
+#inputsLab :is(button, select) {
+  font: inherit;
+  padding: 9px 14px;
+  font-size: 14px;
+  color: var(--ink) !important;
+  border: 1px solid var(--stroke) !important;
+  background: var(--pale) !important;
+  border-radius: 9px;
+  font-weight: 600;
+  min-height: 42px;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.4;
+}
+#inputsLab :is(select, button):hover {
+  border-color: var(--primary) !important;
+}
+#inputsLab input[type="checkbox"] {
+  accent-color: var(--primary);
+  height: 18px;
+  width: 18px;
+  margin: 0;
+  flex: none;
+}
+#inputsLab h1 {
+  font-size: clamp(29px, 3vw, 44px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin: 12px 0;
+  text-wrap: balance;
+}
+#inputsLab h2 {
+  font-size: clamp(19px, 1.5vw, 24px);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+#inputsLab h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+#inputsNav,
+.labRefs,
+.kick,
+.pillGroup,
+.blockHead,
+.distHead,
+.widthFoot,
+.underDiagram {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#inputsNav {
+  justify-content: space-between;
+  gap: 12px;
+}
+#inputsNav nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#inputsNav nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--labels);
+}
+#inputsNav nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#shareAddress {
+  width: 100%;
+  flex-basis: 100%;
+}
+.labHeading {
+  max-width: 965px;
+  margin: 25px 0 21px;
+}
+.kick {
+  line-height: 1.45;
+  font-size: 13px;
+  color: var(--labels);
+}
+#inputsLab .kick strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 6px;
+  padding: 4px 9px;
+  color: var(--primary);
+  background: var(--wash);
+}
+#inputsLab .kick strong:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.labHeading p {
+  font-size: 16px;
+  max-width: 80ch;
+}
+#inputsLab .paper {
+  background: var(--paper) !important;
+  border: 1px solid var(--line);
+  padding: clamp(17px, 1.75vw, 27px);
+  border-radius: 18px;
+  scroll-margin-top: 85px;
+}
+#inputsBody > .paper,
+.separateMedia {
+  margin: 16px 0;
+}
+#inputsLab .labControls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  padding: 17px 20px;
+  gap: 12px 20px;
+}
+#inputsLab .picker {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 6px;
+}
+#inputsLab .picker > span,
+.checkBox > span,
+.widthFoot b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--labels);
+}
+#inputsLab .checkBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 42px;
+}
+#inputsLab .picker select {
+  text-align: left;
+  padding-right: 15px;
+}
+#inputsLab .pillGroup {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--pale);
+  border: 1px solid var(--stroke);
+}
+#inputsLab .pillGroup button {
+  border-color: transparent !important;
+  background: transparent !important;
+  padding: 6px 14px;
+  min-height: 35px;
+  flex: 1 1 auto;
+}
+#inputsLab .pillGroup button[aria-pressed="true"] {
+  background: var(--primary) !important;
+  color: var(--paper) !important;
+}
+#inputsLab .pillGroup button:hover {
+  border-color: var(--primary) !important;
+}
+#inputsLab .scaleGrid {
+  background: transparent !important;
+  display: grid;
+  grid-template-columns: minmax(305px, 0.84fr) minmax(0, 1.6fr);
+  gap: 16px;
+}
+#inputsLab .rulerCard {
+  background: linear-gradient(
+    143deg,
+    var(--paper) 20%,
+    var(--pale) 100%
+  ) !important;
+}
+.scaleSummary,
+.imageSize,
+#belowCount {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#inputsLab .scaleSummary > span,
+#belowCount > span {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--labels);
+}
+#inputsLab .scaleSummary > strong,
+#belowCount > strong {
+  font-size: clamp(36px, 3.4vw, 55px);
+  font-weight: 680;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+#inputsLab .scaleSummary > strong {
+  color: var(--primary);
+}
+#inputsLab .scaleSummary > strong small {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: inherit;
+}
+#ruleSketch {
+  margin: 9px 0 3px;
+  text-align: center;
+  border-radius: 13px;
+  padding: 4px 3px;
+}
+#ruleSketch svg {
+  display: block;
+  width: 100%;
+  max-height: 206px;
+}
+#ruleSketch .gridInk {
+  stroke: var(--dot);
+}
+#ruleSketch .gridText {
+  fill: var(--ghost);
+  font: 12px var(--code);
+}
+#ruleSketch .observed {
+  fill: var(--primary);
+  opacity: 0.29;
+}
+#ruleSketch .medianRule {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.6;
+}
+#ruleSketch .medianText {
+  fill: var(--primary);
+  font: 650 16px var(--code);
+}
+#ruleSketch .limitRule {
+  stroke: var(--caution);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 4;
+}
+#ruleSketch .limitText {
+  fill: var(--caution);
+  font: 600 14px var(--code);
+}
+.underDiagram,
+.distHead,
+.widthFoot {
+  justify-content: space-between;
+}
+#inputsLab .statPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 13px;
+}
+.statPair dt,
+.widthFoot small,
+.underDiagram small,
+.imageSize small,
+.scaleSummary small {
+  font-size: 13px;
+}
+.statPair dd {
+  font-size: 18px;
+  font-weight: 650;
+}
+#inputsLab .widthCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#inputsLab #belowBase {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.imageSize {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.imageSize strong {
+  font-size: 18px;
+}
+.widthChart {
+  height: clamp(198px, 19vw, 258px);
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  margin-top: 10px;
+}
+.widthChart:before {
+  content: "";
+  position: absolute;
+  inset: 31px 0 33px;
+  z-index: -1;
+  background: linear-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 100% 25%;
+  border-bottom: 1px solid var(--stroke);
+}
+#inputsLab button.widthBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  background: transparent !important;
+  padding: 31px 0 0;
+  border: 0 !important;
+  font-size: 13px;
+  position: relative;
+}
+#inputsLab button.widthBar:hover {
+  background: var(--pale) !important;
+}
+.widthBar .fillTrack {
+  display: flex;
+  align-items: end;
+  width: 56%;
+  flex: 1;
+}
+.widthBar .fillBar {
+  display: block;
+  width: 100%;
+  position: relative;
+  background: var(--bar);
+  border-radius: 6px 6px 0 0;
+}
+#inputsLab .fillBar b {
+  display: block;
+  position: absolute;
+  text-align: center;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 6px);
+  white-space: nowrap;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 600;
+  color: var(--labels);
+}
+#inputsLab .widthBar strong {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  font-size: 14px;
+  height: 33px;
+}
+#inputsLab .widthBar[aria-pressed="true"] .fillBar {
+  background: var(--primary);
+}
+#inputsLab .widthBar[aria-pressed="true"] b {
+  color: var(--primary);
+  font-weight: 750;
+}
+#inputsLab .widthBar[aria-pressed="true"] strong {
+  color: var(--primary);
+  background: var(--wash);
+  border-radius: 6px;
+  box-shadow: inset 0 -2px var(--primary);
+}
+.widthFoot {
+  margin: 7px 0 15px;
+}
+#inputsLab .dimNote {
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--pale);
+}
+#inputsLab .sensitivity {
+  display: grid;
+  grid-template-columns: 1fr minmax(400px, 0.84fr);
+  gap: 18px;
+  align-items: center;
+}
+.endpointGroup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.endpointGroup > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--pale);
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.endpointGroup span {
+  font-size: 13px;
+  color: var(--labels);
+}
+#inputsLab .endpointGroup b {
+  font-size: 25px;
+  margin-top: auto;
+}
+#inputsLab .endpointGroup .activeEnd {
+  border-color: var(--primary);
+  background: var(--wash);
+}
+#inputsLab .endpointGroup .activeEnd b {
+  color: var(--primary);
+}
+#inputsLab .endpointGroup code {
+  font-size: 12px;
+  color: var(--labels);
+  font-family: var(--code);
+}
+.blockHead {
+  justify-content: space-between;
+  gap: 12px;
+}
+.blockHead > div {
+  flex: 1 1 400px;
+}
+.fileCounts {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#inputsLab .fileCounts > * {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr;
+  gap: 18px;
+  align-items: center;
+  text-align: right;
+  padding: 10px 12px;
+}
+#inputsLab .fileCounts > button {
+  font-weight: 500;
+  min-height: 45px;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-bottom-color: var(--line) !important;
+}
+#inputsLab .fileCounts > button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--primary) !important;
+  background: var(--wash) !important;
+}
+#inputsLab .fileCounts > button[aria-pressed="true"] {
+  box-shadow: inset 4px 0 var(--primary);
+}
+#inputsLab .fileCounts > button strong,
+.fileCounts .countHeader span:first-child {
+  text-align: left;
+}
+.countHeader {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--labels);
+}
+.rate {
+  display: grid;
+  grid-template-columns: 1fr 69px;
+  gap: 10px;
+  align-items: center;
+}
+.rate i,
+.rate i i {
+  display: block;
+  background: var(--line);
+  height: 9px;
+  border-radius: 6px;
+}
+.rate i i {
+  background: var(--bar);
+}
+[aria-pressed="true"] .rate i i {
+  background: var(--primary);
+}
+.dataSources,
+.separateMedia {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+.dataSources {
+  margin: 18px 0;
+}
+.dataSources > div {
+  border-radius: 12px;
+  background: var(--pale);
+  padding: 17px;
+}
+.dataSources h3 {
+  margin: 0 0 12px;
+}
+.dataSources dl > div {
+  display: flex;
+  gap: 9px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 7px 0;
+}
+.dataSources dd {
+  font-weight: 650;
+}
+.attribution {
+  margin-top: 20px;
+  font-size: 14px;
+}
+.labRefs {
+  margin-top: 14px;
+  gap: 15px;
+}
+.separateMedia > div {
+  align-self: center;
+}
+.separateMedia p {
+  margin-bottom: 10px !important;
+}
+#inputsLab .separateMedia > a {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  background: var(--paper);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.separateMedia img {
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+@media (max-width: 940px) {
+  #inputsLab .scaleGrid {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  #inputsLab .sensitivity {
+    grid-template-columns: 1fr;
+  }
+  #inputsLab .dataSources {
+    grid-template-columns: 1fr;
+  }
+  .widthChart .fillTrack {
+    width: 61%;
+  }
+}
+@media (max-width: 810px) {
+  #inputsLab .scaleGrid {
+    grid-template-columns: 1fr;
+  }
+  #inputsLab .widthCard {
+    grid-row: 1;
+  }
+  #inputsLab .labControls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+  .separateMedia {
+    grid-template-columns: 1fr 1fr;
+  }
+  .separateMedia > div {
+    grid-column: 1/-1;
+  }
+  #ruleSketch svg {
+    max-height: 172px;
+  }
+}
+@media (max-width: 560px) {
+  #inputsLab {
+    margin-top: 12px;
+  }
+  #inputsLab .paper,
+  #inputsLab .labControls {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  #inputsNav {
+    gap: 8px;
+  }
+  #inputsNav nav a,
+  #inputsLab #copySelection {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .labHeading {
+    margin: 18px 0;
+  }
+  #inputsLab h1 {
+    font-size: 28px;
+  }
+  .labHeading p {
+    font-size: 14px;
+  }
+  #inputsLab .picker:has(.pillGroup) {
+    grid-column: 1/-1;
+  }
+  #inputsLab .pillGroup button {
+    flex: 1;
+  }
+  #inputsLab .picker select,
+  #inputsLab button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #inputsLab .picker select {
+    width: 100%;
+    padding-right: 3px;
+  }
+  .imageSize {
+    flex-direction: row;
+    gap: 8px;
+    text-align: left;
+    align-items: center;
+  }
+  .imageSize strong {
+    font-size: 15px;
+  }
+  .widthFoot {
+    gap: 5px;
+    margin: 7px 0 12px;
+  }
+  #inputsLab .widthBar strong {
+    font-size: 12px;
+  }
+  #inputsLab .fillBar b {
+    font-size: 10px;
+  }
+  .widthChart {
+    height: 182px;
+  }
+  .widthBar .fillTrack {
+    width: 62%;
+  }
+  #inputsLab .fileCounts > * {
+    padding: 8px 6px;
+    gap: 8px;
+    grid-template-columns: 0.68fr 1fr 0.9fr 1fr;
+    font-size: 12px;
+  }
+  .rate {
+    display: block;
+  }
+  .rate > i {
+    display: none;
+  }
+  .separateMedia {
+    grid-template-columns: 1fr;
+  }
+  .endpointGroup {
+    gap: 7px;
+  }
+  .endpointGroup > div {
+    padding: 9px;
+  }
+  #inputsLab .endpointGroup b {
+    font-size: 22px;
+  }
+  #inputsLab .endpointGroup code {
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+  #inputsLab .fileCounts .countHeader {
+    line-height: 1.4;
+    font-size: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .widthChart {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    height: auto;
+  }
+  .widthChart:before {
+    display: none;
+  }
+  #inputsLab button.widthBar {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 9px;
+    padding: 3px;
+    min-height: 36px;
+    align-items: center;
+  }
+  #inputsLab .widthBar strong {
+    grid-column: 1;
+    grid-row: 1;
+    height: 30px;
+  }
+  .widthBar .fillTrack {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .widthBar .fillBar {
+    width: 100%;
+    height: 100% !important;
+    border-radius: 6px;
+    background: linear-gradient(
+      90deg,
+      var(--bar) var(--portion),
+      var(--pale) var(--portion)
+    );
+  }
+  #inputsLab .widthBar[aria-pressed="true"] .fillBar {
+    background: linear-gradient(
+      90deg,
+      var(--primary) var(--portion),
+      var(--pale) var(--portion)
+    );
+  }
+  #inputsLab .fillBar b {
+    transform: none;
+    left: auto;
+    right: -1px;
+    bottom: 0;
+    width: 64px;
+    height: 100%;
+    font-size: 13px;
+    background: var(--paper);
+    display: flex;
+    justify-content: end;
+    align-items: center;
+  }
+  .widthBar .fillTrack {
+    margin-right: 68px;
+    width: calc(100% - 68px);
+  }
+  #inputsLab .fillBar b {
+    right: -68px;
+  }
+  #inputsLab .fileCounts > * {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+}
+/* Paired input viewer */
+#inputsLab #film {
+  scroll-margin-top: 85px;
+}
+#inputsLab .backFilm {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 14px;
+}
+#inputsLab .videoIntro {
+  max-width: none;
+  display: grid;
+  gap: 5px 26px;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  margin: 20px 0 16px;
+}
+#inputsLab .videoIntro .kick {
+  grid-column: 1;
+}
+#inputsLab .videoIntro h1 {
+  grid-row: 2;
+  grid-column: 1;
+  margin: 3px 0 5px;
+  font-size: clamp(26px, 2.36vw, 39px);
+}
+#inputsLab .videoIntro p {
+  grid-row: 1/3;
+  grid-column: 2;
+  align-self: end;
+  font-size: 15px;
+}
+#inputsLab .videoIntro .labRefs {
+  grid-column: 1/-1;
+  grid-row: 3;
+  margin-top: 0;
+  font-size: 14px;
+}
+
+#inputsLab .film {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+}
+#inputsLab .film button {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 5px 5px 10px;
+  border: 1px solid var(--line) !important;
+  border-radius: 13px;
+  text-align: left;
+  background: var(--paper) !important;
+}
+#inputsLab .film img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 6px;
+}
+#inputsLab .film button span,
+#inputsLab .film button small {
+  padding-left: 7px;
+}
+#inputsLab .film button small {
+  font-size: 12px;
+  font-weight: 500;
+}
+#inputsLab .film button[aria-pressed="true"] {
+  background: var(--wash) !important;
+  box-shadow: inset 0 0 0 2px var(--primary);
+  border-color: var(--primary) !important;
+}
+#inputsLab .film button[aria-pressed="true"] span {
+  color: var(--primary);
+}
+#inputsLab .film button:hover,
+#inputsLab .recRow button:hover {
+  border-color: var(--primary) !important;
+}
+#inputsLab .videoControls {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.62fr 0.98fr;
+  column-gap: 16px;
+}
+#inputsLab .videoControls :is(select, .pillGroup) {
+  width: 100%;
+}
+#inputsLab .videoControls .pillGroup {
+  flex-wrap: nowrap;
+}
+#inputsLab .videoControls .pillGroup button {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+#inputsLab .boxStage {
+  padding: 18px;
+}
+#inputsLab .boxStage h2 {
+  font-size: clamp(17px, 1.48vw, 22px);
+  margin: 0;
+}
+#inputsLab #chosenTitle:focus {
+  outline: 0;
+}
+#inputsLab .captureTag {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+#inputsLab .onDevice,
+#inputsLab :is(.alertTone, .countChanged) {
+  color: var(--caution);
+}
+.figureBox {
+  margin: 14px 0 8px;
+}
+#inputsLab .titles,
+.canvases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#inputsLab .boxCaption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-radius: 11px 11px 0 0;
+  background: #071322;
+  padding: 10px 13px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #eef5fe;
+}
+#inputsLab .boxCaption i,
+#inputsLab .boxCaption b {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #071322;
+  background: #65ffdd;
+  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  font: 750 15px var(--code);
+  flex: none;
+}
+#inputsLab .boxCaption b {
+  background: transparent;
+  color: #65ffdd;
+  margin-left: auto;
+  font-size: 20px;
+}
+#inputsLab .boxCaption.b i {
+  background: #ffcc78;
+}
+#inputsLab .boxCaption.b b {
+  color: #ffcc78;
+}
+.canvases {
+  position: relative;
+  isolation: isolate;
+}
+#inputsLab .canvases canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 11px 11px;
+  aspect-ratio: 16/9;
+}
+#inputsLab .wipe {
+  max-width: 988px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#inputsLab .wipe .canvases {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 0;
+}
+#inputsLab .wipe :is(canvas, .wipeControl) {
+  grid-column: 1;
+  grid-row: 1;
+}
+#inputsLab .wipe .titles {
+  gap: 0;
+}
+#inputsLab .wipe .boxCaption.a {
+  border-top-right-radius: 0;
+}
+#inputsLab .wipe .boxCaption.b {
+  border-top-left-radius: 0;
+}
+#inputsLab .wipe #viewA {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+#inputsLab .wipeControl {
+  z-index: 2;
+  position: relative;
+  display: block;
+  cursor: ew-resize;
+}
+#inputsLab #inputDivider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#inputsLab .wipeControl:has(:focus-visible) {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
+}
+#inputsLab .wipeControl i {
+  position: absolute;
+  left: var(--split);
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 4px black;
+  pointer-events: none;
+}
+#inputsLab .wipeControl i:before {
+  content: "↔";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  color: #06121f;
+  border-radius: 50%;
+  height: 39px;
+  width: 39px;
+  font: 700 23px/37px system-ui;
+  text-align: center;
+  box-shadow: 0 2px 6px #060f2877;
+}
+#inputsLab #stillStatus {
+  padding: 28px 18px;
+  border-radius: 0 0 12px 12px;
+  background: var(--pale);
+  font-size: 15px;
+}
+.pairHeadline,
+.inspectButtons,
+.runBar,
+.recCounts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pairHeadline {
+  font-size: 14px;
+  gap: 8px 20px;
+  padding-top: 6px;
+  margin-bottom: 6px;
+  color: var(--labels);
+}
+#inputsLab .pairHeadline strong {
+  font-weight: 650;
+  font-size: 16px;
+}
+#inputsLab .pairHeadline b {
+  font-size: 17px;
+  margin-left: 5px;
+}
+#inputsLab .matched {
+  color: var(--primary);
+}
+#inputsLab .shifted {
+  color: var(--secondary);
+}
+#inputsLab .empty {
+  color: var(--labels);
+}
+#inputsLab :is(.smallHint, .focusText, .inputDigests, .alertTone, .runNotes) {
+  font-size: 14px;
+  line-height: 1.55;
+}
+#inputsLab :is(.smallHint, .focusText, .runNotes) {
+  color: var(--labels);
+}
+#inputsLab p.smallHint {
+  margin-top: 9px;
+}
+.inspectButtons {
+  gap: 6px;
+  margin: 16px 0 9px;
+}
+#inputsLab .inspectButtons button {
+  padding: 6px 12px;
+  font-size: 13px;
+  min-height: 38px;
+  min-width: 42px;
+}
+#inputsLab .inspectButtons button[data-focus^="A"],
+#inputsLab .inspectButtons button[data-focus^="B"] {
+  border-style: dashed !important;
+}
+#inputsLab .inspectButtons button[aria-pressed="true"] {
+  background: var(--wash) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+#inputsLab .runBar {
+  margin-top: 12px;
+  gap: 12px;
+}
+#inputsLab .runNotes {
+  font-size: 13px;
+}
+.runNotes {
+  flex: 1 1 500px;
+}
+#inputsLab #runFrame {
+  background: var(--primary) !important;
+  color: var(--paper) !important;
+  padding: 11px 16px;
+}
+#inputsLab #runFrame:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.pipelineInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.inputMetrics,
+.probeDetails {
+  border-radius: 14px;
+  padding: 15px 20px;
+  background: var(--pale);
+}
+#inputsLab .inputMetrics .checkBox {
+  min-height: 34px;
+}
+#inputsLab .inputMetrics dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 8px;
+  margin-top: 8px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+#inputsLab .inputMetrics dd {
+  font-weight: 650;
+}
+#inputsLab .inputDigests {
+  margin-top: 13px;
+}
+#inputsLab .inputDigests summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+#inputsLab .inputDigests span {
+  display: block;
+  margin-top: 7px;
+  color: var(--labels);
+}
+#inputsLab .inputDigests code {
+  overflow-wrap: anywhere;
+  font: 12px var(--code);
+}
+#inputsLab .recHead {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--secondary);
+  margin: 22px 0 14px;
+}
+#inputsLab .recSummary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.recSummary > div {
+  background: var(--pale);
+  border-radius: 10px;
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#inputsLab .recSummary dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+#inputsLab .recSummary dd {
+  font-size: 27px;
+  font-weight: 700;
+  margin-top: auto;
+  line-height: 1.15;
+}
+#inputsLab .recSummary dd small {
+  font-size: 14px;
+  font-weight: 500;
+}
+#inputsLab .recRow {
+  display: grid;
+  grid-template-columns: 0.54fr 1fr 1fr;
+  align-items: center;
+  gap: 11px;
+  margin: 7px 0;
+}
+#inputsLab .recRow > div {
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#inputsLab .recRow button {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  text-align: left;
+  min-height: 55px;
+  padding: 8px 14px;
+  border-color: var(--line) !important;
+  background: var(--paper) !important;
+}
+#inputsLab .recRow button[aria-pressed="true"] {
+  border-color: var(--primary) !important;
+  background: var(--wash) !important;
+}
+#inputsLab .recRow :is(.recTime, .recCounts) {
+  white-space: nowrap;
+  flex: none;
+}
+#inputsLab .recRow .recTime {
+  color: var(--labels);
+}
+#inputsLab .recRow .recCounts {
+  font-family: var(--code);
+}
+#inputsLab .recStatus {
+  margin-left: auto;
+  font-size: 13px;
+  text-align: right;
+}
+#inputsLab .probeDetails {
+  text-align: center;
+}
+#inputsLab .alignment {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 9px;
+}
+#inputsLab .alignment > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  padding: 12px 5px;
+  color: var(--labels);
+  font-size: 13px;
+}
+#inputsLab .alignment .targetInstant {
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: var(--wash);
+  border-radius: 9px;
+}
+#inputsLab .alignment b {
+  font: 700 14px var(--code);
+}
+@media (max-width: 1050px) {
+  #inputsLab .videoControls {
+    grid-template-columns: 1fr 1fr;
+  }
+  #inputsLab .recRow button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 12px;
+  }
+  #inputsLab .recStatus {
+    grid-column: 1/-1;
+    margin-left: 0;
+    text-align: left;
+  }
+  #inputsLab .pipelineInfo {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+}
+@media (max-width: 810px) {
+  #inputsLab .film {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #inputsLab .film button {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #inputsLab .film button small {
+    display: none;
+  }
+  #inputsLab .recSummary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #inputsLab .recRow {
+    grid-template-columns: 0.65fr 1fr 1fr;
+  }
+  #inputsLab .recRow button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #inputsLab .side {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #inputsLab .side :is(.titles, .canvases) {
+    display: contents;
+  }
+  #inputsLab .side .canvases[hidden] {
+    display: none;
+  }
+  #inputsLab .side .boxCaption.a {
+    grid-row: 1;
+  }
+  #inputsLab .side #viewA {
+    grid-row: 2;
+  }
+  #inputsLab .side .boxCaption.b {
+    grid-row: 3;
+    margin-top: 10px;
+  }
+  #inputsLab .side #viewB {
+    grid-row: 4;
+  }
+  #inputsLab .side:has(.canvases[hidden]) .titles {
+    display: grid;
+    gap: 4px;
+  }
+  #inputsLab .side:has(.canvases[hidden]) .boxCaption.b {
+    grid-row: 1;
+    margin-top: 0;
+  }
+  #inputsLab .runBar button {
+    width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  #inputsLab .film button {
+    padding: 4px 4px 7px;
+    font-size: 12px;
+  }
+  #inputsLab .film img {
+    margin-bottom: 5px;
+  }
+  #inputsLab .film button span {
+    padding-left: 2px;
+  }
+  #inputsLab .videoControls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  #inputsLab .boxStage {
+    padding: 11px;
+  }
+  #inputsLab .boxCaption {
+    padding: 8px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  #inputsLab .boxCaption b {
+    font-size: 16px;
+  }
+  .pairHeadline {
+    gap: 6px 11px;
+    font-size: 13px;
+  }
+  #inputsLab .pairHeadline strong {
+    width: 100%;
+  }
+  #inputsLab .pairHeadline b {
+    font-size: 15px;
+    margin-left: 1px;
+  }
+  #inputsLab :is(.smallHint, .focusText, .runNotes, .alertTone) {
+    font-size: 13px;
+  }
+  #inputsLab .recSummary {
+    gap: 8px;
+  }
+  #inputsLab .recSummary > div {
+    padding: 10px 12px;
+  }
+  #inputsLab .recSummary dt {
+    font-size: 13px;
+  }
+  #inputsLab .recSummary dd {
+    font-size: 22px;
+  }
+  #inputsLab .recRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #inputsLab .recRow > div {
+    grid-column: 1/-1;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    margin-top: 11px;
+  }
+  #inputsLab .recRow button {
+    font-size: 13px;
+  }
+  #inputsLab .inputMetrics dl > div {
+    font-size: 14px;
+  }
+  #inputsLab .probeDetails {
+    padding: 12px 3px;
+  }
+  #inputsLab .alignment > div {
+    font-size: 11px;
+    padding: 10px 0;
+  }
+  #inputsLab .alignment b {
+    font:
+      650 clamp(9px, 2.45vw, 13px) system-ui,
+      sans-serif;
+  }
+  #inputsLab .wipeControl i:before {
+    width: 25px;
+    height: 25px;
+    font-size: 17px;
+    line-height: 23px;
+  }
+}
+@media (max-width: 1050px) {
+  #inputsLab .videoIntro {
+    display: block;
+  }
+  #inputsLab .videoIntro h1 {
+    margin: 10px 0;
+  }
+  #inputsLab .videoIntro .labRefs {
+    margin-top: 10px;
+  }
+  #inputsLab .runNotes {
+    flex-basis: 350px;
+  }
+}
+@media (min-width: 1051px) {
+  #inputsLab .film button {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-bottom: 7px;
+  }
+  #inputsLab .film button small {
+    padding: 0 5px;
+    align-self: center;
+  }
+  #inputsLab .film img {
+    grid-column: 1/-1;
+    max-height: 94px;
+  }
+  #inputsLab .videoControls {
+    padding: 12px 18px;
+  }
+}
+@media (max-width: 810px) {
+  #inputsLab .runNotes {
+    flex-basis: 100%;
+  }
+  #inputsLab .runBar {
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  #inputsLab .videoIntro p,
+  #inputsLab .videoIntro .labRefs {
+    font-size: 13px;
+  }
+  #inputsLab .videoIntro .labRefs {
+    gap: 9px 14px;
+  }
+  #inputsLab .videoControls {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  #inputsLab .videoControls .picker:has(select) {
+    grid-column: 1/-1;
+  }
+  #inputsLab .videoControls .picker:has(.pillGroup) {
+    grid-column: auto;
+  }
+  #inputsLab .videoControls .pillGroup button {
+    padding: 4px;
+    font-size: 12px;
+  }
+  #inputsLab .videoControls .pillGroup {
+    height: 100%;
+    align-items: stretch;
+  }
+}
+@media (max-width: 370px) {
+  #inputsLab .videoControls .picker:has(.pillGroup) {
+    grid-column: 1/-1;
+  }
+}
+#inputsLab .rateGroups {
+  margin: 18px 0 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+#inputsLab .rateGroups > div {
+  border-radius: 12px;
+  background: var(--pale);
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#inputsLab .rateGroups dt {
+  font-weight: 600;
+  font-size: 14px;
+}
+#inputsLab .rateGroups dd {
+  font-size: 20px;
+  font-weight: 670;
+  margin-top: auto;
+}
+@media (max-width: 680px) {
+  #inputsLab .rateGroups {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #inputsLab .rateGroups > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 9px 11px;
+    align-items: center;
+    gap: 6px;
+  }
+  #inputsLab .rateGroups dd {
+    font-size: 15px;
+  }
+  #inputsLab .rateGroups dt {
+    font-size: 13px;
+  }
+}
