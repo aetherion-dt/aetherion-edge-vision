@@ -6,7 +6,7 @@
 
 [**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
 
-**New research**　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en)
+[**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en)
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 

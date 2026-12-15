@@ -14,7 +14,7 @@
     : "";
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   root.hidden = true;
-  root.innerHTML = `<div class="intro hero"><div><strong>EDGE VISION　 /　 <span id="modeBadge"></span></strong><h1 id="headline"></h1></div><div class="heroActions"><a id="tour" href="evidence.html?frame=112"></a><a id="launchAI"></a></div></div>
+  root.innerHTML = `<div class="intro hero"><div><div class="brandLine"><strong>EDGE VISION　 /　 <span id="modeBadge"></span></strong><a id="researchJump" href="#researchNow"></a></div><h1 id="headline"></h1></div><div class="heroActions"><a id="tour" href="evidence.html?frame=112"></a><a id="launchAI"></a></div></div>
 <div class="pair"><section><div id="view"><video id="film" muted playsinline preload="auto"></video><canvas id="marks" width="960" height="540"></canvas><b>A　YOLO11n</b><b>B　YOLO26n</b><input id="split" type="range" value="50"></div>
 <div id="lostClip" role="alert" hidden><span></span> <button id="reloadClip"></button></div><div id="difference" hidden><div class="gapHead"><span id="gapText"></span><button id="gapNext" type="button"></button></div><div id="gapMap" aria-hidden="true"></div></div>
 <div id="transport"><button id="play"></button><input type="range" id="seek" min="0" value="5"><output id="clock"></output></div><div id="own"><b id="localTitle"></b><select id="target"><option value="person"></option><option value="vehicle"></option></select><button id="openLocal"></button><button id="openCam"></button><input type="file" accept="video/*" id="localFile" hidden><small id="privacy"></small><span id="issue" role="alert"></span></div></section>
@@ -625,7 +625,114 @@
       )
       .join("");
   }
+  // Small excerpts of the published measurements. check-trials.cjs compares
+  // every mark with the reports, so the home page needs no extra data fetch.
+  function highlights() {
+    if (!$("studyLinks")) return;
+    const lang = t("en", "ko", "ja");
+    const visibility = [
+      431, 632, 893, 883, 894, 789, 822, 871, 882, 631, 413, 704, 884, 894, 800,
+      500, 870, 859, 893, 897, 896, 882, 847, 813, 808, 773, 793, 876, 895, 892,
+    ];
+    const lowest = visibility.indexOf(Math.min(...visibility));
+    const graph = visibility.map((n, i) => [4 + i * 10, 50 - n * 0.046]);
+    const line = graph.map(([x, y]) => x + "," + y.toFixed(2)).join(" ");
+    const [cx, cy] = graph[lowest];
+    const study = "fall-study" + t("", ".ko", ".ja") + ".html";
+    const jump = $("researchJump");
+    if (jump) jump.textContent = t("3 studies ↓", "실험 3건 ↓", "実験3件 ↓");
+    $("researchTitle").textContent = t(
+      "Three experiments to explore",
+      "세 가지 실험 살펴보기",
+      "3つの実験を試す",
+    );
+    $("researchMode").textContent = t(
+      "Recorded results",
+      "사전 측정 결과",
+      "計測済みの結果",
+    );
+    const items = [
+      [
+        "boxes",
+        "inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=" +
+          lang,
+        t(
+          "Do both versions give the same count?",
+          "원본과 공개본의 검출 수가 같을까요?",
+          "元動画と公開版で検出数は同じ？",
+        ),
+        t("YOLO26s · 0.35", "YOLO26s · 기준 0.35", "YOLO26s・しきい値0.35"),
+        "9 / 12",
+        t(
+          "Frames with a different count on the original and public video",
+          "원본과 공개본의 상자 수가 달라진 프레임",
+          "元動画と公開版で枠の数が変わったフレーム",
+        ),
+        `<div class="sampleCells" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < 9 ? "lit" : ""}"></i>`).join("")}</div>`,
+        t("Compare the boxes", "상자 비교하기", "検出枠を比較"),
+      ],
+      [
+        "timing",
+        "timing.html?provider=WASM&repeat=1&metric=coverage&minute=" +
+          (lowest + 1) +
+          "&lang=" +
+          lang +
+          "#long",
+        t(
+          "When does the motion score drop out?",
+          "자세 점수가 언제 끊길까요?",
+          "姿勢スコアが途切れるのはいつ？",
+        ),
+        t(
+          "Four feeds · WASM · Run 1",
+          "4채널 · WASM · 1회차",
+          "4映像・WASM・1回目",
+        ),
+        (visibility[lowest] / 10).toFixed(1) + "%",
+        t(
+          "Lowest one-minute score visibility in a 30-minute run",
+          "30분을 1분씩 나눴을 때 가장 낮았던 점수 표시율",
+          "30分間で最も低かった1分ごとのスコア表示率",
+        ),
+        `<svg class="sampleTrend" viewBox="0 0 298 54" aria-hidden="true" data-values="${visibility.join(",")}"><path d="M4 50 L ${line} L294 50 Z" fill="currentColor" opacity=".12"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy.toFixed(2)}" r="4.4"/></svg>`,
+        t("See the minute chart", "분별 추이 보기", "1分ごとの推移を見る"),
+      ],
+      [
+        "alerts",
+        study,
+        t(
+          "Which falls did the alerts cover?",
+          "낙상 구간과 알림이 얼마나 겹칠까요?",
+          "転倒とアラートの時間帯は重なった？",
+        ),
+        t(
+          "Motion trend · Time IoU ≥ 0.3",
+          "시계열 변화 · 시간 IoU ≥ 0.3",
+          "動きの傾向・時間IoU 0.3以上",
+        ),
+        "34 / 61",
+        t(
+          "Staged falls with a matching alert",
+          "알림과 시간대가 일치한 재연 낙상",
+          "アラートと時間帯が一致した転倒の再現例",
+        ),
+        `<div class="sampleDots" aria-hidden="true">${Array.from({ length: 61 }, (_, i) => `<i class="${i < 34 ? "lit" : ""}"></i>`).join("")}</div>`,
+        t(
+          "Read the two-page study",
+          "두 쪽 연구 요약 읽기",
+          "2ページの概要を読む",
+        ),
+      ],
+    ];
+    $("studyLinks").innerHTML = items
+      .map(
+        ([id, url, title, label, value, meaning, chart, cta]) =>
+          `<a data-study="${id}" href="${url}"><small>${label}</small><b>${title}</b><div class="sampleKey"><strong>${value}</strong>${chart}</div><span>${meaning}</span><span class="sampleGo">${cta}<i aria-hidden="true">→</i></span></a>`,
+      )
+      .join("");
+  }
   function localMeta() {
+    highlights();
     const brief = $("brief");
     brief.href = "findings" + t("", ".ko", ".ja") + ".html";
     brief.textContent = t("Research note", "연구 요약", "実験の概要");
@@ -833,5 +940,13 @@
     root.replaceChildren(help);
   } finally {
     root.hidden = false;
+    const jump = location.hash.slice(1);
+    if (jump === "researchNow" || jump === "trials") {
+      const restore = () => {
+        if (location.hash === "#" + jump) $(jump)?.scrollIntoView();
+      };
+      if (window.visionText || document.readyState === "complete") restore();
+      else addEventListener("visionlanguage", restore, { once: true });
+    }
   }
 })();

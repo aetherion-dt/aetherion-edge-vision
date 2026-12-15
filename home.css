@@ -681,3 +681,220 @@ footer,
   border-color: #006d63 !important;
   background: #006d63 !important;
 }
+
+#studio .brandLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+#studio #researchJump {
+  font-size: 13px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#studio #researchJump::before {
+  content: "";
+  height: 14px;
+  width: 1px;
+  background: var(--line);
+}
+#researchNow {
+  scroll-margin-top: 18px;
+  max-width: 1450px;
+  margin: 28px auto 36px;
+  container-type: inline-size;
+  --sample-fill: #344c63;
+}
+.day #researchNow {
+  --sample-fill: #d2dfe9;
+}
+#researchNow h2 {
+  margin: 0;
+  font-size: clamp(19px, 1.6vw, 25px);
+  letter-spacing: -0.035em;
+}
+#researchNow small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+#studyLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#studyLinks a {
+  min-width: 0;
+  padding: clamp(15px, 1.6cqi, 24px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.48;
+  word-break: normal;
+}
+:lang(ko) #studyLinks a {
+  word-break: keep-all;
+}
+#studyLinks a:hover {
+  border-color: var(--green);
+}
+#studyLinks a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+#studyLinks b {
+  display: block;
+  font-size: clamp(17px, 1.65cqi, 21px);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 7px 0 auto;
+}
+#studyLinks .sampleKey {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4cqi, 23px);
+  height: 66px;
+  margin: 12px 0 2px;
+  color: var(--green);
+}
+#studyLinks strong {
+  white-space: nowrap;
+  font-size: clamp(26px, 2.65cqi, 37px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+#studyLinks .sampleKey > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+#studyLinks .sampleCells,
+#studyLinks .sampleDots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+}
+#studyLinks .sampleCells i {
+  height: 28px;
+  border-radius: 3px;
+}
+#studyLinks .sampleCells i:nth-child(2n) {
+  margin-right: 2px;
+}
+#studyLinks .sampleTrend {
+  width: 100%;
+  max-height: 54px;
+}
+#studyLinks .sampleTrend circle {
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  fill: var(--green);
+}
+#studyLinks .sampleDots {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  max-width: 217px;
+  margin-left: auto;
+}
+#studyLinks .sampleDots i,
+#studyLinks .sampleCells i {
+  background: var(--sample-fill);
+}
+#studyLinks .sampleDots i {
+  width: min(100%, 10px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+#studyLinks .sampleKey .lit {
+  background: currentColor;
+}
+#studyLinks .sampleKey + span {
+  color: var(--muted);
+  text-wrap: pretty;
+  min-height: 3em;
+}
+#studyLinks .sampleGo {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 -4px;
+  padding-top: 12px;
+  color: var(--green);
+  font-weight: 640;
+}
+#studyLinks .sampleGo i {
+  font-size: 19px;
+  font-style: normal;
+  line-height: 1;
+}
+#studyLinks a:hover .sampleGo {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@container (max-width: 890px) {
+  #studyLinks {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #studyLinks a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(176px, 34%);
+    column-gap: 18px;
+    align-items: center;
+  }
+  #studyLinks .sampleKey {
+    grid-row: 1/4;
+    grid-column: 2;
+    height: auto;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  #studyLinks .sampleKey + span {
+    min-height: 0;
+    margin-top: 6px;
+  }
+  #studyLinks .sampleDots {
+    width: 100%;
+    max-width: 175px;
+    margin: 0;
+  }
+  #studyLinks .sampleGo {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width: 530px) {
+  #studyLinks a {
+    display: flex;
+    align-items: stretch;
+  }
+  #studyLinks .sampleKey {
+    display: flex;
+    height: 40px;
+    margin: 15px 0 3px;
+    gap: 14px;
+  }
+  #studyLinks .sampleDots {
+    max-width: 195px;
+    margin-left: auto;
+  }
+  #studyLinks strong {
+    font-size: 29px;
+  }
+  #studyLinks b {
+    font-size: 18px;
+  }
+  #researchNow .intro {
+    gap: 4px 14px;
+  }
+}

@@ -1,5 +1,90 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
+// Validate the lightweight home graphics against the published tables.
+// A changed count is a disagreement, independent of correctness.
+const video = require("../outputs/video-agreement.json").comparisons.find(
+  (c) =>
+    c.model === "scale" &&
+    c.cutoff === 0.35 &&
+    c.a === "direct" &&
+    c.b === "shipped",
+);
+const minutes = require("../outputs/cadence.json").soak[0].channels[3].minutes;
+const visibility = minutes.map((row) =>
+  Math.round((1000 * row.visible) / row.eligible),
+);
+const low = visibility.indexOf(Math.min(...visibility));
+const alerts = require("../outputs/alert-study.json").results.full["0.3"].trend;
+async function checkLinks(p, lang) {
+  const main = p.locator("#studyLinks");
+  const values = await main.locator("strong").allInnerTexts();
+  assert.deepEqual(values, [
+    video.outcomes.countChanged + " / " + video.rows.length,
+    (visibility[low] / 10).toFixed(1) + "%",
+    alerts.tp + " / " + alerts.events,
+  ]);
+  assert.deepEqual(
+    await main
+      .locator(".sampleCells i")
+      .evaluateAll((bars) => bars.map((b) => b.classList.contains("lit"))),
+    video.rows.map((row) => row.left !== row.right),
+  );
+  assert.equal(await main.locator(".sampleDots i").count(), alerts.events);
+  assert.equal(await main.locator(".sampleDots .lit").count(), alerts.tp);
+  const coords = await main
+    .locator("polyline")
+    .evaluate((line) => Array.from(line.points, (pt) => [pt.x, pt.y]));
+  assert.equal(coords.length, 30);
+  for (const [i, [x, y]] of coords.entries()) {
+    assert.equal(x, 4 + i * 10);
+    assert(Math.abs((50 - y) / 0.046 - visibility[i]) < 0.12);
+  }
+  assert.equal(
+    Number(await main.locator("circle").getAttribute("cx")),
+    coords[low][0],
+  );
+  const [a, b, c] = await main
+    .locator("a")
+    .evaluateAll((links) => links.map((l) => l.href));
+  const check = (href, filename, query) => {
+    const u = new URL(href);
+    assert(u.pathname.endsWith("/" + filename));
+    for (const [k, v] of Object.entries(query))
+      assert.equal(u.searchParams.get(k), v);
+  };
+  check(a, "inputs.html", {
+    view: "video",
+    net: "scale35",
+    clip: "works",
+    tick: "40",
+    pair: "direct-shipped",
+    lang,
+  });
+  check(b, "timing.html", {
+    provider: "WASM",
+    metric: "coverage",
+    repeat: "1",
+    minute: String(low + 1),
+    lang,
+  });
+  assert.equal(new URL(b).hash, "#long");
+  check(c, "fall-study" + (lang === "en" ? "" : "." + lang) + ".html", {});
+  assert.equal(await p.getAttribute("#researchJump", "href"), "#researchNow");
+  for (const width of [320, 375, 768, 970, 1280, 1450]) {
+    await p.setViewportSize({ width, height: 920 });
+    assert(
+      await main
+        .locator("a")
+        .evaluateAll((links) =>
+          links.every(
+            (el) =>
+              el.scrollWidth <= el.clientWidth + 1 &&
+              el.getBoundingClientRect().right <= innerWidth + 1,
+          ),
+        ),
+    );
+  }
+}
 (async () => {
   const b = await chromium.launch({ channel: "chrome" });
   try {
@@ -21,6 +106,7 @@ const { chromium } = require("playwright-core"),
     for (const lang of ["ja", "ko", "en"]) {
       await p.selectOption("#locale", lang);
       await p.waitForTimeout(200);
+      await checkLinks(p, lang);
       for (const sel of ["metricPick", "maskPick", "eventPick", "studyPick"])
         await p.selectOption("#" + sel, "3");
       assert.match(await p.innerText(".methods"), /40/);
@@ -28,8 +114,24 @@ const { chromium } = require("playwright-core"),
     }
     await p.setViewportSize({ width: 375, height: 812 });
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= 375));
+    await p.click("#researchJump");
+    assert.equal(new URL(p.url()).hash, "#researchNow");
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#researchNow").getBoundingClientRect().top < 55,
+    );
+    await p.reload();
+    await p.waitForSelector("#openLocal");
+    await p.waitForFunction(
+      () =>
+        Math.abs(
+          document.querySelector("#researchNow").getBoundingClientRect().top,
+        ) < 55,
+    );
     assert.deepEqual(errors, []);
-    console.log("Study metrics, cohorts, mobile and three locales OK");
+    console.log(
+      "Study metrics, graphic data, deep links, cohorts, six widths and three locales OK",
+    );
   } finally {
     await b.close();
   }
