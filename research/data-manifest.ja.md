@@ -2,6 +2,8 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
+[集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](field-intake.ja.md)
+
 2026年12月15日確認 · [クリップごとの記録](../media/provenance.json) · [著作者と利用条件](../media/SOURCES.ja.md) · [評価手順](validation-protocol.ja.md)
 
 **公開中の40本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。

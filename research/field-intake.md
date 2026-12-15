@@ -1,0 +1,96 @@
+# Which recordings can enter a new evaluation?
+
+[English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
+
+**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 40 demo excerpts because the team has seen them. The checks below use publisher file listings. We did not download the candidate videos or run predictions on them.
+
+[![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
+
+[Switch the counting method](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Aggregate results](../outputs/field-candidates.json) · [Prior exposure](data-manifest.md) · [Collection plan](field-intake-plan.json)
+
+## How can a file appear in both folders?
+
+We grouped the MP4 entries in the production dataset v1 by the SHA-256 values supplied by the publisher.
+
+| Count | Training folder | Test folder | Subtract once | Total |
+|---|---:|---:|---:|---:|
+| File entries | 566 | 125 | 0 | 691 |
+| Distinct SHA-256 values | 544 | 123 | 9 | 658 |
+
+We found 32 hashes under multiple activity labels. A scene can contain more than one action. Check the 9 shared hashes before using these folders in an experiment. Treating copies of the same file as independent would put the same content on both sides of a split. Even different hashes can represent re-encodings of one recording, the same participants or the same site.
+
+The excavation release v2 lists 21 RAR archives and 1 TXT file. We left the archives unopened. Video count, resolution, camera distance and the presence of multiple people remain unknown. For both releases the original bytes still need verification.
+
+### Sources and permissions
+
+- Oğuzhan Önal, Emre Dandıl (2024). [Video Dataset for Safe and Unsafe Behaviours, v1](https://data.mendeley.com/datasets/xjmtb22pff/1). Mendeley Data. [10.17632/xjmtb22pff.1](https://doi.org/10.17632/xjmtb22pff.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Cheng Zhao, Weiwei Ye, Jinquan Xing, Xingyu Zhang, Jialun Niu, Huiguan Chen (2025). [A Comprehensive Image and Video Dataset for Computer Vision-Based Safety Monitoring in Foundation Pit Construction, v2](https://data.mendeley.com/datasets/xjm2czccx9/2). Mendeley Data. [10.17632/xjm2czccx9.2](https://doi.org/10.17632/xjm2czccx9.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+These are the licenses listed by the publishers. This update adds aggregate counts and analysis code only. Check research use, publication permissions and withdrawal procedures separately for each source involving people. See the separate terms for [project code](../LICENSE) and [existing media and models](../media/SOURCES.md).
+
+## Reproduce the counts
+
+Run from the repository root with Python 3.10 or later. These checks work offline with the standard library and the public files.
+
+~~~sh
+python3 research/field_intake.py history
+python3 research/field_candidates.py
+python3 -m unittest -q test_field_candidates test_field_intake
+~~~
+
+The optional command below uses `curl` to fetch the two versioned folder and file listings through [the metadata checker](field_candidates.py). It skips media URLs and stops if the published listings differ from the saved aggregate. The browser verifies the aggregate’s hash before displaying any results.
+
+~~~sh
+python3 research/field_candidates.py --remote
+~~~
+
+## Register field material locally
+
+For **each** setting (industrial floor, parking lot, corridor), aim for at least **8 original recording families across 3 sites**. Reserve at least 1 site per setting for evaluation. Separately, collect 6 hours of unseen recordings that reviewers confirm contain no target events. Meeting collection targets alone establishes neither performance nor permission to publish.
+
+1. Choose a new study code. These commands create an empty register and show what is missing. Initialization refuses to overwrite an existing directory.
+
+~~~sh
+python3 research/field_intake.py init pilot-a
+python3 research/field_intake.py preview pilot-a
+~~~
+
+2. Have the custodian verify permissions and the withdrawal procedure. Under `work/field/pilot-a/`, place the original bytes in `media/` and the supporting document in `rights/`. Name each file with its own 64-character lowercase SHA-256 digest. Omit extensions and symbolic links. Video checks require `ffprobe`, at least 1080 pixels on the short edge and 1920 on the long edge, and a known video stream duration.
+3. Copy `row-template.json` into the `records` array of `register.json` once per interval. Use random, study-local 16-character lowercase hexadecimal codes. Keep names, face features, individual identifiers and original paths out of the register.
+
+| Field | What to enter |
+|---|---|
+| `sha256`, `receipt` | Filenames of the original and the supporting document, respectively |
+| `scene`, `split` | One of `industrial`, `parking`, `corridor` and either `development` or `reserved` |
+| `purpose`, `exposure` | `sample` or `quiet` and `seen` or `unseen`. Anything seen by the modeling team stays in development. Use a separate unseen, reserved session for `quiet`. |
+| `site`, `session`, `family`, `pools` | Site, synchronized recording session, group of originals and derivatives, and a list of groups whose participants may overlap. Include every relevant pool and keep each on one side of the split. |
+| `inMS`, `outMS`, `sessionMS` | Inclusive start and exclusive end within the file. `sessionMS` is the start of that interval on the shared session clock. Use whole milliseconds starting at 0. |
+| `farView`, `multiplePeople`, `borderline` | Booleans for distance, multiple visible people and ambiguity. All intervals require a distant view. A `sample` must show multiple people. |
+| `checks` | Set each of the 6 flags to `true` only after checking provenance, research rights, withdrawal, overlap, groupings and clock alignment. |
+
+4. Run [the register checks](field_intake.py). The `freeze` command accepts a nonempty register even before collection goals are met. Always read `belowTarget`.
+
+~~~sh
+python3 research/field_intake.py preview pilot-a
+python3 research/field_intake.py freeze pilot-a
+python3 research/field_intake.py verify pilot-a
+~~~
+
+`freeze.json` records the registration fingerprint, plan, implementation and review assignments. `verify` recomputes them. Checks cover known full and partial digests, declared group separation, time bounds and overlapping intervals in a file. If two cameras cover seconds 0–10 and 6–14 of one session, only 14 seconds count. `proposedQuietMS` reports the total before review.
+
+## Review without seeing predictions
+
+One reviewer labels every interval. A second independently labels a deterministic 20% sample rounded up within each combination of scene, split and purpose, plus every ambiguous interval. Withhold model predictions and the other reviewer’s decisions. The custodian combines completed records in `reviews.json`.
+
+- In `primary` and any required `second` entry, supply a temporary `reviewer` code, confirmation of blinding (`blinded`), absence of a target event (`eventFree`) and uncertainty (`borderline`). Use `labels` for the SHA-256 of the annotation file in a common format without reviewer information. If the first reviewer identifies new ambiguity, obtain a second review too.
+- If label hashes or event status differ, preserve both decisions. In `resolution` record the final `labels` and `eventFree`, plus `reason`, the SHA-256 of the adjudication note. Revisit registration if a target event appears in a quiet interval.
+- Run these commands only once the reviews are complete.
+
+~~~sh
+python3 research/field_intake.py finalize pilot-a
+python3 research/field_intake.py audit pilot-a
+~~~
+
+`finalize` writes `final.json` once. `audit` checks for changes in registration or reviews. `exactLabelAgreement` counts pairs with matching label hashes and event status before adjudication. `reviewedQuietMS` reports reviewed time.
+
+These checks cannot establish consent, independence of reviewers, absence of near duplicates or label quality. Freeze the model, weights, code, thresholds and scoring rules separately before evaluation. Keep `work/` and review material private. Use `quickstart.py` for local demonstrations and avoid serving the entire repository.

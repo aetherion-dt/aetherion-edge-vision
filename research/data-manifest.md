@@ -2,6 +2,8 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
+[Switch how files are counted](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Registration, splits and independent review](field-intake.md)
+
 Reviewed 15 December 2026 · [Clip ledger](../media/provenance.json) · [Credits and terms](../media/SOURCES.md) · [Validation protocol](validation-protocol.md)
 
 **All 40 examples have already been examined.** We use them for demonstrations and repeatable diagnostics. We exclude them from any new test of generalization to unseen sites. The [library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en) links each excerpt to its source and related clips.

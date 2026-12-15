@@ -96,6 +96,17 @@
 
 **줄여 보면 안전모는 몇 픽셀일까요?** SARD v1의 주석을 너비 640픽셀로 환산하면 안전모 높이 중앙값이 **7.67픽셀**입니다. 주석 2,245,512개 중 8픽셀 미만인 비율은 50.94%입니다. 아래쪽 끝 픽셀까지 세면 46.22%로 달라집니다. 같은 대상을 여러 프레임에 걸쳐 표시한 주석도 포함합니다. [너비와 집계 기준 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&limit=8&lang=ko) · [계산 가정과 자료](docs/input-resolution.ko.md)
 
+<details>
+<summary><strong>무엇을 새 평가에 쓸 수 있을까요?</strong></summary>
+
+[생산시설 자료의 MP4 항목 691개](https://data.mendeley.com/datasets/xjmtb22pff/1)를 배포처의 SHA-256으로 묶으면 658개입니다. 이 중 9개는 학습·시험 폴더 양쪽에 있습니다. 같은 장면이나 참여자가 겹치는지 별도로 확인해야 합니다. **이번에 독립 평가용으로 등록한 영상은 0편**입니다.
+
+[![고유 해시 658개와 두 폴더에 공통인 해시 9개를 보여 주는 데이터 목록 화면](docs/images/field-intake/candidates.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check)
+
+[집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](research/field-intake.ko.md)
+
+</details>
+
 ## 영상은 나오는데 자세 점수는 왜 사라질까요?
 
 [입력 간격 실험](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ko)에서 **AI 시작**을 누르세요. 4번 채널을 보면서 **처리 순서**를 **순환**에서 **자세 우선** 또는 **간격 자동 조정**으로 바꿔 보세요. 분석한 화면은 3.5초까지 최신으로 표시하지만, 자세 입력 사이가 영상 기준 0.55초를 넘으면 시계열을 다시 쌓습니다. 최근 60회 기록은 TCN 16이 새로 계산한 점수와 이전 점수의 재표시를 구분합니다. 순서를 바꾸면 집계가 초기화됩니다.

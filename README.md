@@ -96,6 +96,17 @@ Open [the loading docks, rail yard, airport walkway and parking lot](https://aet
 
 **How small is a hard hat after resizing?** On the SARD v1 annotation grid, at 640 pixels wide the median projected height is **7.67 pixels**. With one coordinate convention, 50.94% of the 2,245,512 helmet boxes are shorter than 8 pixels. Counting the bottom coordinate too changes this to 46.22%. These are annotation rows, often from adjacent frames. [Change the width and counting rule](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&limit=8&lang=en) · [Assumptions and data](docs/input-resolution.md)
 
+<details>
+<summary><strong>What can enter the next evaluation?</strong></summary>
+
+The [production dataset](https://data.mendeley.com/datasets/xjmtb22pff/1) lists 691 MP4 entries with 658 distinct SHA-256 values. Nine hashes appear in both the training and test folders. We still need to check for shared scenes and participants. **We have admitted 0 new recordings to the independent evaluation.**
+
+[![Catalog showing 658 unique hashes, 9 of them shared by both folders](docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
+
+[Switch how files are counted](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Registration, splits and independent review](research/field-intake.md)
+
+</details>
+
 ## Why can the video keep playing when the motion score disappears?
 
 [Open the timing lab](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=en) and select **Start AI**. Watch channel 4, then switch **Channel order** from **Round robin** to **Pose first** or **Adaptive**. A gap longer than 550 ms in the video breaks the pose sequence. The image can still look current for up to 3.5 seconds. The monitor shows the last 60 updates and distinguishes a new TCN 16 score from a repeated value. Changing the order clears the counters.

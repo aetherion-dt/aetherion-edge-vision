@@ -96,6 +96,17 @@
 
 **縮小したヘルメットは何ピクセルに見える？** SARD v1の注釈を幅640ピクセルに換算すると、高さの中央値は**7.67ピクセル**です。ヘルメットの注釈2,245,512件のうち高さ8ピクセル未満は50.94%で、下端の画素を含めると46.22%になります。同じ対象が複数フレームで数えられています。[幅と数え方を変更](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&limit=8&lang=ja) · [計算の前提とデータ](docs/input-resolution.ja.md)
 
+<details>
+<summary><strong>次の独立評価に使える映像は？</strong></summary>
+
+[生産現場のデータ](https://data.mendeley.com/datasets/xjmtb22pff/1)にあるMP4の691項目を、配布元のSHA-256でまとめると658件です。うち9件は学習用とテスト用の両方のフォルダにあります。場面や参加者の重複についても確認が必要です。**今回、独立評価用に新しく登録した映像は0本です。**
+
+[![異なるハッシュ値658件と両フォルダに共通する9件を示すデータ一覧画面](docs/images/field-intake/candidates.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check)
+
+[集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](research/field-intake.ja.md)
+
+</details>
+
 ## 映像は流れているのに、姿勢のスコアが消えるのはなぜ？
 
 [処理間隔の実験](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ja)で **AI 開始** を押します。チャンネル4を見ながら、**処理順** を **順送り** から **姿勢優先** または **間隔を自動調整** に切り替えてください。解析画面は更新後3.5秒まで最新と表示されますが、映像上で姿勢データの間隔が0.55秒を超えると、時系列データを蓄え直します。直近60回の記録では、TCN 16が新たに計算したスコアと前回の値の再表示を区別しています。処理順を変えると集計がリセットされます。

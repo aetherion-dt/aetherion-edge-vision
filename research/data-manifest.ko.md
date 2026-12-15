@@ -2,6 +2,8 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
+[집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](field-intake.ko.md)
+
 2026년 12월 15일 검토 · [영상별 기록](../media/provenance.json) · [저작자 및 이용 조건](../media/SOURCES.ko.md) · [평가 계획](validation-protocol.ko.md)
 
 **클립 40편은 모두 이미 검토한 자료입니다.** 데모와 재현 실험에 쓰며, 새 현장에서의 성능을 입증하는 평가에서는 제외합니다. [라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)에서 각 장면의 원본과 관련 클립을 확인할 수 있습니다.
