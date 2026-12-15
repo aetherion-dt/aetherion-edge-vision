@@ -728,6 +728,24 @@ footer,
   font-size: 13px;
   font-weight: 550;
 }
+#fallReplayLink {
+  display: block;
+  margin-top: 12px;
+  padding: 13px 16px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-left: 4px solid #40bd9b;
+  background: var(--paper);
+  border-radius: 11px;
+  text-wrap: balance;
+}
+#fallReplayLink:is(:hover, :focus-visible) {
+  border-color: #40bd9b;
+  text-decoration: underline;
+}
 #studyLinks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

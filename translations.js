@@ -125,6 +125,7 @@ window.visionLabels = {
   "안전모는 몇 픽셀일까요?": ["How small is a helmet?", "ヘルメットは何ピクセル？"],
   "채널 갱신 비교": ["Channel timing", "更新間隔の比較"],
   "실시간 통합 관제": ["Live monitoring", "ライブ監視"],
+  "낙상 경보 비교": ["Fall alert replay", "転倒アラートの比較"],
   "추가 실험": ["Experiments", "追加実験"],
   "영상 분석 개요": ["Video analysis", "映像分析"],
   "공개 영상으로 감지 결과를 확인하고 내 장치에서 직접 실행하세요.": [

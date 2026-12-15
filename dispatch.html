@@ -648,6 +648,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="fall-review.css" />
     <link rel="stylesheet" href="cadence.css" />
   </head>
   <body>
@@ -794,6 +795,7 @@
             <button id="toVideo" data-t="jumpVideo"></button>
             <button id="wipe" data-t="clear"></button>
           </div>
+          <button id="sampleCompare" type="button" aria-haspopup="dialog" translate="no" hidden></button>
           <div id="tools">
             <div class="flex">
               <label
@@ -833,6 +835,7 @@
           <div id="reviewPanel" hidden>
             <img id="shot" alt="Event" />
             <p id="description"></p>
+            <button id="compareEvent" type="button" aria-haspopup="dialog" translate="no" hidden></button>
             <label
               ><span data-t="verdict"></span
               ><select id="decision"></select
@@ -853,6 +856,15 @@
         <div id="credits"></div>
       </details>
     </main>
+    <dialog id="fallReview" class="fr fr-dialog" aria-labelledby="reviewHeading" translate="no">
+      <div class="fr-dialoghead">
+        <button type="button" id="reviewBack" autofocus></button>
+        <h2 id="reviewHeading"></h2>
+      </div>
+      <div class="fr-note" id="reviewInfo"></div>
+      <div id="reviewPlayer"></div>
+      <div class="fr-actions"><a id="fullReplay" target="_blank" rel="noreferrer"></a></div>
+    </dialog>
     <script src="navigation.js"></script>
     <script src="track.js"></script>
     <script src="scene-policy.js"></script>
@@ -861,6 +873,9 @@
     <script src="telemetry.js"></script>
     <script src="cadence.js"></script>
     <script src="cadence-ui.js"></script>
+    <script src="fall-review-labels.js"></script>
+    <script src="fall-player.js"></script>
+    <script src="dispatch-review.js"></script>
     <script src="dispatch.js"></script>
   </body>
 </html>

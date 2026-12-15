@@ -21,6 +21,7 @@
         "M3 4h18v16H3z M12 4v16 M6 8h3v6H6z M15 9h3v6h-3z",
       ],
       ["dispatch", "실시간 통합 관제", "M3 4h18v16H3z M12 4v16 M3 12h18"],
+      ["fall-review", "낙상 경보 비교", "M2 12h4l3-8 4 16 4-12 2 4h3"],
       ["browser", "실시간 AI", "M3 6h12v12H3z M15 10l6-4v12l-6-4z"],
       ["operations", "운영 센터", "M3 12h4l3-8 4 16 3-8h4"],
       ["review", "이벤트 검토", "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7"],
@@ -73,7 +74,7 @@
     pages.length,
     ...[
       ["바로 시작", "index", "evidence", "browser", "catalog", "devices"],
-      ["관제 센터", "dispatch", "wall", "operations", "review"],
+      ["관제 센터", "dispatch", "fall-review", "wall", "operations", "review"],
       ["AI 실험실", "compare", "range", "field", "replay", "pose"],
       [
         "연구 자료",

@@ -639,6 +639,15 @@
     const line = graph.map(([x, y]) => x + "," + y.toFixed(2)).join(" ");
     const [cx, cy] = graph[lowest];
     const study = "fall-study" + t("", ".ko", ".ja") + ".html";
+    const replay = $("fallReplayLink");
+    if (replay) {
+      replay.textContent = t(
+        "Compare fall alerts · 6 public replays and a separate 126-clip analysis →",
+        "낙상 경보 비교 · 공개 사례 6편과 원본 126편 분석 →",
+        "転倒アラートの比較 · 再生例6本と元映像126本の分析 →",
+      );
+      replay.href = "fall-review.html?lang=" + lang;
+    }
     const jump = $("researchJump");
     if (jump) jump.textContent = t("3 studies ↓", "실험 3건 ↓", "実験3件 ↓");
     $("researchTitle").textContent = t(

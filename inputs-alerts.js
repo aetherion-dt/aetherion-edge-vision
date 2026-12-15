@@ -140,8 +140,17 @@ window.inputAlertStudy = (() => {
   const stats = (items) =>
     `<dl class="alStats">${items.map(([key, n]) => `<div><dt>${ui.t(key)}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
   function header() {
-    const { t, buttons } = ui;
-    return `<header class="labHeading actionIntro"><div class="kick"><strong>${t("alSource")}</strong>${t("alSize")}</div><h1>${t("alTitle")}</h1><p>${t("alIntro")}</p></header>
+    const { t, buttons, lang } = ui;
+    const link = new URLSearchParams({
+      lang: lang(),
+      rate: state.rate,
+      mask: state.mask,
+      iou: state.iou,
+    });
+    if (["instant", "trend"].includes(state.method))
+      link.set("method", state.method);
+    return `<header class="labHeading actionIntro"><div class="kick"><strong>${t("alSource")}</strong>${t("alSize")}</div><h1>${t("alTitle")}</h1><p>${t("alIntro")}</p>
+    <div class="labRefs"><a id="alertReplay" href="fall-review.html?${link}">${t("alReplay")} →</a></div></header>
     <div class="paper labControls actionControls">
     ${buttons(
       "iou",

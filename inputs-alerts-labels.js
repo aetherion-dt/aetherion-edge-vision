@@ -1,4 +1,9 @@
 Object.assign(window.inputLabels, {
+  alReplay: [
+    "Replay 6 examples and explore the closing rule",
+    "공개 사례 6편 재생과 경보 종료 규칙 실험",
+    "公開映像6本の再生と警報の終了条件の比較",
+  ],
   alResearchNote: [
     "Fall study and PDF",
     "낙상 연구 요약과 PDF",

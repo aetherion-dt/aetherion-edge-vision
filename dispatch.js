@@ -1068,6 +1068,11 @@
     if (!visible.length) $("events").textContent = t("empty");
     if (!visible.includes(selected)) selected = null;
     $("reviewPanel").hidden = !selected;
+    window.monitorReview?.select(
+      selected?.type === "multi" ? selected.source : null,
+      selected?.model,
+      selected?.sec,
+    );
     if (selected) {
       $("decision").value = verdict(selected);
       $("shot").hidden = !selected.image;
