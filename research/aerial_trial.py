@@ -138,7 +138,10 @@ def run(name):
     import numpy as np
     import onnxruntime as ort
 
-    cv2.setNumThreads(1)
+    # Disable OpenCV parallel regions. In the pinned GCD build on macOS,
+    # setNumThreads(1) runs serially but getNumThreads() reports CPU count.
+    # Zero disables the parallel backend and reports one calling thread.
+    cv2.setNumThreads(0)
     cv2.ocl.setUseOpenCL(False)
     check(cv2.getNumThreads() == 1, "Set one OpenCV thread")
     dest = source.workspace(name)/"runs.json"
