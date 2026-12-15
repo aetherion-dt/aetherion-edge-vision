@@ -1,0 +1,72 @@
+"""Stage the exact four-video monitor for both published timing studies.
+
+Writes to a new subdirectory of work/. No network requests, Git or camera.
+Only public inputs are staged. Model preparation is a separate command.
+"""
+import argparse
+from pathlib import Path
+import re
+import shutil
+import sys
+from tempfile import TemporaryDirectory
+
+if __package__:
+    from . import package_demo, verify_viewport as view
+else:
+    import package_demo
+    import verify_viewport as view
+
+clock = view.clock
+ROOT = clock.ROOT
+
+
+def sources():
+    pilot, followup = clock.read(clock.TRACES), clock.read(view.TRACES)
+    clock.require(pilot["revision"] == clock.PILOT_REVISION, "Unexpected pilot revision")
+    clock.require(clock.derive(clock.TRACES) == clock.REPORT.read_bytes(), "Check the pilot")
+    clock.require(view.derive(view.TRACES) == view.REPORT.read_bytes(), "Check the follow-up")
+    inventory = package_demo.inventory()
+    required = set(package_demo.PUBLIC) | clock.SOFTWARE | view.SOURCES | {
+        "research/frame-clock-runs.json", "research/viewport-runs.json",
+        "research/verify_frame_clock.py", "research/verify_viewport.py",
+        "research/clock-v1/dispatch.js.txt", "outputs/frame-clock.json",
+        "outputs/viewport-study.json", "LICENSE", "media/SOURCES.md",
+        "media/SOURCES.ko.md", "media/SOURCES.ja.md",
+    }
+    files = {key: inventory[key] for key in required}
+    files["dispatch.js"] = clock.local_source(pilot, "dispatch.js")
+    return files, {**pilot["sourceSHA256"], **followup["sourceSHA256"]}
+
+
+def stage(name="clock-v1", root=ROOT):
+    if not re.fullmatch(r"[a-z][a-z0-9-]{0,39}", name):
+        raise ValueError("Use a short folder name, for example clock-v1")
+    work = root / "work"
+    dest = work / name
+    if work.resolve() != work or dest.is_symlink() or dest.exists():
+        raise ValueError("Choose a new directory inside work/ with no symbolic links")
+    inputs, expected = sources()
+    work.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=work) as temp:
+        folder = Path(temp) / "replay"
+        for key, src in sorted(inputs.items()):
+            target = folder / key
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, target)
+        for key, digest in expected.items():
+            clock.require(clock.sha(folder/key) == digest, "Changed input during staging")
+        if dest.exists() or dest.is_symlink():
+            raise FileExistsError(dest)
+        folder.rename(dest)
+    return dest, len(expected)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("name", nargs="?", default="clock-v1")
+    try:
+        directory, count = stage(cli.parse_args().name)
+    except (OSError, ValueError, KeyError) as e:
+        sys.exit(str(e))
+    print("Historical reproduction only. Use the four bundled public clips.")
+    print(count, "source hashes checked. Switch to", directory)

@@ -73,12 +73,17 @@ python3 -m unittest -q test_frame_clock test_viewport
 
 新たに計測する場合は[全モデルの準備手順](hardware.ja.md)を参照してください。Chrome、Node.js、`playwright-core`が必要です。最初のコマンド群でサーバーを起動し、別の端末ウィンドウで次のコマンド群を実行します。計測中はタブを前面に保ち、ウィンドウの位置やサイズを変えないでください。結果は`work/`の下に保存されます。新しい計測には未使用の名前を指定します。コード、[動画](../media/SOURCES.ja.md)、[モデルの重み](../browser-models.json)の利用条件をそれぞれ確認してください。
 
+現在のモニターでは、入力の中断後に届いた結果の扱いを見直しました。元の計測を再現するには、以下の2つのコマンド群を別々のターミナルで、どちらもプロジェクトのルートから実行します。[再現ツール](../research/clock_replay.py)が46ファイルのハッシュを照合し、[計測当時のコード](../research/clock-v1/dispatch.js.txt)を別のフォルダーに復元します。ここでは同梱の公開動画4本だけを使い、個人の動画やカメラには現在のデモをご利用ください。すでに復元済みの場合、最初の1行は省略できます。
+
 ~~~sh
+python3 research/clock_replay.py
+cd work/clock-v1
 python3 offline.py prepare --profile all
 python3 offline.py serve --profile all --port 8787
 ~~~
 
 ~~~sh
+cd work/clock-v1
 node research/measure-frame-clock.cjs http://127.0.0.1:8787/ local-clocks
 python3 research/verify_frame_clock.py --run local-clocks
 node research/measure-viewport.cjs http://127.0.0.1:8787/ local-view

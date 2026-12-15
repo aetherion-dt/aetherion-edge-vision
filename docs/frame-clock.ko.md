@@ -71,14 +71,19 @@ python3 research/verify_viewport.py
 python3 -m unittest -q test_frame_clock test_viewport
 ~~~
 
-새로 측정하려면 [전체 프로필 준비 방법](hardware.ko.md)을 확인하세요. Chrome, Node.js와 `playwright-core`가 필요합니다. 첫 명령 블록으로 서버를 띄우고 두 번째 블록을 별도 터미널에서 실행합니다. 실행하는 동안 탭을 앞에 두고 창을 옮기거나 크기를 바꾸지 마세요. 결과는 `work/` 아래에 저장합니다. 새 측정에는 사용하지 않은 이름을 지정하세요. 공개 코드, [영상 이용 조건](../media/SOURCES.ko.md), [모델 출처와 해시](../browser-models.json)는 각각 확인해야 합니다.
+새로 측정하려면 [전체 프로필 준비 방법](hardware.ko.md)을 확인하세요. Chrome, Node.js와 `playwright-core`가 필요합니다. 실행하는 동안 탭을 앞에 두고 창을 옮기거나 크기를 바꾸지 마세요. 결과는 `work/` 아래에 저장합니다. 새 측정에는 사용하지 않은 이름을 지정하세요. 공개 코드, [영상 이용 조건](../media/SOURCES.ko.md), [모델 출처와 해시](../browser-models.json)는 각각 확인해야 합니다.
+
+현재 관제 화면은 입력이 끊긴 뒤 도착한 결과를 더 엄격하게 검사합니다. 기존 실험을 재현하려면 아래 두 명령 묶음을 각각 프로젝트 루트에서 시작하세요. [재현 도구](../research/clock_replay.py)는 소스 파일 46개의 해시를 대조하고 [당시 관제 코드](../research/clock-v1/dispatch.js.txt)를 별도 폴더에 복원합니다. 이 폴더에서는 공개 영상 4편만 사용하세요. 개인 영상과 카메라는 현재 데모에서 사용하세요. 이미 복원했다면 첫 줄은 건너뜁니다.
 
 ~~~sh
+python3 research/clock_replay.py
+cd work/clock-v1
 python3 offline.py prepare --profile all
 python3 offline.py serve --profile all --port 8787
 ~~~
 
 ~~~sh
+cd work/clock-v1
 node research/measure-frame-clock.cjs http://127.0.0.1:8787/ local-clocks
 python3 research/verify_frame_clock.py --run local-clocks
 node research/measure-viewport.cjs http://127.0.0.1:8787/ local-view

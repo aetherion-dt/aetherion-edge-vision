@@ -1,7 +1,11 @@
 """Recompute the published clock pilot and challenge timing boundaries."""
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
+from research import clock_replay
 from research import verify_frame_clock as timing
 
 
@@ -19,6 +23,46 @@ class FrameTime(TestCase):
         self.assertEqual(result["measuredSources"], 44)
         self.assertEqual(result["stale"], 0)
         self.assertEqual(sum(c["updates"] for c in result["channels"]), result["summary"]["updates"])
+
+    def test_exact_pilot_revision_uses_archived_file_only(self):
+        source = timing.local_source(self.input, "dispatch.js")
+        self.assertEqual(timing.sha(source), self.input["sourceSHA256"]["dispatch.js"])
+        for revision in [None, "0" * 40]:
+            self.assertEqual(timing.local_source({**self.input, "revision": revision}, "dispatch.js"),
+                             timing.ROOT/"dispatch.js")
+        with TemporaryDirectory() as d:
+            modified = Path(d).resolve() / "modified.txt"
+            modified.write_bytes(source.read_bytes() + b" ")
+            with patch.object(timing, "PILOT_SCRIPT", modified), self.assertRaises(ValueError):
+                timing.analyze(self.input)
+        wrong = {**self.input["sourceSHA256"], "dispatch.js": "0" * 64}
+        with self.assertRaises(ValueError):
+            timing.analyze({**self.input, "sourceSHA256": wrong})
+
+    def test_replay_workspace_is_separate_and_public(self):
+        files, expected = clock_replay.sources()
+        self.assertEqual(len(expected), 46)
+        self.assertEqual(files["dispatch.js"], timing.PILOT_SCRIPT)
+        self.assertFalse(any(k.startswith(("work/", ".git/")) or k.endswith(".onnx") for k in files))
+        self.assertFalse(any(Path(k).is_absolute() or ".." in Path(k).parts for k in files))
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            for name in [".", "../escape", "work/another", ""]:
+                with self.assertRaises(ValueError):
+                    clock_replay.stage(name, root)
+            # A small fixture exercises copying, exact hashes and the no-replace guarantee.
+            chosen = {"dispatch.js": timing.PILOT_SCRIPT}
+            pins = {"dispatch.js": timing.PILOT_SHA}
+            with patch.object(clock_replay, "sources", return_value=(chosen, pins)):
+                path, count = clock_replay.stage(root=root)
+                self.assertEqual((path, count), (root/"work/clock-v1", 1))
+                self.assertEqual(timing.sha(path/"dispatch.js"), timing.PILOT_SHA)
+                with self.assertRaises(ValueError):
+                    clock_replay.stage(root=root)
+                pins["dispatch.js"] = "0" * 64
+                with self.assertRaises(ValueError):
+                    clock_replay.stage("wrong", root)
+                self.assertFalse((root/"work/wrong").exists())
 
     def test_reject_stale_extra_or_missing_data(self):
         for field, value in (("stale", 1), ("hidden", 1), ("running", False), ("cleared", False),

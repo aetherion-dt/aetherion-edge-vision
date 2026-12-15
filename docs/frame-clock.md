@@ -71,14 +71,19 @@ python3 research/verify_viewport.py
 python3 -m unittest -q test_frame_clock test_viewport
 ~~~
 
-To collect new observations, follow the [full profile setup](hardware.md). Use Chrome, Node.js and `playwright-core`. Start the server in one terminal and run the second block in another. Keep the tab in the foreground and the window fixed. Each run writes to a named folder under `work/`. Choose unused names for fresh measurements. Check the terms for code, [footage](../media/SOURCES.md) and [model weights](../browser-models.json) separately.
+To collect new observations, follow the [full profile setup](hardware.md). Use Chrome, Node.js and `playwright-core`. Keep the tab in the foreground and the window fixed. Each run writes to a named folder under `work/`. Choose unused names for fresh measurements. Check the terms for code, [footage](../media/SOURCES.md) and [model weights](../browser-models.json) separately.
+
+The live monitor now has stricter checks for interrupted inputs. To reproduce the original measurements, run the two blocks below from the project root in separate terminals. The [replay tool](../research/clock_replay.py) checks 46 source files and restores the [measured monitor script](../research/clock-v1/dispatch.js.txt) into a new folder. Use only the four bundled clips there. Open the main demo for files or cameras. If you have already prepared the folder, skip the first line.
 
 ~~~sh
+python3 research/clock_replay.py
+cd work/clock-v1
 python3 offline.py prepare --profile all
 python3 offline.py serve --profile all --port 8787
 ~~~
 
 ~~~sh
+cd work/clock-v1
 node research/measure-frame-clock.cjs http://127.0.0.1:8787/ local-clocks
 python3 research/verify_frame_clock.py --run local-clocks
 node research/measure-viewport.cjs http://127.0.0.1:8787/ local-view

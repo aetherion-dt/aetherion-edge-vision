@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PLAN = json.loads((ROOT / "research/frame-clock-plan.json").read_bytes())
 TRACES = ROOT / "research/frame-clock-runs.json"
 REPORT = ROOT / "outputs/frame-clock.json"
+PILOT_REVISION = "f5e81e5c063588ff28f5059beef89d4feecee6b4"
+PILOT_SCRIPT = ROOT / "research/clock-v1/dispatch.js.txt"
+PILOT_SHA = "4ee4963a2ad6a717834b3ef0978a39824672b926c4d487addcd5ea706bbd10fb"
 SOFTWARE = set("""
 browser-models.json cadence-ui.js cadence.css cadence.js dispatch-review.js dispatch-worker.js
 dispatch.html dispatch.js expanded-head.json expanded-report.json fall-player.js fall-review-labels.js
@@ -178,6 +181,16 @@ def gap_sensitivity(rows):
     return counts
 
 
+def local_source(study, key):
+    """Use the archived monitor for the published revision only."""
+    if key == "dispatch.js" and study["revision"] == PILOT_REVISION:
+        require(study["sourceSHA256"][key] == PILOT_SHA, "Wrong pilot source manifest")
+        require(PILOT_SCRIPT.resolve() == PILOT_SCRIPT and sha(PILOT_SCRIPT) == PILOT_SHA,
+                "Changed pilot monitor snapshot")
+        return PILOT_SCRIPT
+    return ROOT / key
+
+
 def analyze(study, git_sources=False):
     require(type(study) is dict and set(study) == {"schema", "revision", "sourceSHA256", "platform",
                                                   "arch", "runs"}, "Unexpected study fields")
@@ -194,7 +207,7 @@ def analyze(study, git_sources=False):
             raw = subprocess.check_output(["git", "cat-file", "blob", study["revision"]+":"+k], cwd=ROOT)
             digest = sha256(raw).hexdigest()
         else:
-            digest = sha(ROOT / k)
+            digest = sha(local_source(study, k))
         require(digest == study["sourceSHA256"][k], "Check the measured source manifest or use --git-sources")
     for k in ("research/frame-clock-plan.json", "browser-models.json", "research/ort-web.json"):
         require(sha(ROOT/k) == study["sourceSHA256"][k], "Measured plan or asset manifest changed")
