@@ -46,6 +46,14 @@ class ThreadingHTTPServer(HTTPThreads):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def handle(self):
+        # Seeking, switching a source or closing the page can cancel an MP4
+        # range request while this connection is still writing the old range.
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
+
     def send_head(self):
         file = public_path(self.path)
         if not file or not file.is_file():
