@@ -26,7 +26,10 @@ def public_path(url):
         file.suffix in (".html", ".css", ".js") or file.name in ("visual-prompts.json", "browser-models.json", "expanded-head.json", "expanded-report.json", "gap-head.json", "gap-summary.json")
     ):
         return file
-    if file.parent == ROOT / "media" and file.suffix in (".mp4", ".jpg", ".json"):
+    if file.parent == ROOT / "media" and (
+        file.suffix in (".mp4", ".jpg", ".json")
+        or (file.name.startswith("alert-pose-") and file.suffix == ".png")
+    ):
         return file
     if file.parent == ROOT / "outputs" and file.suffix == ".json":
         return file

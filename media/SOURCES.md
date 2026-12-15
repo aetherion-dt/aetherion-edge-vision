@@ -221,3 +221,9 @@ To reproduce the cuts with local originals named by the [ledger](provenance.json
 ```sh
 python3 research/extract_distance.py /path/to/originals /path/to/new-directory
 ```
+
+## Fall review · six public excerpts
+
+Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) + [v2.1](https://zenodo.org/records/13354453) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The six alert-pose PNG sheets and [decision timelines](../outputs/alert-playback.json) use the v2.0 videos and v2.1 annotations credited above. We sampled the distributed, silent 960×540 files at 5 Hz, drew the limbs without facial features, simulated missing joints and reduced sampling, and computed both decisions on the same input. No additional recordings or pose model weights are bundled.

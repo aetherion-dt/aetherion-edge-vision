@@ -222,3 +222,9 @@ python3 research/render_guide.py --check
 ```sh
 python3 research/extract_distance.py /path/to/originals /path/to/new-directory
 ```
+
+## 낙상 경보 검토 · 공개 영상 6편
+
+Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) + [v2.1](https://zenodo.org/records/13354453) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+alert-pose로 시작하는 PNG 6개와 [시간대별 판정](../outputs/alert-playback.json)은 위 저자들의 v2.0 영상과 v2.1 주석을 사용했습니다. 960×540 무음 배포본을 초당 5회 분석하고 얼굴을 제외한 관절을 선으로 그렸습니다. 일부 관절을 가리거나 표본 간격을 바꾼 뒤 같은 입력으로 두 판정을 계산했습니다. 영상이나 포즈 모델 가중치를 추가로 배포하지 않습니다.

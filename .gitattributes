@@ -8,3 +8,16 @@ outputs/crossover.json text eol=lf
 data/browser-timing-v1/*/manifest.json text eol=lf
 data/browser-timing-v1/*/*.json.gz binary
 data/browser-timing-v1/*.csv -text whitespace=cr-at-eol
+# The alert reports fingerprint the exact script, plan and report bytes.
+research/paired_alerts.py text eol=lf
+research/alert_playback.py text eol=lf
+research/playback_inputs.py text eol=lf
+research/paired-alert-plan.json text eol=lf
+research/alert-playback-plan.json text eol=lf
+research/alert*.py text eol=lf
+research/action*.py text eol=lf
+research/alert-plan.json text eol=lf
+research/action-plan.json text eol=lf
+outputs/alert-*.json text eol=lf
+outputs/paired-alerts.json text eol=lf
+outputs/playback-inputs.json text eol=lf
