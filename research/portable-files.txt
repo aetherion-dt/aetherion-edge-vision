@@ -288,6 +288,7 @@ research/check-field-candidates.cjs
 research/check-field.cjs
 research/check-findings.cjs
 research/check-four-streams.cjs
+research/check-frame-clock-unit.cjs
 research/check-health.cjs
 research/check-language-links.cjs
 research/check-layout.cjs
@@ -344,6 +345,7 @@ research/field.py
 research/field_candidates.py
 research/field_intake.py
 research/fire_distance.py
+research/frame-clock-plan.json
 research/frame_trial.py
 research/full_cohort.py
 research/fusion.py
@@ -357,6 +359,7 @@ research/industrial_eval.py
 research/jetson.py
 research/lab-requirements.txt
 research/locked.py
+research/measure-frame-clock.cjs
 research/media_audit.py
 research/model_duel.py
 research/models.py

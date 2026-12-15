@@ -447,6 +447,27 @@
     requested === "distance" || Object.hasOwn(distant, requested);
   $("distanceNote").hidden = !distanceLab;
   const timingLab = requested === "cadence";
+  const publicVideo = (c) =>
+    clips.includes(c.key) &&
+    !c.url &&
+    !c.v.srcObject &&
+    c.v.currentSrc === new URL("media/" + c.key + ".mp4", location.href).href;
+  const frameClock = FrameClock.mount(
+    $("frameClock"),
+    timingLab,
+    query.get("clock") === "1",
+    (i) => {
+      const c = inputs[i];
+      if (!c) return "waiting";
+      if (c.error) return "error";
+      if (c.key === "off") return "off";
+      if (!clips.includes(c.key) || c.url || c.v.srcObject) return "private";
+      if (!ai) return "waiting";
+      if (c.v.paused || c.v.ended) return "paused";
+      if (c.stale) return "stale";
+      return "active";
+    },
+  );
   const orderName = () => Cadence.policy($("policy").value);
   $("policy").value = Cadence.policy(query.get("policy"));
   const timingInputs = {
@@ -482,6 +503,7 @@
   };
   function clearSequence(c) {
     c.segment++;
+    frameClock.clear(c.i);
     c.motionKind = "waiting";
     c.stale = false;
     visual.clear(c);
@@ -944,6 +966,7 @@
   }
   function healthView() {
     motionSummary();
+    frameClock.render();
     const snapshot = health();
     const signals = snapshot
       .map(({ channel, state }) => {
@@ -1139,20 +1162,18 @@
     snapshot = document.createElement("canvas");
   snapshot.width = 480;
   snapshot.height = 270;
-  function processFrame(
-    { c, rev, segment, key, sec, captured, pressure, loop, policy },
-    boxes,
-    ms,
-    completed,
-  ) {
+  function processFrame(task, boxes, ms, completed, provider) {
+    const { c, rev, segment, key, sec, captured, pressure, loop, policy } =
+      task;
     const received = performance.now();
-    if (rev !== c.rev || segment !== c.segment || c.error) {
+    if (!FrameClock.current(task)) {
       signal("discard", {
         channel: c.i + 1,
         reason: rev === c.rev ? "boundary" : "reset",
       });
       return;
     }
+    c.provider = provider;
     c.quality.add(sec, received - captured, ms);
     c.cost = Cadence.estimate(c.cost, received - captured);
     c.limited =
@@ -1305,6 +1326,11 @@
     };
     c.timing.add(row);
     signal("sample", row);
+    if (task.stamp !== null && publicVideo(c)) {
+      const reading = { ...row, segment, frameUS: task.frameUS };
+      if (frameClock.record(c.i, task.stamp, reading))
+        signal("frameclock", reading);
+    }
     if (pose) {
       for (const [k, v] of c.alerts) if (sec - v > 2) c.alerts.delete(k);
       boxes = boxes.filter((b) => !c.alerts.has(b.id + ":" + b.state));
@@ -1416,7 +1442,17 @@
       h = v.videoHeight * s;
     ctx.fillStyle = "#0a101a";
     ctx.fillRect(0, 0, 960, 540);
-    ctx.drawImage(v, (960 - w) / 2, (540 - h) / 2, w, h);
+    task.stamp = frameClock.token(timingLab && publicVideo(c));
+    try {
+      task.frameUS = FrameClock.capture(
+        v,
+        (input) => ctx.drawImage(input, (960 - w) / 2, (540 - h) / 2, w, h),
+        task.stamp !== null,
+      );
+    } catch (error) {
+      fail(error.message);
+      return;
+    }
     createImageBitmap(frame)
       .then((bitmap) => {
         if (job !== task) {
@@ -1494,8 +1530,7 @@
       }
       if (data.ready) loaded.add(job.key);
       else {
-        job.c.provider = data.provider;
-        processFrame(job, data.boxes, data.ms, data.completed);
+        processFrame(job, data.boxes, data.ms, data.completed, data.provider);
       }
       job = null;
       next();

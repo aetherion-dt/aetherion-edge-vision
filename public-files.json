@@ -54,6 +54,8 @@
   "findings.html",
   "findings.ja.html",
   "findings.ko.html",
+  "frame-clock.css",
+  "frame-clock.js",
   "fusion.html",
   "fusion.js",
   "gap-head.json",
