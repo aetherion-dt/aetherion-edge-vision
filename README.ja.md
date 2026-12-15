@@ -6,7 +6,7 @@
 
 [**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
 
-[**3つの実験を見る**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja#researchNow)　[直前の動きで転倒を見分けやすくなるか](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [2ページのPDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf) · [転倒アラートを比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [4映像の計測結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja)
+[**3つの実験を見る**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja#researchNow)　[直前の動きで転倒を見分けやすくなるか](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [2ページのPDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf) · [転倒アラートを比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [4映像の計測結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja) · [計測データ v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
@@ -88,6 +88,23 @@
 **姿勢のスコアを保つと、ほかの映像にどんな影響がある？** M4 Pro 1台でWASMを使い、75秒ずつ2回計測しました。有効な姿勢更新のうち、スコアが表示された割合は順送りでは2回とも **0%**、自動調整では **87.1%、89.6%** でした。一方、車両の映像を2回以上観測できる1秒間の割合は **37.5%、43.4%からいずれも0%** に下がりました。初期設定は順送りのままです。
 
 [30分間の連続計測](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&metric=coverage&minute=11&lang=ja#long)で4項目すべてを満たしたのは、WebGPUで2回、WASMで1回でした。ここでは連続した入力をどの程度確保できるかを測っています。転倒の検出結果は上の区間評価をご覧ください。[姿勢映像の順番を入れ替える](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=ja#swap) · [結果・方法と画像の出典](docs/channel-cadence.ja.md) · [本実験62回](outputs/cadence.json) · [追加8回](outputs/crossover.json)
+
+### [70回の計測記録から結果を確かめる](data/browser-timing-v1/README.ja.md)
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja#researchNow">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/study-index/mobile.ja.jpg">
+    <img src="docs/images/study-index/desktop.ja.jpg" alt="デモのトップページに並ぶ3つの実験。中央のグラフでは、1分ごとの動作スコア表示率の最低値が41.3%です。">
+  </picture>
+</a>
+
+中央のグラフで表示率が最も低かったのは **41.3%** です。WASMの初回計測の11分目に、有効な姿勢が得られた121回のうち50回でスコアが表示されました。1台のMacで本実験62回と追加実験8回を行い、**385,193回分の画面更新**を記録しました。Python 3.10以降で両方の報告書をオフラインで検証できます。
+
+[**データと検証ツールを入手 · ZIP**](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [チャンネル別 · CSV](data/browser-timing-v1/all-channels.csv) · [1分ごと · CSV](data/browser-timing-v1/minute-totals.csv) · [ソフトウェア検査48項目](data/browser-timing-v1/quality-checks.csv)
+
+~~~sh
+python3 -B research/verify_browser_timing.py
+~~~
 
 **どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[公開クリップ40本の利用履歴](research/data-manifest.ja.md)には、元ファイル36本と関連する映像をまとめた30グループを記録しました。いずれも確認済みのため、初めて見る現場での評価からは除外します。
 

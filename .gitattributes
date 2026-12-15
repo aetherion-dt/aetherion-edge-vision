@@ -1,0 +1,10 @@
+# SHA-256 and byte comparisons in the browser timing study use these exact bytes.
+research/summarize_cadence.py text eol=lf
+research/cadence-plan.json text eol=lf
+research/crossover-plan.json text eol=lf
+research/opportunity-plan.json text eol=lf
+outputs/cadence.json text eol=lf
+outputs/crossover.json text eol=lf
+data/browser-timing-v1/*/manifest.json text eol=lf
+data/browser-timing-v1/*/*.json.gz binary
+data/browser-timing-v1/*.csv -text whitespace=cr-at-eol

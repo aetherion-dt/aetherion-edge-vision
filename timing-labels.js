@@ -250,7 +250,22 @@ window.timingLabels = {
   mismatch: ["Display mismatches", "표시 불일치", "表示の不一致"],
   trials: ["Trials", "측정 횟수", "試行回数"],
   guide: ["Protocol and limitations", "실험 절차와 한계", "手順と限界"],
-  data: ["All measurements", "전체 측정 결과", "すべての計測結果"],
+  data: ["62 main runs", "본 실험 62회", "本実験62回"],
+  releaseTitle: [
+    "Reproduce all 70 runs",
+    "70회 측정 결과 검산하기",
+    "70回分の計測結果を検証する",
+  ],
+  releaseBody: [
+    "Rebuild the two reports from 385,193 display updates across 62 main runs and 8 channel swaps. The ZIP includes timing records, CSV tables and a Python verifier. No videos or model weights are needed.",
+    "본 실험 62회와 채널 교환 8회에서 기록한 화면 갱신 385,193건으로 두 보고서를 다시 계산할 수 있습니다. ZIP에는 측정 기록, CSV 표와 Python 검증 도구가 들어 있습니다. 영상이나 모델 가중치는 필요 없습니다.",
+    "本実験62回とチャンネル入れ替え実験8回で記録した385,193回分の画面更新から、2つの報告書を再集計できます。ZIPには計測記録、CSV、Python検証ツールが入っています。映像やモデルの重みは不要です。",
+  ],
+  releaseGet: ["Download ZIP", "ZIP 받기", "ZIPをダウンロード"],
+  releaseGuide: ["Verification guide", "검증 방법", "検証手順"],
+  releaseFiles: ["Files and checksums", "파일과 해시", "ファイルとハッシュ値"],
+  releaseChannels: ["By channel", "채널별", "チャンネル別"],
+  releaseMinutes: ["By minute", "분별", "1分ごと"],
   sourceList: [
     "Sources and licenses",
     "영상 출처와 이용 조건",

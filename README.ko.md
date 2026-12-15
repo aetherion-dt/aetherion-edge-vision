@@ -6,7 +6,7 @@
 
 [**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
 
-[**세 실험 한눈에 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko)
+[**세 실험 한눈에 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko) · [원시 측정 데이터 v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
@@ -88,6 +88,23 @@
 **자세 점수를 유지하는 동안 다른 채널에서는 어떤 일이 생길까요?** M4 Pro 한 대에서 WASM으로 75초씩 두 번 측정했습니다. 유효한 자세 갱신 중 점수가 보인 비율은 순환 방식에서 두 번 모두 **0%**, 간격 자동 조정에서 **87.1%, 89.6%였습니다.** 대신 차량을 두 번 이상 관측할 수 있는 1초 구간의 비율이 **37.5%, 43.4%에서 모두 0%로 줄었습니다.** 기본값은 순환으로 유지했습니다.
 
 [30분 연속 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&metric=coverage&minute=11&lang=ko#long)에서 WebGPU는 두 번, WASM은 한 번 네 가지 목표를 충족했습니다. 모델이 연속된 입력을 얼마나 자주 확보했는지 보여 주는 측정입니다. 낙상 탐지 결과는 위의 구간 평가에서 확인하세요. [두 자세 영상의 채널 맞바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=ko#swap) · [결과·방법·캡처 출처](docs/channel-cadence.ko.md) · [본 실험 62회](outputs/cadence.json) · [추가 실험 8회](outputs/crossover.json)
+
+### [측정 기록 70건으로 검산하기](data/browser-timing-v1/README.ko.md)
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/study-index/mobile.ko.jpg">
+    <img src="docs/images/study-index/desktop.ko.jpg" alt="데모 첫 화면의 실험 세 가지. 가운데 그래프에서 1분 단위 동작 점수 표시율의 최솟값은 41.3%입니다.">
+  </picture>
+</a>
+
+가운데 그래프를 보면 **점수 표시율이 41.3%까지 내려갑니다.** 첫 WASM 측정의 11분째에 유효한 자세가 121번 잡혔고 그중 50번 점수가 표시됐습니다. 한 대의 Mac에서 본 실험 62회와 후속 실험 8회를 진행하며 기록한 **화면 갱신 385,193회**를 공개합니다. Python 3.10 이상으로 두 보고서를 검산할 수 있습니다.
+
+[**데이터와 검증 도구 받기 · ZIP**](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [채널별 표 · CSV](data/browser-timing-v1/all-channels.csv) · [분별 표 · CSV](data/browser-timing-v1/minute-totals.csv) · [소프트웨어 검사 48개 그룹](data/browser-timing-v1/quality-checks.csv)
+
+~~~sh
+python3 -B research/verify_browser_timing.py
+~~~
 
 **이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [공개 영상 40편의 이력](research/data-manifest.ko.md)에는 원본 36개와 연관 그룹 30개가 기록돼 있습니다. 모두 이미 검토한 영상이므로 처음 접하는 현장에 대한 평가에서는 제외합니다.
 

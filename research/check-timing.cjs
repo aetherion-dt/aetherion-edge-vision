@@ -65,6 +65,25 @@ const gap = (v) => single(v) + " ms";
       );
     };
     await start();
+    const release = "https://github.com/aetherion-dt/aetherion-edge-vision/";
+    const downloads = release + "releases/download/browser-timing-v1/";
+    for (const lang of ["en", "ko", "ja"]) {
+      if (lang !== "en") await start("lang=" + lang);
+      const suffix = lang === "en" ? "" : "." + lang;
+      const card = p.locator(".timingRelease");
+      assert.match(await card.innerText(), /385,193/);
+      assert.deepEqual(
+        await card.locator("a").evaluateAll((links) => links.map((a) => a.href)),
+        [
+          release + "blob/browser-timing-v1/data/browser-timing-v1/README" + suffix + ".md",
+          downloads + "all-channels.csv",
+          downloads + "minute-totals.csv",
+          release + "releases/tag/browser-timing-v1",
+          downloads + "aetherion-browser-timing-v1.zip",
+        ],
+      );
+    }
+    await start();
     assert.equal(await p.locator(".srcChip").count(), 7);
     assert.deepEqual(
       await p

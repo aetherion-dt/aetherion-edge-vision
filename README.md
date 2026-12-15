@@ -6,7 +6,7 @@
 
 [**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
 
-[**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en)
+[**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en) · [Timing data v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
@@ -88,6 +88,23 @@ Open [the loading docks, rail yard, airport walkway and parking lot](https://aet
 **The cost of keeping a score on screen.** On one M4 Pro, the two 75-second WASM runs showed a motion score on **0%** of eligible pose updates in rotation and **87.1% / 89.6%** with adaptive scheduling. The share of one-second windows with two vehicle observations fell from **37.5% / 43.4% to zero**. Rotation remains the default.
 
 [Explore the 30-minute runs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&metric=coverage&minute=11&lang=en#long). WebGPU met all four targets twice. WASM met them once. This measures how often the model gets a usable sequence. See the separate fall test above for accuracy. [Swap the two pose feeds](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=en#swap) · [Results, method and screenshot credits](docs/channel-cadence.md) · [62 runs](outputs/cadence.json) · [8 follow-ups](outputs/crossover.json)
+
+### [Reproduce the 70 timing runs](data/browser-timing-v1/README.md)
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/study-index/mobile.jpg">
+    <img src="docs/images/study-index/desktop.jpg" alt="Three studies on the demo home page. The middle chart shows the lowest one-minute motion score coverage, 41.3%.">
+  </picture>
+</a>
+
+The middle chart shows a low of **41.3%**. In minute 11 of the first WASM run, the browser displayed a score on 50 of 121 eligible updates. The original **385,193 updates** cover 62 main trials and 8 follow-ups on one Mac. Check both reports offline with Python 3.10+.
+
+[**Download data and verifier · ZIP**](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [Per channel · CSV](data/browser-timing-v1/all-channels.csv) · [Per minute · CSV](data/browser-timing-v1/minute-totals.csv) · [48 software check groups](data/browser-timing-v1/quality-checks.csv)
+
+~~~sh
+python3 -B research/verify_browser_timing.py
+~~~
 
 **Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 40 clips, 36 source files and 30 groups. All have been reviewed and are excluded from future tests on unseen sites.
 

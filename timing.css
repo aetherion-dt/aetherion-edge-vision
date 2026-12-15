@@ -769,6 +769,45 @@ html.day #longRuns button:hover :is(b, span) {
 .references {
   font-size: 13px;
 }
+#timing .timingRelease {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px 32px;
+  align-items: center;
+  margin-top: 24px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--inset);
+}
+#timing .timingRelease p {
+  margin-bottom: 15px;
+  color: var(--label);
+}
+#timing .timingRelease .references a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+#timing .getTimingZip {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 15px 20px;
+  font-size: 16px;
+  color: var(--sheet);
+  background: var(--accent);
+  border-radius: 10px;
+}
+#timing .getTimingZip small {
+  font: 12px/1.4 var(--mono);
+  color: inherit;
+}
+@media (max-width: 800px) {
+  #timing .timingRelease {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 #timing .timingFooter {
   margin: 20px 0 0;
 }

@@ -76,6 +76,16 @@ WebGPU 첫 회차에서 점수가 표시된 30,080회 중 새로 계산한 횟�
 
 **기기와 한계** · Apple M4 Pro, 64GB, macOS 27.2.1, Chrome 159.0.8154.59, ONNX Runtime Web 1.22.0, WASM 스레드 1개, 화면 영역 1440 × 1024입니다. 개발에 쓰는 기기 한 대를 사용했고 측정 중 일부 구간에 코드 작성·로컬 검사·화면 캡처가 함께 진행됐습니다. 실행할 때마다 처리 순서와 모델 준비 상태, 영상 디코딩, 기기 부하가 달라질 수 있습니다. 추론 환경 표시는 세션에서 선택한 방식입니다. 개별 연산을 실행한 하드웨어까지 확인한 것은 아닙니다. 반복 재생으로 독립된 사람·장소·관측 시간이 늘지 않습니다. 실물 카메라 입력은 측정하지 않았습니다.
 
+## 공개된 측정 기록 검산하기
+
+아래 ZIP에는 원시 측정 기록 70건과 분석 코드가 들어 있습니다. 압축을 푼 폴더에서 아래 명령을 실행하면 두 보고서와 CSV 표를 다시 계산합니다. Python 3.10 이상만 있으면 되며 영상이나 모델을 불러오지 않습니다.
+
+[**데이터와 검증 도구 받기 · ZIP**](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [측정 기록 70건으로 검산하기](../data/browser-timing-v1/README.ko.md) · [채널별 표 · CSV](../data/browser-timing-v1/all-channels.csv) · [분별 표 · CSV](../data/browser-timing-v1/minute-totals.csv)
+
+~~~sh
+python3 -B research/verify_browser_timing.py
+~~~
+
 ## 같은 조건으로 다시 측정하기
 
 전체 이력을 받은 Git 저장소에서 Python 3.12, Node, Chrome, npm, curl을 사용합니다. 내려받기는 초기 준비에 필요합니다. 먼저 [영상과 모델별 이용 조건](../media/SOURCES.ko.md)을 확인하세요. 측정 코드를 이후 화면 변경과 분리하려고 [기본 실험 버전](https://github.com/aetherion-dt/aetherion-edge-vision/tree/5f9615f4e0dd97e635c13fe7e95b68976cddc0cb)과 [채널 교환 버전](https://github.com/aetherion-dt/aetherion-edge-vision/tree/21d11f33bdd869bce4465a59370b73632f38bd14)을 고정했습니다. 아래는 Git에서 제외한 `work` 아래 빈 디렉터리 두 개를 쓰는 예입니다. 다시 측정하면 시간 값은 달라집니다.
@@ -126,6 +136,6 @@ python3 -m unittest test_cadence
 node research/check-cadence-unit.cjs
 ~~~
 
-[본 측정값](../outputs/cadence.json) · [채널 교환](../outputs/crossover.json) · [검증·집계 코드](../research/summarize_cadence.py) · [브라우저 검사](../research/check-timing.cjs). 공개 결과에는 집계, 파일 해시, 상태 변화의 첫 8초 미리보기가 들어 있습니다. 로컬 기록은 시간과 상태만 담으며 영상 프레임·관절·추적 번호를 포함하지 않습니다.
+[본 측정값](../outputs/cadence.json) · [채널 교환](../outputs/crossover.json) · [검증·집계 코드](../research/summarize_cadence.py) · [브라우저 검사](../research/check-timing.cjs). 보고서에는 집계값과 SHA-256, 단기 비교의 첫 8초 미리보기가 있습니다. 별도로 공개한 전체 기록에는 갱신 시각과 채널 상태가 들어 있습니다. 영상 프레임·관절 좌표·개인 추적 번호는 포함하지 않습니다.
 
 그림은 브라우저에서 직접 캡처했습니다. 첫 그림의 축소 영상은 Local Black Biz(`roof`, CC BY 3.0), Ds02006(`tipper`, 퍼블릭 도메인), Acabashi(`crane`, CC BY-SA 4.0), Alam 외(`forward`, CC BY 4.0) 자료입니다. [출처와 변경 사항](../media/SOURCES.ko.md) 및 [영상 목록](../media/provenance.json)을 참고하세요. 결합한 첫 캡처는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)입니다. [프로젝트 코드](../LICENSE)는 Apache-2.0이며 모델 가중치는 별도 조건을 따릅니다.

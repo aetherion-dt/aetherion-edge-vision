@@ -76,6 +76,16 @@ Open a row and choose **Try in live monitor**. The monitor loads those four samp
 
 **Machine and limits.** Apple M4 Pro, 64 GB, macOS 27.2.1, Chrome 159.0.8154.59, ONNX Runtime Web 1.22.0, one WASM thread, 1440 × 1024 viewport. This was a shared development computer. Other coding, local checks and page captures ran during parts of the measurement. Scheduling, model initialization, video decoding and host load can vary between runs. The provider label records the selected inference session and does not identify the hardware executing each operator. Repeated playback gives no extra independent participants, sites or camera hours. We did not measure physical camera feeds.
 
+## Verify the published measurements
+
+For a quick check, download the ZIP below. It contains the 70 original timing traces and the analysis code. Run the command from the unpacked folder to regenerate both reports and the CSV tables. Python 3.10+ is the only dependency. This checks the recorded results without loading any video or model.
+
+[**Download data and verifier · ZIP**](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [Reproduce the 70 timing runs](../data/browser-timing-v1/README.md) · [Per channel · CSV](../data/browser-timing-v1/all-channels.csv) · [Per minute · CSV](../data/browser-timing-v1/minute-totals.csv)
+
+~~~sh
+python3 -B research/verify_browser_timing.py
+~~~
+
 ## Reproduce the runs
 
 Use a full Git clone, Python 3.12, Node, Chrome, npm and curl. Allow downloads only for the initial setup. Review [model and video terms](../media/SOURCES.md) first. The two [source](https://github.com/aetherion-dt/aetherion-edge-vision/tree/5f9615f4e0dd97e635c13fe7e95b68976cddc0cb) [revisions](https://github.com/aetherion-dt/aetherion-edge-vision/tree/21d11f33bdd869bce4465a59370b73632f38bd14) keep the measured code separate from later changes to the viewer. The example uses two empty directories inside the ignored `work` tree. A fresh measurement will produce different timing values.
@@ -126,6 +136,6 @@ python3 -m unittest test_cadence
 node research/check-cadence-unit.cjs
 ~~~
 
-[Main results](../outputs/cadence.json) · [Channel swap](../outputs/crossover.json) · [Validation and aggregation](../research/summarize_cadence.py) · [Chrome UI checks](../research/check-timing.cjs). Public reports include aggregate counts, content hashes and eight-second previews of status transitions. The local traces record timing and state. They exclude video frames, joints and track identifiers.
+[Main results](../outputs/cadence.json) · [Channel swap](../outputs/crossover.json) · [Validation and aggregation](../research/summarize_cadence.py) · [Chrome UI checks](../research/check-timing.cjs). The reports retain aggregate results, SHA-256 values and eight-second previews for the short comparisons. The full traces contain timings and channel states. They exclude video frames, joint coordinates and track identifiers.
 
 The figures are actual browser captures. In the first figure the resized excerpts come from Local Black Biz (`roof`, CC BY 3.0), Ds02006 (`tipper`, public domain), Acabashi (`crane`, CC BY-SA 4.0) and Alam et al. (`forward`, CC BY 4.0). See [credits and changes](../media/SOURCES.md), the [clip ledger](../media/provenance.json) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for the combined screenshot. [Project code](../LICENSE) is Apache-2.0. Model weights have separate terms.

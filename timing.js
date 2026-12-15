@@ -874,6 +874,7 @@
     swapContent();
   }
   function methods() {
+    const release = git + "releases/download/browser-timing-v1/";
     const path = lang() === "en" ? "" : "." + lang();
     return `<div class="sectionTag">04　/　${t("jumpMethod")}</div><h2>${t("method")}</h2>
       <dl class="readings totals">
@@ -887,7 +888,23 @@
         <a href="${git}blob/main/docs/channel-cadence${path}.md">${t("guide")} ↗</a>
         <a href="outputs/cadence.json">${t("data")} · JSON</a>
         <a href="${git}tree/${report.revision}">${t("version")} · ${report.revision.slice(0, 7)}</a>
-        <a href="${git}blob/main/media/SOURCES${path}.md">${t("sourceList")} ↗</a></div>`;
+        <a href="${git}blob/main/media/SOURCES${path}.md">${t("sourceList")} ↗</a></div>
+      <article class="timingRelease" aria-labelledby="releaseTitle">
+        <div>
+          <h3 id="releaseTitle">${t("releaseTitle")}</h3>
+          <p>${t("releaseBody")}</p>
+          <div class="references">
+            <a href="${git}blob/browser-timing-v1/data/browser-timing-v1/README${path}.md">${t("releaseGuide")} ↗</a>
+            <a href="${release}all-channels.csv">${t("releaseChannels")} · CSV</a>
+            <a href="${release}minute-totals.csv">${t("releaseMinutes")} · CSV</a>
+            <a href="${git}releases/tag/browser-timing-v1">${t("releaseFiles")} ↗</a>
+          </div>
+        </div>
+        <a class="getTimingZip" href="${release}aetherion-browser-timing-v1.zip">
+          <span>${t("releaseGet")} ↓</span>
+          <small>v1 · 6.7 MB · Python 3.10+</small>
+        </a>
+      </article>`;
   }
   function render() {
     stopTrace();

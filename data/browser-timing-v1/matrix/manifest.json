@@ -1,0 +1,475 @@
+{
+  "suite": "matrix",
+  "revision": "5f9615f4e0dd97e635c13fe7e95b68976cddc0cb",
+  "sources": {
+    "dispatch.html": "a44b2e64d0aa279867f88ff80a63bf04f644fd3663e2b480148f4b7acbe2804f",
+    "dispatch.js": "1887cb08f38854ad31fba55194ce92c347b95d63ff27b565761ff84bfd9189b8",
+    "dispatch-worker.js": "239f6aa71c54dda788a3a9af5237ecf7f772549f7fdad476a211a7b6fe22c75a",
+    "navigation.js": "094d64781d38cb9f8d87617ead0afd8020b9aa0af9ac9920d71521ba6ce9bfbf",
+    "studio.css": "e96d215a963c9b36b40be1715e51a9b69b7eedcfecdfcb5afceb0de90274e4e5",
+    "cadence.js": "2c038a79c520924cbd33800cba1da2800c63e5f26f02cd57e252939932223850",
+    "cadence-ui.js": "aa52bbc0ac06e2650780c6f5546fb08718585402410aba67f3d859a5475a2d61",
+    "cadence.css": "21753cdb76801fc82bdfd67171e37f0fce7e3e6cca3b1e0adc7935ba56fc0a56",
+    "telemetry.js": "9cc97c5d05aa5934c0b7123a40f94d0b692947ab57d4c41be85b31a8ff6030db",
+    "gap.js": "0c7fa91af29ff8dab219f79446897a89b0bfcd799ba2dcb3bff1ba462e8244dd",
+    "gap-head.json": "332063f30a68eed864f74d13878bf9eed640b0118403e9013959ee821749cec9",
+    "expanded-head.json": "30ffc333383e25e2e685f6173e8c66d8dd57f0b7c3c892f0b9ae1f4b1e3cc1c0",
+    "scene-policy.js": "d9bdedc84cbab168e83578236dff3d848fbb31e533b1338ca02d7feec691f175",
+    "track.js": "ee5389ed0a7f4457dbd26cb223afcd1798671ed2cb738d2ad709bbdbadf00acd",
+    "visual-live.js": "3d20b86465435337efaa5166fe8a29e9b62558b6b93785cb8b814db87616e0cc",
+    "onnx-common.js": "cce23651171791b46179357042f61e652f5ca19425279260265f16553d366247",
+    "browser-models.json": "6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636",
+    "i18n.js": "43cf9c7af337727e8f87e363b97e9d74f32afd7f6e3eaa5e9487af731034b89b",
+    "translations.js": "ab9cba6f87b9fa9e9e996bad8586e1fac7872a12227dbf9e15f48f5a340bc5d1",
+    "public-files.json": "cf7b476b8711f2d1b9103a7094e68c7c1cc772e39b5c25ebd466a50547a482a6",
+    "media/scenes.json": "613cf6602f980f58dc812600ad133d970001e896ca146b323c742cd7f503cd3c",
+    "media/roads.json": "f9def5b2c45ddb36d0de3b28fdc0dc4d106e0cdc527d35912dca35bc86af0490",
+    "media/dispatch.json": "2e493a2a2f999988ec53edcbf88b4a968c381d581317fb7d51ed9b83375024c5",
+    "media/industrial.json": "6d2fe4217c76a137b1eea31dea53bb81760e4b7dccd382aa1b95a4858068cc4b",
+    "media/fire-distance.json": "5623a8347c03e40b0dd5f90c684b1f3a9a210baff9061eb0cba447701f5879fe",
+    "offline.py": "e1d5299138a840a23462a3df4680b04e46f7a41a2c5220daee4b4af4d48062d4",
+    "quickstart.py": "1733450c94b868a51c70418673ecb17b9ba09792a9511763999f1c9d6298526e",
+    "research/ort-web.json": "54d999158fe9de28a2bdeed77be83b0fdda27607f1bb3c77bd63f03a2504920d",
+    "research/check-cadence.cjs": "703175f3e1bf7349fac039755d7d08633c4d14170647c6907f6ceb756d2275ae",
+    "research/cadence-plan.json": "e4358d6b26d9897aed7dd48d4119f097f804b2087e6054d5d62289571e836b5a",
+    "media/roof.mp4": "b5eb1d4498d0bb022376385ab7ee64c291d18d07c100a10810b0ad38891d131e",
+    "media/tipper.mp4": "4420743c79413642514935b699ae2afd5b8aa1cfd7eff9a75cda7ec2eae01f0c",
+    "media/crane.mp4": "7179d6101a3ced812fbf616106dd6315160bdd6d4178def09e0312beb49adb16",
+    "media/forward.mp4": "78042d96342284e78c043f6f74c64b6759dbcc64048d26d4e13b23784ee4eefb",
+    "media/backward.mp4": "3c5de58300a31095e6c654c561ce714a33ce86ca57a4f4f7540786c5e5d82d60"
+  },
+  "jobs": [
+    {
+      "trial": 1,
+      "provider": "WASM",
+      "layout": "four",
+      "policy": "round",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 2,
+      "provider": "WASM",
+      "layout": "dual",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 3,
+      "provider": "WASM",
+      "layout": "one",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 4,
+      "provider": "WASM",
+      "layout": "two",
+      "policy": "round",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 5,
+      "provider": "WASM",
+      "layout": "dual",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 6,
+      "provider": "WASM",
+      "layout": "one",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 7,
+      "provider": "WASM",
+      "layout": "two",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 8,
+      "provider": "WASM",
+      "layout": "four",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 9,
+      "provider": "WASM",
+      "layout": "one",
+      "policy": "round",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 10,
+      "provider": "WASM",
+      "layout": "two",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 11,
+      "provider": "WASM",
+      "layout": "four",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 12,
+      "provider": "WASM",
+      "layout": "dual",
+      "policy": "round",
+      "seconds": 75,
+      "block": 1,
+      "check": ""
+    },
+    {
+      "trial": 13,
+      "provider": "WebGPU",
+      "layout": "dual",
+      "policy": "round",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 14,
+      "provider": "WebGPU",
+      "layout": "four",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 15,
+      "provider": "WebGPU",
+      "layout": "two",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 16,
+      "provider": "WebGPU",
+      "layout": "one",
+      "policy": "round",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 17,
+      "provider": "WebGPU",
+      "layout": "four",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 18,
+      "provider": "WebGPU",
+      "layout": "two",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 19,
+      "provider": "WebGPU",
+      "layout": "one",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 20,
+      "provider": "WebGPU",
+      "layout": "dual",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 21,
+      "provider": "WebGPU",
+      "layout": "two",
+      "policy": "round",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 22,
+      "provider": "WebGPU",
+      "layout": "one",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 23,
+      "provider": "WebGPU",
+      "layout": "dual",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 24,
+      "provider": "WebGPU",
+      "layout": "four",
+      "policy": "round",
+      "seconds": 75,
+      "block": 2,
+      "check": ""
+    },
+    {
+      "trial": 25,
+      "provider": "WebGPU",
+      "layout": "four",
+      "policy": "round",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 26,
+      "provider": "WebGPU",
+      "layout": "dual",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 27,
+      "provider": "WebGPU",
+      "layout": "one",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 28,
+      "provider": "WebGPU",
+      "layout": "two",
+      "policy": "round",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 29,
+      "provider": "WebGPU",
+      "layout": "dual",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 30,
+      "provider": "WebGPU",
+      "layout": "one",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 31,
+      "provider": "WebGPU",
+      "layout": "two",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 32,
+      "provider": "WebGPU",
+      "layout": "four",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 33,
+      "provider": "WebGPU",
+      "layout": "one",
+      "policy": "round",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 34,
+      "provider": "WebGPU",
+      "layout": "two",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 35,
+      "provider": "WebGPU",
+      "layout": "four",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 36,
+      "provider": "WebGPU",
+      "layout": "dual",
+      "policy": "round",
+      "seconds": 75,
+      "block": 3,
+      "check": ""
+    },
+    {
+      "trial": 37,
+      "provider": "WASM",
+      "layout": "dual",
+      "policy": "round",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 38,
+      "provider": "WASM",
+      "layout": "four",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 39,
+      "provider": "WASM",
+      "layout": "two",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 40,
+      "provider": "WASM",
+      "layout": "one",
+      "policy": "round",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 41,
+      "provider": "WASM",
+      "layout": "four",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 42,
+      "provider": "WASM",
+      "layout": "two",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 43,
+      "provider": "WASM",
+      "layout": "one",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 44,
+      "provider": "WASM",
+      "layout": "dual",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 45,
+      "provider": "WASM",
+      "layout": "two",
+      "policy": "round",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 46,
+      "provider": "WASM",
+      "layout": "one",
+      "policy": "deadline",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 47,
+      "provider": "WASM",
+      "layout": "dual",
+      "policy": "pose",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    },
+    {
+      "trial": 48,
+      "provider": "WASM",
+      "layout": "four",
+      "policy": "round",
+      "seconds": 75,
+      "block": 4,
+      "check": ""
+    }
+  ]
+}

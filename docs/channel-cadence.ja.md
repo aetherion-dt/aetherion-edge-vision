@@ -76,6 +76,16 @@ WebGPUの初回にスコアが表示された30,080回のうち、新たに計�
 
 **端末と限界** · Apple M4 Pro、64GB、macOS 27.2.1、Chrome 159.0.8154.59、ONNX Runtime Web 1.22.0、WASMは1スレッド、表示領域は1440 × 1024です。開発用の1台で、一部の計測中にもコードの編集、ローカルでの確認、画面の取得を行いました。処理順、モデルの準備状態、映像のデコード、端末の負荷は試行ごとに変動します。実行環境の表示はセッションで選択された方式で、演算ごとの実行先までは確認していません。再生を繰り返しても独立した人数、場所、観測時間は増えません。実機カメラの入力は測定していません。
 
+## 公開された計測記録を検証する
+
+下のZIPには70回分の計測記録と解析コードを収録しました。展開したフォルダーで次のコマンドを実行すると、2つの報告書とCSVの表を再集計できます。必要なのはPython 3.10以降のみで、映像やモデルは読み込みません。
+
+[**データと検証ツールを入手 · ZIP**](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [70回の計測記録から結果を確かめる](../data/browser-timing-v1/README.ja.md) · [チャンネル別 · CSV](../data/browser-timing-v1/all-channels.csv) · [1分ごと · CSV](../data/browser-timing-v1/minute-totals.csv)
+
+~~~sh
+python3 -B research/verify_browser_timing.py
+~~~
+
 ## 同じ条件で再計測する
 
 全履歴を取得したGitリポジトリでPython 3.12、Node、Chrome、npm、curlを使います。初期準備でダウンロードが必要です。先に[映像とモデルの利用条件](../media/SOURCES.ja.md)を確認してください。計測後の画面変更を含めないよう[本計測の版](https://github.com/aetherion-dt/aetherion-edge-vision/tree/5f9615f4e0dd97e635c13fe7e95b68976cddc0cb)と[入れ替え実験の版](https://github.com/aetherion-dt/aetherion-edge-vision/tree/21d11f33bdd869bce4465a59370b73632f38bd14)を固定しました。例ではGitの対象外の `work` に空のディレクトリを2つ作ります。実測時間は試行のたびに変わります。
@@ -126,6 +136,6 @@ python3 -m unittest test_cadence
 node research/check-cadence-unit.cjs
 ~~~
 
-[本計測](../outputs/cadence.json) · [入れ替え](../outputs/crossover.json) · [検証・集計コード](../research/summarize_cadence.py) · [ブラウザーの確認](../research/check-timing.cjs)。公開資料には集計、ファイルのハッシュ、状態変化の冒頭8秒のプレビューを含めました。ローカルの記録は計測時刻と状態を中心に、映像フレーム、関節、追跡番号を含みません。
+[本計測](../outputs/cadence.json) · [入れ替え](../outputs/crossover.json) · [検証・集計コード](../research/summarize_cadence.py) · [ブラウザーの確認](../research/check-timing.cjs)。報告書には集計値、SHA-256、短時間の比較実験の冒頭8秒間のプレビューが含まれています。別途公開した全記録には更新時刻とチャンネルの状態が入っています。映像フレーム、関節座標、追跡番号は含まれません。
 
 図は実際のブラウザー画面です。最初の図の縮小映像はLocal Black Biz（`roof`、CC BY 3.0）、Ds02006（`tipper`、パブリックドメイン）、Acabashi（`crane`、CC BY-SA 4.0）、Alamほか（`forward`、CC BY 4.0）のものです。[出典と加工内容](../media/SOURCES.ja.md)、[映像一覧](../media/provenance.json)をご覧ください。最初の合成画面は[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)です。[プロジェクトのコード](../LICENSE)はApache-2.0で、モデルの重みには別の条件が適用されます。
