@@ -4,6 +4,8 @@
 
 [네 동작 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=ko) · [낙상 알림 분석](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [검증 절차](../research/validation-protocol.ko.md) · [데이터 이력](../research/data-manifest.ko.md)
 
+[두 쪽 연구 요약 읽기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [PDF](research/Fall-Study-KO.pdf)
+
 **최근 움직임을 추가하면 정답으로 바뀐 영상도, 새로 틀린 영상도 있었습니다.** 재연 영상 100편에서 네 동작의 평균 재현율은 순간 자세 77%, 시계열 변화 73%였습니다. 별도 자료에서 알림 시각까지 비교하자 두 방법 모두 낙상 61건 중 34건을 찾았습니다. 시계열 방식에서는 일치하지 않은 알림이 20건 더 나왔습니다. 두 자료 모두 규모가 작고 기존 연구에 쓴 적이 있어 실제 현장의 탐지율을 예측하기 어렵습니다.
 
 ## 1. 영상에 나온 동작 구분하기

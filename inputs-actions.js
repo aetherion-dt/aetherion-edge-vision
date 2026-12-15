@@ -330,7 +330,7 @@ window.inputActionStudy = (() => {
     </div>
     <div class="phaseSummary"><span>${t("actionChanges")} · ${t(state.method)} · ${t(state.mask ? "maskJoints" : "clearJoints")}</span><strong>${clips - shift.unchanged} / ${clips}</strong></div>
     <p>${t("actionWarning")}</p>
-    <div class="labRefs"><a href="${doc("pose-actions")}">${t("actionMethodDoc")} ↗</a>
+    <div class="labRefs"><a hreflang="${lang()}" href="fall-study${lang() === "en" ? "" : "." + lang()}.html">${t("alResearchNote")} ↗</a><a href="${doc("pose-actions")}">${t("actionMethodDoc")} ↗</a>
      <a href="inputs.html?view=alerts&amp;lang=${lang()}">${t("alerts")} →</a>
      <a href="pose.html?lang=${lang()}">${t("actionToy")} →</a>
      <a href="timing.html?lang=${lang()}">${t("actionTiming")} →</a>

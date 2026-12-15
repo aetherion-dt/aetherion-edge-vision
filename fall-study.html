@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does motion help distinguish a fall? · Aetherion Edge Vision</title>
+<meta name="description" content="Using the same poses, mean recall for four actions was 77% with current pose and 73% with recent motion. In a separate interval test, both matched 34 of 61 staged falls.">
+<link rel="canonical" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">
+<link rel="alternate" hreflang="en" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">
+<link rel="alternate" hreflang="ko" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html">
+<link rel="alternate" hreflang="ja" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">
+<link rel="alternate" type="application/pdf" href="docs/research/Fall-Study-EN.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does motion help distinguish a fall?">
+<meta property="og:description" content="Using the same poses, mean recall for four actions was 77% with current pose and 73% with recent motion. In a separate interval test, both matched 34 of 61 staged falls.">
+<meta property="og:image" content="https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Does motion help distinguish a fall? Mean recall across four actions · 77% / 73%">
+<meta property="og:url" content="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fall-study.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Does motion help distinguish a fall?",
+  "inLanguage": "en",
+  "description": "Using the same poses, mean recall for four actions was 77% with current pose and 73% with recent motion. In a separate interval test, both matched 34 of 61 staged falls.",
+  "datePublished": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "Aetherion Co., Ltd.",
+    "url": "https://atrn.ai/"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Aetherion Edge Vision",
+    "codeRepository": "https://github.com/aetherion-dt/aetherion-edge-vision"
+  },
+  "url": "https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html",
+  "mainEntityOfPage": "https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html",
+  "image": "https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.png",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "https://doi.org/10.17632/7w7fccy7ky.5",
+    "https://doi.org/10.5281/zenodo.12921216",
+    "https://doi.org/10.5281/zenodo.13354453"
+  ]
+}</script>
+</head>
+<body>
+<nav aria-label="Language and PDF"><a class="name" href="./?lang=en"><span aria-hidden="true"></span>Aetherion Edge Vision</a><div><a lang="en" hreflang="en" href="fall-study.html" aria-current="page">English</a><a lang="ko" hreflang="ko" href="fall-study.ko.html">한국어</a><a lang="ja" hreflang="ja" href="fall-study.ja.html">日本語</a></div><a class="pdf" href="docs/research/Fall-Study-EN.pdf">Download PDF ↓</a></nav>
+<main>
+<article class="sheet">
+<header><a class="name" href="./?lang=en"><span aria-hidden="true"></span>Aetherion Edge Vision</a><span>Research note <i>01</i></span></header>
+<div class="intro">
+<div class="overline">Same poses, two decisions<time datetime="2026-12-15">15 December 2026</time></div>
+<h1>Does motion help distinguish a fall?</h1>
+<p class="lead">The classifier that used recent motion got one more sitting clip right, but missed three more falls and two more kneeling clips.</p>
+<div class="hero">
+<div class="caption"><strong>Mean recall across four actions</strong><span>CAUCAFall v5 · 100 staged clips · 10 participants</span></div><div class="score"><div><span>Current pose</span><b>77%</b></div><div><span>Motion trend</span><b>73%</b></div></div>
+</div>
+</div>
+<p>We trained on eight people at a time and tested the remaining two, so everyone was tested once. Both methods used the same 5 Hz poses. The second also used up to 1.5 s of earlier motion. Both needed the full clip for the final decision.</p>
+<figure><figcaption>Correct clips / all clips in each class</figcaption>
+<div class="bars legend"><span></span><b>Current pose</b><b>Motion trend</b></div><div class="bars"><span>Fall</span><span class="cell"><i aria-hidden="true"><em style="width:88.0%"></em></i><b>44<small> / 50</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:82.0%"></em></i><b>41<small> / 50</small></b></span></div><div class="bars"><span>Sit down</span><span class="cell"><i aria-hidden="true"><em style="width:70.0%"></em></i><b>7<small> / 10</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:80.0%"></em></i><b>8<small> / 10</small></b></span></div><div class="bars"><span>Kneel</span><span class="cell"><i aria-hidden="true"><em style="width:90.0%"></em></i><b>9<small> / 10</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:70.0%"></em></i><b>7<small> / 10</small></b></span></div><div class="bars"><span>Pick up</span><span class="cell"><i aria-hidden="true"><em style="width:60.0%"></em></i><b>6<small> / 10</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:60.0%"></em></i><b>6<small> / 10</small></b></span></div><div class="bars"><span>Walk or hop</span><span class="cell"><i aria-hidden="true"><em style="width:55.0%"></em></i><b>11<small> / 20</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:85.0%"></em></i><b>17<small> / 20</small></b></span></div></figure>
+<div class="notes"><section><h2>What the total leaves out</h2><p>Motion corrected nine clips and lost seven that the pose alone had classified correctly. Six extra correct walks or hops lifted the total from 77 to 79. These two actions form the separate “other” class.</p></section>
+<section><h2>What the difference means</h2><p>Each of the first four actions has equal weight. Abstentions stay in the denominator. The difference was −4 percentage points. A 95% interval from resampling participants 5,000 times spanned −13 to +4.5 points. This sample gives no clear winner.</p></section></div>
+<aside><b>Hiding joints near the bottom</b> Hiding joints in the bottom 35% reduced mean recall to 32.5% and 40%. We removed coordinates after pose extraction. Real occlusion can change the extraction itself.</aside>
+<footer><div><a href="inputs.html?view=actions&amp;lang=en">Compare clips ↗</a></div><div><a href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">Read online ↗</a></div><span>1 / 2</span></footer>
+</article>
+<article class="sheet" id="intervals">
+<header><a class="name" href="./?lang=en"><span aria-hidden="true"></span>Aetherion Edge Vision</a><span>Research note <i>02</i></span></header>
+<div class="overline">GMDCSA-24 v2.1<span>15 December 2026</span></div>
+<h2 class="title">Did the alert arrive during the fall?</h2>
+<p class="lead">We replayed previously studied GMDCSA-24 recordings with v2.1 annotations. After excluding two clips without clear time bounds, we kept 61 staged falls and 65 everyday clips from three participants.</p>
+<figure class="band"><figcaption>Motion trend · 61 reference falls</figcaption><div class="stack" style="--ratio:34fr 20fr 7fr"><div style="--part:34"><b>34</b>Matched</div><div style="--part:20"><b>20</b>Too little overlap</div><div style="--part:7"><b>7</b>No alert</div></div></figure>
+<p>At each 200 ms step we used only current and earlier poses. We joined alert gaps up to 300 ms. A match needs at least 30% overlap in time, measured as intersection divided by union. Each fall can match one alert. Extra or misaligned alerts remain in the count.</p>
+<table><caption>Unmasked poses at 5 Hz · temporal IoU ≥ 0.3</caption><thead><tr><th scope="col">Method</th><th scope="col">Matches</th><th scope="col">Unmatched alerts</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Held samples</th></tr></thead><tbody><tr><th scope="row">Current pose</th><td data-field="Matches">34</td><td data-field="Unmatched alerts">85</td><td data-field="Precision">28.6%</td><td data-field="Recall">55.7%</td><td data-field="Held samples">20.8%</td></tr><tr><th scope="row">Motion trend</th><td data-field="Matches">34</td><td data-field="Unmatched alerts">105</td><td data-field="Precision">24.5%</td><td data-field="Recall">55.7%</td><td data-field="Held samples">27.2%</td></tr><tr><th scope="row">Torso tilt</th><td data-field="Matches">35</td><td data-field="Unmatched alerts">126</td><td data-field="Precision">21.7%</td><td data-field="Recall">57.4%</td><td data-field="Held samples">11.5%</td></tr><tr><th scope="row">TCN 16</th><td data-field="Matches">0</td><td data-field="Unmatched alerts">107</td><td data-field="Precision">0.0%</td><td data-field="Recall">0.0%</td><td data-field="Held samples">17.7%</td></tr></tbody></table>
+<div class="notes"><section><h3>20 more unmatched alerts</h3><p>For the motion method, 55 of 105 unmatched alerts came from everyday clips. After removing early alerts, both methods had an estimated median delay of 0.7 s among matches. We used nominal video time. A lower 35% joint mask left each method with only 4 matches.</p></section>
+<section><h3>Why no TCN matches?</h3><p>TCN 16 learned from a separate GMDCSA participant. It produced short alerts. A later check found that 48 of 55 alerts in fall clips were too short to meet the 30% rule even if fully inside the fall. Labels may include time lying down.</p></section></div>
+<aside>Exploratory replay on previously viewed recordings. Two participants shared a room. These data cannot establish field reliability, medical performance or false alerts per hour.</aside>
+<div class="source"><p>Data by Eraso et al. and Alam et al. · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p><a href="https://doi.org/10.17632/7w7fccy7ky.5">CAUCAFall v5</a> · <a href="https://doi.org/10.5281/zenodo.12921216">GMDCSA-24 v2.0</a> · <a href="https://doi.org/10.5281/zenodo.13354453">v2.1</a> · <a href="outputs/action-study.json">Clip counts</a> · <a href="outputs/alert-study.json">Alert counts</a></p></div>
+<footer><div><a href="inputs.html?view=alerts&amp;lang=en">Explore alerts ↗</a></div><div><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/pose-actions.md">Methods and sources ↗</a></div><span>2 / 2</span></footer>
+</article>
+</main>
+</body>
+</html>

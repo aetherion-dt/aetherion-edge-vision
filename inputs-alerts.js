@@ -242,7 +242,7 @@ window.inputAlertStudy = (() => {
   function links() {
     const { t, doc, git, lang } = ui;
     return `<section class="paper"><div class="blockHead"><h2>${t("alLimits")}</h2><button id="saveAlerts" type="button">${t("download")}</button></div><p>${t("alNotes")}</p>
-    <div class="labRefs"><a href="${doc("pose-actions")}#intervals">${t("alDoc")} ↗</a><a href="inputs.html?view=actions&amp;dataset=gmd&amp;lang=${lang()}">${t("actions")} →</a><a href="${git}research/alert-plan.json">${t("actionProtocol")} ↗</a>
+    <div class="labRefs"><a hreflang="${lang()}" href="fall-study${lang() === "en" ? "" : "." + lang()}.html">${t("alResearchNote")} ↗</a><a href="${doc("pose-actions")}#intervals">${t("alDoc")} ↗</a><a href="inputs.html?view=actions&amp;dataset=gmd&amp;lang=${lang()}">${t("actions")} →</a><a href="${git}research/alert-plan.json">${t("actionProtocol")} ↗</a>
      <a href="https://zenodo.org/records/13354453">GMDCSA-24 v2.1 ↗</a>
      <a href="outputs/alert-study.json">${t("results")} JSON</a></div></section>`;
   }

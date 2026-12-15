@@ -4,6 +4,8 @@
 
 [Compare four actions](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=en) · [Examine fall alerts](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Protocol](../research/validation-protocol.md) · [Data history](../research/data-manifest.md)
 
+[Read the two-page brief](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [PDF](research/Fall-Study-EN.pdf)
+
 **Recent motion helped with some clips and hurt on others.** On 100 staged clips, mean recall across four actions was 77% for current pose and 73% with motion trends. On a separate set of timed recordings both matched 34 of 61 falls. Motion trends produced 20 more unmatched alerts. These are small, previously examined datasets. Neither result establishes how often a deployed system would alert correctly.
 
 ## 1. Which action appears in the clip?

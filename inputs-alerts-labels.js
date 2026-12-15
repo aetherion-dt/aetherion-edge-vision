@@ -1,4 +1,9 @@
 Object.assign(window.inputLabels, {
+  alResearchNote: [
+    "Fall study and PDF",
+    "낙상 연구 요약과 PDF",
+    "転倒研究の概要とPDF",
+  ],
   alerts: ["Fall alerts", "낙상 알림", "転倒アラート"],
   alTitle: [
     "Did the alert cover the fall?",

@@ -4,6 +4,8 @@
 
 [4動作を比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=ja) · [転倒アラートを分析](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [評価手順](../research/validation-protocol.ja.md) · [データの使用履歴](../research/data-manifest.ja.md)
 
+[2ページの概要を読む](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [PDF](research/Fall-Study-JA.pdf)
+
 **動きを加えて正解に変わった動画もあれば、新たに間違えた動画もありました。** 動作を再現した動画100本で、4動作の平均再現率はその時点の姿勢で77%、動きの傾向を加えると73%でした。別のデータで時刻まで照合すると、両手法とも転倒61件のうち34件を検出しました。動きを加えた手法では、転倒と一致しないアラートが20件多く出ました。いずれも過去に使った小規模なデータで、現場での検出率までは分かりません。
 
 ## 1. 動画に映った動作を見分ける

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直前の動きで転倒を見分けやすくなるか · Aetherion Edge Vision</title>
+<meta name="description" content="同じ姿勢データで4動作を比べた平均再現率は、姿勢だけで77%、動きを加えると73%でした。別の区間評価ではどちらも再現した転倒61件中34件を検出しました。">
+<link rel="canonical" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html">
+<link rel="alternate" hreflang="en" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">
+<link rel="alternate" hreflang="ko" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html">
+<link rel="alternate" hreflang="ja" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html">
+<link rel="alternate" type="application/pdf" href="docs/research/Fall-Study-JA.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="直前の動きで転倒を見分けやすくなるか">
+<meta property="og:description" content="同じ姿勢データで4動作を比べた平均再現率は、姿勢だけで77%、動きを加えると73%でした。別の区間評価ではどちらも再現した転倒61件中34件を検出しました。">
+<meta property="og:image" content="https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="直前の動きで転倒を見分けやすくなるか 4動作の平均再現率 · 77% / 73%">
+<meta property="og:url" content="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fall-study.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "直前の動きで転倒を見分けやすくなるか",
+  "inLanguage": "ja",
+  "description": "同じ姿勢データで4動作を比べた平均再現率は、姿勢だけで77%、動きを加えると73%でした。別の区間評価ではどちらも再現した転倒61件中34件を検出しました。",
+  "datePublished": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "Aetherion Co., Ltd.",
+    "url": "https://atrn.ai/"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Aetherion Edge Vision",
+    "codeRepository": "https://github.com/aetherion-dt/aetherion-edge-vision"
+  },
+  "url": "https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html",
+  "mainEntityOfPage": "https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html",
+  "image": "https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.png",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "https://doi.org/10.17632/7w7fccy7ky.5",
+    "https://doi.org/10.5281/zenodo.12921216",
+    "https://doi.org/10.5281/zenodo.13354453"
+  ]
+}</script>
+</head>
+<body>
+<nav aria-label="言語とPDF"><a class="name" href="./?lang=ja"><span aria-hidden="true"></span>Aetherion Edge Vision</a><div><a lang="en" hreflang="en" href="fall-study.html">English</a><a lang="ko" hreflang="ko" href="fall-study.ko.html">한국어</a><a lang="ja" hreflang="ja" href="fall-study.ja.html" aria-current="page">日本語</a></div><a class="pdf" href="docs/research/Fall-Study-JA.pdf">PDFを保存 ↓</a></nav>
+<main>
+<article class="sheet">
+<header><a class="name" href="./?lang=ja"><span aria-hidden="true"></span>Aetherion Edge Vision</a><span>研究ノート <i>01</i></span></header>
+<div class="intro">
+<div class="overline">同じ姿勢データで2つの判定<time datetime="2026-12-15">2026年12月15日</time></div>
+<h1>直前の動きで転倒を見分けやすくなるか</h1>
+<p class="lead">動きを加えると座る動作は見分けやすくなりましたが、転倒とひざまずく動作の見逃しが増えました。正解総数だけでは見えない違いです。</p>
+<div class="hero">
+<div class="caption"><strong>4動作の平均再現率</strong><span>CAUCAFall v5・再現動画100本・参加者10人</span></div><div class="score"><div><span>その時点の姿勢</span><b>77%</b></div><div><span>動きの傾向</span><b>73%</b></div></div>
+</div>
+</div>
+<p>8人分で学習し、残り2人分で評価する手順を繰り返し、全員を1度ずつ評価しました。両手法とも同じ5Hzの姿勢を使い、一方には直前1.5秒以内の変化を加えました。どちらも最終判定には動画全体が必要です。</p>
+<figure><figcaption>動作別の正解数 / 動画数</figcaption>
+<div class="bars legend"><span></span><b>その時点の姿勢</b><b>動きの傾向</b></div><div class="bars"><span>転倒</span><span class="cell"><i aria-hidden="true"><em style="width:88.0%"></em></i><b>44<small> / 50</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:82.0%"></em></i><b>41<small> / 50</small></b></span></div><div class="bars"><span>座る</span><span class="cell"><i aria-hidden="true"><em style="width:70.0%"></em></i><b>7<small> / 10</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:80.0%"></em></i><b>8<small> / 10</small></b></span></div><div class="bars"><span>ひざまずく</span><span class="cell"><i aria-hidden="true"><em style="width:90.0%"></em></i><b>9<small> / 10</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:70.0%"></em></i><b>7<small> / 10</small></b></span></div><div class="bars"><span>物を拾う</span><span class="cell"><i aria-hidden="true"><em style="width:60.0%"></em></i><b>6<small> / 10</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:60.0%"></em></i><b>6<small> / 10</small></b></span></div><div class="bars"><span>歩く・跳ぶ</span><span class="cell"><i aria-hidden="true"><em style="width:55.0%"></em></i><b>11<small> / 20</small></b></span><span class="cell"><i aria-hidden="true"><em style="width:85.0%"></em></i><b>17<small> / 20</small></b></span></div></figure>
+<div class="notes"><section><h2>合計から見えない違い</h2><p>動きを加えると9本が新たに正解し、姿勢だけで正解した7本を見逃しました。歩行と跳躍で正解が6本増え、全体では77本から79本になりました。この2動作は「その他」として分けています。</p></section>
+<section><h2>差の読み方</h2><p>最初の4動作を同じ重みで平均し、保留も分母に含めました。差は−4ポイントでした。参加者を5,000回復元抽出した95%区間は−13〜+4.5ポイントです。この標本から優劣は判断できません。</p></section></div>
+<aside><b>下部の関節を隠すと</b> 画面下部35%の関節を隠すと平均再現率はそれぞれ32.5%、40%に下がりました。今回は抽出後の座標を除きました。実際の遮蔽では姿勢の推定自体も変わり得ます。</aside>
+<footer><div><a href="inputs.html?view=actions&amp;lang=ja">動作ごとに比較 ↗</a></div><div><a href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html">ウェブで読む ↗</a></div><span>1 / 2</span></footer>
+</article>
+<article class="sheet" id="intervals">
+<header><a class="name" href="./?lang=ja"><span aria-hidden="true"></span>Aetherion Edge Vision</a><span>研究ノート <i>02</i></span></header>
+<div class="overline">GMDCSA-24 v2.1<span>2026年12月15日</span></div>
+<h2 class="title">転倒の時間帯にアラートが出たか</h2>
+<p class="lead">過去に使用したGMDCSA-24の映像にv2.1の時刻情報を適用しました。区間を確定できない2本を除き、参加者3人の転倒の再現61本と日常動作65本を評価しました。</p>
+<figure class="band"><figcaption>動きの傾向・転倒61件の内訳</figcaption><div class="stack" style="--ratio:34fr 20fr 7fr"><div style="--part:34"><b>34</b>一致</div><div style="--part:20"><b>20</b>重なり不足</div><div style="--part:7"><b>7</b>アラートなし</div></div></figure>
+<p>200ミリ秒ごとに現在と過去の姿勢だけで判定し、間隔が300ミリ秒以下のアラートを結合しました。共通部分を和集合の長さで割った値が0.3以上のとき、転倒1件にアラート1件を対応付けました。余分な通知や時間がずれた通知も数えました。</p>
+<table><caption>マスクなし・5Hz・時間IoU ≥ 0.3</caption><thead><tr><th scope="col">手法</th><th scope="col">一致</th><th scope="col">不一致の通知</th><th scope="col">適合率</th><th scope="col">再現率</th><th scope="col">保留率</th></tr></thead><tbody><tr><th scope="row">その時点の姿勢</th><td data-field="一致">34</td><td data-field="不一致の通知">85</td><td data-field="適合率">28.6%</td><td data-field="再現率">55.7%</td><td data-field="保留率">20.8%</td></tr><tr><th scope="row">動きの傾向</th><td data-field="一致">34</td><td data-field="不一致の通知">105</td><td data-field="適合率">24.5%</td><td data-field="再現率">55.7%</td><td data-field="保留率">27.2%</td></tr><tr><th scope="row">上体の傾き</th><td data-field="一致">35</td><td data-field="不一致の通知">126</td><td data-field="適合率">21.7%</td><td data-field="再現率">57.4%</td><td data-field="保留率">11.5%</td></tr><tr><th scope="row">TCN 16</th><td data-field="一致">0</td><td data-field="不一致の通知">107</td><td data-field="適合率">0.0%</td><td data-field="再現率">0.0%</td><td data-field="保留率">17.7%</td></tr></tbody></table>
+<div class="notes"><section><h3>再現率は同じ、余分な通知は20件増</h3><p>動きを見る手法の不一致105件のうち55件は日常動作で発生しました。早期分を除く遅れの中央値は両手法とも0.7秒で、標本の時刻からの推定です。下部35%の関節を隠すと、どちらも検出は4件に減りました。</p></section>
+<section><h3>TCNの一致が0件だった理由</h3><p>TCN 16はGMDCSAの別の参加者で学習しました。後から長さを調べると、転倒動画のアラート55件中48件は区間内に収まっても30%に届かない短さでした。注釈は倒れた後の時間も含み得ます。</p></section></div>
+<aside>過去に見た映像を再利用した探索研究です。参加者のうち2人は同じ部屋で撮影しました。現場での信頼性や医療上の性能、1時間あたりの誤報数は判断できません。</aside>
+<div class="source"><p>データ提供 Eraso ほか、Alam ほか · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p><a href="https://doi.org/10.17632/7w7fccy7ky.5">CAUCAFall v5</a> · <a href="https://doi.org/10.5281/zenodo.12921216">GMDCSA-24 v2.0</a> · <a href="https://doi.org/10.5281/zenodo.13354453">v2.1</a> · <a href="outputs/action-study.json">動画の集計</a> · <a href="outputs/alert-study.json">通知の集計</a></p></div>
+<footer><div><a href="inputs.html?view=alerts&amp;lang=ja">アラートを比較 ↗</a></div><div><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/pose-actions.ja.md">手法と出典 ↗</a></div><span>2 / 2</span></footer>
+</article>
+</main>
+</body>
+</html>
