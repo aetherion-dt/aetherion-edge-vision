@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "base": "c1d03f651f210aac8dda333e920782b2f9689269",
+  "question": "How far is the media element playhead from the timestamp of the exact frame copied for inference? Which part of a UI update follows worker completion?",
+  "scope": "Descriptive pilot on one foreground Chrome instance at a time. Repeated public clips on one host. Exclude exploratory API checks, fault injection and review screenshots. These samples do not extend the archived 70 trials.",
+  "clips": ["roof", "tipper", "crane", "forward"],
+  "models": ["fire", "vehicle", "ppe", "multi"],
+  "frames": [180, 160, 180, 130],
+  "fps": 20,
+  "durationMS": 60000,
+  "warmupEach": 3,
+  "order": ["round", "deadline", "deadline", "round"],
+  "config": {
+    "viewport": [1440, 1024],
+    "provider": "WASM",
+    "speed": 1,
+    "metadata": true,
+    "gap": true,
+    "adaptive": false,
+    "visual": false,
+    "recover": false,
+    "evidence": false
+  },
+  "protocol": "Open a fresh local browser and model worker for each run. After at least three completed updates per channel, set time zero. Include all DOM updates with shown time in [0, 60000) ms. Keep their capture time even if it precedes zero. Keep all repeated PTS values. Include a missing PTS as unavailable and exclude it only from paired PTS metrics.",
+  "capture": "When supported, read the timestamp in microseconds from the same VideoFrame passed to drawImage. Read video.currentTime immediately before capture. Keep the existing player clock for detector and temporal logic. Original display photons and sensor time are unobserved. Completion is the worker response timestamp and shown is the synchronous DOM/canvas update.",
+  "columns": ["channel", "segment", "playheadUS", "frameUS", "capturedUS", "completedUS", "receivedUS", "shownUS", "kind"],
+  "precision": "Integer microseconds. Browser precision may be lower. Allow up to 1 ms of cross-context clock rounding in either direction. A missing frameUS is null. Negative completion-to-DOM values within tolerance are retained.",
+  "metrics": "Report counts, signed frame PTS minus playhead, absolute difference, threshold at or above 25000 us, capture-to-completion, completion-to-DOM and total capture-to-DOM. Use nearest ranks at 0.50 and 0.95. Give trial and channel breakdowns. Report same-PTS repeats only inside one channel and segment. Never compare time across a seek or loop.",
+  "validity": "Verify software, media and runtime hashes. Reject a hidden tab, other provider, nonlocal request, browser error, missing channel, stale segment, nonmonotone update clocks, unrecognized frame timestamp or incomplete cleanup. Keep explicit counts of input boundaries and discarded jobs. Restart invalid runs in the same slot and record why. Do not select runs by their results.",
+  "limits": "No device ranking, model accuracy, independent events, sensor latency, physical display latency or causal speedup. No camera, user file, wall time, personal identifier, pixels, boxes, coordinates or tracks in the trace."
+}
