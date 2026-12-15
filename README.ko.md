@@ -6,6 +6,8 @@
 
 [**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
 
+**낙상 경보 비교**　[뒤로 넘어지는 3.80초 열기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)　·　[영상 없이 스켈레톤만](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)　·　[경보 종료 시점 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
+
 [**세 실험 한눈에 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko) · [원시 측정 데이터 v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
@@ -52,6 +54,21 @@
 화재·연기·안전모 미착용·쓰러짐 표시는 사람이 확인할 후보입니다. 연기 모델은 밝기 변화에도 반응합니다. 연구용 데모를 생명·안전 경보나 개인에 대한 조치의 근거로 사용하지 마세요.
 
 위 화면과 별도로, Mac 한 대에서 화재·차량·작업자·쓰러짐 재연 영상 4편을 1배속으로 35분 재생했습니다. 결과가 총 11,986회 갱신됐고, 채널별로 초당 1.426–1.428회였습니다. 네 채널을 합쳐 갱신 간격이 1초를 넘긴 경우는 11번이었고 최장 간격은 1.58초였습니다. 그사이 짧은 사건은 놓칠 수 있습니다. [측정값](outputs/four-streams.json) · [방법과 한계](docs/detector-trial.ko.md)
+
+## 낙상 경보가 처음 울린 순간 비교하기
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/fall-review/mobile.ko.jpg">
+  <img src="docs/images/fall-review/player.ko.jpg" alt="한국어 데모에서 같은 76번 프레임을 보고 순간 자세는 일상 동작, 시계열은 낙상 경보로 판정한 화면">
+</picture>
+
+[뒤로 넘어지는 장면](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)에서 **시계열은 3.80초, 순간 자세는 4.20초**에 첫 경보를 냅니다. 두 카드의 첫 경보 시각을 번갈아 눌러 보세요. 하단 35%의 관절을 가리거나 표본을 절반으로 줄이면 경보와 판정 보류 구간이 바뀝니다. 이 6편은 배포 영상에서 미리 계산한 사례입니다. [스켈레톤 전용 링크](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)는 원본 영상을 요청하지 않습니다.
+
+[4채널 실시간 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=ko)에서 **AI 시작**을 누르면 브라우저에서 AI가 실행됩니다. 공개 낙상 영상 3편에서 나온 **낙상 후보 → 이 시점의 두 방식 비교**를 선택하면 경보 전후 최대 5초를 확인할 수 있습니다. 비교 창을 닫아도 채널과 필터가 유지됩니다. 관제 경보와 두 연구용 판정은 서로 다른 규칙을 사용합니다.
+
+[별도로 분석한 원본 영상 126편](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)에서는 첫 경보를 그대로 두고 시계열 경보의 종료만 0.8초 늦춰 봤습니다. 주석과 일치한 낙상은 **34건에서 45건**으로 늘었지만, 일상 영상에서 경보가 울린 시간도 **95.8초에서 129.0초**로 늘었습니다. 첫 감지가 빨라진 사례는 없습니다. [연구 방법과 한계](docs/fall-review.ko.md) · [결과 차트](docs/images/fall-review/analysis.ko.jpg) · [모바일 화면](docs/images/fall-review/mobile.ko.jpg)
+
+*실제 웹 데모 캡처. Alam 외, GMDCSA-24. CC BY 4.0 영상의 발췌·크기 조정·포즈 표시와 변경 내역은 [출처](media/SOURCES.ko.md#fall-review-examples)를 참고하세요.*
 
 ## 알림이 낙상 시간대에 울렸을까요?
 

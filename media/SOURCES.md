@@ -222,8 +222,12 @@ To reproduce the cuts with local originals named by the [ledger](provenance.json
 python3 research/extract_distance.py /path/to/originals /path/to/new-directory
 ```
 
+<a id="fall-review-examples"></a>
+
 ## Fall review · six public excerpts
 
 Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) + [v2.1](https://zenodo.org/records/13354453) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 The six alert-pose PNG sheets and [decision timelines](../outputs/alert-playback.json) use the v2.0 videos and v2.1 annotations credited above. We sampled the distributed, silent 960×540 files at 5 Hz, drew the limbs without facial features, simulated missing joints and reduced sampling, and computed both decisions on the same input. No additional recordings or pose model weights are bundled.
+
+The [desktop and mobile screenshots](../docs/images/fall-review) show the distributed backward-fall excerpt at 3.80 s with a face-free joint overlay and decision timelines. The separate analysis screenshots show aggregate results. These [browser captures](../research/capture-fall-review.cjs) retain the GMDCSA-24 credits and CC BY 4.0 terms above. [Methods and limits](../docs/fall-review.md).

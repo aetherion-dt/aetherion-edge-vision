@@ -6,6 +6,8 @@
 
 [**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
 
+**転倒アラートの比較**　[後方への転倒を3.80秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)　·　[映像を読み込まずに骨格だけを見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)　·　[警報の長さを変える](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)
+
 [**3つの実験を見る**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja#researchNow)　[直前の動きで転倒を見分けやすくなるか](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [2ページのPDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf) · [転倒アラートを比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [4映像の計測結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja) · [計測データ v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
@@ -52,6 +54,21 @@
 炎・煙・ヘルメット未着用・転倒の表示は、人が映像を確認するための候補です。煙のモデルは明るさの変化にも反応します。この研究用デモを緊急時の警報や個人に対する判断の根拠にしないでください。
 
 上の画面とは別に、1台のMacで公開映像4本を等速で35分間再生しました。表示の更新は計11,986回、各チャンネルで毎秒1.426–1.428回でした。更新間隔が1秒を超えたのは4チャンネルで計11回、最長は1.58秒でした。更新の合間に短い出来事を見逃す可能性があります。[測定値](outputs/four-streams.json) · [方法と限界](docs/detector-trial.ja.md)
+
+## 最初に警報が出た時刻を比べる
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/fall-review/mobile.ja.jpg">
+  <img src="docs/images/fall-review/player.ja.jpg" alt="76フレーム目の同じ姿勢に対し、単一フレームでは日常動作、時系列では転倒の疑いと表示された日本語のデモ画面">
+</picture>
+
+[後方に倒れる場面](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)では、最初に警報が出たのは**時系列で3.80秒、単一フレームで4.20秒**です。2つの時刻を交互に押すと、判定が分かれた瞬間を確認できます。画面下部35%の関節を隠したり、観測回数を半分にしたりすると、どこで判定が変わり、どこで保留になったかが分かります。再生例6本には配布映像から事前に計算した結果を使っています。[骨格のみの表示](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)では映像を読み込みません。
+
+[4チャンネルのライブ監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=ja)で「AI 開始」を押すと、ブラウザ上でモデルが動きます。対応する公開映像3本で「転倒の疑い」を選び、**この時刻で比較**を押すと、警報の前後を最大5秒ずつ確認できます。監視に戻ってもチャンネルと絞り込み条件は変わりません。ライブ監視と研究用の2方式では判定規則が異なります。
+
+[元映像126本を使った別の分析](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)では、時系列方式で警報の終了を0.8秒遅らせました。注釈と一致した転倒は**34件から45件**に増え、日常動作中に警報が出ていた時間も**95.8秒から129.0秒**に延びました。最初の警報が早まった例はありません。[手法と限界](docs/fall-review.ja.md) · [結果のグラフ](docs/images/fall-review/analysis.ja.jpg) · [スマートフォンでの表示](docs/images/fall-review/mobile.ja.jpg)
+
+*実際の画面をキャプチャしました。Alam ほかによる GMDCSA-24（CC BY 4.0）を使用しています。映像の抜粋、縮小、骨格の重ね合わせについては[出典と加工内容](media/SOURCES.ja.md#fall-review-examples)をご覧ください。*
 
 ## 転倒の時間帯にアラートが出たか
 

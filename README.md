@@ -6,6 +6,8 @@
 
 [**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
 
+**Fall alert replay**　[Start at 3.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76)　·　[View the skeleton without loading video](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose)　·　[Change the alarm duration](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
+
 [**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en) · [Timing data v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
@@ -52,6 +54,21 @@ Open the [distant fire examples](https://aetherion-dt.github.io/aetherion-edge-v
 Flames, smoke, missing helmets and falls are **candidates for human review**. The smoke model can respond to brightness changes. Do not rely on this research demo for emergency alerts or decisions about individuals.
 
 In a separate test on one Mac, four public clips played at 1× for 35 minutes. The monitor displayed 11,986 results, or 1.426–1.428 updates/s per channel. Across all four channels, 11 gaps exceeded one second. The longest lasted 1.58 seconds. Short events can fall between updates. [Timing data](outputs/four-streams.json) · [Method and limits](docs/detector-trial.md)
+
+## When did each method first raise an alert?
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/fall-review/mobile.jpg">
+  <img src="docs/images/fall-review/player.jpg" alt="At frame 76, the single-frame card shows daily activity while the motion-history card shows a fall alert. Both use the same pose.">
+</picture>
+
+In the [backward fall](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76), **motion history first alerts at 3.80 s and the single frame at 4.20 s**. Click the two first-alert times to jump between them. Mask joints in the bottom 35% of the image or halve the sampling rate to see which decisions change. These six examples use precomputed decisions from the distributed video files. [Skeleton-only mode](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose) loads no video.
+
+In [live monitoring](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=en), select **Start AI** to run the model in your browser. On three public fall clips, select a possible fall and then **Compare at this time**. Inspect up to five seconds on each side of the alert, then return with the same channels and filters. Live monitoring and the two recorded classifiers use different decision rules.
+
+In a [separate analysis of 126 source recordings](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis), we extended the motion alarms by 0.8 s. Matches rose from **34 to 45**, and time in alarm during daily activities rose from **95.8 to 129.0 s**. Every first alarm still started at the same time. [Methods and limits](docs/fall-review.md) · [Results chart](docs/images/fall-review/analysis.jpg) · [Mobile view](docs/images/fall-review/mobile.jpg)
+
+*Actual browser capture. GMDCSA-24 by Alam et al., CC BY 4.0. [Credits and edits](media/SOURCES.md#fall-review-examples) cover excerpts, resizing and pose overlays.*
 
 ## Does an alert cover the fall?
 

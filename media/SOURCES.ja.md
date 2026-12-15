@@ -223,8 +223,12 @@ python3 research/render_guide.py --check
 python3 research/extract_distance.py /path/to/originals /path/to/new-directory
 ```
 
+<a id="fall-review-examples"></a>
+
 ## 転倒アラートの検証に使った公開映像6本
 
 Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCSA-24 v2.0](https://zenodo.org/records/12921216) + [v2.1](https://zenodo.org/records/13354453) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ファイル名が alert-pose で始まる6枚のPNGと[各時点の判定](../outputs/alert-playback.json)は、上記の v2.0 の映像と v2.1 の注釈に基づきます。無音の配布映像（960×540）から毎秒5回、顔を除く関節を抽出し、線で結びました。一部の関節を隠す条件や観測間隔を変える条件でも、両方式に同じ入力を与えました。追加の映像や姿勢推定モデルの重みは同梱していません。
+
+[デスクトップとスマートフォンの画面](../docs/images/fall-review)には、後方に倒れる配布映像の3.80秒の場面に顔を除く骨格と判定の時間軸を重ねました。分析画面は集計結果を示します。[画面のキャプチャ](../research/capture-fall-review.cjs)でも上記の GMDCSA-24 の著作者表示と CC BY 4.0 の条件を維持します。[手法と限界](../docs/fall-review.ja.md)。
