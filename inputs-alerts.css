@@ -1,0 +1,283 @@
+/* Interval counts stay visible when the selected method changes. */
+.alCards,
+.alGrid {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.alCards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#inputsLab .alCards button {
+  text-align: left;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 16px;
+  background: var(--paper) !important;
+  color: var(--labels) !important;
+  font-weight: 500;
+}
+#inputsLab .alCards button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--primary) inset;
+  border-color: var(--primary) !important;
+}
+#inputsLab .alCards button:hover {
+  border-color: var(--secondary) !important;
+}
+.alLabel,
+.alPair,
+.alStats > div,
+.alNumber,
+.alBand > div:first-child {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.alPair,
+.alLabel,
+.alNumber,
+.alRate {
+  align-self: stretch;
+}
+.alLabel {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 750;
+}
+.alLabel > span {
+  color: var(--primary);
+}
+.alNumber {
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 16px;
+}
+#inputsLab .alNumber b {
+  font-size: 35px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.alNumber span {
+  color: var(--labels);
+  font-size: 13px;
+  margin-left: auto;
+  text-align: right;
+}
+.alRate {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 5px;
+}
+.alRate > span:last-child {
+  grid-column: 1/-1;
+  display: block;
+  height: 7px;
+  background: var(--stroke);
+  border-radius: 5px;
+}
+.alRate i {
+  height: 100%;
+  display: block;
+  background: var(--primary);
+  border-radius: inherit;
+}
+.alRate + .alRate {
+  margin-bottom: 8px;
+}
+.alRate + .alRate i {
+  background: var(--secondary);
+}
+.alPair {
+  border-top: 1px solid var(--stroke);
+  padding-top: 7px;
+}
+.alPair b,
+.alRate b,
+.alStats dd {
+  font-weight: 700;
+  font-family: var(--code);
+  color: var(--ink);
+  text-align: right;
+}
+.alFoot {
+  font-size: 14px;
+}
+#alertDetail h2 {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.45;
+  margin: 27px 0 12px;
+}
+#alertDetail h3 {
+  margin: 0 0 17px;
+  line-height: 1.4;
+  font-size: 20px;
+}
+#alertDetail p {
+  font-size: 14px;
+  margin-top: 15px;
+}
+#inputsLab .alWrap {
+  background: transparent !important;
+}
+.alTiles {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 13px;
+}
+#inputsLab .alTiles .alCell {
+  width: 100%;
+  min-height: 20px;
+}
+@media (max-width: 550px) {
+  .alTiles {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 3px;
+  }
+}
+.alCell {
+  font: 600 12px/1 var(--code);
+  display: inline-grid;
+  place-content: center;
+  min-height: 18px;
+  width: 15px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.alCell.kind0 {
+  background: var(--wash);
+  color: var(--primary);
+}
+.alCell.kind1 {
+  color: var(--caution);
+}
+.alCell.kind2 {
+  background: var(--pale);
+  color: var(--labels);
+  border-style: dashed;
+}
+.alLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--labels);
+}
+.alStats > div {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 14px;
+}
+.alStats dd {
+  flex: 0 0 auto;
+}
+.alBand {
+  color: var(--labels);
+  margin: 19px 0 16px;
+  font-size: 14px;
+}
+.alBand > div + div {
+  margin-top: 6px;
+  border-radius: 5px;
+  background: var(--pale);
+  height: 18px;
+}
+.alBand > div > span:only-child {
+  background: var(--secondary);
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+}
+.alBand + .alBand > div > span:only-child {
+  background: var(--primary);
+}
+.alBound {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--pale);
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--labels);
+}
+#inputsLab .alBound b {
+  color: var(--caution);
+  font-size: 23px;
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 1080px) {
+  .alCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 830px) {
+  .alGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .alCards {
+    gap: 8px;
+  }
+  #inputsLab .alCards button {
+    padding: 11px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .alNumber {
+    flex-wrap: wrap;
+    font-size: 13px;
+    gap: 4px;
+  }
+  #inputsLab .alNumber b {
+    font-size: 25px;
+  }
+  .alNumber span {
+    flex-basis: 100%;
+    text-align: left;
+    font-size: 12px;
+  }
+  .alLabel {
+    font-size: 14px;
+    gap: 2px;
+  }
+  .alPair {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .alPair b {
+    font-size: 13px;
+  }
+  .alStats > div {
+    flex-wrap: wrap;
+    gap: 1px 8px;
+  }
+  .alBound {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .alStats dd {
+    flex: 0 1 auto;
+  }
+  .alCell {
+    width: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .alRate {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .alRate b {
+    text-align: left;
+  }
+}

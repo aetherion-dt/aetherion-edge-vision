@@ -1,0 +1,596 @@
+/* Whole-clip action results. Keep the class and hold columns visible together. */
+#inputsLab .actionIntro {
+  max-width: 1130px;
+}
+#inputsLab .actionIntro p {
+  max-width: 91ch;
+}
+#inputsLab .actionControls {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.9fr;
+  gap: 16px;
+}
+#inputsLab .actionControls .pillGroup {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+#inputsLab .actionControls .pillGroup button {
+  padding: 7px 8px;
+  font-size: 13px;
+}
+.actionCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#inputsLab button.methodCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--paper) !important;
+  text-align: left;
+  padding: 18px 21px;
+  border: 1px solid var(--line) !important;
+  border-radius: 17px;
+  font-weight: 500;
+}
+#inputsLab button.methodCard:hover {
+  border-color: var(--primary) !important;
+}
+#inputsLab button.methodCard[aria-pressed="true"] {
+  border-color: var(--primary) !important;
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: linear-gradient(146deg, var(--wash), var(--paper) 70%) !important;
+}
+.methodHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 690;
+  letter-spacing: -0.02em;
+}
+.methodHeading i {
+  height: 16px;
+  width: 16px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--ghost);
+}
+#inputsLab button.methodCard[aria-pressed="true"] .methodHeading i {
+  background: var(--primary);
+  box-shadow: inset 0 0 0 3px var(--paper);
+  border: 2px solid var(--primary);
+}
+#inputsLab button.methodCard > small {
+  font-size: 13px;
+  margin: 4px 0 15px;
+}
+#inputsLab .methodValue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--labels);
+  font-weight: 550;
+  font-size: 13px;
+  margin-top: auto;
+}
+#inputsLab .methodValue b {
+  font-size: clamp(29px, 2.75vw, 43px);
+  line-height: 1.1;
+  font-weight: 720;
+  letter-spacing: -0.042em;
+}
+#inputsLab [aria-pressed="true"] .methodValue b {
+  color: var(--primary);
+}
+.clipBar,
+.rowTrack,
+.rowTrack i {
+  display: flex;
+  background: var(--stroke);
+  border-radius: 6px;
+  height: 8px;
+  overflow: hidden;
+}
+.clipBar {
+  margin: 12px 0 10px;
+  background: var(--ghost);
+  height: 9px;
+}
+.clipBar i:first-child,
+.rowTrack i {
+  background: var(--primary);
+}
+.clipBar i:nth-child(2) {
+  background: var(--caution);
+}
+.methodCounts {
+  display: flex;
+  gap: 9px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.methodCounts > span {
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.methodCounts > span small {
+  font-size: 12.5px;
+}
+.methodCounts > span small:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--ghost);
+}
+.methodCounts > span:first-child small:before {
+  background: var(--primary);
+}
+.methodCounts > span:nth-child(2) small:before {
+  background: var(--caution);
+}
+.methodCounts > span b {
+  font-size: 18px;
+}
+#inputsLab .actionActive {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--primary);
+  white-space: normal;
+}
+.actionStudyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.79fr);
+  gap: 22px;
+  align-items: start;
+  margin: 16px 0 20px;
+}
+.matrixAxes {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--labels);
+  font-weight: 650;
+  margin: 0 5px 7px;
+}
+#inputsLab .confusion table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 4px;
+  border-collapse: separate;
+  font: inherit;
+  margin: 0;
+  display: table;
+}
+#inputsLab .confusion :is(td, th) {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  vertical-align: middle;
+  text-align: center;
+  font-weight: 620;
+  white-space: normal;
+  padding: 0;
+  border-radius: 7px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+#inputsLab .confusion th {
+  font-size: 13px;
+  color: var(--labels);
+  line-height: 1.3;
+}
+#inputsLab .confusion thead th {
+  padding: 0 2px 7px;
+}
+#inputsLab .confusion th:first-child {
+  text-align: left;
+  width: 18%;
+}
+#inputsLab .confusion td {
+  height: 44px;
+  font-size: 17px;
+  background: var(--pale);
+}
+#inputsLab .confusion td.diagonal {
+  background: color-mix(in srgb, var(--primary) var(--shade), var(--paper));
+  font-weight: 760;
+}
+#inputsLab .confusion td.offCell {
+  background: color-mix(in srgb, var(--caution) var(--shade), var(--paper));
+}
+#inputsLab .confusion td.heldCell {
+  background: color-mix(in srgb, var(--ghost) var(--shade), var(--paper));
+}
+#inputsLab .confusion td.zero {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--ghost);
+}
+#inputsLab .confusion button {
+  width: 100%;
+  padding: 6px 7px;
+  background: transparent !important;
+  border-color: transparent !important;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+}
+#inputsLab .confusion button:hover,
+#inputsLab .confusion button[aria-pressed="true"] {
+  background: var(--wash) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+#inputsLab .confusion .active td {
+  box-shadow: inset 0 -2px var(--primary);
+}
+.classDetail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--pale);
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 240px;
+  align-self: stretch;
+}
+#inputsLab .classDetail h3 {
+  font-size: 17px;
+  margin: 0 0 11px;
+}
+.actionMeasure,
+.actionBreakdown,
+.pairedCounts {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+#inputsLab .actionMeasure dt,
+#inputsLab .actionBreakdown dt,
+#inputsLab .pairedCounts dt {
+  font-weight: 580;
+  font-size: 13px;
+}
+#inputsLab .actionMeasure dd {
+  font-size: 24px;
+  font-weight: 690;
+  line-height: 1.18;
+  margin-top: 3px;
+}
+#inputsLab .actionMeasure small {
+  display: block;
+  margin-top: 6px;
+  font-weight: 450;
+  font-size: 14px;
+}
+.classCompare {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+  margin-top: 17px;
+}
+.classCompare > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 0.88fr 1fr 54px;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--labels);
+}
+.classCompare b {
+  text-align: right;
+}
+#inputsLab .actionBreakdown {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding: 14px 0 3px;
+}
+.actionBreakdown > div,
+.pairedCounts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#inputsLab .actionBreakdown dd {
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+#inputsLab .pairedCounts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 17px 0 14px;
+  gap: 10px;
+}
+.pairedCounts > div {
+  padding: 15px;
+  border-radius: 11px;
+  background: var(--pale);
+}
+#inputsLab .pairedCounts dd {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: auto;
+}
+#inputsLab .pairedCounts div:nth-child(2) dd {
+  color: var(--primary);
+}
+#inputsLab .pairedCounts div:nth-child(3) dd {
+  color: var(--caution);
+}
+#inputsLab .interval {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: 17px 20px;
+  border-radius: 13px;
+}
+#inputsLab .interval p,
+#inputsLab .interval dt {
+  font-size: 14px;
+  margin-top: 5px;
+}
+#inputsLab .interval dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#inputsLab .interval dd {
+  font-weight: 650;
+}
+.actionRows {
+  margin: 18px 0;
+}
+#inputsLab .actionRows > * {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 9px 13px;
+  text-align: right;
+  font-size: 14px;
+  color: var(--labels);
+}
+#inputsLab .actionRows > button {
+  width: 100%;
+  font-weight: 500;
+  border-radius: 8px;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom-color: var(--line) !important;
+}
+#inputsLab .actionRows > * > :first-child {
+  text-align: left;
+}
+#inputsLab .actionRows button:is(:hover, [aria-pressed="true"]) {
+  background: var(--wash) !important;
+  border-color: var(--primary) !important;
+}
+#inputsLab .phaseSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--pale);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+#inputsLab .phaseSummary strong {
+  font-size: 18px;
+  color: var(--secondary);
+}
+@media (max-width: 1170px) {
+  #inputsLab .actionControls {
+    grid-template-columns: 1fr 1fr;
+  }
+  #inputsLab .actionControls .picker:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .actionStudyGrid {
+    grid-template-columns: 1fr;
+  }
+  .classDetail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 16px;
+    min-height: 0;
+  }
+  #inputsLab .classDetail h3 {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .classCompare {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #inputsLab button.methodCard {
+    padding: 15px;
+  }
+}
+@media (max-width: 875px) {
+  .actionCards {
+    gap: 9px;
+  }
+  #inputsLab button.methodCard {
+    padding: 12px;
+  }
+  #inputsLab .methodCounts small:before {
+    display: none;
+  }
+  #inputsLab .methodCounts > span {
+    gap: 3px;
+  }
+  #inputsLab .methodCounts small {
+    font-size: 12px;
+  }
+  .methodCounts > span b {
+    font-size: 16px;
+  }
+  #inputsLab .interval {
+    grid-template-columns: 1fr;
+  }
+  .methodValue {
+    flex-direction: column;
+  }
+}
+@media (max-width: 680px) {
+  #inputsLab .actionControls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  #inputsLab .actionControls .picker {
+    gap: 3px;
+  }
+  #inputsLab .actionControls .pillGroup button {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+  .actionCards {
+    grid-template-columns: 1fr;
+  }
+  #inputsLab button.methodCard {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 4px 10px;
+    border-radius: 12px;
+  }
+  .methodHeading {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 16px;
+  }
+  .methodHeading i {
+    display: none;
+  }
+  #inputsLab button.methodCard > small {
+    grid-row: 2;
+    grid-column: 1;
+    margin: 0;
+    font-size: 12px;
+  }
+  #inputsLab .methodValue {
+    grid-column: 2;
+    grid-row: 1/3;
+    justify-content: center;
+    flex-direction: column;
+    align-items: end;
+    margin-top: 0;
+    text-align: right;
+    font-size: 11px;
+  }
+  .methodCounts,
+  .clipBar {
+    grid-column: 1/-1;
+  }
+  .clipBar {
+    height: 6px;
+    margin: 6px 0 4px;
+  }
+  #inputsLab .methodCounts > span {
+    align-items: baseline;
+    flex-direction: row;
+    gap: 4px;
+  }
+  #inputsLab .methodCounts small {
+    font-size: 11px;
+  }
+  #inputsLab .methodCounts b {
+    font-size: 14px;
+  }
+  #inputsLab .confusion table {
+    border-spacing: 2px;
+  }
+  #inputsLab .confusion th,
+  #inputsLab .confusion button {
+    font-size: 11px;
+    padding: 3px 1px;
+    line-height: 1.24;
+  }
+  #inputsLab .confusion th:first-child {
+    width: 17.5%;
+  }
+  #inputsLab .confusion td {
+    font-size: 14px;
+  }
+  #inputsLab .confusion td.zero {
+    font-size: 12px;
+  }
+  .classDetail {
+    display: block;
+    padding: 14px;
+  }
+  #inputsLab .classDetail h3 {
+    margin-bottom: 10px;
+  }
+  .classCompare {
+    margin-top: 13px;
+  }
+  #inputsLab .actionDetail {
+    padding: 10px;
+  }
+  #inputsLab .actionBreakdown {
+    gap: 9px;
+  }
+  #inputsLab .actionBreakdown dt {
+    font-size: 12px;
+  }
+  #inputsLab .actionBreakdown dd {
+    font-size: 15px;
+  }
+  #inputsLab .pairedCounts {
+    grid-template-columns: 1fr 1fr;
+  }
+  #inputsLab .actionRows > * {
+    padding: 8px 4px;
+    font-size: 12px;
+    grid-template-columns: 1.35fr repeat(3, 1fr);
+    gap: 5px;
+  }
+  #inputsLab .actionRows > button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  #inputsLab .confusion :is(th, button) {
+    font-size: 10px;
+  }
+  #inputsLab .confusion :is(td, button) {
+    border-radius: 5px;
+  }
+  #inputsLab .actionRows > * {
+    font-size: 11px;
+  }
+  #inputsLab .actionRows > button {
+    font-size: 11px;
+  }
+  #inputsLab #actionDetail {
+    padding: 11px 8px;
+  }
+  #inputsLab .interval {
+    padding: 14px;
+  }
+}
