@@ -99,6 +99,11 @@
       "推論がタイムアウトしました。AI 開始で再試行できます。",
     ],
     ready: ["Preview · AI off", "미리보기 · 추론 꺼짐", "プレビュー・推論停止"],
+    preparing: [
+      "Preparing the four channels…",
+      "4개 채널을 준비하고 있습니다…",
+      "4チャンネルを準備しています…",
+    ],
     loading: [
       "Loading and verifying models",
       "모델 다운로드 및 검증 중",
@@ -131,26 +136,31 @@
   const t = (k) =>
     labels[k]?.[{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0] ||
     k;
-  const [meta, pilot, extra, industrial, roads, fires, distant] =
+  const preparing = () => {
+    $("state").textContent = t("preparing");
+    $("start").textContent = t("start");
+  };
+  preparing();
+  window.addEventListener("visionlanguage", preparing);
+  const optional = (file) => fetch(file).then((r) => r.json()).catch(() => null);
+  const [meta, pilot, extra, industrial, roads, fires, distant, report, more] =
     await Promise.all(
       [
-        "media/dispatch.json",
-        "outputs/dispatch.json",
-        "media/scenes.json",
-        "media/industrial.json",
-        "media/roads.json",
-        "media/fire-distance.json",
-        "media/distance.json",
-      ].map(async (u) => (await fetch(u)).json()),
-    );
+        ...[
+          "media/dispatch.json",
+          "outputs/dispatch.json",
+          "media/scenes.json",
+          "media/industrial.json",
+          "media/roads.json",
+          "media/fire-distance.json",
+          "media/distance.json",
+        ].map(async (u) => (await fetch(u)).json()),
+        optional("gap-summary.json"),
+        optional("expanded-report.json"),
+      ],
+    ).finally(() => window.removeEventListener("visionlanguage", preparing));
   let head = null,
     expanded = null;
-  const report = await fetch("gap-summary.json")
-    .then((r) => r.json())
-    .catch(() => null);
-  const more = await fetch("expanded-report.json")
-    .then((r) => r.json())
-    .catch(() => null);
   function comparison() {
     if (more) {
       $("extraRows").replaceChildren();
@@ -1671,6 +1681,8 @@
   syncOptions();
   showSettings(!timingLab && !!advanced.querySelector("input:checked"));
   language();
+  $("start").disabled = false;
+  window.monitorReview?.ready?.();
   window.addEventListener("visionlanguage", language);
   cameras();
   navigator.mediaDevices?.addEventListener("devicechange", cameras);

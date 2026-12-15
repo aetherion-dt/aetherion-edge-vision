@@ -28,10 +28,32 @@ const session = async (p) =>
     };
   });
 async function checks(p) {
+  // Hold back one required manifest. The dialog must not open on an empty board.
+  let release;
+  const pending = new Promise((resolve) => {
+    release = resolve;
+  });
+  await p.route(
+    "**/media/distance.json",
+    async (route) => {
+      await pending;
+      await route.continue();
+    },
+    { times: 1 },
+  );
   await p.goto(
     new URL("dispatch.html?lang=ko&clip=forward&measure=1", base).href,
   );
+  try {
+    assert.equal(await p.locator("#screens video").count(), 0);
+    assert(await p.locator("#sampleCompare").isHidden());
+    assert(await p.locator("#start").isDisabled());
+  } finally {
+    release();
+  }
   await p.waitForSelector("#sampleCompare");
+  assert.equal(await p.locator("#screens video").count(), 4);
+  assert(await p.locator("#start").isEnabled());
   const privateCases = await p.evaluate(() => {
     const button = document.getElementById("compareEvent"),
       api = window.monitorReview;

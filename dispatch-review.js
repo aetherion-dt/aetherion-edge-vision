@@ -71,7 +71,12 @@
     if (navigate && marker && history.state?.fallReplay) history.back();
     marker = false;
   }
-  window.monitorReview = { select };
+  window.monitorReview = {
+    select,
+    ready() {
+      examples.hidden = false;
+    },
+  };
   examples.onclick = () => show(null);
   jump.onclick = () => {
     if (selected) show({ ...selected });
@@ -97,5 +102,4 @@
       history.replaceState(null, "", location.href);
   });
   localize();
-  examples.hidden = false;
 })();
