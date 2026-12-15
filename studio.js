@@ -109,6 +109,7 @@
       action("dispatch.html?clip=distance", "원거리 4채널 열기", true);
     $("cards").before(guide);
     const showOrigins = window.bindClipOrigins?.(library);
+    window.mountFieldCandidates?.($("cards"));
     if (args.get("set") === "distance") $("group").value = "원거리 현장";
     if (args.get("set") === "new") $("group").value = "새 연구 영상 7편";
     if (args.get("set") === "roads") $("group").value = "도로와 주차장";

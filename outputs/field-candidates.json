@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "scope": "publisher-file-metadata-only",
+  "previous": {
+    "demoExcerpts": 40,
+    "demoOrigins": 36,
+    "relatedGroups": 30,
+    "unknownLocations": 10,
+    "cauca": 100,
+    "gmd": 160,
+    "fullSHA256": 329,
+    "sourceSHA1": 29,
+    "prefixSHA256": 1,
+    "reusableAsUnseen": 0
+  },
+  "candidates": {
+    "production": {
+      "doi": "10.17632/xjmtb22pff.1",
+      "entries": 691,
+      "declaredBytes": 9999951582,
+      "extensions": {
+        ".mp4": 691
+      },
+      "distinctSHA256": 658,
+      "repeatedSHA256": 32,
+      "extraEntries": 33,
+      "listingSHA256": "c1016bf97d562eb502d163b1360cdaf39a96b1dc793acb435dd1186bbae8a3a3",
+      "exactKnownSHA256": 0,
+      "partitions": {
+        "train": {
+          "entries": 566,
+          "distinctSHA256": 544
+        },
+        "test": {
+          "entries": 125,
+          "distinctSHA256": 123
+        }
+      },
+      "inBoth": 9,
+      "inMultipleClasses": 32
+    },
+    "excavation": {
+      "doi": "10.17632/xjm2czccx9.2",
+      "entries": 22,
+      "declaredBytes": 4546178729,
+      "extensions": {
+        ".rar": 21,
+        ".txt": 1
+      },
+      "distinctSHA256": 22,
+      "repeatedSHA256": 0,
+      "extraEntries": 0,
+      "listingSHA256": "b1a660a3a5e36ab583daf2761bef330893909e548bae422ecc9cd6d83f5966f6",
+      "exactKnownSHA256": 0
+    }
+  },
+  "newFieldRecordings": 0,
+  "newQuietMS": 0,
+  "plan": "ab9b79c94e3017570716eadce3127f0daa89b56a3ec3709059f158bc9356b473",
+  "script": "abcd815e06e2ae6aa31834afe0a4140e4a36376cb8212f659b69bfd17281bad5"
+}
