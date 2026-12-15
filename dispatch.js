@@ -2,6 +2,7 @@
   const $ = (s) => document.getElementById(s);
   const labels = {
     raw: ["Raw video", "원본 영상", "元の映像"],
+    signalDesk: ["Camera check", "카메라 점검", "カメラの動作確認"],
     distanceDesk: ["Distant views", "원거리 현장", "遠景"],
     distanceNote: [
       "Four real eight-second excerpts. The walkway camera moves and the drone hovers. Start AI to inspect small objects. Helmet use and incidents have no verified labels.",
@@ -469,6 +470,8 @@
   const visual = makeVisualReview(inputs, t);
   const query = new URLSearchParams(location.search);
   const requested = query.get("clip");
+  const synthetic = requested === "signal";
+  let cameraCheck = null;
   const distanceLab =
     requested === "distance" || Object.hasOwn(distant, requested);
   $("distanceNote").hidden = !distanceLab;
@@ -707,6 +710,7 @@
     paintMotion(c);
   }
   async function attach(c, key, file) {
+    if (synthetic && key !== "off" && (key !== "signal" || c.i !== 0)) return;
     if (ai) signal("boundary", { channel: c.i + 1, reason: "input" });
     disconnect(c);
     c.key = key;
@@ -732,10 +736,12 @@
       } else {
         c.cameraPending = true;
         c.badge.textContent = t("cameraPending");
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: key === "cam" ? true : { deviceId: { exact: key } },
-        });
+        const stream = synthetic
+          ? cameraCheck.createSource()
+          : await navigator.mediaDevices.getUserMedia({
+              audio: false,
+              video: key === "cam" ? true : { deviceId: { exact: key } },
+            });
         if (rev !== c.inputId) {
           stream.getTracks().forEach((tr) => tr.stop());
           return;
@@ -757,7 +763,7 @@
           if (c.v.srcObject === stream) setCameraMuted(c, false);
         };
         setCameraMuted(c, track.muted);
-        cameras();
+        if (!synthetic) cameras();
       }
       c.v.defaultPlaybackRate = c.v.playbackRate =
         !$("normal").checked && poseKeys.includes(key) ? 0.25 : 1;
@@ -917,9 +923,11 @@
                 : safety.includes(requested)
                   ? safety
                   : initial;
-  const order = pool.includes(requested)
-    ? [requested, ...pool.filter((k) => k !== requested)]
-    : pool;
+  const order = synthetic
+    ? ["off", "off", "off", "off"]
+    : pool.includes(requested)
+      ? [requested, ...pool.filter((k) => k !== requested)]
+      : pool;
   order.forEach((key, i) => {
     const el = document.createElement("article");
     el.className = "card2";
@@ -1343,6 +1351,7 @@
       cameraUnavailable(c) ||
       expired(task, received)
     ) {
+      cameraCheck?.discard();
       signal("discard", {
         channel: c.i + 1,
         reason:
@@ -1509,6 +1518,10 @@
     };
     c.timing.add(row);
     signal("sample", row);
+    if (cameraCheck) {
+      cameraCheck.result(row);
+      return;
+    }
     if (task.stamp !== null && publicVideo(c)) {
       const reading = { ...row, segment, frameUS: task.frameUS };
       if (frameClock.record(c.i, task.stamp, reading))
@@ -1710,6 +1723,7 @@
   }
   $("start").onclick = () => {
     if (ai) return;
+    if (synthetic && !inputs[0].v.srcObject?.active) return;
     if (inputs.every((c) => c.key === "off"))
       inputs.forEach((c) => attach(c, order[c.i]));
     ai = true;
@@ -1760,6 +1774,7 @@
     $("wipe").click();
     mode = "ready";
     detail = "";
+    cameraCheck?.stop();
     status();
     enlarge(null);
   }
@@ -1775,6 +1790,7 @@
     status();
   });
   function status() {
+    cameraCheck?.refresh(inputs[0], ai, mode);
     const state = t(mode) + (detail ? " " + detail : "");
     if ($("state").textContent !== state) $("state").textContent = state;
     let count = 0;
@@ -1924,16 +1940,35 @@
         )
         .join(" ") + '<a href="outputs/dispatch.json">JSON</a>';
   }
-  if (timingLab || query.get("compare") === "tcn") $("gap").click();
-  if (query.get("compare") === "live") $("visual").click();
+  if (!synthetic && (timingLab || query.get("compare") === "tcn"))
+    $("gap").click();
+  if (!synthetic && query.get("compare") === "live") $("visual").click();
   syncOptions();
   showSettings(!timingLab && !!advanced.querySelector("input:checked"));
   language();
   $("start").disabled = false;
   window.monitorReview?.ready?.();
   window.addEventListener("visionlanguage", language);
-  cameras();
-  navigator.mediaDevices?.addEventListener("devicechange", cameras);
+  if (synthetic) {
+    const c = inputs[0];
+    c.model.value = "person";
+    $("metadata").checked = $("normal").checked = true;
+    $("gpu").checked = false;
+    $("start").disabled = true;
+    const module = await import("./camera-check.js");
+    cameraCheck = await module.install({
+      root: $("cameraCheck"),
+      video: c.v,
+      connect: () => attach(c, "signal"),
+      disconnect: () => attach(c, "off"),
+      mute: (value) => setCameraMuted(c, value),
+      sync: status,
+    });
+    await cameraCheck.begin();
+  } else {
+    cameras();
+    navigator.mediaDevices?.addEventListener("devicechange", cameras);
+  }
   setInterval(() => {
     status();
     next();

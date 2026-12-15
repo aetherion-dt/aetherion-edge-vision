@@ -2,6 +2,8 @@
 
 [English](hardware.md) · [한국어](hardware.ko.md) · [日本語](hardware.ja.md)
 
+カメラを購入する前に、[合成映像を一時停止して再開](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja)し、手元の端末でモデルのダウンロードと復帰を試せます。[実機の接続と確認手順](camera-check.ja.md)
+
 ## [端末での速度測定とオフライン実行](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
 
 機器のページで**測定開始**を押します。オンライン測定にはインストールもカメラも不要です。公開画像3枚を決まった順で使い、モデルごとに1回の準備運転後、12回測定します。個別の測定値はJSONで保存できます。P50とP95はワーカーへの転送を含むブラウザ上の単一ストリームの結果です。

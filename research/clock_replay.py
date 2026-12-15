@@ -26,15 +26,19 @@ def sources():
     clock.require(clock.derive(clock.TRACES) == clock.REPORT.read_bytes(), "Check the pilot")
     clock.require(view.derive(view.TRACES) == view.REPORT.read_bytes(), "Check the follow-up")
     inventory = package_demo.inventory()
-    required = set(package_demo.PUBLIC) | clock.SOFTWARE | view.SOURCES | {
+    routes = set(clock.read(clock.local_source(pilot, "public-files.json")))
+    clock.require(routes <= package_demo.PUBLIC, "Historical routes include a nonpublic file")
+    required = routes | clock.SOFTWARE | view.SOURCES | {
         "research/frame-clock-runs.json", "research/viewport-runs.json",
         "research/verify_frame_clock.py", "research/verify_viewport.py",
-        "research/clock-v1/dispatch.js.txt", "outputs/frame-clock.json",
+        "outputs/frame-clock.json",
         "outputs/viewport-study.json", "LICENSE", "media/SOURCES.md",
         "media/SOURCES.ko.md", "media/SOURCES.ja.md",
     }
     files = {key: inventory[key] for key in required}
-    files["dispatch.js"] = clock.local_source(pilot, "dispatch.js")
+    for key in clock.PILOT_INPUTS:
+        files[key] = clock.local_source(pilot, key)
+        files["research/clock-v1/" + key + ".txt"] = files[key]
     return files, {**pilot["sourceSHA256"], **followup["sourceSHA256"]}
 
 

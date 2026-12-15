@@ -2,6 +2,8 @@
 
 [English](hardware.md) · [한국어](hardware.ko.md) · [日本語](hardware.ja.md)
 
+Before buying a camera, [pause and resume a synthetic input](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en) to try the model download and recovery on your device. [Camera setup and verification](camera-check.md)
+
 ## [Benchmark your device and run offline](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
 
 Try **Run benchmark** on the device page. No camera or installation is needed for the online test. Each model processes three public images in a fixed order, one warm-up and 12 timed passes. Export the individual durations as JSON. P50 and P95 include transfer to the worker. They describe one stream in the browser.

@@ -55,6 +55,14 @@ Flames, smoke, missing helmets and falls are **candidates for human review**. Th
 
 In a separate test on one Mac, four public clips played at 1× for 35 minutes. The monitor displayed 11,986 results, or 1.426–1.428 updates/s per channel. Across all four channels, 11 gaps exceeded one second. The longest lasted 1.58 seconds. Short events can fall between updates. [Timing data](outputs/four-streams.json) · [Method and limits](docs/detector-trial.md)
 
+## Pause and reconnect a feed without a webcam
+
+[![A synthetic pattern and live YOLO11n inference. Two rows show input and AI updates over the last 12 seconds.](docs/images/camera-check/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en)
+
+The browser generates the test video and **runs YOLO11n on your device**. No camera permission is needed. Select **Start AI → Pause input → Resume input**. Watch for a gap on both rows. Time to the next result includes scheduling and inference. Hardware reliability and detection accuracy need separate tests.
+
+[**Run the check**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en) · [Connect a camera or file](docs/camera-check.md)
+
 ## When did each method first raise an alert?
 
 <picture>

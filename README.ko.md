@@ -55,6 +55,14 @@
 
 위 화면과 별도로, Mac 한 대에서 화재·차량·작업자·쓰러짐 재연 영상 4편을 1배속으로 35분 재생했습니다. 결과가 총 11,986회 갱신됐고, 채널별로 초당 1.426–1.428회였습니다. 네 채널을 합쳐 갱신 간격이 1초를 넘긴 경우는 11번이었고 최장 간격은 1.58초였습니다. 그사이 짧은 사건은 놓칠 수 있습니다. [측정값](outputs/four-streams.json) · [방법과 한계](docs/detector-trial.ko.md)
 
+## 웹캠 없이 카메라 입력 중단과 복구 시험하기
+
+[![브라우저에서 만든 합성 시험 영상과 YOLO11n 실제 추론. 최근 12초 동안 프레임과 AI 결과의 갱신을 비교합니다.](docs/images/camera-check/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko)
+
+이 화면에서는 **영상은 합성이고 AI는 실제로 동작합니다.** 웹캠 권한이 필요 없습니다. **AI 시작 → 입력 일시 중단 → 입력 재개**를 눌러 두 줄이 함께 멈추는지 확인하세요. 재개 후 첫 결과까지 걸린 시간에는 처리 대기와 추론이 포함됩니다. 실물 장치와 탐지 정확도는 별도 시험이 필요합니다.
+
+[**합성 입력으로 점검하기**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko) · [실물 카메라와 파일 연결 방법](docs/camera-check.ko.md)
+
 ## 낙상 경보가 처음 울린 순간 비교하기
 
 <picture>

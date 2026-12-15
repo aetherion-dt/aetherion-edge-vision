@@ -55,6 +55,14 @@
 
 上の画面とは別に、1台のMacで公開映像4本を等速で35分間再生しました。表示の更新は計11,986回、各チャンネルで毎秒1.426–1.428回でした。更新間隔が1秒を超えたのは4チャンネルで計11回、最長は1.58秒でした。更新の合間に短い出来事を見逃す可能性があります。[測定値](outputs/four-streams.json) · [方法と限界](docs/detector-trial.ja.md)
 
+## ウェブカメラなしで映像の中断と復帰を試す
+
+[![合成したテストパターンに対してYOLO11nで推論を実行。直近12秒の映像とAIの更新を2段で比較できます。](docs/images/camera-check/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja)
+
+合成したテスト映像を使い、**端末上でYOLO11nを実行します。** カメラへのアクセス許可は不要です。**AIを開始 → 入力を一時停止 → 入力を再開**の順に押し、上下の段で更新が止まる様子を確認してください。再開から最初の結果までの時間には、処理待ちと推論が含まれます。 実機の信頼性や検出精度は別途検証が必要です。
+
+[**動作を確認する**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja) · [カメラや動画を接続する](docs/camera-check.ja.md)
+
 ## 最初に警報が出た時刻を比べる
 
 <picture>

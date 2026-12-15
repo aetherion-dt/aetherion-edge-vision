@@ -33,7 +33,11 @@ class FrameTime(TestCase):
         with TemporaryDirectory() as d:
             modified = Path(d).resolve() / "modified.txt"
             modified.write_bytes(source.read_bytes() + b" ")
-            with patch.object(timing, "PILOT_SCRIPT", modified), self.assertRaises(ValueError):
+            for name in timing.PILOT_INPUTS:
+                if name != "dispatch.js":
+                    sibling = modified.parent / (name + ".txt")
+                    sibling.write_bytes(timing.local_source(self.input, name).read_bytes())
+            with patch.object(timing, "PILOT_SCRIPT", modified), self.assertRaisesRegex(ValueError, "Changed pilot"):
                 timing.analyze(self.input)
         wrong = {**self.input["sourceSHA256"], "dispatch.js": "0" * 64}
         with self.assertRaises(ValueError):
@@ -43,6 +47,9 @@ class FrameTime(TestCase):
         files, expected = clock_replay.sources()
         self.assertEqual(len(expected), 46)
         self.assertEqual(files["dispatch.js"], timing.PILOT_SCRIPT)
+        for key, digest in timing.PILOT_INPUTS.items():
+            self.assertEqual(timing.sha(files[key]), digest)
+            self.assertEqual(files[key], files["research/clock-v1/" + key + ".txt"])
         self.assertFalse(any(k.startswith(("work/", ".git/")) or k.endswith(".onnx") for k in files))
         self.assertFalse(any(Path(k).is_absolute() or ".." in Path(k).parts for k in files))
         with TemporaryDirectory() as d:

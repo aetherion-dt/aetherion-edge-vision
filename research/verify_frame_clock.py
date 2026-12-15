@@ -14,6 +14,11 @@ REPORT = ROOT / "outputs/frame-clock.json"
 PILOT_REVISION = "f5e81e5c063588ff28f5059beef89d4feecee6b4"
 PILOT_SCRIPT = ROOT / "research/clock-v1/dispatch.js.txt"
 PILOT_SHA = "4ee4963a2ad6a717834b3ef0978a39824672b926c4d487addcd5ea706bbd10fb"
+PILOT_INPUTS = {
+    "dispatch.js": PILOT_SHA,
+    "dispatch.html": "c16e28926f3562a6efd278412326fcb9949a965f016fd1227bb4d56195342997",
+    "public-files.json": "36030590f0f8e69b72b4818e11a3ed55955fe76ff28d3305ae29841c3096eec9",
+}
 SOFTWARE = set("""
 browser-models.json cadence-ui.js cadence.css cadence.js dispatch-review.js dispatch-worker.js
 dispatch.html dispatch.js expanded-head.json expanded-report.json fall-player.js fall-review-labels.js
@@ -183,11 +188,12 @@ def gap_sensitivity(rows):
 
 def local_source(study, key):
     """Use the archived monitor for the published revision only."""
-    if key == "dispatch.js" and study["revision"] == PILOT_REVISION:
-        require(study["sourceSHA256"][key] == PILOT_SHA, "Wrong pilot source manifest")
-        require(PILOT_SCRIPT.resolve() == PILOT_SCRIPT and sha(PILOT_SCRIPT) == PILOT_SHA,
+    if key in PILOT_INPUTS and study["revision"] == PILOT_REVISION:
+        require(study["sourceSHA256"][key] == PILOT_INPUTS[key], "Wrong pilot source manifest")
+        source = PILOT_SCRIPT if key == "dispatch.js" else PILOT_SCRIPT.with_name(key + ".txt")
+        require(source.resolve() == source and sha(source) == PILOT_INPUTS[key],
                 "Changed pilot monitor snapshot")
-        return PILOT_SCRIPT
+        return source
     return ROOT / key
 
 
