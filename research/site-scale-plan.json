@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "scope": "Exploratory archive audit. A first pass had already found different text-row and catalogue counts. No model, video or event-level evaluation.",
+  "record": {
+    "doi": "10.5281/zenodo.23457780",
+    "url": "https://zenodo.org/records/23457780",
+    "published": "2026-10-18",
+    "revision": 6,
+    "title": "SARD: A Comprehensive Dataset for Construction Site Activity Recognition",
+    "creators": ["Chengfeng Wu", "Khalid Mosalam"],
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "catalogue": { "videos": 9, "annotatedFrames": 67098, "personBoxes": 1018232 }
+  },
+  "files": {
+    "annotations": {
+      "name": "frame_by_frame_annotations.zip",
+      "bytes": 56310060,
+      "md5": "b65a4e8dc61e7700220c7f5fcd7a086e",
+      "sha256": "c20587ba493f06583f59cfc6c0ff860d554699ae78aebfefb75a4ffe8a25a1fa"
+    },
+    "supplement": {
+      "name": "supplementset.zip",
+      "bytes": 90574044,
+      "md5": "910dc39fcb9b981bdc94723b0a345ad5",
+      "sha256": "82e27ab1e8d527ae99e9ceb57abdf8e50c0879584965f0b2fe697319d7d40dbc"
+    }
+  },
+  "fields": "File and first integer form an index key. Keys can recur out of order. Use the third field as a label and the last four as tentative left, top, right and bottom coordinates. Ignore other fields. Test for repeated geometry within a key and label without combining people or files.",
+  "denominator": "For each label count every row with 0 <= left < right < 1920 and 0 <= top < bottom < 1080. Include repeated geometry. Report exact repeats separately. Never infer helmet compliance from counts. Do not link either text keys or person rows to the feature archives.",
+  "projection": "Assume a 1920 by 1080 coordinate grid based on the observed limits. Project height as (bottom - top) × width / 1920. Count strictly below the threshold with no rounding. Also show (bottom - top + 1) for the same retained rows to test sensitivity to coordinate conventions. These widths describe active image content at a fixed aspect ratio. Padding provides no additional content.",
+  "grid": [1920, 1080],
+  "widths": [320, 416, 512, 640, 768, 960, 1280, 1920],
+  "thresholds": [4, 8, 12, 16, 24, 32],
+  "labels": ["helmet", "person"],
+  "supplement": "Read only numeric scalar metadata for the nine feature bundles. Do not read vectors, paths, identity fields or model scores. Keep decoded counts, requested windows and completion flags separate from annotation counts.",
+  "privacy": "No source footage, individual boxes, feature vectors, row identifiers or person associations in the output. No permission to reuse the underlying third-party footage is inferred."
+}
