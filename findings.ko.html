@@ -3,8 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JPEG 재압축 후에는 어느 모델이 사람을 더 많이 찾았을까? · Aetherion Edge Vision</title>
-<meta name="description" content="YOLO26s와 RT-DETRv4-S를 COCO 평가용 사진 300장으로 비교했습니다. 각 모델의 점수 기준을 고정하니 원본에서는 YOLO26s가, JPEG로 한 번 더 압축한 사진에서는 RT-DETRv4-S가 작게 찍힌 사람을 25개씩 더 찾았습니다.">
+<title>사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까? · Aetherion Edge Vision</title>
+<meta name="description" content="COCO 사진 300장에서 작게 찍힌 사람을 찾았습니다. 모델별 점수 기준을 고정했을 때 원본에서는 YOLO26s의 적중 수가 25건 더 많았습니다. 같은 사진을 JPEG로 다시 압축하자 RT-DETRv4-S가 25건 앞섰습니다.">
+<meta name="author" content="Aetherion Co., Ltd.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aetherion Edge Vision">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?">
+<meta property="og:description" content="COCO 사진 300장에서 작게 찍힌 사람을 찾았습니다. 모델별 점수 기준을 고정했을 때 원본에서는 YOLO26s의 적중 수가 25건 더 많았습니다. 같은 사진을 JPEG로 다시 압축하자 RT-DETRv4-S가 25건 앞섰습니다.">
+<meta property="og:url" content="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html">
+<meta property="og:image" content="https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="COCO 사진 300장에서 작게 찍힌 사람을 찾았습니다. 모델별 점수 기준을 고정했을 때 원본에서는 YOLO26s의 적중 수가 25건 더 많았습니다. 같은 사진을 JPEG로 다시 압축하자 RT-DETRv4-S가 25건 앞섰습니다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?">
+<meta name="citation_author" content="Aetherion Co., Ltd.">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_language" content="ko">
+<meta name="citation_pdf_url" content="https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf">
+<link rel="alternate" type="application/pdf" href="https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf" title="PDF 내려받기">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html">
 <link rel="alternate" hreflang="en" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.html">
@@ -16,9 +34,17 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "url": "https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html",
-  "headline": "JPEG 재압축 후에는 어느 모델이 사람을 더 많이 찾았을까?",
+  "headline": "사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?",
   "inLanguage": "ko",
-  "description": "YOLO26s와 RT-DETRv4-S를 COCO 평가용 사진 300장으로 비교했습니다. 각 모델의 점수 기준을 고정하니 원본에서는 YOLO26s가, JPEG로 한 번 더 압축한 사진에서는 RT-DETRv4-S가 작게 찍힌 사람을 25개씩 더 찾았습니다.",
+  "datePublished": "2026-12-15",
+  "image": "https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.png",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf",
+    "encodingFormat": "application/pdf",
+    "inLanguage": "ko"
+  },
+  "description": "COCO 사진 300장에서 작게 찍힌 사람을 찾았습니다. 모델별 점수 기준을 고정했을 때 원본에서는 YOLO26s의 적중 수가 25건 더 많았습니다. 같은 사진을 JPEG로 다시 압축하자 RT-DETRv4-S가 25건 앞섰습니다.",
   "author": {
     "@type": "Organization",
     "name": "Aetherion Co., Ltd.",
@@ -38,7 +64,9 @@
   "isBasedOn": [
     "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-trial.json",
     "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-holdout.json",
-    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-stress.json"
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/detector-stress.json",
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/browser-inputs.json",
+    "https://aetherion-dt.github.io/aetherion-edge-vision/outputs/browser-aspects.json"
   ],
   "mainEntityOfPage": "https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html"
 }</script>
@@ -46,24 +74,29 @@
 <body>
 <header><a class="brand" href="./?lang=ko">← Aetherion Edge Vision</a><nav aria-label="언어"><a href="findings.html" lang="en" hreflang="en">English</a><a href="findings.ko.html" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="findings.ja.html" lang="ja" hreflang="ja">日本語</a></nav></header>
 <main>
-<div class="tag">연구 노트　 /　 COCO val2017</div>
-<h1>JPEG 재압축 후에는 어느 모델이 사람을 더 많이 찾았을까?</h1>
-<p class="lead">YOLO26s와 RT-DETRv4-S를 COCO 평가용 사진 300장으로 비교했습니다. 각 모델의 점수 기준을 고정하니 원본에서는 YOLO26s가, JPEG로 한 번 더 압축한 사진에서는 RT-DETRv4-S가 작게 찍힌 사람을 25개씩 더 찾았습니다.</p>
+<div class="byline"><span>연구 노트　/　COCO val2017</span><time datetime="2026-12-15">2026년 12월 15일</time></div>
+<h1>사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?</h1>
+<p class="lead">COCO 사진 300장에서 작게 찍힌 사람을 찾았습니다. 모델별 점수 기준을 고정했을 때 원본에서는 YOLO26s의 적중 수가 25건 더 많았습니다. 같은 사진을 JPEG로 다시 압축하자 RT-DETRv4-S가 25건 앞섰습니다.</p>
+<div class="entry">
+<a class="pdf" href="docs/research/Edge-Vision-Study-KO.pdf" download>↓　PDF 내려받기</a>
+<a href="evidence.html?condition=jpeg&amp;lang=ko#quality">데모에서 비교 ↗</a>
+<a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.ko.md">실험 방법과 데이터 ↗</a>
+</div>
 <section><h2><span>01</span>점수 기준을 어떻게 정했나</h2>
-<p>점수 기준 0.35에서 YOLO26s는 기준 설정용 사진 300장에 오탐 113건을 냈습니다. RT-DETRv4-S는 0.01 간격으로 점수를 바꿔 보며 오탐이 113건을 넘지 않는 가장 낮은 기준인 0.51을 골랐습니다. 그 뒤 두 모델을 별도 사진 300장으로 평가했습니다.</p>
+<p>기준 설정용 사진 300장에서 YOLO26s의 점수 기준을 0.35로 두었을 때 오탐은 113건이었습니다. RT-DETRv4-S는 0.01 간격으로 점수를 바꿔 보며 오탐이 113건을 넘지 않는 가장 낮은 기준인 0.51을 골랐습니다. 이렇게 정한 기준으로 나머지 평가 사진 300장을 분석했습니다.</p>
 <div class="overflow" role="region" tabindex="0" aria-label="원본 사진 측정 결과">
-<table><caption>원본 사진 측정 결과</caption><thead><tr><th scope="col">모델</th><th scope="col">점수 기준</th><th scope="col">작은 사람 적중</th><th scope="col">재현율¹</th><th scope="col">오탐²</th><th scope="col">정밀도²</th></tr></thead><tbody><tr><th scope="row">YOLO26s</th><td>0.35</td><td>284 / 697</td><td>40.7%</td><td>101</td><td>89.1%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td>0.35</td><td>406 / 697</td><td>58.2%</td><td>434</td><td>69.6%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td>0.51</td><td>259 / 697</td><td>37.2%</td><td>112</td><td>87.7%</td></tr></tbody></table></div>
+<table><caption>원본 사진 측정 결과</caption><thead><tr><th scope="col">모델</th><th scope="col">점수 기준</th><th scope="col">작은 사람 검출 수</th><th scope="col">재현율¹</th><th scope="col">오탐²</th><th scope="col">정밀도²</th></tr></thead><tbody><tr><th scope="row">YOLO26s</th><td data-label="점수 기준">0.35</td><td data-label="작은 사람 검출 수">284 / 697</td><td data-label="재현율¹">40.7%</td><td data-label="오탐²">101</td><td data-label="정밀도²">89.1%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td data-label="점수 기준">0.35</td><td data-label="작은 사람 검출 수">406 / 697</td><td data-label="재현율¹">58.2%</td><td data-label="오탐²">434</td><td data-label="정밀도²">69.6%</td></tr><tr><th scope="row">RT-DETRv4-S</th><td data-label="점수 기준">0.51</td><td data-label="작은 사람 검출 수">259 / 697</td><td data-label="재현율¹">37.2%</td><td data-label="오탐²">112</td><td data-label="정밀도²">87.7%</td></tr></tbody></table></div>
 <p class="small">¹ 재현율은 면적이 1,024px² 미만인 사람 상자 697개 기준입니다. ² 오탐과 정밀도는 모든 크기의 사람 검출을 포함합니다. 정답과 예측은 IoU 0.50 이상에서 일대일로 연결했습니다.</p>
-<p>같은 0.35에서 RT-DETRv4-S는 작게 찍힌 사람을 122개 더 찾았고 오탐도 333건 더 많았습니다. 0.51에서는 25개 덜 찾았고 오탐이 11건 더 많았습니다. 두 모델 모두 오탐 113건 이하였지만 오탐 수는 서로 달랐습니다.</p>
-<aside><strong>기준 설정용 사진에서 잰 CPU 처리 시간</strong><div><b>YOLO26s</b>　P50 36.26 ms　/　P95 44.82 ms</div><div><b>RT-DETRv4-S</b>　P50 54.78 ms　/　P95 70.14 ms</div><p class="small">각 사진을 스레드 4개로 3회씩 처리했습니다. 전처리를 포함한 시간이며 브라우저 속도는 별도 측정합니다.</p></aside>
+<p>두 모델 모두 0.35로 설정하면 RT-DETRv4-S가 YOLO26s보다 적중이 122건 많고 오탐도 333건 많았습니다. RT-DETRv4-S의 기준만 0.51로 높이자 적중은 YOLO26s보다 25건 적고 오탐은 11건 많았습니다.</p>
+<aside><strong>기준 설정용 사진에서 잰 CPU 처리 시간</strong><div><b>YOLO26s</b><span>P50 36.26 ms　/　P95 44.82 ms</span></div><div><b>RT-DETRv4-S</b><span>P50 54.78 ms　/　P95 70.14 ms</span></div><p class="small">각 사진을 스레드 4개로 3회씩 처리했습니다. 전처리를 포함한 시간이며 브라우저 속도는 별도 측정합니다.</p></aside>
 </section>
 <section><h2><span>02</span>같은 사진을 한 번 더 압축한 결과</h2>
-<p>평가용 사진을 읽어 JPEG 품질 30으로 다시 압축한 뒤 해독했습니다. 두 모델 모두 더 많은 사람을 놓쳤습니다. RT-DETRv4-S는 170개, YOLO26s는 145개를 찾았습니다. 오탐은 각각 80건과 68건이었습니다.</p>
+<p>평가용 사진을 JPEG 품질 30으로 다시 저장한 뒤 같은 조건에서 분석했습니다. 두 모델 모두 더 많은 사람을 놓쳤습니다. 작게 찍힌 사람을 정확히 검출한 횟수는 RT-DETRv4-S가 170건, YOLO26s가 145건이었습니다. 오탐은 각각 80건과 68건이었습니다.</p>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="492" viewBox="0 0 1200 492" role="img" aria-labelledby="name desc">
 <title id="name">JPEG로 한 번 더 압축한 결과</title><desc id="desc">두 모델 모두 적중 수가 줄었습니다. 기준을 조정한 트랜스포머가 압축 후 더 많이 찾았고 오탐도 더 많았습니다.</desc>
 <g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">
 <rect x="0" y="0" width="1200" height="492" rx="24" fill="#0b1c31"/>
-<text x="36" y="41" font-size="16" font-weight="730" fill="#69efd7" text-anchor="start">03    /    입력 화질    •    평가용 사진 300장</text>
+<text x="36" y="41" font-size="16" font-weight="730" fill="#69efd7" text-anchor="start">02    /    입력 화질    •    평가용 사진 300장</text>
 <text x="36" y="87" font-size="34" font-weight="730" fill="#f6faff" text-anchor="start">JPEG로 한 번 더 압축한 결과</text>
 <rect x="36" y="119" width="552" height="288" rx="16" fill="#132d47"/>
 <text x="64" y="158" font-size="22" font-weight="720" fill="#f6faff" text-anchor="start">작은 사람 697개 중 적중 수</text>
@@ -100,11 +133,23 @@
 <text x="1164" y="458" font-size="17" font-weight="570" fill="#b8cde0" text-anchor="end">같은 사진으로 점수 기준을 유지한 비교</text>
 </g>
 </svg>
-<p>두 모델의 재현율 격차는 7.17%p 변했습니다. 사진별로 원본과 변형본을 묶어 5,000회 복원추출한 95% 구간은 +2.96~+11.58%p입니다. 결과를 확인한 뒤 추가로 계산한 탐색적 비교로, 다중 비교 보정은 하지 않았습니다.</p>
-</section>
-<section><h2><span>03</span>이 수치로 알 수 있는 범위</h2>
-<p>두 표본 모두 COCO val2017에서 골랐습니다. 각각 작게 찍힌 사람이 있는 사진 240장과 사람이 없는 사진 60장이며 ID와 파일 해시는 겹치지 않습니다. 원본과 재압축한 사진은 같은 관측입니다. 현장 카메라, 영상 코덱, 화재·쓰러짐 경보의 성능은 따로 검증해야 합니다.</p>
-<div class="actions"><a href="evidence.html?condition=jpeg&amp;lang=ko#quality">조건별 비교</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.ko.md">재현 절차</a><a href="https://arxiv.org/abs/2510.25257">RT-DETRv4 · ECCV 2026</a><a href="https://cocodataset.org/#termsofuse">COCO val2017</a><a href="outputs/detector-trial.json">기준 설정 · JSON</a><a href="outputs/detector-holdout.json">평가 · JSON</a><a href="outputs/detector-stress.json">화질 · JSON</a></div></section>
+<figure class="compact"><figcaption><span class="line-0">● YOLO26s · 0.35</span><span class="line-1">■ RT-DETRv4-S · 0.51</span></figcaption><div><h3>작게 찍힌 사람 697건 중 적중 수</h3><svg viewBox="0 0 296 138" role="img" aria-label="YOLO26s (0.35) 원본 284, JPEG Q30 145 · RT-DETRv4-S (0.51) 원본 259, JPEG Q30 170"><g class="line-0" fill="currentColor"><path d="M59 23.8L237 69.4" stroke="currentColor" stroke-width="3"/><circle cx="59" cy="23.8" r="5"/><circle cx="237" cy="69.4" r="5"/><text x="46" y="20.8" text-anchor="end">284</text><text x="250" y="84.4">145</text></g><g class="line-1" fill="currentColor"><path d="M59 32.0L237 61.2" stroke="currentColor" stroke-width="3"/><rect x="54" y="27.0" width="10" height="10" rx="1"/><rect x="232" y="56.2" width="10" height="10" rx="1"/><text x="46" y="47.0" text-anchor="end">259</text><text x="250" y="58.2">170</text></g><g fill="#cbdded" font-size="14" font-weight="550" text-anchor="middle"><text x="59" y="130">원본</text><text x="237" y="130">JPEG Q30</text></g></svg></div><div><h3>모든 크기의 사람에 대한 오탐 수</h3><svg viewBox="0 0 296 138" role="img" aria-label="YOLO26s (0.35) 원본 101, JPEG Q30 68 · RT-DETRv4-S (0.51) 원본 112, JPEG Q30 80"><g class="line-0" fill="currentColor"><path d="M59 35.4L237 62.1" stroke="currentColor" stroke-width="3"/><circle cx="59" cy="35.4" r="5"/><circle cx="237" cy="62.1" r="5"/><text x="46" y="50.4" text-anchor="end">101</text><text x="250" y="77.1">68</text></g><g class="line-1" fill="currentColor"><path d="M59 26.5L237 52.4" stroke="currentColor" stroke-width="3"/><rect x="54" y="21.5" width="10" height="10" rx="1"/><rect x="232" y="47.4" width="10" height="10" rx="1"/><text x="46" y="23.5" text-anchor="end">112</text><text x="250" y="49.4">80</text></g><g fill="#cbdded" font-size="14" font-weight="550" text-anchor="middle"><text x="59" y="130">원본</text><text x="237" y="130">JPEG Q30</text></g></svg></div></figure>
+<p>RT-DETRv4-S의 재현율에서 YOLO26s의 재현율을 뺀 값은 재압축 후 7.17%p 높아졌습니다. 사진별로 원본과 변형본을 묶어 5,000회 복원추출한 95% 구간은 +2.96~+11.58%p입니다. 결과를 확인한 뒤 추가로 계산한 탐색적 비교로, 다중 비교 보정은 하지 않았습니다.</p>
+<h3>이 수치로 알 수 있는 범위</h3>
+<p class="small">두 표본 모두 COCO val2017에서 골랐습니다. 각각 작게 찍힌 사람이 있는 사진 240장과 사람 주석이 없는 사진 60장으로 구성했고, ID와 파일 해시는 겹치지 않습니다. 원본과 재압축한 사진은 같은 관측입니다. 현장 카메라, 영상 코덱, 화재·쓰러짐 경보의 성능은 따로 검증해야 합니다.</p>
+<div class="actions"><a href="evidence.html?condition=jpeg&amp;lang=ko#quality">조건별 비교</a><a href="https://arxiv.org/abs/2510.25257">RT-DETRv4 · ECCV 2026</a><a href="https://cocodataset.org/#termsofuse">COCO val2017</a><a href="outputs/detector-trial.json">기준 설정 · JSON</a><a href="outputs/detector-holdout.json">평가 · JSON</a><a href="outputs/detector-stress.json">화질 · JSON</a></div></section>
+<section class="browser" id="browser">
+<h2><span>03</span>브라우저에서 사진 크기를 두 번 바꾸면 어떻게 될까?</h2>
+<p>같은 평가 사진 300장으로 Chrome에서 별도 실험을 했습니다. 한쪽은 사진을 960 × 540 화면에 맞춘 뒤 모델 입력 크기로 바꿨고, 다른 쪽은 원본에서 바로 변환했습니다. ONNX Runtime Web과 WebAssembly로 두 번 실행했을 때 각 사진의 집계값이 일치했습니다.</p>
+<div class="distribution"><h3>작게 찍힌 사람의 기준 상자 697개 중 모델이 찾아낸 수</h3><div class="pair"><h4>YOLO26s <span>0.35</span></h4><div class="result-line viewport"><span>16:9 화면</span><div class="track" aria-hidden="true"><i style="width:27.2597%"></i></div><b>190</b></div><div class="result-line source"><span>원본 입력</span><div class="track" aria-hidden="true"><i style="width:40.6026%"></i></div><b>283</b></div><p>전체 사람 오탐　<strong>96 → 105</strong></p></div><div class="pair"><h4>RT-DETRv4-S <span>0.35</span></h4><div class="result-line viewport"><span>16:9 화면</span><div class="track" aria-hidden="true"><i style="width:47.0588%"></i></div><b>328</b></div><div class="result-line source"><span>원본 입력</span><div class="track" aria-hidden="true"><i style="width:58.8235%"></i></div><b>410</b></div><p>전체 사람 오탐　<strong>355 → 427</strong></p></div><div class="pair"><h4>RT-DETRv4-S <span>0.51</span></h4><div class="result-line viewport"><span>16:9 화면</span><div class="track" aria-hidden="true"><i style="width:26.8293%"></i></div><b>187</b></div><div class="result-line source"><span>원본 입력</span><div class="track" aria-hidden="true"><i style="width:36.7288%"></i></div><b>256</b></div><p>전체 사람 오탐　<strong>89 → 111</strong></p></div></div>
+<h3>16:9 영상에서도 같은 효과를 기대할 수 있을까?</h3><p>YOLO26s는 원본에서 바로 변환했을 때 적중이 93건, 오탐이 9건 늘었습니다. 늘어난 적중 93건 중 91건은 가로가 세로의 1.6배 미만인 사진에서 나왔습니다. 16:9와의 상대 차이가 1% 이내인 사진은 8장뿐이었습니다. 이 8장에서는 두 방식 모두 기준 상자 15개 중 5개를 찾았습니다.</p><p class="small">사진마다 해상도와 장면이 달라 화면 비율만의 영향이나 현장 카메라에서의 개선 폭은 알 수 없습니다. 앞의 CPU 실험과는 사진을 읽고 크기를 바꾸는 과정과 실행 환경이 다릅니다. 브라우저 안에서 두 입력 방식을 비교해 주세요.</p>
+<div class="explore"><a href="evidence.html?lang=ko#input-path">입력 방식 비교</a><a href="evidence.html?lang=ko#frame-shape">화면 비율별 비교</a><a href="outputs/browser-inputs.json">사진별 측정값 · JSON</a><a href="outputs/browser-aspects.json">비율별 측정값 · JSON</a></div></section>
+<div class="resources">
+<strong>Aetherion Edge Vision　/　작게 찍힌 사람 검출</strong>
+<a class="print-source" href="https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html">온라인 연구 요약</a>
+<a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/detector-trial.ko.md">실험 방법과 데이터</a>
+<a class="screen" href="docs/research/Edge-Vision-Study-KO.pdf" download>PDF 내려받기 ↓</a>
+</div>
 </main>
 <footer><a href="https://atrn.ai/">Aetherion Co., Ltd.</a><a href="https://github.com/aetherion-dt/aetherion-edge-vision">GitHub ↗</a></footer>
 </body>

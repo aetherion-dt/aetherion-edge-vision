@@ -1,6 +1,8 @@
 // Read-only checks with JavaScript disabled. No external URLs are opened.
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 assert.equal(base.hostname, "127.0.0.1");
 (async () => {
@@ -30,6 +32,22 @@ assert.equal(base.hostname, "127.0.0.1");
       assert.equal(await p.locator("noscript a[href^='findings']").count(), 3);
       assert.match(await p.innerText("main"), /300/);
     }
+    const verifyAsset = async (name, mediaType) => {
+      const response = await p.request.get(new URL(name, base).href, {
+        maxRedirects: 0,
+      });
+      assert.equal(response.status(), 200, name);
+      assert.equal(response.headers()["content-type"].split(";")[0], mediaType);
+      const bytes = fs.readFileSync(path.join(__dirname, "..", name));
+      assert(
+        bytes.equals(await response.body()),
+        "Unexpected content in " + name,
+      );
+      return bytes;
+    };
+    const sitemap = (
+      await verifyAsset("sitemap.xml", "application/xml")
+    ).toString();
     for (const [lang, suffix] of [
       ["en", ""],
       ["ko", ".ko"],
@@ -46,6 +64,23 @@ assert.equal(base.hostname, "127.0.0.1");
         await p.getAttribute('link[rel="canonical"]', "href"),
       );
       assert.equal(article.inLanguage, lang);
+      assert(sitemap.includes("<loc>" + article.url + "</loc>"));
+      const prefix = "docs/research/Edge-Vision-Study-" + lang.toUpperCase();
+      const pdf = prefix + ".pdf";
+      assert.equal(await p.getAttribute("a.pdf[download]", "href"), pdf);
+      assert.equal(article.encoding.contentUrl, new URL(pdf, article.url).href);
+      assert.equal(article.encoding.encodingFormat, "application/pdf");
+      assert.equal(
+        article.encoding.contentUrl,
+        await p.getAttribute('meta[name="citation_pdf_url"]', "content"),
+      );
+      assert.equal(article.image, new URL(prefix + ".png", article.url).href);
+      assert.equal(
+        article.image,
+        await p.getAttribute('meta[property="og:image"]', "content"),
+      );
+      await verifyAsset(pdf, "application/pdf");
+      await verifyAsset(prefix + ".png", "image/png");
       assert.equal(await p.locator("link[hreflang]").count(), 4);
       assert.equal(
         await p.locator("script:not([type='application/ld+json'])").count(),
@@ -57,15 +92,29 @@ assert.equal(base.hostname, "127.0.0.1");
       const text = await p.innerText("main");
       for (const s of ["40.7%", "58.2%", "37.2%", "7.17", "300"])
         assert(text.includes(s));
-      for (const width of [320, 390, 768, 1440]) {
+      for (const width of [320, 390, 601, 767, 768, 841, 1440]) {
         await p.setViewportSize({ width, height: 880 });
         assert.equal(
           await p.evaluate(() => document.documentElement.scrollWidth),
           width,
         );
-        assert((await p.locator("svg").boundingBox()).height > 80);
+        const pageWidth = await p.evaluate(() => window.innerWidth);
+        const visible = p.locator("main svg:visible");
+        assert.equal(await visible.count(), width < 768 ? 2 : 1);
+        for (const chart of await visible.all())
+          assert((await chart.boundingBox()).height > 80);
+        for (const el of await p.locator("tbody td").all()) {
+          const rect = await el.boundingBox();
+          assert(rect.x >= 0 && rect.x + rect.width <= pageWidth + 1);
+        }
+        const totals = await visible.locator("text").allTextContents();
+        for (const n of [284, 259, 145, 170, 101, 112, 68, 80])
+          assert(totals.includes(String(n)), "Missing number " + n);
       }
-      console.log(lang, "research brief without JavaScript, 4 widths OK");
+      console.log(
+        lang,
+        "research brief without JavaScript, 7 widths, PDF and preview OK",
+      );
     }
     assert.deepEqual(errors, []);
   } finally {

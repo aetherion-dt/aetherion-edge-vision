@@ -6,6 +6,8 @@
 
 [**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 36편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)
 
+**연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
+
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/guide/mobile.ko.jpg">
   <img src="docs/images/guide/frame.ko.jpg" alt="덤프트럭 112번 프레임에서 흰색 기준 상자와 두 모델의 검출 상자, 겹침 비율 0.8844와 0.4998을 함께 보여 주는 실제 데모 화면">
@@ -69,9 +71,9 @@
 
 ![Chrome으로 측정한 YOLO26s 결과. 작은 사람 적중이 190건에서 283건으로, 오탐은 96건에서 105건으로 늘었습니다. 왼쪽 그림은 세로 사진이 모델 입력에서 차지하는 영역입니다.](docs/images/guide/input.ko.jpg)
 
-[브라우저 측정값 비교](http://127.0.0.1:8787/evidence.html?lang=ko#input-path) · [사진별 집계](outputs/browser-inputs.json) · [실험 설계](research/browser-input-plan.json)
+[브라우저 측정값 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko#input-path) · [사진별 집계](outputs/browser-inputs.json) · [실험 설계](research/browser-input-plan.json)
 
-**16:9 카메라에서도 그만큼 더 찾을까요?** YOLO26s의 적중 수가 총 93건 늘었고 그중 91건은 가로가 세로의 1.6배 미만인 사진에서 나왔습니다. 16:9와의 차이가 1% 이내인 사진은 8장뿐이었습니다. 이 사진에서 YOLO26s는 두 입력 방식 모두 작은 기준 상자 15개 중 5개를 찾았습니다. 가로로 넓은 영상에서의 개선 폭을 예측하기에는 표본이 적습니다. [화면 비율별 비교](http://127.0.0.1:8787/evidence.html?lang=ko#frame-shape) · [집계](outputs/browser-aspects.json)
+**16:9 카메라에서도 그만큼 더 찾을까요?** YOLO26s의 적중 수가 총 93건 늘었고 그중 91건은 가로가 세로의 1.6배 미만인 사진에서 나왔습니다. 16:9와의 차이가 1% 이내인 사진은 8장뿐이었습니다. 이 사진에서 YOLO26s는 두 입력 방식 모두 작은 기준 상자 15개 중 5개를 찾았습니다. 가로로 넓은 영상에서의 개선 폭을 예측하기에는 표본이 적습니다. [화면 비율별 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko#frame-shape) · [집계](outputs/browser-aspects.json)
 
 로컬 연구 모드에서 **원본** 또는 **16:9**를 선택하고 두 모델을 실행하세요. 사람이 나오는 장면을 멈추고 B의 점수 기준을 0.35와 0.51 사이에서 바꿔 보세요. 다시 추론하지 않고 같은 프레임에서 상자가 달라집니다. 상자 수만으로 정답 여부를 알 수는 없습니다.
 

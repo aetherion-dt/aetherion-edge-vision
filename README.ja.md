@@ -6,6 +6,8 @@
 
 [**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像36本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)
 
+**研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
+
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/guide/mobile.ja.jpg">
   <img src="docs/images/guide/frame.ja.jpg" alt="フレーム番号112のダンプトラック。白い正解枠に対する2つの検出枠のIoUは0.8844と0.4998。">
@@ -69,9 +71,9 @@
 
 ![Chromeで測定したYOLO26sの結果。小さな人物の正解数は190件から283件、誤検出は96件から105件に増えました。左の図は縦長の写真が入力画像に占める領域の例です。](docs/images/guide/input.ja.jpg)
 
-[ブラウザーでの測定結果を比べる](http://127.0.0.1:8787/evidence.html?lang=ja#input-path) · [画像ごとの集計](outputs/browser-inputs.json) · [実験計画](research/browser-input-plan.json)
+[ブラウザーでの測定結果を比べる](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ja#input-path) · [画像ごとの集計](outputs/browser-inputs.json) · [実験計画](research/browser-input-plan.json)
 
-**16:9のカメラでも同じ効果がある？** YOLO26sで正しく検出できた人物は93件増えましたが、そのうち91件は横幅が高さの1.6倍未満の写真での増加分です。16:9との相対差が1%以内の写真はわずか8枚でした。この8枚でYOLO26sが検出できた小さな人物はどちらの入力方法でも15件中5件です。ワイド映像でどれだけ改善するかを判断するには、サンプルが足りません。 [縦横比別に比較](http://127.0.0.1:8787/evidence.html?lang=ja#frame-shape) · [集計](outputs/browser-aspects.json)
+**16:9のカメラでも同じ効果がある？** YOLO26sで正しく検出できた人物は93件増えましたが、そのうち91件は横幅が高さの1.6倍未満の写真での増加分です。16:9との相対差が1%以内の写真はわずか8枚でした。この8枚でYOLO26sが検出できた小さな人物はどちらの入力方法でも15件中5件です。ワイド映像でどれだけ改善するかを判断するには、サンプルが足りません。 [縦横比別に比較](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ja#frame-shape) · [集計](outputs/browser-aspects.json)
 
 ローカルの研究用プロファイルで **元映像** または **16:9** を選び、両モデルを実行します。人物が映る場面で一時停止し、Bのしきい値を0.35と0.51で切り替えてください。同じフレームで再推論せずに表示する枠が変わります。枠の数だけでは正誤は判断できません。
 

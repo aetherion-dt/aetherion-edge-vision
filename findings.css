@@ -84,14 +84,6 @@ nav [aria-current] {
   background: var(--tint);
   border-radius: 6px;
 }
-.tag {
-  color: var(--accent);
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-top: 46px;
-}
 h1,
 h2 {
   margin: 12px 0 16px;
@@ -206,10 +198,6 @@ svg {
   nav {
     gap: 4px;
   }
-  .tag {
-    margin-top: 24px;
-    font-size: 12px;
-  }
   th,
   td {
     padding: 8px 10px;
@@ -242,12 +230,383 @@ aside div {
 }
 aside b {
   display: inline-block;
-  min-width: 128px;
+  min-width: 136px;
 }
 aside .small {
   margin: 7px 0 0;
 }
+/* PDF links and the browser follow-up also work with JavaScript off. */
+.byline,
+.entry,
+.resources,
+.explore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.byline {
+  margin: 42px 0 14px;
+  font-size: 14px;
+  font-weight: 660;
+  color: var(--accent);
+  letter-spacing: 0.045em;
+}
+.byline time {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.entry {
+  margin: 22px 0 34px;
+  gap: 10px;
+}
+.entry a,
+.explore a {
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  padding: 10px 16px;
+}
+.entry .pdf,
+.explore a:first-child {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.36;
+  letter-spacing: -0.025em;
+  margin: 24px 0 8px;
+  text-wrap: balance;
+}
+.distribution {
+  padding: 22px 24px;
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  break-inside: avoid;
+}
+.distribution h3 {
+  font-size: 17px;
+  margin: 0 0 14px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.2fr 1.14fr;
+  grid-template-areas: "model canvas fp" "model source fp";
+  align-items: center;
+  border-top: 1px solid var(--line);
+  gap: 5px 22px;
+  padding: 14px 0;
+  font-variant-numeric: tabular-nums;
+}
+.pair:last-child {
+  padding-bottom: 0;
+}
+.pair h4 {
+  margin: 0;
+  grid-area: model;
+  line-height: 1.4;
+  font-size: 17px;
+  font-weight: 715;
+  letter-spacing: -0.03em;
+}
+.pair h4 span {
+  display: block;
+  color: var(--sub);
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.pair p {
+  grid-area: fp;
+  text-align: right;
+  font-size: 13px;
+  color: var(--sub);
+  margin: 0;
+  line-height: 1.4;
+}
+.pair p strong {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.result-line {
+  display: grid;
+  grid-template-columns: 86px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.viewport {
+  grid-area: canvas;
+  color: var(--sub);
+}
+.source {
+  grid-area: source;
+  color: var(--accent);
+}
+.result-line b {
+  text-align: right;
+  font-size: 16px;
+}
+.track {
+  height: 10px;
+  background: var(--line);
+  overflow: hidden;
+  border-radius: 3px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+.explore {
+  margin-top: 20px;
+  gap: 9px;
+}
+.explore a {
+  font-size: 14px;
+  padding: 7px 12px;
+}
+.resources {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 0;
+  margin-top: 34px;
+  font-size: 15px;
+}
+.resources strong {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 840px) {
+  .distribution {
+    padding: 16px;
+  }
+  .pair {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "model fp" "canvas canvas" "source source";
+    gap: 7px;
+  }
+  .pair h4 span {
+    display: inline;
+    margin-left: 4px;
+  }
+  .pair p strong {
+    display: inline;
+    margin-left: 5px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .byline {
+    margin: 24px 0 10px;
+    gap: 5px 12px;
+    font-size: 12px;
+  }
+  .byline time {
+    font-size: 12px;
+  }
+  .entry {
+    margin: 19px 0 24px;
+    gap: 7px;
+  }
+  .entry a {
+    font-size: 14px;
+    padding: 9px 11px;
+  }
+  .entry .pdf {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .pair p strong,
+  .pair h4 span {
+    display: block;
+    margin-left: 0;
+  }
+  .pair p {
+    max-width: 126px;
+  }
+  .distribution {
+    padding: 13px;
+  }
+  .distribution h3 {
+    font-size: 16px;
+  }
+  .pair h4 {
+    font-size: 15px;
+  }
+  .result-line {
+    gap: 5px;
+    grid-template-columns: 82px 1fr 32px;
+    font-size: 13px;
+  }
+  .result-line b {
+    font-size: 14px;
+  }
+  .track {
+    height: 8px;
+  }
+  .resources {
+    font-size: 14px;
+  }
+  aside div {
+    font-size: 14px;
+    margin: 9px 0;
+  }
+  aside b {
+    display: block;
+  }
+}
+.compact,
+.print-source {
+  display: none;
+}
+@media screen and (max-width: 767px) {
+  section > svg {
+    display: none;
+  }
+  .compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #0c1e33;
+    color: #f5fbff;
+    padding: 14px 12px;
+    gap: 12px;
+    margin: 18px 0;
+    border-radius: 14px;
+  }
+  .compact figcaption {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 4px 12px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .compact div {
+    padding: 12px 6px;
+    background: #162f49;
+    border-radius: 10px;
+  }
+  .compact h3 {
+    margin: 0 6px;
+    line-height: 1.5;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .compact svg {
+    margin: 6px auto 0;
+    font-size: 17px;
+    font-weight: 730;
+    font-variant-numeric: tabular-nums;
+    max-width: 380px;
+  }
+  .line-0 {
+    color: #6ef0d8;
+  }
+  .line-1 {
+    color: #ffc476;
+  }
+  .overflow {
+    border: none;
+    background: none;
+    overflow: visible;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  table {
+    white-space: normal;
+  }
+  caption {
+    display: block;
+    padding: 0 0 11px;
+    line-height: 1.5;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tbody tr {
+    display: grid;
+    margin-bottom: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    gap: 6px 9px;
+  }
+  tbody th:first-child {
+    position: static;
+    align-self: center;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  td {
+    display: block;
+    padding: 0;
+    text-align: left;
+    line-height: 1.5;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--sub);
+    font-size: 12px;
+    font-weight: 510;
+  }
+  td:nth-child(2) {
+    text-align: right;
+    font-size: 14px;
+    align-self: center;
+    color: var(--sub);
+  }
+  td:nth-child(2)::before {
+    display: inline;
+    margin-right: 5px;
+  }
+  td:nth-child(3),
+  td:nth-child(4) {
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+  td:nth-child(4) {
+    color: var(--accent);
+  }
+  .pair p {
+    font-size: 12px;
+  }
+  nav a {
+    min-height: 30px;
+  }
+}
+
+@media screen and (max-width: 664px) {
+  .compact {
+    grid-template-columns: 1fr;
+  }
+}
 @media print {
+  .print-source {
+    display: inline;
+  }
   @page {
     size: A4;
     margin: 16mm 15mm 18mm;
@@ -292,9 +651,6 @@ aside .small {
   h2 {
     font-size: 16pt;
   }
-  .tag {
-    margin-top: 7mm;
-  }
   section {
     margin-top: 6mm;
     padding-top: 3mm;
@@ -330,5 +686,83 @@ aside .small {
   }
   svg {
     margin: 4mm 0;
+  }
+  .entry,
+  .screen {
+    display: none;
+  }
+  .byline {
+    font-size: 10pt;
+    margin: 6mm 0 2.5mm;
+  }
+  .byline time {
+    font-size: 9.5pt;
+  }
+  .browser {
+    break-before: page;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  h3 {
+    font-size: 14pt;
+    margin-top: 5mm;
+  }
+  .resources {
+    margin: 6mm 0 0;
+    padding: 4mm 0 0;
+    gap: 2mm 6mm;
+    font-size: 10pt;
+  }
+  .distribution {
+    padding: 4mm;
+    margin: 5mm 0;
+  }
+  .distribution h3 {
+    font-size: 12pt;
+    margin-top: 0;
+  }
+  .pair {
+    grid-template-columns: 1fr 2fr 1.1fr;
+    grid-template-areas: "model canvas fp" "model source fp";
+    padding: 3mm 0;
+    gap: 1mm 4mm;
+  }
+  .pair h4 {
+    font-size: 11pt;
+  }
+  .pair h4 span,
+  .pair p strong {
+    display: block;
+    margin-left: 0;
+  }
+  .pair p {
+    font-size: 9.5pt;
+  }
+  .pair p strong,
+  .result-line b {
+    font-size: 11pt;
+  }
+  .explore {
+    margin: 4mm 0 0;
+  }
+  .actions a,
+  .explore a {
+    font-size: 9.5pt;
+    padding: 1.3mm 2.5mm;
+  }
+  .actions,
+  .explore {
+    gap: 2mm;
+  }
+  footer {
+    margin-top: 4mm;
+    font-size: 10pt;
+  }
+  h1 {
+    font-size: 24pt;
+  }
+  .actions {
+    margin-top: 4mm;
   }
 }

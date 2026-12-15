@@ -346,7 +346,7 @@ def costs(t):
     return g.finish()
 
 
-def compression(t):
+def compression(t, number="03"):
     report = load("detector-stress")
     title = t(
         "After another JPEG pass", "JPEG로 한 번 더 압축한 결과", "JPEGで再圧縮した結果"
@@ -361,9 +361,9 @@ def compression(t):
         36,
         41,
         t(
-            "03    /    INPUT QUALITY     •     300 IMAGES",
-            "03    /    입력 화질    •    평가용 사진 300장",
-            "03    /    入力画質    •    評価用画像300枚",
+            f"{number}    /    INPUT QUALITY     •     300 IMAGES",
+            f"{number}    /    입력 화질    •    평가용 사진 300장",
+            f"{number}    /    入力画質    •    評価用画像300枚",
         ),
         16,
         GREEN,

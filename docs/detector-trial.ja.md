@@ -2,6 +2,8 @@
 
 [English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
 
+**研究概要**　[ウェブで読む](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html) · [PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf) · [デモで比較](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=ja#quality) · [プロジェクトのトップ](../README.ja.md)
+
 YOLO26sとECCV 2026採択のRT-DETRv4-Sを比較しました。評価用の画像でRT-DETRv4-Sのしきい値を0.35から0.51に上げると、誤検出が322件減りました。その一方で、小さく写った人物を正しく検出できた数も147件減りました。しきい値の調整と評価には別々の画像を使います。
 
 ## 評価用の300枚で確かめた結果
@@ -99,7 +101,7 @@ node research/check-transformer.cjs http://127.0.0.1:8787/
 node research/check-source-local.cjs http://127.0.0.1:8787/
 ~~~
 
-[Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ja) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ja) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
+[Chrome · 16:9 · localhost](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ja) · [Chrome · SOURCE · localhost](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ja) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
 ## どんな写真で検出数が増えたのか
 
@@ -118,7 +120,7 @@ YOLO26sに元画像を直接渡すと、小さく写る人物の正解数が増�
 
 ![16:9に近い写真8枚について、しきい値とモデルの3通りの組み合わせで正解数と誤検出数を比較した画面](images/guide/aspect.ja.jpg)
 
-[縦横比別に比較](http://127.0.0.1:8787/evidence.html?lang=ja#frame-shape) · [集計](../outputs/browser-aspects.json) · [分析計画](../research/aspect-plan.json) · [再現コード](../research/aspect_audit.py)
+[縦横比別に比較](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ja#frame-shape) · [集計](../outputs/browser-aspects.json) · [分析計画](../research/aspect-plan.json) · [再現コード](../research/aspect_audit.py)
 
 ~~~sh
 python3 research/aspect_audit.py --metadata work/ab/val.json --check
@@ -179,6 +181,17 @@ python research/compare_sessions.py work/endurance/source.jsonl work/endurance/v
 
 ~~~sh
 node research/check-four-streams.cjs http://127.0.0.1:8787/ 2100 work/four-streams.json
+~~~
+
+## 研究概要を再生成する
+
+公開した測定値から3言語の研究概要を再生成できます。画像やモデルの重みを取得する必要はありません。Python、Node.js、Chrome、`playwright-core` を用意し、リポジトリのルートで実行してください。2番目のコマンドで `docs/research/` のPDFとプレビュー画像が上書きされます。最後の検証では、[ローカルデモ](../README.ja.md)をポート8787で起動しておいてください。ブラウザーのJavaScriptを無効にした状態で表示を確かめます。
+
+~~~sh
+python3 research/render_findings.py
+node research/print-findings.cjs
+python3 research/render_findings.py --check
+node research/check-findings.cjs http://127.0.0.1:8787/
 ~~~
 
 ## データと利用条件

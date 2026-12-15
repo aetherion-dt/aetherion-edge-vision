@@ -6,6 +6,8 @@
 
 [**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[36 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)
 
+**Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
+
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/guide/mobile.jpg">
   <img src="docs/images/guide/frame.jpg" alt="The demo at frame 112. Two truck boxes have overlap scores of 0.8844 and 0.4998 against the white reference box.">
@@ -69,9 +71,9 @@ The comparison view fits each frame to a 960 × 540 canvas. What if the models g
 
 ![Recorded Chrome results for YOLO26s. Small matches rose from 190 to 283 and false positives from 96 to 105. The diagrams show the space a portrait photo occupies in each input.](docs/images/guide/input.jpg)
 
-[Inspect the browser measurements](http://127.0.0.1:8787/evidence.html?lang=en#input-path) · [Counts by image](outputs/browser-inputs.json) · [Protocol](research/browser-input-plan.json)
+[Inspect the browser measurements](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en#input-path) · [Counts by image](outputs/browser-inputs.json) · [Protocol](research/browser-input-plan.json)
 
-**How much carries over to 16:9 cameras?** Of the net gain of 93 matches with YOLO26s, 91 came from photos narrower than 1.6 times their height. Just eight photos were within 1% of 16:9. On those eight, YOLO26s matched 5 of 15 small figures with either input. That sample is too small to predict gains on widescreen video. [Compare frame shapes](http://127.0.0.1:8787/evidence.html?lang=en#frame-shape) · [Counts](outputs/browser-aspects.json)
+**How much carries over to 16:9 cameras?** Of the net gain of 93 matches with YOLO26s, 91 came from photos narrower than 1.6 times their height. Just eight photos were within 1% of 16:9. On those eight, YOLO26s matched 5 of 15 small figures with either input. That sample is too small to predict gains on widescreen video. [Compare frame shapes](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en#frame-shape) · [Counts](outputs/browser-aspects.json)
 
 With the local study profile, choose **Source** or **16:9** and start the model pair. Pause a scene with people, then switch B between 0.35 and 0.51. The boxes update on the same frame without another inference. The change in count alone cannot tell you which predictions were correct.
 

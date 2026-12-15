@@ -2,6 +2,8 @@
 
 [English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
 
+**연구 요약**　[웹에서 읽기](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html) · [PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf) · [데모에서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=ko#quality) · [프로젝트 홈](../README.ko.md)
+
 YOLO26s와 ECCV 2026 채택 모델 RT-DETRv4-S를 비교했습니다. 별도 평가 표본에서 RT-DETRv4-S의 점수 기준을 0.35에서 0.51로 올리자 오탐이 322건 줄고, 올바르게 찾은 작은 사람도 147건 줄었습니다. 모델을 평가할 때는 기준을 정할 자료부터 분리하는 편이 좋습니다.
 
 ## 처음 평가한 사진 300장의 결과
@@ -99,7 +101,7 @@ node research/check-transformer.cjs http://127.0.0.1:8787/
 node research/check-source-local.cjs http://127.0.0.1:8787/
 ~~~
 
-[Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ko) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ko) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
+[Chrome · 16:9 · localhost](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=ko) · [Chrome · SOURCE · localhost](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=ko) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
 ## 추가로 찾은 사람은 어떤 사진에 있었을까요?
 
@@ -118,7 +120,7 @@ YOLO26s에서 원본을 썼을 때 작게 찍힌 사람을 더 많이 찾은 사
 
 ![16:9에 근접한 사진 8장에서 세 가지 모델과 점수 설정에 따른 적중과 오탐을 비교한 화면](images/guide/aspect.ko.jpg)
 
-[화면 비율별 비교](http://127.0.0.1:8787/evidence.html?lang=ko#frame-shape) · [집계](../outputs/browser-aspects.json) · [분석 계획](../research/aspect-plan.json) · [재현 코드](../research/aspect_audit.py)
+[화면 비율별 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko#frame-shape) · [집계](../outputs/browser-aspects.json) · [분석 계획](../research/aspect-plan.json) · [재현 코드](../research/aspect_audit.py)
 
 ~~~sh
 python3 research/aspect_audit.py --metadata work/ab/val.json --check
@@ -179,6 +181,17 @@ python research/compare_sessions.py work/endurance/source.jsonl work/endurance/v
 
 ~~~sh
 node research/check-four-streams.cjs http://127.0.0.1:8787/ 2100 work/four-streams.json
+~~~
+
+## 연구 요약 다시 만들기
+
+공개한 측정값만으로 세 언어의 요약을 다시 만들 수 있습니다. 사진이나 모델 가중치는 필요 없습니다. Python, Node.js, Chrome, `playwright-core`를 설치하고 저장소 최상위 폴더에서 실행하세요. 두 번째 명령은 `docs/research/`의 PDF와 미리보기 이미지를 덮어씁니다. 마지막 검사 전에는 [로컬 데모](../README.ko.md)를 8787 포트에서 실행해 두세요. 브라우저의 자바스크립트를 끈 상태로 확인합니다.
+
+~~~sh
+python3 research/render_findings.py
+node research/print-findings.cjs
+python3 research/render_findings.py --check
+node research/check-findings.cjs http://127.0.0.1:8787/
 ~~~
 
 ## 데이터와 권리

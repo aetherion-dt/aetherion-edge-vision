@@ -2,6 +2,8 @@
 
 [English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
 
+**Research note**　[Read on the web](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html) · [Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf) · [Compare the results](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=en#quality) · [Project home](../README.md)
+
 We compared YOLO26s and RT-DETRv4-S (ECCV 2026) on small people. On the held-out sample, changing only the transformer score cutoff from 0.35 to 0.51 removed 322 false positives and 147 correct small-person detections. Pick a cutoff on separate data before judging a model.
 
 ## What changed on 300 held-out photos?
@@ -99,7 +101,7 @@ node research/check-transformer.cjs http://127.0.0.1:8787/
 node research/check-source-local.cjs http://127.0.0.1:8787/
 ~~~
 
-[Chrome · 16:9](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=en) · [Chrome · SOURCE](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=en) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
+[Chrome · 16:9 · localhost](http://127.0.0.1:8787/?clip=mdina&plan=transformer&lang=en) · [Chrome · SOURCE · localhost](http://127.0.0.1:8787/?clip=mdina&plan=source&lang=en) · [JSON](../outputs/browser-inputs.json) · [WASM](../research/browser-inputs.cjs) · [Python](../research/browser_inputs.py)
 
 ## Where did the additional matches come from?
 
@@ -118,7 +120,7 @@ For YOLO26s, 76 photos had more correct small detections with direct input, 4 ha
 
 ![Eight photos near 16:9, with matched counts and false positives shown separately for three settings](images/guide/aspect.jpg)
 
-[Compare frame shapes](http://127.0.0.1:8787/evidence.html?lang=en#frame-shape) · [Counts](../outputs/browser-aspects.json) · [Plan](../research/aspect-plan.json) · [Run the audit](../research/aspect_audit.py)
+[Compare frame shapes](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en#frame-shape) · [Counts](../outputs/browser-aspects.json) · [Plan](../research/aspect-plan.json) · [Run the audit](../research/aspect_audit.py)
 
 ~~~sh
 python3 research/aspect_audit.py --metadata work/ab/val.json --check
@@ -179,6 +181,17 @@ Updates per second use wall time. The gaps are between consecutive completed res
 
 ~~~sh
 node research/check-four-streams.cjs http://127.0.0.1:8787/ 2100 work/four-streams.json
+~~~
+
+## Rebuild the research brief
+
+You can rebuild the three language editions from the published measurements without retrieving photos or model weights. Run these commands from the repository root with Python, Node.js, Chrome, and `playwright-core` installed. The second command replaces the PDFs and preview images in `docs/research/`. The final check expects [the local demo](../README.md) on port 8787 and runs with browser scripts disabled.
+
+~~~sh
+python3 research/render_findings.py
+node research/print-findings.cjs
+python3 research/render_findings.py --check
+node research/check-findings.cjs http://127.0.0.1:8787/
 ~~~
 
 ## Assets and rights
