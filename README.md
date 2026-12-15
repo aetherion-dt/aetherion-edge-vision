@@ -51,6 +51,14 @@ Flames, smoke, missing helmets and falls are **candidates for human review**. Th
 
 In a separate test on one Mac, four public clips played at 1× for 35 minutes. The monitor displayed 11,986 results, or 1.426–1.428 updates/s per channel. Across all four channels, 11 gaps exceeded one second. The longest lasted 1.58 seconds. Short events can fall between updates. [Timing data](outputs/four-streams.json) · [Method and limits](docs/detector-trial.md)
 
+## Why can the video keep playing when the motion score disappears?
+
+[Open the timing lab](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=en) and select **Start AI**. Watch channel 4, then switch **Channel order** from **Round robin** to **Pose first** or **Adaptive**. A gap longer than 550 ms in the video breaks the pose sequence. The image can still look current for up to 3.5 seconds. The monitor shows the last 60 updates and distinguishes a new TCN 16 score from a repeated value. Changing the order clears the counters.
+
+The lab runs models in your browser at normal playback speed. Faster updates give the model more chances to observe a movement. We measure detection accuracy separately. [Test plan](research/cadence-plan.json)
+
+**Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 36 clips, 32 source files and 26 groups. All have been reviewed and are excluded from future tests on unseen sites.
+
 ## Can a newer detector find more people when they occupy very few pixels?
 
 We ran [RT-DETRv4-S, ECCV 2026](https://arxiv.org/abs/2510.25257) and YOLO26s on the same COCO val2017 photographs. We used 300 images to select score cutoffs, then evaluated on 300 other images with distinct IDs and file hashes. We counted a person in the small-object group when the reference box covered less than 1,024 square pixels.

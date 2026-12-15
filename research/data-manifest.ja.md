@@ -15,6 +15,10 @@
 
 例えば `deck` と `platform` は同じ映像の別の区間です。同じ工事現場の `works`、`rig`、`crane` もこのグループに含めました。`roof` と `facade`、`crowd` と `crossing` も、それぞれ元ファイルが共通です。`paired` は同じ参加者が転倒と物を拾う動作を実演した映像を左右に並べた**合成映像**です。
 
+[![工事現場の映像5本のうち、同じ元ファイルからの抜粋2本と同じ現場の別の映像3本を示す画面](../docs/images/cadence/origins.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)
+
+ブラウザーの実際の画面です。サムネイルにはAcabashiが撮影した4本の映像からフレームを抜き出し、縮小して使用しています。画面のライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)です。 [デモで開く](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
+
 ## データセットの版と公開範囲
 
 - [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5) · 2025年3月18日 · [DOI](https://doi.org/10.17632/7w7fccy7ky.5) · Eraso ほか · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。参加者10人が5種類の転倒と5種類の日常動作を実演しました。提供元による撮影条件は1080×960、23 fpsです。[AVI 100本の一覧](cauca5.json)にあるファイル名、参加者、動作、配布URL、ハッシュをMendeleyの第5版と照合しました。[過去の外部評価](../outputs/temporal-trial.json)で使用しましたが、映像は同梱していません。

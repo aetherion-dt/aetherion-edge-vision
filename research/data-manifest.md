@@ -15,6 +15,10 @@ Reviewed 15 December 2026 · [Clip ledger](../media/provenance.json) · [Credits
 
 For example, `deck` and `platform` come from different parts of the same recording. We grouped them with `works`, `rig` and `crane` from the same construction site. The pairs `roof` and `facade`, and `crowd` and `crossing`, also share a source within each pair. The **composite** `paired` shows the same participant performing a staged fall and picking up an object, side by side.
 
+[![The source card links five excerpts from a construction site, two from the same recording.](../docs/images/cadence/origins.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en)
+
+Actual browser capture. The thumbnails are resized frames from four recordings by Acabashi. The screenshot is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Open this example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
+
 ## Releases and distribution
 
 - [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5) · 18 March 2025 · [DOI](https://doi.org/10.17632/7w7fccy7ky.5) · Eraso et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ten participants performed five types of falls and five everyday actions. The publisher describes capture at 1080×960 and 23 fps. We checked filenames, participant and action labels, download URLs and hashes for [100 AVIs](cauca5.json) against the version 5 records. They were used in an [earlier external evaluation](../outputs/temporal-trial.json). No CAUCAFall videos are bundled.
