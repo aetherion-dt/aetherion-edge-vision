@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "basis": "115612fa3a0df4f0df5515f4ba6149c81dbc05a8",
+  "stage": "Retrospective analysis of a previously viewed sample. The baseline pairings, the 17/7/3 miss categories and the baseline daily counts were already known. Specify the duration controls before computing their results. No model selection or change to the alarm policy.",
+  "question": "With the same frozen pose predictions, which falls matched in both methods, which daily clips triggered each, and how sensitive is interval agreement to changing only the time an alert stays open?",
+  "files": {
+    "research/alert-plan.json": "36bc916546f9102c14baafb964414608c3c81ba0daecfb7eaf18bf09511ff8c5",
+    "research/alert_study.py": "62192ea1bc1520db8198e2e55c2bb0d7f5c45bbcdbda9fbd816c0db8efb05d00",
+    "research/alert_score.py": "28e630d3b9163a8a9fc6142c818fc07f8fbc0ead21a87fdb440deeb9f79d2740",
+    "research/alert_labels.py": "333757611c0970b17ecb3a3d1ecf214df0bb39c89154c99068018499f6317677",
+    "outputs/alert-study.json": "753d620cd5a4b53d4972d7695c4eabfb47d390d93ddce97f046945da769ad3ef"
+  },
+  "cohort": "CAUCAFall v5 training only. Existing GMDCSA-24 v2.1 temporal annotations for the v2.0 recordings. The same 61 staged falls and 65 daily clips from three previously seen participants, two clips with missing bounds excluded. No new labels. The public playback examples are a separate illustration.",
+  "methods": ["instant", "trend"],
+  "settings": ["full", "even", "odd", "lower", "lowerEven", "lowerOdd"],
+  "thresholds": [0.3, 0.1, 0.5],
+  "primary": "5 Hz, no artificial mask, temporal IoU at least 0.3. Use the original per-clip 300 ms gap merge, 550 ms history reset, one-to-one matching, earliest on ties. Count one fall at most per clip. Other sampling conditions and thresholds are sensitivity checks.",
+  "pairing": "Cross-tabulate matched falls, daily clips with any alarm, and differences in counts. Signed paired delay is trend minus instant for common matches, in ms. A negative value means trend started earlier. No population inference from these clips.",
+  "misses": "Among misses of each method, in order, distinguish no alarm at all, only intervals strictly shorter than threshold times reference duration, and all remaining misses. Show the same split for common misses. Also classify cases with no alarm by whether any decisive, low-margin or only missing samples occurred within the reference. A short span is a necessary geometric constraint, not a diagnosis.",
+  "onsetMS": 1000,
+  "onset": "Split falls by the first unextended merged alert start in that recording. Count a start before the reference separately. Otherwise count a start in [onset, min(onset + 1000 ms, stop)), a later start before stop, a start at or after stop, or no alarm. Do not condition this count on an interval match.",
+  "tails": [
+    {"id": "base", "ms": 0, "stopOnHold": false},
+    {"id": "plus200", "ms": 200, "stopOnHold": false},
+    {"id": "plus400", "ms": 400, "stopOnHold": false},
+    {"id": "plus800", "ms": 800, "stopOnHold": false},
+    {"id": "bounded400", "ms": 400, "stopOnHold": true}
+  ],
+  "controls": "After the fixed merge, extend only the right end of each span by the indicated amount, clipped to the nominal recording end. The bounded control stops any extension at the first abstention tick at or after the old end. Union touching or overlapping extended spans. Do not run the gap merge a second time. Preserve all frame decisions and original first starts. Recompute matches, gains, losses, unmatched alerts, signed matched delays and time occupied by alarms on daily clips. Report any extra alarm time overlapping abstentions. A lower interval count can be caused by merged fragments. A better overlap score does not create a new detection.",
+  "clock": "Half-open integer intervals in milliseconds. End is 200 times the original cache length. Phase B starts at 200 ms. The last sample is truncated at the end. No wall-clock, true presentation timestamp or field-hour interpretation.",
+  "stop": "Abort on a source digest mismatch, an incomplete participant split, a baseline disagreement in any of the 36 method/condition/threshold cells, a different common input, altered first-start coverage, invalid arithmetic or a non-finite output.",
+  "sharing": "Only aggregates leave the 126-clip evaluation. Do not publish individual tracks, raw joints, source annotation tables or additional recordings."
+}

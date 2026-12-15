@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "Six CC BY 4.0 excerpts already shipped with the public demo. Isolated teaching examples, never additional evaluation trials. Recompute the two frozen classifiers on the distributed 960x540 video bytes. Keep this separate from the source-recording study, operator events and browser inference.",
+  "ledgerSHA256": "e8e44a10c6fec7f6418bc9dc5b38e46e29221c558ec2e78a6449b1dab32e8011",
+  "clips": ["forward", "backward", "fall", "seated", "pickup", "ppe"],
+  "labels": "Verify the source Git blobs across GMDCSA-24 v2.0 and v2.1. Use the published interval if both endpoints are explicit. Never guess a missing bound. Show daily activity separately. Retain local filename aliases solely for compatibility.",
+  "extraTables": {
+    "Subject 1/Fall.csv": "28e55e3fd60f791f02c821e91c2a64362a1dabdbd46a916279655eab83a49754",
+    "Subject 1/ADL.csv": "9899703edb31776c5b837449f1a9c0efd9f1d84369f0b1443b63253abc38e3a2"
+  },
+  "inputs": "Decode each public excerpt at its 20 fps presentation times and extract a YOLO26n pose at frames 0, 4, 8, ... . Require a constant 50 ms presentation grid. Compare both methods on exactly the same pose and past-only history. Apply all six sampling and lower-joint masks to this shared cache. Clip predictions and references to the actual excerpt duration.",
+  "allowedOutput": "Release aggregate study counts separately. For these six already-public excerpts only, provide per-sample decision categories, hold reasons, timing, stage labels and face-free line drawings of the pose used as input. No raw landmarks, track IDs, names, source CSVs or new video.",
+  "review": "Use a separate player. Review up to 5 seconds on either side of a public alarm without wrapping or seeking the source channel. Distinguish simulated lower-joint masking, cached decisions, annotation availability and the live operator event. Never attach a private media URL, camera ID, source filename, model score or snapshot to the review URL or export."
+}
