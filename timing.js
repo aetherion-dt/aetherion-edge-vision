@@ -83,6 +83,7 @@
         "#viewport-test",
         "#reserve",
         "#sampling",
+        "#workers",
         "#method",
         "#swap",
         ...Array.from({ length: 8 }, (_, i) => "#swap-" + (i + 1)),
@@ -90,6 +91,7 @@
       ].includes(location.hash)
     )
       url.hash = location.hash;
+    if (url.hash === "#workers") WorkerResults.params(url);
     if (url.hash === "#reserve" || url.hash === "#sampling") SlotResults.params(url);
     history.replaceState(history.state, "", url);
     const copy = $("copyRun");
@@ -1087,6 +1089,7 @@
         <p>${t("intro")}</p>
         <div class="quickLinks">
           <a href="#window">${t("jumpWindow")} ↓</a>
+          ${WorkerResults.jump()}
           ${SlotResults.jump()}
           <a href="#long">${t("jumpLong")} ↓</a>
           <a href="#swap">${t("jumpSwap")} ↓</a>
@@ -1143,11 +1146,13 @@
       ${clockSection()}
       ${viewSection()}
       ${SlotResults.section()}
+      ${WorkerResults.section()}
       <section id="method" class="timingPanel">${methods()}</section>
       <p class="timingFooter">${t("accuracy")}</p>`;
     compareClock();
     showViewport();
     SlotResults.mount();
+    WorkerResults.mount();
     $("copyRun").onclick = share;
     sync();
     comparison();
@@ -1236,6 +1241,7 @@
             "viewport-test",
             "reserve",
             "sampling",
+            "workers",
           ].includes(initialAnchor)
         ? $(initialAnchor)
         : null;

@@ -53,6 +53,11 @@ window.mountFieldCandidates = (before) => {
       "一覧のみ確認・映像の追加なし",
     ],
     split: ["Review and split rules", "검토 및 분할 기준", "確認と分割の基準"],
+    parking: [
+      "Separate study · 11 parking stills",
+      "별도 실험 · 주차장 사진 11장",
+      "別の試行 · 駐車場の写真11枚",
+    ],
     raw: ["Aggregate results · JSON", "집계 결과 JSON", "集計結果のJSON"],
     unavailable: [
       "The file listing could not be verified.",
@@ -139,6 +144,10 @@ window.mountFieldCandidates = (before) => {
       md +
       '">' +
       t("split") +
+      ' ↗</a><a href="parking.html?lang=' +
+      language() +
+      '">' +
+      t("parking") +
       ' ↗</a><a href="outputs/field-candidates.json" download>' +
       t("raw") +
       " ↓</a></div>";

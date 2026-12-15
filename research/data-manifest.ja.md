@@ -4,6 +4,8 @@
 
 [集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](field-intake.ja.md)
 
+**2026年12月16日 · 開発用の写真。** Alexandros Vasileiadis、Antonis Savva、Christos Kyrkouによる[Aerial Dataset for Car and Person Detection v1](https://zenodo.org/records/21216709)から、11の撮影分の最初のJPEGを1枚ずつ選びました。原資料のライセンスは[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)です。[駐車場の写真11枚を使った試行](../docs/parking-aerial.ja.md)では、フレーム番号、ハッシュ値、件数、比較結果を公開します。40本の映像ライブラリに動画の追加はありません。アノテーションのアーカイブと写真11枚は手元の端末だけに保存します。[SHA-256](../outputs/aerial-inputs.json) · [DOI](https://doi.org/10.5281/zenodo.21216709)
+
 2026年12月15日確認 · [クリップごとの記録](../media/provenance.json) · [著作者と利用条件](../media/SOURCES.ja.md) · [評価手順](validation-protocol.ja.md)
 
 **公開中の40本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。

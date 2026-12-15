@@ -52,6 +52,11 @@
     ],
     [
       "LIBRARY",
+      [
+        "parking",
+        "주차장 항공 촬영",
+        "M3 4h18v16H3z M12 4v16 M7 8h1m8 0h1 M7 16h1m8 0h1",
+      ],
       ["catalog", "데이터셋", "M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"],
       ["replay", "영상 리플레이", "M3 4h18v16H3z M10 9l5 3-5 3z"],
       [
@@ -75,7 +80,7 @@
     ...[
       ["바로 시작", "index", "evidence", "browser", "catalog", "devices"],
       ["관제 센터", "dispatch", "fall-review", "wall", "operations", "review"],
-      ["AI 실험실", "compare", "range", "field", "replay", "pose"],
+      ["AI 실험실", "compare", "range", "parking", "field", "replay", "pose"],
       [
         "연구 자료",
         "timing",

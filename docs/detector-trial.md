@@ -199,3 +199,5 @@ node research/check-findings.cjs http://127.0.0.1:8787/
 This repository includes measurements and scripts. It does not distribute the checkpoint, ONNX export, COCO photos or labels. Review third-party terms independently. The upstream code license alone does not establish rights for all weights. Research only. No safety certification.
 
 [RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
+
+[Can two views help a detector find more people in a parking lot?](parking-aerial.md) · [Explore the 96 settings](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)

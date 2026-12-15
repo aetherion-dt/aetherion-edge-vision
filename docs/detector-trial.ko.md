@@ -199,3 +199,5 @@ node research/check-findings.cjs http://127.0.0.1:8787/
 측정값과 스크립트만 제공합니다. 체크포인트, 변환한 ONNX, COCO 사진과 정답 주석은 배포하지 않습니다. 외부 코드의 라이선스와 가중치의 조건은 각각 확인하세요. 실제 안전 판정에는 사용할 수 없습니다.
 
 [RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
+
+[주차장 사진을 둘로 나누면 사람을 더 찾을까요?](parking-aerial.ko.md) · [96개 조합 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)

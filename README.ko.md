@@ -115,6 +115,26 @@
 
 </details>
 
+<!-- parking-aerial -->
+## 주차장 사진을 둘로 나누면 사람을 더 찾을까요?
+
+세 모델에 **촬영분마다 첫 사진 한 장씩, 같은 11장**을 입력했습니다. 주차장 한 곳에서 촬영한 사진에 표시된 사람 상자 177개와 자동차 상자 679개가 기준입니다. 여러 장에 같은 사람과 차가 나올 수 있습니다. 웹에서는 사전 추론 결과만 표시합니다. 사진을 불러오거나 브라우저에서 모델을 실행하지 않습니다.
+
+[![전체·좌우·중앙 겹침·9분할의 재현율, 정밀도, 오탐과 장당 처리 시간을 보여 주는 실제 비교 화면](docs/images/parking-aerial/compare.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+
+| 모델 | 정탐 / 177 | 재현율 | 오탐 | 추가 / 놓침 | 증가 / 동일 / 감소 | 장당 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
+| [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
+| [RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
+
+화살표는 전체 화면에서 중앙 겹침으로 바꾼 결과입니다. 추가와 놓침은 두 방식 중 한쪽만 맞힌 주석 상자 수입니다. 증가·동일·감소는 정탐 수가 늘거나 같거나 줄어든 사진 수입니다. 사진이나 예측을 보고 고르지 않고 11장을 모두 넣었습니다.
+
+신뢰도 기준을 0.35로 두고 사진마다 두 번씩 추론했습니다. 중앙을 겹치자 세 모델 모두 단순 좌우 분할과 비교해 사람 정탐 수가 같거나 1개 줄었습니다. 반면 자동차 정탐 수는 같거나 늘었고, 11장을 통틀어 오탐은 20~28개 줄었습니다. 분할한 영역의 모양도 함께 바뀌었습니다.
+
+[96개 조합 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [연구 방법과 전체 표](docs/parking-aerial.ko.md) · [입력 매니페스트](outputs/aerial-inputs.json) · [JSON](outputs/aerial-study.json)
+<!-- /parking-aerial -->
+
 ## 영상은 나오는데 자세 점수는 왜 사라질까요?
 
 [입력 간격 실험](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ko)에서 **AI 시작**을 누르세요. 4번 채널을 보면서 **처리 순서**를 **순환**에서 **자세 우선** 또는 **간격 자동 조정**으로 바꿔 보세요. 분석한 화면은 3.5초까지 최신으로 표시하지만, 자세 입력 사이가 영상 기준 0.55초를 넘으면 시계열을 다시 쌓습니다. 최근 60회 기록은 TCN 16이 새로 계산한 점수와 이전 점수의 재표시를 구분합니다. 순서를 바꾸면 집계가 초기화됩니다.
@@ -167,6 +187,16 @@ Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예�
 [![네 처리 방식과 네 묶음의 결과, 선택한 실행의 여섯 기준 충족 여부](docs/images/reserved-turns/matrix.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)
 
 [사전 측정 16회 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve) · [브라우저에서 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ko) · [실험 방법과 채널별 차이](docs/reserved-turns.ko.md)
+
+<!-- worker-pairs -->
+## 자세 추론을 전용 워커로 분리하면 어떻게 달라질까요?
+
+네 채널을 함께 재생했을 때 자세 점수를 표시한 횟수는 워커 1개에서 **0/348 (0.0%)**, 2개에서 **1155/1315 (87.8%)**였습니다. 분모는 점수를 표시할 수 있는 갱신 횟수입니다. 사전 기준을 모두 충족한 실행은 **0/4 → 4/4**였습니다. 한 브라우저에서 점수를 얼마나 자주 표시했는지 측정했습니다. 이 실험에서는 탐지 정확도를 평가하지 않았습니다.
+
+[![일곱 가지 채널 조합별 워커 수 비교와 자세 점수, 화재·차량·안전모 관측 기회를 나란히 보여 주는 실제 화면](docs/images/browser-workers/pairs.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers)
+
+[28쌍 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko) · [관측 기회를 세는 방법](docs/browser-workers.ko.md) · [JSON](outputs/worker-study.json)
+<!-- /worker-pairs -->
 
 ## 새 모델은 작게 찍힌 사람을 더 잘 찾을까요?
 

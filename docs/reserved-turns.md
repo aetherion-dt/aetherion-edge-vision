@@ -124,3 +124,5 @@ The live window controls were added after the scheduled comparison. To use the o
 ~~~sh
 python3 research/clock_replay.py --slots
 ~~~
+
+[What if the pose feed has its own worker?](browser-workers.md) · [Explore all 28 pairs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) · [Run on your device](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en)

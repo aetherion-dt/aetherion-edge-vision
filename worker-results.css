@@ -1,0 +1,588 @@
+/* Rows compare equal feed sets and equal blocks. Color never carries the verdict alone. */
+#timing #workers {
+  --success: var(--accent);
+  --miss: #ffbd86;
+  --pill: var(--inset);
+  --reference: var(--sky);
+  --split: var(--accent);
+  --edge: var(--rail);
+  padding: clamp(14px, 2vw, 29px);
+  scroll-margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+  container: wr / inline-size;
+}
+html.day #timing #workers {
+  --miss: #8c3b03;
+}
+#workers :is(.wr-access) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#timing #workers :is(h2, h3, p) {
+  margin: 0;
+}
+#timing #workers h2 {
+  font-size: clamp(21px, 2.1vw, 30px);
+  line-height: 1.27;
+}
+#timing #workers h3 {
+  font-size: clamp(17px, 1.42vw, 20px);
+}
+#timing #workers :is(p, small, span, button) {
+  overflow-wrap: anywhere;
+}
+#timing #workers :is(p, small) {
+  font-size: 13px;
+  color: var(--label);
+  line-height: 1.55;
+}
+#timing #workers .wr-intro p {
+  max-width: 111ch;
+  font-size: 15px;
+}
+.wr-intro {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+#workers [data-met="false"] {
+  color: var(--miss) !important;
+}
+#workers [data-met="true"] {
+  color: var(--success) !important;
+}
+#workers .wr-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(20px, 2.15vw, 31px);
+  align-items: start;
+}
+#workers :is(.wr-sets, .wr-view) {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+#workers .wr-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  align-items: stretch;
+}
+#workers .wr-table > b {
+  text-align: center;
+  align-self: center;
+  font-size: 14px;
+}
+#workers .wr-table > small {
+  align-self: center;
+}
+#workers .wr-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.33;
+  font-size: 14px;
+}
+#workers .wr-label span {
+  font: 600 13px var(--mono);
+  color: var(--label);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 8px;
+  background: var(--pill);
+  border: 1px solid var(--edge);
+}
+#timing #workers .wr-label[data-in="true"] :is(span, b) {
+  color: var(--accent);
+}
+#workers .wr-label[data-in="true"] span {
+  border-color: var(--accent);
+}
+#timing #workers button {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--edge);
+  background: var(--pill);
+  border-radius: 10px;
+  padding: 7px 13px;
+  min-height: 40px;
+  cursor: pointer;
+}
+#timing #workers button:hover {
+  border-color: var(--accent);
+}
+#timing #workers .wr-table button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 12px;
+  min-height: 50px;
+  padding: 6px;
+  line-height: 1.1;
+}
+#timing #workers .wr-table button b {
+  font-size: 19px;
+}
+#workers .wr-table button b span {
+  font-size: 13px;
+  color: var(--label);
+  margin-inline-start: 2px;
+}
+#timing #workers button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--pill));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#timing #workers .wr-table [aria-pressed="true"] b {
+  color: var(--accent);
+}
+.wr-marks {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.wr-marks i {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  min-width: 13px;
+  min-height: 16px;
+  border-radius: 3px;
+  font-style: normal;
+  color: var(--miss);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.wr-marks [data-pass="true"] {
+  color: var(--success);
+}
+#timing #workers .wr-name {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.wr-name > span {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--split);
+  font-weight: 680;
+}
+#workers #wr-repick {
+  display: none;
+}
+.wr-view {
+  --value: minmax(76px, 0.88fr);
+  --w-cols: minmax(0, 1fr) var(--value) var(--value);
+  scroll-margin-top: 22px;
+}
+.wr-choice,
+.wr-choice > div,
+.wr-go,
+.wr-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#workers .wr-choice span {
+  font-size: 13px;
+  color: var(--label);
+}
+#workers .wr-choice > div {
+  gap: 4px;
+}
+#timing #workers .wr-choice button {
+  font-size: 13px;
+  min-height: 37px;
+  padding: 6px 11px;
+  min-width: 36px;
+  border-radius: 8px;
+}
+.wr-scores {
+  display: grid;
+  align-items: center;
+  gap: 7px 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1px 0 4px;
+}
+.wr-scores > b {
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+.wr-score {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto;
+  align-items: baseline;
+  border: 1px solid var(--rail);
+  background: var(--inset);
+  border-radius: 12px;
+  padding: 12px 15px;
+  gap: 4px 6px;
+  box-shadow: inset 0 3px 0 var(--tone);
+}
+#workers [data-arm="1"] {
+  --tone: var(--reference);
+}
+#workers [data-arm="2"] {
+  --tone: var(--split);
+}
+.wr-score > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+#timing #workers .wr-score strong {
+  font-size: clamp(22px, 1.94vw, 28px);
+  letter-spacing: -0.033em;
+  line-height: 1.24;
+  color: var(--tone);
+}
+#timing #workers .wr-score > span {
+  justify-self: end;
+  color: var(--label);
+  font: 500 13px var(--mono);
+}
+.wr-score > small {
+  grid-column: 1/-1;
+}
+.wr-feed,
+.wr-measure {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 95px 95px;
+  text-align: right;
+}
+.wr-measure {
+  font-size: 13px;
+  color: var(--label);
+}
+#workers .wr-measure > b:first-child {
+  text-align: left;
+  font-size: 15px;
+}
+.wr-measure :is(span, b:last-child)::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+  background: var(--label);
+  margin-right: 5px;
+}
+#workers .wr-measure > span::before {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--label) 0 2px,
+    transparent 2px 4px
+  );
+}
+.wr-lane {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--edge);
+  padding: 7px 0 0;
+}
+.wr-lane > b {
+  font-size: 14px;
+}
+#workers .wr-feed {
+  font-size: 14px;
+  grid-template-columns: auto minmax(0, 1fr) 95px 95px;
+}
+#timing #workers .wr-feed small {
+  min-width: 72px;
+  text-align: left;
+}
+.wr-feed span {
+  color: var(--label);
+}
+.wr-line {
+  border-radius: 3px;
+  height: 12px;
+  background: var(--edge);
+  position: relative;
+  overflow: hidden;
+}
+.wr-line :is(b, i) {
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.wr-line i {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--tone) 0 2px,
+    transparent 2px 5px
+  );
+  opacity: 0.6;
+}
+.wr-line b {
+  background: var(--tone);
+}
+.wr-go {
+  justify-content: flex-start;
+  gap: 9px;
+  margin: 20px 0 13px;
+}
+#timing #workers #wr-live {
+  font-size: 14px;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 730;
+  border-radius: 10px;
+  padding: 10px 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+#wr-url {
+  max-width: 320px;
+}
+#workers .wr-note {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: var(--inset);
+  max-width: none;
+}
+#wr-detail {
+  margin: 12px 0;
+}
+#timing #workers #wr-detail p {
+  margin-block: 8px 12px;
+  max-width: 115ch;
+}
+#wr-detail > summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 15px;
+  padding: 9px 1px;
+}
+#wr-detail table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#wr-detail th,
+#wr-detail td {
+  text-align: right;
+  padding: 7px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  border-bottom: 1px solid var(--edge);
+}
+#wr-detail th:first-child {
+  text-align: left;
+  width: 39%;
+}
+#wr-detail .wr-sub th {
+  background: var(--inset);
+  color: var(--accent);
+}
+.wr-foot {
+  justify-content: flex-start;
+  gap: 8px 22px;
+}
+.wr-foot a {
+  font-size: 13px;
+}
+#timing #workers .wr-foot a:last-child {
+  margin-inline-start: auto;
+  color: var(--label);
+}
+
+@container wr (max-width: 980px) {
+  #workers .wr-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workers #wr-repick {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+  }
+  #workers .wr-view {
+    padding-top: 18px;
+    border-top: 1px solid var(--edge);
+  }
+}
+@container wr (max-width: 575px) {
+  #workers .wr-label {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #workers .wr-label span {
+    min-width: 22px;
+    min-height: 22px;
+    font-size: 12px;
+  }
+  #workers .wr-table {
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #workers .wr-table > b,
+  #timing #workers .wr-table small {
+    font-size: 13px;
+  }
+  #timing #workers .wr-table button {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+  }
+  #timing #workers .wr-table button b {
+    font-size: 17px;
+  }
+  .wr-choice {
+    gap: 9px;
+  }
+  #workers .wr-choice > div {
+    flex: 1 1 100%;
+  }
+  #workers .wr-choice > div button {
+    flex: 1;
+  }
+  #timing #workers .wr-choice button {
+    padding: 7px 4px;
+  }
+  #workers .wr-lane {
+    gap: 6px;
+  }
+  #workers .wr-feed,
+  #workers .wr-measure {
+    grid-template-columns: minmax(0, 1fr) 74px 74px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  #workers .wr-feed {
+    grid-template-columns: 64px minmax(0, 1fr) 74px 74px;
+  }
+  #timing #workers .wr-feed small {
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  #workers .wr-measure > b:first-child {
+    font-size: 13px;
+  }
+  #workers .wr-score {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+  }
+  #workers .wr-score > div {
+    width: 100%;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  #timing #workers .wr-score small,
+  #timing #workers .wr-score > span {
+    font-size: 12px;
+  }
+  #timing #workers .wr-score strong {
+    font-size: 24px;
+  }
+  #workers .wr-scores {
+    gap: 7px;
+  }
+  #wr-detail table {
+    font-size: 13px;
+  }
+  #wr-detail :is(th, td) {
+    padding: 6px 3px;
+  }
+  #wr-detail th:first-child {
+    width: 36%;
+  }
+  #wr-detail th small {
+    display: block;
+  }
+  .wr-go > * {
+    flex: 1 1 100%;
+  }
+  .wr-foot {
+    gap: 10px 14px;
+  }
+  #timing #workers .wr-foot a:last-child {
+    margin-inline-start: 0;
+  }
+}
+@container wr (max-width:364px) {
+  .wr-marks {
+    gap: 2px;
+  }
+  .wr-marks i {
+    min-width: 11px;
+    font-size: 12px;
+  }
+  #timing #workers .wr-table > b {
+    font-size: 12px;
+  }
+  #workers .wr-label span {
+    display: none;
+  }
+  #workers .wr-label b {
+    font-size: 12.5px;
+    font-weight: 550;
+  }
+  #workers .wr-table {
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .wr-measure :is(span, b:last-child)::before {
+    display: none;
+  }
+  #workers .wr-measure {
+    grid-template-columns: minmax(0, 1fr) 65px 65px;
+    gap: 4px;
+  }
+  #workers .wr-feed {
+    grid-template-columns: minmax(0, 1fr) 65px 65px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  #workers .wr-feed .wr-line {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 9px;
+  }
+  #workers .wr-score {
+    padding: 11px 7px;
+  }
+  #timing #workers .wr-score strong {
+    font-size: 21px;
+  }
+  #workers .wr-score > div {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 820px) {
+  #timing #workers,
+  .wr-view {
+    scroll-margin-top: 80px;
+  }
+}
+@media (forced-colors: active) {
+  #timing #workers button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}

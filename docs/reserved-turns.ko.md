@@ -124,3 +124,5 @@ python3 research/verify_slots.py --run local-slots
 ~~~sh
 python3 research/clock_replay.py --slots
 ~~~
+
+[자세 추론을 전용 워커에 맡기면 어떨까요?](browser-workers.ko.md) · [28쌍 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko)

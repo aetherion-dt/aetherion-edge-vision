@@ -28,6 +28,12 @@ The excavation release v2 lists 21 RAR archives and 1 TXT file. We left the arch
 
 These are the licenses listed by the publishers. This update adds aggregate counts and analysis code only. Check research use, publication permissions and withdrawal procedures separately for each source involving people. See the separate terms for [project code](../LICENSE) and [existing media and models](../media/SOURCES.md).
 
+### Separate decisions on parking and corridor data
+
+The [11-still parking pilot](../docs/parking-aerial.md) uses one image per recording at one parking area, only for development. Neither those images nor their source sequences count toward the independent video target. Keep the whole location out of the reserved split.
+
+For [CITIC-MTMC v2025-11-03_lfs](https://zenodo.org/records/17512043), we reviewed the record and the [authors’ notes](https://github.com/GTEC-UDC/citic-mtmc-dataset/blob/v2025-11-03_lfs/Readme.md) only. The PF and PC passageway cameras record at up to 12.5 fps at 1920 × 1080. The released streams were converted to a constant 25 fps. Do not equate that with 25 independent observations per second. The dataset uses [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The MIT license applies to the accompanying code. We excluded the footage from this company demo and did not download or score it.
+
 ## Reproduce the counts
 
 Run from the repository root with Python 3.10 or later. These checks work offline with the standard library and the public files.

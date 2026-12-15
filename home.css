@@ -728,9 +728,15 @@ footer,
   font-size: 13px;
   font-weight: 550;
 }
-#fallReplayLink {
-  display: block;
+#studyShortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
   margin-top: 12px;
+}
+#studyShortcuts a {
+  display: flex;
+  align-items: center;
   padding: 13px 16px;
   color: inherit;
   font-size: 14px;
@@ -742,7 +748,7 @@ footer,
   border-radius: 11px;
   text-wrap: balance;
 }
-#fallReplayLink:is(:hover, :focus-visible) {
+#studyShortcuts a:is(:hover, :focus-visible) {
   border-color: #40bd9b;
   text-decoration: underline;
 }

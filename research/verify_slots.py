@@ -60,7 +60,7 @@ def local_source(data, name):
                 data["sourceSHA256"][name] == PANEL[name] == sha(path),
                 "Changed scheduling snapshot")
         return path
-    return ROOT / name
+    return clock.measured_ui(data, name, MEASURED)
 
 
 def check_sources(data, git_sources):

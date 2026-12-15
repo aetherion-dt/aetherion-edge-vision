@@ -16,6 +16,27 @@ const visibility = minutes.map((row) =>
 const low = visibility.indexOf(Math.min(...visibility));
 const alerts = require("../outputs/alert-study.json").results.full["0.3"].trend;
 async function checkLinks(p, lang) {
+  const check = (href, filename, query) => {
+    const u = new URL(href);
+    assert(u.pathname.endsWith("/" + filename));
+    for (const [k, v] of Object.entries(query))
+      assert.equal(u.searchParams.get(k), v);
+  };
+  const additional = p.locator("#studyShortcuts a");
+  const more = await additional.evaluateAll((links) =>
+    links.map((a) => a.href),
+  );
+  assert.equal(more.length, 3);
+  check(more[0], "fall-review.html", { lang });
+  check(more[1], "timing.html", {
+    lang,
+    feeds: "1234",
+    workers: "2",
+    basis: "frame",
+    block: "1",
+  });
+  assert.equal(new URL(more[1]).hash, "#workers");
+  check(more[2], "parking.html", { lang });
   const main = p.locator("#studyLinks");
   const values = await main.locator("strong").allInnerTexts();
   assert.deepEqual(values, [
@@ -46,12 +67,6 @@ async function checkLinks(p, lang) {
   const [a, b, c] = await main
     .locator("a")
     .evaluateAll((links) => links.map((l) => l.href));
-  const check = (href, filename, query) => {
-    const u = new URL(href);
-    assert(u.pathname.endsWith("/" + filename));
-    for (const [k, v] of Object.entries(query))
-      assert.equal(u.searchParams.get(k), v);
-  };
   check(a, "inputs.html", {
     view: "video",
     net: "scale35",
@@ -72,6 +87,15 @@ async function checkLinks(p, lang) {
   assert.equal(await p.getAttribute("#researchJump", "href"), "#researchNow");
   for (const width of [320, 375, 768, 970, 1280, 1450]) {
     await p.setViewportSize({ width, height: 920 });
+    assert(
+      await additional.evaluateAll((links) =>
+        links.every(
+          (a) =>
+            a.scrollWidth <= a.clientWidth + 1 &&
+            a.getBoundingClientRect().right <= innerWidth + 1,
+        ),
+      ),
+    );
     assert(
       await main
         .locator("a")

@@ -1,5 +1,6 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "주차장 항공 촬영": ["Parking from above", "駐車場の空撮"],
   "기둥과 화물에 가린 사람": ["Partial occlusion", "柱や荷物による遮蔽"],
   "작게 보이는 머리": ["Small heads in frame", "小さく映る頭部"],
   "낮은 대비": ["Low contrast", "背景とのコントラスト"],

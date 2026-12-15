@@ -14,7 +14,12 @@ REPORT = ROOT / "outputs/frame-clock.json"
 PILOT_REVISION = "f5e81e5c063588ff28f5059beef89d4feecee6b4"
 PILOT_SCRIPT = ROOT / "research/clock-v1/dispatch.js.txt"
 PILOT_SHA = "4ee4963a2ad6a717834b3ef0978a39824672b926c4d487addcd5ea706bbd10fb"
+SHARED_UI = {
+    "navigation.js": "8eb933aebab384c79f8cf5dc4c64fc2da970d3c60dbdae8e55370ab0d7af5324",
+    "translations.js": "c4bb5d08c1d47d633a92f85ed2fb88bd5bd61625545154a523de0890a1c5cdd5",
+}
 PILOT_INPUTS = {
+    **SHARED_UI,
     "dispatch.js": PILOT_SHA,
     "dispatch.html": "c16e28926f3562a6efd278412326fcb9949a965f016fd1227bb4d56195342997",
     "public-files.json": "36030590f0f8e69b72b4818e11a3ed55955fe76ff28d3305ae29841c3096eec9",
@@ -184,6 +189,17 @@ def gap_sensitivity(rows):
         else:
             counts["continuousBoth"] += 1
     return counts
+
+
+def measured_ui(study, key, measured):
+    """All three published monitors used the same navigation and language files."""
+    if study["revision"] == measured and key in SHARED_UI:
+        source = PILOT_SCRIPT.with_name(key + ".txt")
+        require(source.resolve() == source and source.is_file() and
+                study["sourceSHA256"][key] == SHARED_UI[key] == sha(source),
+                "Changed navigation snapshot")
+        return source
+    return ROOT / key
 
 
 def local_source(study, key):

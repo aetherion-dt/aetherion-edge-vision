@@ -115,6 +115,26 @@ The [production dataset](https://data.mendeley.com/datasets/xjmtb22pff/1) lists 
 
 </details>
 
+<!-- parking-aerial -->
+## Can two views help a detector find more people in a parking lot?
+
+We ran three detectors locally on the **same 11 first frames**. The 177 person boxes and 679 car boxes are annotations across stills from a single parking area. People and vehicles can reappear. The online chart uses precomputed counts, with no photographs, video playback or inference.
+
+[![Captured comparison of full-frame and tiled detection with recall, precision, false positives and time per still](docs/images/parking-aerial/compare.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+
+| Detector | Matched / 177 | Recall | Extra | Gained / lost | More / tie / fewer | ms per still |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
+| [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
+| [RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
+
+Each arrow reads from full image to overlapping squares. Gained and lost count the labelled boxes matched by only one of those layouts. The last three counts describe how many stills had more, the same or fewer matches. All 11 stills are included, with no selection by appearance or prediction.
+
+At the same two calls per image and a threshold of 0.35, overlapping squares matched the same number of people as simple halves or one fewer, depending on the model. For cars, they kept or increased the number of matches and produced 20 to 28 fewer false positives across 11 images. The crop shape also changed.
+
+[Explore the 96 settings](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [How we measured](docs/parking-aerial.md) · [Input manifest](outputs/aerial-inputs.json) · [JSON](outputs/aerial-study.json)
+<!-- /parking-aerial -->
+
 ## Why can the video keep playing when the motion score disappears?
 
 [Open the timing lab](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=en) and select **Start AI**. Watch channel 4, then switch **Channel order** from **Round robin** to **Pose first** or **Adaptive**. A gap longer than 550 ms in the video breaks the pose sequence. The image can still look current for up to 3.5 seconds. The monitor shows the last 60 updates and distinguishes a new TCN 16 score from a repeated value. Changing the order clears the counters.
@@ -167,6 +187,16 @@ The clips have no vehicle incident labels. The measurements cannot tell us how o
 [![Four orders in four matched groups and the six checks for the selected run](docs/images/reserved-turns/matrix.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve)
 
 [Compare 16 recorded runs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve) · [Run the models in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=en) · [Protocol and channel trade-offs](docs/reserved-turns.md)
+
+<!-- worker-pairs -->
+## What happens when pose gets its own browser worker?
+
+On four feeds, a motion score appeared on **0/348 (0.0%)** eligible updates with one worker and **1155/1315 (87.8%)** with two. All criteria were met in **0/4 → 4/4** matched runs per setup. These are short measurements from one browser. They say how often the display received a score, without testing whether it was correct.
+
+[![Seven channel combinations in a 14-cell matrix, with one and two worker results side by side](docs/images/browser-workers/pairs.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers)
+
+[Explore all 28 pairs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) · [Run on your device](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en) · [How we counted observations](docs/browser-workers.md) · [JSON](outputs/worker-study.json)
+<!-- /worker-pairs -->
 
 ## Can a newer detector find more people when they occupy very few pixels?
 

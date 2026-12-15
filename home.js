@@ -648,6 +648,25 @@
       );
       replay.href = "fall-review.html?lang=" + lang;
     }
+    const workerStudy = $("workerStudyLink");
+    if (workerStudy) {
+      workerStudy.href =
+        "timing.html?lang=" + lang + "&feeds=1234&workers=2&basis=frame&block=1#workers";
+      workerStudy.textContent = t(
+        "One worker or two? 56 runs across seven channel setups →",
+        "워커 1개와 2개 비교 · 영상 조합 7개로 56회 측정 →",
+        "ワーカー1つと2つの比較 · 7通りの構成で56回計測 →",
+      );
+    }
+    const parkingStudy = $("parkingStudyLink");
+    if (parkingStudy) {
+      parkingStudy.href = "parking.html?lang=" + lang;
+      parkingStudy.textContent = t(
+        "11 overhead parking photos · Three detectors and four crop layouts →",
+        "주차장 상공 사진 11장 · 모델 3종과 분할 방식 4가지 비교 →",
+        "駐車場の空撮画像11枚 · 3モデルと4通りの分割方法を比較 →",
+      );
+    }
     const jump = $("researchJump");
     if (jump) jump.textContent = t("3 studies ↓", "실험 3건 ↓", "実験3件 ↓");
     $("researchTitle").textContent = t(

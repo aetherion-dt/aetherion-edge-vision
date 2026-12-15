@@ -115,6 +115,26 @@
 
 </details>
 
+<!-- parking-aerial -->
+## 駐車場の写真を2分割すると、より多くの人を検出できるか
+
+同じ駐車場で撮影した11本の映像から、**冒頭の1枚をそれぞれ抽出し、計11枚**を3モデルで処理しました。正解枠は人177件、車679件です。同じ人や車が複数の画像に写る場合があります。ウェブ画面は事前計算した結果を表示し、写真の読み込みやブラウザでの推論は行いません。
+
+[![全体、左右2分割、中央に重なりのある2枚、9分割の再現率、適合率、誤検出、画像あたりの処理時間を比べる実際の画面](docs/images/parking-aerial/compare.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+
+| モデル | 正検出 / 177 | 再現率 | 誤検出 | 新規 / 喪失 | 増 / 同 / 減 | 1枚あたりのms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
+| [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
+| [RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
+
+矢印の左側が全体、右側が中央を重ねた2枚です。新規と喪失は片方だけで検出した正解枠の数です。増・同・減は正検出数が増えた、同じ、減った画像の枚数です。画像の見た目や出力で選別せず、11枚すべてを含めています。
+
+しきい値を0.35にそろえ、どちらも画像1枚につき2回推論しました。中央を重ねると、左右に二等分した場合に比べ、人物の正検出数はモデルによって同じか1件少なくなりました。車の正検出数は同じか増加し、誤検出は11枚の合計で20〜28件減りました。切り出す領域の形も変わっています。
+
+[96通りを比べる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [手法と全結果](docs/parking-aerial.ja.md) · [入力一覧](outputs/aerial-inputs.json) · [JSON](outputs/aerial-study.json)
+<!-- /parking-aerial -->
+
 ## 映像は流れているのに、姿勢のスコアが消えるのはなぜ？
 
 [処理間隔の実験](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ja)で **AI 開始** を押します。チャンネル4を見ながら、**処理順** を **順送り** から **姿勢優先** または **間隔を自動調整** に切り替えてください。解析画面は更新後3.5秒まで最新と表示されますが、映像上で姿勢データの間隔が0.55秒を超えると、時系列データを蓄え直します。直近60回の記録では、TCN 16が新たに計算したスコアと前回の値の再表示を区別しています。処理順を変えると集計がリセットされます。
@@ -167,6 +187,16 @@ Mac 1台で4通りの処理順を比較しました。**処理枠を予約した
 [![4通りの処理順を4組で比較した一覧と、選んだ実行の6項目の判定](docs/images/reserved-turns/matrix.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)
 
 [計測済みの16回を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve) · [手元のブラウザで実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ja) · [実験方法と各チャンネルへの影響](docs/reserved-turns.ja.md)
+
+<!-- worker-pairs -->
+## 姿勢推定を専用ワーカーに分けると何が変わる？
+
+4チャンネルの同時再生で、姿勢スコアが表示されたのは対象となる更新のうち、ワーカー1つで**0/348 (0.0%)**、2つで**1155/1315 (87.8%)**でした。事前に決めた条件をすべて満たした回数は**0/4 → 4/4**でした。1台のMacでスコアの表示頻度を測った短時間の試験です。判定の正しさは調べていません。
+
+[![7通りのチャンネル構成ごとに、ワーカー数と姿勢スコアの表示率、火災・車両・ヘルメットの観測機会を比較する実画面](docs/images/browser-workers/pairs.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers)
+
+[全28組を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja) · [観測機会の数え方](docs/browser-workers.ja.md) · [JSON](outputs/worker-study.json)
+<!-- /worker-pairs -->
 
 ## 新しいモデルは小さく写った人物をより多く検出できるか
 

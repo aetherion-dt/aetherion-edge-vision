@@ -199,3 +199,5 @@ node research/check-findings.cjs http://127.0.0.1:8787/
 公開するのは測定値とスクリプトです。チェックポイント、変換済みONNX、COCOの画像と正解データは配布していません。コードと重みの利用条件は個別に確認してください。実際の安全判断には使用できません。
 
 [RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
+
+[駐車場の写真を2分割すると、より多くの人を検出できるか](parking-aerial.ja.md) · [96通りを比べる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)

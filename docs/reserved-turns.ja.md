@@ -124,3 +124,5 @@ python3 research/verify_slots.py --run local-slots
 ~~~sh
 python3 research/clock_replay.py --slots
 ~~~
+
+[姿勢推定専用のワーカーを使う場合は？](browser-workers.ja.md) · [全28組を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja)
