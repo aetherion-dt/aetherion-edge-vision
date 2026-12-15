@@ -289,6 +289,7 @@ research/check-alerts.cjs
 research/check-cadence-ui.cjs
 research/check-cadence-unit.cjs
 research/check-cadence.cjs
+research/check-camera-live.cjs
 research/check-clock-charts.cjs
 research/check-device.cjs
 research/check-dispatch.cjs
@@ -306,6 +307,7 @@ research/check-four-streams.cjs
 research/check-frame-clock-unit.cjs
 research/check-frame-clock.cjs
 research/check-health.cjs
+research/check-interruptions.cjs
 research/check-language-links.cjs
 research/check-layout.cjs
 research/check-local.cjs

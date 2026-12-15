@@ -115,6 +115,32 @@
       "ブラウザで推論中",
     ],
     error: ["Input unavailable", "입력 연결 실패", "入力接続失敗"],
+    cameraPending: ["Connecting to camera", "카메라 연결 중", "カメラに接続中"],
+    cameraDenied: [
+      "Camera access blocked",
+      "카메라 권한 없음",
+      "カメラの使用が許可されていません",
+    ],
+    cameraLost: [
+      "Camera disconnected",
+      "카메라 연결 끊김",
+      "カメラの接続が切れました",
+    ],
+    cameraMuted: [
+      "Camera feed paused",
+      "카메라 입력 일시 중단",
+      "カメラ映像が一時停止中",
+    ],
+    cameraScroll: [
+      "Scroll to the camera preview",
+      "카메라 미리보기를 화면에 표시하세요",
+      "カメラの映像を画面内に表示してください",
+    ],
+    suspended: [
+      "Page suspended. Inputs and events cleared. Select your sources again.",
+      "페이지가 정지되어 입력과 이벤트를 지웠습니다. 사용할 영상을 다시 선택하세요.",
+      "ページの休止に伴い、入力とイベントを消去しました。映像を選び直してください。",
+    ],
     failed: [
       "Model error · retry",
       "모델 오류 · 재시도",
@@ -503,6 +529,7 @@
   };
   function clearSequence(c) {
     c.segment++;
+    dropCameraFrame(c.reader);
     frameClock.clear(c.i);
     c.motionKind = "waiting";
     c.stale = false;
@@ -520,6 +547,7 @@
     c.sample = -1;
     c.frameCount = 0;
     c.reviewTime = -1;
+    c.inputClock = null;
     c.at = 0;
     c.count.textContent = "—";
     c.ctx.clearRect(0, 0, 960, 540);
@@ -546,11 +574,127 @@
     c.badge.textContent = "—";
     c.trace.clearRect(0, 0, 400, 25);
   }
+  function decodedFrames(video) {
+    const q = video.getVideoPlaybackQuality?.();
+    return q ? q.totalVideoFrames - q.droppedVideoFrames : 0;
+  }
+  // A preview outside the viewport may stop presenting video even though its
+  // track is live. While AI is on, keep at most the newest decoded camera frame.
+  // Never put a camera timestamp or frame into the public measurement panel.
+  function dropCameraFrame(slot) {
+    if (!slot?.frame) return;
+    slot.frame.close();
+    slot.frame = null;
+  }
+  function stopCameraReader(c) {
+    const slot = c.reader;
+    if (!slot) return;
+    c.reader = null;
+    dropCameraFrame(slot);
+    slot.stream.cancel().catch(() => {});
+  }
+  async function startCameraReader(c) {
+    const track = c.v.srcObject?.getVideoTracks()[0];
+    if (
+      !ai ||
+      !track ||
+      c.reader ||
+      cameraUnavailable(c) ||
+      typeof MediaStreamTrackProcessor !== "function"
+    )
+      return;
+    let slot;
+    try {
+      const source = new MediaStreamTrackProcessor({ track, maxBufferSize: 1 });
+      slot = c.reader = { stream: source.readable.getReader(), frame: null };
+      while (c.reader === slot) {
+        const { done, value } = await slot.stream.read();
+        if (done) break;
+        if (c.reader !== slot || !ai || c.v.paused || cameraUnavailable(c)) {
+          value.close();
+          continue;
+        }
+        dropCameraFrame(slot);
+        slot.frame = value;
+        slot.captured = performance.now();
+        slot.wall = Date.now();
+      }
+    } catch {
+      // Some browsers expose this API only to dedicated workers or reject a
+      // particular source. Continue using the video element when it advances.
+    } finally {
+      if (slot && c.reader === slot) {
+        c.reader = null;
+        dropCameraFrame(slot);
+        c.sample = c.v.currentTime;
+        c.frameCount = decodedFrames(c.v);
+      }
+      slot?.stream.releaseLock();
+    }
+  }
+  function cameraUnavailable(c) {
+    const track = c.v.srcObject?.getVideoTracks()[0];
+    return (
+      c.cameraPending ||
+      c.cameraMuted ||
+      (c.v.srcObject &&
+        (!track ||
+          track.readyState !== "live" ||
+          track.muted ||
+          !track.enabled))
+    );
+  }
+  function cameraOutOfView(c) {
+    if (!c.v.srcObject || c.reader || !ai) return false;
+    const rect = c.v.getBoundingClientRect();
+    return (
+      rect.bottom <= 0 ||
+      rect.top >= innerHeight ||
+      rect.right <= 0 ||
+      rect.left >= innerWidth
+    );
+  }
+  function inputError(c, reason) {
+    disconnect(c);
+    sources(c);
+    c.error = true;
+    c.failure = reason;
+    c.badge.textContent = t(reason);
+  }
+  function setCameraMuted(c, muted) {
+    if (muted === c.cameraMuted) return;
+    stopCameraReader(c);
+    c.cameraMuted = muted;
+    reset(c);
+    if (ai)
+      signal("boundary", {
+        channel: c.i + 1,
+        reason: muted ? "mute" : "unmute",
+      });
+    if (muted) {
+      c.motionKind = "stale";
+      c.stale = true;
+      c.badge.textContent = t("cameraMuted");
+    } else {
+      // Wait for a new decoded frame even if the stream still holds the old image.
+      c.sample = c.v.currentTime;
+      c.frameCount = decodedFrames(c.v);
+      c.badge.textContent = t("waiting");
+      startCameraReader(c);
+    }
+    paintMotion(c);
+  }
   function disconnect(c) {
+    stopCameraReader(c);
     c.inputId++;
+    c.cameraPending = c.cameraMuted = false;
+    c.failure = "";
     reset(c);
     c.v.pause();
-    c.v.srcObject?.getTracks().forEach((tr) => tr.stop());
+    c.v.srcObject?.getTracks().forEach((tr) => {
+      tr.onended = tr.onmute = tr.onunmute = null;
+      tr.stop();
+    });
     c.v.defaultPlaybackRate = c.v.playbackRate = 1;
     c.v.srcObject = null;
     c.v.removeAttribute("src");
@@ -569,6 +713,7 @@
     sources(c);
     const rev = c.inputId;
     if (key === "off") return;
+    if (mode === "suspended") mode = "ready";
     try {
       if (clips.includes(key)) {
         if (extra[key])
@@ -585,6 +730,8 @@
         c.url = URL.createObjectURL(file);
         c.v.src = c.url;
       } else {
+        c.cameraPending = true;
+        c.badge.textContent = t("cameraPending");
         const stream = await navigator.mediaDevices.getUserMedia({
           audio: false,
           video: key === "cam" ? true : { deviceId: { exact: key } },
@@ -593,26 +740,36 @@
           stream.getTracks().forEach((tr) => tr.stop());
           return;
         }
+        c.cameraPending = false;
         c.v.srcObject = stream;
         const track = stream.getVideoTracks()[0];
+        if (!track || track.readyState === "ended") {
+          inputError(c, "cameraLost");
+          return;
+        }
         track.onended = () => {
-          if (c.v.srcObject === stream) {
-            disconnect(c);
-            sources(c);
-            c.error = true;
-          }
+          if (c.v.srcObject === stream) inputError(c, "cameraLost");
         };
+        track.onmute = () => {
+          if (c.v.srcObject === stream) setCameraMuted(c, true);
+        };
+        track.onunmute = () => {
+          if (c.v.srcObject === stream) setCameraMuted(c, false);
+        };
+        setCameraMuted(c, track.muted);
         cameras();
       }
       c.v.defaultPlaybackRate = c.v.playbackRate =
         !$("normal").checked && poseKeys.includes(key) ? 0.25 : 1;
       paintMotion(c);
       if (ai || !clips.includes(key)) await c.v.play();
-    } catch {
+      if (rev === c.inputId) startCameraReader(c);
+    } catch (e) {
       if (rev === c.inputId) {
-        disconnect(c);
-        sources(c);
-        c.error = true;
+        const denied =
+          c.cameraPending &&
+          ["NotAllowedError", "SecurityError"].includes(e?.name);
+        inputError(c, denied ? "cameraDenied" : "error");
       }
     }
   }
@@ -942,6 +1099,21 @@
     }
   }
 
+  // Wall time is used only in memory to catch a system sleep on platforms
+  // where the monotonic clock pauses. Never include it in samples or exports.
+  function expired(clock, now) {
+    return (
+      now - clock.captured > Cadence.screenMS ||
+      Date.now() - clock.wall > Cadence.screenMS
+    );
+  }
+  function inputLabel(c, state) {
+    if (c.error) return t(c.failure || "error");
+    if (c.cameraPending) return t("cameraPending");
+    if (c.cameraMuted) return t("cameraMuted");
+    if (state !== "fresh" && cameraOutOfView(c)) return t("cameraScroll");
+    return state === "off" ? "OFF" : t(state);
+  }
   function health() {
     return inputs.map((c) => ({
       channel: c.i + 1,
@@ -959,7 +1131,7 @@
             ? "stale"
             : !ai || !c.at
               ? "waiting"
-              : performance.now() - c.at > Cadence.screenMS
+              : expired(c.inputClock, performance.now())
                 ? "stale"
                 : "fresh",
     }));
@@ -971,7 +1143,7 @@
     const signals = snapshot
       .map(({ channel, state }) => {
         const label =
-          "CH " + channel + " · " + (state === "off" ? "OFF" : t(state));
+          "CH " + channel + " · " + inputLabel(inputs[channel - 1], state);
         return (
           '<i data-signal="' +
           state +
@@ -992,7 +1164,7 @@
     $("healthCards").innerHTML = snapshot
       .map(
         ({ channel, n, hz, p95, median, gaps, state }) =>
-          `<div data-health="${state}"><b>CH ${channel}</b> · ${t("frameLine")} ${state === "off" ? "OFF" : t(state)}<br><strong>${hz ?? "—"} Hz</strong>　${t("samplesN")} ${n}<br>${t("latency")} P95　${p95 ?? "—"} ms<br>ONNX P50　${median ?? "—"} ms<br>${t("gaps")}　${gaps}${CadenceUI.panel(t, inputs[channel - 1])}</div>`,
+          `<div data-health="${state}"><b>CH ${channel}</b> · ${t("frameLine")} ${inputLabel(inputs[channel - 1], state)}<br><strong>${hz ?? "—"} Hz</strong>　${t("samplesN")} ${n}<br>${t("latency")} P95　${p95 ?? "—"} ms<br>ONNX P50　${median ?? "—"} ms<br>${t("gaps")}　${gaps}${CadenceUI.panel(t, inputs[channel - 1])}</div>`,
       )
       .join("");
   }
@@ -1166,11 +1338,21 @@
     const { c, rev, segment, key, sec, captured, pressure, loop, policy } =
       task;
     const received = performance.now();
-    if (!FrameClock.current(task)) {
+    if (
+      !FrameClock.current(task) ||
+      cameraUnavailable(c) ||
+      expired(task, received)
+    ) {
       signal("discard", {
         channel: c.i + 1,
-        reason: rev === c.rev ? "boundary" : "reset",
+        reason:
+          rev !== c.rev
+            ? "reset"
+            : expired(task, received)
+              ? "expired"
+              : "boundary",
       });
+      status();
       return;
     }
     c.provider = provider;
@@ -1247,6 +1429,7 @@
     if (c.miss >= 2) c.latched = false;
     const now = performance.now();
     c.rate = c.at ? 1000 / (now - c.at) : 0;
+    c.inputClock = { captured, wall: task.wall };
     c.at = now;
     c.count.textContent =
       (pose &&
@@ -1378,8 +1561,8 @@
       policy = orderName();
     const slots = inputs.map((c) => {
       const v = c.v;
-      const q = v.getVideoPlaybackQuality?.();
-      const frames = q ? q.totalVideoFrames - q.droppedVideoFrames : 0;
+      const frames = decodedFrames(v);
+      if (c.reader?.frame && expired(c.reader, now)) dropCameraFrame(c.reader);
       return {
         i: c.i,
         pose: c.model.value === "multi",
@@ -1390,11 +1573,16 @@
         ready:
           !c.error &&
           c.key !== "off" &&
+          !cameraUnavailable(c) &&
           v.readyState >= 2 &&
           !v.paused &&
           !v.seeking &&
           c.sample !== v.currentTime &&
-          (!frames || frames !== c.frameCount),
+          (c.reader
+            ? !!c.reader.frame
+            : frames
+              ? frames !== c.frameCount
+              : !cameraOutOfView(c)),
       };
     });
     const selected = scheduler.pick(slots, policy, now);
@@ -1420,7 +1608,14 @@
     }
     mode = "live";
     detail = "";
-    if (v.currentTime < c.sample) boundary(c);
+    if (v.currentTime < c.sample) {
+      boundary(c);
+      if (c.reader) {
+        clearTimeout(timeout);
+        next();
+        return;
+      }
+    }
     const captured = performance.now();
     c.last = captured;
     c.sample = v.currentTime;
@@ -1433,25 +1628,31 @@
       sec: c.sample,
       loop: c.loop,
       captured,
+      wall: c.reader?.wall ?? Date.now(),
       policy,
       pressure: selected.pressure,
     });
     c.loop = false;
-    const s = Math.min(960 / v.videoWidth, 540 / v.videoHeight),
-      w = v.videoWidth * s,
-      h = v.videoHeight * s;
+    const direct = c.reader?.frame;
+    const width = direct?.displayWidth || v.videoWidth,
+      height = direct?.displayHeight || v.videoHeight,
+      s = Math.min(960 / width, 540 / height),
+      w = width * s,
+      h = height * s;
     ctx.fillStyle = "#0a101a";
     ctx.fillRect(0, 0, 960, 540);
     task.stamp = frameClock.token(timingLab && publicVideo(c));
     try {
       task.frameUS = FrameClock.capture(
-        v,
+        direct || v,
         (input) => ctx.drawImage(input, (960 - w) / 2, (540 - h) / 2, w, h),
         task.stamp !== null,
       );
     } catch (error) {
       fail(error.message);
       return;
+    } finally {
+      dropCameraFrame(c.reader);
     }
     createImageBitmap(frame)
       .then((bitmap) => {
@@ -1486,6 +1687,7 @@
     $("gpu").disabled = false;
     $("start").disabled = false;
     inputs.forEach((c) => {
+      stopCameraReader(c);
       c.v.pause();
       reset(c);
     });
@@ -1498,7 +1700,7 @@
     detail = s;
     signal("boundary", { channel: 0, reason: "worker" });
     inputs.forEach((c) => {
-      if (c.v.srcObject) {
+      if (c.v.srcObject || c.cameraPending || c.url) {
         disconnect(c);
         sources(c);
       }
@@ -1538,6 +1740,7 @@
     inputs.forEach((c) => {
       if (c.key !== "off" && (c.v.src || c.v.srcObject)) {
         const r = c.rev;
+        startCameraReader(c);
         c.v.play().catch(() => {
           if (r === c.rev) c.error = true;
         });
@@ -1564,16 +1767,26 @@
     $("screens").classList.toggle("raw", $("raw").checked);
   $("stop").onclick = stop;
   window.addEventListener("pagehide", stop);
+  document.addEventListener("freeze", () => {
+    if (!ai && !inputs.some((c) => c.v.srcObject || c.cameraPending || c.url))
+      return;
+    stop();
+    mode = "suspended";
+    status();
+  });
   function status() {
     const state = t(mode) + (detail ? " " + detail : "");
     if ($("state").textContent !== state) $("state").textContent = state;
     let count = 0;
     for (const c of inputs) {
-      const age = performance.now() - c.at;
-      if (c.error) c.badge.textContent = t("error");
+      const track = c.v.srcObject?.getVideoTracks()[0];
+      if (c.v.srcObject && (!track || track.readyState === "ended"))
+        inputError(c, "cameraLost");
+      if (c.error || c.cameraPending || c.cameraMuted)
+        c.badge.textContent = inputLabel(c, "waiting");
       else if (c.key === "off") c.badge.textContent = "OFF";
       else if (!ai) c.badge.textContent = t("ready");
-      else if (!c.at || age > Cadence.screenMS) {
+      else if (!c.at || expired(c.inputClock, performance.now())) {
         if (c.at) {
           clearSequence(c);
           c.motionKind = "stale";
@@ -1581,7 +1794,7 @@
         }
         c.readout.textContent = "";
         visual.clear(c);
-        c.badge.textContent = t("stale");
+        c.badge.textContent = inputLabel(c, "stale");
         c.ctx.clearRect(0, 0, 960, 540);
         c.count.textContent = "—";
       } else {
