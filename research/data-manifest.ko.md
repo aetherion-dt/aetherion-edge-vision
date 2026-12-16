@@ -79,3 +79,15 @@ python3 research/media_audit.py --remote --cauca
 
 [실험 방법과 결과 보기](../docs/one-second.ko.md) · [출처와 가중치](../media/SOURCES.ko.md#field-pair-credits)
 <!-- /one-second -->
+
+<!-- tracker-start -->
+## 추적기 6종과 비교한 결과
+
+[ToCaDa 2.0.0](https://zenodo.org/records/3697806) · Thierry Malon et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+시나리오 2의 두 카메라는 같은 연출 장면을 촬영했습니다. ToCaDa 2.0.0에서 가공한 집계는 CC BY 4.0입니다. 프로젝트 코드와 별도로 설치하는 Roboflow Trackers 2.7.1은 각각 Apache-2.0입니다. 검출기 가중치에는 배포처별 조건이 적용되며 공개 묶음에 포함하지 않습니다.
+
+두 JSON 파일은 같은 집계의 정렬 방식이 다릅니다. 카메라 2대 × 검출 모델 3개 × 분할 3종 × 관측 간격 5개 × 추적기 6개 × 시작 조건 2개입니다. 카메라마다 14개 구간을 곱하면 15,120행입니다. 파일을 검산할 때 모델 배포 서버에 접속할 필요가 없습니다.
+
+[실험 방법과 대조 조건](../docs/tracker-start.ko.md) · [추적 실험 전에 공개한 방법 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+<!-- /tracker-start -->

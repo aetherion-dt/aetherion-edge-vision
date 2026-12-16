@@ -79,3 +79,15 @@ The demo reuses the same reduced and compressed stills from scenario 2, without 
 
 [Read the method and counts](../docs/one-second.md) · [Source notes and weights](../media/SOURCES.md#field-pair-credits)
 <!-- /one-second -->
+
+<!-- tracker-start -->
+## Read the six-way comparison
+
+[ToCaDa 2.0.0](https://zenodo.org/records/3697806) · Thierry Malon et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The two scenario 2 views belong to a single staged recording. This report adds aggregate derivatives of ToCaDa 2.0.0 under CC BY 4.0. Project code and Roboflow Trackers 2.7.1 each have an Apache-2.0 license. Install the package separately. Detector weights follow their own terms. The public archive contains no model weights.
+
+The two JSON files store the same counts in different orders. There are 2 cameras × 3 models × 3 crop layouts × 5 gaps × 6 tracker implementations × 2 starts. Multiply by 14 windows per camera to obtain 15,120 rows. A file can be checked locally without any contact with a model host.
+
+[Read the methods and controls](../docs/tracker-start.md) · [Plan published before tracker replay · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+<!-- /tracker-start -->

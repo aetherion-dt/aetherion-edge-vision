@@ -115,3 +115,11 @@ python research/verify_seconds.py --run campus-run
 The demo reuses the same reduced and compressed stills from scenario 2, without audio or additional pictures. The records published here contain counts. The software license and model weight terms are separate.
 
 [Source notes and weights](../media/SOURCES.md#field-pair-credits) · [Review both cameras](two-views.md) · [LICENSE](../LICENSE)
+
+<!-- tracker-start -->
+## Read the six-way comparison
+
+**A precomputed startup experiment.** Some trackers confirm a new track only on a later update. Our one-second test resets at the start of each interval. We ask whether the tracker can even report a number at that first instant, then measure how often the number reaches the annotated destination.
+
+[Compare six trackers](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) · [Read the methods and controls](tracker-start.md) · [Plan published before tracker replay · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+<!-- /tracker-start -->

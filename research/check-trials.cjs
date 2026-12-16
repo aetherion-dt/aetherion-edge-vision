@@ -26,7 +26,7 @@ async function checkLinks(p, lang) {
   const more = await additional.evaluateAll((links) =>
     links.map((a) => a.href),
   );
-  assert.equal(more.length, 7);
+  assert.equal(more.length, 8);
   check(more[0], "fall-review.html", { lang });
   check(more[1], "timing.html", {
     lang,
@@ -47,6 +47,7 @@ async function checkLinks(p, lang) {
   check(more[4], "campus.html", { lang });
   check(more[5], "worksite.html", { lang });
   check(more[6], "continuity.html", { lang });
+  check(more[7], "tracker.html", { lang });
   const main = p.locator("#studyLinks");
   const values = await main.locator("strong").allInnerTexts();
   assert.deepEqual(values, [

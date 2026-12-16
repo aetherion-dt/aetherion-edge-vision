@@ -291,6 +291,12 @@ docs/images/study-index/desktop.ko.jpg
 docs/images/study-index/mobile.ja.jpg
 docs/images/study-index/mobile.jpg
 docs/images/study-index/mobile.ko.jpg
+docs/images/tracker-start/compare.ja.jpg
+docs/images/tracker-start/compare.jpg
+docs/images/tracker-start/compare.ko.jpg
+docs/images/tracker-start/phone.ja.jpg
+docs/images/tracker-start/phone.jpg
+docs/images/tracker-start/phone.ko.jpg
 docs/images/validation.png
 docs/images/visual.png
 docs/images/wall.png
@@ -316,6 +322,9 @@ docs/reserved-turns.md
 docs/site-trial.ja.md
 docs/site-trial.ko.md
 docs/site-trial.md
+docs/tracker-start.ja.md
+docs/tracker-start.ko.md
+docs/tracker-start.md
 docs/two-views.ja.md
 docs/two-views.ko.md
 docs/two-views.md
@@ -362,7 +371,10 @@ research/alert_study.py
 research/align_visual.py
 research/aspect-plan.json
 research/aspect_audit.py
+research/association-macos-arm64.txt
 research/association-plan.json
+research/association-runs.json
+research/association_trial.py
 research/audit_captions.py
 research/bench-runtime.cjs
 research/browser-input-plan.json
@@ -429,6 +441,7 @@ research/check-slot-order.cjs
 research/check-slots.cjs
 research/check-source-local.cjs
 research/check-timing.cjs
+research/check-tracker.cjs
 research/check-transformer.cjs
 research/check-trials.cjs
 research/check-video-inputs.cjs
@@ -522,6 +535,7 @@ research/plot_pilot.cjs
 research/points.cjs
 research/portable-files.txt
 research/pose_external.py
+research/prefix-plan.json
 research/preflight.py
 research/prepare_inputs.py
 research/print-fall-brief.cjs
@@ -594,6 +608,8 @@ research/test-gap.cjs
 research/test-telemetry.cjs
 research/test_duel.py
 research/tile_check.py
+research/tracker-native.cjs
+research/tracker_rules.py
 research/trajectory.py
 research/two-view-inputs.json
 research/two-view-plan.json
@@ -603,6 +619,7 @@ research/validation-protocol.ja.md
 research/validation-protocol.ko.md
 research/validation-protocol.md
 research/verify_aerial.py
+research/verify_association.py
 research/verify_browser_timing.py
 research/verify_campus.py
 research/verify_endurance.py
@@ -633,6 +650,7 @@ test_aerial.py
 test_alert_review.py
 test_alert_study.py
 test_aspect_audit.py
+test_association.py
 test_browser_inputs.py
 test_browser_timing_release.py
 test_cadence.py

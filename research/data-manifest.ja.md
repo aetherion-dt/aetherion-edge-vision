@@ -79,3 +79,15 @@ python3 research/media_audit.py --remote --cauca
 
 [実験方法と集計を見る](../docs/one-second.ja.md) · [出典と重み](../media/SOURCES.ja.md#field-pair-credits)
 <!-- /one-second -->
+
+<!-- tracker-start -->
+## 6方式の比較結果
+
+[ToCaDa 2.0.0](https://zenodo.org/records/3697806) · Thierry Malon et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+シナリオ2の2台のカメラは同じ演出場面を撮影しています。ToCaDa 2.0.0から作成した集計はCC BY 4.0で公開します。プロジェクトのコードと別途導入するRoboflow Trackers 2.7.1はそれぞれApache-2.0です。検出器の重みには配布元ごとの条件が適用され、公開アーカイブに重みは含まれません。
+
+2つのJSONファイルには同じ件数を異なる順序で収録しています。カメラ2台 × 検出モデル3種 × 分割3種 × 観測間隔5通り × 追跡器6種 × 開始条件2通りです。各カメラの14区間を掛けると15,120行です。検算にはモデル配布サーバーへのアクセスは不要です。
+
+[実験方法と対照条件](../docs/tracker-start.ja.md) · [追跡実験前に公開した計画 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+<!-- /tracker-start -->

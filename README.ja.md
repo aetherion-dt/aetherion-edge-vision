@@ -151,6 +151,34 @@
 [84通りを比較する](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [2台のカメラで比較 · 実験方法と結果](docs/two-views.ja.md) · [作業現場の9シーン · 実験方法と結果](docs/site-trial.ja.md) · [出典と変更点](media/SOURCES.ja.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- tracker-start -->
+## 最初の入力を繰り返すと追跡はどう変わるか
+
+[6通りの追跡を比較](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) · [実験方法と対照条件](docs/tracker-start.ja.md) · [追跡実験前に公開した計画 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+
+**開始方法を変えて事前に測定した実験です。** 追跡器によっては、新しく検出した枠を次の観測で確認してから番号を付けます。1秒ごとに初期化したときに、最初の時点で番号が付くか、その番号が期待した枠まで続くかを分けて調べました。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/tracker-start/phone.ja.jpg">
+  <img src="docs/images/tracker-start/compare.ja.jpg" alt="ByteTrackに最初の入力を1回渡した場合と2回渡した場合の結果、6方式の比較画面">
+</picture>
+
+同じ演出場面を撮った2台のカメラに、同じ人が繰り返し映ります。主な条件はYOLO26s、中央を重ねた2領域、最後の観測間隔800 msです。カメラ17の32組とカメラ24の29組のうち、期待した枠につながった数を示します。検出を逃した組や開始時に番号が付かなかった組も分母に含めました。
+
+最初の検出を1回 → 2回渡した順です。人工的に同じ入力を繰り返すため、画像や動きの情報は増えません。一方で、初期化や追跡の継続回数、フィルターの状態は変化し得ます。開始時の0だけでは検出の失敗や長時間の追跡性能を判断できません。
+
+| 方法 | F2C17 · n = 32 | F2C24 · n = 29 |
+| --- | ---: | ---: |
+| [独自の復帰処理](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=recovery&t=180) | [2 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=recovery&t=180) | [8 → 8](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=recovery&t=180) |
+| [SORT](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=180) | [0 → 1](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=180) | [0 → 9](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=180) |
+| [ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) | [0 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) | [0 → 12](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) |
+| [OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=180) | [0 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=180) | [0 → 10](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=180) |
+| [BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=180) | [2 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=180) | [7 → 7](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=180) |
+| [C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=180) | [2 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=180) | [8 → 9](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=180) |
+
+**カメラ24**では、どちらの条件でも29組のうち18組を両端で検出していました。ByteTrackに最初の入力を1回だけ渡すと、この18組に開始時の番号が付きませんでした。同じ入力をもう1回渡すと18組すべてに番号が付き、12組が正しくつながりました。独自方式はどちらも8組です。独自方式との一致数の差は−8件から+4件に、カメラ17では−2件から0件に変わりました。
+<!-- /tracker-start -->
+
 <!-- one-second -->
 ## 0.8秒間の空白を挟んで同じ人を追えるか
 

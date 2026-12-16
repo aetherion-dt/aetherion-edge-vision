@@ -748,3 +748,16 @@ html.day #continuity {
     overflow-wrap: break-word;
   }
 }
+
+#continuity #cn-tracker {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 18px;
+  line-height: 1.6;
+  border-radius: 12px;
+  margin: 16px 0;
+  background: var(--cn-selected);
+  color: var(--cn-key);
+}

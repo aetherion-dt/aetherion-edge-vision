@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "title": "Does a genuine observation before scoring have the same effect as repeating the first input?",
+  "stage": "Exploratory follow-up. The same recordings, timestamps, images and annotations have been inspected. The two-view, one-second and six-way startup results, including direct and repeated inputs for these exact intervals, are known. The repeated start changed the number of confirmed first detections in three implementations. This plan precedes any tracker run using preceding footage on these inputs. No independent test set or additional training.",
+  "source": {
+    "doi": "10.5281/zenodo.3697806",
+    "version": "2.0.0",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/3697806"
+  },
+  "pins": {
+    "research/association-plan.json": "ee18b3ffab65ea030ecdc39ac26770278e816908538b61c72bbf44b070c34f68",
+    "research/association_trial.py": "f6d81e0417c4147d1c0123df541d35c5cb899d9e37498e1dbd8d5b18e00e3e53",
+    "research/tracker_rules.py": "7fbf03e553cae459642681610df77ce9e800b9eac506e27d0d66b01c2624463c",
+    "research/tracker-native.cjs": "9c25229147b0a04aa104f8a182e51361640de71e5b61749b4834ad14c4372a77",
+    "research/association-macos-arm64.txt": "6abab4c26005e00c250128f74beffe864f5220ead4a3c22d7feb54eb1a184f57",
+    "research/verify_association.py": "c67cc00b268f1a7c34d51158a165125780391272b8a9b1adc6dc9d196bc2de5d",
+    "research/association-runs.json": "f6df08ba5d2d5959518c70e3cf50d6428964d596ea212eaa2e9a6035450b12c9",
+    "outputs/tracker-comparison.json": "19a8b69d5000c8b8743efc60a96af5a1de1fd850714c19797cc66372c3454aa2",
+    "research/one-second-plan.json": "3b61803c0a0678132c3d6daeb9d0bb34231805bb5ab6e89003a629f87e7f9e8a",
+    "research/second_trial.py": "f9a0d292d18324d50e1538fb0aa3110bb6ec4da6c4d0d5ba4e181603d5cb346c",
+    "track.js": "ee5389ed0a7f4457dbd26cb223afcd1798671ed2cb738d2ad709bbdbadf00acd"
+  },
+  "basis": "Use the same two 71-frame samples at 5 Hz. On each camera retain all 13 windows starting at integer seconds 181 through 193. Omit the 180 start for every condition because it lacks the same 1 s of prior footage. Each scored window covers t=0 through t=1. Reference pairs, endpoint eligibility, tracking rules and score definitions are inherited from association-plan.json. Do not score or use any annotation on the earlier frames to initialize a tracker. Use detections only.",
+  "sample": {
+    "cameras": [
+      17,
+      24
+    ],
+    "starts": [
+      181,
+      193
+    ],
+    "ticksPerSecond": 5,
+    "intervalsPerCamera": 13,
+    "referencePairs": [
+      29,
+      27
+    ],
+    "primaryBothDetected": [
+      5,
+      17
+    ]
+  },
+  "models": [
+    "vehicle",
+    "scale",
+    "rtv4"
+  ],
+  "layouts": [
+    "full",
+    "halves",
+    "squares"
+  ],
+  "methods": [
+    "recovery",
+    "SORTTracker",
+    "ByteTrackTracker",
+    "OCSORTTracker",
+    "BoTSORTTracker",
+    "CBIoUTracker"
+  ],
+  "conditions": [
+    "direct",
+    "repeat",
+    "empty",
+    "previous",
+    "second"
+  ],
+  "leads": {
+    "direct": "No earlier input. Must reproduce each original one-pass initialization count on the retained windows.",
+    "repeat": "Synthetic control. Copy the first detection list to t=-0.2 s. Must reproduce each original repeated-input count on the retained windows.",
+    "empty": "Clock control. Supply one empty list at t=-0.2 s. No observations added. This checks whether one update alone changes output availability.",
+    "previous": "Actual preceding detections at t=-0.2 s. Same number of calls as repeat and empty.",
+    "second": "Actual preceding detections at t=-1.0, -0.8, -0.6, -0.4 and -0.2 s. This changes history length and number of updates."
+  },
+  "clocks": "Start a new tracker for every window, method, condition and omission. Prefix times are relative to the scored start. After initialization use the same six ordered ticks and skip the final 0 to 4 intermediate observations exactly as in the pinned comparison. Pass an empty update for omitted ticks to the five package trackers. The local rule uses the elapsed time. A one-second gap is a timeout control only for the local rule.",
+  "metrics": [
+    "reference",
+    "paired",
+    "start",
+    "end",
+    "ready",
+    "retained",
+    "elsewhere",
+    "unverified",
+    "ended"
+  ],
+  "primary": {
+    "models": [
+      "scale"
+    ],
+    "layouts": [
+      "squares"
+    ],
+    "omit": 3,
+    "gapMS": 800,
+    "from": "repeat",
+    "to": "previous",
+    "report": "All six methods for each camera separately. Compare emit-at-start count, correct links and links to another annotated box. Use all reference pairs as the primary denominator. Also show correct links among pairs detected at both endpoints. Use no conditional ratio with zero denominator."
+  },
+  "sensitivity": "For each paired comparison of correct links, report 13 interval changes, counts of intervals with higher, equal and lower totals, and the range of summed changes after dropping one interval at a time. Report observed dependence on these windows without a significance test. Sums do not identify which person changed.",
+  "controls": "Inspect empty versus direct to separate clock advance. Inspect a full second versus the one-real-frame condition. Show all five histories and the 200, 400, 600, 800 and 1000 ms final gaps. Controls, other models and other layouts are descriptive.",
+  "validation": {
+    "settings": 2700,
+    "windowRows": 35100,
+    "priorChecks": 14040,
+    "predictorCallsPerRun": 2130,
+    "check": "Replay the two known histories on all 13 common windows. Check frame times and hashes, inherited denominators, start invariance under later omissions, conservation of start outcomes and known local timeouts. Use synthetic controls first and repeat scoring with a second implementation."
+  },
+  "limits": "One staged scene with related observations. Artificially omitted detections do not establish performance during real occlusion. Prefix intervals are short. No inference on long-run performance, rankings, identity recognition, event accuracy or field use. Do not retain personal IDs, detection boxes, paths, extra media, weights or raw labels in the release."
+}

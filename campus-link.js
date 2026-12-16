@@ -84,4 +84,9 @@
     ko: "1초 추적 비교",
     ja: "1秒間の追跡比較",
   });
+  add(
+    "tracker",
+    "M4 7h4m4 0h1m4 0h3M4 17h4m4 0h1m4 0h3M4 4v6M4 14v6M20 4v6M20 14v6",
+    { en: "Six trackers", ko: "추적기 6종", ja: "追跡器6種" },
+  );
 })();

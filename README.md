@@ -151,6 +151,34 @@ The first two columns cover different views of one staged scene. A person can ap
 [Explore 84 subsets](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [Explore both cameras · Experiment and results](docs/two-views.md) · [Explore nine scenes · Experiment and results](docs/site-trial.md) · [Source credits and changes](media/SOURCES.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- tracker-start -->
+## How much does the first tracker update matter?
+
+[Compare six trackers](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) · [Read the methods and controls](docs/tracker-start.md) · [Plan published before tracker replay · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+
+**A precomputed startup experiment.** Some trackers confirm a new track only on a later update. Our one-second test resets at the start of each interval. We ask whether the tracker can even report a number at that first instant, then measure how often the number reaches the annotated destination.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/tracker-start/phone.jpg">
+  <img src="docs/images/tracker-start/compare.jpg" alt="The same ByteTrack inputs with the first frame used once and twice, followed by a six-way comparison">
+</picture>
+
+Both views are from one staged recording. A person may appear many times. The main comparison uses YOLO26s with overlapping crops and a final gap of 800 ms. Each cell shows links reaching the correct box, out of 32 reference pairs in camera 17 and 29 in camera 24. A missing detection or missing start number remains in the denominator.
+
+The first input was supplied once → twice. A second copy adds no new image or motion. This artificial control can change initialization, track age and filter state. A zero at startup cannot by itself diagnose a detector failure or predict performance once a tracker is running.
+
+| Method | F2C17 · n = 32 | F2C24 · n = 29 |
+| --- | ---: | ---: |
+| [Local recovery](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=recovery&t=180) | [2 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=recovery&t=180) | [8 → 8](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=recovery&t=180) |
+| [SORT](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=180) | [0 → 1](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=180) | [0 → 9](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=180) |
+| [ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) | [0 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) | [0 → 12](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) |
+| [OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=180) | [0 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=180) | [0 → 10](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=180) |
+| [BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=180) | [2 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=180) | [7 → 7](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=180) |
+| [C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=180) | [2 → 2](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=180) | [8 → 9](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=180) |
+
+**Camera 24.** ByteTrack had detections at both ends in 18 of 29 pairs under both conditions. With one input it issued no starting numbers for those 18 pairs. With the extra copy it issued 18 and correctly linked 12. The local rule kept 8 in both cases. The difference in correct links changed from −8 to +4. In camera 17 the corresponding difference changed from −2 to 0.
+<!-- /tracker-start -->
+
 <!-- one-second -->
 ## Can a tracker keep the right box across an 800 ms gap?
 

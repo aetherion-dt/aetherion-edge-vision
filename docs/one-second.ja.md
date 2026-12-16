@@ -115,3 +115,11 @@ python research/verify_seconds.py --run campus-run
 シナリオ2から縮小・圧縮した既存の写真だけを再利用します。音声や追加の画像は含みません。今回公開する結果は集計が中心です。コードと重みの利用条件はそれぞれ別に確認してください。
 
 [出典と重み](../media/SOURCES.ja.md#field-pair-credits) · [2台の映像を見比べる](two-views.ja.md) · [LICENSE](../LICENSE)
+
+<!-- tracker-start -->
+## 6方式の比較結果
+
+**開始方法を変えて事前に測定した実験です。** 追跡器によっては、新しく検出した枠を次の観測で確認してから番号を付けます。1秒ごとに初期化したときに、最初の時点で番号が付くか、その番号が期待した枠まで続くかを分けて調べました。
+
+[6通りの追跡を比較](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) · [実験方法と対照条件](tracker-start.ja.md) · [追跡実験前に公開した計画 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+<!-- /tracker-start -->

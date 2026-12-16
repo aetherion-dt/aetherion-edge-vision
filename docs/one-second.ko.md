@@ -115,3 +115,11 @@ python research/verify_seconds.py --run campus-run
 시나리오 2에서 축소·압축한 같은 사진을 다시 씁니다. 음성과 추가 사진은 없습니다. 이번에 공개하는 결과는 건수 중심의 기록입니다. 코드와 가중치의 이용 조건은 별도로 확인해야 합니다.
 
 [출처와 가중치](../media/SOURCES.ko.md#field-pair-credits) · [두 카메라 비교](two-views.ko.md) · [LICENSE](../LICENSE)
+
+<!-- tracker-start -->
+## 추적기 6종과 비교한 결과
+
+**시작 조건을 바꿔 미리 측정한 실험입니다.** 일부 추적기는 새로 발견한 상자를 다음 관측에서 확인하고 번호를 붙입니다. 1초 구간마다 초기화할 때 첫 순간에 번호를 받을 수 있는지와 그 번호가 기대한 상자까지 이어지는지를 나눠 봤습니다.
+
+[추적기 6종 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180) · [실험 방법과 대조 조건](tracker-start.ko.md) · [추적 실험 전에 공개한 방법 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
+<!-- /tracker-start -->

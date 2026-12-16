@@ -677,6 +677,15 @@
         "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
       );
     }
+    const startStudy = $("startStudyLink");
+    if (startStudy) {
+      startStudy.href = "tracker.html?lang=" + lang;
+      startStudy.textContent = t(
+        "Six trackers · What changes with a second look at the first frame? →",
+        "추적기 6종 · 첫 화면을 두 번 주면 달라질까요? →",
+        "6通りの追跡 · 最初の1枚を2回渡すとどう変わるか →",
+      );
+    }
     const continuityStudy = $("continuityStudyLink");
     if (continuityStudy) {
       continuityStudy.href = "continuity.html?lang=" + lang;
