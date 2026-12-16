@@ -63,3 +63,11 @@ python3 research/media_audit.py --remote --cauca
 <!-- construction-labels -->
 [작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
+
+<!-- field-pair -->
+## 두 카메라와 산업현장 9개 장면
+
+자료의 목록과 주석을 확인한 뒤, 미리 고른 산업현장 사진 9장과 캠퍼스 카메라 두 대를 각각 평가했습니다. 선정 목록은 그대로 유지했습니다. 탐색용 자료는 독립 현장 평가나 무사건 시간 집계에 넣지 않았습니다.
+
+[사진을 나누면 두 카메라에서 모두 사람을 더 찾을까요?](../docs/two-views.ko.md) · [산업현장 9개 장면의 사람 검출과 안전모 신호](../docs/site-trial.ko.md) · [원본 출처와 변경 내용](../media/SOURCES.ko.md#field-pair-credits)
+<!-- /field-pair -->

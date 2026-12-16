@@ -231,3 +231,25 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCS
 The six alert-pose PNG sheets and [decision timelines](../outputs/alert-playback.json) use the v2.0 videos and v2.1 annotations credited above. We sampled the distributed, silent 960×540 files at 5 Hz, drew the limbs without facial features, simulated missing joints and reduced sampling, and computed both decisions on the same input. No additional recordings or pose model weights are bundled.
 
 The [desktop and mobile screenshots](../docs/images/fall-review) show the distributed backward-fall excerpt at 3.80 s with a face-free joint overlay and decision timelines. The separate analysis screenshots show aggregate results. These [browser captures](../research/capture-fall-review.cjs) retain the GMDCSA-24 credits and CC BY 4.0 terms above. [Methods and limits](../docs/fall-review.md).
+
+<!-- field-pair -->
+<a id="field-pair-credits"></a>
+
+## Two cameras and nine worksite scenes
+
+Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Charvillat, Alain Crouzil, André Péninon, Julien Pinquier, Florence Sèdes, Christine Sénac (2018). [Toulouse Campus Surveillance Dataset, 2.0.0](https://zenodo.org/records/3697806) · [10.5281/zenodo.3697806](https://doi.org/10.5281/zenodo.3697806) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The archive notes report face and plate blurring. The [authors describe the recording and permissions](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/). Our CC BY 4.0 adaptation uses 15 stills per camera, one per second, from scenario 2, views F2C17 and F2C24. We omitted audio, resized to 960 × 540 and recompressed as two 3 × 5 JPEG sheets. The screenshots include these previews and our graphics. No original video, individual coordinates, filenames from a user’s device or model weights are served.
+
+[F2C17](campus-17.jpg) · [F2C24](campus-24.jpg) · [Explore both cameras](../docs/two-views.md)
+
+Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Detection on Construction Sites, v2](https://zenodo.org/records/14884208) · [10.5281/zenodo.14884208](https://doi.org/10.5281/zenodo.14884208) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+We derived the scene register, counts, result tables, charts and corresponding screenshots from the workbook and person annotations and share these adaptations under CC BY-SA 4.0. The source photographs, workbook, label coordinates and classifier weights stay out of the public bundle. The workbook is never used as personal ground truth.
+
+[Explore nine scenes](../docs/site-trial.md) · [Source audit](../research/site-labels.md)
+
+The project code uses [Apache-2.0](../LICENSE). The linked YOLO model cards identify AGPL-3.0. RT-DETRv4 code is Apache-2.0. Check the checkpoint and export terms separately. No model file is included in this repository or demo archive.
+
+[YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/blob/ca72a12b15efcbcac31b5f4664f7bd9771914459/README.md) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/blob/c96a0853f101d74fee5f253b62922b0f38cf86d0/README.md)
+<!-- /field-pair -->

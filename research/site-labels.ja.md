@@ -86,3 +86,11 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 目視確認は1回です。元の注釈はそのまま使います。ほかのシーンにも曖昧な箇所が残る可能性があります。84通りの組み合わせには同じ画像が繰り返し登場し、注釈数も変わります。ここで示す幅は画像の選び方による変動です。独立した評価と個人ごとの着用確認は別途必要です。
 
 [site-sensitivity-plan.json](site-sensitivity-plan.json) · SHA-256　`5d408765b91f122520bc486383ae53edb29a5470690cfbfa6737f9d2c67a2a32`
+
+<!-- field-pair -->
+## 2台のカメラと作業現場の9シーン
+
+資料の一覧と注釈を調べた後、先に選んだ作業現場の画像9枚と構内のカメラ2台を個別に評価しました。選定済みの一覧は変更していません。探索用の資料は独立した現場評価や事象がない時間の集計に含めていません。
+
+[画像の分割は2台のカメラで同じように効くか](../docs/two-views.ja.md) · [作業現場の9シーンで見る人物検出とヘルメットの検出](../docs/site-trial.ja.md) · [出典と変更点](../media/SOURCES.ja.md#field-pair-credits)
+<!-- /field-pair -->

@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "planSHA256": "55584a08df9d8312a33f2654c18244158de4718ad414bc980aac72b0cc4693dc",
+  "annotationsSHA256": "09914f91155aaf2fc66f61291ecd8f0d083535587bd91d4f6219341ca567a726",
+  "directorySHA256": "fe59e3e7234e32112b047fde898dc6689bb09c772b8ef4d9ad456726b280b2f6",
+  "width": 1920,
+  "height": 1080,
+  "format": "bgr24",
+  "selection": {
+    "cameras": [
+      17,
+      24
+    ],
+    "start": 180,
+    "stop": 195,
+    "quality": [
+      35,
+      14
+    ],
+    "considered": 316,
+    "counts": [
+      638,
+      418
+    ],
+    "small": [
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        2,
+        5,
+        3,
+        4,
+        3,
+        4,
+        3,
+        1,
+        2,
+        3,
+        3
+      ]
+    ],
+    "all": [
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        3,
+        4,
+        3,
+        4,
+        3,
+        1,
+        2,
+        3,
+        3
+      ]
+    ]
+  },
+  "videos": {
+    "17": {
+      "name": "F2C17.mp4",
+      "sha256": "1735ce781634ccd43db3d5ad02f1924ddc65cbe52fdad3498601633ebb8915ee",
+      "bytes": 444706150,
+      "crc32": 4255380160,
+      "codec": "h264",
+      "timeBase": "1/30000",
+      "firstPTS": 0,
+      "frameCount": 10205,
+      "frames": [
+        {
+          "second": 180,
+          "index": 5400,
+          "pts": 5400000,
+          "errorUS": 0,
+          "bgrSHA256": "c96009a5ad5f31c818644dd85ef7d24b40e8708b9a114b738b50dfd389f9e425"
+        },
+        {
+          "second": 181,
+          "index": 5430,
+          "pts": 5430000,
+          "errorUS": 0,
+          "bgrSHA256": "1dfde1c4ce9142c19ed909044f176ef7975a603bdb96bb42d9acbc6f737c8c05"
+        },
+        {
+          "second": 182,
+          "index": 5460,
+          "pts": 5460000,
+          "errorUS": 0,
+          "bgrSHA256": "838640a631825fe78397acb3ba824786fcd439a29103448b85246ce8fff0c1cd"
+        },
+        {
+          "second": 183,
+          "index": 5490,
+          "pts": 5490000,
+          "errorUS": 0,
+          "bgrSHA256": "08b4b45f65f8f3cf8c71f44922163d9fd6f8b3e53b49b2b2ccf6ac6ebfe8dc37"
+        },
+        {
+          "second": 184,
+          "index": 5520,
+          "pts": 5520000,
+          "errorUS": 0,
+          "bgrSHA256": "618c50c3476a3416ec0e2c398a889ccbb227e44b5120bd2378e23820b5a3dde0"
+        },
+        {
+          "second": 185,
+          "index": 5550,
+          "pts": 5550000,
+          "errorUS": 0,
+          "bgrSHA256": "9749b09d52e389d0cdf33509db83e3972d68730f1504cb3cf42f81cff6dd9cdf"
+        },
+        {
+          "second": 186,
+          "index": 5580,
+          "pts": 5580000,
+          "errorUS": 0,
+          "bgrSHA256": "5463bd036c74113199cfdad609a687f4d01bdfb44b9e43bfed16ca2f37e85202"
+        },
+        {
+          "second": 187,
+          "index": 5610,
+          "pts": 5610000,
+          "errorUS": 0,
+          "bgrSHA256": "9c052035c4bdd9718365fd2f24801ce737763ff197d58785a4f67b25ba10234c"
+        },
+        {
+          "second": 188,
+          "index": 5640,
+          "pts": 5640000,
+          "errorUS": 0,
+          "bgrSHA256": "404083e7848866a24b06e0039c6341a67497bbb3a85ef6976ca39958cff554c4"
+        },
+        {
+          "second": 189,
+          "index": 5670,
+          "pts": 5670000,
+          "errorUS": 0,
+          "bgrSHA256": "438b34cb9a6192e0203ea50fb9c057c8c14ba8655dfbe79af4020fac27bb9ec0"
+        },
+        {
+          "second": 190,
+          "index": 5700,
+          "pts": 5700000,
+          "errorUS": 0,
+          "bgrSHA256": "f06877ab18bfe9ad3d0b7e3c68c0ef71bca9a978bd8f5edba58f8df763943d37"
+        },
+        {
+          "second": 191,
+          "index": 5730,
+          "pts": 5730000,
+          "errorUS": 0,
+          "bgrSHA256": "f90628ca3a188f332b901a99c1fdaa0bbd7c4137858cbadba3b331e63451794e"
+        },
+        {
+          "second": 192,
+          "index": 5760,
+          "pts": 5760000,
+          "errorUS": 0,
+          "bgrSHA256": "9e36b913a6fab58253d5324a5f752385f4fe3d61443de651a7387455e24e5f7e"
+        },
+        {
+          "second": 193,
+          "index": 5790,
+          "pts": 5790000,
+          "errorUS": 0,
+          "bgrSHA256": "5c7c21b89892f94845f5b696c78ebd9de8873b0d722e9e68010ef753bfbf4897"
+        },
+        {
+          "second": 194,
+          "index": 5820,
+          "pts": 5820000,
+          "errorUS": 0,
+          "bgrSHA256": "7d49fb9ae381e375ef32947a54c2c5235005aa95397bc4698322df8504cadc3e"
+        }
+      ]
+    },
+    "24": {
+      "name": "F2C24.mp4",
+      "sha256": "d0d9c36ccbaad7eba0f3f8ba199990fd87c49ac5399c7a6d350a016769fb5a3c",
+      "bytes": 524817689,
+      "crc32": 1927774482,
+      "codec": "h264",
+      "timeBase": "1/30000",
+      "firstPTS": 0,
+      "frameCount": 10205,
+      "frames": [
+        {
+          "second": 180,
+          "index": 5400,
+          "pts": 5400000,
+          "errorUS": 0,
+          "bgrSHA256": "86befca2aaa573fe1c1f5ed1499fe1aef21d88b64cbd4c6396ec4a5690c85b7c"
+        },
+        {
+          "second": 181,
+          "index": 5430,
+          "pts": 5430000,
+          "errorUS": 0,
+          "bgrSHA256": "f8f856b5190659e7e42aa7a6913b9779da7a06fa4948737bdbfad98133042024"
+        },
+        {
+          "second": 182,
+          "index": 5460,
+          "pts": 5460000,
+          "errorUS": 0,
+          "bgrSHA256": "f30e197a54626a6cc219be9d07d7976e30d8b76b4122442f3a04ae2b80603a1a"
+        },
+        {
+          "second": 183,
+          "index": 5490,
+          "pts": 5490000,
+          "errorUS": 0,
+          "bgrSHA256": "706b500820795572ca56b49f5ff55fb2bf6d6f0b3bb75b742cc873f05c6560b6"
+        },
+        {
+          "second": 184,
+          "index": 5520,
+          "pts": 5520000,
+          "errorUS": 0,
+          "bgrSHA256": "f44aecd3b37ae42036c0b4aeee1c5c8301e6c2aa8853239335d6c73b0fc04820"
+        },
+        {
+          "second": 185,
+          "index": 5550,
+          "pts": 5550000,
+          "errorUS": 0,
+          "bgrSHA256": "2c49ac363215c4ded115be2117b6e31563475768af32d911c9aa85d4e53f3fae"
+        },
+        {
+          "second": 186,
+          "index": 5580,
+          "pts": 5580000,
+          "errorUS": 0,
+          "bgrSHA256": "70807086f80fba450a6533c642ce592b11599cd115b059bdd1913eb6ca30983a"
+        },
+        {
+          "second": 187,
+          "index": 5610,
+          "pts": 5610000,
+          "errorUS": 0,
+          "bgrSHA256": "214ccfa8ac26256b300eaca007d7ff7861e1965438e09f8bc8bcc2a16f88a247"
+        },
+        {
+          "second": 188,
+          "index": 5640,
+          "pts": 5640000,
+          "errorUS": 0,
+          "bgrSHA256": "4f232a5f841b05b3263bbbf690e11cf4dc124b96d4277257cacbf90c5311e068"
+        },
+        {
+          "second": 189,
+          "index": 5670,
+          "pts": 5670000,
+          "errorUS": 0,
+          "bgrSHA256": "6622a45dc6e6dde6e919aa0456cd067df380aa5b6144afd303e8e865a42ff367"
+        },
+        {
+          "second": 190,
+          "index": 5700,
+          "pts": 5700000,
+          "errorUS": 0,
+          "bgrSHA256": "0cbdb48918ea8913b2e6598952eaa3253f04646df9ca7eae7c9d8a35f92ea691"
+        },
+        {
+          "second": 191,
+          "index": 5730,
+          "pts": 5730000,
+          "errorUS": 0,
+          "bgrSHA256": "7e743535bda2c9f6c8f3a66b7c2716513e46b3fdf1044bdfb8eecea2d13dea95"
+        },
+        {
+          "second": 192,
+          "index": 5760,
+          "pts": 5760000,
+          "errorUS": 0,
+          "bgrSHA256": "59bd3be3b4d2fbacf798ac69a4550759b6b805c7c25262a45890e5cf2e1c5420"
+        },
+        {
+          "second": 193,
+          "index": 5790,
+          "pts": 5790000,
+          "errorUS": 0,
+          "bgrSHA256": "2ead81afa0ab1888297e15f3690d307f1d4a46f69e1e8d81f1b27cbba0817e5a"
+        },
+        {
+          "second": 194,
+          "index": 5820,
+          "pts": 5820000,
+          "errorUS": 0,
+          "bgrSHA256": "0aed34cbd4970a83d9946fd7d6f1d8dad2a7521c4201a193d4c5081417a4b85b"
+        }
+      ]
+    }
+  }
+}

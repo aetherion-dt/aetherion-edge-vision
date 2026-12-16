@@ -125,6 +125,32 @@ Of 12,135 images, 178 from nine scenes had at least two boxes around people meas
 
 </details>
 
+<!-- field-pair -->
+## Two cameras and nine worksite scenes
+
+[**Explore both cameras ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)　·　[**Explore nine scenes ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0)　·　[Two calls each · halves → overlap](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180)
+
+The two cameras share a 15-second clock. Choose a model, turn on the crop guides or move the divider through real browser detections. The previews are sampled once per second. The recorded measurements below use the originals.
+
+[![WASM inference on both resized previews with a synchronized divider between the two sets of detections](docs/images/field-pair/campus-actual.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
+
+Each cell gives the matched small boxes with the full frame and then overlapping windows, followed by the number of small reference boxes. The cutoff is 0.35. Overlap requires one additional call per image.
+
+| Model | Campus · 17 | Campus · 24 | Worksites |
+| --- | ---: | ---: | ---: |
+| YOLO11n | 0 → 5 / 37 | 5 → 19 / 45 | 6 → 12 / 21 |
+| YOLO26s | 4 → 8 / 37 | 17 → 30 / 45 | 8 → 14 / 21 |
+| RT-DETRv4-S | 17 → 19 / 37 | 27 → 37 / 45 | 13 → 14 / 21 |
+
+What if both layouts take two model calls? For YOLO26s, moving from halves to overlapping crops raised the count from 7 to 8 on camera 17 and lowered it from 31 to 30 on camera 24. On camera 24, RT-DETRv4-S matched 37 in both cases. Each layout picked up three boxes the other missed.
+
+The first two columns cover different views of one staged scene. A person can appear more than once. The worksite column uses one photo per selected scene and does not show any source photos. The helmet signals have no person-level ground truth. These samples cannot establish field accuracy or compliance.
+
+**Helmet signals were concentrated in the flagged scenes.** At 0.35, overlapping crops yielded helmet-only signals for 3/21 small boxes with YOLO11n PPE and 1/21 with YOLO26s PPE. After removing the three images flagged before inference, neither model returned an assigned helmet or no-helmet signal for any of the remaining 15 boxes in either layout. Missing signals cannot establish whether someone wore a helmet.
+
+[Explore 84 subsets](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [Explore both cameras · Experiment and results](docs/two-views.md) · [Explore nine scenes · Experiment and results](docs/site-trial.md) · [Source credits and changes](media/SOURCES.md#field-pair-credits)
+<!-- /field-pair -->
+
 <!-- parking-aerial -->
 ## Can two views help a detector find more people in a parking lot?
 

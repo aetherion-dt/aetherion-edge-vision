@@ -668,6 +668,24 @@
         "4画面を30分ずつ4回計測 · 1分ごとに比較 →",
       );
     }
+    const campusStudy = $("campusStudyLink");
+    if (campusStudy) {
+      campusStudy.href = "campus.html?lang=" + lang;
+      campusStudy.textContent = t(
+        "Two cameras, one timeline · Try detection on 15 paired frames →",
+        "두 카메라, 같은 15초 · 분할 방식을 바꿔 직접 검출 →",
+        "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
+      );
+    }
+    const worksiteStudy = $("worksiteStudyLink");
+    if (worksiteStudy) {
+      worksiteStudy.href = "worksite.html?lang=" + lang;
+      worksiteStudy.textContent = t(
+        "Nine worksite scenes · Compare person and helmet detections →",
+        "산업현장 9개 장면 · 사람 검출과 안전모 신호 확인 →",
+        "作業現場の9シーン · 人物とヘルメットの検出結果を確認 →",
+      );
+    }
     const parkingStudy = $("parkingStudyLink");
     if (parkingStudy) {
       parkingStudy.href = "parking.html?lang=" + lang;

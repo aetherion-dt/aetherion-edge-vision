@@ -125,6 +125,32 @@
 
 </details>
 
+<!-- field-pair -->
+## 두 카메라와 산업현장 9개 장면
+
+[**두 카메라 비교 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ko&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)　·　[**산업현장 9개 장면 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0)　·　[양쪽 모두 2회 추론 · 좌우 절반 → 중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ko&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180)
+
+공통 타임라인에서 15초 동안의 두 화면을 나란히 봅니다. 분할선을 켜거나 브라우저에서 모델을 실행하고 경계선을 밀어 두 방식의 검출을 비교해 보세요. 미리보기는 초당 1장입니다. 아래 사전 측정은 원본을 사용했습니다.
+
+[![축소한 두 화면에서 WASM으로 직접 추론하고 경계선으로 두 조건의 검출 상자를 비교하는 화면](docs/images/field-pair/campus-actual.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ko&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
+
+표에는 전체 화면 → 중앙 겹침 순으로 작은 상자 일치 수를 표시했습니다. 빗금 뒤는 작은 주석 상자 수입니다. 점수 하한은 0.35이고 중앙 겹침은 사진당 한 번 더 추론합니다.
+
+| 모델 | 캠퍼스 · 17 | 캠퍼스 · 24 | 산업현장 |
+| --- | ---: | ---: | ---: |
+| YOLO11n | 0 → 5 / 37 | 5 → 19 / 45 | 6 → 12 / 21 |
+| YOLO26s | 4 → 8 / 37 | 17 → 30 / 45 | 8 → 14 / 21 |
+| RT-DETRv4-S | 17 → 19 / 37 | 27 → 37 / 45 | 13 → 14 / 21 |
+
+두 방식 모두 두 번씩 추론하면 어떨까요? YOLO26s에서 좌우 절반을 중앙이 겹치게 바꾸자 일치 건수가 17번에서는 7건에서 8건으로 늘고, 24번에서는 31건에서 30건으로 줄었습니다. 24번의 RT-DETRv4-S는 두 방식 모두 37건이었지만 한쪽에서만 찾은 상자가 서로 3개씩 있었습니다.
+
+두 카메라는 한 장소에서 연출한 장면을 찍었습니다. 같은 사람이 여러 번 등장할 수 있습니다. 산업현장 열은 장면별 사진 한 장을 사용하고 사진 자체는 공개하지 않습니다. 개인별 안전모 정답이 없어 착용 여부나 현장 성능을 판단할 수 없습니다.
+
+**안전모 신호는 추론 전에 표시한 장면에만 나왔습니다.** 점수 하한 0.35에서 중앙을 겹쳐 나누면 작은 상자 21개 중 착용 신호만 나온 상자는 YOLO11n PPE가 3개, YOLO26s PPE가 1개였습니다. 표시한 세 장면을 빼면 전체 화면과 중앙 겹침 모두에서 두 모델이 남은 15개 상자에 연결한 착용·미착용 신호는 0건이었습니다. 신호가 없을 때는 착용 여부를 판단할 수 없습니다.
+
+[84개 조합 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [두 카메라 비교 · 실험 방법과 결과](docs/two-views.ko.md) · [산업현장 9개 장면 · 실험 방법과 결과](docs/site-trial.ko.md) · [원본 출처와 변경 내용](media/SOURCES.ko.md#field-pair-credits)
+<!-- /field-pair -->
+
 <!-- parking-aerial -->
 ## 주차장 사진을 둘로 나누면 사람을 더 찾을까요?
 

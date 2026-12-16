@@ -63,3 +63,11 @@ The first two commands run offline. The last uses curl to compare public metadat
 <!-- construction-labels -->
 [How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
+
+<!-- field-pair -->
+## Two cameras and nine worksite scenes
+
+Since the metadata audit, we evaluated the nine preselected worksite images and the two preselected campus views separately. The selection register remains unchanged. The development sample does not enter the independent field split or the quiet-time denominator.
+
+[Does splitting the image help in both camera views?](../docs/two-views.md) · [Person detection and helmet signals in nine worksite scenes](../docs/site-trial.md) · [Source credits and changes](../media/SOURCES.md#field-pair-credits)
+<!-- /field-pair -->

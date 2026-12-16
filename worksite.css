@@ -1,0 +1,1204 @@
+#worksite {
+  --card: #101d2b;
+  --well: #0a1420;
+  --plain: #eef5ff;
+  --soft: #b2c5d6;
+  --line: #2d4159;
+  --wash: #1a2a3d;
+  --halo: #133730;
+  --cool: #99c9ff;
+  --hit: #68efcd;
+  --amber: #ffc183;
+  --signal: #7288a1;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  color: var(--plain);
+  padding: 4px 0 28px;
+  container: worksite / inline-size;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+html.day #worksite {
+  --card: #fff;
+  --well: #f2f6fa;
+  --plain: #102945;
+  --soft: #49607b;
+  --line: #c5d5e6;
+  --wash: #e6eef9;
+  --halo: #dff6ef;
+  --cool: #195596;
+  --hit: #00654e;
+  --amber: #8e3c08;
+  --signal: #8297ad;
+}
+#worksite :where(div, span, button, select, small, label, canvas) {
+  min-width: 0;
+}
+#worksite :is(h1, h2, h3, strong, b) {
+  color: var(--plain);
+}
+#worksite p,
+#worksite small,
+#worksite summary {
+  color: var(--soft);
+}
+#worksite :is(p, div, span) {
+  line-height: 1.55;
+}
+#worksite h1 {
+  font-size: clamp(29px, 3.25vw, 47px);
+  letter-spacing: -0.048em;
+  line-height: 1.18;
+  margin: 4px 0 9px;
+}
+#worksite h2 {
+  font-size: clamp(18px, 1.45vw, 23px);
+  letter-spacing: -0.035em;
+  line-height: 1.32;
+}
+#worksite h3 {
+  font-size: 18px;
+}
+#worksite :is(p, small, button, select, label) {
+  letter-spacing: -0.01em;
+}
+#worksite small {
+  font-size: 13px;
+}
+#worksite a {
+  color: var(--hit);
+  text-underline-offset: 4px;
+}
+#worksite a:hover {
+  text-decoration: underline;
+}
+#worksite :focus-visible {
+  outline: 3px solid var(--cool) !important;
+  outline-offset: 3px;
+  z-index: 2;
+}
+#worksite :is(button, select) {
+  color: var(--plain);
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  min-height: 41px;
+  font-weight: 620;
+  font-size: 14px;
+  line-height: 1.35;
+  touch-action: manipulation;
+}
+#worksite :is(select, button):hover:not(:disabled) {
+  color: var(--plain) !important;
+  border-color: var(--hit) !important;
+  background: var(--wash) !important;
+}
+#worksite button[aria-pressed="true"] {
+  color: var(--hit) !important;
+  border-color: var(--hit) !important;
+  background: var(--halo) !important;
+}
+#worksite button:disabled {
+  opacity: 0.57;
+  cursor: not-allowed;
+}
+#worksite button.primary:not(:disabled) {
+  background: #74ecc8 !important;
+  color: #0a302a !important;
+  border-color: #74ecc8 !important;
+}
+#worksite button.primary:not(:disabled):hover {
+  background: #aeffea !important;
+  color: #0a302a !important;
+}
+#worksite .ws-sr {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+#worksite {
+  --both: #e6aeff;
+  --clear: #73879e;
+}
+html.day #worksite {
+  --both: #7b4299;
+  --clear: #74899d;
+}
+#worksite
+  :is(
+    .ws-top,
+    .ws-legend,
+    .ws-tools,
+    .ws-keys,
+    .ws-end,
+    .ws-try,
+    .ws-try > div + div
+  ) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+#worksite :is(.ws-top, .ws-try) {
+  justify-content: space-between;
+}
+#worksite .ws-head {
+  align-items: end;
+  gap: 12px 16px;
+}
+#worksite .ws-head > div:first-child {
+  flex: 1 1 630px;
+}
+#worksite .ws-head small {
+  color: var(--hit);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+#worksite .ws-head p {
+  max-width: 880px;
+  font-size: 15px;
+}
+#worksite .ws-tools {
+  gap: 7px;
+}
+#ws-output:not(:empty) {
+  color: var(--hit);
+  margin-top: 8px;
+  font-size: 14px;
+}
+#ws-output input {
+  width: min(400px, 95%);
+  margin-inline-start: 8px;
+  padding: 6px;
+}
+#worksite .ws-sheet {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(14px, 1.5vw, 22px);
+  margin-top: 13px;
+}
+#worksite :is(.ws-options, .ws-layout, .ws-samples, .ws-config, .ws-pair) {
+  display: grid;
+  gap: 8px;
+}
+#worksite .ws-options {
+  grid-template-columns: minmax(0, 1fr) minmax(257px, 24%);
+  align-items: end;
+  gap: 14px 20px;
+  margin: 18px 0 14px;
+  scroll-margin-top: 10px;
+}
+#worksite .ws-layout {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#worksite .ws-layout button {
+  gap: clamp(7px, 1.25vw, 17px);
+  min-height: 70px;
+  padding-inline: 8px;
+  text-align: start;
+}
+#worksite .ws-layout svg {
+  flex: none;
+  max-width: 27%;
+}
+#worksite .ws-layout button span {
+  font-size: 15px;
+  line-height: 1.25;
+}
+#worksite .ws-layout small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 12.5px;
+}
+#worksite .ws-config {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#worksite .ws-config label {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 5px;
+  color: var(--soft);
+  font-weight: 600;
+  font-size: 13px;
+}
+#worksite .ws-config select {
+  width: 100%;
+}
+#worksite #ws-strip {
+  padding-block: 13px;
+}
+#ws-strip .ws-top span {
+  color: var(--hit);
+}
+#worksite .ws-samples {
+  grid-template-columns: minmax(88px, 1.45fr) repeat(9, minmax(0, 1fr));
+  margin-top: 9px;
+}
+#worksite .ws-samples button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  background: var(--well);
+  border-color: var(--line);
+  font-size: 19px;
+  padding: 5px 3px;
+}
+#worksite .ws-samples button small {
+  font-size: 12.5px;
+  font-weight: 540;
+}
+#worksite .ws-samples button b {
+  color: inherit;
+  line-height: 1.18;
+}
+#worksite .ws-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#worksite .ws-sheet p {
+  margin: 7px 0 12px;
+  font-size: 14px;
+}
+#worksite .ws-top > span {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  color: var(--soft);
+  font-size: 13px;
+  align-items: center;
+}
+#worksite .ws-legend {
+  color: var(--soft);
+  font-size: 13px;
+  gap: 16px;
+}
+#worksite .ws-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 21px;
+  height: 7px;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: 0.07em;
+  background: var(--hit);
+}
+#worksite .ws-legend span + span::before {
+  background: var(--cool);
+}
+#worksite .ws-model {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#worksite .ws-model .ws-top b {
+  font-size: 16px;
+  font-weight: 690;
+  letter-spacing: -0.02em;
+}
+#worksite .ws-model .ws-top strong:first-child {
+  color: var(--hit);
+}
+#worksite .ws-model .ws-top strong + strong {
+  color: var(--amber);
+}
+#worksite .ws-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+#worksite .ws-meter > div {
+  flex: 1;
+  background: var(--wash);
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#worksite .ws-meter i {
+  display: block;
+  height: 100%;
+  background: var(--hit);
+  border-radius: 10px;
+}
+#worksite .ws-meter + .ws-meter i {
+  background: var(--cool);
+}
+#worksite .ws-meter > span {
+  width: 70px;
+  text-align: right;
+  font-size: 15px;
+  color: var(--soft);
+}
+#worksite .ws-meter b {
+  color: var(--hit);
+  font-size: 17px;
+}
+#worksite .ws-meter + .ws-meter b {
+  color: var(--cool);
+}
+#worksite .ws-helmetOnly {
+  background: var(--cool);
+}
+#worksite .ws-noHelmetOnly {
+  background: var(--amber);
+  border-radius: 50%;
+}
+#worksite .ws-both {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--both) 0 3px,
+    var(--well) 3px 5px
+  );
+  border: 1px solid var(--both);
+}
+#worksite .ws-neither {
+  background: var(--wash);
+  border: 1px solid var(--clear);
+}
+#worksite .ws-dots {
+  display: grid;
+  grid-template-columns: repeat(var(--ws-count), minmax(0, 1fr));
+  gap: clamp(2px, 0.3vw, 5px);
+  margin: 12px 0;
+  max-width: calc(32px * var(--ws-count));
+}
+#worksite .ws-dots i {
+  width: 100%;
+  height: 24px;
+  border-radius: 4px;
+}
+#worksite .ws-dots .ws-noHelmetOnly {
+  border-radius: 18px;
+}
+#worksite .ws-keys {
+  font-size: 13px;
+  color: var(--soft);
+  gap: 6px 16px;
+}
+#worksite .ws-keys > span,
+#worksite .ws-sequence > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#worksite :is(.ws-keys, .ws-sequence) i {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+}
+#worksite .ws-keys b {
+  font-size: 16px;
+}
+#worksite .ws-caveat {
+  margin-top: 18px;
+  border-radius: 9px;
+  padding: 12px 14px;
+  color: var(--amber);
+  font-size: 14px;
+  background: color-mix(in srgb, var(--amber) 9%, var(--well));
+}
+#worksite .ws-credit {
+  color: var(--soft);
+  margin: 10px 0 15px;
+  font-size: 12.5px;
+  text-align: right;
+}
+#worksite table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--plain);
+}
+#worksite :is(td, th) {
+  padding: 11px 6px;
+  text-align: center;
+  border-block-end: 1px solid var(--line);
+  color: var(--plain);
+}
+#worksite th:first-child {
+  text-align: start;
+  width: 19%;
+}
+#worksite table small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+#worksite .ws-current {
+  background: var(--halo);
+}
+#worksite .ws-current b {
+  color: var(--hit);
+}
+#worksite .ws-sequence {
+  display: flex;
+  justify-content: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#worksite .ws-keyline {
+  margin-top: 14px;
+}
+#worksite .ws-try {
+  gap: 11px;
+}
+#worksite .ws-try > div:first-child {
+  flex: 1 1 550px;
+}
+#worksite .ws-try p {
+  margin-block-end: 0;
+}
+#worksite .ws-try > div + div {
+  gap: 7px;
+}
+#worksite .ws-try a {
+  border: 1px solid var(--hit);
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 690;
+  color: var(--hit);
+  background: var(--halo);
+}
+#worksite summary {
+  color: var(--plain);
+  font-size: 17px;
+  font-weight: 690;
+  cursor: pointer;
+}
+#worksite #ws-method p {
+  margin-top: 12px;
+  max-width: 1000px;
+}
+#worksite .ws-end {
+  margin-top: 18px;
+  gap: 8px 20px;
+}
+
+@container worksite (max-width:1150px) {
+  #worksite .ws-options {
+    grid-template-columns: minmax(0, 1fr) minmax(226px, 24%);
+    gap: 12px;
+  }
+  #worksite .ws-layout button {
+    gap: 8px;
+  }
+  #worksite .ws-layout small {
+    font-size: 12px;
+  }
+  #worksite .ws-keys:not(.ws-keyline) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #worksite .ws-keys:not(.ws-keyline) b {
+    margin-inline-start: auto;
+  }
+  #worksite .ws-sequence {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 94px);
+    margin: auto;
+    gap: 5px;
+  }
+  #worksite .ws-sequence > span {
+    justify-content: center;
+  }
+}
+@container worksite (max-width:949px) {
+  #worksite .ws-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  #worksite .ws-config label {
+    flex-flow: row wrap;
+    justify-content: start;
+    align-items: center;
+    gap: 6px 15px;
+  }
+  #worksite .ws-config select {
+    flex: 1 1 98px;
+  }
+  #worksite .ws-top > span {
+    font-size: 12.5px;
+  }
+  #worksite .ws-pair {
+    gap: 11px;
+  }
+  #worksite .ws-keys:not(.ws-keyline) {
+    gap: 4px 10px;
+  }
+  #worksite .ws-samples {
+    gap: 5px;
+  }
+  #worksite .ws-table button {
+    width: 100%;
+    padding-inline: 4px;
+  }
+  #worksite .ws-model .ws-top b {
+    font-size: 15px;
+  }
+}
+@container worksite (max-width:745px) {
+  #worksite .ws-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  #worksite .ws-layout button span {
+    font-size: 14px;
+  }
+  #worksite .ws-layout button {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+  #worksite .ws-layout svg {
+    width: 45px;
+    height: 27px;
+    max-width: 100%;
+  }
+  #worksite .ws-layout small {
+    margin-top: 2px;
+  }
+  #worksite .ws-samples {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #worksite .ws-samples button {
+    font-size: 17px;
+  }
+  #worksite .ws-samples button small {
+    font-size: 12px;
+  }
+  #worksite .ws-config label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  #worksite :is(th, td) {
+    padding: 10px 3px;
+    font-size: 13px;
+  }
+  #worksite .ws-table button {
+    font-size: 13px;
+  }
+  #worksite .ws-table .ws-current {
+    background: var(--halo);
+  }
+  #worksite .ws-table small {
+    font-size: 11.5px;
+  }
+  #worksite .ws-sheet {
+    margin-top: 10px;
+  }
+  #worksite .ws-dots {
+    gap: 3px;
+  }
+  #worksite .ws-end {
+    display: grid;
+  }
+  #worksite .ws-credit {
+    text-align: left;
+  }
+}
+@container worksite (max-width:543px) {
+  #worksite .ws-tools button {
+    font-size: 13px;
+    padding-inline: 11px;
+  }
+  #worksite .ws-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #worksite .ws-layout button {
+    flex-direction: row;
+    min-height: 56px;
+    text-align: start;
+    padding-inline: 4px;
+    gap: 7px;
+  }
+  #worksite .ws-layout svg {
+    max-width: 26%;
+  }
+  #worksite .ws-options {
+    margin: 15px 0 11px;
+  }
+  #worksite .ws-config select {
+    font-size: 14px;
+  }
+  #worksite .ws-sheet {
+    padding: 13px 11px;
+    border-radius: 14px;
+  }
+  #worksite .ws-top > span,
+  #worksite .ws-top small {
+    font-size: 12px;
+  }
+  #worksite .ws-top strong {
+    font-size: 14px;
+  }
+  #worksite .ws-head p {
+    font-size: 14px;
+  }
+  #worksite .ws-samples button {
+    min-height: 57px;
+  }
+  #worksite .ws-samples button:first-child small {
+    font-size: 11.5px;
+    line-height: 1.18;
+  }
+  #worksite .ws-model {
+    margin-top: 11px;
+    padding-top: 11px;
+  }
+  #worksite .ws-meter > div {
+    height: 10px;
+  }
+  #worksite .ws-meter > span {
+    font-size: 14px;
+  }
+  #worksite .ws-meter b {
+    font-size: 16px;
+  }
+  #worksite .ws-dots {
+    gap: 2px;
+  }
+  #worksite .ws-keys {
+    font-size: 12px;
+  }
+  #worksite .ws-keys b {
+    font-size: 15px;
+  }
+  #worksite .ws-caveat {
+    font-size: 13px;
+    padding: 10px;
+  }
+  #worksite .ws-table {
+    padding-inline: 8px;
+  }
+  #worksite .ws-table .ws-top,
+  #worksite .ws-table p {
+    padding-inline: 3px;
+  }
+  #worksite :is(td, th) {
+    padding: 9px 2px;
+    font-size: 12px;
+  }
+  #worksite table th:first-child {
+    width: 23%;
+    font-size: 12px;
+  }
+  #worksite .ws-table small {
+    display: block;
+    font-size: 11px;
+  }
+  #worksite .ws-table button {
+    font-size: 12px;
+    padding-inline: 3px;
+    min-height: 56px;
+    line-height: 1.23;
+  }
+  #worksite .ws-sequence {
+    gap: 6px 0;
+    width: 71px;
+    max-width: 100%;
+  }
+  #worksite .ws-sequence > span {
+    gap: 3px;
+  }
+  #worksite .ws-sequence i {
+    width: 9px;
+    height: 9px;
+  }
+  #worksite .ws-credit {
+    font-size: 12px;
+  }
+  #worksite .ws-try a {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+}
+@container worksite (max-width:380px) {
+  #worksite .ws-samples {
+    gap: 4px;
+  }
+  #worksite .ws-samples button {
+    min-height: 66px;
+  }
+  #worksite .ws-config select {
+    padding-inline: 7px;
+  }
+  #worksite .ws-tools {
+    gap: 5px;
+  }
+  #worksite .ws-tools button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  #worksite .ws-sheet p {
+    font-size: 13px;
+  }
+  #worksite .ws-keys:not(.ws-keyline) {
+    gap: 4px 8px;
+  }
+  #worksite .ws-meter > span {
+    width: 58px;
+  }
+  #worksite table th:first-child {
+    width: 24%;
+  }
+  #worksite .ws-table {
+    padding-inline: 6px;
+  }
+  #worksite .ws-table button {
+    font-size: 11.5px;
+    letter-spacing: -0.03em;
+    padding-inline: 1px;
+  }
+  #worksite .ws-table .ws-sequence {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  #worksite .ws-try a {
+    font-size: 12px;
+  }
+  #worksite .ws-layout button span {
+    font-size: 13.5px;
+  }
+  #worksite .ws-layout small {
+    font-size: 11.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #worksite * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+#worksite .ws-choice {
+  gap: 6px 10px;
+}
+#worksite .ws-choice label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--soft);
+  font-size: 13px;
+}
+#worksite .ws-choice select {
+  min-height: 35px;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+#worksite .ws-same {
+  display: block;
+  margin-top: 5px;
+  color: var(--hit);
+}
+@container worksite (max-width:510px) {
+  #worksite .ws-choice label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #worksite .ws-choice select {
+    min-width: 47%;
+  }
+}
+
+#worksite #ws-lattice :is(td, th):not(:first-child) {
+  padding: 4px;
+  border: none;
+}
+#worksite #ws-lattice button {
+  width: 100%;
+  padding: 7px 3px;
+  min-height: 37px;
+}
+#worksite #ws-lattice b {
+  font-size: 16px;
+  font-weight: 680;
+  display: block;
+  padding: 9px 3px;
+  border-radius: 8px;
+}
+#worksite #ws-lattice .ws-plus {
+  color: var(--hit);
+  background: var(--halo);
+}
+#worksite #ws-lattice .ws-minus {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 10%, var(--well));
+}
+#worksite #ws-lattice .ws-zero {
+  color: var(--soft);
+  background: var(--wash);
+}
+#worksite #ws-lattice .ws-outline b {
+  outline: 1.5px solid var(--hit);
+}
+#worksite .ws-resample {
+  margin-top: 19px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  color: var(--soft);
+  font-size: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+#worksite .ws-resample > strong {
+  margin-inline-end: auto;
+}
+#worksite .ws-resample b {
+  margin-inline-start: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+#worksite .ws-resample + p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+@container worksite (max-width:780px) {
+  #worksite .ws-resample > strong {
+    flex-basis: 100%;
+  }
+  #worksite #ws-lattice :is(td, th):not(:first-child) {
+    padding: 3px;
+  }
+  #worksite #ws-lattice b {
+    font-size: 14px;
+    border-radius: 5px;
+  }
+}
+@container worksite (max-width:510px) {
+  #worksite .ws-spread {
+    padding-inline: 9px;
+  }
+  #worksite #ws-lattice :is(td, th):not(:first-child) {
+    padding: 1px;
+  }
+  #worksite #ws-lattice button {
+    font-size: 12px;
+    font-weight: 620;
+    min-height: 37px;
+    border-radius: 5px;
+    padding-inline: 0;
+  }
+  #worksite #ws-lattice b {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  #worksite #ws-lattice th:first-child {
+    font-size: 11.5px;
+    width: 19%;
+    padding-inline: 0;
+  }
+  #worksite .ws-resample {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  #worksite .ws-resample > div {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+@container worksite (max-width:350px) {
+  #worksite .ws-spread {
+    padding-inline: 7px;
+  }
+  #worksite #ws-lattice {
+    width: calc(100% + 6px);
+    margin-inline: -3px;
+  }
+  #worksite #ws-lattice :is(td, th):not(:first-child) {
+    padding-inline: 0;
+    border-inline-start: 1px solid var(--card);
+  }
+  #worksite #ws-lattice th:first-child {
+    width: 18%;
+  }
+}
+
+#worksite :lang(ko) {
+  word-break: keep-all;
+}
+#ws-recheck,
+#ws-params {
+  scroll-margin-top: 88px;
+}
+#ws-highlight,
+#worksite .ws-choices,
+#worksite .ws-review-signals {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+#ws-highlight {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--well);
+}
+#ws-highlight > div:first-child > b {
+  color: var(--amber);
+}
+#ws-highlight > div + div {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 18px;
+}
+#ws-highlight > div + div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+  flex-wrap: wrap;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 650;
+}
+#ws-highlight > div + div b {
+  font-size: 18px;
+  color: var(--plain);
+}
+#ws-highlight small,
+#ws-recheck small {
+  font-size: 12.5px;
+}
+#ws-highlight p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+#ws-highlight a,
+#ws-recheck a {
+  font-size: 13px;
+  font-weight: 700;
+}
+#ws-recheck .ws-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#ws-recheck .ws-review-signals {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#worksite .ws-checkgroup {
+  margin-block: 23px 16px;
+}
+#worksite .ws-checkgroup h3 {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+#worksite :is(.ws-choices, .ws-review-signals) > div {
+  background: var(--well);
+  padding: clamp(13px, 1.2cqi, 18px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#worksite .ws-choices small {
+  display: block;
+  margin-top: 10px;
+}
+#worksite .ws-choices strong {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  color: var(--hit);
+}
+#worksite .ws-choices small b {
+  display: inline-block;
+  padding-inline-start: 4px;
+}
+#worksite .ws-band {
+  display: flex;
+  height: 11px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 5px;
+  margin: 14px 0 10px;
+  background: var(--wash);
+}
+.ws-band-up {
+  background: var(--hit);
+}
+.ws-band-same {
+  background: var(--cool);
+}
+.ws-band-down {
+  background: var(--amber);
+}
+#worksite .ws-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 15px;
+}
+#worksite .ws-counts span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--soft);
+  font-size: 12.5px;
+}
+#worksite .ws-counts i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+#worksite .ws-counts b {
+  font-size: 15px;
+}
+#worksite .ws-two {
+  margin-top: 11px;
+}
+#worksite .ws-two small {
+  display: block;
+  color: var(--cool);
+  font-weight: 690;
+  margin-bottom: 5px;
+}
+#worksite .ws-two:last-child small {
+  color: var(--hit);
+}
+#worksite .ws-review-signals .ws-keys {
+  display: grid;
+  gap: 3px 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: 12.5px;
+}
+#worksite .ws-review-signals .ws-keys b {
+  margin-left: auto;
+}
+#worksite .ws-review-signals .ws-keys i {
+  flex: none;
+}
+#worksite .ws-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 11px 0 5px;
+}
+#worksite .ws-flags button {
+  font-size: 12.5px;
+  padding: 7px 10px;
+  min-height: 35px;
+}
+#worksite .ws-flags [data-flag="true"] {
+  color: var(--amber) !important;
+  border-color: var(--amber) !important;
+}
+#worksite .ws-flags button span {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+}
+#worksite .ws-flags [data-flag="false"] span {
+  color: var(--hit);
+}
+#worksite .ws-samples [data-alert="true"] {
+  border-bottom-color: var(--amber) !important;
+}
+#worksite .ws-samples [data-alert="true"] small::before {
+  content: "! ";
+  font-weight: 800;
+  color: var(--amber);
+}
+@container worksite (max-width:880px) {
+  #ws-recheck .ws-choices,
+  #ws-recheck .ws-review-signals {
+    grid-template-columns: 1fr;
+  }
+  #ws-recheck .ws-choices > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 11px;
+  }
+  #ws-recheck .ws-choices > div > b {
+    grid-column: span 2;
+  }
+  #ws-recheck .ws-choices > div > small:first-of-type {
+    grid-column: 1;
+  }
+  #ws-recheck .ws-choices > div > div:first-of-type {
+    grid-area: 3/1;
+  }
+  #ws-recheck .ws-choices > div > small:last-of-type {
+    grid-area: 4/1;
+  }
+  #ws-recheck .ws-choices .ws-band {
+    grid-area: 2/2;
+  }
+  #ws-recheck .ws-choices .ws-counts {
+    grid-area: 3/2/5/3;
+  }
+}
+@container worksite (max-width:660px) {
+  #ws-highlight {
+    grid-template-columns: 1fr;
+    padding: 13px 15px;
+  }
+  #ws-highlight > div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    padding: 10px 0 0;
+  }
+  #ws-recheck .ws-choices > div {
+    display: block;
+  }
+  #worksite .ws-flags {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #worksite .ws-flags button {
+    padding: 9px 1px;
+    min-height: 40px;
+  }
+}
+@container worksite (max-width:362px) {
+  #worksite .ws-review-signals .ws-keys {
+    grid-template-columns: 1fr;
+  }
+}
+#ws-highlight .ws-allkeep {
+  display: block;
+  margin: 3px 0;
+  text-align: right;
+  color: var(--plain);
+  font-weight: 700;
+}
+#ws-highlight [data-summary] span {
+  font-weight: 560;
+  color: var(--soft);
+}
+#ws-recheck > small {
+  display: block;
+  color: var(--plain);
+}
+@container worksite (max-width:362px) {
+  #ws-highlight > div + div div {
+    font-size: 12px;
+    gap: 3px;
+  }
+  #ws-highlight > div + div b {
+    font-size: 14px;
+  }
+}

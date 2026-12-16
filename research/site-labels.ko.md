@@ -86,3 +86,11 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 한 차례의 육안 검토로 표시한 장면입니다. 원본 주석은 그대로 뒀고, 다른 장면에도 모호한 부분이 남아 있을 수 있습니다. 84개 조합은 서로 겹치고 주석 수도 달라집니다. 이 범위는 사진 선택에 따른 민감도를 보여줍니다. 독립 평가와 개인별 안전모 착용 검증은 별도로 필요합니다.
 
 [site-sensitivity-plan.json](site-sensitivity-plan.json) · SHA-256　`5d408765b91f122520bc486383ae53edb29a5470690cfbfa6737f9d2c67a2a32`
+
+<!-- field-pair -->
+## 두 카메라와 산업현장 9개 장면
+
+자료의 목록과 주석을 확인한 뒤, 미리 고른 산업현장 사진 9장과 캠퍼스 카메라 두 대를 각각 평가했습니다. 선정 목록은 그대로 유지했습니다. 탐색용 자료는 독립 현장 평가나 무사건 시간 집계에 넣지 않았습니다.
+
+[사진을 나누면 두 카메라에서 모두 사람을 더 찾을까요?](../docs/two-views.ko.md) · [산업현장 9개 장면의 사람 검출과 안전모 신호](../docs/site-trial.ko.md) · [원본 출처와 변경 내용](../media/SOURCES.ko.md#field-pair-credits)
+<!-- /field-pair -->

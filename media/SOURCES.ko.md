@@ -232,3 +232,25 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCS
 alert-pose로 시작하는 PNG 6개와 [시간대별 판정](../outputs/alert-playback.json)은 위 저자들의 v2.0 영상과 v2.1 주석을 사용했습니다. 960×540 무음 배포본을 초당 5회 분석하고 얼굴을 제외한 관절을 선으로 그렸습니다. 일부 관절을 가리거나 표본 간격을 바꾼 뒤 같은 입력으로 두 판정을 계산했습니다. 영상이나 포즈 모델 가중치를 추가로 배포하지 않습니다.
 
 [데스크톱·모바일 캡처](../docs/images/fall-review)는 뒤로 넘어지는 배포 영상의 3.80초 장면에 얼굴 관절을 제외한 도식과 판정 시간축을 더한 화면입니다. 별도 분석 캡처에는 집계값이 표시됩니다. [브라우저 캡처](../research/capture-fall-review.cjs)에도 위 GMDCSA-24 저자 표시와 CC BY 4.0 조건을 유지합니다. [방법과 한계](../docs/fall-review.ko.md).
+
+<!-- field-pair -->
+<a id="field-pair-credits"></a>
+
+## 두 카메라와 산업현장 9개 장면
+
+Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Charvillat, Alain Crouzil, André Péninon, Julien Pinquier, Florence Sèdes, Christine Sénac (2018). [Toulouse Campus Surveillance Dataset, 2.0.0](https://zenodo.org/records/3697806) · [10.5281/zenodo.3697806](https://doi.org/10.5281/zenodo.3697806) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+배포처는 얼굴과 번호판에 흐림 처리를 했다고 기록했습니다. [제작진의 촬영·동의 설명](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)도 확인할 수 있습니다. CC BY 4.0으로 제공하는 발췌본은 시나리오 2의 F2C17과 F2C24에서 1초 간격으로 15장씩 골랐습니다. 음성은 제외하고 960 × 540으로 줄인 뒤 각각 3열 5행으로 묶어 JPEG로 다시 압축했습니다. 캡처에는 이 사진과 자체 그래픽이 포함됩니다. 원본 영상, 개별 좌표, 사용자 기기의 파일 이름과 모델 가중치는 제공하지 않습니다.
+
+[F2C17](campus-17.jpg) · [F2C24](campus-24.jpg) · [두 카메라 비교](../docs/two-views.ko.md)
+
+Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Detection on Construction Sites, v2](https://zenodo.org/records/14884208) · [10.5281/zenodo.14884208](https://doi.org/10.5281/zenodo.14884208) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+장면 목록과 집계, 결과 표, 차트, 해당 화면 캡처는 장면표와 사람 주석에서 가공한 자료로 CC BY-SA 4.0으로 공유합니다. 원본 사진, 장면표 파일, 개인별 주석 좌표, 모델 가중치는 공개 묶음에서 제외했습니다. 장면표를 개인별 정답으로 사용하지 않습니다.
+
+[산업현장 9개 장면](../docs/site-trial.ko.md) · [자료 검증](../research/site-labels.ko.md)
+
+프로젝트 코드는 [Apache-2.0](../LICENSE)입니다. 아래 YOLO 모델 배포처는 AGPL-3.0을 명시합니다. RT-DETRv4의 소스 코드는 Apache-2.0입니다. 체크포인트와 변환본의 이용 조건은 따로 확인하세요. 저장소와 데모 압축 파일에는 가중치를 넣지 않았습니다.
+
+[YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/blob/ca72a12b15efcbcac31b5f4664f7bd9771914459/README.md) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/blob/c96a0853f101d74fee5f253b62922b0f38cf86d0/README.md)
+<!-- /field-pair -->

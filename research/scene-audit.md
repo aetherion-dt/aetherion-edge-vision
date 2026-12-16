@@ -81,3 +81,11 @@ For a separate test we counted source annotations in which the same object has a
 Sample at 5 Hz and omit zero to four intermediate observations. Use the same detections for five association rules, resetting after every second. The primary question is whether recovery at a gap of 0.8 seconds keeps more links without reaching a different annotated box. A separate check requires agreement in both time directions. Omission is simulated. It does not reproduce real occlusion. No person identifiers, coordinates, extra pictures or cross-camera links are released.
 
 [one-second-plan.json](one-second-plan.json) · SHA-256　`3b61803c0a0678132c3d6daeb9d0bb34231805bb5ab6e89003a629f87e7f9e8a`
+
+<!-- field-pair -->
+## Two cameras and nine worksite scenes
+
+Since the metadata audit, we evaluated the nine preselected worksite images and the two preselected campus views separately. The selection register remains unchanged. The development sample does not enter the independent field split or the quiet-time denominator.
+
+[Does splitting the image help in both camera views?](../docs/two-views.md) · [Person detection and helmet signals in nine worksite scenes](../docs/site-trial.md) · [Source credits and changes](../media/SOURCES.md#field-pair-credits)
+<!-- /field-pair -->

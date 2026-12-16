@@ -125,6 +125,32 @@
 
 </details>
 
+<!-- field-pair -->
+## 2台のカメラと作業現場の9シーン
+
+[**2台のカメラで比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)　·　[**作業現場の9シーン ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0)　·　[どちらも推論2回 · 左右に2分割 → 中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180)
+
+共通の時間軸で15秒間の2画面を見比べられます。分割線を表示するか、ブラウザーでモデルを実行して境界線を動かすと、2通りの検出を比較できます。プレビューは毎秒1枚です。下の事前測定には原画像を使いました。
+
+[![縮小した2つのプレビューで実際に WASM 推論を行い、共通の境界線で検出を見比べる画面](docs/images/field-pair/campus-actual.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
+
+各セルには画面全体 → 中央を重ねる方法の順で小さな枠の一致数を示し、斜線の後に小さな注釈の枠数を示します。スコア下限は0.35で、中央を重ねる方法は画像あたりの推論が1回増えます。
+
+| モデル | 構内 · 17 | 構内 · 24 | 作業現場 |
+| --- | ---: | ---: | ---: |
+| YOLO11n | 0 → 5 / 37 | 5 → 19 / 45 | 6 → 12 / 21 |
+| YOLO26s | 4 → 8 / 37 | 17 → 30 / 45 | 8 → 14 / 21 |
+| RT-DETRv4-S | 17 → 19 / 37 | 27 → 37 / 45 | 13 → 14 / 21 |
+
+どちらも2回ずつ推論した場合はどうでしょうか。YOLO26sで左右の分割を中央が重なるように変えると、一致数はカメラ17で7件から8件に増え、カメラ24では31件から30件に減りました。カメラ24でのRT-DETRv4-Sは両方とも37件で、片方でしか見つからなかった枠がそれぞれ3件ありました。
+
+2台は同じ場所で演じてもらった場面を撮影しています。同じ人が繰り返し写る場合があります。作業現場の列には各シーンから1枚ずつ使い、元の写真は公開しません。個人ごとのヘルメットの正解はなく、着用状況や実際の現場での精度は判断できません。
+
+**ヘルメットの検出は、推論前に印を付けたシーンに集中しました。** スコアの下限を0.35とし、中央を重ねて2分割した場合、小さな枠21個のうち着用の検出だけがあったのはYOLO11n PPEで3個、YOLO26s PPEで1個でした。印を付けた3シーンを除くと、残る15個の枠では画面全体でも中央を重ねた2分割でも、両モデルとも着用・未着用のどちらも検出されませんでした。検出がない場合、着用の有無は判断できません。
+
+[84通りを比較する](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [2台のカメラで比較 · 実験方法と結果](docs/two-views.ja.md) · [作業現場の9シーン · 実験方法と結果](docs/site-trial.ja.md) · [出典と変更点](media/SOURCES.ja.md#field-pair-credits)
+<!-- /field-pair -->
+
 <!-- parking-aerial -->
 ## 駐車場の写真を2分割すると、より多くの人を検出できるか
 

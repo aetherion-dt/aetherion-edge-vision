@@ -86,3 +86,11 @@ The main analysis keeps **all nine images and 21 small boxes**. As a sensitivity
 The flags reflect a single visual review. We have left the original labels intact. Other rows may also be ambiguous. The 84 subsets overlap, and the number of reference boxes can vary. The range describes sensitivity to the choice of images. There is no independent evaluation or person-level helmet verification here.
 
 [site-sensitivity-plan.json](site-sensitivity-plan.json) · SHA-256　`5d408765b91f122520bc486383ae53edb29a5470690cfbfa6737f9d2c67a2a32`
+
+<!-- field-pair -->
+## Two cameras and nine worksite scenes
+
+Since the metadata audit, we evaluated the nine preselected worksite images and the two preselected campus views separately. The selection register remains unchanged. The development sample does not enter the independent field split or the quiet-time denominator.
+
+[Does splitting the image help in both camera views?](../docs/two-views.md) · [Person detection and helmet signals in nine worksite scenes](../docs/site-trial.md) · [Source credits and changes](../media/SOURCES.md#field-pair-credits)
+<!-- /field-pair -->

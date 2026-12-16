@@ -63,3 +63,11 @@ python3 research/media_audit.py --remote --cauca
 <!-- construction-labels -->
 [人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
+
+<!-- field-pair -->
+## 2台のカメラと作業現場の9シーン
+
+資料の一覧と注釈を調べた後、先に選んだ作業現場の画像9枚と構内のカメラ2台を個別に評価しました。選定済みの一覧は変更していません。探索用の資料は独立した現場評価や事象がない時間の集計に含めていません。
+
+[画像の分割は2台のカメラで同じように効くか](../docs/two-views.ja.md) · [作業現場の9シーンで見る人物検出とヘルメットの検出](../docs/site-trial.ja.md) · [出典と変更点](../media/SOURCES.ja.md#field-pair-credits)
+<!-- /field-pair -->

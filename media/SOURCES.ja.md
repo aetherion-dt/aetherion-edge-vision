@@ -232,3 +232,25 @@ Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed · [GMDCS
 ファイル名が alert-pose で始まる6枚のPNGと[各時点の判定](../outputs/alert-playback.json)は、上記の v2.0 の映像と v2.1 の注釈に基づきます。無音の配布映像（960×540）から毎秒5回、顔を除く関節を抽出し、線で結びました。一部の関節を隠す条件や観測間隔を変える条件でも、両方式に同じ入力を与えました。追加の映像や姿勢推定モデルの重みは同梱していません。
 
 [デスクトップとスマートフォンの画面](../docs/images/fall-review)には、後方に倒れる配布映像の3.80秒の場面に顔を除く骨格と判定の時間軸を重ねました。分析画面は集計結果を示します。[画面のキャプチャ](../research/capture-fall-review.cjs)でも上記の GMDCSA-24 の著作者表示と CC BY 4.0 の条件を維持します。[手法と限界](../docs/fall-review.ja.md)。
+
+<!-- field-pair -->
+<a id="field-pair-credits"></a>
+
+## 2台のカメラと作業現場の9シーン
+
+Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Charvillat, Alain Crouzil, André Péninon, Julien Pinquier, Florence Sèdes, Christine Sénac (2018). [Toulouse Campus Surveillance Dataset, 2.0.0](https://zenodo.org/records/3697806) · [10.5281/zenodo.3697806](https://doi.org/10.5281/zenodo.3697806) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+配布元は顔とナンバープレートにぼかし処理を施したと記載しています。[撮影と同意に関する著者の説明](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)も参照できます。CC BY 4.0 で公開する抜粋にはシナリオ2の F2C17 と F2C24 から1秒ごとに各15枚を使いました。音声を除き、960 × 540 に縮小し、それぞれ3列5行にまとめて JPEG に再圧縮しました。画面キャプチャにはこの画像と独自の図が含まれます。元の映像、個別の座標、利用者の端末内のファイル名、モデルの重みは配布しません。
+
+[F2C17](campus-17.jpg) · [F2C24](campus-24.jpg) · [2台のカメラで比較](../docs/two-views.ja.md)
+
+Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Detection on Construction Sites, v2](https://zenodo.org/records/14884208) · [10.5281/zenodo.14884208](https://doi.org/10.5281/zenodo.14884208) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+シーン一覧、集計、結果表、グラフ、該当する画面キャプチャはシーン表と人物注釈を加工したもので、CC BY-SA 4.0 で共有します。元の画像、シーン表のファイル、個別の座標、モデルの重みは公開用のファイルに含みません。シーン表は個人別の正解として使いません。
+
+[作業現場の9シーン](../docs/site-trial.ja.md) · [資料の検証](../research/site-labels.ja.md)
+
+プロジェクトのコードは [Apache-2.0](../LICENSE) です。リンク先の YOLO モデルには AGPL-3.0 と記載されています。RT-DETRv4 のコードは Apache-2.0 です。チェックポイントと変換後のファイルの条件は別途ご確認ください。リポジトリとデモ用の圧縮ファイルには重みを含めていません。
+
+[YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/blob/ca72a12b15efcbcac31b5f4664f7bd9771914459/README.md) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/blob/c96a0853f101d74fee5f253b62922b0f38cf86d0/README.md)
+<!-- /field-pair -->
