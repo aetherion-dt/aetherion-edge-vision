@@ -72,3 +72,17 @@ python3 research/site_labels.py --remote
 Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Detection on Construction Sites, v2](https://zenodo.org/records/14884208) · [10.5281/zenodo.14884208](https://doi.org/10.5281/zenodo.14884208) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 We linked the workbook to filenames, interpreted the class list, filtered labels and computed these counts. Adapted tables and the image selection are shared under the same license. The audit code is [Apache-2.0](../LICENSE).
+
+## Do all small boxes show distant people?
+
+After publishing the [sampling plan](https://github.com/aetherion-dt/aetherion-edge-vision/commit/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f), we inspected the nine selected stills and their labels locally. We recorded three concerns before running any of the five detectors on these images.
+
+- `Video26`　One box lines up with a striped road marker. It is hard to tell whether a person is visible there.
+- `Video29`　Two small boxes overlap behind a person in the foreground. It is unclear whether they mark two distinct people.
+- `Video36`　One box covers the head and part of the upper body of a person close to the camera.
+
+The main analysis keeps **all nine images and 21 small boxes**. As a sensitivity check, we will leave out the three whole images above and count matches and helmet signals again on **six images with 15 small boxes**. The focus is the change from the full frame to overlapping crops at 0.35. We also report the range of changes in person matches across all 84 ways to choose six images, together with how often the count increased, stayed the same or decreased.
+
+The flags reflect a single visual review. We have left the original labels intact. Other rows may also be ambiguous. The 84 subsets overlap, and the number of reference boxes can vary. The range describes sensitivity to the choice of images. There is no independent evaluation or person-level helmet verification here.
+
+[site-sensitivity-plan.json](site-sensitivity-plan.json) · SHA-256　`5d408765b91f122520bc486383ae53edb29a5470690cfbfa6737f9d2c67a2a32`

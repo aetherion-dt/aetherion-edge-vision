@@ -516,6 +516,7 @@ research/site-labels.ja.md
 research/site-labels.ko.md
 research/site-labels.md
 research/site-scale-plan.json
+research/site-sensitivity-plan.json
 research/site-trial-plan.json
 research/site-trial-selection.json
 research/site_labels.py

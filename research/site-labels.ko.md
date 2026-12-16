@@ -72,3 +72,17 @@ python3 research/site_labels.py --remote
 Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Detection on Construction Sites, v2](https://zenodo.org/records/14884208) · [10.5281/zenodo.14884208](https://doi.org/10.5281/zenodo.14884208) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 파일명과 장면표를 연결하고 분류 번호를 해석한 뒤 상자를 걸러 집계했습니다. 가공한 표와 사진 선정 목록은 원본과 동일한 라이선스로 배포합니다. 집계 코드는 [Apache-2.0](../LICENSE)입니다.
+
+## 작은 상자가 모두 멀리 있는 사람을 뜻할까요?
+
+[선정 기준을 공개](https://github.com/aetherion-dt/aetherion-edge-vision/commit/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f)한 뒤, 고정한 사진 9장에 원본 주석을 겹쳐 로컬에서 살펴봤습니다. 다섯 모델을 사진에 적용하기 전에 해석에 주의가 필요한 세 장면을 기록했습니다.
+
+- `Video26`　상자 하나가 빗금 무늬의 공사 표지판과 겹칩니다. 그 안에 사람이 보이는지 확인하기 어렵습니다.
+- `Video29`　앞사람 뒤쪽에 작은 상자 두 개가 겹칩니다. 서로 다른 사람을 한 명씩 표시한 것인지 분명하지 않습니다.
+- `Video36`　상자 하나는 카메라 가까이에 있는 사람의 머리와 상체 일부를 감쌉니다.
+
+주 분석에는 **9장과 작은 상자 21개를 모두 유지**합니다. 위 세 장면을 통째로 빼고 **6장에 남은 작은 상자 15개**를 기준으로 사람 검출 일치 건수와 안전모 신호를 다시 셉니다. 핵심 비교는 점수 하한 0.35에서 전체 화면과 중앙이 겹치는 두 영역을 입력했을 때의 차이입니다. 9장에서 6장을 고르는 84가지 조합에서도 사람 검출 일치 건수의 변화 범위와 증가·동일·감소한 조합 수를 제시합니다.
+
+한 차례의 육안 검토로 표시한 장면입니다. 원본 주석은 그대로 뒀고, 다른 장면에도 모호한 부분이 남아 있을 수 있습니다. 84개 조합은 서로 겹치고 주석 수도 달라집니다. 이 범위는 사진 선택에 따른 민감도를 보여줍니다. 독립 평가와 개인별 안전모 착용 검증은 별도로 필요합니다.
+
+[site-sensitivity-plan.json](site-sensitivity-plan.json) · SHA-256　`5d408765b91f122520bc486383ae53edb29a5470690cfbfa6737f9d2c67a2a32`

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "source": "https://zenodo.org/records/14884208",
+  "version": "v2",
+  "license": "CC BY-SA 4.0",
+  "primary": "44de55ffe5743698a5ca0de88e8ba4a010e7ca7f",
+  "planSHA256": "71a4af689319c036d5cf12c377da0b3e01f7e6b0cf76d543dcb78657013ea49e",
+  "selectionSHA256": "78c49c99709a7fdf966a0ec8df60f3b65d10b6e0f7f3274215690b844d9e95d0",
+  "inputsSHA256": "c303198351e31bb4a51689988ec41f47aa2d500e50acece4595f777fac5e861d",
+  "timing": "The nine fixed stills and annotation overlays were inspected locally after the primary plan was published and before running any detector on these stills. This is an exploratory analysis specified at that point.",
+  "reading": "A single visual pass found some small boxes for which interpreting each as a different distant person is particularly uncertain. The annotations have no replacement labels here. No image or individual identifiers are published in this record.",
+  "flagged": [
+    {
+      "scene": "Video26",
+      "note": "One box coincides with a striped road marker. A person within it cannot be confirmed."
+    },
+    {
+      "scene": "Video29",
+      "note": "Two small boxes overlap in the region behind a foreground subject. Their extents as two separate people are uncertain."
+    },
+    {
+      "scene": "Video36",
+      "note": "A small box is over the head and upper part of a foreground person. Its height can be misleading as a distance proxy."
+    }
+  ],
+  "keep": [
+    "Video25",
+    "Video27",
+    "Video35",
+    "Video38",
+    "Video47",
+    "Video86"
+  ],
+  "totals": {
+    "primary": {
+      "scenes": 9,
+      "small": 21,
+      "all": 30
+    },
+    "sensitivity": {
+      "scenes": 6,
+      "small": 15,
+      "all": 22
+    }
+  },
+  "comparison": "Retain the original analysis with all nine rows. Separately remove all three flagged rows together, dropping whole stills after the original per-image matching and assignment. Show baseline and comparison counts on the same six rows for the three person detectors. Show all four signal states for both helmet models. The planned focus remains full to overlapping crops at 0.35 on small boxes. Alternative layouts, thresholds and the all-box group are descriptive.",
+  "subsets": "Also enumerate all 84 choices of six out of the nine scene rows. For each person detector, count the subsets giving a positive, tied or negative change in matched boxes and report the minimum and maximum change. Use sums of matched boxes on the same six rows for both layouts within each subset. The number of labels differs across subsets. No confidence interval, significance, sampling weights or assumption of independent scenes.",
+  "limits": "Selection using small box height cannot establish distance. This single review is not a new ground truth. Other boxes may also be uncertain. No per-person helmet status, true positives for noncompliance, or safety conclusions can be inferred."
+}
