@@ -326,6 +326,7 @@ research/alert_study.py
 research/align_visual.py
 research/aspect-plan.json
 research/aspect_audit.py
+research/association-plan.json
 research/audit_captions.py
 research/bench-runtime.cjs
 research/browser-input-plan.json
@@ -498,6 +499,7 @@ research/review.md
 research/run_session_controls.py
 research/runtime-results.json
 research/safety_train.py
+research/scale-strata-plan.json
 research/scale_trial.py
 research/scene-audit.ja.md
 research/scene-audit.ko.md

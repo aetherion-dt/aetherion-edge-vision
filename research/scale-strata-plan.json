@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "title": "Which annotated box heights contribute to a change in person matches?",
+  "basis": "Supplement to the original two-view plan, preserving its camera, integer times, eligibility, order and all primary counts. Composed after viewing the thirty source frames with the supplied annotations and before running any person detector on those frames. The settings, camera geometry, counts in each band, C17 vehicle obstruction and C24 annotation gaps are known. Exploratory, not a new site evaluation.",
+  "source": {
+    "doi": "10.5281/zenodo.3697806",
+    "version": "2.0.0",
+    "license": "CC BY 4.0",
+    "record": "https://zenodo.org/records/3697806"
+  },
+  "review": "The two 1920 by 1080 views share 15 nominal presentation times from 180 to 194 seconds, each selected with zero timestamp error relative to its own first frame. A manual overlay review at twice the 960 by 540 coordinates found no global offset that justified changing the transform. In F2C17 some boxes marked fully_visible=1 cover small visible fragments behind parked vehicles. In F2C24 some visible people have no eligible box. These labels are partial. Preserve every eligible row and all unmatched detections in their original categories. Never interpret fully_visible=1 as proof of an unobstructed person.",
+  "height": "Use the original annotation height in 960 by 540 units before doubling or clipping. Split the existing small subset into (0,20], (20,40] and (40,60]. These bands describe annotated height, not physical distance or occlusion. Use no identity and no camera pairing.",
+  "inclusiveBounds": [
+    20,
+    40,
+    60
+  ],
+  "countsByCamera": {
+    "17": [
+      26,
+      10,
+      1
+    ],
+    "24": [
+      20,
+      18,
+      7
+    ]
+  },
+  "models": [
+    "vehicle",
+    "scale",
+    "rtv4"
+  ],
+  "layouts": [
+    "full",
+    "halves",
+    "squares",
+    "grid"
+  ],
+  "score": 0.35,
+  "iou": 0.5,
+  "replay": "Run the exact detectors once more on the same 30 checked frames, 1,260 model calls in total. Assign each layout against all eligible labels at 0.35 by descending confidence as previously specified. Within each camera and model publish only the aggregate four-layout membership histogram in each of the three bands. Retain the original bigger box in assignment but outside all three histograms. Require bit-for-bit agreement after summing over bands with all 16 cells of the small subset in the primary results and verify each band separately with a second implementation.",
+  "limits": "Read changes in full vs overlapping crops and the equal-call halves vs overlap comparison by band. No extrapolation from a single observation or one location. No causal label about occlusion. No new person imagery, identifiers, person-level rows, coordinates, time traces or weights in this supplement."
+}

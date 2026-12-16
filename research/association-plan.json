@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "title": "How much of a one-second link is already decided by the first tracker update?",
+  "stage": "Exploratory method comparison. Written after synthetic startup checks, and before any tracking experiment on the fixed ToCaDa window. The prior one-second plan remains separate. The camera and sample selection, 32 and 29 reference pairs, the earlier worksite study and the existing tracker logic were known.",
+  "source": {
+    "doi": "10.5281/zenodo.3697806",
+    "record": "https://zenodo.org/records/3697806",
+    "license": "CC BY 4.0",
+    "version": "2.0.0",
+    "scenario": 2,
+    "cameras": [
+      17,
+      24
+    ]
+  },
+  "previous": {
+    "path": "research/one-second-plan.json",
+    "sha256": "3b61803c0a0678132c3d6daeb9d0bb34231805bb5ab6e89003a629f87e7f9e8a"
+  },
+  "candidateInput": "Use the same 71 sample times per camera, manual endpoint assignment at 0.35, six ordered ticks per second, person predictions at 0.15 or above, model hashes and layouts as the previous protocol. Require the earlier summaries to reproduce exactly. Run YOLO11n, YOLO26s and RT-DETRv4-S on full, halves and overlapping crops. The tracker receives only class 0 boxes, scores and the observation clock. The evaluator alone can read ground-truth assignments.",
+  "implementations": {
+    "package": "trackers",
+    "version": "2.7.1",
+    "license": "Apache-2.0",
+    "wheelSHA256": "321f19a2040d094da752b0a98ff3b16c75ce5eaf38ec41d05d25962d7b5b34c7",
+    "url": "https://github.com/roboflow/trackers/releases/tag/2.7.1",
+    "names": [
+      "SORTTracker",
+      "ByteTrackTracker",
+      "OCSORTTracker",
+      "BoTSORTTracker",
+      "CBIoUTracker"
+    ],
+    "local": "track.js createTracker(true, true, true) as in prior recovery. No poses or appearance features."
+  },
+  "options": {
+    "frame_rate": 5,
+    "lost_track_buffer": 30,
+    "minimum_consecutive_frames": 1,
+    "track_activation_threshold": 0.25,
+    "high_conf_det_threshold": 0.25,
+    "enable_cmc": false
+  },
+  "profile": "Apply an option only to constructors offering that argument. Leave the other package settings unchanged. In particular no appearance model and no camera motion input. The settings align nominal start thresholds where possible. The implementations still differ in retirement, thresholds, initialization and how they handle missing samples. These are named implementations in a small-window setup, not leaderboard results or published benchmark reproductions.",
+  "starts": [
+    "direct",
+    "repeat"
+  ],
+  "clock": "Direct uses the first candidate list once. Repeat supplies an extra, identical first list to every tracker before scoring the first frame. This is artificial initialization without new information, not additional elapsed source time. Each tracker begins fresh. At 5 Hz, remove 0, 1, 2, 3 or 4 of the last four intermediate lists. Advance package clocks with empty updates for missing ticks, using the fixed frame rate. The current tracker receives the elapsed time of the next observation. Record different retention limits. The 1.0 s gap is a timeout check for the current rule only.",
+  "fields": [
+    "reference",
+    "paired",
+    "start",
+    "end",
+    "ready",
+    "retained",
+    "elsewhere",
+    "unverified",
+    "ended"
+  ],
+  "scoring": "Evaluate only the original eligible endpoint pairs. Among pairs detected at both endpoints at 0.35, count a start or an end only when the implementation emits a nonnegative track number for the expected detection. Ready requires both numbers, whether they agree or not. Classify every emitted start once. Retained reaches its expected end. Elsewhere reaches another verified endpoint. Unverified reaches an unmatched detection. Ended has no emitted destination. A missing start number counts separately. Negative numbers never link. Report counts with their denominators and use no rate at zero.",
+  "primary": "YOLO26s, overlapping crops, three missing intermediate observations (0.8 seconds). Report both cameras separately for all six methods and both starts. Compare the change in emitted starts and retained and elsewhere counts from direct to repeat. Primary question is whether the difference from the local recovery rule changes when every tracker has seen the identical first sample an extra time. Inspect no-drop and 1.0 second controls. Report remaining combinations as descriptive.",
+  "validation": "Use synthetic static boxes, missing detections, changed order, unavailable starts and unverified links before any measurements. Reject nonfinite numbers, collisions and unknown output indices. Recompute using a separate evaluator. Compare cold local recovery to every saved prior window. No cross-window links, cross-camera identity, positional traces, raw labels, model files, faces, per-track outputs or extra stills in the publication. Counts are specific to one staged location. No natural occlusion, HOTA, IDF1, accuracy, safety or superiority claim."
+}
