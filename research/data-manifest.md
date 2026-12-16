@@ -55,3 +55,11 @@ python3 research/media_audit.py --remote --cauca
 ~~~
 
 The first two commands run offline. The last uses curl to compare public metadata and CSVs only. To verify originals you already hold, name each file `<origin-key>.src` and pass its directory with `--originals`. Keep personal recordings and camera identifiers out of the public inventory.
+
+<!-- scene-audit -->
+[Which scenes merit a closer look?](scene-audit.md) · [Filter the scene records](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
+<!-- /construction-labels -->

@@ -1,4 +1,4 @@
-"""Synthetic, in-memory tests for the half-hour protocol. No device access."""
+"""Synthetic and published half-hour runs. No device access."""
 from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
@@ -128,3 +128,29 @@ class LongerTrials(TestCase):
         header["sourceSHA256"][study.DESIGN] = "0"*64
         with self.assertRaisesRegex(ValueError, "plan"):
             study.analyze(header)
+
+
+class PublishedMinutes(TestCase):
+    def test_rebuild_every_minute_without_a_browser(self):
+        report = study.derive(study.TRACES)
+        self.assertEqual(study.REPORT.read_bytes(), report)
+        result = study.read(study.REPORT)
+        runs = result["runs"]
+        self.assertEqual([r["workers"] for r in runs], [1, 2, 2, 1])
+        self.assertEqual(sum(len(r["minutes"]) for r in runs), 120)
+        self.assertEqual(sum(m["required"] for r in runs for m in r["minutes"]), 1920)
+        for r in runs:
+            self.assertFalse(any(m.get("unpaired") for m in r["minutes"]))
+            self.assertEqual(r["failed"], [m["minute"] for m in r["minutes"] if m["passed"] < 16])
+            self.assertEqual(r["sustained"], not r["failed"])
+
+    def test_published_digest_is_pinned_in_the_web_page(self):
+        script = (study.ROOT / "worker-minutes.js").read_text(encoding="utf-8")
+        self.assertEqual(script.count(study.metrics.sha(study.REPORT)), 1)
+        self.assertIn("outputs/worker-endurance.json", script)
+
+    def test_published_counters_cannot_change_silently(self):
+        raw = study.read(study.TRACES)["runs"][0]
+        raw["minutes"][14]["cuts"][3] += 1
+        with self.assertRaisesRegex(ValueError, "Per-minute"):
+            study.accounting(raw)

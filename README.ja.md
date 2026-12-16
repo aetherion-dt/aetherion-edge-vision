@@ -113,6 +113,16 @@
 
 [集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](research/field-intake.ja.md)
 
+<!-- scene-audit -->
+作業現場のシーン表には、画像数が記載され、2人以上とされた行が **68件** ありました。大学構内の資料では、配布元が記載した例外を除いたカメラ別ファイル **35本のうち19本** で、人の項目2件以上と車の項目の時間帯が重なりました。原映像を確認する順番を決めるための集計です。独立評価に新たに登録した映像は **0本** です。
+
+[画面で絞り込む](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) · [集計方法と出典](research/scene-audit.ja.md)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+画像と注釈を12,135組照合し、すべての枠が画像内に収まるものを抽出しました。そのうち、人物を囲む枠の高さが画像の9分の1以下のものが2つ以上あったのは、9シーンの178枚です。うち100枚は同じシーンです。 [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) · [人物を囲む小さな枠が2つ以上ある画像は何枚か](research/site-labels.ja.md)
+<!-- /construction-labels -->
+
 </details>
 
 <!-- parking-aerial -->
@@ -197,6 +207,18 @@ Mac 1台で4通りの処理順を比較しました。**処理枠を予約した
 
 [全28組を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja) · [観測機会の数え方](docs/browser-workers.ja.md) · [JSON](outputs/worker-study.json)
 <!-- /worker-pairs -->
+
+<!-- half-hour-workers -->
+## 4チャンネルを30分間、安定して処理できるか
+
+16項目をすべて満たしたのは、ワーカー1つで **60分中0分**、2つで **60分中60分** でした。30分を通して合格したのはそれぞれ **2回中0回**、**2回中2回** です。2回とも合格した場合に限り、継続の基準を満たします。同じMac 1台で公開映像4本を繰り返し再生した結果です。
+
+[![30分間の試験4回を1分ごとに比較した画面](docs/images/browser-workers/bars.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
+
+既定値はワーカー1つのままです。この試験が示すのは、Mac 1台でのブラウザーの処理間隔とスコア表示です。検出精度と他の機器での性能は別途確認する必要があります。
+
+[全120分を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [試験方法と全結果](docs/worker-endurance.ja.md) · [JSON](outputs/worker-endurance.json)
+<!-- /half-hour-workers -->
 
 ## 新しいモデルは小さく写った人物をより多く検出できるか
 

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "scope": "Descriptive source audit after inspecting manifests, categories, workbook fields and annotation ranges. No prior-registration claim. No audio, video or images are requested. Do not inspect participant names or use recording paths. Do not link people across views or publish individual object rows.",
+  "sources": {
+    "workers": {
+      "id": "1218695",
+      "version": "v1",
+      "doi": "10.5281/zenodo.1218695",
+      "license": "cc-by-4.0",
+      "listing": "48ad29fee5c1f17b6200b8774f84f92925d1911c2af4664a85f7f2be9261b67b"
+    },
+    "construction": {
+      "id": "14884208",
+      "version": "v2",
+      "doi": "10.5281/zenodo.14884208",
+      "license": "cc-by-sa-4.0",
+      "listing": "f79e745993dbf3c6aec3447cb4f09befcfadba6b6779a6e6153b4328a0246573",
+      "supplements": [
+        {
+          "name": "video_scene_descriptions.xlsx",
+          "bytes": 25103,
+          "sha256": "e324e0d1616dac5ba869c5fbf6f59300ca1d4e58048d280b361f5820ed568acd"
+        }
+      ]
+    },
+    "campus": {
+      "id": "3697806",
+      "version": "2.0.0",
+      "doi": "10.5281/zenodo.3697806",
+      "license": "cc-by-4.0",
+      "listing": "44ac9d53223096f9bd2604afb379a77014b10f532383033a8aecee39d69256ff",
+      "supplements": [
+        {
+          "name": "Scenario1VideoAnnotations.zip",
+          "bytes": 123402,
+          "sha256": "dfa92b1c0a465ce24eb24c55c873de94ffa9a69a2875dd19300f6ed65010d80c"
+        },
+        {
+          "name": "Scenario2VideoAnnotations.zip",
+          "bytes": 253584,
+          "sha256": "09914f91155aaf2fc66f61291ecd8f0d083535587bd91d4f6219341ca567a726"
+        }
+      ]
+    },
+    "corridor": {
+      "id": "15817431",
+      "version": "1.0",
+      "doi": "10.5281/zenodo.15817431",
+      "license": "cc-by-4.0",
+      "listing": "969b4c85bb5a9d6e417e43c71e9cbdda7598da6b3d682659147607bc421a6648"
+    }
+  },
+  "workers": "Count MP4 entries and unique publisher MD5 values. These are metadata fingerprints, not evidence of separate filming sessions.",
+  "construction": "Read data rows 6 to 141 from sheet one of the scene workbook. Count distinct rows, require the reported image count Q to be a positive integer for the numeric subset, then require F of at least two. Cross-tabulate the source helmet field N and image interference field P. A dash is excluded from the numeric subset. A scene flag says nothing about an individual's compliance.",
+  "campus": "Read only category and visible_times from the visual-object rows for each camera file. Trim strings and case-fold. Only person and human are people, only car is a car. Union time intervals within a row. Count a camera once if two or more such rows overlap for positive duration in that view. Also count views where a car row overlaps those two or more people rows. Never join across camera files, infer a blank class, extrapolate beyond the provided intervals or count endpoint contact.",
+  "cameraNotes": {
+    "basis": "Camera exceptions in the version 2.0.0 publisher description. Exclude whole views with listed padding or lower capture resolution in the sensitivity check, without guessing at pixels or timestamps. F2C1 is absent.",
+    "1": {
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "lower": [
+        3,
+        4,
+        15,
+        20
+      ],
+      "padding": [
+        3,
+        5,
+        8,
+        13,
+        15,
+        19
+      ]
+    },
+    "2": {
+      "expected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "lower": [
+        3,
+        4,
+        15,
+        20
+      ],
+      "padding": [
+        6,
+        16
+      ]
+    }
+  },
+  "corridor": "The release has a CC BY 4.0 metadata label and a research-purpose note in its description. Record the listing only. No further use is assumed.",
+  "restrictions": "Freeze counts and aggregate hashes only. No new accepted field footage or reviewed event-free time. A camera file need not depict a parking area. A category row need not be a unique person. The camera groups at this campus represent two scripted scenes at a single location."
+}

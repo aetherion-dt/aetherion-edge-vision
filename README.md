@@ -113,6 +113,16 @@ The [production dataset](https://data.mendeley.com/datasets/xjmtb22pff/1) lists 
 
 [Switch how files are counted](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Registration, splits and independent review](research/field-intake.md)
 
+<!-- scene-audit -->
+The construction workbook lists at least two people in **68 rows with an image count**. In the campus annotations, **19 of 35 camera files** left after the source checks contain two person entries and a car entry at the same time. These figures describe which records to inspect. They add **zero** approved recordings to the independent evaluation.
+
+[Filter the scene records](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) · [Method and credits](research/scene-audit.md)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+Of 12,135 images, 178 from nine scenes had at least two boxes around people measuring at most one ninth of the image height, with every box fully inside the frame. A single scene accounted for 100 of those images. [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) · [How many images contain at least two small boxes around people?](research/site-labels.md)
+<!-- /construction-labels -->
+
 </details>
 
 <!-- parking-aerial -->
@@ -197,6 +207,18 @@ On four feeds, a motion score appeared on **0/348 (0.0%)** eligible updates with
 
 [Explore all 28 pairs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) · [Run on your device](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en) · [How we counted observations](docs/browser-workers.md) · [JSON](outputs/worker-study.json)
 <!-- /worker-pairs -->
+
+<!-- half-hour-workers -->
+## Can four channels keep up for half an hour?
+
+With one worker, **0 of 60 minutes** passed all 16 checks. With two, **60 of 60** passed. Entire runs meeting the target were **0/2** and **2/2**, respectively. Both runs must pass to meet the sustained criterion. These are repeated measurements on the same Mac with the same four public clips.
+
+[![Minute-by-minute results for four half-hour runs](docs/images/browser-workers/bars.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
+
+The default stays at one worker. This is a browser scheduling test on one machine. It does not establish better detection accuracy or performance on other devices.
+
+[Explore all 120 minutes](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [Protocol and full results](docs/worker-endurance.md) · [JSON](outputs/worker-endurance.json)
+<!-- /half-hour-workers -->
 
 ## Can a newer detector find more people when they occupy very few pixels?
 

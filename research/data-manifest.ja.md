@@ -55,3 +55,11 @@ python3 research/media_audit.py --remote --cauca
 ~~~
 
 最初の2つのコマンドはオフラインで実行できます。最後のコマンドはcurlで公開メタデータとCSVのみを取得して照合します。手元にある原本は `<origin-key>.src` という名前で保存し、`--originals` にフォルダーを指定すると検証できます。個人の映像やカメラの識別子を公開用の一覧に含めないでください。
+
+<!-- scene-audit -->
+[どの場面から確認するか](scene-audit.ja.md) · [画面で絞り込む](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
+<!-- /construction-labels -->

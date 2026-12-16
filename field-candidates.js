@@ -79,6 +79,7 @@ window.mountFieldCandidates = (before) => {
   body.className = "fi-content";
   root.append(heading, body);
   before.before(root);
+  window.mountSceneCoverage?.(before);
   let data,
     failed = false,
     active = "unique",

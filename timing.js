@@ -84,6 +84,7 @@
         "#reserve",
         "#sampling",
         "#workers",
+        "#worker-minutes",
         "#method",
         "#swap",
         ...Array.from({ length: 8 }, (_, i) => "#swap-" + (i + 1)),
@@ -92,6 +93,7 @@
     )
       url.hash = location.hash;
     if (url.hash === "#workers") WorkerResults.params(url);
+    if (url.hash === "#worker-minutes") WorkerMinutes.params(url);
     if (url.hash === "#reserve" || url.hash === "#sampling") SlotResults.params(url);
     history.replaceState(history.state, "", url);
     const copy = $("copyRun");
@@ -1090,6 +1092,7 @@
         <div class="quickLinks">
           <a href="#window">${t("jumpWindow")} ↓</a>
           ${WorkerResults.jump()}
+          ${WorkerMinutes.jump()}
           ${SlotResults.jump()}
           <a href="#long">${t("jumpLong")} ↓</a>
           <a href="#swap">${t("jumpSwap")} ↓</a>
@@ -1147,12 +1150,14 @@
       ${viewSection()}
       ${SlotResults.section()}
       ${WorkerResults.section()}
+      ${WorkerMinutes.section()}
       <section id="method" class="timingPanel">${methods()}</section>
       <p class="timingFooter">${t("accuracy")}</p>`;
     compareClock();
     showViewport();
     SlotResults.mount();
     WorkerResults.mount();
+    WorkerMinutes.mount();
     $("copyRun").onclick = share;
     sync();
     comparison();
@@ -1242,6 +1247,7 @@
             "reserve",
             "sampling",
             "workers",
+            "worker-minutes",
           ].includes(initialAnchor)
         ? $(initialAnchor)
         : null;
@@ -1257,7 +1263,10 @@
     error = false;
     render();
     try {
-      const response = await fetch("outputs/cadence.json");
+      const [response] = await Promise.all([
+        fetch("outputs/cadence.json"),
+        WorkerMinutes.load(),
+      ]);
       if (!response.ok) throw Error();
       const data = await response.json();
       if (

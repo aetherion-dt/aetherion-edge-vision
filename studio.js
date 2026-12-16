@@ -208,10 +208,23 @@
       ]
         .map((t, i) => opt(i, t))
         .join("") +
-      '</select></div><p>기존 영상 16편에서 초당 한 프레임씩 SigLIP으로 미리 검색했습니다. 결과를 선택하면 해당 영상에서 점수가 가장 높은 시점으로 이동합니다.</p><div class="two"><video id="resultVideo" controls playsinline muted style="display:block;background:#040a10;width:100%;aspect-ratio:16/9;border-radius:10px"></video><div><div id="peaks" style="display:grid;gap:6px"></div><p id="origin"></p></div></div>';
+      '</select></div><p>기존 영상 16편에서 초당 한 프레임씩 SigLIP으로 미리 검색했습니다. 결과를 선택하면 해당 영상에서 점수가 가장 높은 시점으로 이동합니다.</p><div class="two"><div><button type="button" id="momentCover"><img alt=""><span><span aria-hidden="true">▷</span> 영상 열기 <b></b></span></button><video id="resultVideo" controls playsinline muted hidden></video></div><div><div id="peaks" style="display:grid;gap:6px"></div><p id="origin"></p></div></div>';
     main.children[1].before(panel);
     function rank() {
       const list = searches[+$("prompt").value].peaks;
+      const cover = $("momentCover");
+      const vid = $("resultVideo");
+      if (vid.hasAttribute("src")) {
+        vid.pause();
+        vid.onloadedmetadata = null;
+        vid.removeAttribute("src");
+        vid.load();
+      }
+      vid.hidden = true;
+      cover.hidden = false;
+      cover.querySelector("img").src = "media/" + list[0].clip + ".jpg";
+      cover.querySelector("b").textContent = list[0].t.toFixed(2) + " s";
+      $("origin").innerHTML = fullname(list[0].clip);
       $("peaks").replaceChildren(
         ...list.map(({ clip, t }, i) => {
           const button = document.createElement("button");
@@ -227,7 +240,8 @@
           button.onclick = () => {
             for (const el of $("peaks").children)
               el.classList.toggle("primary", el === button);
-            const vid = $("resultVideo");
+            cover.hidden = true;
+            vid.hidden = false;
             vid.onloadedmetadata = () => {
               vid.currentTime = t;
             };
@@ -237,7 +251,10 @@
           return button;
         }),
       );
-      $("peaks").firstChild.click();
+      cover.onclick = () => {
+        $("peaks").firstElementChild.click();
+        vid.focus({ preventScroll: true });
+      };
     }
     $("prompt").onchange = rank;
     rank();

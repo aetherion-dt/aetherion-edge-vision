@@ -100,3 +100,11 @@ python3 research/field_intake.py audit pilot-a
 `finalize`는 `final.json`을 한 번 기록합니다. `audit`은 등록 내용과 검토 기록의 변경을 검사합니다. `exactLabelAgreement`는 조정 전 두 검토의 주석 해시와 사건 유무가 모두 같았던 **건수**입니다. `reviewedQuietMS`는 검토를 마친 시간입니다.
 
 이 절차만으로 이용 허락, 검토자의 독립성, 변형 영상의 중복이나 주석의 정확성을 보증할 수 없습니다. 평가를 시작하기 전 모델과 가중치, 코드, 임계값, 채점 규칙을 별도로 고정합니다. `work/`와 검토 자료는 외부에 올리지 마세요. 로컬 데모는 `quickstart.py`로 실행하고 저장소 전체를 파일 서버로 열지 마세요.
+
+<!-- scene-audit -->
+[어떤 장면을 먼저 살펴볼까요?](scene-audit.ko.md) · [화면에서 직접 확인](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
+<!-- /construction-labels -->

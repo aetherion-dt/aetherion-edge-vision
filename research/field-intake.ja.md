@@ -100,3 +100,11 @@ python3 research/field_intake.py audit pilot-a
 `finalize`は`final.json`を一度だけ作成します。`audit`は登録内容と判定記録の変更を検査します。`exactLabelAgreement`は調整前に2人の注釈ハッシュ値と事象の有無がともに一致した**件数**です。`reviewedQuietMS`は確認を終えた時間を示します。
 
 この検査だけでは同意の有無、判定者の独立性、よく似た映像の重複や注釈の正確さを保証できません。評価前にモデル、重み、コード、しきい値、採点規則を別途固定してください。`work/`と判定資料は非公開で保管します。ローカルのデモには`quickstart.py`を使い、リポジトリ全体をファイルサーバーで公開しないでください。
+
+<!-- scene-audit -->
+[どの場面から確認するか](scene-audit.ja.md) · [画面で絞り込む](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
+<!-- /construction-labels -->

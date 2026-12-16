@@ -113,6 +113,16 @@
 
 [집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](research/field-intake.ko.md)
 
+<!-- scene-audit -->
+산업현장 장면표에서 이미지 수를 기재하고 사람이 두 명 이상인 행은 **68개**였습니다. 캠퍼스 자료에서는 배포처의 예외 목록을 적용하고 남은 카메라 파일 **35개 중 19개**에서 사람 항목 두 개 이상과 자동차 항목의 시간이 겹쳤습니다. 원본 검토 순서를 정하는 데 쓰는 수치입니다. 독립 평가에 새로 등록한 영상은 **0편**입니다.
+
+[화면에서 직접 확인](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) · [집계 방법과 출처](research/scene-audit.ko.md)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+사진과 주석 12,135쌍을 대조했습니다. 모든 상자가 화면 안에 있고, 높이가 사진의 1/9 이하인 인물 상자가 두 개 이상인 사진은 9개 장면에서 178장이었습니다. 이 중 100장이 한 장면에 몰려 있었습니다. [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) · [작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](research/site-labels.ko.md)
+<!-- /construction-labels -->
+
 </details>
 
 <!-- parking-aerial -->
@@ -197,6 +207,18 @@ Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예�
 
 [28쌍 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko) · [관측 기회를 세는 방법](docs/browser-workers.ko.md) · [JSON](outputs/worker-study.json)
 <!-- /worker-pairs -->
+
+<!-- half-hour-workers -->
+## 네 채널을 30분 동안 계속 처리할 수 있을까요?
+
+16개 조건을 모두 충족한 구간은 워커 1개에서 **60분 중 0분**, 2개에서 **60분 중 60분**이었습니다. 30분 내내 충족한 실행은 각각 **0/2회**, **2/2회**입니다. 두 번 모두 통과해야 지속 기준을 만족합니다. Mac 한 대에서 같은 공개 영상 네 편을 반복 재생했습니다.
+
+[![네 번의 30분 연속 측정을 1분 단위로 비교한 화면](docs/images/browser-workers/bars.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
+
+기본값은 워커 1개로 유지합니다. 이 결과는 Mac 한 대에서 측정한 브라우저의 처리 간격과 점수 표시를 설명합니다. 탐지 정확도와 다른 기기에서의 성능은 별도로 확인해야 합니다.
+
+[120개 구간 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [실험 방법과 전체 결과](docs/worker-endurance.ko.md) · [JSON](outputs/worker-endurance.json)
+<!-- /half-hour-workers -->
 
 ## 새 모델은 작게 찍힌 사람을 더 잘 찾을까요?
 

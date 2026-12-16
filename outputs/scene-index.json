@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "planSHA256": "5f12814de66f47a99d8eafa403ac0acf58694418617be53525097f471ef9b149",
+  "audit": "metadata-only",
+  "newRecordings": 0,
+  "reviewedQuietMS": 0,
+  "workers": {
+    "entries": 16,
+    "distinctMD5": 14,
+    "repeatedGroups": 2
+  },
+  "construction": {
+    "rows": 136,
+    "reported": 110,
+    "images": 12135,
+    "multiple": 68,
+    "helmetYes": 31,
+    "helmetNo": 37,
+    "interference": 12,
+    "site": {
+      "rows": 62,
+      "reported": 62,
+      "images": 5835,
+      "multiple": 42,
+      "helmetYes": 28,
+      "helmetNo": 14,
+      "interference": 0
+    },
+    "workshop": {
+      "rows": 74,
+      "reported": 48,
+      "images": 6300,
+      "multiple": 26,
+      "helmetYes": 3,
+      "helmetNo": 23,
+      "interference": 12
+    }
+  },
+  "campus": [
+    {
+      "listed": {
+        "views": 25,
+        "rows": 412,
+        "blank": 338,
+        "people": 31,
+        "cars": 26,
+        "pair": 3,
+        "pairAndCar": 3
+      },
+      "filtered": {
+        "views": 17,
+        "rows": 268,
+        "blank": 195,
+        "people": 31,
+        "cars": 26,
+        "pair": 3,
+        "pairAndCar": 3
+      },
+      "lower": 4,
+      "padded": 6,
+      "excluded": 8
+    },
+    {
+      "listed": {
+        "views": 24,
+        "rows": 633,
+        "blank": 2,
+        "people": 256,
+        "cars": 288,
+        "pair": 22,
+        "pairAndCar": 22
+      },
+      "filtered": {
+        "views": 18,
+        "rows": 472,
+        "blank": 1,
+        "people": 181,
+        "cars": 226,
+        "pair": 16,
+        "pairAndCar": 16
+      },
+      "lower": 4,
+      "padded": 2,
+      "excluded": 6
+    }
+  ],
+  "corridor": {
+    "archives": 1,
+    "listingOnly": true
+  }
+}

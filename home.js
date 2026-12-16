@@ -658,6 +658,16 @@
         "ワーカー1つと2つの比較 · 7通りの構成で56回計測 →",
       );
     }
+    const longWorkers = $("longWorkerLink");
+    if (longWorkers) {
+      longWorkers.href =
+        "timing.html?lang=" + lang + "&longRun=2&longMinute=1&longMeasure=shown#worker-minutes";
+      longWorkers.textContent = t(
+        "Four 30-minute runs · Compare one minute at a time →",
+        "4채널을 30분씩 4회 실행 · 1분 단위 비교 →",
+        "4画面を30分ずつ4回計測 · 1分ごとに比較 →",
+      );
+    }
     const parkingStudy = $("parkingStudyLink");
     if (parkingStudy) {
       parkingStudy.href = "parking.html?lang=" + lang;

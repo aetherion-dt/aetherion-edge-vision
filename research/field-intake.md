@@ -100,3 +100,11 @@ python3 research/field_intake.py audit pilot-a
 `finalize` writes `final.json` once. `audit` checks for changes in registration or reviews. `exactLabelAgreement` counts pairs with matching label hashes and event status before adjudication. `reviewedQuietMS` reports reviewed time.
 
 These checks cannot establish consent, independence of reviewers, absence of near duplicates or label quality. Freeze the model, weights, code, thresholds and scoring rules separately before evaluation. Keep `work/` and review material private. Use `quickstart.py` for local demonstrations and avoid serving the entire repository.
+
+<!-- scene-audit -->
+[Which scenes merit a closer look?](scene-audit.md) · [Filter the scene records](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
+<!-- /construction-labels -->

@@ -55,3 +55,11 @@ python3 research/media_audit.py --remote --cauca
 ~~~
 
 앞의 두 명령은 로컬에서 실행합니다. 마지막 명령은 curl로 공개 메타데이터와 CSV만 대조합니다. 이미 가지고 있는 원본은 파일명을 `<origin-key>.src`로 맞춘 뒤 `--originals`로 폴더를 지정해 검사할 수 있습니다. 자체 영상과 카메라 식별자는 공개 목록에 추가하지 않습니다.
+
+<!-- scene-audit -->
+[어떤 장면을 먼저 살펴볼까요?](scene-audit.ko.md) · [화면에서 직접 확인](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
+<!-- /scene-audit -->
+
+<!-- construction-labels -->
+[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
+<!-- /construction-labels -->

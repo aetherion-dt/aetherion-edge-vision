@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "title": "Do short observation gaps break a one-second link between small person boxes?",
+  "status": "Exploratory development protocol. Separate from the two-view layout analysis. Before seeing the selected imagery or running any detector on it, the annotation metadata, camera pair, selection rule, available object rows, 32 and 29 adjacent pairs, source hashes and current tracker behavior were known. This is a fixed, deliberately enriched window from one staged session. No held-out site claim.",
+  "source": {
+    "name": "Toulouse Campus Surveillance Dataset",
+    "version": "2.0.0",
+    "doi": "10.5281/zenodo.3697806",
+    "license": "CC BY 4.0",
+    "record": "https://zenodo.org/records/3697806",
+    "scenario": 2,
+    "cameras": [
+      17,
+      24
+    ]
+  },
+  "inputs": {
+    "selectionSHA256": "8bad4b26e79779e555f43d9e75fc2f1ca7714d6b25f16542d630d0145c38bf10",
+    "annotationsSHA256": "09914f91155aaf2fc66f61291ecd8f0d083535587bd91d4f6219341ca567a726",
+    "modelPlanSHA256": "0075853369897105ba9535433838409071a4abc07e6b6fcecc5fb5c2ce6a8dd8",
+    "detectorSHA256": "5e26f8f74b7d74fa23b538915bfe1aaa36d657a59a8e6678333c7b7c515ae8d1",
+    "assignmentSHA256": "4f77e5409d39d9c6ead1052746700f721ac9507ef76adf61fa838647fb8363a1",
+    "trackerSHA256": "ee5389ed0a7f4457dbd26cb223afcd1798671ed2cb738d2ad709bbdbadf00acd"
+  },
+  "sampling": {
+    "first": 180,
+    "last": 194,
+    "hz": 5,
+    "framesPerCamera": 71,
+    "maxErrorUS": 50000,
+    "startsPerCamera": 14,
+    "smallMaximum": 60,
+    "pairsPerCamera": [
+      32,
+      29
+    ]
+  },
+  "samplingDesign": "Use only the two verified local videos of the two-view study. Use the nearest presentation time relative to each first displayed frame for 180.0 through 194.0 seconds inclusive at 0.2 second spacing, ties earlier. Use original 1920 by 1080 frames, distinct and ordered. Keep the 30 original integer-second inputs byte-identical to the two-view study. Stop for missing inputs, failed time or geometry checks or inconsistent integer-second detections. No additional videos or published pictures.",
+  "annotation": "At each integer endpoint keep the fully visible, positive-area, person or human manual rows as in the two-view study. The experimental unit is one source visualObj with an eligible box at both ends of a one-second window, both heights at most 60 in the original 960 by 540 annotations. Reject duplicates within an object and timestamp. No interpolation. Treat the original object's grouping as a local reference for this second only. It may be wrong. Never join cameras or windows, export object names or attempt re-identification.",
+  "models": [
+    "vehicle",
+    "scale",
+    "rtv4"
+  ],
+  "layouts": [
+    "full",
+    "halves",
+    "squares"
+  ],
+  "candidates": "Reuse the three models, CPU inputs, layouts and crop ownership of research/aerial-plan.json. Keep COCO person candidates at or above 0.15, before tracking. For an endpoint independently mark eligible detections at or above 0.35 by matching against all eligible reference boxes in descending confidence order at IoU >= 0.50. Ties follow detector order and then annotation order. The endpoint matches must reconstruct the two-view small, other and unverified counts at 0.35. The same boxes, scores and order go to every policy. All pose scores are unavailable. Ignore its pose state, trail and risk output.",
+  "omit": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "intervention": "Reset for each camera, layout, model, policy, second and gap. Present both endpoints and the first 4 minus k intermediate observations. Drop the k intermediate observations just before the final endpoint. Use the nominal experiment clock 0.0 through 1.0 seconds, leaving a final gap of 0.2, 0.4, 0.6, 0.8 or 1.0 seconds. This is an artificial loss of observations. No occlusion, camera outage or true low-frame-rate claim.",
+  "policies": [
+    {
+      "id": "single",
+      "flags": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "bands",
+      "flags": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "motion",
+      "flags": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "recovery",
+      "flags": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "mutual",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "reverse": true
+    }
+  ],
+  "association": "Use the released createTracker in track.js unmodified, with no appearance descriptors. Single pass starts at 0.35. Enhanced passes start at 0.25 and can use observed scores in [0.15, 0.25) to maintain a link. Neither pass sees detections below 0.15 in this study. Compare endpoint detections that carry the same ephemeral number. For mutual confirmation, also run recovery in reverse on the same observations with reversed time measured from the final endpoint. Accept a forward edge only if the reverse run connects the identical endpoint detections. Count removed forward edges. Mutual confirmation needs the whole second and is an offline check.",
+  "counts": [
+    "reference",
+    "paired",
+    "retained",
+    "elsewhere",
+    "unresolved",
+    "withheld"
+  ],
+  "scoring": "Count reference pairs. Paired requires both reference endpoints to have matched detections at 0.35 before tracking. Among these pairs classify the forward association from the first detection as retained if it reaches its own second detection, elsewhere if it reaches the verified second detection of a different eligible annotation, unresolved otherwise. Unresolved includes an absent or unverified link. Withheld counts paired starts with a forward edge that the reverse check removed. It is a subset of unresolved. Other policies withhold zero. A missing endpoint is reference minus paired. A total without a denominator is not a rate. Never interpret an unresolved link as a verified switch.",
+  "primary": {
+    "model": "scale",
+    "layout": "squares",
+    "omit": 3,
+    "reference": "motion",
+    "intervention": "recovery",
+    "confirmation": "mutual"
+  },
+  "analysis": "Compare retained, elsewhere, unresolved and missing endpoints in each camera separately, including all failures. Report retained per reference and conditional on paired endpoints, with no percentage on a zero denominator. Single, bands, the other models, layouts, loss settings and reverse confirmation are descriptive. With four omissions all policies must return zero retained or elsewhere. Never tune thresholds on these windows. The loss experiments replay the same observations and are not independent. No HOTA, IDF1, general tracking recall, occlusion performance, safety efficacy, product comparison or ranking.",
+  "privacy": "One-second associations exist only in memory within one camera. Do not persist raw predictions, reference coordinates, numbers, links, names, appearances, pose histories, sound or additional images. Analyze additional intermediate frames via a local pipe. Publish only code, hashes, timing offsets, counts and aggregated diagrams. New test data is not approved by this experiment."
+}
