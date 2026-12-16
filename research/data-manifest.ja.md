@@ -91,3 +91,13 @@ python3 research/media_audit.py --remote --cauca
 
 [実験方法と対照条件](../docs/tracker-start.ja.md) · [追跡実験前に公開した計画 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
 <!-- /tracker-start -->
+
+<!-- prior-history -->
+## 直前の観測を比較した共通13区間
+
+[結果と再現手順](../docs/prior-history.ja.md) · [測定前に公開した実験計画 · 7727a3f](https://github.com/aetherion-dt/aetherion-edge-vision/blob/7727a3ff153003a6a460c999864778125b45c065/research/prefix-plan.json)
+
+ToCaDa 2.0.0のシナリオ2で、F2C17とF2C24の181～193秒に始まる1秒間の区間を使いました。180秒からの区間には直前の1秒分がないため、全条件で除外しました。注釈の組はそれぞれ29組と27組です。開始条件5通りの集計35,100行を追加しました。元の映像、座標、個人の経路、重みを新たに配布していません。
+
+[ToCaDa 2.0.0](https://zenodo.org/records/3697806) · Thierry Malon et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache-2.0](../LICENSE) · [trackers 2.7.1](https://github.com/roboflow/trackers/releases/tag/2.7.1) · [SOURCES](../media/SOURCES.ja.md#field-pair-credits)
+<!-- /prior-history -->

@@ -91,3 +91,13 @@ The two JSON files store the same counts in different orders. There are 2 camera
 
 [Read the methods and controls](../docs/tracker-start.md) · [Plan published before tracker replay · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
 <!-- /tracker-start -->
+
+<!-- prior-history -->
+## Earlier observations on 13 shared intervals
+
+[Results and reproduction](../docs/prior-history.md) · [Study plan published before this run · 7727a3f](https://github.com/aetherion-dt/aetherion-edge-vision/blob/7727a3ff153003a6a460c999864778125b45c065/research/prefix-plan.json)
+
+We used the one-second intervals starting at seconds 181 through 193 in F2C17 and F2C24 of ToCaDa 2.0.0, scenario 2. We excluded the interval at 180 for all starts because it lacks a full preceding second. This leaves 29 and 27 reference pairs respectively. The new tables contain 35,100 rows of aggregate counts for five histories. No additional footage, coordinates, individual paths or weights are distributed.
+
+[ToCaDa 2.0.0](https://zenodo.org/records/3697806) · Thierry Malon et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache-2.0](../LICENSE) · [trackers 2.7.1](https://github.com/roboflow/trackers/releases/tag/2.7.1) · [SOURCES](../media/SOURCES.md#field-pair-credits)
+<!-- /prior-history -->

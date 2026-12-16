@@ -151,6 +151,26 @@
 [84通りを比較する](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [2台のカメラで比較 · 実験方法と結果](docs/two-views.ja.md) · [作業現場の9シーン · 実験方法と結果](docs/site-trial.ja.md) · [出典と変更点](media/SOURCES.ja.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- prior-history -->
+## 直前の1枚で追跡結果はどう変わるか
+
+[F2C24 · 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) · [F2C17 · 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) · [直前の1枚 → 直前の5枚](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3) · [実験方法と全結果](docs/prior-history.ja.md)
+
+**事前測定** · Aでは最初の検出結果のコピーを、Bでは0.2秒前の実際の検出結果を1回追加しました。画面の中央が重なるように分割し、YOLO26sとByteTrackを使いました。途中の検出結果を取り除き、最後の観測間隔を800ミリ秒にしました。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/prior-history/phone.ja.jpg">
+  <img src="docs/images/prior-history/compare.ja.jpg" alt="カメラ24のByteTrackの入力時刻と、全27組のうち11組と12組が正しく対応した2条件">
+</picture>
+
+| カメラ | 全組 | 両端で検出 | 開始時の番号 · A → B | 正しい対応 · A → B | 正しい対応 · 直前の5枚 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 29 | 5 | 5 → 2 | 2 → 1 | [0](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) |
+| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 27 | 17 | 17 → 13 | 11 → 12 | [16](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) |
+
+一方のカメラでは正しい対応が1組増え、もう一方では1組減りました。それぞれ差の出た1区間を除くと、残る12区間の合計差は0です。検出の欠落は実験用に再現しました。[追跡器6種と開始条件5通りを比較する画面](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ja&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)から全35,100行を保存できます。
+<!-- /prior-history -->
+
 <!-- tracker-start -->
 ## 最初の入力を繰り返すと追跡はどう変わるか
 

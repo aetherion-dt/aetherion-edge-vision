@@ -91,3 +91,13 @@ python3 research/media_audit.py --remote --cauca
 
 [실험 방법과 대조 조건](../docs/tracker-start.ko.md) · [추적 실험 전에 공개한 방법 · ef9adfb](https://github.com/aetherion-dt/aetherion-edge-vision/blob/ef9adfb3cc7ca87616d1ca04a3f832999d1576da/research/association-plan.json)
 <!-- /tracker-start -->
+
+<!-- prior-history -->
+## 직전 관측 비교에 사용한 공통 13개 구간
+
+[실험 결과와 재현 방법](../docs/prior-history.ko.md) · [측정 전에 공개한 실험 계획 · 7727a3f](https://github.com/aetherion-dt/aetherion-edge-vision/blob/7727a3ff153003a6a460c999864778125b45c065/research/prefix-plan.json)
+
+ToCaDa 2.0.0 시나리오 2의 F2C17과 F2C24에서 181~193초에 시작하는 1초 구간만 남겼습니다. 180초 구간은 직전 1초가 없어 모든 조건에서 제외했습니다. 주석 쌍은 각각 29쌍과 27쌍입니다. 5가지 시작 조건의 집계 35,100행만 추가했습니다. 원본 영상·좌표·개인 경로·가중치를 새로 배포하지 않습니다.
+
+[ToCaDa 2.0.0](https://zenodo.org/records/3697806) · Thierry Malon et al. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache-2.0](../LICENSE) · [trackers 2.7.1](https://github.com/roboflow/trackers/releases/tag/2.7.1) · [SOURCES](../media/SOURCES.ko.md#field-pair-credits)
+<!-- /prior-history -->

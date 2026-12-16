@@ -151,6 +151,26 @@ The first two columns cover different views of one staged scene. A person can ap
 [Explore 84 subsets](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [Explore both cameras · Experiment and results](docs/two-views.md) · [Explore nine scenes · Experiment and results](docs/site-trial.md) · [Source credits and changes](media/SOURCES.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- prior-history -->
+## Does a real earlier frame help more than a copy?
+
+[F2C24 · 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) · [F2C17 · 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) · [1 earlier frame → 5 earlier frames](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3) · [Methods and complete tables](docs/prior-history.md)
+
+**Precomputed** · A receives a copy of the first detections. B receives the detections from 0.2 seconds earlier. Both get one extra update. We used YOLO26s on overlapping crops with ByteTrack and withheld detections to create a final gap of 800 ms.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/prior-history/phone.jpg">
+  <img src="docs/images/prior-history/compare.jpg" alt="ByteTrack on camera 24, with the two input sequences and 11 versus 12 correct links among 27 reference pairs">
+</picture>
+
+| Camera | All pairs | Both detected | Start numbers · A → B | Correct links · A → B | Correct links · 5 earlier frames |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 29 | 5 | 5 → 2 | 2 → 1 | [0](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) |
+| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 27 | 17 | 17 → 13 | 11 → 12 | [16](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) |
+
+One view gained a correct link and the other lost one. Drop the single interval in each view where counts differed and the other 12 show no net change. The gaps are simulated. [Compare six trackers and five starts](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=en&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) or export all 35,100 rows.
+<!-- /prior-history -->
+
 <!-- tracker-start -->
 ## How much does the first tracker update matter?
 

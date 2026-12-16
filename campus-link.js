@@ -3,10 +3,14 @@
   // These targets appear after the data have been verified. A later language
   // render can move them again. Respect history and stop on the first input.
   const section = location.hash;
-  const content = document.querySelector("main#campus,main#worksite");
+  const content = document.querySelector(
+    "main#campus,main#worksite,main#continuity",
+  );
   if (
     content &&
-    ["#cp-bands", "#ws-recheck", "#ws-params"].includes(section) &&
+    ["#cp-bands", "#ws-recheck", "#ws-params", "#cn-frames"].includes(
+      section,
+    ) &&
     performance.getEntriesByType("navigation")[0]?.type !== "back_forward"
   ) {
     const controller = new AbortController();
@@ -89,4 +93,9 @@
     "M4 7h4m4 0h1m4 0h3M4 17h4m4 0h1m4 0h3M4 4v6M4 14v6M20 4v6M20 14v6",
     { en: "Six trackers", ko: "추적기 6종", ja: "追跡器6種" },
   );
+  add("prefix", "M20 12a8 8 0 1 1-2.2-5.5M18 2v5h-5M12 8v5l3 2", {
+    en: "Earlier observations",
+    ko: "직전 관측 비교",
+    ja: "直前の観測を比較",
+  });
 })();

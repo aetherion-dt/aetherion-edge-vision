@@ -40,6 +40,9 @@ html.day #continuity {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+#cn-frames {
+  scroll-margin-top: 86px;
+}
 #continuity :lang(ko) {
   word-break: keep-all;
 }

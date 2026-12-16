@@ -142,6 +142,12 @@
     });
     return u;
   }
+  function followUp() {
+    const next = url();
+    next.pathname = next.pathname.replace(/tracker\.html$/, "prefix.html");
+    next.searchParams.set("t", Math.max(181, state[5]));
+    return next.href;
+  }
   function field(i, key) {
     const name = (v) =>
       [
@@ -240,7 +246,7 @@
        .join("")}
     </div>
     ${outcomes(rows.map(focus))}
-    <a href="${url(true).href}" id="tr-window">${t("open")} · F2C${state[0]} →</a>
+    <a href="${url(true).href}#cn-frames" id="tr-window">${t("open")} · F2C${state[0]} →</a>
   </div>
  </div>`;
   }
@@ -273,6 +279,7 @@
    <div class="tr-top">${compare()}${table()}</div>
    <p class="tr-warning">${t("caveat")}</p>
  </section>
+ <div class="cn-head tr-next"><a id="tr-prefix" href="${followUp()}">${t("next")} →</a><small>${t("common")}</small></div>
  ${detail()}
  <details id="tr-limits" class="cn-box" ${open ? "open" : ""}><summary>${t("limits")}</summary>
    <p>${t("limit1")}</p><p>${t("limit2")}</p></details>

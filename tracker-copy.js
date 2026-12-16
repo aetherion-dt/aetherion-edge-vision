@@ -1,4 +1,14 @@
 window.TrackerCopy = {
+  next: [
+    "Compare a copy with the actual previous frame",
+    "복사한 입력과 실제 직전 화면 비교",
+    "コピーと実際の直前画像を比較",
+  ],
+  common: [
+    "13 common intervals from 03:01",
+    "03:01부터 공통 구간 13개",
+    "03:01からの共通13区間",
+  ],
   title: [
     "What if we give the tracker the first frame twice?",
     "첫 화면을 두 번 주면 추적 결과가 달라질까요?",

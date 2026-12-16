@@ -346,7 +346,7 @@
       item = perSecond(r),
       second = at[5],
       cam = at[0];
-    return `<div class="cn-box cn-focus">
+    return `<div id="cn-frames" class="cn-box cn-focus">
     <div class="cn-head"><h2>${t("window")}</h2><b>F2C${cam} · ${t(at[4])} · ${r.gapMS} ms</b></div>
     <p>${t("windowNote")}</p>
     <div class="cn-pick" aria-label="${t("window")}" role="group">

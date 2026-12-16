@@ -269,6 +269,15 @@ docs/images/parking-aerial/page.jpg
 docs/images/parking-aerial/page.ko.jpg
 docs/images/pilot-results.svg
 docs/images/pose-desk.png
+docs/images/prior-history/compare.ja.jpg
+docs/images/prior-history/compare.jpg
+docs/images/prior-history/compare.ko.jpg
+docs/images/prior-history/intervals.ja.jpg
+docs/images/prior-history/intervals.jpg
+docs/images/prior-history/intervals.ko.jpg
+docs/images/prior-history/phone.ja.jpg
+docs/images/prior-history/phone.jpg
+docs/images/prior-history/phone.ko.jpg
 docs/images/range.png
 docs/images/reserved-turns/live.ja.jpg
 docs/images/reserved-turns/live.jpg
@@ -316,6 +325,9 @@ docs/parking-aerial.md
 docs/pose-actions.ja.md
 docs/pose-actions.ko.md
 docs/pose-actions.md
+docs/prior-history.ja.md
+docs/prior-history.ko.md
+docs/prior-history.md
 docs/reserved-turns.ja.md
 docs/reserved-turns.ko.md
 docs/reserved-turns.md
@@ -429,6 +441,7 @@ research/check-monitor-nav.cjs
 research/check-offline.cjs
 research/check-origins.cjs
 research/check-parking.cjs
+research/check-prefix.cjs
 research/check-recovery.cjs
 research/check-runtime.cjs
 research/check-scale.cjs
@@ -535,7 +548,10 @@ research/plot_pilot.cjs
 research/points.cjs
 research/portable-files.txt
 research/pose_external.py
+research/prefix-native.cjs
 research/prefix-plan.json
+research/prefix-runs.json
+research/prefix_trial.py
 research/preflight.py
 research/prepare_inputs.py
 research/print-fall-brief.cjs
@@ -624,6 +640,7 @@ research/verify_browser_timing.py
 research/verify_campus.py
 research/verify_endurance.py
 research/verify_frame_clock.py
+research/verify_prefix.py
 research/verify_seconds.py
 research/verify_site_trial.py
 research/verify_slots.py
@@ -674,6 +691,7 @@ test_local_playback.py
 test_media_audit.py
 test_offline.py
 test_operations.py
+test_prefix.py
 test_prepare_inputs.py
 test_range.py
 test_recorded_sessions.py

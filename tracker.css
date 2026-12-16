@@ -21,6 +21,13 @@
 .tr-bottom {
   margin: 16px 0;
 }
+.tr-next {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--cn-line);
+  background: var(--cn-paper);
+  border-radius: 12px;
+}
 .tr-bottom .cn-pick {
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }

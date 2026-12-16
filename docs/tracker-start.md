@@ -94,7 +94,7 @@ Correct links with the first input used once → twice. At 200 ms all six observ
 - An unmatched destination can be a real person without an annotation. A missing start number cannot count as an identity switch. The sample includes 14 overlapping-endpoint intervals per view from one location. It cannot establish long-term identity performance, HOTA, IDF1, event accuracy or operational reliability.
 - Every interval starts with empty state. The repeat condition is a diagnostic control. It changes internal history and the number of updates. A deployment decision needs real lead-in footage, longer independent recordings, a camera-specific calibration set and an untouched test set.
 
-A follow-up tests one genuine earlier frame against one extra copy on the same 13 intervals per camera. The first interval is excluded for every method so that up to one second of earlier footage is available. This study reports only the direct and repeated starts. [prefix-plan.json](../research/prefix-plan.json)
+[Compare the copy with actual earlier frames](prior-history.md) on 13 common intervals per camera. We remove the first interval at 03:00 from all five conditions to allow a second of earlier footage, so the denominators change. [prefix-plan.json](../research/prefix-plan.json)
 
 ## How the six implementations receive observations
 

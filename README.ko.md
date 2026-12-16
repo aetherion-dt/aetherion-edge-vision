@@ -151,6 +151,26 @@
 [84개 조합 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [두 카메라 비교 · 실험 방법과 결과](docs/two-views.ko.md) · [산업현장 9개 장면 · 실험 방법과 결과](docs/site-trial.ko.md) · [원본 출처와 변경 내용](media/SOURCES.ko.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- prior-history -->
+## 직전 화면을 쓰면 추적이 얼마나 달라질까요?
+
+[F2C24 · 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) · [F2C17 · 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) · [직전 1장 → 직전 5장](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3) · [실험 방법과 전체 표](docs/prior-history.ko.md)
+
+**사전 측정** · A는 첫 검출 결과의 복사본을, B는 0.2초 전의 실제 검출 결과를 한 번 더 받습니다. YOLO26s와 ByteTrack을 사용했고 화면 중앙을 겹쳐 나눴습니다. 마지막 관측 간격이 800ms가 되도록 중간 검출을 뺐습니다.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/prior-history/phone.ko.jpg">
+  <img src="docs/images/prior-history/compare.ko.jpg" alt="24번 카메라의 ByteTrack 입력 시점과 전체 27쌍 중 11쌍, 12쌍이 맞은 두 조건">
+</picture>
+
+| 카메라 | 전체 쌍 | 양 끝 검출 | 시작 번호 · A → B | 일치 · A → B | 일치 · 직전 5장 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 29 | 5 | 5 → 2 | 2 → 1 | [0](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) |
+| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 27 | 17 | 17 → 13 | 11 → 12 | [16](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) |
+
+한 카메라에서 1쌍이 늘고 다른 카메라에서 1쌍이 줄었습니다. 카메라별로 차이가 난 한 구간을 빼면 나머지 12개에서 총 차이는 0입니다. 이 장면에서 관측을 인위적으로 뺀 결과입니다. [추적기 6종과 시작 조건 5개 비교](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)에서 35,100행을 확인할 수 있습니다.
+<!-- /prior-history -->
+
 <!-- tracker-start -->
 ## 첫 입력을 두 번 주면 왜 추적 결과가 달라질까요?
 
