@@ -187,3 +187,11 @@ python3 -m unittest -q test_scale_strata
 python research/scale_strata.py --run campus-run
 ~~~
 <!-- /scale-bands -->
+
+<!-- one-second -->
+## 1秒間の追跡実験
+
+**事前に測定した結果です。** 演出した場面の映像から、追跡器に渡す途中の観測だけを意図的に除きました。撮影は続いています。実際の遮蔽に対する性能を測るには別の映像が必要です。
+
+[1秒間の追跡を比較](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ja&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [実験方法と集計を見る](one-second.ja.md)
+<!-- /one-second -->

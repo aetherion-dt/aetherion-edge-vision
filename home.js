@@ -677,6 +677,15 @@
         "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
       );
     }
+    const continuityStudy = $("continuityStudyLink");
+    if (continuityStudy) {
+      continuityStudy.href = "continuity.html?lang=" + lang;
+      continuityStudy.textContent = t(
+        "One-second tracking · Drop observations and compare five rules →",
+        "1초 추적 · 중간 관측을 빼고 다섯 가지 연결 방식 비교 →",
+        "1秒間の追跡 · 途中の観測を除いて5通りの方法を比較 →",
+      );
+    }
     const worksiteStudy = $("worksiteStudyLink");
     if (worksiteStudy) {
       worksiteStudy.href = "worksite.html?lang=" + lang;

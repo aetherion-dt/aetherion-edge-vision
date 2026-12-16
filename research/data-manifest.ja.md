@@ -71,3 +71,11 @@ python3 research/media_audit.py --remote --cauca
 
 [画像の分割は2台のカメラで同じように効くか](../docs/two-views.ja.md) · [作業現場の9シーンで見る人物検出とヘルメットの検出](../docs/site-trial.ja.md) · [出典と変更点](../media/SOURCES.ja.md#field-pair-credits)
 <!-- /field-pair -->
+
+<!-- one-second -->
+## 1秒間の追跡実験
+
+シナリオ2から縮小・圧縮した既存の写真だけを再利用します。音声や追加の画像は含みません。今回公開する結果は集計が中心です。コードと重みの利用条件はそれぞれ別に確認してください。
+
+[実験方法と集計を見る](../docs/one-second.ja.md) · [出典と重み](../media/SOURCES.ja.md#field-pair-credits)
+<!-- /one-second -->

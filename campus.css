@@ -1106,6 +1106,7 @@ html.day #campus {
 }
 
 #campus .cp-height {
+  scroll-margin-top: 88px;
   margin-top: 16px;
 }
 #campus .cp-height p {
@@ -1243,4 +1244,21 @@ html.day #campus {
 }
 #campus .cp-credit a:is(:hover, :focus-visible) {
   text-decoration-thickness: 2px;
+}
+
+#campus a.cp-continuity {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 13px;
+  min-height: 34px;
+  line-height: 1.55;
+  padding: 7px 0 2px;
+}
+#campus .cp-continuity span {
+  font-size: 12px;
+  font-weight: 500;
 }

@@ -154,6 +154,12 @@ docs/images/camera-check/pause.ja.jpg
 docs/images/camera-check/pause.jpg
 docs/images/camera-check/pause.ko.jpg
 docs/images/console.jpg
+docs/images/continuity/compare.ja.jpg
+docs/images/continuity/compare.jpg
+docs/images/continuity/compare.ko.jpg
+docs/images/continuity/phone.ja.jpg
+docs/images/continuity/phone.jpg
+docs/images/continuity/phone.ko.jpg
 docs/images/device-bench.png
 docs/images/dispatch.png
 docs/images/dual.png
@@ -295,6 +301,9 @@ docs/input-resolution.md
 docs/notebook.ja.md
 docs/notebook.ko.md
 docs/notebook.md
+docs/one-second.ja.md
+docs/one-second.ko.md
+docs/one-second.md
 docs/parking-aerial.ja.md
 docs/parking-aerial.ko.md
 docs/parking-aerial.md
@@ -382,6 +391,7 @@ research/check-cadence.cjs
 research/check-camera-live.cjs
 research/check-campus-browser.cjs
 research/check-clock-charts.cjs
+research/check-continuity.cjs
 research/check-device.cjs
 research/check-dispatch.cjs
 research/check-distance.cjs
@@ -412,6 +422,7 @@ research/check-runtime.cjs
 research/check-scale.cjs
 research/check-scene-coverage.cjs
 research/check-scene.cjs
+research/check-second-links.cjs
 research/check-signal.cjs
 research/check-site-scale.cjs
 research/check-slot-order.cjs
@@ -495,6 +506,7 @@ research/models.py
 research/moments.py
 research/monitor.cjs
 research/one-second-plan.json
+research/one-second-runs.json
 research/opportunity-plan.json
 research/ort-web.json
 research/package_browser_timing.py
@@ -545,6 +557,8 @@ research/scene_results.json
 research/scene_scan.py
 research/scene_truth.json
 research/search.py
+research/second-links.cjs
+research/second_trial.py
 research/session-age-plan.json
 research/shadow.py
 research/signal_eval.py
@@ -593,6 +607,7 @@ research/verify_browser_timing.py
 research/verify_campus.py
 research/verify_endurance.py
 research/verify_frame_clock.py
+research/verify_seconds.py
 research/verify_site_trial.py
 research/verify_slots.py
 research/verify_viewport.py
@@ -647,6 +662,7 @@ test_recorded_sessions.py
 test_scale_strata.py
 test_scene_scan.py
 test_scenes.py
+test_seconds.py
 test_session_comparison.py
 test_site_labels.py
 test_site_scale.py

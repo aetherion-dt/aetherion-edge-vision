@@ -151,6 +151,31 @@
 [84개 조합 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [두 카메라 비교 · 실험 방법과 결과](docs/two-views.ko.md) · [산업현장 9개 장면 · 실험 방법과 결과](docs/site-trial.ko.md) · [원본 출처와 변경 내용](media/SOURCES.ko.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- one-second -->
+## 0.8초 동안 관측이 끊겨도 같은 사람을 다시 찾을까요?
+
+[1초 추적 비교 열기](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ko&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [실험 방법과 결과 보기](docs/one-second.ko.md) · [F2C24 · 800 ms](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ko&view=24&model=scale&layout=squares&omit=3&policy=recovery&t=180)
+
+**사전 측정 결과입니다.** 연출 영상을 계속 촬영한 상태에서 추적기에 전달하는 중간 관측만 인위적으로 뺐습니다. 실제 가림에 대한 평가에는 별도 영상이 필요합니다.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/continuity/phone.ko.jpg">
+  <img src="docs/images/continuity/compare.ko.jpg" alt="17번 카메라의 0.8초 공백 시험. 생략한 관측 세 개와 다섯 가지 연결 방식의 결과를 보여 주는 실제 화면">
+</picture>
+
+17번의 32쌍과 24번의 29쌍에는 같은 사람이 여러 번 등장할 수 있습니다. 추적기는 1초마다 초기화합니다. 사전에 정한 주요 비교는 YOLO26s, 중앙이 겹치는 두 영역, 양 끝 점수 하한 0.35, 관측 간격 0.8초입니다. 첫 번째 수치 열은 양 끝에서 모두 검출된 쌍을, 다음 세 열은 주석과 일치한 연결을 셉니다. 네 열 모두 검출을 놓친 쌍까지 분모에 포함합니다.
+
+| 카메라 | 양 끝 검출 | 속도 예측 | 공백 후 복구 | 양방향 확인 |
+| --- | ---: | ---: | ---: | ---: |
+| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ko&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) | 5/32 | 0/32 | 2/32 | 1/32 |
+| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ko&view=24&model=scale&layout=squares&omit=3&policy=recovery&t=180) | 18/29 | 0/29 | 8/29 | 5/29 |
+
+**사선 칸을 먼저 보세요.** 속도 예측은 마지막 관측 뒤 610 ms가 지나면 연결을 끊습니다. 공백이 800 ms이면 이 열의 값은 항상 0입니다. 복구 방식은 한도를 950 ms로 늘리고 연결 기준도 함께 바꿉니다. 유지 시간을 늘린 효과만 따로 측정할 수는 없습니다.
+
+- F2C17 · 속도 예측에 복구 기능을 더했을 때 일치한 연결 수의 변화는 **+2**, 다른 주석 상자로 이어진 건수의 변화는 **0**입니다. 역순으로도 확인하면 일치한 연결 1건이 남고, 제안했던 연결 1건을 보류합니다.
+- F2C24 · 속도 예측에 복구 기능을 더했을 때 일치한 연결 수의 변화는 **+8**, 다른 주석 상자로 이어진 건수의 변화는 **0**입니다. 역순으로도 확인하면 일치한 연결 5건이 남고, 제안했던 연결 3건을 보류합니다.
+<!-- /one-second -->
+
 <!-- parking-aerial -->
 ## 주차장 사진을 둘로 나누면 사람을 더 찾을까요?
 

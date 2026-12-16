@@ -71,3 +71,11 @@ Since the metadata audit, we evaluated the nine preselected worksite images and 
 
 [Does splitting the image help in both camera views?](../docs/two-views.md) · [Person detection and helmet signals in nine worksite scenes](../docs/site-trial.md) · [Source credits and changes](../media/SOURCES.md#field-pair-credits)
 <!-- /field-pair -->
+
+<!-- one-second -->
+## One-second study
+
+The demo reuses the same reduced and compressed stills from scenario 2, without audio or additional pictures. The records published here contain counts. The software license and model weight terms are separate.
+
+[Read the method and counts](../docs/one-second.md) · [Source notes and weights](../media/SOURCES.md#field-pair-credits)
+<!-- /one-second -->

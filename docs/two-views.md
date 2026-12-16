@@ -187,3 +187,11 @@ python3 -m unittest -q test_scale_strata
 python research/scale_strata.py --run campus-run
 ~~~
 <!-- /scale-bands -->
+
+<!-- one-second -->
+## One-second study
+
+**Precomputed results.** The images come from a staged recording. We simulated loss by removing observations. The camera kept recording. These data do not measure real occlusion.
+
+[Explore the one-second test](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=en&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [Read the method and counts](one-second.md)
+<!-- /one-second -->

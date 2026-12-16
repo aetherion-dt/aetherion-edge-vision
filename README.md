@@ -151,6 +151,31 @@ The first two columns cover different views of one staged scene. A person can ap
 [Explore 84 subsets](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [Explore both cameras · Experiment and results](docs/two-views.md) · [Explore nine scenes · Experiment and results](docs/site-trial.md) · [Source credits and changes](media/SOURCES.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- one-second -->
+## Can a tracker keep the right box across an 800 ms gap?
+
+[Explore the one-second test](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=en&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [Read the method and counts](docs/one-second.md) · [F2C24 · 800 ms](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=en&view=24&model=scale&layout=squares&omit=3&policy=recovery&t=180)
+
+**Precomputed results.** The images come from a staged recording. We simulated loss by removing observations. The camera kept recording. These data do not measure real occlusion.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/continuity/phone.jpg">
+  <img src="docs/images/continuity/compare.jpg" alt="The 800 ms test in camera 17. The timing diagram marks the three omitted observations and the matrix compares five rules.">
+</picture>
+
+The same people can appear repeatedly in 32 pairs from camera 17 and 29 from camera 24. We start a new tracker every second. The primary comparison uses YOLO26s, two overlapping crops, a 0.35 endpoint threshold and an 800 ms gap. The first fraction counts pairs detected at both ends. The next three count correct links. All four use every eligible pair as the denominator, including those missed by the detector.
+
+| View | Both ends | Motion | Recovery | Two directions |
+| --- | ---: | ---: | ---: | ---: |
+| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=en&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) | 5/32 | 0/32 | 2/32 | 1/32 |
+| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=en&view=24&model=scale&layout=squares&omit=3&policy=recovery&t=180) | 18/29 | 0/29 | 8/29 | 5/29 |
+
+**Read the striped cells first.** The motion rule forgets a box after 610 ms. An 800 ms gap exceeds that limit, so the motion column must be zero. Recovery extends the limit to 950 ms and changes the matching criteria. The comparison cannot isolate the effect of a longer timeout.
+
+- F2C17 · The change from motion to recovery was **+2** for correct links and **0** for links to another matched box. A reverse check left 1 correct links and withheld 1 proposed links.
+- F2C24 · The change from motion to recovery was **+8** for correct links and **0** for links to another matched box. A reverse check left 5 correct links and withheld 3 proposed links.
+<!-- /one-second -->
+
 <!-- parking-aerial -->
 ## Can two views help a detector find more people in a parking lot?
 

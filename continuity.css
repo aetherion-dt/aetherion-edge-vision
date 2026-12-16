@@ -1,0 +1,750 @@
+#continuity {
+  --cn-strong: #eff7ff;
+  --cn-muted: #b1c1d5;
+  --cn-field: #0b1524;
+  --cn-raised: #15263b;
+  --cn-key: #70f0c7;
+  --cn-selected: #163c36;
+  --cn-warm: #ffc48a;
+  --cn-violet: #c6bcff;
+  --cn-faint: #8ba2be;
+  --cn-line: #2d4058;
+  --cn-paper: #101c2c;
+  max-width: 1480px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 5px 0 28px;
+  color: var(--cn-strong);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  container: cn / inline-size;
+}
+html.day #continuity {
+  --cn-strong: #122b46;
+  --cn-muted: #4a6178;
+  --cn-field: #f4f8fc;
+  --cn-raised: #e5eef8;
+  --cn-key: #04634f;
+  --cn-selected: #d9f5ec;
+  --cn-warm: #8f3b06;
+  --cn-violet: #5841a9;
+  --cn-faint: #536d89;
+  --cn-line: #c6d5e6;
+  --cn-paper: white;
+}
+#cn-spoken {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#continuity :lang(ko) {
+  word-break: keep-all;
+}
+#continuity small,
+#continuity p,
+#continuity footer {
+  color: var(--cn-muted);
+}
+#continuity p {
+  line-height: 1.65;
+  font-size: 14px;
+}
+#continuity small {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+#continuity :where(h1, h2, figure, table, th, p, td, header, footer) {
+  margin: 0;
+}
+#continuity h1 {
+  font-size: clamp(23px, 3cqi, 34px);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  line-height: 1.23;
+}
+#continuity h2 {
+  font-size: clamp(16px, 1.65cqi, 20px);
+  line-height: 1.34;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+#continuity :where(button, select, a, summary, input):focus-visible {
+  outline: 3px solid var(--cn-violet);
+  outline-offset: 3px;
+  scroll-margin: 86px;
+}
+#continuity [hidden] {
+  display: none !important;
+}
+#continuity :where(a, summary, select, button) {
+  touch-action: manipulation;
+}
+#continuity button,
+#continuity select,
+#cn-msg input {
+  color: var(--cn-strong);
+  background: var(--cn-field);
+  border: 1px solid var(--cn-line);
+  padding: 9px 13px;
+  min-width: 0;
+  min-height: 40px;
+  border-radius: 9px;
+  line-height: 1.35;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  white-space: normal;
+}
+#continuity a {
+  color: var(--cn-key);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+#continuity a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#continuity :is(button, select):hover {
+  border-color: var(--cn-key) !important;
+}
+#continuity button[aria-pressed="true"] {
+  color: var(--cn-key) !important;
+  background: var(--cn-selected) !important;
+  border-color: var(--cn-key) !important;
+  box-shadow: inset 0 -2px var(--cn-key);
+}
+#continuity header,
+.cn-head,
+.cn-nav,
+.cn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+#continuity header {
+  padding: 12px 0 20px;
+}
+.cn-intro {
+  flex: 1 1 545px;
+  display: grid;
+  gap: 11px;
+  max-width: 800px;
+}
+.cn-sub {
+  font-size: 13px;
+  color: var(--cn-key);
+  font-weight: 750;
+}
+.cn-top {
+  gap: 10px 12px;
+  justify-content: flex-end;
+}
+#cn-msg:not(:empty) {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 14px;
+  padding: 0 1px 16px;
+}
+#cn-msg input {
+  width: min(520px, 100%);
+}
+.cn-controls,
+.cn-box {
+  padding: clamp(15px, 1.9cqi, 26px);
+  background: var(--cn-paper);
+  border: 1px solid var(--cn-line);
+  border-radius: 17px;
+}
+.cn-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(120px, auto);
+  gap: 12px;
+  align-items: end;
+  padding: 16px 20px;
+}
+.cn-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--cn-muted);
+  font-weight: 680;
+  min-width: 0;
+  font-size: 12px;
+}
+.cn-controls label select {
+  width: 100%;
+}
+.cn-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.cn-box {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#continuity .cn-box p {
+  font-size: 13px;
+}
+.cn-omit {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+#continuity .cn-omit button {
+  padding: 10px 1px;
+  min-height: 44px;
+}
+.cn-loss {
+  justify-content: space-between;
+}
+.cn-clock {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  margin: 8px 0;
+}
+.cn-clock div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+#continuity .cn-clock {
+  gap: 0;
+}
+.cn-clock div:not(:first-child)::after,
+.cn-clock div:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  right: 0;
+  border-top: 2px solid var(--cn-faint);
+  z-index: -1;
+}
+.cn-clock {
+  isolation: isolate;
+}
+.cn-clock div:not(:first-child)::after {
+  left: 0;
+  right: 50%;
+}
+.cn-clock div.leave::before,
+.cn-clock div.leave::after,
+.cn-clock div:has(+ .leave)::before,
+.cn-clock .leave + div::after {
+  border-top-style: dashed !important;
+}
+.cn-clock i {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  place-items: center;
+  background: var(--cn-paper);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  font-style: normal;
+  color: var(--cn-key);
+  border: 1px solid currentColor;
+  isolation: isolate;
+}
+.cn-clock .leave i {
+  color: var(--cn-warm);
+  border-style: dashed;
+}
+#continuity .cn-clock small {
+  text-align: center;
+  font-size: 12px;
+  min-height: 18px;
+}
+.cn-clock .keep small:last-child {
+  color: var(--cn-key) !important;
+}
+.cn-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cn-totals > div {
+  background: var(--cn-field);
+  padding: 13px 17px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+.cn-totals > div > div {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cn-totals strong {
+  font-size: clamp(27px, 4cqi, 37px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.cn-totals span {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 760;
+  color: var(--cn-key);
+}
+.cn-totals > div + div span {
+  color: var(--cn-violet);
+}
+.cn-line {
+  display: flex;
+  height: 11px;
+  gap: 2px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--cn-raised);
+}
+.cn-states {
+  display: flex;
+  gap: 4px 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cn-states span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cn-muted);
+  font-weight: 630;
+}
+.cn-states b {
+  color: var(--cn-strong);
+  font-size: 15px;
+}
+.cn-states i {
+  display: block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.cn-retained {
+  background: var(--cn-key);
+}
+.cn-elsewhere {
+  background: var(--cn-warm);
+}
+.cn-unresolved {
+  background: var(--cn-violet);
+}
+.cn-missing {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cn-faint),
+    var(--cn-faint) 3px,
+    transparent 3px,
+    transparent 5px
+  );
+}
+.cn-held {
+  margin-top: -5px;
+}
+.cn-held b {
+  color: var(--cn-strong);
+}
+#continuity #cn-limit {
+  border-top: 1px solid var(--cn-line);
+  padding-top: 10px;
+}
+#continuity #cn-limit[data-expired="true"] {
+  color: var(--cn-warm);
+}
+#continuity .cn-hatch {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.cn-hatch::before,
+#continuity .cn-matrix button[data-expired="true"]::before {
+  content: "";
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    currentColor 4px 6px
+  );
+}
+.cn-hatch::before {
+  width: 22px;
+  height: 15px;
+  border: 1px solid;
+  border-radius: 3px;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+#continuity .cn-matrix button[data-expired="true"]::before {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  z-index: -1;
+}
+#continuity table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+#continuity th {
+  font-size: 12px;
+  color: var(--cn-muted);
+  font-weight: 650;
+}
+#continuity :is(th, td) {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--cn-line);
+  text-align: center;
+}
+#continuity th:first-child {
+  text-align: left;
+  width: 24%;
+  padding-inline-start: 0;
+}
+#continuity tbody tr:last-child :is(td, th) {
+  border: 0;
+}
+#continuity tbody th:first-child {
+  font-size: 13px;
+  color: var(--cn-strong);
+}
+#continuity .cn-matrix button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 4px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 680;
+  min-height: 38px;
+}
+#continuity .cn-matrix button:not([aria-pressed="true"]) i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--cn-key) 17%, var(--cn-paper));
+  z-index: -1;
+}
+#continuity .cn-matrix button[aria-pressed="true"] i {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  height: 3px;
+  background: var(--cn-key);
+}
+.cn-compare table {
+  margin: auto 0;
+}
+#continuity .cn-compare td {
+  font-size: 22px;
+  font-weight: 690;
+  letter-spacing: -0.02em;
+  padding: 11px 3px;
+}
+#continuity .cn-compare [data-key="retained"] {
+  color: var(--cn-key);
+}
+#continuity .cn-compare [data-key="elsewhere"] {
+  color: var(--cn-warm);
+}
+#continuity .cn-compare [data-key="unresolved"] {
+  color: var(--cn-violet);
+}
+.cn-focus {
+  margin-top: 16px;
+}
+#continuity .cn-focus .cn-head b {
+  font-size: 13px;
+  color: var(--cn-key);
+}
+.cn-pick {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 5px;
+}
+#continuity .cn-pick button {
+  font-size: 14px;
+  padding: 8px 0;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+}
+.cn-stills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#continuity .cn-stills figure {
+  margin: 0;
+  min-width: 0;
+}
+.cn-stills figcaption {
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--cn-muted);
+}
+.cn-stills figcaption b {
+  font-size: 16px;
+  color: var(--cn-strong);
+}
+.cn-preview {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cn-field);
+  aspect-ratio: 16/9;
+}
+.cn-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cn-preview > div {
+  position: absolute;
+  inset: 0;
+  padding: 8px 10px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 14px;
+  color: var(--cn-muted);
+}
+#cn-restore {
+  margin-top: 10px;
+}
+#cn-reason {
+  margin: 16px 0;
+  display: block;
+}
+#cn-reason summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 680;
+}
+#cn-reason p {
+  margin-top: 13px;
+  max-width: 88ch;
+  font-size: 14px;
+}
+#continuity footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 32px;
+}
+#continuity footer p {
+  font-size: 13px;
+}
+@container cn (max-width:1080px) {
+  .cn-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #cn-reset {
+    grid-column: 1/-1;
+    justify-self: end;
+  }
+  .cn-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #continuity .cn-states {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #continuity .cn-states b {
+    margin-left: auto;
+  }
+  .cn-totals > div {
+    padding: 11px 13px;
+  }
+  .cn-pick {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@container cn (max-width:900px) {
+  .cn-panels {
+    grid-template-columns: 1fr;
+  }
+  .cn-panels,
+  .cn-focus,
+  #cn-reason {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  #continuity .cn-controls {
+    padding: 14px;
+  }
+  #continuity .cn-controls select {
+    padding-inline: 6px;
+  }
+  .cn-clock {
+    max-width: 630px;
+    width: 100%;
+    align-self: center;
+  }
+}
+@container cn (max-width:700px) {
+  .cn-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cn-stills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #continuity .cn-head {
+    gap: 6px 15px;
+  }
+  .cn-top {
+    justify-content: flex-start;
+  }
+  #continuity :is(.cn-controls, .cn-box) {
+    border-radius: 14px;
+  }
+  .cn-box {
+    gap: 12px;
+  }
+}
+@container cn (max-width:510px) {
+  #continuity .cn-top {
+    gap: 7px;
+  }
+  #continuity .cn-top a {
+    flex-basis: 100%;
+    margin-bottom: 4px;
+  }
+  #continuity h1 {
+    line-height: 1.36;
+  }
+  #continuity .cn-omit button {
+    font-size: 12px;
+    line-height: 1.38;
+  }
+  .cn-clock {
+    gap: 2px;
+  }
+  #continuity .cn-clock small {
+    font-size: 11px;
+  }
+  .cn-pick {
+    gap: 4px;
+  }
+  #continuity .cn-pick button {
+    font-size: 12px;
+    min-height: 52px;
+    line-height: 1.25;
+  }
+  #continuity .cn-matrix button {
+    padding: 1px 0;
+    font-size: 13px;
+    min-height: 39px;
+  }
+  #continuity .cn-matrix tbody th:first-child {
+    font-size: 12px;
+  }
+  #continuity .cn-matrix :is(th, td) {
+    padding: 5px 2px;
+  }
+  #continuity .cn-matrix thead th {
+    font-size: 11px;
+  }
+  #continuity .cn-compare td {
+    font-size: 19px;
+  }
+  .cn-totals > div > div {
+    font-size: 13px;
+  }
+  .cn-totals span {
+    flex-basis: 100%;
+  }
+  #continuity .cn-top button {
+    padding-inline: 10px;
+  }
+  .cn-omit {
+    gap: 4px;
+  }
+  .cn-totals {
+    gap: 7px;
+  }
+  .cn-compare table,
+  .cn-matrix table {
+    line-height: 1.4;
+  }
+}
+@container cn (max-width:350px) {
+  #continuity .cn-controls {
+    grid-template-columns: 1fr;
+  }
+  #cn-reset {
+    justify-self: stretch;
+  }
+  #continuity .cn-controls select {
+    padding-inline: 13px;
+  }
+  #continuity .cn-states {
+    grid-template-columns: 1fr;
+  }
+  #continuity .cn-omit button {
+    padding: 5px;
+  }
+  #continuity .cn-compare th,
+  #continuity .cn-matrix tbody th:first-child {
+    font-size: 11px;
+  }
+  #continuity .cn-pick button {
+    font-size: 11px;
+    letter-spacing: -0.035em;
+  }
+  #continuity .cn-clock small {
+    font-size: 10px;
+  }
+  #continuity .cn-box {
+    padding: 13px;
+  }
+}
+@container cn (max-width:410px) {
+  #continuity .cn-compare th:first-child {
+    width: 31%;
+  }
+  #continuity .cn-compare th {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  #continuity .cn-compare tbody th:first-child {
+    font-size: 11px;
+  }
+  #continuity .cn-compare thead th:last-child {
+    width: 25%;
+  }
+  #continuity .cn-compare :is(td, th) {
+    overflow-wrap: break-word;
+  }
+}

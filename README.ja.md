@@ -151,6 +151,31 @@
 [84通りを比較する](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [2台のカメラで比較 · 実験方法と結果](docs/two-views.ja.md) · [作業現場の9シーン · 実験方法と結果](docs/site-trial.ja.md) · [出典と変更点](media/SOURCES.ja.md#field-pair-credits)
 <!-- /field-pair -->
 
+<!-- one-second -->
+## 0.8秒間の空白を挟んで同じ人を追えるか
+
+[1秒間の追跡を比較](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ja&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [実験方法と集計を見る](docs/one-second.ja.md) · [F2C24 · 800 ms](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ja&view=24&model=scale&layout=squares&omit=3&policy=recovery&t=180)
+
+**事前に測定した結果です。** 演出した場面の映像から、追跡器に渡す途中の観測だけを意図的に除きました。撮影は続いています。実際の遮蔽に対する性能を測るには別の映像が必要です。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/continuity/phone.ja.jpg">
+  <img src="docs/images/continuity/compare.ja.jpg" alt="カメラ17で0.8秒の空白を設けた実験画面。除いた3時点と5通りの結果を表示">
+</picture>
+
+カメラ17の32組とカメラ24の29組には同じ人が繰り返し含まれます。追跡器は1秒ごとに初期化します。主な比較条件はあらかじめ決めたYOLO26s、中央が重なる2領域、両端のスコア下限0.35、観測間隔0.8秒です。最初の数値列は両端で検出できた組を、続く3列は注釈どおりにつながった組を数えています。4列とも分母には検出を逃した組を含めています。
+
+| カメラ | 両端で検出 | 速度予測 | 復帰処理 | 双方向で照合 |
+| --- | ---: | ---: | ---: | ---: |
+| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ja&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) | 5/32 | 0/32 | 2/32 | 1/32 |
+| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ja&view=24&model=scale&layout=squares&omit=3&policy=recovery&t=180) | 18/29 | 0/29 | 8/29 | 5/29 |
+
+**まず斜線のマスをご覧ください。** 速度予測では最後に観測してから610 msを過ぎると追跡を終了します。800 msの空白があれば、この列の一致数は必ず0件になります。復帰処理では上限を950 msに延ばすと同時に、対応付けの条件も変えています。保持時間を延ばした効果だけを切り分けることはできません。
+
+- F2C17 · 速度予測に復帰処理を加えると、注釈どおりの対応の増減は **+2**、別の注釈枠につながった件数の増減は **0** でした。逆順でも確認すると、正しい対応が1組残り、提案した対応のうち1組を保留しました。
+- F2C24 · 速度予測に復帰処理を加えると、注釈どおりの対応の増減は **+8**、別の注釈枠につながった件数の増減は **0** でした。逆順でも確認すると、正しい対応が5組残り、提案した対応のうち3組を保留しました。
+<!-- /one-second -->
+
 <!-- parking-aerial -->
 ## 駐車場の写真を2分割すると、より多くの人を検出できるか
 

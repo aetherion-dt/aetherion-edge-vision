@@ -216,7 +216,30 @@
        ${[0, 1].map((l) => `<div class="cp-${l}"><span>${l ? "B" : "A"}</span><strong>${live ? active.values[i][l].boxes.length : a[l]}</strong><small>${live ? number(active.values[i][l].ms) + " ms" : " / " + tail.reference}</small></div>`).join("")}
       </div>
       ${live ? "" : `<div class="cp-at cp-states" role="group" aria-label="${t("now")}">${["both", "onlyA", "onlyB", "neither"].map((k) => `<span><i class="cp-${k}"></i>${t(k)} <b data-now="${k}">${tail[k]}</b></span>`).join("")}</div>`}
+      ${trackingLink(cam)}
     </div>`;
+  }
+  function trackingLink(cam) {
+    const from = Math.min(second, 193);
+    const [a, b] = titles();
+    const layout = b === "grid" ? a : b;
+    const prompt = {
+      en: "Test a tracking gap",
+      ko: "1초 동안 추적 비교",
+      ja: "1秒間の追跡を比較",
+    }[lang()];
+    const path = new URLSearchParams({
+      lang: lang(),
+      view: String(cam),
+      model,
+      layout,
+      omit: "3",
+      policy: "recovery",
+      t: String(from),
+    });
+    return `<a class="cp-continuity" href="continuity.html?${path.toString().replaceAll("&", "&amp;")}">
+        <b>${prompt} →</b><span>${stamp(from)}–${stamp(from + 1)} · ${t("pre")} · ${t(layout)} · ${t("small")} · 0.35</span>
+    </a>`;
   }
   function board() {
     return `<div id="cp-board" class="cp-surface" data-type="${shown() ? "actual" : "pre"}">

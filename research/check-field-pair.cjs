@@ -940,9 +940,25 @@ async function local() {
       }
       assert.equal(await p.evaluate(() => window.cameras), 0);
     }
+    for (const [path, part] of [
+      ["campus.html?lang=ja&height=float", "#cp-bands"],
+      ["worksite.html?lang=ko&baseline=halves", "#ws-recheck"],
+    ]) {
+      await p.setViewportSize({ width: 390, height: 920 });
+      await p.goto(new URL(path + part, base).href);
+      await p.waitForSelector(part);
+      if (part === "#cp-bands") await p.waitForSelector("#cp-view-24-x");
+      const top = await p
+        .locator(part)
+        .evaluate((el) => el.getBoundingClientRect().top);
+      assert(
+        top >= 0 && top <= 160,
+        "Expected visible heading for " + part + ", got " + top,
+      );
+    }
     assert.deepEqual(errors, []);
     console.log(
-      "Verified the 144 paired settings, 640 worksite settings, 6,116 CSV rows, keyboard, retry and local-only replay",
+      "Verified the 144 paired settings, 640 worksite settings, 6,116 CSV rows, keyboard, shared sections, retry and local-only replay",
     );
   } finally {
     await b.close();

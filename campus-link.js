@@ -1,5 +1,45 @@
 // Extend the research menu without changing any inputs to the timing trials.
 (() => {
+  // These targets appear after the data have been verified. A later language
+  // render can move them again. Respect history and stop on the first input.
+  const section = location.hash;
+  const content = document.querySelector("main#campus,main#worksite");
+  if (
+    content &&
+    ["#cp-bands", "#ws-recheck", "#ws-params"].includes(section) &&
+    performance.getEntriesByType("navigation")[0]?.type !== "back_forward"
+  ) {
+    const controller = new AbortController();
+    const observer = new MutationObserver(align);
+    function stop() {
+      observer.disconnect();
+      controller.abort();
+    }
+    function align() {
+      if (location.hash !== section) return stop();
+      const part = content.querySelector(section);
+      if (!part) return;
+      part.scrollIntoView({ block: "start", behavior: "instant" });
+      if (
+        document.readyState === "complete" &&
+        (section !== "#cp-bands" ||
+          content.querySelector("#cp-board canvas, #cp-retry-image"))
+      )
+        stop();
+    }
+    const opts = { signal: controller.signal, passive: true };
+    observer.observe(content, { childList: true });
+    addEventListener("load", align, opts);
+    for (const name of [
+      "wheel",
+      "touchstart",
+      "pointerdown",
+      "keydown",
+      "pagehide",
+      "hashchange",
+    ])
+      addEventListener(name, stop, opts);
+  }
   const root = document.querySelector("#demo-menu")?.shadowRoot;
   const anchor = root?.querySelector('nav a[href^="parking.html"]');
   if (!anchor || root.querySelector("#campus-link")) return;
@@ -38,5 +78,10 @@
     en: "Paired views",
     ko: "두 카메라 비교",
     ja: "2台のカメラを比較",
+  });
+  add("continuity", "M2 12h4m3 0h2m3 0h1m4 0h3M4 7v10M20 7v10", {
+    en: "One-second tracking",
+    ko: "1초 추적 비교",
+    ja: "1秒間の追跡比較",
   });
 })();

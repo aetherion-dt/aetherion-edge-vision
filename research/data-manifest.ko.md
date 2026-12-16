@@ -71,3 +71,11 @@ python3 research/media_audit.py --remote --cauca
 
 [사진을 나누면 두 카메라에서 모두 사람을 더 찾을까요?](../docs/two-views.ko.md) · [산업현장 9개 장면의 사람 검출과 안전모 신호](../docs/site-trial.ko.md) · [원본 출처와 변경 내용](../media/SOURCES.ko.md#field-pair-credits)
 <!-- /field-pair -->
+
+<!-- one-second -->
+## 1초 추적 실험
+
+시나리오 2에서 축소·압축한 같은 사진을 다시 씁니다. 음성과 추가 사진은 없습니다. 이번에 공개하는 결과는 건수 중심의 기록입니다. 코드와 가중치의 이용 조건은 별도로 확인해야 합니다.
+
+[실험 방법과 결과 보기](../docs/one-second.ko.md) · [출처와 가중치](../media/SOURCES.ko.md#field-pair-credits)
+<!-- /one-second -->

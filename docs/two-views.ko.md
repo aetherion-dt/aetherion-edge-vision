@@ -187,3 +187,11 @@ python3 -m unittest -q test_scale_strata
 python research/scale_strata.py --run campus-run
 ~~~
 <!-- /scale-bands -->
+
+<!-- one-second -->
+## 1초 추적 실험
+
+**사전 측정 결과입니다.** 연출 영상을 계속 촬영한 상태에서 추적기에 전달하는 중간 관측만 인위적으로 뺐습니다. 실제 가림에 대한 평가에는 별도 영상이 필요합니다.
+
+[1초 추적 비교 열기](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ko&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [실험 방법과 결과 보기](one-second.ko.md)
+<!-- /one-second -->

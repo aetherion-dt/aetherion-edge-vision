@@ -902,8 +902,6 @@
       failed = true;
     }
     render();
-    if (data && ["#ws-recheck", "#ws-params"].includes(location.hash))
-      document.querySelector(location.hash).scrollIntoView({ block: "start" });
   }
   addEventListener("visionlanguage", () => render());
   load();
