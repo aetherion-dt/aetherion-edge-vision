@@ -2,7 +2,7 @@
 
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
-**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 41 demo excerpts, two additional stills and four other screened sources because the team has seen them. The checks below use publisher file listings. We did not download the candidate videos or run predictions on them.
+**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 41 demo excerpts, two additional stills and four other screened sources because the team has seen them. The checks below use publisher file listings. During the initial inventory, we did not download the candidate videos or run predictions on them.
 
 [![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
 
@@ -61,7 +61,7 @@ python3 research/field_intake.py init pilot-a
 python3 research/field_intake.py preview pilot-a
 ~~~
 
-2. Have the custodian verify permissions and the withdrawal procedure. Under `work/field/pilot-a/`, place the original bytes in `media/` and the supporting document in `rights/`. Name each file with its own 64-character lowercase SHA-256 digest. Omit extensions and symbolic links. Video checks require `ffprobe`, at least 1080 pixels on the short edge and 1920 on the long edge, and a known video stream duration.
+2. Have the custodian verify permissions and the withdrawal procedure. Under `work/field/pilot-a/`, place the original bytes in `media/` and the supporting document in `rights/`. Name each file with its own 64-character lowercase SHA-256 digest. Omit extensions and symbolic links. Video checks require `ffprobe`, at least 1080 pixels on the short edge and 1920 on the long edge, and a known video stream duration. We also exclude both original campus recordings and all four preview sheets. A WebM or Matroska stream with no stated duration is eligible for a conservative bound only when [the packet checks](packet_clock.py) succeed. Count from the first to the last video timestamp, capped at the container end. Exclude any extra audio and the unknown length of the final frame. A regular playback clock cannot establish real elapsed time in a time-lapse.
 3. Copy `row-template.json` into the `records` array of `register.json` once per interval. Use random, study-local 16-character lowercase hexadecimal codes. Keep names, face features, individual identifiers and original paths out of the register.
 
 | Field | What to enter |

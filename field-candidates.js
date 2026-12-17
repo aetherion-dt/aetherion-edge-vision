@@ -1,7 +1,7 @@
 // Fetch only the pinned aggregate. No media or third-party API calls.
 window.mountFieldCandidates = (before) => {
   const digest =
-    "97799fbdc1a233ed15abdb184a02317684a45b80e9c8460c903a6a1bc76d1731";
+    "033444aa2172ddff0ccdb3cec212eedeec1a251f2cdbb0dfe59f0b1b4b230430";
   const labels = {
     focus: [
       "Development examples · 2 photos and a bridge clip",

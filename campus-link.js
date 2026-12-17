@@ -99,6 +99,15 @@
     ja: "直前の観測を比較",
   });
   add(
+    "bands",
+    "M3 5h18v14H3z M7 9v6 M12 5v14 M17 9v6",
+    {
+      en: "Gaps and occlusion",
+      ko: "가림과 추적 비교",
+      ja: "遮蔽と追跡の比較",
+    },
+  );
+  add(
     "focus",
     "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
     {

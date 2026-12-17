@@ -291,3 +291,13 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 | 04 | GMDCSA-24 · [v2.0](https://zenodo.org/records/12921216) · [v2.1](https://zenodo.org/records/13354453) · Subject 2/Fall/13.mp4 · 0–8.9 s · Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 [Chrome](../research/capture-incident.cjs) · `channels` — CH 01–04 · `closeup` — CH 01 · `fire` — CH 02 · `phone` — CH 03
+
+<a id="bands-credits"></a>
+
+## 주차장 화면 일부를 인위적으로 가린 실험
+
+Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Charvillat, Alain Crouzil, André Péninon, Julien Pinquier, Florence Sèdes, Christine Sénac (2018). [Toulouse Campus Surveillance Dataset, 2.0.0](https://zenodo.org/records/3697806) · [10.5281/zenodo.3697806](https://doi.org/10.5281/zenodo.3697806) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+배포처에서 얼굴과 번호판을 흐리게 처리한 영상을 사용했습니다. 시나리오 2의 F2C17과 F2C24에서 218초부터 220초까지 양끝을 포함해 초당 6장 간격으로 각각 13장을 뽑았습니다. 소리를 제외하고 768 × 432로 축소해 카메라마다 4 × 4 JPEG 한 장에 배열했습니다. 세 칸은 비웠습니다. 여섯 개의 가림띠는 브라우저가 그립니다. 캡처에는 발췌 화면과 자체 그래프가 들어 있습니다. 발췌·편집한 이미지는 CC BY 4.0입니다. 원저자가 이 실험을 보증한다는 의미는 없습니다.
+
+[bands-17.jpg](bands-17.jpg) · [bands-24.jpg](bands-24.jpg) · [SHA-256](bands-assets.json) · [ToCaDa](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)

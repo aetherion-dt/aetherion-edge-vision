@@ -14,9 +14,9 @@ import re
 import subprocess
 
 if __package__:
-    from . import focus_media, media_audit
+    from . import focus_media, media_audit, packet_clock
 else:
-    import focus_media, media_audit
+    import focus_media, media_audit, packet_clock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +70,34 @@ def write_new(path, value):
         f.write("\n")
 
 
+# These precise files and their parent recordings were seen in development.
+# The frozen collection plan remains unchanged. This supplementary check
+# cannot identify a re-encode, a different angle or the same site by itself.
+CAMPUS = {
+    "research/two-view-inputs.json": "fed0bf652361f8631a3231b56866ab121775245d26ab0558c47d23cee4993838",
+    "media/bands-assets.json": "cce8b2d3291598483228e4abf403251a9acefb22f1798a1692644e7cc43663b9",
+    "media/campus-17.jpg": "39e309cb80aa30e16267079b4145686586ab1d81c37a720fb0aa3e637f570f9c",
+    "media/campus-24.jpg": "23bb41aa8ea787bb4ad0a19fe7fb0aff450eae3a7b82b34a809894a4c8108ebf",
+}
+# A regular output clock does not turn a time-lapse into real-time footage.
+TIME_LAPSE_SHA1 = "8a8ff1d4206da72424d33f52fe8c334445b5957d"
+
+
+def campus_sources():
+    for filename, expected in CAMPUS.items():
+        require(media_audit.digest(filename) == expected, "Changed campus source list")
+    items = media_audit.read("media/bands-assets.json")["images"]
+    movies = media_audit.read("research/two-view-inputs.json")["videos"]
+    hashes = set()
+    for camera in ("17", "24"):
+        row = items[camera]
+        require(row["file"] == f"bands-{camera}.jpg" and
+                media_audit.digest("media/"+row["file"]) == row["sha256"], "Changed contact sheet")
+        hashes.update([row["sha256"], movies[camera]["sha256"], CAMPUS[f"media/campus-{camera}.jpg"]])
+    require(len(hashes) == 6, "Missing campus recordings or excerpts")
+    return hashes
+
+
 def history():
     for name, expected in PLAN["history"].items():
         require(media_audit.digest(name) == expected, "Recheck the prior inventory before adding data")
@@ -90,9 +118,11 @@ def history():
     supplement = focus_media.manifest()
     screened, screened_sha1 = focus_media.verify(supplement)
     full.update(screened)
+    full.update(campus_sources())
     legacy.update(screened_sha1)
     additions = sum(bool(x["seconds"]) for x in supplement["sources"])
     counts = dict(demoExcerpts=summary["clips"]+additions, demoOrigins=summary["origins"]+additions,
+                  campusOriginals=2, campusSheets=4, campusSessions=1,
                   extraPhotos=len(supplement["sources"])-additions,
                   additionalScreened=len(supplement["alsoViewed"]), focusManifest=focus_media.PIN,
                   relatedGroups=summary["knownGroups"]+additions, unknownLocations=summary["unknownLocations"],
@@ -114,6 +144,7 @@ def inspect_source(path, expected, prior):
             whole.update(block)
             old.update(block)
         require(whole.hexdigest() == expected, "Source digest mismatch")
+        require(old.hexdigest() != TIME_LAPSE_SHA1, "Time-lapse cannot establish elapsed time")
         require(old.hexdigest() not in legacy, "Previously used source")
         for count, known in prefixes:
             if f.tell() >= count:
@@ -122,14 +153,21 @@ def inspect_source(path, expected, prior):
                 f.seek(0, 2)
     cmd = ["ffprobe", "-v", "error", "-protocol_whitelist", "file",
            "-format_whitelist", "mov,avi,matroska,webm,mpegts,mpeg",
-           "-select_streams", "v:0", "-show_entries", "stream=width,height,duration:format=duration",
+           "-select_streams", "v:0", "-show_entries", "stream=width,height,duration:format=duration,format_name",
            "-of", "json", str(path)]
     raw = subprocess.run(cmd, check=True, capture_output=True, timeout=90)
     meta = json.loads(raw.stdout)
     stream = meta["streams"][0]
-    # Container duration may include a longer audio track. Decline an unknown
-    # video end instead of silently adding that tail to the quiet denominator.
+    # Do not use the container (which can include an audio tail) as the
+    # video duration. Only a narrow packet-based fallback is permitted.
+    w, h = stream["width"], stream["height"]
+    require(type(w) is type(h) is int and min(w, h) > 0, "Unknown video size")
     reported = stream.get("duration")
+    if reported in (None, "", "N/A") and meta.get("format", {}).get("format_name") == "matroska,webm":
+        local = packet_clock.probe(path)
+        video = local["streams"][0]
+        require((video["width"], video["height"]) == (w, h), "Video stream changed")
+        return min(w, h), max(w, h), packet_clock.webm_limit(local)
     require(reported not in (None, "", "N/A"), "Missing video stream duration")
     duration = Decimal(reported)
     require(duration.is_finite() and duration > 0, "Unknown video stream duration")
@@ -138,8 +176,6 @@ def inspect_source(path, expected, prior):
         bound = Decimal(container)
         require(bound.is_finite() and bound > 0, "Invalid container duration")
         duration = min(duration, bound)
-    w, h = stream["width"], stream["height"]
-    require(type(w) is type(h) is int and min(w, h) > 0, "Unknown video size")
     return min(w, h), max(w, h), int(duration*1000)
 
 
@@ -265,6 +301,7 @@ def freeze_document(registry, assignments, prior_counts, totals):
     """Private record. Only the counts can be considered for publication."""
     return dict(schema=1, intakeSHA256=digest(registry),
                 implementationSHA256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                packetClockSHA256=sha256(Path(packet_clock.__file__).read_bytes()).hexdigest(),
                 planSHA256=sha256(PLAN_FILE.read_bytes()).hexdigest(),
                 history=prior_counts, counts=totals, assignments=assignments)
 

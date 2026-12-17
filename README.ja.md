@@ -12,6 +12,28 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+## 途中で映像の一部が隠れても、1秒後に同じ人を追えますか？
+
+[**境界線を動かして比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1)　·　[両方が追跡を始めた場合](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1#paired)　·　[実験方法とデータ](docs/bands.ja.md)
+
+駐車場の映像で境界線を動かしてみてください。同じ検出結果を使い、5通りの追跡方法を比較できます。2秒の再生例では、映像の一部を人工的に隠しました。数値は、そのカメラの評価区間全体を事前に集計したものです。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/bands/mobile.ja.jpg">
+  <img src="docs/images/bands/compare.ja.jpg" alt="駐車場の元映像と遮蔽、追跡結果を比較したChromeの画面" width="100%">
+</picture>
+
+YOLO26sで毎秒3枚を処理し、中間の映像を一部隠したときに正しく追えた件数です。1人を1秒間隔で記録した2つの正解枠を1組とします。右の列は集計後に、両手法とも最初から追えた組だけを選び直した結果です。
+
+| カメラ | 全体 · OC-SORT → ARC-SORT¹ | 両方が開始 · 同じ順序 |
+| --- | ---: | ---: |
+| [17](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=17&rate=3&mask=1) | 63/432 → 96/432 | 63/92 → 77/92 |
+| [24](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1) | 84/279 → 104/279 | 84/97 → 86/97 |
+
+カメラ24では差が**20件から2件**に縮まりました。追跡を開始する条件も結果に影響します。2台で同じ演出場面を撮影したため、現場で自然に生じる遮蔽や別の場所での性能は分かりません。
+
+¹ 動きの情報のみを使用。映像の出典 — [ToCaDa 2.0.0 · CC BY 4.0](media/SOURCES.ja.md#bands-credits).
+
 ## 炎を捉えた枠が、なぜ検出として数えられないのか
 
 [**4つの映像を開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja)　·　[駐車場の場面へ](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=windsor)　·　[ブラウザで監視を試す](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&view=monitor)　·　[見方と再現手順](docs/incident.ja.md)

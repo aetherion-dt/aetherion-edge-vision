@@ -290,3 +290,13 @@ Silent excerpts with boxes, close-ups, pose overlays and timing labels. Each sou
 | 04 | GMDCSA-24 · [v2.0](https://zenodo.org/records/12921216) · [v2.1](https://zenodo.org/records/13354453) · Subject 2/Fall/13.mp4 · 0–8.9 s · Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 [Chrome](../research/capture-incident.cjs) · `channels` — CH 01–04 · `closeup` — CH 01 · `fire` — CH 02 · `phone` — CH 03
+
+<a id="bands-credits"></a>
+
+## Parking scene with a synthetic mask
+
+Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Charvillat, Alain Crouzil, André Péninon, Julien Pinquier, Florence Sèdes, Christine Sénac (2018). [Toulouse Campus Surveillance Dataset, 2.0.0](https://zenodo.org/records/3697806) · [10.5281/zenodo.3697806](https://doi.org/10.5281/zenodo.3697806) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The publisher reports that faces and plates were blurred. We kept that processing and took 13 frames from each of F2C17 and F2C24, scenario 2, from 218 to 220 seconds inclusive at 6 Hz. We removed audio, reduced each frame to 768 × 432 and encoded each view as a 4 × 4 JPEG sheet, leaving three cells unused. The viewer draws the six artificial strips. The browser screenshots contain excerpts and our charts. The excerpts and adaptations retain CC BY 4.0. No endorsement is implied.
+
+[bands-17.jpg](bands-17.jpg) · [bands-24.jpg](bands-24.jpg) · [SHA-256](bands-assets.json) · [ToCaDa](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)

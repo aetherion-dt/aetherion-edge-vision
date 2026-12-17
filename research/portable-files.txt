@@ -86,6 +86,9 @@ data/browser-timing-v1/soak/03.json.gz
 data/browser-timing-v1/soak/04.json.gz
 data/browser-timing-v1/soak/manifest.json
 data/browser-timing-v1/trace-index.csv
+docs/bands.ja.md
+docs/bands.ko.md
+docs/bands.md
 docs/browser-workers.ja.md
 docs/browser-workers.ko.md
 docs/browser-workers.md
@@ -110,6 +113,15 @@ docs/frame-clock.md
 docs/hardware.ja.md
 docs/hardware.ko.md
 docs/hardware.md
+docs/images/bands/compare.ja.jpg
+docs/images/bands/compare.jpg
+docs/images/bands/compare.ko.jpg
+docs/images/bands/mobile.ja.jpg
+docs/images/bands/mobile.jpg
+docs/images/bands/mobile.ko.jpg
+docs/images/bands/starts.ja.jpg
+docs/images/bands/starts.jpg
+docs/images/bands/starts.ko.jpg
 docs/images/browser-workers/bars.ja.jpg
 docs/images/browser-workers/bars.jpg
 docs/images/browser-workers/bars.ko.jpg
@@ -423,7 +435,14 @@ research/association-runs.json
 research/association_trial.py
 research/audit_captions.py
 research/bands-macos-arm64.txt
+research/bands-native.cjs
 research/bands-plan.json
+research/bands-runs.json
+research/bands_inputs.py
+research/bands_methods.py
+research/bands_preview.py
+research/bands_score.py
+research/bands_trial.py
 research/bench-runtime.cjs
 research/browser-input-plan.json
 research/browser-inputs.cjs
@@ -434,6 +453,7 @@ research/campus_frames.py
 research/campus_source.py
 research/campus_trial.py
 research/caption.py
+research/capture-bands.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
 research/capture-incident.cjs
@@ -446,6 +466,7 @@ research/causal.cjs
 research/causal.py
 research/check-actions.cjs
 research/check-alerts.cjs
+research/check-bands.cjs
 research/check-cadence-ui.cjs
 research/check-cadence-unit.cjs
 research/check-cadence.cjs
@@ -589,6 +610,7 @@ research/opportunity-plan.json
 research/ort-web.json
 research/package_browser_timing.py
 research/package_demo.py
+research/packet_clock.py
 research/paired-alert-plan.json
 research/paired_alerts.py
 research/paired_summary.py
@@ -689,6 +711,7 @@ research/validation-protocol.ko.md
 research/validation-protocol.md
 research/verify_aerial.py
 research/verify_association.py
+research/verify_bands.py
 research/verify_browser_timing.py
 research/verify_campus.py
 research/verify_endurance.py
@@ -723,6 +746,7 @@ test_alert_review.py
 test_alert_study.py
 test_aspect_audit.py
 test_association.py
+test_bands.py
 test_browser_inputs.py
 test_browser_timing_release.py
 test_cadence.py
@@ -748,6 +772,7 @@ test_local_playback.py
 test_media_audit.py
 test_offline.py
 test_operations.py
+test_packet_clock.py
 test_prefix.py
 test_prepare_inputs.py
 test_range.py

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "origin": "https://zenodo.org/records/3697806",
+  "license": "CC BY 4.0",
+  "source": "scenario 2, F2C17 and F2C24, version 2.0.0",
+  "plan": "89b07e3942190b604789e561fbef56b2703cb8eb1442c12313cc7b0ab1731ac5",
+  "selection": "annotation counts before prediction",
+  "start": 219,
+  "ticks": [
+    1308,
+    1309,
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319,
+    1320
+  ],
+  "hz": 6,
+  "width": 768,
+  "height": 432,
+  "columns": 4,
+  "rows": 4,
+  "frames": "Publisher blur, no audio. Resized and tiled. No detector overlays.",
+  "images": {
+    "17": {
+      "file": "bands-17.jpg",
+      "bytes": 1522808,
+      "sha256": "33f059939043e4ae984780c932dc0a98c30e0dd5537588dd48d3e85b09be0b11"
+    },
+    "24": {
+      "file": "bands-24.jpg",
+      "bytes": 1701764,
+      "sha256": "c8949f9bb03a73e4d05d2b90b3143df2fdcb20deae027edafffb07cb9f572939"
+    }
+  }
+}

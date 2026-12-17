@@ -12,6 +12,28 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+## Can a tracker still follow the same person a second later?
+
+[**Move the divider ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1)　·　[Compare both starting decisions](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1#paired)　·　[Method and data](docs/bands.md)
+
+Drag across a parking scene. Compare five tracking methods on exactly the same detections. The two-second replay shows a synthetic obstruction. The precomputed counts cover all selected intervals in that view.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/bands/mobile.jpg">
+  <img src="docs/images/bands/compare.jpg" alt="Parking scene, movable mask and paired link counts in Chrome" width="100%">
+</picture>
+
+Correct links at 3 observations/s with YOLO26s and the synthetic mask. Each reference pair is one annotated person at two instants. The second comparison is a smaller group selected after scoring.
+
+| View | All · OC-SORT → ARC-SORT¹ | Both started · same order |
+| --- | ---: | ---: |
+| [17](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=17&rate=3&mask=1) | 63/432 → 96/432 | 63/92 → 77/92 |
+| [24](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1) | 84/279 → 104/279 | 84/97 → 86/97 |
+
+In camera 24 the difference falls from **20 to 2**. The decision to start a track matters. Both cameras cover the same staged session. This test does not measure performance under natural occlusion.
+
+¹ Motion only. Preview adapted from — [ToCaDa 2.0.0 · CC BY 4.0](media/SOURCES.md#bands-credits).
+
 ## Why can a box line up with the flames and still miss the cutoff?
 
 [**Open all four channels ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en)　·　[Jump to the parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en&moment=windsor)　·　[Run the monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en&view=monitor)　·　[How to read the results](docs/incident.md)

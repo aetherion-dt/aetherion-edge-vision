@@ -4,6 +4,9 @@
   "previous": {
     "demoExcerpts": 41,
     "demoOrigins": 37,
+    "campusOriginals": 2,
+    "campusSheets": 4,
+    "campusSessions": 1,
     "extraPhotos": 2,
     "additionalScreened": 4,
     "focusManifest": "703accd70551b0ca61cc7a33ec5e9c33456c29c2a30d02d141d02785d8452490",
@@ -11,7 +14,7 @@
     "unknownLocations": 10,
     "cauca": 100,
     "gmd": 160,
-    "fullSHA256": 342,
+    "fullSHA256": 348,
     "sourceSHA1": 36,
     "prefixSHA256": 1,
     "reusableAsUnseen": 0

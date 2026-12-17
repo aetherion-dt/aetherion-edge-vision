@@ -48,8 +48,14 @@ class History(TestCase):
         counts, hashes, legacy, prefixes = field.history()
         self.assertEqual(counts["demoExcerpts"], 41)
         self.assertEqual(counts["reusableAsUnseen"], 0)
-        self.assertEqual((len(hashes), len(legacy), len(prefixes)), (342, 36, 1))
+        self.assertEqual((len(hashes), len(legacy), len(prefixes)), (348, 36, 1))
         self.assertEqual((counts["extraPhotos"], counts["additionalScreened"]), (2, 4))
+        self.assertTrue(field.campus_sources() <= hashes)
+        self.assertEqual((counts["campusOriginals"], counts["campusSheets"],
+                          counts["campusSessions"]), (2, 4, 1))
+        for row in field.media_audit.read("research/two-view-inputs.json")["videos"].values():
+            with self.assertRaisesRegex(ValueError, "Previously used"):
+                field.inspect_source(Path("none"), row["sha256"], ({}, hashes, legacy, prefixes))
         extra = field.focus_media.manifest()
         for row in extra["sources"] + extra["alsoViewed"]:
             self.assertIn(row["originSHA256"], hashes)

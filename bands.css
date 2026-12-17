@@ -1,0 +1,1253 @@
+#bandLab {
+  --bg: #0a1421;
+  --field: #172538;
+  --edge: #35465d;
+  --wide: #91baff;
+  --mint: #65e0bb;
+  --shade: #90a1b8;
+  --c0: #687b92;
+  --c1: #ae99ec;
+  --c2: #d4ab66;
+  --c3: #eb8a86;
+  --c4: #92c4ef;
+  --c5: #4bc2a0;
+  --font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color: var(--ink);
+  margin: 0 auto;
+  padding: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  max-width: 1440px;
+  font-variant-numeric: tabular-nums;
+}
+html.day #bandLab {
+  --bg: #f4f8fc;
+  --field: #eaf1f9;
+  --edge: #bacadb;
+  --wide: #275ca8;
+  --mint: #06715d;
+  --shade: #48617a;
+  --c0: #8494a7;
+  --c1: #8368c0;
+  --c2: #af7817;
+  --c3: #c24a41;
+  --c4: #528ad4;
+  --c5: #008466;
+}
+#bandLab [hidden] {
+  display: none !important;
+}
+#bandLab :where(h1, h2, h3, p, label, button, span, a, b, strong, dd, dt) {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#bandLab :where(input, select, button, summary, a) {
+  touch-action: manipulation;
+}
+#bandLab :where(a, button, select, summary, canvas):focus-visible {
+  outline: 3px solid var(--wide);
+  outline-offset: 3px;
+}
+#bandLab :is(h1, h2, h3) {
+  color: var(--ink);
+  letter-spacing: -0.038em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+#bandLab h1 {
+  font-size: clamp(25px, 2.35vw, 36px);
+  margin: 7px 0 10px;
+  letter-spacing: -0.045em;
+}
+#bandLab h2 {
+  font-size: clamp(18px, 1.32vw, 21px);
+}
+#bandLab h3 {
+  font-size: 16px;
+}
+#bandLab p {
+  color: var(--dim);
+  margin: 0;
+}
+#bandLab a {
+  color: var(--mint);
+  font-weight: 650;
+}
+#bandLab a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#bandLab i[data-icon] {
+  display: inline-flex;
+  align-items: center;
+}
+#bandLab svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+#bandLab :is(button, select) {
+  min-width: 0;
+  min-height: 39px;
+  padding: 8px 12px;
+  white-space: normal;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+}
+#bandLab button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+#bandLab button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+#bandLab :is(select, button:not(:disabled)):hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+#bandLab button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--chip);
+  border-color: var(--mint);
+}
+#bandLab
+  :is(
+    .btTop,
+    .btTopActions,
+    .btPanelTop,
+    .btTitle,
+    .btTools,
+    .btInline,
+    .btTransport,
+    .btHint,
+    .btEnd
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#bandLab .btTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin: 18px 0 23px;
+}
+#bandLab .btTop > div:first-child {
+  flex: 1 1 680px;
+  min-width: 0;
+}
+#bandLab .btTop p {
+  font-size: clamp(14px, 1.12vw, 16px);
+}
+#bandLab .btBack,
+#bandLab .btTopActions {
+  font-size: 13px;
+}
+#bandLab .btTopActions {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  position: relative;
+}
+#btToast:not(:empty) {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  border: 1px solid var(--line);
+  padding: 9px 13px;
+  z-index: 5;
+  background: var(--surface);
+  border-radius: 9px;
+  color: var(--mint);
+  max-width: 100%;
+}
+#btPending {
+  color: var(--dim);
+  font-size: 15px;
+  padding: 30px 0;
+}
+#bandLab .btTools {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 13px 18px 16px;
+  display: grid;
+  grid-template-columns: 1.45fr 0.88fr 1.2fr 1.32fr auto;
+  align-items: end;
+  border-radius: 15px;
+  margin: 0 0 14px;
+  gap: 12px;
+}
+#bandLab .btField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+#bandLab .btField > span,
+#bandLab .btInline > span,
+#bandLab .btMatch label span {
+  color: var(--dim);
+  font-weight: 620;
+  font-size: 12.5px;
+}
+#bandLab .btChoice {
+  display: flex;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--bg);
+  min-width: 0;
+  padding: 2px;
+  gap: 3px;
+}
+#bandLab .btChoice button {
+  border: 1px solid transparent;
+  flex: 1 1 auto;
+  border-radius: 7px;
+  background: transparent;
+  padding: 5px 7px;
+  line-height: 1.3;
+  min-height: 34px;
+  font-weight: 610;
+  color: var(--dim);
+}
+#bandLab .btChoice button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: color-mix(in srgb, var(--mint) 48%, transparent);
+  background: var(--chip);
+}
+#bandLab .btChoice button:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--shade);
+}
+#bandLab .btChoice :focus-visible {
+  outline-offset: 0;
+}
+#bandLab #btRate button {
+  flex: 1;
+  font-family: var(--font);
+  font-size: 15px;
+}
+#bandLab .btField > select,
+#bandLab #btReset {
+  min-height: 40px;
+}
+#bandLab .btPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+#bandLab .btPanel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: clamp(15px, 1.5vw, 23px);
+  scroll-margin-top: 20px;
+}
+#bandLab .btPanelTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  margin-bottom: 15px;
+}
+#bandLab .btTag {
+  font-weight: 620;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+#bandLab .btSummary .btTag {
+  color: var(--mint);
+  background: var(--chip);
+}
+#btScene {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  border-radius: 12px;
+  background: #09141f;
+}
+#bandLab #btFrame {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  min-width: 0;
+  align-self: center;
+}
+#btScene[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #567284;
+  border-bottom-color: #83eac6;
+  border-radius: 50%;
+  animation: btturn 0.8s linear infinite;
+}
+@keyframes btturn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#btImageFail {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 12px;
+}
+#btImageFail span {
+  width: 100%;
+  text-align: center;
+}
+#bandLab .btStamp,
+#btMaskStamp {
+  position: absolute;
+  pointer-events: none;
+  display: inline-flex;
+  background: rgba(8, 20, 32, 0.89);
+  border-radius: 7px;
+  font-family: var(--font);
+  padding: 5px 9px;
+  font-size: clamp(11px, 1vw, 13px);
+  top: 11px;
+  left: 11px;
+  gap: 10px;
+  line-height: 1.3;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+#btCamBadge {
+  color: #8debd3;
+}
+#btMaskStamp {
+  bottom: 11px;
+  right: 11px;
+  left: auto;
+  top: auto;
+  font-family: inherit;
+  font-weight: 630;
+}
+#btMaskStamp.btActive {
+  color: #ffe1b4;
+}
+#bandLab .btTransport {
+  gap: 7px;
+  margin: 12px 0 5px;
+  flex-wrap: wrap;
+}
+#bandLab .btTransport button {
+  min-height: 36px;
+  padding: 7px 9px;
+}
+#bandLab #btPlay {
+  min-width: 46px;
+  color: var(--mint);
+  background: var(--chip);
+  border-color: transparent;
+}
+#bandLab #btZoom {
+  margin-left: auto;
+}
+#btClock {
+  font: 600 14px/1.4 var(--font);
+  letter-spacing: -0.03em;
+  margin: 0 3px;
+}
+#bandLab .btTimeline {
+  position: relative;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+#bandLab .btRuler {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  align-items: center;
+  min-width: 0;
+}
+#bandLab .btRuler > * {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  position: relative;
+}
+#bandLab .btRuler button:focus-visible {
+  outline-offset: 0;
+}
+#bandLab .btRuler > *:before {
+  content: "";
+  display: block;
+  height: 12px;
+  width: 90%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 4px,
+    var(--edge) 4px 6px
+  );
+}
+#bandLab .btRuler button:before {
+  height: 19px;
+  background: var(--wide);
+}
+#bandLab .btRuler button.btHistory:before {
+  background: var(--shade);
+  height: 14px;
+}
+#bandLab .btRuler button.btGrey:before {
+  background: var(--gold);
+}
+#bandLab .btRuler button.btEdge:before {
+  background: var(--mint);
+}
+#bandLab .btRuler button[aria-current="true"]:before {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  width: 69%;
+  height: 20px;
+}
+#bandLab .btRuler button:hover:before {
+  filter: brightness(1.12);
+  height: 23px;
+}
+#bandLab .btCaptions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--dim);
+}
+#bandLab .btCaptions span:last-child {
+  text-align: right;
+}
+#bandLab .btCaptions b {
+  color: var(--mint);
+  text-align: center;
+}
+#bandLab .btHint {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 12px 0 8px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#btSlots {
+  color: var(--ink);
+  font-weight: 550;
+}
+#bandLab .btCredit {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--dim);
+}
+#bandLab .btSummary {
+  display: flex;
+  flex-direction: column;
+}
+#bandLab .btInline {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 11px;
+}
+#bandLab .btInline select {
+  flex: 1 1 155px;
+  max-width: 78%;
+  padding-block: 6px;
+}
+#bandLab :is(#btPopulation, .btNote) {
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+#bandLab #btBasis {
+  margin: 13px 0 1px;
+}
+#bandLab #btBasis button {
+  flex: 1 1 50%;
+}
+#bandLab .btMatch {
+  padding: 16px 0 14px;
+  display: grid;
+  grid-template-columns: minmax(140px, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: center;
+}
+#bandLab .btMatch + .btMatch {
+  border-top: 1px solid var(--line);
+}
+#bandLab .btMatch label {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#bandLab .btMatch label span {
+  color: var(--wide);
+}
+#bandLab #btMatchB label span {
+  color: var(--mint);
+}
+#bandLab .btMatch select {
+  width: 100%;
+  padding: 7px 8px;
+}
+#bandLab .btMetric {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  color: var(--dim);
+}
+#bandLab .btMetric strong {
+  font-size: clamp(28px, 2.6vw, 42px);
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -0.055em;
+}
+#bandLab .btMetric b {
+  color: var(--wide);
+  font: 600 clamp(14px, 1.28vw, 21px)/1.2 var(--font);
+  letter-spacing: -0.05em;
+  margin-left: auto;
+}
+#bandLab #btMatchB .btMetric b {
+  color: var(--mint);
+}
+#bandLab .btLine {
+  height: 9px;
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--field);
+  border-radius: 10px;
+  margin: 9px 0;
+}
+#bandLab .btLine i {
+  display: block;
+  background: var(--wide);
+  flex-shrink: 0;
+}
+#bandLab .btMatch p {
+  font-size: 12.5px;
+}
+#bandLab #btMatchB .btLine i,
+#bandLab .btTiny:last-child .btLine i {
+  background: var(--mint);
+}
+#bandLab .btBottom {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 12px 15px;
+  border-radius: 11px;
+  margin-top: auto;
+}
+#bandLab .btBottom strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+#bandLab .btBottom p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+#bandLab :is(.btTable, .btAnalysis, .btNotes) {
+  margin-top: 14px;
+}
+#bandLab .btTable .btPanelTop {
+  margin-bottom: 5px;
+}
+#btCondition {
+  font-size: 13px;
+}
+#bandLab .btResultRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.95fr) minmax(0, 1.35fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+#btRows {
+  margin-top: 19px;
+}
+#bandLab .btName {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+#bandLab .btName b {
+  font-size: 14px;
+  font-weight: 650;
+}
+#bandLab .btName i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--wide);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--field);
+}
+#bandLab .btName i.btPickB {
+  background: var(--chip);
+  color: var(--mint);
+}
+#bandLab .btBreak {
+  height: 14px;
+  margin: 0;
+  border-radius: 5px;
+}
+#bandLab .btResultRow dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+}
+#bandLab .btResultRow dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  gap: 3px;
+}
+#bandLab .btResultRow dt {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--dim);
+  font-weight: 580;
+}
+#bandLab .btResultRow dd {
+  margin: 0;
+  font: 600 16px/1.3 var(--font);
+}
+#bandLab .btResultRow dl > div:first-child dd {
+  color: var(--mint);
+}
+#bandLab .btResultRow dt:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+  background: var(--dot);
+}
+#bandLab [data-color="0"] {
+  --dot: var(--c0);
+}
+#bandLab [data-color="1"] {
+  --dot: var(--c1);
+}
+#bandLab [data-color="2"] {
+  --dot: var(--c2);
+}
+#bandLab [data-color="3"] {
+  --dot: var(--c3);
+}
+#bandLab [data-color="4"] {
+  --dot: var(--c4);
+}
+#bandLab [data-color="5"] {
+  --dot: var(--c5);
+}
+#bandLab .btBreak i {
+  background: var(--dot);
+}
+#btDefinitions {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  margin-top: 2px;
+}
+#btDefinitions summary {
+  font-weight: 610;
+  color: var(--mint);
+  cursor: pointer;
+  line-height: 1.8;
+}
+#btGlossary {
+  display: grid;
+  grid-template-columns: fit-content(32%) 1fr;
+  gap: 10px 16px;
+  align-items: baseline;
+  margin: 13px 0 0;
+}
+#btGlossary dt {
+  font-weight: 610;
+}
+#btGlossary dd {
+  color: var(--dim);
+  margin: 0;
+}
+#bandLab .btCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+#bandLab .btCards article {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--bg);
+  padding: clamp(13px, 1.5vw, 22px);
+}
+#bandLab .btSub {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin: 12px 0;
+}
+#bandLab .btTitle {
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 13px;
+  align-items: baseline;
+}
+#bandLab .btTitle strong {
+  font: 700 21px/1.2 var(--font);
+  color: var(--ink);
+}
+#bandLab .btTiny {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 88px minmax(12px, 1fr) 38px;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dim);
+  margin: 3px 0;
+}
+#bandLab .btTiny b {
+  color: var(--ink);
+  font: 600 15px var(--font);
+  text-align: right;
+}
+#bandLab .btCards .btAmber {
+  color: var(--gold);
+  margin-top: 9px;
+}
+#btAfterword {
+  color: var(--dim);
+  line-height: 1.6;
+  margin: 5px 0 12px;
+}
+#bandLab .btNotes ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 34px;
+  padding: 0;
+  margin: 18px 0;
+  color: var(--dim);
+  list-style-position: outside;
+}
+#bandLab .btNotes li {
+  margin-left: 19px;
+}
+#bandLab .btNotes li::marker {
+  color: var(--mint);
+  font-weight: 700;
+}
+#bandLab .btNotes p {
+  font-weight: 580;
+  color: var(--gold);
+}
+#bandLab .btEnd {
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  font-size: 13px;
+}
+@media (max-width: 1190px) {
+  #bandLab .btPair {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+  }
+  #bandLab .btMatch {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  #bandLab .btTools {
+    grid-template-columns: 1.35fr 0.81fr 1fr 1.15fr auto;
+    padding-inline: 12px;
+  }
+  #bandLab .btResultRow {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr) minmax(0, 3.2fr);
+  }
+  #bandLab .btMedia {
+    align-self: start;
+  }
+}
+@media (max-width: 968px) {
+  #bandLab .btTools {
+    grid-template-columns: 1.14fr 1fr auto;
+    gap: 10px 15px;
+  }
+  #bandLab .btTools .btField:nth-child(3) {
+    grid-row: 2;
+  }
+  #bandLab .btTools .btField:nth-child(4) {
+    grid-row: 2;
+  }
+  #bandLab #btReset {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  #bandLab .btPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #bandLab .btResultRow {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 10px;
+  }
+  #bandLab .btResultRow dl {
+    grid-column: 1/-1;
+  }
+  #bandLab .btNotes ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  #bandLab .btMatch {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 700px) {
+  #bandLab .btTop {
+    margin: 10px 0 14px;
+    gap: 11px;
+  }
+  #bandLab .btTools {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #bandLab #btReset {
+    grid-row: auto;
+    grid-column: 1/-1;
+    min-height: 34px;
+    padding: 5px;
+  }
+  #bandLab .btChoice button {
+    padding: 5px;
+    min-height: 34px;
+  }
+  #bandLab .btCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #bandLab .btMedia {
+    padding: 13px;
+  }
+  #bandLab .btInline select {
+    max-width: 100%;
+  }
+  #bandLab .btMatch {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  #bandLab .btPanelTop {
+    margin-bottom: 10px;
+  }
+  #bandLab .btStamp,
+  #btMaskStamp {
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 535px) {
+  #bandLab .btTopActions {
+    font-size: 12px;
+    gap: 8px;
+    justify-content: space-between;
+    flex: 1;
+  }
+  #bandLab .btTopActions button {
+    padding: 7px 8px;
+  }
+  #bandLab .btPanel {
+    padding: 12px;
+  }
+  #bandLab .btRuler > * {
+    min-height: 34px;
+  }
+  #bandLab .btTimeline {
+    padding-bottom: 8px;
+  }
+  #bandLab .btTools {
+    padding: 10px;
+    align-items: stretch;
+  }
+  #bandLab .btField {
+    grid-template-rows: auto 1fr;
+    gap: 4px;
+  }
+  #bandLab .btChoice button {
+    font-size: 12.5px;
+  }
+  #bandLab .btMatch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  #bandLab .btMatch label {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  #bandLab .btMatch select {
+    padding: 7px;
+  }
+  #bandLab .btMetric strong {
+    font-size: 32px;
+  }
+  #bandLab .btMetric b {
+    font-size: 19px;
+  }
+  #bandLab .btResultRow {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0;
+  }
+  #bandLab .btResultRow dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 4px;
+  }
+  #bandLab .btBreak {
+    height: 10px;
+  }
+  #bandLab .btCaptions {
+    font-size: 11px;
+  }
+  #bandLab .btTransport {
+    gap: 4px;
+  }
+  #bandLab #btPlay {
+    min-width: 36px;
+  }
+  #bandLab #btZoom span {
+    display: none;
+  }
+  #btClock {
+    font-size: 13px;
+  }
+}
+@media (max-width: 405px) {
+  #bandLab .btTools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 9px;
+  }
+  #bandLab .btTools .btField:nth-child(1) {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #bandLab .btTools .btField:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #bandLab .btTools .btField:nth-child(3) {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  #bandLab .btTools .btField:nth-child(4) {
+    grid-column: 1/-1;
+    grid-row: 4;
+  }
+  #bandLab #btReset {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 40px;
+  }
+  #bandLab .btPanelTop {
+    gap: 6px;
+  }
+  #bandLab .btPanelTop h2 {
+    font-size: 17px;
+  }
+  #bandLab .btTransport button {
+    padding: 6px;
+    min-width: 30px;
+  }
+  #bandLab .btTiny {
+    grid-template-columns: 74px minmax(10px, 1fr) 28px;
+  }
+  #bandLab h1 {
+    font-size: 24px;
+  }
+  #btClock {
+    font-size: 12px;
+    margin: 0 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #btScene[aria-busy="true"]::after {
+    animation: none;
+  }
+}
+
+/* The shared switch also styles unscoped elements on older pages. */
+html.day #bandLab :is(button, select) {
+  color: var(--ink) !important;
+  border-color: var(--edge) !important;
+  background: var(--surface) !important;
+}
+html.day #bandLab .btChoice button {
+  color: var(--dim) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html.day #bandLab button:is([aria-pressed="true"], #btPlay) {
+  color: var(--mint) !important;
+  border-color: var(--mint) !important;
+  background: var(--chip) !important;
+}
+html.day #bandLab button:enabled:hover {
+  color: #fff !important;
+  background: #006453 !important;
+  border-color: #006453 !important;
+}
+html.day #bandLab #btMain article {
+  background: var(--bg) !important;
+}
+#bandLab .btChoice button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--mint);
+  font-weight: 760;
+}
+#bandLab #btTicks > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  place-items: center;
+  min-width: 0;
+}
+#bandLab #btTicks > button,
+html.day #bandLab #btTicks > button:enabled:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+#bandLab #btTicks > button:before {
+  width: 78%;
+  height: 17px;
+  border-radius: 3px;
+}
+#bandLab #btTicks > button.btHistory:before {
+  height: 12px;
+}
+#bandLab #btTicks > button[aria-current="true"]:before {
+  height: 20px;
+  width: 64%;
+  outline-offset: 2px;
+}
+#bandLab #btTicks > button:is(:hover, :focus-visible):before {
+  height: 23px;
+}
+#bandLab #btTicks > span:before {
+  width: 76%;
+  height: 10px;
+}
+#bandLab .btSummary .btMatch select {
+  font-size: 12.5px;
+}
+#bandLab #btTicks :is(button, span) {
+  max-height: 40px;
+}
+@media (max-width: 535px) {
+  #bandLab .btTop p {
+    line-height: 1.35;
+    font-size: 13px;
+  }
+  #bandLab .btTopActions {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  #bandLab #btShare {
+    min-height: 36px;
+  }
+  #bandLab .btHint {
+    font-size: 12.5px;
+  }
+  #bandLab .btMatch select {
+    padding-inline: 7px;
+  }
+}
+@media (min-width: 365px) and (max-width: 535px) {
+  #bandLab .btTools {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 9px 8px;
+    align-items: stretch;
+  }
+  #bandLab .btTools .btField:nth-child(1) {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  #bandLab .btTools .btField:nth-child(2) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #bandLab .btTools .btField:nth-child(3) {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  #bandLab .btTools .btField:nth-child(4) {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  #bandLab #btReset {
+    grid-column: 1/-1;
+    grid-row: auto;
+    min-height: 32px;
+  }
+  #bandLab .btTools .btChoice button {
+    padding-inline: 3px;
+    min-width: 0;
+  }
+  #bandLab #btCamera button {
+    flex: 1 1 50%;
+  }
+  #bandLab .btTools .btField {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  #bandLab .btTools .btField > span {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1305px) {
+  #bandLab .btTools {
+    gap: 8px;
+    grid-template-columns: 1.4fr 0.87fr 1.16fr 1.25fr auto;
+  }
+  #bandLab .btChoice button {
+    padding-inline: 5px;
+  }
+  #bandLab .btMatch {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  #bandLab #btRate button {
+    padding-inline: 2px;
+  }
+  #bandLab .btResultRow {
+    gap: 12px;
+  }
+}
+
+#btWipe {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  outline: none !important;
+}
+#btWipe::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(1px, var(--split), calc(100% - 2px));
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 4px #000b;
+  transform: translateX(-1px);
+}
+#btWipe > span {
+  position: absolute;
+  left: clamp(23px, var(--split), calc(100% - 23px));
+  top: 50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #f6fffc;
+  color: #073a36;
+  cursor: ew-resize;
+  font:
+    700 21px/1.1 system-ui,
+    sans-serif;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  box-shadow: 0 1px 7px #08101e88;
+  touch-action: none;
+}
+#btWipe:focus-visible > span,
+#btWipe > span:hover {
+  outline: 3px solid #0d6ce1;
+  outline-offset: 2px;
+}
+#btOriginal {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(8, 20, 32, 0.89);
+  border-radius: 7px;
+  bottom: 11px;
+  left: 11px;
+  font-weight: 630;
+  padding: 5px 9px;
+  font-size: clamp(11px, 1vw, 13px);
+  line-height: 1.3;
+  color: #a4f9df;
+}
+@media (max-width: 700px) {
+  #btOriginal {
+    padding: 4px 7px;
+  }
+}
+#btScheduler {
+  margin: 15px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 15px;
+  background: var(--bg);
+  border-radius: 10px;
+  align-items: center;
+}
+#btScheduler label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: 13px;
+  font-weight: 620;
+  cursor: pointer;
+}
+#btIdle {
+  margin: 0;
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--mint);
+}
+#btIdleInfo {
+  font-size: 12.5px;
+  flex: 1 1 300px;
+}
+#bandLab #btSign {
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 610;
+}

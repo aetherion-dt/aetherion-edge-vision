@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>Tracking through gaps · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Use two real views of a campus parking area to compare one-second links at 1, 2, 3 and 6 Hz. Inspect failures and withheld results with identical person detections."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/bands.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="bands.css" />
+  </head>
+  <body>
+    <main id="bandLab" translate="no">
+      <header class="btTop">
+        <div>
+          <a class="btBack" href="continuity.html"
+            ><span aria-hidden="true">←</span>
+            <span data-word="back">One-second links</span></a
+          >
+          <h1 data-word="title">
+            Can a tracker pick up the same person a second later?
+          </h1>
+          <p data-word="lead">
+            Compare tracking rules on exactly the same detections in two views
+            of a campus parking area.
+          </p>
+        </div>
+        <div class="btTopActions">
+          <a href="#breakdown"
+            ><span data-word="allRules">All five methods</span> ↓</a
+          >
+          <button type="button" id="btShare">
+            <i data-icon="link"></i><span data-word="copy">Copy this view</span>
+          </button>
+          <span id="btToast" role="status"></span>
+        </div>
+      </header>
+      <div id="btPending" role="status">
+        <span data-word="loading">Checking the study…</span>
+        <button type="button" id="btRetry" hidden data-word="retry">
+          Try again
+        </button>
+      </div>
+      <div id="btData" hidden>
+        <div class="btTools">
+          <div class="btField">
+            <span id="btCamLabel" data-word="view"></span>
+            <div
+              class="btChoice"
+              id="btCamera"
+              role="group"
+              aria-labelledby="btCamLabel"
+            >
+              <button data-cam="24" data-word="high"></button
+              ><button data-cam="17" data-word="side"></button>
+            </div>
+          </div>
+          <label class="btField"
+            ><span data-word="detector"></span
+            ><select id="btModel">
+              <option value="scale">YOLO26s</option>
+              <option value="vehicle">YOLO11n</option>
+            </select></label
+          >
+          <div class="btField">
+            <span id="btRateLabel" data-word="rate"></span>
+            <div
+              class="btChoice"
+              id="btRate"
+              role="group"
+              aria-labelledby="btRateLabel"
+            >
+              <button data-rate="1">1</button><button data-rate="2">2</button
+              ><button data-rate="3">3</button><button data-rate="6">6</button>
+            </div>
+          </div>
+          <div class="btField">
+            <span id="btMaskLabel" data-word="maskLabel"></span>
+            <div
+              class="btChoice"
+              id="btMask"
+              role="group"
+              aria-labelledby="btMaskLabel"
+            >
+              <button data-mask="0" data-word="clear"></button
+              ><button data-mask="1" data-word="covered"></button>
+            </div>
+          </div>
+          <button type="button" id="btReset">
+            <i data-icon="reset"></i><span data-word="reset"></span>
+          </button>
+        </div>
+        <div class="btPair">
+          <section class="btPanel btMedia" aria-labelledby="btViewTitle">
+            <div class="btPanelTop">
+              <h2 id="btViewTitle"></h2>
+              <span class="btTag" data-word="sample"></span>
+            </div>
+            <div id="btScene">
+              <canvas
+                width="1536"
+                height="864"
+                id="btFrame"
+                role="img"
+                tabindex="0"
+              ></canvas>
+              <div class="btStamp" aria-hidden="true">
+                <span id="btCamBadge"></span><span id="btStamp"></span>
+              </div>
+              <span id="btMaskStamp" aria-hidden="true"></span>
+              <span
+                id="btOriginal"
+                aria-hidden="true"
+                data-word="original"
+                hidden
+              ></span>
+              <div
+                role="slider"
+                id="btWipe"
+                data-label="wipe"
+                tabindex="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="52"
+                hidden
+              >
+                <span aria-hidden="true">‹ ›</span>
+              </div>
+              <div id="btImageFail" hidden>
+                <span data-word="imageFail"></span
+                ><button
+                  type="button"
+                  id="btRetryImg"
+                  data-word="retry"
+                ></button>
+              </div>
+            </div>
+            <div class="btTransport">
+              <button id="btPlay" data-label="play">
+                <i data-icon="play"></i>
+              </button>
+              <button id="btPrev" data-label="prev">
+                <i data-icon="prev"></i>
+              </button>
+              <output id="btClock"></output>
+              <button id="btNext" data-label="next">
+                <i data-icon="next"></i>
+              </button>
+              <button id="btZoom" aria-pressed="false">
+                <i data-icon="zoom"></i><span data-word="zoom"></span>
+              </button>
+            </div>
+            <div class="btTimeline">
+              <div
+                class="btRuler"
+                id="btTicks"
+                role="group"
+                data-label="timeline"
+              ></div>
+              <div class="btCaptions">
+                <span data-word="warmup"></span><b data-word="begin"></b
+                ><span data-word="end"></span>
+              </div>
+            </div>
+            <div class="btHint">
+              <span id="btSlots"></span><span id="btHint"></span>
+            </div>
+            <div class="btCredit">
+              <a
+                href="https://zenodo.org/records/3697806"
+                target="_blank"
+                rel="noreferrer"
+                >ToCaDa 2.0.0 ↗</a
+              >
+              · <span data-word="credit"></span> ·
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noreferrer"
+                >CC BY 4.0</a
+              >
+            </div>
+          </section>
+          <section class="btPanel btSummary" aria-labelledby="btResultTitle">
+            <div class="btPanelTop">
+              <h2 id="btResultTitle" data-word="score"></h2>
+              <span class="btTag" data-word="offline"></span>
+            </div>
+            <label class="btInline"
+              ><span data-word="group"></span
+              ><select id="btGroup">
+                <option value="all" data-word="all"></option>
+                <option value="multi" data-word="multi"></option>
+                <option value="overlap" data-word="overlap"></option>
+                <option value="band" data-word="band"></option></select
+            ></label>
+            <p id="btPopulation"></p>
+            <div id="btBasis" class="btChoice" role="group" data-label="choose">
+              <button data-basis="all" data-word="reference"></button
+              ><button data-basis="paired" data-word="paired"></button>
+            </div>
+            <p class="btSign" id="btSign" hidden data-word="clockActive"></p>
+            <div class="btMatch" id="btMatchA">
+              <label
+                ><span data-word="methodA"></span
+                ><select id="btLeft"></select
+              ></label>
+              <div id="btFirst"></div>
+            </div>
+            <div class="btMatch" id="btMatchB">
+              <label
+                ><span data-word="methodB"></span
+                ><select id="btRight"></select
+              ></label>
+              <div id="btSecond"></div>
+            </div>
+            <div class="btBottom" aria-live="polite" aria-atomic="true">
+              <strong id="btDelta"></strong>
+              <p id="btReading"></p>
+            </div>
+            <p class="btNote" data-word="why"></p>
+          </section>
+        </div>
+        <section
+          class="btPanel btTable"
+          id="breakdown"
+          aria-labelledby="btTableTitle"
+        >
+          <div class="btPanelTop">
+            <h2 id="btTableTitle" data-word="detail"></h2>
+            <a href="#bandLab"><span data-word="modify"></span> ↑</a>
+          </div>
+          <p id="btCondition"></p>
+          <div id="btScheduler">
+            <label
+              ><input
+                id="btIdle"
+                type="checkbox"
+                aria-describedby="btIdleInfo" />
+              <span data-word="clock"></span
+            ></label>
+            <p id="btIdleInfo" data-word="clockDetail"></p>
+          </div>
+          <div id="btRows"></div>
+          <details id="btDefinitions">
+            <summary data-word="meaning"></summary>
+            <dl id="btGlossary"></dl>
+          </details>
+        </section>
+        <section
+          class="btPanel btAnalysis"
+          id="paired"
+          aria-labelledby="btExplain"
+        >
+          <div class="btPanelTop">
+            <h2 id="btExplain" data-word="explain"></h2>
+            <span class="btTag" data-word="primary"></span>
+          </div>
+          <p data-word="anchor"></p>
+          <div class="btCards" id="btMain"></div>
+          <div id="btAfterword"></div>
+          <button id="btPreset" data-word="preset"></button>
+        </section>
+        <section class="btPanel btNotes" aria-labelledby="btCaution">
+          <h2 id="btCaution" data-word="limits"></h2>
+          <ol>
+            <li data-word="setup"></li>
+            <li data-word="meaningMask"></li>
+            <li data-word="caveat"></li>
+          </ol>
+          <p data-word="warning"></p>
+        </section>
+        <div class="btEnd">
+          <a href="./"
+            ><span aria-hidden="true">←</span> <span data-word="home"></span
+          ></a>
+          <a href="prefix.html" data-word="prefix"></a
+          ><a href="parking.html" data-word="parking"></a>
+          <a href="outputs/bands-study.json" download data-word="json"></a>
+          <a
+            id="btDoc"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/bands.md"
+            rel="noreferrer"
+            target="_blank"
+            data-word="study"
+          ></a>
+        </div>
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="bands-copy.js"></script>
+    <script src="bands.js"></script>
+  </body>
+</html>

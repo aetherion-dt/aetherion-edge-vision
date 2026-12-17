@@ -12,6 +12,28 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+## 중간에 화면이 가려져도 1초 뒤 같은 사람을 찾을까요?
+
+[**경계선을 움직여 보기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1)　·　[두 방법이 모두 추적을 시작한 경우](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1#paired)　·　[실험 방법과 데이터](docs/bands.ko.md)
+
+주차장 화면의 경계선을 움직여 보세요. 같은 검출 결과를 다섯 가지 추적 방법에 넣었습니다. 2초 재생 화면은 인위적 가림의 예시이고, 옆에 표시한 수치는 해당 카메라의 평가 구간 전체를 미리 계산한 결과입니다.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/bands/mobile.ko.jpg">
+  <img src="docs/images/bands/compare.ko.jpg" alt="주차장 원본과 가림 효과, 연결 수를 비교한 Chrome 화면" width="100%">
+</picture>
+
+YOLO26s로 초당 3장을 관측하고 중간 화면을 가렸을 때 올바르게 연결한 수입니다. 한 쌍은 한 사람을 1초 간격으로 표시한 정답 두 개입니다. 오른쪽 열은 결과를 본 뒤 두 방법 모두 처음부터 추적한 쌍만 다시 센 값입니다.
+
+| 카메라 | 전체 · OC-SORT → ARC-SORT¹ | 모두 시작 · 같은 순서 |
+| --- | ---: | ---: |
+| [17](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=17&rate=3&mask=1) | 63/432 → 96/432 | 63/92 → 77/92 |
+| [24](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1) | 84/279 → 104/279 | 84/97 → 86/97 |
+
+카메라 24에서 차이가 **20건에서 2건**으로 줄었습니다. 추적을 언제 시작하는지도 결과에 영향을 줍니다. 같은 연출 장면을 두 방향에서 촬영했으므로 실제 가림이나 다른 현장에서의 성능은 알 수 없습니다.
+
+¹ 움직임 정보만 사용했습니다. 미리보기 출처 — [ToCaDa 2.0.0 · CC BY 4.0](media/SOURCES.ko.md#bands-credits).
+
 ## 불꽃을 제대로 짚었는데 왜 검출에서 빠졌을까요?
 
 [**4채널 사건 검토 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko)　·　[주차장 장면으로 바로 가기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=windsor)　·　[브라우저에서 관제 시작하기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&view=monitor)　·　[해석과 재현 방법](docs/incident.ko.md)
