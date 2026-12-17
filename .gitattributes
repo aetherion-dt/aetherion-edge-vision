@@ -372,3 +372,4 @@ research/check-plume.cjs text eol=lf
 research/plume_scenes.py text eol=lf
 research/verify_plume.py text eol=lf
 test_plume_release.py text eol=lf
+research/ceiling-plan.json text eol=lf

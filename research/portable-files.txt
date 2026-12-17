@@ -525,6 +525,7 @@ research/cauca5.json
 research/causal-results.json
 research/causal.cjs
 research/causal.py
+research/ceiling-plan.json
 research/check-actions.cjs
 research/check-alerts.cjs
 research/check-annotation.cjs

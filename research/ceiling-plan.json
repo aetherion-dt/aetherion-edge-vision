@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "basis": "465b1da67735a4e73ac3b4e9c3aff965796f50ce",
+  "question": "Does assigning equipment by shoulder and hip geometry change helmet evidence in an overhead view? Separate failures of person detection, geometry, classification and localization.",
+  "status": "Fixed before decoding the warehouse JPEGs or inspecting any model predictions on this source. The publisher's counts, split metadata, source dimensions, category totals and box sizes were inspected. Earlier crop results on other sources were known.",
+  "source": {
+    "doi": "10.17632/3gsccdgbjw.1",
+    "version": 1,
+    "date": "2026-11-16",
+    "authors": [
+      "Arturo Álvarez Sánchez",
+      "Sergio García González",
+      "David Cruz García",
+      "Gabriel Villarrubia González"
+    ],
+    "title": "Helmet Detection Dataset for Industrial Warehouses: Hard Hat Workers Extended with Proprietary Warehouse Video Frames",
+    "subset": "Esalab, Universidad de Salamanca. Only the authors' 72 warehouse test frames and their helmet and uncovered head annotations. One continuous video.",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "record": "https://data.mendeley.com/datasets/3gsccdgbjw/1",
+    "download": "https://data.mendeley.com/public-files/datasets/3gsccdgbjw/files/9e7986b2-6115-48c7-80cc-2b60a04097ce/file_downloaded",
+    "sha256": "e28273bb32f3423c1bfe027a623173cd0fe5cf047b2bd04eeb9cf969591cb0b6",
+    "bytes": 286339358,
+    "members": {
+      "dataset/CITATION.cff": "59a7e1acb73998b92e1e8f00f09d80a07a590e238a831c55817bd7d343286356",
+      "dataset/README.md": "d12c784c95128f363b6c854e4709bd748af4f8cf3409c6d77c94bc656382eeab",
+      "dataset/split_manifest.json": "0cdb3590a8a33845620ea074131600fc00df569eed42423db32b1ef67f11afb4",
+      "dataset/test/_annotations.coco.json": "5e0675f13d96ef9d1d146d017c6b7684289712efa7674b9cac555951d92702dd"
+    }
+  },
+  "partition": {
+    "warehouse": "helmet_dataset_industrial",
+    "frames": 815,
+    "gap": 10,
+    "blocks": {
+      "train": [
+        1,
+        570
+      ],
+      "valid": [
+        581,
+        733
+      ],
+      "test": [
+        744,
+        815
+      ]
+    },
+    "images": 72,
+    "side": 640,
+    "labels": {
+      "head": 59,
+      "helmet": 66
+    },
+    "oldNames": {
+      "train": 52,
+      "valid": 11,
+      "test": 9
+    },
+    "rule": "Use the release split_manifest.json and COCO test split together. roboflow_split describes a previous export, not the analysis split. Read annotation metadata in other splits only to verify separation. Do not decode or infer on their images. Exclude the 706 other test photos. No learning, threshold selection, shuffling, scene choice or model choice from these results."
+  },
+  "models": {
+    "fixed": "research/focus-plan.json",
+    "sha256": "49a57950d9fd67bf4e63608748ab40d36320b6dc848fd2d1aac7061b60aea083",
+    "pose": {
+      "revision": "Younicorn/yolo26n-pose-ONNX/resolve/d4b466c1ba3b73dec92d004343a57fa5a915f2b1/onnx/model.onnx",
+      "sha256": "1ae2d703adde222642da15936666b990ce91505cc57845c66dbcefc2e72f96e9",
+      "license": "AGPL-3.0"
+    },
+    "ppe": [
+      "ppe",
+      "newppe",
+      "rf"
+    ],
+    "note": "YOLO26s people, YOLO11n and YOLO26s PPE, RF-DETR Small with DINOv2 head classifier use the pinned graphs and thresholds in the earlier plan. New pose input is the fixed YOLO26n-pose ONNX. Weight, framework, training data and project terms are separate."
+  },
+  "frozen": {
+    "research/focus_core.py": "e160dc73348c3b205de4df15b0b7225a618ac4dc104a1861dce0717639c83e5b",
+    "research/focus_trial.py": "d89cf29180b87d40b4ad183541ac8e193410d80437c00450b3e2ef4f510145d2",
+    "research/site_trial.py": "04eb290be498e2ab2edc502b82a01a4b3044d5c14e1cf7d7d6462034035e81bc",
+    "research/aerial_trial.py": "5e26f8f74b7d74fa23b538915bfe1aaa36d657a59a8e6678333c7b7c515ae8d1",
+    "research/aerial_metrics.py": "4f77e5409d39d9c6ead1052746700f721ac9507ef76adf61fa838647fb8363a1",
+    "research/site_inputs.py": "6687ff90fac3c3676ab860dc4738916c3d0d43c6720c3cab4c31cc27b7382752",
+    "browser-models.json": "6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636"
+  },
+  "images": {
+    "native": "Decode BGR ignoring EXIF orientation at 640 x 640. Primary.",
+    "half": "INTER_AREA to 320 x 320. Divide reference edges by two before inference. Simulated scale loss only.",
+    "roll": "Rotate the decoded image 90 degrees clockwise. Map xyxy to [640-y2,x1,640-y1,x2]. Synthetic orientation stress only."
+  },
+  "shared": "For each input variant, run the original two person tiles, 0.35 inclusive, retain at most four slots. Compare full, squares, wide and focus windows as in the earlier plan. Within a view reuse the exact same equipment detections for every assignment rule. Classify all RF-DETR head proposals in batches of up to eight. Keep ties stable. Check fixed assignment against the previous implementation on the native inputs.",
+  "pose": "Once per image variant, 640 RGB / 255, 56 x 8400, person confidence >=0.35, greedy NMS IoU >0.50. Match slots in descending slot score to the best unused pose box at IoU >=0.50, with earlier pose breaking ties. Read shoulders (5,6) and hips (11,12) only, scores >=0.50 each, points inside the image. S and H are their midpoints. Use the top-band rule if unmatched, low confidence or L = |S-H| is less than max(8 px, 0.10 of slot height). Never retain landmarks or link identities.",
+  "rules": {
+    "band": "Original top 40 percent of each slot.",
+    "axis": "With usable pose, accept centers inside the slot and within radius R of S + 0.35 (S-H). R = max(8 px, 0.80 shoulder separation, 0.50 L). Otherwise band.",
+    "upright": "Same S, L, R and fallback as axis. Use center (Sx, Sy - 0.35 L) to isolate orientation.",
+    "box": "Use the entire person slot. A permissive geometry control.",
+    "common": "Slot boundaries half-open. A center must fit exactly one slot and agree with the crop owner when applicable. Choose the highest score per category per slot. Withhold any slot with no evidence or both classes. Never infer no-helmet status from silence."
+  },
+  "primary": "On native test frames, compare YOLO26s PPE focus with axis against the same focus candidates with band. Count matched uncovered-head labels gained and lost, change in unmatched predictions and change in withholds. Separately compare band full to band focus for the earlier crop hypothesis. No ranking or default change.",
+  "metrics": "One-to-one greedy score-ordered matching per class at IoU >=0.50. Report matches, missed labels and unmatched predictions by class. Report both classes, slot states, exclusions and usable poses. Count reference centers inside zero, one or several acceptance regions as a geometry diagnostic only. A missed reference is not automatically a withheld slot. No person IDs or body boxes in the reference.",
+  "dependence": "Show six consecutive 12-frame blocks without treating them as independent. Show paired gains and losses on the same labels. Include stress conditions, all models, both controls and both classes. Do not treat frame counts as unique people, incidents, independent locations or 72 replications. Do not calculate iid significance or estimate alert timing.",
+  "repeats": "Two independent CPU runs, one ORT thread, compare deterministic aggregates and internal evidence hashes. Keep original files private. Publish the plan, code, aggregate results and a schematic only, with separate licensed examples for any public video. No source photos, trajectories, head coordinates, model blobs or filenames from the archive.",
+  "limits": "Training overlap unknown. One low-resolution source cannot meet the field intake criteria. The test labels concern visible heads. Neither a match nor an unmatched box establishes a violation or safe conduct. Never use this research for safety decisions."
+}

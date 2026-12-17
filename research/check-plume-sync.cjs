@@ -234,7 +234,11 @@ async function run(b) {
       new URL("plume.html?lang=en&view=scene&clip=" + key + "&tick=1", base)
         .href,
     );
-    await p.waitForFunction(() => plAShade.hidden && tracePixels.count > 0);
+    await p.waitForFunction(
+      () =>
+        document.getElementById("plAShade")?.hidden &&
+        window.tracePixels?.count > 0,
+    );
     const [images, rows] = await Promise.all([
       reference(key, meta),
       p.evaluate(readClip, { key, meta, tasks: assets.tasks }),
