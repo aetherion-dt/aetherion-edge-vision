@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "role": "development examples only",
+  "sources": [
+    {
+      "key": "road",
+      "credit": "ITB495",
+      "title": "I-69 Construction Indiana",
+      "license": "CC BY 2.0",
+      "terms": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:I-69_Construction_Indiana_-_53263467569.jpg",
+      "revision": 1072819028,
+      "originSHA256": "aef0750010b6b27cb3f74cdc52964a640b72265630cd676b5681c96ba2ed783e",
+      "originBytes": 4246731,
+      "path": "media/focus/road.jpg",
+      "sha256": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79",
+      "width": 1800,
+      "height": 1080,
+      "seconds": 0,
+      "thumbnail": "media/focus/road-thumb.jpg",
+      "thumbnailSHA256": "c30621bf1f5b3c02583e5ef978081c3698c6bfcab64ec95a3a726f2ced6bfe58",
+      "change": "Resized, re-encoded as JPEG, stripped metadata and made thumbnail.",
+      "originSHA1": "dab4fff1d7428aeed6d668d39c79a55ab78aec2d",
+      "fileVersion": "2023-10-26T23:34:06Z",
+      "seen": true,
+      "split": "development"
+    },
+    {
+      "key": "bridge",
+      "credit": "Mikael Maffei / Sounds of Changes",
+      "title": "Hämeensilta Bridge Construction Site",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm",
+      "revision": 1306322847,
+      "originSHA256": "61aa7942dffbb72dd98bfe549e589af119fa73eb7ac286a8fe9a7ef1fe0ce5df",
+      "originBytes": 64963484,
+      "path": "media/focus/bridge.mp4",
+      "sha256": "fe3aeabf8cff4b9583a46cfb0f106cc5b5065ecba4d5ccf9e4de432d1e34a56c",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 12,
+      "thumbnail": "media/focus/bridge-thumb.jpg",
+      "thumbnailSHA256": "0551ada8d044fc64035307ba90db4ed7c9dee140cf5e9b63b1d3cf904cc3e42c",
+      "fps": 20,
+      "offset": 48,
+      "change": "48–60 s, silent H.264, 20 fps and thumbnail. Commons reviewed YouTube CC BY 3.0 grant. The description also mentions CC BY 4.0.",
+      "originSHA1": "f3cfee678ae2ea01af093dd5c0dedf13e671eace",
+      "fileVersion": "2018-12-18T07:40:03Z",
+      "seen": true,
+      "split": "development"
+    },
+    {
+      "key": "crew",
+      "credit": "Kojach",
+      "title": "Himeji Castle Construction Workers",
+      "license": "CC BY 2.0",
+      "terms": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg",
+      "revision": 1298413783,
+      "originSHA256": "1fd8040084ef444e2483d2401d6375388f05f3ef92fc58a85d7450fcd101a6b0",
+      "originBytes": 3854201,
+      "path": "media/focus/crew.jpg",
+      "sha256": "966349c547169f32ee1d242fd4f8b236f990d5e5de3c152f99fdf7321e24ae90",
+      "width": 1620,
+      "height": 1080,
+      "seconds": 0,
+      "thumbnail": "media/focus/crew-thumb.jpg",
+      "thumbnailSHA256": "ed8f6b16144f0b2ed1d903f2b16f61d2f9692c03dcedba0d6bc285a5e228433f",
+      "change": "Resized, re-encoded as JPEG, stripped metadata and made thumbnail.",
+      "originSHA1": "a890218518bb533fd10025f17f1e02d3a30c627d",
+      "fileVersion": "2015-09-11T04:01:17Z",
+      "seen": true,
+      "split": "development"
+    }
+  ],
+  "newHoldoutCount": 0,
+  "alsoViewed": [
+    {
+      "originSHA256": "504773cb0aa1dd9e7a967b82fae6559bf463837a145d8fcea5223eb69b939ef2",
+      "originSHA1": "105994f2782b40fc7f849799af1354c3a6d33204"
+    },
+    {
+      "originSHA256": "ebff6934593ee0bc3898e1ad4352a64256fc471d892deebdf04a0131ef790a3a",
+      "originSHA1": "fc304cce4bbdb8a4f303131ddaa973529ba0cbca"
+    },
+    {
+      "originSHA256": "a8e3572456ea374ed9de429144aa7b8fc41f76f9e6dfdff70251ab0f01a9e664",
+      "originSHA1": "b65c872a3e5b32ef869985c5cd0083ede124dd70"
+    },
+    {
+      "originSHA256": "8c93f41475c5aae1699b2df990aa18c48145fe5e850fdc42f1db949983b19913",
+      "originSHA1": "85b86c271b0e6fcf72b72477b6094a18c44414f5"
+    }
+  ]
+}

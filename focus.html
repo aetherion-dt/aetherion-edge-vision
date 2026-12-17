@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>Can a crop reveal a hard hat? · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Select a person, compare the same pixels at two model input scales and run YOLO or RF-DETR with DINOv2 locally. Explore a paired test on 200 validation images and nine worksite scenes. Research only."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/focus.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="focus.css" />
+  </head>
+  <body>
+    <main id="lensLab" translate="no">
+      <div class="fl-intro">
+        <div>
+          <a class="fl-eyeline" id="flReturn" href="worksite.html?lang=en"
+            ><span aria-hidden="true">←</span
+            ><span data-msg="returnTo">Worksite signals</span></a
+          >
+          <h1 data-msg="title">Can a crop reveal a hard hat?</h1>
+          <p data-msg="lead">
+            Pick a person to compare what the same model sees at two different
+            scales.
+          </p>
+        </div>
+        <div class="fl-row fl-nav">
+          <a href="#results" class="fl-plain"
+            ><span data-msg="jump">See the study</span> ↓</a
+          >
+          <button id="flShare" type="button">
+            <i data-icon="link"></i><span data-msg="share">Copy view</span>
+          </button>
+        </div>
+      </div>
+      <noscript>
+        <p>
+          On 200 validation images, a person crop recovered 33 visible no-helmet
+          labels missed in the full frame and lost 7 earlier matches. The
+          cropped run still missed 123 of 179 labels. In nine worksite scenes it
+          gave no decision on all 14 small person matches. Research only. Never
+          make safety decisions from these results.
+        </p>
+        <a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/focus.md"
+          >Methods and limits</a
+        >
+        <a href="outputs/focus-study.json">Results</a>
+      </noscript>
+      <div id="flSources" class="fl-row">
+        <div id="flExamples" role="group" data-label="samples"></div>
+        <div class="fl-row fl-inputs">
+          <input
+            type="file"
+            id="flPicker"
+            accept="video/*,image/jpeg,image/png,image/webp,image/avif"
+            hidden
+          />
+          <button id="flFile">
+            <i data-icon="file"></i><span data-msg="file"></span>
+          </button>
+          <button id="flCamera">
+            <i data-icon="camera"></i><span data-msg="camera"></span>
+          </button>
+        </div>
+      </div>
+      <div class="fl-toolbar">
+        <div class="fl-row fl-methods">
+          <label class="fl-dropdown"
+            ><span data-msg="model"></span
+            ><select id="flModel">
+              <option value="newppe">YOLO26s PPE</option>
+              <option value="ppe">YOLO11n PPE</option>
+              <option value="rf">RF-DETR + DINOv2</option>
+            </select></label
+          >
+          <label class="fl-dropdown"
+            ><span data-msg="base"></span
+            ><select id="flBase">
+              <option value="full" data-msg="full"></option>
+              <option value="squares" data-msg="squares"></option>
+              <option value="wide" data-msg="wide"></option></select
+          ></label>
+        </div>
+        <div class="fl-row fl-actions">
+          <button id="flRecorded" hidden>
+            <i data-icon="undo"></i><span data-msg="recorded"></span>
+          </button>
+          <label class="fl-gpu"
+            ><input id="flGPU" type="checkbox" />WebGPU</label
+          >
+          <button id="flRun" class="fl-go" disabled>
+            <i data-icon="play"></i
+            ><span id="flRunName" data-msg="run">Run AI here</span>
+          </button>
+        </div>
+      </div>
+      <div class="fl-info">
+        <span id="flStatus" role="status" aria-live="polite"></span>
+        <span id="flHint"></span>
+      </div>
+      <div id="flBusy" hidden><span></span></div>
+      <div class="fl-grid">
+        <div class="fl-sheet fl-stage">
+          <div class="fl-head">
+            <div class="fl-row">
+              <span id="flStatusTag"></span>
+              <h2 id="flSourceName"></h2>
+            </div>
+            <div class="fl-row">
+              <span class="fl-num" id="flSize"></span>
+              <button
+                class="fl-square"
+                id="flOverlay"
+                aria-pressed="true"
+                data-label="markers"
+              >
+                <i data-icon="box"></i>
+              </button>
+              <button class="fl-square" id="flExpand" data-label="expand">
+                <i data-icon="expand"></i>
+              </button>
+            </div>
+          </div>
+          <div id="flViewport">
+            <canvas
+              id="flScene"
+              width="1800"
+              height="1080"
+              role="img"
+              data-label="scene"
+            ></canvas>
+            <div id="flPins"></div>
+            <span id="flCurtain" data-msg="loading">Opening sample…</span>
+          </div>
+          <div class="fl-navline" id="flTimeline" hidden>
+            <button id="flPlay" class="fl-square" data-label="play">
+              <i data-icon="play"></i>
+            </button>
+            <span class="fl-num" id="flClock"></span>
+            <input
+              type="range"
+              id="flSeek"
+              min="0"
+              max="11"
+              step="1"
+              data-label="seek"
+            />
+            <button id="flPrev" class="fl-square" data-label="prev">
+              <i data-icon="prev"></i>
+            </button>
+            <button id="flNext" class="fl-square" data-label="next">
+              <i data-icon="next"></i>
+            </button>
+          </div>
+          <div class="fl-pick">
+            <span data-msg="choose"></span>
+            <div id="flNumbers" role="group" data-label="choose"></div>
+            <span id="flLimit"></span>
+          </div>
+          <div class="fl-legend">
+            <span><i class="fl-dash"></i><span data-msg="region"></span></span>
+            <span><i class="fl-mint"></i><span data-msg="scope"></span></span>
+            <span data-msg="ephemeral"></span>
+          </div>
+        </div>
+        <div class="fl-sheet fl-detail">
+          <div class="fl-head">
+            <div class="fl-row">
+              <i data-icon="focus"></i>
+              <h2 id="flSelected"></h2>
+            </div>
+            <span id="flHeight" class="fl-num"></span>
+          </div>
+          <div class="fl-sides" id="flSides"></div>
+          <div class="fl-callout">
+            <h3 id="flChange"></h3>
+            <p id="flWhy"></p>
+          </div>
+          <div id="flTimings"></div>
+          <details class="fl-read">
+            <summary data-msg="detail"></summary>
+            <p data-msg="description"></p>
+            <p id="flScore"></p>
+            <div id="flCounts"></div>
+          </details>
+        </div>
+      </div>
+      <div class="fl-foot">
+        <p id="flCredit"></p>
+        <p data-msg="caution"></p>
+      </div>
+      <details class="fl-read fl-privacy">
+        <summary data-msg="privacy"></summary>
+        <p data-msg="privateInfo"></p>
+        <p data-msg="cameraInfo"></p>
+        <p data-msg="runtime"></p>
+        <a
+          class="fl-doc"
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/focus.md"
+          data-msg="more"
+        ></a>
+      </details>
+      <div id="results" tabindex="-1">
+        <div class="fl-row fl-subtitle">
+          <div>
+            <span class="fl-eyeline" data-msg="study"></span>
+            <h2 data-msg="researchTitle"></h2>
+          </div>
+          <a
+            class="fl-doc"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/focus.md"
+            data-msg="more"
+          ></a>
+        </div>
+        <p data-msg="researchLead"></p>
+        <div class="fl-sheet fl-results">
+          <div class="fl-row fl-settings">
+            <label
+              ><span data-msg="set"></span
+              ><select id="flStudySet">
+                <option value="native" data-msg="native"></option>
+                <option value="stress" data-msg="stress"></option>
+                <option value="site" data-msg="site"></option>
+                <option
+                  value="sensitivity"
+                  data-msg="sensitivity"
+                ></option></select
+            ></label>
+            <label
+              ><span data-msg="model"></span
+              ><select id="flStudyModel">
+                <option value="newppe">YOLO26s PPE</option>
+                <option value="ppe">YOLO11n PPE</option>
+                <option value="rf">RF-DETR + DINOv2</option>
+              </select></label
+            >
+            <label
+              ><span data-msg="target"></span
+              ><select id="flStudyClass">
+                <option value="noHelmet" data-msg="tBare"></option>
+                <option value="helmet" data-msg="tHat"></option></select
+            ></label>
+          </div>
+          <div id="flChart"></div>
+        </div>
+        <div id="flResearchFoot"></div>
+      </div>
+      <div class="fl-footer">
+        <a id="flGallery" href="./" data-msg="home"></a>
+        <a id="flWall" href="dispatch.html" data-msg="wall"></a>
+        <a href="outputs/focus-study.json" data-msg="raw"></a
+        ><a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="focus-core.js"></script>
+    <script src="focus-pixels.js"></script>
+    <script src="focus-copy.js"></script>
+    <script src="focus-draw.js"></script>
+    <script src="focus-chart.js"></script>
+    <script src="focus-runner.js"></script>
+    <script src="focus-ui.js"></script>
+    <script src="focus.js"></script>
+  </body>
+</html>

@@ -46,9 +46,16 @@ def registered(rows):
 class History(TestCase):
     def test_prior_inventory(self):
         counts, hashes, legacy, prefixes = field.history()
-        self.assertEqual(counts["demoExcerpts"], 40)
+        self.assertEqual(counts["demoExcerpts"], 41)
         self.assertEqual(counts["reusableAsUnseen"], 0)
-        self.assertEqual((len(hashes), len(legacy), len(prefixes)), (329, 29, 1))
+        self.assertEqual((len(hashes), len(legacy), len(prefixes)), (342, 36, 1))
+        self.assertEqual((counts["extraPhotos"], counts["additionalScreened"]), (2, 4))
+        extra = field.focus_media.manifest()
+        for row in extra["sources"] + extra["alsoViewed"]:
+            self.assertIn(row["originSHA256"], hashes)
+            self.assertIn(row["originSHA1"], legacy)
+        for row in extra["sources"]:
+            self.assertIn(row["sha256"], hashes)
         for sample in (field.media_audit.read("media/provenance.json")["clips"].values()):
             self.assertIn(sample["sha256"], hashes)
         key = field.media_audit.read("research/cauca5.json")[0]["sha256"]

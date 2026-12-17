@@ -1,6 +1,11 @@
 (() => {
   "use strict";
   const words = {
+    focus: [
+      "Choose a person and run the crop comparison →",
+      "사람을 선택해 안전모 확대 비교 직접 실행 →",
+      "人物を選び、拡大前後の検出結果を比べる →",
+    ],
     title: [
       "Can the model pick out a helmet at this scale?",
       "멀리서도 안전모가 보일까요?",
@@ -736,7 +741,8 @@
     const open = $("method")?.open || false;
     root.innerHTML = `<div id="ws-focus">
       <div class="ws-top ws-head"><div><small>${t("chapter")}　/　${t("pre")}</small>
-       <h1>${t("title")}</h1><p>${t("attention")}</p></div>
+       <h1>${t("title")}</h1><p>${t("attention")}</p>
+       <a class="ws-crop-link" href="focus.html?lang=${lang()}&amp;sample=bridge&amp;at=9">${t("focus")}</a></div>
        <div class="ws-tools"><button id="ws-share">${t("share")}</button><button id="ws-csv">${t("csv")} · CSV ↓</button></div>
       </div>
       <div id="ws-output" role="status"></div>

@@ -2,6 +2,9 @@
 
 [English](site-trial.md)　·　[한국어](site-trial.ko.md)　·　**日本語**
 
+
+[人は見えても、ヘルメットまで見えるでしょうか](focus.ja.md) · [橋の工事現場を9秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1)
+
 作業現場で人が小さく写ると、どこまで分かるでしょうか。建設現場の8シーンと作業場の1シーンから画像を1枚ずつ選びました。人物の注釈は計30個です。ヘルメット欄はシーン全体を説明するもので、**個人の着用状況は確認できません。**
 
 [比較画面を開く](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) · [どちらも推論2回 · 左右に2分割 → 中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [事前に公開した選定条件](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [2台のカメラで比較](two-views.ja.md)

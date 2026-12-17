@@ -2,15 +2,29 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
-**한 장면을 두 모델이 다르게 판단한 이유를 직접 확인해 보세요.** 공개 영상 40편을 재생하거나, 내 기기에서 동영상과 웹캠에 AI를 실행하고, 최대 4개 채널의 이벤트를 검토할 수 있습니다. 에테리온이 연구와 교육을 위해 공개하는 컴퓨터 비전 프로젝트입니다.
+**한 장면을 두 모델이 다르게 판단한 이유를 직접 확인해 보세요.** 여러 현장의 공개 영상을 재생하거나, 내 기기에서 동영상과 웹캠에 AI를 실행하고, 최대 4개 채널의 이벤트를 검토할 수 있습니다. 에테리온이 연구와 교육을 위해 공개하는 컴퓨터 비전 프로젝트입니다.
 
-[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)　/　[네 처리 순서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#reserve)
+[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 자료실](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)　/　[네 처리 순서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#reserve)
 
 **낙상 경보 비교**　[뒤로 넘어지는 3.80초 열기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)　·　[영상 없이 스켈레톤만](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)　·　[경보 종료 시점 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
 
 [**세 실험 한눈에 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko) · [원시 측정 데이터 v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
+
+## 사람은 보이는데, 안전모도 보일까요?
+
+[**교량 공사 9초 지점 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1)　·　[결과 차트 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko#results)　·　[실험 방법·한계·재현 절차](docs/focus.ko.md)
+
+9초에서 01번을 보세요. 전체 화면에서는 판정을 보류했지만 같은 장면에서 이 사람을 확대하니 안전모 신호가 나옵니다. 앞 장면으로 옮겨 보류되는 구간을 확인하고 **브라우저에서 실행**을 눌러 직접 비교해 보세요.
+
+[![교량 공사 9초 장면. 같은 사람의 전체 화면 판정 보류와 확대 후 안전모 신호](docs/images/focus/bridge.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1)
+
+<sub>Chrome에서 캡처한 사전 계산 예시 · 영역 확대와 표시 추가 · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [세 자료의 원본과 이용 조건](media/SOURCES.ko.md#focus)</sub>
+
+별도의 검증 이미지 200장에서 YOLO26s PPE가 맞힌 미착용 정답은 179개 중 **30개에서 56개**로 늘었습니다. 33개를 새로 찾고 7개를 놓쳤으며, 확대 후에도 123개를 놓쳤습니다. 반면 현장 사진 9장에서 작게 찍힌 사람 중 찾아낸 14명은 확대 후에도 **전원 보류**했습니다. 현장 사진에는 개인별 착용 정답이 없습니다. **연구 공개판입니다. 실제 안전 판정에 사용하지 마세요.**
+
+## 트럭 한 대에 그려진 두 상자
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/guide/mobile.ko.jpg">
@@ -271,7 +285,7 @@
 python3 -B research/verify_browser_timing.py
 ~~~
 
-**이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [공개 영상 40편의 이력](research/data-manifest.ko.md)에는 원본 36개와 연관 그룹 30개가 기록돼 있습니다. 모두 이미 검토한 영상이므로 처음 접하는 현장에 대한 평가에서는 제외합니다.
+**이 장면은 어디서 왔을까요?** [공사장 영상의 출처](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)를 열어 보세요. 같은 원본에서 잘라낸 두 구간과 같은 현장에서 찍은 다른 세 장면을 한 그룹으로 묶었습니다. [기존 자료실과 안전모 확대 비교](research/data-manifest.ko.md)에 사용한 영상은 합계 41편입니다. 원본은 37개, 연관 그룹은 31개입니다. 확대 비교용 사진 2장을 포함해 모두 새 현장 평가에서 제외합니다.
 
 ## 화면 밖으로 스크롤한 채널에서 어떤 차이가 날까요?
 

@@ -695,6 +695,20 @@
         "1秒間の追跡 · 途中の観測を除いて5通りの方法を比較 →",
       );
     }
+    const focusStudy = $("focusStudyLink");
+    if (focusStudy) {
+      focusStudy.href = "focus.html?sample=road&slot=3&lang=" + lang;
+      focusStudy.querySelector("strong").textContent = t(
+        "Can a crop reveal a hard hat?",
+        "확대하면 안전모가 보일까요?",
+        "拡大すると、ヘルメットは見える？",
+      );
+      focusStudy.querySelector("small").textContent = t(
+        "Pick a person. Compare the full frame and a crop, then run the models in your browser.",
+        "한 사람을 선택해 전체 화면과 확대 결과를 비교하고 브라우저에서 모델을 실행해 보세요.",
+        "人物を選んで全体画像と拡大画像の検出結果を比較。ブラウザでも実行できます。",
+      );
+    }
     const worksiteStudy = $("worksiteStudyLink");
     if (worksiteStudy) {
       worksiteStudy.href = "worksite.html?lang=" + lang;

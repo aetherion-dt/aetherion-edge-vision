@@ -4,13 +4,27 @@
 
 **同じトラックを検出したのに、なぜ片方だけが正解になるのでしょうか。** 1コマずつ検出枠を見比べたり、手元の動画でモデルを動かしたり、4つの映像から気になる場面を探したりできます。エテリオンが研究・教育向けに公開している画像認識の実験環境です。
 
-[**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)　/　[4通りの処理順を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#reserve)
+[**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル一覧](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)　/　[4通りの処理順を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#reserve)
 
 **転倒アラートの比較**　[後方への転倒を3.80秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)　·　[映像を読み込まずに骨格だけを見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)　·　[警報の長さを変える](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)
 
 [**3つの実験を見る**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja#researchNow)　[直前の動きで転倒を見分けやすくなるか](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [2ページのPDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf) · [転倒アラートを比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [4映像の計測結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja) · [計測データ v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
+
+## 人は見えても、ヘルメットまで見えるでしょうか
+
+[**橋の工事現場を9秒から見る ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1)　·　[グラフを切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja#results)　·　[検証方法・限界・再現手順](docs/focus.ja.md)
+
+9秒の時点で「人物 01」に注目してください。全体画像では判定が保留されますが、同じコマから人物の周りを切り出すとヘルメットの候補が現れます。数秒戻って違いを確かめ、**この端末で実行**を選ぶと手元の端末でも試せます。
+
+[![橋の工事映像の9秒地点。左は判定保留、右は同じ人物を拡大してヘルメットを検出](docs/images/focus/bridge.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1)
+
+<sub>Chromeで撮影した計算済みの例。切り出しと検出枠を追加 · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [3点の出典と利用条件](media/SOURCES.ja.md#focus)</sub>
+
+別の検証用画像200枚では、YOLO26s PPEが正しく捉えた未着用のラベルは179件中 **30件から56件** に増えました。新たに33件を捉えた一方で、元の画像で捉えた7件を見失い、拡大後も計123件を見逃しました。現場写真9枚では、小さく写った人物のうち検出できた **14人全員** で拡大後も判定を保留しました。この写真には個人別の着用ラベルがありません。**研究用です。実際の安全判断には使わないでください。**
+
+## 同じトラックを囲む二つの枠
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/guide/mobile.ja.jpg">
@@ -271,7 +285,7 @@
 python3 -B research/verify_browser_timing.py
 ~~~
 
-**どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[公開クリップ40本の利用履歴](research/data-manifest.ja.md)には、元ファイル36本と関連する映像をまとめた30グループを記録しました。いずれも確認済みのため、初めて見る現場での評価からは除外します。
+**どこで撮影した映像でしょうか。** [工事現場の映像の出典](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)を開くと、同じ映像から切り出した2本と、同じ現場で撮影した別の3本が確認できます。データを分割する際は、この5本をまとめて扱います。[映像一覧とヘルメットの拡大比較](research/data-manifest.ja.md)を合わせると、元の映像37本から抜き出した41本が31グループに分かれます。拡大比較の写真2枚を含め、いずれも未知の現場での評価には使いません。
 
 ## スクロールで画面の外に出た映像はどうなる？
 

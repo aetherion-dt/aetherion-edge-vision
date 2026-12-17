@@ -4,6 +4,13 @@
 
 [集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](field-intake.ja.md)
 
+
+**2026年12月17日 · 開発用の追加資料。** [ヘルメットの拡大比較](../docs/focus.ja.md)に橋の工事映像12秒と写真2枚を追加しました。従来のカタログと合わせて、映像は41本、元の記録は37本、関連グループは31組です。写真2枚と選定時に確認した別の原本4件も独立評価から外しました。新規に評価に登録した映像はありません。
+
+[SHA-256](../media/focus-sources.json) · [3点の出典と利用条件](../media/SOURCES.ja.md#focus) · [JSON](../outputs/field-candidates.json)
+
+以下は従来のカタログを集計した時点の記録です。
+
 **2026年12月16日 · 開発用の写真。** Alexandros Vasileiadis、Antonis Savva、Christos Kyrkouによる[Aerial Dataset for Car and Person Detection v1](https://zenodo.org/records/21216709)から、11の撮影分の最初のJPEGを1枚ずつ選びました。原資料のライセンスは[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)です。[駐車場の写真11枚を使った試行](../docs/parking-aerial.ja.md)では、フレーム番号、ハッシュ値、件数、比較結果を公開します。40本の映像ライブラリに動画の追加はありません。アノテーションのアーカイブと写真11枚は手元の端末だけに保存します。[SHA-256](../outputs/aerial-inputs.json) · [DOI](https://doi.org/10.5281/zenodo.21216709)
 
 2026年12月15日確認 · [クリップごとの記録](../media/provenance.json) · [著作者と利用条件](../media/SOURCES.ja.md) · [評価手順](validation-protocol.ja.md)

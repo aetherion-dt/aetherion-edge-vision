@@ -929,3 +929,27 @@ footer,
     gap: 4px 14px;
   }
 }
+
+#focusStudyLink {
+  margin: 16px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  border: 1px solid #477673;
+  border-radius: 14px;
+  padding: 10px;
+  background: #14332e;
+  color: #7dffdc;
+}
+html.day #focusStudyLink { background: #e6f7f3; color: #075541; border-color: #83c7b6; }
+#focusStudyLink img { width: clamp(78px, 14vw, 135px); height: 72px; flex: none; object-fit: cover; border-radius: 8px; }
+#focusStudyLink strong { font-size: clamp(15px, 1.25vw, 20px); display: block; line-height: 1.35; color: inherit; }
+#focusStudyLink small { display: block; color: #d1e4ee; margin-top: 4px; font-size: 13px; }
+html.day #focusStudyLink small { color: #38556a; }
+#focusStudyLink span:last-child { margin: 0 12px 0 auto; font-size: 23px; }
+#focusStudyLink:is(:hover,:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 500px) {
+  #focusStudyLink { gap: 10px; }
+  #focusStudyLink span:last-child { margin: 0 3px 0 auto; font-size: 16px; }
+}

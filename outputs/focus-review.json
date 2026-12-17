@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "plan": "49a57950d9fd67bf4e63608748ab40d36320b6dc848fd2d1aac7061b60aea083",
+  "trace": "24e1ab465622ba68bc589ef00bc3155bfa50ae2f31c5114144a6f2a001cde7c1",
+  "scope": "Post-hoc / YOLO26s PPE / missed visible no-helmet references",
+  "proximity": {
+    "native": {
+      "full": {
+        "matched": 30,
+        "missed": 149,
+        "noOwner": 45,
+        "manyOwners": 18,
+        "absent": 63,
+        "conflict": 3,
+        "otherClass": 11,
+        "unmatchedBox": 9
+      },
+      "focus": {
+        "matched": 56,
+        "missed": 123,
+        "noOwner": 45,
+        "manyOwners": 18,
+        "absent": 40,
+        "conflict": 2,
+        "otherClass": 13,
+        "unmatchedBox": 5
+      }
+    },
+    "stress": {
+      "full": {
+        "matched": 11,
+        "missed": 168,
+        "noOwner": 68,
+        "manyOwners": 4,
+        "absent": 75,
+        "conflict": 0,
+        "otherClass": 18,
+        "unmatchedBox": 3
+      },
+      "focus": {
+        "matched": 47,
+        "missed": 132,
+        "noOwner": 68,
+        "manyOwners": 4,
+        "absent": 35,
+        "conflict": 2,
+        "otherClass": 10,
+        "unmatchedBox": 13
+      }
+    }
+  },
+  "marks": "3c22073e842038bac6477f85db25233c5c40d788e5d2b2d8f3eddeb83ab5a2d4",
+  "review": "One AI-assisted visual pass after aggregate analysis. Not ground truth.",
+  "visibility": {
+    "scenes": 6,
+    "small": 15,
+    "rough8to16": 10,
+    "otherSize": 0,
+    "occluder": 1,
+    "glare": 2,
+    "contrast": 2,
+    "uncertain": 0
+  }
+}

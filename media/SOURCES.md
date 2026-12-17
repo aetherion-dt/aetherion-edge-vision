@@ -253,3 +253,23 @@ The project code uses [Apache-2.0](../LICENSE). The linked YOLO model cards iden
 
 [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/blob/ca72a12b15efcbcac31b5f4664f7bd9771914459/README.md) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/blob/c96a0853f101d74fee5f253b62922b0f38cf86d0/README.md)
 <!-- /field-pair -->
+
+<a id="focus"></a>
+
+## Hard hat close-up
+
+[Open the bridge at 9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1) · [Method, limits and reproduction](../docs/focus.md) · [SHA-256](focus-sources.json)
+
+The three samples below are separate from the research datasets. Both photos were resized, re-encoded and stripped of metadata. All three have new thumbnails. The demo and captures add crops, boxes and status indicators. The bridge clip uses the reviewed YouTube CC BY 3.0 grant on Commons. The description also mentions CC BY 4.0.
+
+- [I-69 Construction Indiana](focus/road.jpg) · [ITB495](https://commons.wikimedia.org/wiki/File:I-69_Construction_Indiana_-_53263467569.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 1800 × 1080 JPEG
+- [Hämeensilta Bridge Construction Site](focus/bridge.mp4) · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · 48–60 s, 1920 × 1080, silent H.264 at 20 fps
+- [Himeji Castle Construction Workers](focus/crew.jpg) · [Kojach](https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 1620 × 1080 JPEG
+
+The source terms above still apply to the material in the captures. Aetherion releases its own additions to these captures under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/tree/ca72a12b15efcbcac31b5f4664f7bd9771914459) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/tree/c96a0853f101d74fee5f253b62922b0f38cf86d0) — AGPL-3.0
+- [RF-DETR Small + DINOv2 Small](https://huggingface.co/infra-intelligence/ppe-rfdetr-small/tree/9e01a6f2b8d434df6ca9c664711eb0d07e18c076) — Apache-2.0 · [NOTICE](https://huggingface.co/infra-intelligence/ppe-rfdetr-small/blob/9e01a6f2b8d434df6ca9c664711eb0d07e18c076/NOTICE) · [ATTRIBUTION.csv](https://huggingface.co/infra-intelligence/ppe-rfdetr-small/blob/9e01a6f2b8d434df6ca9c664711eb0d07e18c076/ATTRIBUTION.csv)
+- [ONNX Runtime Web 1.22.0](https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE) — MIT
+
+Model files are fetched separately. The head model’s attribution file also lists training images under share-alike terms. No training images or weights are packaged here.

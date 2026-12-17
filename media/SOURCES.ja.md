@@ -254,3 +254,23 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 
 [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/blob/ca72a12b15efcbcac31b5f4664f7bd9771914459/README.md) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/blob/c96a0853f101d74fee5f253b62922b0f38cf86d0/README.md)
 <!-- /field-pair -->
+
+<a id="focus"></a>
+
+## ヘルメットの拡大比較
+
+[橋の工事現場を9秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [検証方法・限界・再現手順](../docs/focus.ja.md) · [SHA-256](focus-sources.json)
+
+以下の3点は集計用の研究データとは別の公開サンプルです。写真2枚は縮小し、メタデータを除いて再保存しました。3点ともサムネイルを作成し、デモと画面キャプチャには切り出し、検出枠、判定の表示を加えました。橋の映像にはCommonsで確認済みのYouTubeのCC BY 3.0を適用しています。説明欄にはCC BY 4.0の記載もあります。
+
+- [I-69 Construction Indiana](focus/road.jpg) · [ITB495](https://commons.wikimedia.org/wiki/File:I-69_Construction_Indiana_-_53263467569.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 1800 × 1080 JPEG
+- [Hämeensilta Bridge Construction Site](focus/bridge.mp4) · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · 48～60秒、1920 × 1080、音声なし、H.264、20 fps
+- [Himeji Castle Construction Workers](focus/crew.jpg) · [Kojach](https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 1620 × 1080 JPEG
+
+キャプチャに含まれる原著作物には上記の条件が適用されます。エテリオンが画面に加えた部分のライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。
+
+- [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/tree/ca72a12b15efcbcac31b5f4664f7bd9771914459) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/tree/c96a0853f101d74fee5f253b62922b0f38cf86d0) — AGPL-3.0
+- [RF-DETR Small + DINOv2 Small](https://huggingface.co/infra-intelligence/ppe-rfdetr-small/tree/9e01a6f2b8d434df6ca9c664711eb0d07e18c076) — Apache-2.0 · [NOTICE](https://huggingface.co/infra-intelligence/ppe-rfdetr-small/blob/9e01a6f2b8d434df6ca9c664711eb0d07e18c076/NOTICE) · [ATTRIBUTION.csv](https://huggingface.co/infra-intelligence/ppe-rfdetr-small/blob/9e01a6f2b8d434df6ca9c664711eb0d07e18c076/ATTRIBUTION.csv)
+- [ONNX Runtime Web 1.22.0](https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE) — MIT
+
+モデルは別途取得します。頭部検出・分類モデルの出典一覧には継承条件付きの学習画像も含まれます。学習画像と重みは同梱していません。

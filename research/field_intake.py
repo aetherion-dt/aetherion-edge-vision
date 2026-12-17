@@ -14,9 +14,9 @@ import re
 import subprocess
 
 if __package__:
-    from . import media_audit
+    from . import focus_media, media_audit
 else:
-    import media_audit
+    import focus_media, media_audit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,8 +85,17 @@ def history():
     prefixes = [(r["verifiedBytes"], r["verifiedSHA256"])
                 for r in originals if r["sourceBytes"] > r["verifiedBytes"]]
     legacy = {r["sourceSHA1"] for r in originals if r.get("sourceSHA1")}
-    counts = dict(demoExcerpts=summary["clips"], demoOrigins=summary["origins"],
-                  relatedGroups=summary["knownGroups"], unknownLocations=summary["unknownLocations"],
+    # The frozen ledger is a historical snapshot. Include all later examples
+    # and the original files screened and rejected during media selection.
+    supplement = focus_media.manifest()
+    screened, screened_sha1 = focus_media.verify(supplement)
+    full.update(screened)
+    legacy.update(screened_sha1)
+    additions = sum(bool(x["seconds"]) for x in supplement["sources"])
+    counts = dict(demoExcerpts=summary["clips"]+additions, demoOrigins=summary["origins"]+additions,
+                  extraPhotos=len(supplement["sources"])-additions,
+                  additionalScreened=len(supplement["alsoViewed"]), focusManifest=focus_media.PIN,
+                  relatedGroups=summary["knownGroups"]+additions, unknownLocations=summary["unknownLocations"],
                   cauca=len(cauca), gmd=len(gmd), fullSHA256=len(full),
                   sourceSHA1=len(legacy), prefixSHA256=len(prefixes),
                   reusableAsUnseen=ledger["newHoldoutCount"])

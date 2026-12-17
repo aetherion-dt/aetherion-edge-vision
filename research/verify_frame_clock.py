@@ -14,7 +14,12 @@ REPORT = ROOT / "outputs/frame-clock.json"
 PILOT_REVISION = "f5e81e5c063588ff28f5059beef89d4feecee6b4"
 PILOT_SCRIPT = ROOT / "research/clock-v1/dispatch.js.txt"
 PILOT_SHA = "4ee4963a2ad6a717834b3ef0978a39824672b926c4d487addcd5ea706bbd10fb"
+SHARED_LAUNCHERS = {
+    "offline.py": "e1d5299138a840a23462a3df4680b04e46f7a41a2c5220daee4b4af4d48062d4",
+    "quickstart.py": "fef16786c9cfd458d76a25519aec94406d0ea069675f15f65f8679795d4f3b19",
+}
 SHARED_UI = {
+    **SHARED_LAUNCHERS,
     "navigation.js": "8eb933aebab384c79f8cf5dc4c64fc2da970d3c60dbdae8e55370ab0d7af5324",
     "translations.js": "c4bb5d08c1d47d633a92f85ed2fb88bd5bd61625545154a523de0890a1c5cdd5",
 }
@@ -192,12 +197,14 @@ def gap_sensitivity(rows):
 
 
 def measured_ui(study, key, measured):
-    """All three published monitors used the same navigation and language files."""
-    if study["revision"] == measured and key in SHARED_UI:
+    """Only use a historical launcher for a measurement that pinned it."""
+    long_run = study["revision"] == "f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99"
+    if ((study["revision"] == measured and key in SHARED_UI)
+            or (long_run and key in SHARED_LAUNCHERS)):
         source = PILOT_SCRIPT.with_name(key + ".txt")
         require(source.resolve() == source and source.is_file() and
                 study["sourceSHA256"][key] == SHARED_UI[key] == sha(source),
-                "Changed navigation snapshot")
+                "Changed shared viewer snapshot")
         return source
     return ROOT / key
 

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "models": {
+    "scale": [
+      "qtpose/yolo26s-detect-onnx/resolve/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5/yolo26s_detect.onnx",
+      "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80",
+      38264385
+    ],
+    "ppe": [
+      "haroonx02/construction-ppe-yolo11n/resolve/ca72a12b15efcbcac31b5f4664f7bd9771914459/onnx/yolo11n_ppe.onnx",
+      "86b1681ce1142e35c34ce9330a83d0ea17db7039b9b576ad2256c84737ad85e5",
+      10672292
+    ],
+    "newppe": [
+      "mpa-17/yolo26s-construction-ppe/resolve/c96a0853f101d74fee5f253b62922b0f38cf86d0/best-fp32.onnx",
+      "1bc1afe9aa97b08c64b400b828e917817d32ec0be558a598cddb2036af5e49d5",
+      38162231
+    ],
+    "head": [
+      "infra-intelligence/ppe-rfdetr-small/resolve/9e01a6f2b8d434df6ca9c664711eb0d07e18c076/ppe_rfdetr_small_v1.onnx",
+      "bda7b9bc61290d315ad37fb272e50b0c97d37cd678b6083a77fa662f3ab45670",
+      114291832
+    ],
+    "classify": [
+      "infra-intelligence/ppe-rfdetr-small/resolve/9e01a6f2b8d434df6ca9c664711eb0d07e18c076/ppe_head_cls_v1.onnx",
+      "a741e51e698a02d1611cd86bf7cbc0badc1784e0ac607791f124c5d203048c38",
+      94689524
+    ]
+  },
+  "runtime": {
+    "ort.min.js": [
+      "924e4fcdfdf69acccff3d024d6e1ad3f41ca858d27fc4dd59fc4927dd933e7db",
+      357641
+    ],
+    "ort-wasm-simd-threaded.jsep.mjs": [
+      "1cbcba8f2c769c1eecbab66a1b1e55ef11704515bf4306373e3db3c37cf6dcd8",
+      44677
+    ],
+    "ort-wasm-simd-threaded.jsep.wasm": [
+      "b45970d0632383a057c27ca5b660b216f8e00c17cf8db9f6207b5e4abc839368",
+      21872216
+    ]
+  }
+}

@@ -4,6 +4,13 @@
 
 [집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](field-intake.ko.md)
 
+
+**2026년 12월 17일 · 개발용 추가 자료.** [안전모 확대 비교](../docs/focus.ko.md)에 교량 공사 영상 12초와 사진 2장을 추가했습니다. 기존 자료실과 합하면 영상은 41편, 원본은 37개, 연관 그룹은 31개입니다. 사진 2장과 선정 과정에서 살펴본 다른 원본 4개도 독립 평가에서 제외했습니다. 새 평가에 등록된 영상은 없습니다.
+
+[SHA-256](../media/focus-sources.json) · [세 자료의 원본과 이용 조건](../media/SOURCES.ko.md#focus) · [JSON](../outputs/field-candidates.json)
+
+아래 기존 자료실 기록은 당시 집계로 유지합니다.
+
 **2026년 12월 16일 · 개발용 사진.** Alexandros Vasileiadis, Antonis Savva, Christos Kyrkou의 [Aerial Dataset for Car and Person Detection v1](https://zenodo.org/records/21216709)에서 촬영분 11개의 첫 JPEG를 한 장씩 골랐습니다. 원본은 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. [주차장 사진 11장 실험](../docs/parking-aerial.ko.md)은 프레임 번호, 해시, 개수, 비교 결과를 공개합니다. 기존 영상 40편에 추가한 영상은 없습니다. 주석 압축 파일과 사진 11장은 로컬에 보관합니다. [SHA-256](../outputs/aerial-inputs.json) · [DOI](https://doi.org/10.5281/zenodo.21216709)
 
 2026년 12월 15일 검토 · [영상별 기록](../media/provenance.json) · [저작자 및 이용 조건](../media/SOURCES.ko.md) · [평가 계획](validation-protocol.ko.md)

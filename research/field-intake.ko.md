@@ -2,7 +2,7 @@
 
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
-**새로 등록한 현장 영상 0편, 검토가 끝난 무사건 구간 0시간.** 기존 데모 40편은 이미 살펴봤기 때문에 새 평가에서 제외했습니다. 아래 집계는 배포처의 파일 목록만으로 재현할 수 있습니다. 후보 영상을 내려받거나 모델로 판정하지 않았습니다.
+**새로 등록한 현장 영상 0편, 검토가 끝난 무사건 구간 0시간.** 데모 영상 41편과 추가 사진 2장, 선정 과정에서 확인한 다른 원본 4개는 이미 살펴봤기 때문에 새 평가에서 제외했습니다. 아래 집계는 배포처의 파일 목록만으로 재현할 수 있습니다. 후보 영상을 내려받거나 모델로 판정하지 않았습니다.
 
 [![한국어 데이터 목록을 Chrome에서 캡처한 화면. 고유 해시 544개와 123개 중 공통 9개를 빼면 658개가 됩니다.](../docs/images/field-intake/candidates.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check)
 

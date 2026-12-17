@@ -4,13 +4,27 @@
 
 **Two detectors found the same truck. Why did only one get credit?** Inspect their boxes on a single frame, run models on your own video, or review events across four channels. Aetherion Edge Vision is an open-source computer vision lab for research and teaching.
 
-[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[40 sample clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)　/　[Explore the four processing orders](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#reserve)
+[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[Sample library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)　/　[Explore the four processing orders](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#reserve)
 
 **Fall alert replay**　[Start at 3.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76)　·　[View the skeleton without loading video](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose)　·　[Change the alarm duration](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
 
 [**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en) · [Timing data v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
+
+## Can the model see a hard hat from here?
+
+[**Open the bridge at 9 s ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1)　·　[Try the chart](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en#results)　·　[Method, limits and reproduction](docs/focus.md)
+
+At 9 seconds, the full frame gives no answer for person 01. A crop of the same frame brings out a hard hat signal. Step back to an earlier second to see when the model holds its decision. Select **Run AI here** to try the model locally.
+
+[![At 9 seconds, the same person is marked as on hold on the left and has a hard hat signal on the right](docs/images/focus/bridge.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1)
+
+<sub>Chrome · precomputed example, with crops and overlays · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [All three source credits](media/SOURCES.md#focus)</sub>
+
+In a separate pilot on 200 images, YOLO26s PPE matched **30 → 56 of 179** visible no-helmet labels. The crop gained 33 matches, lost 7 and still missed 123. On nine worksite images, the same model held its decision on **all 14** small people it located, even with a crop. No individual helmet labels exist there. **For research only. Never use these outputs for safety decisions.**
+
+## Two boxes on one truck
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/guide/mobile.jpg">
@@ -271,7 +285,7 @@ The middle chart shows a low of **41.3%**. In minute 11 of the first WASM run, t
 python3 -B research/verify_browser_timing.py
 ~~~
 
-**Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [source ledger](research/data-manifest.md) accounts for 40 clips, 36 source files and 30 groups. All have been reviewed and are excluded from future tests on unseen sites.
+**Where did the footage come from?** [Open the construction example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en). Two excerpts came from one recording. Three more show the same site. We keep all five together when splitting the data. The [library and close-up study](research/data-manifest.md) together use 41 excerpts from 37 recordings in 31 groups, plus two stills in the close-up study. We exclude all of them from tests on unseen sites.
 
 ## What changes when a video scrolls out of view?
 

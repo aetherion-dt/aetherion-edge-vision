@@ -2,6 +2,9 @@
 
 **English**　·　[한국어](site-trial.ko.md)　·　[日本語](site-trial.ja.md)
 
+
+[Can the model see a hard hat from here?](focus.md) · [Open the bridge at 9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1)
+
 What can a model detect when people occupy little of a worksite image? We took one still from each of nine scene entries, eight construction scenes and one workshop. All have person annotations. The workbook describes helmet use for whole scenes. **It cannot tell us whether a particular person is wearing a helmet.**
 
 [Open the comparison](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) · [Two calls each · halves → overlap](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [Published selection](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [Explore both cameras](two-views.md)

@@ -2,7 +2,7 @@
 
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
-**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 40 demo excerpts because the team has seen them. The checks below use publisher file listings. We did not download the candidate videos or run predictions on them.
+**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 41 demo excerpts, two additional stills and four other screened sources because the team has seen them. The checks below use publisher file listings. We did not download the candidate videos or run predictions on them.
 
 [![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
 

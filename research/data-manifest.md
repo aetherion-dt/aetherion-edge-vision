@@ -4,6 +4,13 @@
 
 [Switch how files are counted](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Registration, splits and independent review](field-intake.md)
 
+
+**17 December 2026 · Development only.** The [close-up study](../docs/focus.md) adds a 12-second bridge excerpt and two stills. Including the original library, we have seen 41 excerpts from 37 recordings in 31 groups. We also exclude the two stills and four other originals screened during selection. No new recording qualifies for a blind test.
+
+[SHA-256](../media/focus-sources.json) · [All three source credits](../media/SOURCES.md#focus) · [JSON](../outputs/field-candidates.json)
+
+The original catalog snapshot follows.
+
 **16 December 2026 · Still images for development.** [Aerial Dataset for Car and Person Detection v1](https://zenodo.org/records/21216709) by Alexandros Vasileiadis, Antonis Savva and Christos Kyrkou, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected the first JPEG in each of 11 recording archives. The [11-still parking pilot](../docs/parking-aerial.md) publishes the frame index, digest, counts and paired results. It adds no videos to the 40-clip library. The complete annotation archives and the 11 images stay local. [SHA-256](../outputs/aerial-inputs.json) · [DOI](https://doi.org/10.5281/zenodo.21216709)
 
 Reviewed 15 December 2026 · [Clip ledger](../media/provenance.json) · [Credits and terms](../media/SOURCES.md) · [Validation protocol](validation-protocol.md)

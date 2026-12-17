@@ -1,8 +1,13 @@
 // Fetch only the pinned aggregate. No media or third-party API calls.
 window.mountFieldCandidates = (before) => {
   const digest =
-    "0f8cc0300642cf4630a9bf7c9f40ebfcace0f8e80c3aa3425eb3887c29df62d0";
+    "97799fbdc1a233ed15abdb184a02317684a45b80e9c8460c903a6a1bc76d1731";
   const labels = {
+    focus: [
+      "Development examples · 2 photos and a bridge clip",
+      "개발용 예시 · 사진 2장과 교량 공사 영상",
+      "開発用の例 · 写真2枚と橋の工事映像",
+    ],
     title: [
       "How many new recordings have we accepted for evaluation?",
       "독립 평가용으로 새로 등록한 영상은 몇 편일까요?",
@@ -15,9 +20,9 @@ window.mountFieldCandidates = (before) => {
     ],
     zero: ["0 accepted", "신규 등록 0편", "新規登録 0本"],
     lead: [
-      "We have already seen all 40 demo clips. For the two datasets below, we checked only the publishers’ file lists.",
-      "데모 영상 40편은 이미 검토해 독립 평가에서 제외했습니다. 아래 후보 2종은 배포처의 파일 목록만 대조했습니다.",
-      "確認済みのデモ映像40本は独立評価から除きました。下の候補2件は配布元のファイル一覧だけを照合しました。",
+      "All 41 demo clips and both new photographs have been viewed and are excluded from independent evaluation. For the two datasets below, we checked only the publishers’ file lists.",
+      "이미 검토한 데모 영상 41편과 새 사진 2장은 독립 평가에서 제외했습니다. 아래 후보 2종은 배포처의 파일 목록만 대조했습니다.",
+      "確認済みのデモ映像41本と新たに掲載した写真2枚は、独立評価の対象外です。下の候補2件は配布元のファイル一覧だけを照合しました。",
     ],
     source: ["Production floor · v1", "생산시설 · 1판", "生産現場・第1版"],
     source2: ["Excavation site · v2", "굴착 공사 · 2판", "掘削工事・第2版"],
@@ -149,6 +154,10 @@ window.mountFieldCandidates = (before) => {
       language() +
       '">' +
       t("parking") +
+      ' ↗</a><a href="focus.html?lang=' +
+      language() +
+      '">' +
+      t("focus") +
       ' ↗</a><a href="outputs/field-candidates.json" download>' +
       t("raw") +
       " ↓</a></div>";

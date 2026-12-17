@@ -1,0 +1,2384 @@
+{
+  "schema": 1,
+  "plan": "49a57950d9fd67bf4e63608748ab40d36320b6dc848fd2d1aac7061b60aea083",
+  "provenance": {
+    "cpu": "arm64",
+    "os": "Darwin",
+    "threads": 1,
+    "versions": {
+      "python": "3.12.11",
+      "cv": "4.12.0",
+      "PIL": "13.0.0",
+      "numpy": "2.2.6",
+      "ort": "1.32.0"
+    },
+    "source": {
+      "focus_core.py": "e160dc73348c3b205de4df15b0b7225a618ac4dc104a1861dce0717639c83e5b",
+      "focus_trial.py": "d89cf29180b87d40b4ad183541ac8e193410d80437c00450b3e2ef4f510145d2",
+      "site_trial.py": "04eb290be498e2ab2edc502b82a01a4b3044d5c14e1cf7d7d6462034035e81bc",
+      "aerial_trial.py": "5e26f8f74b7d74fa23b538915bfe1aaa36d657a59a8e6678333c7b7c515ae8d1",
+      "aerial_metrics.py": "4f77e5409d39d9c6ead1052746700f721ac9507ef76adf61fa838647fb8363a1",
+      "site_inputs.py": "6687ff90fac3c3676ab860dc4738916c3d0d43c6720c3cab4c31cc27b7382752",
+      "focus-plan.json": "49a57950d9fd67bf4e63608748ab40d36320b6dc848fd2d1aac7061b60aea083"
+    },
+    "trace": "24e1ab465622ba68bc589ef00bc3155bfa50ae2f31c5114144a6f2a001cde7c1"
+  },
+  "reporter": "b53c2f44ff1b16b62fa70fdb31fd208a74a75dd60db92fc710b94357725b525d",
+  "results": {
+    "native": {
+      "images": 200,
+      "slots": 491,
+      "noSlots": 0,
+      "overflow": 58,
+      "personCalls": 400,
+      "personTime": {
+        "medianMS": 89.367,
+        "p95MS": 92.148
+      },
+      "models": {
+        "ppe": {
+          "full": {
+            "detectorCalls": 200,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 61,
+            "outside": 18,
+            "time": {
+              "medianMS": 21.524,
+              "p95MS": 22.703
+            },
+            "states": {
+              "helmet": 153,
+              "noHelmet": 44,
+              "conflict": 6,
+              "absent": 288
+            },
+            "abstained": 294,
+            "abstention": 0.598778,
+            "helmet": {
+              "targets": 294,
+              "matched": 146,
+              "extra": 7,
+              "missed": 148,
+              "precision": 0.954248,
+              "recall": 0.496599,
+              "f1": 0.653244
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 11,
+              "extra": 33,
+              "missed": 168,
+              "precision": 0.25,
+              "recall": 0.061453,
+              "f1": 0.098655
+            }
+          },
+          "squares": {
+            "detectorCalls": 400,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 73,
+            "outside": 26,
+            "time": {
+              "medianMS": 43.037,
+              "p95MS": 44.868
+            },
+            "states": {
+              "helmet": 178,
+              "noHelmet": 47,
+              "conflict": 10,
+              "absent": 256
+            },
+            "abstained": 266,
+            "abstention": 0.541752,
+            "helmet": {
+              "targets": 294,
+              "matched": 164,
+              "extra": 14,
+              "missed": 130,
+              "precision": 0.921348,
+              "recall": 0.557823,
+              "f1": 0.694915,
+              "vsFull": {
+                "gained": 26,
+                "lost": 8,
+                "imagesMore": 16,
+                "imagesFewer": 8,
+                "imagesTied": 176
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 14,
+              "extra": 33,
+              "missed": 165,
+              "precision": 0.297872,
+              "recall": 0.078212,
+              "f1": 0.123894,
+              "vsFull": {
+                "gained": 4,
+                "lost": 1,
+                "imagesMore": 4,
+                "imagesFewer": 1,
+                "imagesTied": 195
+              }
+            }
+          },
+          "wide": {
+            "detectorCalls": 491,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 143,
+            "outside": 333,
+            "time": {
+              "medianMS": 44.262,
+              "p95MS": 87.229
+            },
+            "states": {
+              "helmet": 202,
+              "noHelmet": 53,
+              "conflict": 10,
+              "absent": 226
+            },
+            "abstained": 236,
+            "abstention": 0.480652,
+            "helmet": {
+              "targets": 294,
+              "matched": 188,
+              "extra": 14,
+              "missed": 106,
+              "precision": 0.930693,
+              "recall": 0.639456,
+              "f1": 0.758065,
+              "vsFull": {
+                "gained": 45,
+                "lost": 3,
+                "imagesMore": 27,
+                "imagesFewer": 3,
+                "imagesTied": 170
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 17,
+              "extra": 36,
+              "missed": 162,
+              "precision": 0.320755,
+              "recall": 0.094972,
+              "f1": 0.146552,
+              "vsFull": {
+                "gained": 10,
+                "lost": 4,
+                "imagesMore": 9,
+                "imagesFewer": 4,
+                "imagesTied": 187
+              }
+            }
+          },
+          "focus": {
+            "detectorCalls": 491,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 142,
+            "outside": 222,
+            "time": {
+              "medianMS": 44.268,
+              "p95MS": 86.514
+            },
+            "states": {
+              "helmet": 198,
+              "noHelmet": 69,
+              "conflict": 9,
+              "absent": 215
+            },
+            "abstained": 224,
+            "abstention": 0.456212,
+            "helmet": {
+              "targets": 294,
+              "matched": 184,
+              "extra": 14,
+              "missed": 110,
+              "precision": 0.929293,
+              "recall": 0.62585,
+              "f1": 0.747967,
+              "vsFull": {
+                "gained": 44,
+                "lost": 6,
+                "imagesMore": 25,
+                "imagesFewer": 4,
+                "imagesTied": 171
+              },
+              "vsWide": {
+                "gained": 3,
+                "lost": 7,
+                "imagesMore": 3,
+                "imagesFewer": 7,
+                "imagesTied": 190
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 20,
+              "extra": 49,
+              "missed": 159,
+              "precision": 0.289855,
+              "recall": 0.111732,
+              "f1": 0.16129,
+              "vsFull": {
+                "gained": 14,
+                "lost": 5,
+                "imagesMore": 10,
+                "imagesFewer": 5,
+                "imagesTied": 185
+              },
+              "vsWide": {
+                "gained": 10,
+                "lost": 7,
+                "imagesMore": 7,
+                "imagesFewer": 6,
+                "imagesTied": 187
+              }
+            }
+          }
+        },
+        "newppe": {
+          "full": {
+            "detectorCalls": 200,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 63,
+            "outside": 12,
+            "time": {
+              "medianMS": 43.767,
+              "p95MS": 45.564
+            },
+            "states": {
+              "helmet": 154,
+              "noHelmet": 38,
+              "conflict": 3,
+              "absent": 296
+            },
+            "abstained": 299,
+            "abstention": 0.608961,
+            "helmet": {
+              "targets": 294,
+              "matched": 142,
+              "extra": 12,
+              "missed": 152,
+              "precision": 0.922078,
+              "recall": 0.482993,
+              "f1": 0.633929
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 30,
+              "extra": 8,
+              "missed": 149,
+              "precision": 0.789474,
+              "recall": 0.167598,
+              "f1": 0.276498
+            }
+          },
+          "squares": {
+            "detectorCalls": 400,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 80,
+            "outside": 21,
+            "time": {
+              "medianMS": 87.546,
+              "p95MS": 90.78
+            },
+            "states": {
+              "helmet": 184,
+              "noHelmet": 45,
+              "conflict": 1,
+              "absent": 261
+            },
+            "abstained": 262,
+            "abstention": 0.533605,
+            "helmet": {
+              "targets": 294,
+              "matched": 165,
+              "extra": 19,
+              "missed": 129,
+              "precision": 0.896739,
+              "recall": 0.561224,
+              "f1": 0.690377,
+              "vsFull": {
+                "gained": 23,
+                "lost": 0,
+                "imagesMore": 19,
+                "imagesFewer": 0,
+                "imagesTied": 181
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 38,
+              "extra": 7,
+              "missed": 141,
+              "precision": 0.844444,
+              "recall": 0.212291,
+              "f1": 0.339286,
+              "vsFull": {
+                "gained": 12,
+                "lost": 4,
+                "imagesMore": 10,
+                "imagesFewer": 2,
+                "imagesTied": 188
+              }
+            }
+          },
+          "wide": {
+            "detectorCalls": 491,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 149,
+            "outside": 306,
+            "time": {
+              "medianMS": 88.955,
+              "p95MS": 176.085
+            },
+            "states": {
+              "helmet": 210,
+              "noHelmet": 56,
+              "conflict": 2,
+              "absent": 223
+            },
+            "abstained": 225,
+            "abstention": 0.458248,
+            "helmet": {
+              "targets": 294,
+              "matched": 193,
+              "extra": 17,
+              "missed": 101,
+              "precision": 0.919048,
+              "recall": 0.656463,
+              "f1": 0.765873,
+              "vsFull": {
+                "gained": 51,
+                "lost": 0,
+                "imagesMore": 29,
+                "imagesFewer": 0,
+                "imagesTied": 171
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 47,
+              "extra": 9,
+              "missed": 132,
+              "precision": 0.839286,
+              "recall": 0.26257,
+              "f1": 0.4,
+              "vsFull": {
+                "gained": 22,
+                "lost": 5,
+                "imagesMore": 15,
+                "imagesFewer": 3,
+                "imagesTied": 182
+              }
+            }
+          },
+          "focus": {
+            "detectorCalls": 491,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 138,
+            "outside": 211,
+            "time": {
+              "medianMS": 88.912,
+              "p95MS": 175.952
+            },
+            "states": {
+              "helmet": 209,
+              "noHelmet": 63,
+              "conflict": 2,
+              "absent": 217
+            },
+            "abstained": 219,
+            "abstention": 0.446029,
+            "helmet": {
+              "targets": 294,
+              "matched": 193,
+              "extra": 16,
+              "missed": 101,
+              "precision": 0.923445,
+              "recall": 0.656463,
+              "f1": 0.767396,
+              "vsFull": {
+                "gained": 51,
+                "lost": 0,
+                "imagesMore": 28,
+                "imagesFewer": 0,
+                "imagesTied": 172
+              },
+              "vsWide": {
+                "gained": 3,
+                "lost": 3,
+                "imagesMore": 2,
+                "imagesFewer": 3,
+                "imagesTied": 195
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 56,
+              "extra": 7,
+              "missed": 123,
+              "precision": 0.888889,
+              "recall": 0.312849,
+              "f1": 0.46281,
+              "vsFull": {
+                "gained": 33,
+                "lost": 7,
+                "imagesMore": 26,
+                "imagesFewer": 6,
+                "imagesTied": 168
+              },
+              "vsWide": {
+                "gained": 15,
+                "lost": 6,
+                "imagesMore": 13,
+                "imagesFewer": 5,
+                "imagesTied": 182
+              }
+            }
+          }
+        },
+        "rf": {
+          "full": {
+            "detectorCalls": 200,
+            "classifierCalls": 148,
+            "heads": 308,
+            "ambiguous": 61,
+            "outside": 41,
+            "time": {
+              "medianMS": 198.145,
+              "p95MS": 276.579
+            },
+            "states": {
+              "helmet": 202,
+              "noHelmet": 101,
+              "conflict": 1,
+              "absent": 187
+            },
+            "abstained": 188,
+            "abstention": 0.382892,
+            "helmet": {
+              "targets": 294,
+              "matched": 130,
+              "extra": 72,
+              "missed": 164,
+              "precision": 0.643564,
+              "recall": 0.442177,
+              "f1": 0.524194
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 80,
+              "extra": 21,
+              "missed": 99,
+              "precision": 0.792079,
+              "recall": 0.446927,
+              "f1": 0.571429
+            }
+          },
+          "squares": {
+            "detectorCalls": 400,
+            "classifierCalls": 148,
+            "heads": 315,
+            "ambiguous": 71,
+            "outside": 55,
+            "time": {
+              "medianMS": 349.062,
+              "p95MS": 430.775
+            },
+            "states": {
+              "helmet": 203,
+              "noHelmet": 104,
+              "conflict": 1,
+              "absent": 183
+            },
+            "abstained": 184,
+            "abstention": 0.374745,
+            "helmet": {
+              "targets": 294,
+              "matched": 131,
+              "extra": 72,
+              "missed": 163,
+              "precision": 0.64532,
+              "recall": 0.445578,
+              "f1": 0.527163,
+              "vsFull": {
+                "gained": 9,
+                "lost": 8,
+                "imagesMore": 9,
+                "imagesFewer": 7,
+                "imagesTied": 184
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 85,
+              "extra": 19,
+              "missed": 94,
+              "precision": 0.817308,
+              "recall": 0.47486,
+              "f1": 0.600707,
+              "vsFull": {
+                "gained": 5,
+                "lost": 0,
+                "imagesMore": 4,
+                "imagesFewer": 0,
+                "imagesTied": 196
+              }
+            }
+          },
+          "wide": {
+            "detectorCalls": 491,
+            "classifierCalls": 151,
+            "heads": 327,
+            "ambiguous": 144,
+            "outside": 382,
+            "time": {
+              "medianMS": 366.723,
+              "p95MS": 727.984
+            },
+            "states": {
+              "helmet": 211,
+              "noHelmet": 112,
+              "conflict": 1,
+              "absent": 167
+            },
+            "abstained": 168,
+            "abstention": 0.342159,
+            "helmet": {
+              "targets": 294,
+              "matched": 137,
+              "extra": 74,
+              "missed": 157,
+              "precision": 0.649289,
+              "recall": 0.465986,
+              "f1": 0.542574,
+              "vsFull": {
+                "gained": 13,
+                "lost": 6,
+                "imagesMore": 10,
+                "imagesFewer": 6,
+                "imagesTied": 184
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 93,
+              "extra": 19,
+              "missed": 86,
+              "precision": 0.830357,
+              "recall": 0.519553,
+              "f1": 0.639175,
+              "vsFull": {
+                "gained": 14,
+                "lost": 1,
+                "imagesMore": 10,
+                "imagesFewer": 1,
+                "imagesTied": 189
+              }
+            }
+          },
+          "focus": {
+            "detectorCalls": 491,
+            "classifierCalls": 151,
+            "heads": 328,
+            "ambiguous": 140,
+            "outside": 254,
+            "time": {
+              "medianMS": 366.274,
+              "p95MS": 726.709
+            },
+            "states": {
+              "helmet": 211,
+              "noHelmet": 112,
+              "conflict": 1,
+              "absent": 167
+            },
+            "abstained": 168,
+            "abstention": 0.342159,
+            "helmet": {
+              "targets": 294,
+              "matched": 137,
+              "extra": 74,
+              "missed": 157,
+              "precision": 0.649289,
+              "recall": 0.465986,
+              "f1": 0.542574,
+              "vsFull": {
+                "gained": 15,
+                "lost": 8,
+                "imagesMore": 12,
+                "imagesFewer": 6,
+                "imagesTied": 182
+              },
+              "vsWide": {
+                "gained": 2,
+                "lost": 2,
+                "imagesMore": 2,
+                "imagesFewer": 1,
+                "imagesTied": 197
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 95,
+              "extra": 17,
+              "missed": 84,
+              "precision": 0.848214,
+              "recall": 0.530726,
+              "f1": 0.652921,
+              "vsFull": {
+                "gained": 15,
+                "lost": 0,
+                "imagesMore": 10,
+                "imagesFewer": 0,
+                "imagesTied": 190
+              },
+              "vsWide": {
+                "gained": 2,
+                "lost": 0,
+                "imagesMore": 2,
+                "imagesFewer": 0,
+                "imagesTied": 198
+              }
+            }
+          }
+        }
+      }
+    },
+    "stress": {
+      "images": 200,
+      "slots": 351,
+      "noSlots": 6,
+      "overflow": 20,
+      "personCalls": 400,
+      "personTime": {
+        "medianMS": 89.077,
+        "p95MS": 92.311
+      },
+      "models": {
+        "ppe": {
+          "full": {
+            "detectorCalls": 200,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 4,
+            "outside": 2,
+            "time": {
+              "medianMS": 21.252,
+              "p95MS": 22.331
+            },
+            "states": {
+              "helmet": 107,
+              "noHelmet": 28,
+              "conflict": 1,
+              "absent": 215
+            },
+            "abstained": 216,
+            "abstention": 0.615385,
+            "helmet": {
+              "targets": 294,
+              "matched": 101,
+              "extra": 6,
+              "missed": 193,
+              "precision": 0.943925,
+              "recall": 0.343537,
+              "f1": 0.503741
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 7,
+              "extra": 21,
+              "missed": 172,
+              "precision": 0.25,
+              "recall": 0.039106,
+              "f1": 0.067633
+            }
+          },
+          "squares": {
+            "detectorCalls": 400,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 6,
+            "outside": 2,
+            "time": {
+              "medianMS": 43.183,
+              "p95MS": 45.145
+            },
+            "states": {
+              "helmet": 142,
+              "noHelmet": 43,
+              "conflict": 4,
+              "absent": 162
+            },
+            "abstained": 166,
+            "abstention": 0.472934,
+            "helmet": {
+              "targets": 294,
+              "matched": 140,
+              "extra": 2,
+              "missed": 154,
+              "precision": 0.985915,
+              "recall": 0.47619,
+              "f1": 0.642202,
+              "vsFull": {
+                "gained": 45,
+                "lost": 6,
+                "imagesMore": 33,
+                "imagesFewer": 6,
+                "imagesTied": 161
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 12,
+              "extra": 31,
+              "missed": 167,
+              "precision": 0.27907,
+              "recall": 0.067039,
+              "f1": 0.108108,
+              "vsFull": {
+                "gained": 9,
+                "lost": 4,
+                "imagesMore": 9,
+                "imagesFewer": 4,
+                "imagesTied": 187
+              }
+            }
+          },
+          "wide": {
+            "detectorCalls": 351,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 13,
+            "outside": 296,
+            "time": {
+              "medianMS": 22.535,
+              "p95MS": 84.405
+            },
+            "states": {
+              "helmet": 210,
+              "noHelmet": 54,
+              "conflict": 6,
+              "absent": 81
+            },
+            "abstained": 87,
+            "abstention": 0.247863,
+            "helmet": {
+              "targets": 294,
+              "matched": 195,
+              "extra": 15,
+              "missed": 99,
+              "precision": 0.928571,
+              "recall": 0.663265,
+              "f1": 0.77381,
+              "vsFull": {
+                "gained": 99,
+                "lost": 5,
+                "imagesMore": 50,
+                "imagesFewer": 5,
+                "imagesTied": 145
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 17,
+              "extra": 37,
+              "missed": 162,
+              "precision": 0.314815,
+              "recall": 0.094972,
+              "f1": 0.145923,
+              "vsFull": {
+                "gained": 12,
+                "lost": 2,
+                "imagesMore": 12,
+                "imagesFewer": 2,
+                "imagesTied": 186
+              }
+            }
+          },
+          "focus": {
+            "detectorCalls": 351,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 13,
+            "outside": 175,
+            "time": {
+              "medianMS": 22.33,
+              "p95MS": 83.878
+            },
+            "states": {
+              "helmet": 206,
+              "noHelmet": 54,
+              "conflict": 9,
+              "absent": 82
+            },
+            "abstained": 91,
+            "abstention": 0.259259,
+            "helmet": {
+              "targets": 294,
+              "matched": 197,
+              "extra": 9,
+              "missed": 97,
+              "precision": 0.956311,
+              "recall": 0.670068,
+              "f1": 0.788,
+              "vsFull": {
+                "gained": 97,
+                "lost": 1,
+                "imagesMore": 53,
+                "imagesFewer": 1,
+                "imagesTied": 146
+              },
+              "vsWide": {
+                "gained": 15,
+                "lost": 13,
+                "imagesMore": 13,
+                "imagesFewer": 10,
+                "imagesTied": 177
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 13,
+              "extra": 41,
+              "missed": 166,
+              "precision": 0.240741,
+              "recall": 0.072626,
+              "f1": 0.111588,
+              "vsFull": {
+                "gained": 9,
+                "lost": 3,
+                "imagesMore": 9,
+                "imagesFewer": 3,
+                "imagesTied": 188
+              },
+              "vsWide": {
+                "gained": 3,
+                "lost": 7,
+                "imagesMore": 3,
+                "imagesFewer": 7,
+                "imagesTied": 190
+              }
+            }
+          }
+        },
+        "newppe": {
+          "full": {
+            "detectorCalls": 200,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 3,
+            "outside": 3,
+            "time": {
+              "medianMS": 43.536,
+              "p95MS": 45.121
+            },
+            "states": {
+              "helmet": 145,
+              "noHelmet": 14,
+              "conflict": 0,
+              "absent": 192
+            },
+            "abstained": 192,
+            "abstention": 0.547009,
+            "helmet": {
+              "targets": 294,
+              "matched": 127,
+              "extra": 18,
+              "missed": 167,
+              "precision": 0.875862,
+              "recall": 0.431973,
+              "f1": 0.578588
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 11,
+              "extra": 3,
+              "missed": 168,
+              "precision": 0.785714,
+              "recall": 0.061453,
+              "f1": 0.11399
+            }
+          },
+          "squares": {
+            "detectorCalls": 400,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 5,
+            "outside": 1,
+            "time": {
+              "medianMS": 87.471,
+              "p95MS": 90.485
+            },
+            "states": {
+              "helmet": 167,
+              "noHelmet": 32,
+              "conflict": 1,
+              "absent": 151
+            },
+            "abstained": 152,
+            "abstention": 0.433048,
+            "helmet": {
+              "targets": 294,
+              "matched": 150,
+              "extra": 17,
+              "missed": 144,
+              "precision": 0.898204,
+              "recall": 0.510204,
+              "f1": 0.650759,
+              "vsFull": {
+                "gained": 23,
+                "lost": 0,
+                "imagesMore": 14,
+                "imagesFewer": 0,
+                "imagesTied": 186
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 27,
+              "extra": 5,
+              "missed": 152,
+              "precision": 0.84375,
+              "recall": 0.150838,
+              "f1": 0.255924,
+              "vsFull": {
+                "gained": 18,
+                "lost": 2,
+                "imagesMore": 18,
+                "imagesFewer": 2,
+                "imagesTied": 180
+              }
+            }
+          },
+          "wide": {
+            "detectorCalls": 351,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 12,
+            "outside": 229,
+            "time": {
+              "medianMS": 45.269,
+              "p95MS": 173.756
+            },
+            "states": {
+              "helmet": 204,
+              "noHelmet": 38,
+              "conflict": 2,
+              "absent": 107
+            },
+            "abstained": 109,
+            "abstention": 0.310541,
+            "helmet": {
+              "targets": 294,
+              "matched": 191,
+              "extra": 13,
+              "missed": 103,
+              "precision": 0.936275,
+              "recall": 0.64966,
+              "f1": 0.767068,
+              "vsFull": {
+                "gained": 64,
+                "lost": 0,
+                "imagesMore": 31,
+                "imagesFewer": 0,
+                "imagesTied": 169
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 28,
+              "extra": 10,
+              "missed": 151,
+              "precision": 0.736842,
+              "recall": 0.156425,
+              "f1": 0.258065,
+              "vsFull": {
+                "gained": 19,
+                "lost": 2,
+                "imagesMore": 17,
+                "imagesFewer": 1,
+                "imagesTied": 182
+              }
+            }
+          },
+          "focus": {
+            "detectorCalls": 351,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 14,
+            "outside": 166,
+            "time": {
+              "medianMS": 44.852,
+              "p95MS": 172.717
+            },
+            "states": {
+              "helmet": 222,
+              "noHelmet": 60,
+              "conflict": 2,
+              "absent": 67
+            },
+            "abstained": 69,
+            "abstention": 0.196581,
+            "helmet": {
+              "targets": 294,
+              "matched": 210,
+              "extra": 12,
+              "missed": 84,
+              "precision": 0.945946,
+              "recall": 0.714286,
+              "f1": 0.813953,
+              "vsFull": {
+                "gained": 83,
+                "lost": 0,
+                "imagesMore": 36,
+                "imagesFewer": 0,
+                "imagesTied": 164
+              },
+              "vsWide": {
+                "gained": 20,
+                "lost": 1,
+                "imagesMore": 10,
+                "imagesFewer": 0,
+                "imagesTied": 190
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 47,
+              "extra": 13,
+              "missed": 132,
+              "precision": 0.783333,
+              "recall": 0.26257,
+              "f1": 0.393305,
+              "vsFull": {
+                "gained": 37,
+                "lost": 1,
+                "imagesMore": 31,
+                "imagesFewer": 1,
+                "imagesTied": 168
+              },
+              "vsWide": {
+                "gained": 22,
+                "lost": 3,
+                "imagesMore": 18,
+                "imagesFewer": 3,
+                "imagesTied": 179
+              }
+            }
+          }
+        },
+        "rf": {
+          "full": {
+            "detectorCalls": 200,
+            "classifierCalls": 166,
+            "heads": 240,
+            "ambiguous": 6,
+            "outside": 13,
+            "time": {
+              "medianMS": 192.162,
+              "p95MS": 242.234
+            },
+            "states": {
+              "helmet": 165,
+              "noHelmet": 69,
+              "conflict": 1,
+              "absent": 116
+            },
+            "abstained": 117,
+            "abstention": 0.333333,
+            "helmet": {
+              "targets": 294,
+              "matched": 66,
+              "extra": 99,
+              "missed": 228,
+              "precision": 0.4,
+              "recall": 0.22449,
+              "f1": 0.287582
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 54,
+              "extra": 15,
+              "missed": 125,
+              "precision": 0.782609,
+              "recall": 0.301676,
+              "f1": 0.435484
+            }
+          },
+          "squares": {
+            "detectorCalls": 400,
+            "classifierCalls": 174,
+            "heads": 267,
+            "ambiguous": 7,
+            "outside": 13,
+            "time": {
+              "medianMS": 344.096,
+              "p95MS": 395.986
+            },
+            "states": {
+              "helmet": 188,
+              "noHelmet": 74,
+              "conflict": 2,
+              "absent": 87
+            },
+            "abstained": 89,
+            "abstention": 0.253561,
+            "helmet": {
+              "targets": 294,
+              "matched": 68,
+              "extra": 120,
+              "missed": 226,
+              "precision": 0.361702,
+              "recall": 0.231293,
+              "f1": 0.282158,
+              "vsFull": {
+                "gained": 14,
+                "lost": 12,
+                "imagesMore": 14,
+                "imagesFewer": 12,
+                "imagesTied": 174
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 61,
+              "extra": 13,
+              "missed": 118,
+              "precision": 0.824324,
+              "recall": 0.340782,
+              "f1": 0.482213,
+              "vsFull": {
+                "gained": 8,
+                "lost": 1,
+                "imagesMore": 8,
+                "imagesFewer": 1,
+                "imagesTied": 191
+              }
+            }
+          },
+          "wide": {
+            "detectorCalls": 351,
+            "classifierCalls": 190,
+            "heads": 334,
+            "ambiguous": 19,
+            "outside": 396,
+            "time": {
+              "medianMS": 196.239,
+              "p95MS": 719.668
+            },
+            "states": {
+              "helmet": 233,
+              "noHelmet": 97,
+              "conflict": 1,
+              "absent": 20
+            },
+            "abstained": 21,
+            "abstention": 0.059829,
+            "helmet": {
+              "targets": 294,
+              "matched": 136,
+              "extra": 97,
+              "missed": 158,
+              "precision": 0.583691,
+              "recall": 0.462585,
+              "f1": 0.516129,
+              "vsFull": {
+                "gained": 76,
+                "lost": 6,
+                "imagesMore": 37,
+                "imagesFewer": 6,
+                "imagesTied": 157
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 79,
+              "extra": 18,
+              "missed": 100,
+              "precision": 0.814433,
+              "recall": 0.441341,
+              "f1": 0.572464,
+              "vsFull": {
+                "gained": 26,
+                "lost": 1,
+                "imagesMore": 15,
+                "imagesFewer": 1,
+                "imagesTied": 184
+              }
+            }
+          },
+          "focus": {
+            "detectorCalls": 351,
+            "classifierCalls": 190,
+            "heads": 333,
+            "ambiguous": 17,
+            "outside": 242,
+            "time": {
+              "medianMS": 195.542,
+              "p95MS": 723.859
+            },
+            "states": {
+              "helmet": 233,
+              "noHelmet": 98,
+              "conflict": 0,
+              "absent": 20
+            },
+            "abstained": 20,
+            "abstention": 0.05698,
+            "helmet": {
+              "targets": 294,
+              "matched": 149,
+              "extra": 84,
+              "missed": 145,
+              "precision": 0.639485,
+              "recall": 0.506803,
+              "f1": 0.565465,
+              "vsFull": {
+                "gained": 87,
+                "lost": 4,
+                "imagesMore": 46,
+                "imagesFewer": 4,
+                "imagesTied": 150
+              },
+              "vsWide": {
+                "gained": 15,
+                "lost": 2,
+                "imagesMore": 14,
+                "imagesFewer": 2,
+                "imagesTied": 184
+              }
+            },
+            "noHelmet": {
+              "targets": 179,
+              "matched": 81,
+              "extra": 17,
+              "missed": 98,
+              "precision": 0.826531,
+              "recall": 0.452514,
+              "f1": 0.584838,
+              "vsFull": {
+                "gained": 28,
+                "lost": 1,
+                "imagesMore": 17,
+                "imagesFewer": 1,
+                "imagesTied": 182
+              },
+              "vsWide": {
+                "gained": 3,
+                "lost": 1,
+                "imagesMore": 3,
+                "imagesFewer": 1,
+                "imagesTied": 196
+              }
+            }
+          }
+        }
+      }
+    },
+    "site": {
+      "images": 9,
+      "slots": 25,
+      "noSlots": 0,
+      "overflow": 0,
+      "personCalls": 18,
+      "personTime": {
+        "medianMS": 90.317,
+        "p95MS": 95.63
+      },
+      "models": {
+        "ppe": {
+          "full": {
+            "detectorCalls": 9,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 21.583,
+              "p95MS": 23.77
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 22
+            },
+            "abstained": 22,
+            "abstention": 0.88,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 2,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 19,
+              "missed": 8,
+              "abstained": 19
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          },
+          "squares": {
+            "detectorCalls": 18,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 3,
+            "time": {
+              "medianMS": 43.92,
+              "p95MS": 44.849
+            },
+            "states": {
+              "helmet": 3,
+              "noHelmet": 1,
+              "conflict": 1,
+              "absent": 20
+            },
+            "abstained": 21,
+            "abstention": 0.84,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 3,
+              "noHelmet": 1,
+              "conflict": 1,
+              "absent": 17,
+              "missed": 8,
+              "abstained": 18
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          },
+          "wide": {
+            "detectorCalls": 25,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 4,
+            "outside": 4,
+            "time": {
+              "medianMS": 64.768,
+              "p95MS": 87.997
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 3,
+              "conflict": 0,
+              "absent": 20
+            },
+            "abstained": 20,
+            "abstention": 0.8,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 2,
+              "noHelmet": 3,
+              "conflict": 0,
+              "absent": 17,
+              "missed": 8,
+              "abstained": 17
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          },
+          "focus": {
+            "detectorCalls": 25,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 3,
+            "outside": 2,
+            "time": {
+              "medianMS": 64.417,
+              "p95MS": 88.55
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 21
+            },
+            "abstained": 21,
+            "abstention": 0.84,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 2,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 18,
+              "missed": 8,
+              "abstained": 18
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          }
+        },
+        "newppe": {
+          "full": {
+            "detectorCalls": 9,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 0,
+            "time": {
+              "medianMS": 43.632,
+              "p95MS": 48.742
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 24
+            },
+            "abstained": 24,
+            "abstention": 0.96,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 21,
+              "missed": 8,
+              "abstained": 21
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          },
+          "squares": {
+            "detectorCalls": 18,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 88.769,
+              "p95MS": 92.289
+            },
+            "states": {
+              "helmet": 3,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 22
+            },
+            "abstained": 22,
+            "abstention": 0.88,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 3,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 19,
+              "missed": 8,
+              "abstained": 19
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          },
+          "wide": {
+            "detectorCalls": 25,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 5,
+            "time": {
+              "medianMS": 132.317,
+              "p95MS": 181.086
+            },
+            "states": {
+              "helmet": 3,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 21
+            },
+            "abstained": 21,
+            "abstention": 0.84,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 3,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 18,
+              "missed": 8,
+              "abstained": 18
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 13,
+              "missed": 7,
+              "abstained": 13
+            },
+            "unmatchedSlots": 3
+          },
+          "focus": {
+            "detectorCalls": 25,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 0,
+            "time": {
+              "medianMS": 131.142,
+              "p95MS": 175.302
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 22
+            },
+            "abstained": 22,
+            "abstention": 0.88,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 2,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 19,
+              "missed": 8,
+              "abstained": 19
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 14,
+              "missed": 7,
+              "abstained": 14
+            },
+            "unmatchedSlots": 3
+          }
+        },
+        "rf": {
+          "full": {
+            "detectorCalls": 9,
+            "classifierCalls": 6,
+            "heads": 10,
+            "ambiguous": 1,
+            "outside": 4,
+            "time": {
+              "medianMS": 187.651,
+              "p95MS": 270.608
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 8,
+              "conflict": 0,
+              "absent": 16
+            },
+            "abstained": 16,
+            "abstention": 0.64,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 1,
+              "noHelmet": 8,
+              "conflict": 0,
+              "absent": 13,
+              "missed": 8,
+              "abstained": 13
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 0,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 7,
+              "abstained": 12
+            },
+            "unmatchedSlots": 3
+          },
+          "squares": {
+            "detectorCalls": 18,
+            "classifierCalls": 7,
+            "heads": 13,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 338.242,
+              "p95MS": 420.531
+            },
+            "states": {
+              "helmet": 4,
+              "noHelmet": 7,
+              "conflict": 1,
+              "absent": 13
+            },
+            "abstained": 14,
+            "abstention": 0.56,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 4,
+              "noHelmet": 7,
+              "conflict": 1,
+              "absent": 10,
+              "missed": 8,
+              "abstained": 11
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 3,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 9,
+              "missed": 7,
+              "abstained": 9
+            },
+            "unmatchedSlots": 3
+          },
+          "wide": {
+            "detectorCalls": 25,
+            "classifierCalls": 8,
+            "heads": 17,
+            "ambiguous": 3,
+            "outside": 18,
+            "time": {
+              "medianMS": 521.385,
+              "p95MS": 717.207
+            },
+            "states": {
+              "helmet": 7,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 8
+            },
+            "abstained": 8,
+            "abstention": 0.32,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 6,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 6,
+              "missed": 8,
+              "abstained": 6
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 4,
+              "noHelmet": 5,
+              "conflict": 0,
+              "absent": 5,
+              "missed": 7,
+              "abstained": 5
+            },
+            "unmatchedSlots": 3
+          },
+          "focus": {
+            "detectorCalls": 25,
+            "classifierCalls": 8,
+            "heads": 16,
+            "ambiguous": 4,
+            "outside": 6,
+            "time": {
+              "medianMS": 510.529,
+              "p95MS": 713.038
+            },
+            "states": {
+              "helmet": 6,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 9
+            },
+            "abstained": 9,
+            "abstention": 0.36,
+            "all": {
+              "targets": 30,
+              "matched": 22,
+              "helmet": 5,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 7,
+              "missed": 8,
+              "abstained": 7
+            },
+            "small": {
+              "targets": 21,
+              "matched": 14,
+              "helmet": 3,
+              "noHelmet": 5,
+              "conflict": 0,
+              "absent": 6,
+              "missed": 7,
+              "abstained": 6
+            },
+            "unmatchedSlots": 3
+          }
+        }
+      }
+    },
+    "sensitivity": {
+      "images": 6,
+      "slots": 20,
+      "noSlots": 0,
+      "overflow": 0,
+      "personCalls": 12,
+      "personTime": {
+        "medianMS": 90.939,
+        "p95MS": 95.63
+      },
+      "models": {
+        "ppe": {
+          "full": {
+            "detectorCalls": 6,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 22.145,
+              "p95MS": 23.77
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 18
+            },
+            "abstained": 18,
+            "abstention": 0.9,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 1,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 16,
+              "missed": 4,
+              "abstained": 16
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          },
+          "squares": {
+            "detectorCalls": 12,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 44.289,
+              "p95MS": 44.849
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 1,
+              "conflict": 1,
+              "absent": 17
+            },
+            "abstained": 18,
+            "abstention": 0.9,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 1,
+              "noHelmet": 1,
+              "conflict": 1,
+              "absent": 15,
+              "missed": 4,
+              "abstained": 16
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          },
+          "wide": {
+            "detectorCalls": 20,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 3,
+            "time": {
+              "medianMS": 65.553,
+              "p95MS": 87.997
+            },
+            "states": {
+              "helmet": 0,
+              "noHelmet": 3,
+              "conflict": 0,
+              "absent": 17
+            },
+            "abstained": 17,
+            "abstention": 0.85,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 0,
+              "noHelmet": 3,
+              "conflict": 0,
+              "absent": 15,
+              "missed": 4,
+              "abstained": 15
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          },
+          "focus": {
+            "detectorCalls": 20,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 0,
+            "time": {
+              "medianMS": 64.43,
+              "p95MS": 88.55
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 17
+            },
+            "abstained": 17,
+            "abstention": 0.85,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 1,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 15,
+              "missed": 4,
+              "abstained": 15
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          }
+        },
+        "newppe": {
+          "full": {
+            "detectorCalls": 6,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 0,
+            "time": {
+              "medianMS": 43.889,
+              "p95MS": 48.742
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 19
+            },
+            "abstained": 19,
+            "abstention": 0.95,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 17,
+              "missed": 4,
+              "abstained": 17
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          },
+          "squares": {
+            "detectorCalls": 12,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 88.802,
+              "p95MS": 92.289
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 19
+            },
+            "abstained": 19,
+            "abstention": 0.95,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 17,
+              "missed": 4,
+              "abstained": 17
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          },
+          "wide": {
+            "detectorCalls": 20,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 4,
+            "time": {
+              "medianMS": 132.924,
+              "p95MS": 181.086
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 17
+            },
+            "abstained": 17,
+            "abstention": 0.85,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 2,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 15,
+              "missed": 4,
+              "abstained": 15
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 1,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 11,
+              "missed": 3,
+              "abstained": 11
+            },
+            "unmatchedSlots": 2
+          },
+          "focus": {
+            "detectorCalls": 20,
+            "classifierCalls": 0,
+            "heads": 0,
+            "ambiguous": 2,
+            "outside": 0,
+            "time": {
+              "medianMS": 131.681,
+              "p95MS": 175.302
+            },
+            "states": {
+              "helmet": 1,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 18
+            },
+            "abstained": 18,
+            "abstention": 0.9,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 1,
+              "noHelmet": 1,
+              "conflict": 0,
+              "absent": 16,
+              "missed": 4,
+              "abstained": 16
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 0,
+              "conflict": 0,
+              "absent": 12,
+              "missed": 3,
+              "abstained": 12
+            },
+            "unmatchedSlots": 2
+          }
+        },
+        "rf": {
+          "full": {
+            "detectorCalls": 6,
+            "classifierCalls": 4,
+            "heads": 7,
+            "ambiguous": 1,
+            "outside": 1,
+            "time": {
+              "medianMS": 190.309,
+              "p95MS": 270.608
+            },
+            "states": {
+              "helmet": 0,
+              "noHelmet": 7,
+              "conflict": 0,
+              "absent": 13
+            },
+            "abstained": 13,
+            "abstention": 0.65,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 0,
+              "noHelmet": 7,
+              "conflict": 0,
+              "absent": 11,
+              "missed": 4,
+              "abstained": 11
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 0,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 10,
+              "missed": 3,
+              "abstained": 10
+            },
+            "unmatchedSlots": 2
+          },
+          "squares": {
+            "detectorCalls": 12,
+            "classifierCalls": 4,
+            "heads": 9,
+            "ambiguous": 1,
+            "outside": 0,
+            "time": {
+              "medianMS": 336.692,
+              "p95MS": 420.531
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 7,
+              "conflict": 0,
+              "absent": 11
+            },
+            "abstained": 11,
+            "abstention": 0.55,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 2,
+              "noHelmet": 7,
+              "conflict": 0,
+              "absent": 9,
+              "missed": 4,
+              "abstained": 9
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 2,
+              "noHelmet": 2,
+              "conflict": 0,
+              "absent": 8,
+              "missed": 3,
+              "abstained": 8
+            },
+            "unmatchedSlots": 2
+          },
+          "wide": {
+            "detectorCalls": 20,
+            "classifierCalls": 5,
+            "heads": 13,
+            "ambiguous": 2,
+            "outside": 16,
+            "time": {
+              "medianMS": 532.615,
+              "p95MS": 717.207
+            },
+            "states": {
+              "helmet": 3,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 7
+            },
+            "abstained": 7,
+            "abstention": 0.35,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 3,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 5,
+              "missed": 4,
+              "abstained": 5
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 3,
+              "noHelmet": 5,
+              "conflict": 0,
+              "absent": 4,
+              "missed": 3,
+              "abstained": 4
+            },
+            "unmatchedSlots": 2
+          },
+          "focus": {
+            "detectorCalls": 20,
+            "classifierCalls": 5,
+            "heads": 12,
+            "ambiguous": 2,
+            "outside": 5,
+            "time": {
+              "medianMS": 524.75,
+              "p95MS": 713.038
+            },
+            "states": {
+              "helmet": 2,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 8
+            },
+            "abstained": 8,
+            "abstention": 0.4,
+            "all": {
+              "targets": 22,
+              "matched": 18,
+              "helmet": 2,
+              "noHelmet": 10,
+              "conflict": 0,
+              "absent": 6,
+              "missed": 4,
+              "abstained": 6
+            },
+            "small": {
+              "targets": 15,
+              "matched": 12,
+              "helmet": 2,
+              "noHelmet": 5,
+              "conflict": 0,
+              "absent": 5,
+              "missed": 3,
+              "abstained": 5
+            },
+            "unmatchedSlots": 2
+          }
+        }
+      }
+    }
+  },
+  "exploratory": {
+    "scope": "YOLO26s PPE / noHelmet / focus minus full / unplanned",
+    "bins": "Box height in pixels, lower bound inclusive",
+    "resampling": "Seed 1729, 4000 paired resamples of 200 images, nearest ranks 2.5% and 97.5%. No site inference.",
+    "native": {
+      "referenceHeight": [
+        {
+          "loPX": 0,
+          "hiPX": 16,
+          "targets": 18,
+          "full": 0,
+          "focus": 1,
+          "gained": 1,
+          "lost": 0
+        },
+        {
+          "loPX": 16,
+          "hiPX": 32,
+          "targets": 47,
+          "full": 0,
+          "focus": 13,
+          "gained": 13,
+          "lost": 0
+        },
+        {
+          "loPX": 32,
+          "hiPX": 64,
+          "targets": 27,
+          "full": 0,
+          "focus": 8,
+          "gained": 8,
+          "lost": 0
+        },
+        {
+          "loPX": 64,
+          "hiPX": null,
+          "targets": 87,
+          "full": 30,
+          "focus": 34,
+          "gained": 11,
+          "lost": 7
+        }
+      ],
+      "pairedDelta": 26,
+      "resampledImageTotals": [
+        12,
+        42
+      ]
+    },
+    "stress": {
+      "referenceHeight": [
+        {
+          "loPX": 0,
+          "hiPX": 16,
+          "targets": 92,
+          "full": 0,
+          "focus": 5,
+          "gained": 5,
+          "lost": 0
+        },
+        {
+          "loPX": 16,
+          "hiPX": 32,
+          "targets": 24,
+          "full": 0,
+          "focus": 8,
+          "gained": 8,
+          "lost": 0
+        },
+        {
+          "loPX": 32,
+          "hiPX": 64,
+          "targets": 32,
+          "full": 0,
+          "focus": 17,
+          "gained": 17,
+          "lost": 0
+        },
+        {
+          "loPX": 64,
+          "hiPX": null,
+          "targets": 31,
+          "full": 11,
+          "focus": 17,
+          "gained": 7,
+          "lost": 1
+        }
+      ],
+      "pairedDelta": 36,
+      "resampledImageTotals": [
+        24,
+        50
+      ]
+    }
+  }
+}

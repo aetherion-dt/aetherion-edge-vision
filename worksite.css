@@ -1202,3 +1202,6 @@ html.day #worksite {
     font-size: 14px;
   }
 }
+
+#worksite .ws-crop-link { display:inline-block; font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:650; color:var(--accent); }
+#worksite .ws-crop-link:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 3px; }

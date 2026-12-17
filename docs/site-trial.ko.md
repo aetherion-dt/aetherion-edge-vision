@@ -2,6 +2,9 @@
 
 [English](site-trial.md)　·　**한국어**　·　[日本語](site-trial.ja.md)
 
+
+[사람은 보이는데, 안전모도 보일까요?](focus.ko.md) · [교량 공사 9초 지점 열기](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1)
+
 산업현장 사진에 사람이 작게 찍히면 어디까지 알 수 있을까요? 건설 현장 장면 8개와 작업장 장면 1개에서 사진을 한 장씩 골랐습니다. 사람 주석은 30개입니다. 안전모 항목은 장면 전체에 대해 적혀 있어 **개인별 착용 여부는 확인할 수 없습니다.**
 
 [비교 화면 열기](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) · [양쪽 모두 2회 추론 · 좌우 절반 → 중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [미리 공개한 선정 기준](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [두 카메라 비교](two-views.ko.md)
