@@ -20,9 +20,9 @@ window.mountFieldCandidates = (before) => {
     ],
     zero: ["0 accepted", "신규 등록 0편", "新規登録 0本"],
     lead: [
-      "All 41 demo clips and both new photographs have been viewed and are excluded from independent evaluation. For the two datasets below, we checked only the publishers’ file lists.",
-      "이미 검토한 데모 영상 41편과 새 사진 2장은 독립 평가에서 제외했습니다. 아래 후보 2종은 배포처의 파일 목록만 대조했습니다.",
-      "確認済みのデモ映像41本と新たに掲載した写真2枚は、独立評価の対象外です。下の候補2件は配布元のファイル一覧だけを照合しました。",
+      "The 41 demonstration clips, two additional photos and both campus recordings are excluded. Below we count publisher file entries. We checked the timing of selected files separately.",
+      "데모 영상 41편과 별도 사진 2장, 기존 주차장 원본 2편은 제외합니다. 아래는 배포처의 파일 목록을 집계한 결과입니다. 일부 원본의 재생 시각은 따로 검증했습니다.",
+      "デモ映像41本と追加の写真2枚、駐車場の元映像2本は除外しました。以下は配布元のファイル一覧の集計です。一部の原本については再生時刻を別に確認しました。",
     ],
     source: ["Production floor · v1", "생산시설 · 1판", "生産現場・第1版"],
     source2: ["Excavation site · v2", "굴착 공사 · 2판", "掘削工事・第2版"],
@@ -48,15 +48,16 @@ window.mountFieldCandidates = (before) => {
     ],
     archives: ["Archives listed", "압축 파일", "圧縮ファイル"],
     unverified: [
-      "We have yet to open the archives and check how many videos they contain, their resolution, where they were filmed and how clearly people are visible.",
-      "아직 압축 파일을 열지 않았습니다. 영상이 몇 편인지, 해상도와 촬영 장소는 어떤지, 사람이 얼마나 잘 보이는지 확인해야 합니다.",
-      "圧縮ファイルはまだ開いていません。収録本数、解像度、撮影場所の重複、人物の見え方は今後確認します。",
+      "Four of the archives list 42 MP4 entries in their headers. We have not extracted them. A file extension cannot verify playback or the number of distinct recordings.",
+      "이 중 압축 파일 4개의 헤더에서 MP4 항목 42개를 확인했습니다. 압축을 풀지는 않았습니다. 확장자만으로는 실제 재생 여부나 중복을 제외한 영상 수를 알 수 없습니다.",
+      "このうち4つの圧縮ファイルのヘッダーに、MP4の項目が42件ありました。展開していないため、再生の可否や重複を除いた本数は分かりません。",
     ],
     note: [
-      "Metadata only · no footage added",
-      "목록만 확인 · 영상 추가 없음",
-      "一覧のみ確認・映像の追加なし",
+      "File inventory · no footage added",
+      "파일 목록 · 영상 추가 없음",
+      "ファイル一覧・映像の追加なし",
     ],
+    clock: ["Check the video clocks", "영상 시각표 비교", "映像の時刻を比較"],
     split: ["Review and split rules", "검토 및 분할 기준", "確認と分割の基準"],
     parking: [
       "Separate study · 11 parking stills",
@@ -84,6 +85,7 @@ window.mountFieldCandidates = (before) => {
   body.className = "fi-content";
   root.append(heading, body);
   before.before(root);
+  window.mountSourceClock?.(before);
   window.mountSceneCoverage?.(before);
   let data,
     failed = false,
@@ -150,7 +152,9 @@ window.mountFieldCandidates = (before) => {
       md +
       '">' +
       t("split") +
-      ' ↗</a><a href="parking.html?lang=' +
+      ' ↗</a><a href="#source-clock">' +
+      t("clock") +
+      ' ↓</a><a href="parking.html?lang=' +
       language() +
       '">' +
       t("parking") +

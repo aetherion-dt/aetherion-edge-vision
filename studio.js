@@ -191,6 +191,20 @@
     };
     $("q").oninput = update;
     update();
+    // The async search panel is inserted above these anchors. Keep a
+    // deep link in view while loading, unless the visitor starts navigating.
+    const anchor = location.hash;
+    const restore = ["#source-clock", "#field-check", "#source-audit"].includes(
+      anchor,
+    );
+    const navigation = new AbortController();
+    if (restore)
+      for (const event of ["wheel", "touchstart", "pointerdown", "keydown"])
+        window.addEventListener(event, () => navigation.abort(), {
+          once: true,
+          passive: true,
+          signal: navigation.signal,
+        });
     const searches = await get("moments");
     panel.className = "card2 pad";
     panel.style.marginBottom = "18px";
@@ -258,6 +272,19 @@
     }
     $("prompt").onchange = rank;
     rank();
+    if (restore) {
+      const align = () =>
+        requestAnimationFrame(() => {
+          if (navigation.signal.aborted || location.hash !== anchor) return;
+          const target = document.querySelector(anchor);
+          if (target?.open) target.scrollIntoView({ block: "start" });
+        });
+      align();
+      Promise.allSettled([
+        document.fonts.ready,
+        $("momentCover").querySelector("img").decode(),
+      ]).then(align);
+    }
   }
   async function devices() {
     const data = await get("checks"),

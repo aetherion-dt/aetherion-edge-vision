@@ -335,6 +335,12 @@ docs/images/road.png
 docs/images/scenes.ja.png
 docs/images/scenes.ko.png
 docs/images/scenes.png
+docs/images/source-clock/airport.ja.jpg
+docs/images/source-clock/airport.jpg
+docs/images/source-clock/airport.ko.jpg
+docs/images/source-clock/interval.ja.jpg
+docs/images/source-clock/interval.jpg
+docs/images/source-clock/interval.ko.jpg
 docs/images/studies.png
 docs/images/study-index/desktop.ja.jpg
 docs/images/study-index/desktop.jpg
@@ -379,6 +385,9 @@ docs/reserved-turns.md
 docs/site-trial.ja.md
 docs/site-trial.ko.md
 docs/site-trial.md
+docs/source-clock.ja.md
+docs/source-clock.ko.md
+docs/source-clock.md
 docs/tracker-start.ja.md
 docs/tracker-start.ko.md
 docs/tracker-start.md
@@ -511,6 +520,7 @@ research/check-signal.cjs
 research/check-site-scale.cjs
 research/check-slot-order.cjs
 research/check-slots.cjs
+research/check-source-clock.cjs
 research/check-source-local.cjs
 research/check-timing.cjs
 research/check-tracker.cjs
@@ -565,6 +575,7 @@ research/field-intake.ja.md
 research/field-intake.ko.md
 research/field-intake.md
 research/field.py
+research/field_archives.py
 research/field_candidates.py
 research/field_intake.py
 research/fire_distance.py
@@ -688,6 +699,8 @@ research/slot-v1/slot-order.css.txt
 research/slot-v1/slot-order.js.txt
 research/slot_windows.py
 research/smoke-probe.json
+research/source-clock-sample.json
+research/source_clock.py
 research/stress-plan.json
 research/strip_eval.py
 research/summarize_cadence.py
@@ -789,6 +802,7 @@ test_site_sensitivity.py
 test_site_trial.py
 test_slot_windows.py
 test_slots.py
+test_source_clock.py
 test_stream_report.py
 test_trials.py
 test_video_input_report.py

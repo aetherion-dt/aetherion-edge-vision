@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "scope": "Descriptive timing audit selected before inspecting predictions. Not a preregistered evaluation. Read publisher lists, original bytes, stream headers and presentation timestamps only. No visual review of the nine files, no identity data, no pixels or individual file identifiers for the factory in the public report.",
+  "plan": "ab9b79c94e3017570716eadce3127f0daa89b56a3ec3709059f158bc9356b473",
+  "production": {
+    "doi": "10.17632/xjmtb22pff.1",
+    "release": 1,
+    "license": "CC BY 4.0",
+    "folder": "train",
+    "classPrefixes": [
+      "0",
+      "3",
+      "4",
+      "7"
+    ],
+    "seed": "field-intake-20261216-v1:",
+    "choose": "One file for each of four movement classes in the training folder. Retain only original SHA-256 values with one entry in the entire release. Sort each class by SHA-256 of the UTF-8 seed including the colon followed by the publisher lowercase 64-character SHA-256. Pick the lowest. Use the class order listed here. The file hash list itself is kept local.",
+    "digest": "f294162d3dd24f4be0cb29228d0b964da5ed49015d2077b10f50b9c4d14ce9e3",
+    "statedHz": 24
+  },
+  "other": [
+    {
+      "scene": "walkway",
+      "role": "candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Airport_moving_walkway.webm",
+      "page": 57048522,
+      "version": "2017-03-13T03:28:49Z",
+      "bytes": 11266115,
+      "publisherSHA1": "e5c69f5ae603b8928a0f335c4b41e1811e0585d3",
+      "sha256": "4351fe6d4bd6b9291632c621a13269fd76a5185cec6c33472e3862debc59dd27",
+      "license": "CC0"
+    },
+    {
+      "scene": "tunnel",
+      "role": "candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Station_Tunnel_Of_The_Tampere_Station.webm",
+      "page": 74961139,
+      "version": "2018-12-10T02:48:25Z",
+      "bytes": 74683802,
+      "publisherSHA1": "8112a5571ba53720eb8923b8b1e8aa22d222a68e",
+      "sha256": "c90060926deaa133603d5a9fdb66ab2a4fc875d73e2f5fe717420ee3d708d1e6",
+      "license": "CC BY 3.0"
+    },
+    {
+      "scene": "concourse",
+      "role": "candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:King%E2%80%99s_Cross_Station,_London,_UK_-_January_2025.webm",
+      "page": 182608000,
+      "version": "2026-01-28T14:11:30Z",
+      "bytes": 291003062,
+      "publisherSHA1": "d29c0fa935b2f7ae224141e3b9b54f05303dc67f",
+      "sha256": "3fd9d4b1ba588fac12dfb969bb4c5611e23bb28fca1c48f63bb9320b18089ad2",
+      "license": "CC BY 4.0"
+    },
+    {
+      "scene": "parking",
+      "role": "candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Vacuum-cleaning_the_roof_of_a_shopping_cart_shed.webm",
+      "page": 196608456,
+      "version": "2026-08-01T10:39:08Z",
+      "bytes": 102955772,
+      "publisherSHA1": "b85e8c11049100fc145101e40bef5798d7c7cc9f",
+      "sha256": "db83c544480966f7c0938974ebaa8e332eb7720bd7ca9c42e98303efbd285882",
+      "license": "CC0"
+    },
+    {
+      "scene": "park",
+      "role": "time-lapse",
+      "source": "https://commons.wikimedia.org/wiki/File:Tower_Fall_parking_area_timelapse_(36948468311).webm",
+      "page": 166012462,
+      "version": "2025-05-25T18:47:47Z",
+      "bytes": 76417689,
+      "publisherSHA1": "8a8ff1d4206da72424d33f52fe8c334445b5957d",
+      "sha256": "fb14ac95fb43f5fa5fbfa471f18f93d780e3fab776ac35d6048768bfd02d415b",
+      "license": "Public domain"
+    }
+  ],
+  "archive": {
+    "doi": "10.17632/xjm2czccx9.2",
+    "release": 2,
+    "license": "CC BY 4.0",
+    "archiveCount": 4,
+    "namedMP4": [
+      12,
+      22,
+      6,
+      2
+    ],
+    "headerFieldsSHA256": "89c6d76fb39399cbfa39f0e8819f7899dcb03add0a6fb6f09cd659f863b2c683",
+    "extracted": 0
+  },
+  "definition": "Video packet PTS relative to its first timestamp. The bound on display span ends at the last timestamp, excluding any duration guess for the last picture. Intervals in integer time-base units. No inference about capture rate, repeated content, origin independence, participants or quiet duration from packet counts. Offline analogue of dividing a zero-based ordinal by a constant. Use only the actual PTS to evaluate elapsed times after field review."
+}

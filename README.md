@@ -163,6 +163,12 @@ The [production dataset](https://data.mendeley.com/datasets/xjmtb22pff/1) lists 
 
 [Switch how files are counted](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Registration, splits and independent review](research/field-intake.md)
 
+**Does 20 seconds of video last 0.02 seconds?** An average-rate field suggests it might. The timestamps tell a different story. Compare all nine files, including a time-lapse we excluded. We checked the files without publishing images or running predictions.
+
+[![Compare the timing of nine originals](docs/images/source-clock/airport.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg#source-clock)
+
+[**Compare the clocks ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=park&using=avg#source-clock)　·　[Source audit](docs/source-clock.md)
+
 <!-- scene-audit -->
 The construction workbook lists at least two people in **68 rows with an image count**. In the campus annotations, **19 of 35 camera files** left after the source checks contain two person entries and a car entry at the same time. These figures describe which records to inspect. They add **zero** approved recordings to the independent evaluation.
 

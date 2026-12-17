@@ -163,6 +163,12 @@ YOLO26sで毎秒3枚を処理し、中間の映像を一部隠したときに正
 
 [集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](research/field-intake.ja.md)
 
+**20秒の映像が0.02秒と計算されたのはなぜ？** 平均フレームレートから求めた時間と映像の表示時刻を比較できます。除外したタイムラプスを含め、原本9本の時刻情報を検証しました。画像の公開や推論は行っていません。
+
+[![原本9本の時刻を比較](docs/images/source-clock/airport.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)
+
+[**時刻を比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg#source-clock)　·　[検証方法と出典](docs/source-clock.ja.md)
+
 <!-- scene-audit -->
 作業現場のシーン表には、画像数が記載され、2人以上とされた行が **68件** ありました。大学構内の資料では、配布元が記載した例外を除いたカメラ別ファイル **35本のうち19本** で、人の項目2件以上と車の項目の時間帯が重なりました。原映像を確認する順番を決めるための集計です。独立評価に新たに登録した映像は **0本** です。
 

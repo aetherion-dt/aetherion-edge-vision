@@ -2,7 +2,7 @@
 
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
-**新規登録は0本、対象の事象が起きていないと確認した時間も0時間です。** デモ映像41本と追加の写真2枚、選定時に確認した別の原本4件は開発チームがすでに確認したため、今回の独立評価から除きました。以下では配布元のファイル一覧だけを照合しました。最初の一覧調査では候補の動画をダウンロードせず、推論も行っていません。
+**新規登録は0本、対象の事象が起きていないと確認した時間も0時間です。** デモ映像41本、追加の写真2枚、選定時に確認した別の原本4件とキャンパス映像2本を除外しました。以下は最初の一覧調査の集計です。その後、一部の原本では画像を表示せず、推論も行わずに、ファイル内容と表示時刻を確認しました。
 
 [![Chromeで開いた日本語のデータ一覧。異なるハッシュ値は各フォルダに544件と123件あり、共通の9件を引くと658件になります。](../docs/images/field-intake/candidates.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check)
 
@@ -19,7 +19,9 @@
 
 32件のハッシュ値が複数の行動分類に現れました。同じ場面に複数の行動が含まれることもあります。同じファイルを開発用と評価用の両方に入れないよう、まず共通する9件を確認します。ハッシュ値が異なっても、同じ映像の再エンコード版や、同じ場所・参加者を撮影した映像の可能性があります。
 
-掘削工事のデータ第2版の一覧にはRARが21件、TXTが1件あります。圧縮ファイルは開いていないため、動画の本数、解像度、撮影距離、複数の人物が写っているかは未確認です。どちらの候補も、元ファイルの内容と配布元が示すハッシュ値の照合が必要です。
+掘削工事データの第2版にはRARが21件、TXTが1件あります。映像用圧縮ファイル4件のヘッダーにはMP4が42項目ありました。中身は展開も検証もしていません。長さ、解像度、撮影距離、人数、重複を除いた場面数は未確認です。
+
+[時刻の検証・原本9本、映像は非公開](../docs/source-clock.ja.md) · [**時刻を比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg#source-clock)
 
 ### 出典と利用条件
 

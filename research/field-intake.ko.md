@@ -2,7 +2,7 @@
 
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
-**새로 등록한 현장 영상 0편, 검토가 끝난 무사건 구간 0시간.** 데모 영상 41편과 추가 사진 2장, 선정 과정에서 확인한 다른 원본 4개는 이미 살펴봤기 때문에 새 평가에서 제외했습니다. 아래 집계는 배포처의 파일 목록만으로 재현할 수 있습니다. 최초 목록 조사 단계에서는 후보 영상을 내려받거나 모델로 판정하지 않았습니다.
+**새로 등록한 현장 영상 0편, 검토가 끝난 무사건 구간 0시간.** 기존 데모 영상 41편, 별도 사진 2장, 선정 과정에서 살펴본 다른 원본 4개와 캠퍼스 영상 2편을 제외했습니다. 아래는 최초 배포 목록으로 집계한 결과입니다. 이후 일부 원본은 영상을 직접 보거나 추론하지 않고 파일 바이트와 재생 시각을 대조했습니다.
 
 [![한국어 데이터 목록을 Chrome에서 캡처한 화면. 고유 해시 544개와 123개 중 공통 9개를 빼면 658개가 됩니다.](../docs/images/field-intake/candidates.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check)
 
@@ -19,7 +19,9 @@
 
 해시 32개가 여러 행동 분류에 나타납니다. 한 장면에 여러 행동을 표시했을 수 있습니다. 같은 파일을 개발용과 평가용에 나누어 넣지 않으려면 공통 해시 9개를 먼저 확인해야 합니다. 해시가 달라도 같은 영상의 재인코딩본이거나 같은 장소·참여자를 담았을 수 있습니다.
 
-굴착 공사 자료 2판에는 RAR 21개와 TXT 1개가 있습니다. 압축을 풀지 않아 영상 수, 해상도, 촬영 거리, 여러 사람이 보이는지 여부는 아직 모릅니다. 두 후보 모두 실제 원본의 바이트를 직접 대조해야 합니다.
+굴착 공사 자료 2판에는 RAR 21개와 TXT 1개가 있습니다. 영상 압축 파일 4개의 헤더에는 MP4 항목이 42개 있습니다. 압축을 풀어 파일을 검증하지 않았으므로 길이, 해상도, 촬영 거리, 인원수와 고유 장면 수는 알 수 없습니다.
+
+[시간 검증 · 원본 9개, 영상 비공개](../docs/source-clock.ko.md) · [**시각표 비교하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg#source-clock)
 
 ### 원본과 이용 조건
 

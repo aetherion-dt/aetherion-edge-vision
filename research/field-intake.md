@@ -2,7 +2,7 @@
 
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
-**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 41 demo excerpts, two additional stills and four other screened sources because the team has seen them. The checks below use publisher file listings. During the initial inventory, we did not download the candidate videos or run predictions on them.
+**We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 41 demo clips, two separate stills, four previously inspected candidates and both campus recordings. The counts below come from the initial file inventory. We later checked the original bytes and timestamps of selected files without looking at their images or running predictions.
 
 [![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
 
@@ -19,7 +19,9 @@ We grouped the MP4 entries in the production dataset v1 by the SHA-256 values su
 
 We found 32 hashes under multiple activity labels. A scene can contain more than one action. Check the 9 shared hashes before using these folders in an experiment. Treating copies of the same file as independent would put the same content on both sides of a split. Even different hashes can represent re-encodings of one recording, the same participants or the same site.
 
-The excavation release v2 lists 21 RAR archives and 1 TXT file. We left the archives unopened. Video count, resolution, camera distance and the presence of multiple people remain unknown. For both releases the original bytes still need verification.
+The excavation release v2 lists 21 RAR archives and 1 TXT file. Four video archive headers list 42 MP4 entries. We did not extract or verify the contents. Their duration, resolution, distance, number of people and distinct scene count remain unknown.
+
+[Timing check · 9 originals, no images](../docs/source-clock.md) · [**Compare the clocks ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=park&using=avg#source-clock)
 
 ### Sources and permissions
 

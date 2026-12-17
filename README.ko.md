@@ -163,6 +163,12 @@ YOLO26s로 초당 3장을 관측하고 중간 화면을 가렸을 때 올바르�
 
 [집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](research/field-intake.ko.md)
 
+**20초짜리 영상이 0.02초로 계산된 이유는?** 평균 프레임률로 계산한 시간과 영상에 기록된 시각을 비교해 보세요. 타임랩스를 포함한 원본 9개의 시간을 검증했습니다. 원본 이미지를 공개하거나 AI 분석을 하지는 않았습니다.
+
+[![원본 9개 시간 정보 비교](docs/images/source-clock/airport.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)
+
+[**시각표 비교하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg#source-clock)　·　[검증 방법과 출처](docs/source-clock.ko.md)
+
 <!-- scene-audit -->
 산업현장 장면표에서 이미지 수를 기재하고 사람이 두 명 이상인 행은 **68개**였습니다. 캠퍼스 자료에서는 배포처의 예외 목록을 적용하고 남은 카메라 파일 **35개 중 19개**에서 사람 항목 두 개 이상과 자동차 항목의 시간이 겹쳤습니다. 원본 검토 순서를 정하는 데 쓰는 수치입니다. 독립 평가에 새로 등록한 영상은 **0편**입니다.
 
