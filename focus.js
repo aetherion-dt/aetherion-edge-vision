@@ -51,8 +51,7 @@
     task = 0,
     expiry = 0,
     toast = 0,
-    watch = 0,
-    lastData = 0,
+    pulse = null,
     scrub = 0;
   let stopWait = () => {};
   const running = new FocusRunner((phase, key) => {
@@ -113,7 +112,8 @@
     stopPlaying();
     stopWait();
     if (clearModel) running.stop();
-    clearInterval(watch);
+    pulse?.close();
+    pulse = null;
     clearTimeout(expiry);
     clearTimeout(toast);
     id("Share").lastElementChild.textContent = t("share");
@@ -159,6 +159,65 @@
   function cameraLost(key = "cameraGone") {
     if (s.kind !== "camera") return;
     mediaError(key);
+  }
+  // A live MediaStream advances its playhead even if the camera has
+  // stopped delivering frames. Count presentations, never currentTime.
+  function watchCamera(el, stream, track, gen) {
+    const timeout = 3500;
+    let next = 0,
+      closed = false,
+      presented = 0,
+      delivered = performance.now(),
+      wall = Date.now(),
+      resolveFirst;
+    const first = new Promise((resolve) => (resolveFirst = resolve));
+    const active = () => !closed && gen === epoch;
+    const recent = () =>
+      performance.now() - delivered < timeout && Date.now() - wall < timeout;
+    const ok = () =>
+      active() &&
+      !document.hidden &&
+      stream.active &&
+      track.enabled &&
+      track.readyState === "live" &&
+      !track.muted &&
+      !el.ended &&
+      (!presented || !el.paused);
+    const api = typeof el.requestVideoFrameCallback === "function";
+    function frame(n) {
+      if (!active()) return;
+      if (!ok() || !recent()) return cameraLost();
+      if (n <= presented || !Number.isFinite(n)) return;
+      presented = n;
+      delivered = performance.now();
+      wall = Date.now();
+      resolveFirst();
+    }
+    function arrived(_, meta) {
+      frame(meta.presentedFrames);
+      if (active()) next = el.requestVideoFrameCallback(arrived);
+    }
+    if (api) next = el.requestVideoFrameCallback(arrived);
+    const interval = setInterval(() => {
+      if (!active()) return;
+      if (!ok() || !recent()) return cameraLost();
+      if (!api) {
+        const q = el.getVideoPlaybackQuality?.();
+        if (q) frame(q.totalVideoFrames - q.droppedVideoFrames);
+      }
+    }, 125);
+    return {
+      first,
+      valid: () => ok() && recent() && presented > 0,
+      count: () => presented,
+      used: 0,
+      close() {
+        closed = true;
+        if (api) el.cancelVideoFrameCallback?.(next);
+        clearInterval(interval);
+        resolveFirst();
+      },
+    };
   }
   function waitFor(el, event, timeout = 16000) {
     stopWait();
@@ -286,29 +345,10 @@
         el.addEventListener("error", gone);
         el.addEventListener("ended", gone);
         el.srcObject = stream;
-        await el.play();
+        pulse = watchCamera(el, stream, track, gen);
+        await Promise.all([el.play(), pulse.first]);
         if (gen !== epoch) return;
-        lastData = performance.now();
-        let last = -1;
-        watch = setInterval(() => {
-          if (gen !== epoch) return;
-          if (
-            !stream.active ||
-            !track.enabled ||
-            track.readyState !== "live" ||
-            track.muted ||
-            el.paused ||
-            el.ended
-          ) {
-            gone();
-            return;
-          }
-          if (el.currentTime > last && el.readyState >= 2) {
-            last = el.currentTime;
-            lastData = performance.now();
-          }
-          if (performance.now() - lastData > 3500) gone();
-        }, 400);
+        if (!pulse?.valid()) return cameraLost();
       } else {
         if (!s.item) {
           syncLink();
@@ -381,6 +421,10 @@
     const model = s.model,
       base = s.base,
       cam = s.kind === "camera";
+    if (cam) {
+      if (!pulse?.valid()) return cameraLost();
+      if (pulse.used === pulse.count()) return;
+    }
     const fresh = () => gen === epoch && sequence === request;
     const trackTime = s.video && !cam ? s.media.currentTime : 0;
     const gpu = id("GPU").checked;
@@ -400,7 +444,8 @@
     try {
       await running.start(model, gpu);
       if (!fresh()) return;
-      if (cam && !s.stream?.active) return cameraLost();
+      if (cam && !pulse?.valid()) return cameraLost();
+      if (cam) pulse.used = pulse.count();
       if (!continuous || !s.actual) status(["inference"]);
       const second = s.video && !cam ? s.media.currentTime : 0;
       const shot = capture();
@@ -409,7 +454,7 @@
         .getImageData(0, 0, shot.width, shot.height);
       const row = await running.frame(input, base);
       if (!fresh()) return;
-      if (cam && (!s.stream?.active || document.hidden)) return cameraLost();
+      if (cam && !pulse?.valid()) return cameraLost();
       const overlaps =
         sameMoment && prior ? row.slots.map(([, b]) => C.iou(prior, b)) : [];
       const index =
@@ -751,6 +796,7 @@
       if (s.kind === "camera") cameraLost("hidden");
       else if (s.playing) pause();
     });
+    document.addEventListener("freeze", () => cameraLost("hidden"));
     window.addEventListener("pagehide", () => {
       reset();
       s.kind = "file";

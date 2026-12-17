@@ -340,9 +340,9 @@ window.FocusWords = {
     "ファイルとカメラ映像は端末のメモリ内だけで処理します。録画やアップロードは行わず、個人を識別する固定IDも付けません。リンクで共有できるのは公開サンプルのみです。解析の許可を得た素材をお使いください。",
   ],
   cameraInfo: [
-    "During playback the next frame is sampled when the model finishes. Frames can be skipped. Leaving the page stops the camera. Local inputs are reduced if the long edge exceeds 4096 px or the frame exceeds 10 megapixels.",
-    "재생 중에는 추론이 끝날 때마다 다음 장면을 가져와 일부 프레임을 건너뜁니다. 화면을 벗어나면 웹캠을 끕니다. 긴 변이 4,096픽셀 또는 전체가 약 1천만 픽셀을 넘는 입력은 축소합니다.",
-    "再生中は推論が済むたびに次の場面を取得するため、一部のフレームは飛びます。ページを離れるとカメラが停止します。長辺が4,096ピクセルまたは全体が約1,000万画素を超える入力は縮小します。",
+    "During playback the next frame is sampled when the model finishes. Frames can be skipped. The camera stops when you leave the page or no new frames arrive for 3.5 seconds. Local inputs are reduced if the long edge exceeds 4096 px or the frame exceeds 10 megapixels.",
+    "재생 중에는 추론이 끝날 때마다 다음 장면을 가져와 일부 프레임을 건너뜁니다. 화면을 벗어나거나 새 프레임이 3.5초 동안 들어오지 않으면 웹캠을 끕니다. 긴 변이 4,096픽셀 또는 전체가 약 1천만 픽셀을 넘는 입력은 축소합니다.",
+    "再生中は推論が済むたびに次の場面を取得するため、一部のフレームは飛びます。ページを離れるか、新しいフレームが3.5秒間届かないとカメラを停止します。長辺が4,096ピクセルまたは全体が約1,000万画素を超える入力は縮小します。",
   ],
   runtime: [
     "A run downloads ONNX Runtime and the chosen weights from jsDelivr and Hugging Face, then checks their hashes. WebGPU can share work with WASM. The RF head classifier uses WASM. Browser decoding, rounding and model execution can change scores, boxes and their order.",

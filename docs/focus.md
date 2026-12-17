@@ -85,6 +85,8 @@ A separate scale test shrank the same 200 images to a 480 px long edge on a flat
 
 Open the demo without installing anything. For a repeatable **local** run, start in the repository root. Check the model and media licenses below before downloading. These examples use a POSIX shell. The local server binds to loopback only.
 
+The camera playhead may advance even when no image arrives. The page monitors video frame callbacks or decoded frame counts. After 3.5 seconds without a fresh frame it stops the track and clears the view on the next check (nominally every 125 ms). Track loss, hiding the page or a browser freeze event also clears the view. Reconnect explicitly. The test stops delivery while keeping the track live, then checks that the view stays empty.
+
 ```sh
 python3 offline.py prepare --profile focus
 python3 offline.py check --profile focus

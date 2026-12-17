@@ -207,12 +207,13 @@ function mark(action, obs) {
         await a.decode();
         ctx.drawImage(a, 0, 0, 900, 540);
         const stream = (window.testStream = d.captureStream(12));
+        window.noFrames = false;
         const timer = setInterval(() => {
           if (!stream.active) {
             clearInterval(timer);
             return;
           }
-          ctx.drawImage(a, 0, 0, 900, 540);
+          if (!window.noFrames) ctx.drawImage(a, 0, 0, 900, 540);
         }, 95);
         return stream;
       };
@@ -249,6 +250,54 @@ function mark(action, obs) {
       delete document.hidden;
     });
     mark("tab hidden stops tracks and clears data", await status());
+    const cameraAgain = async () => {
+      await tap("Camera");
+      await waitMode("preview");
+      assert.equal(await I("Pins").locator("button").count(), 0);
+      await tap("Run");
+      await p.waitForFunction(
+        () =>
+          document.querySelector("#flStatusTag").dataset.mode === "actual" &&
+          document.querySelector("#flNumbers").children.length > 0,
+      );
+    };
+    // Deliberately keep the track live while the producer stops drawing.
+    // currentTime continues to advance. No event or URL fakes a disconnect.
+    await cameraAgain();
+    await p.evaluate(() => {
+      window.noFrames = true;
+    });
+    await p.waitForTimeout(1100);
+    assert.equal(await p.evaluate(() => window.testStream.active), true);
+    await p.waitForFunction(() => !window.testStream.active, undefined, {
+      timeout: 3300,
+    });
+    assert.deepEqual(await old(), [0, 2, false, true]);
+    await p.waitForTimeout(650);
+    assert.deepEqual(await old(), [0, 2, false, true]);
+    mark("no delivered frames, live clock cleared", await status());
+    await cameraAgain();
+    await p.evaluate(() => document.dispatchEvent(new Event("freeze")));
+    await p.waitForTimeout(500);
+    assert.deepEqual(await old(), [0, 2, false, true]);
+    assert.equal(await p.evaluate(() => window.testStream.active), false);
+    mark("simulated freeze, cleared until manual restart", await status());
+    // Exercise the presentation-count fallback on a decoded stream.
+    await p.evaluate(() =>
+      Object.defineProperty(
+        HTMLVideoElement.prototype,
+        "requestVideoFrameCallback",
+        { value: undefined, configurable: true },
+      ),
+    );
+    await cameraAgain();
+    await p.evaluate(() => {
+      window.testStream.getVideoTracks()[0].enabled = false;
+    });
+    await p.waitForTimeout(540);
+    assert.deepEqual(await old(), [0, 2, false, true]);
+    assert.equal(await p.evaluate(() => window.testStream.active), false);
+    mark("disabled track with fallback counter", await status());
     const storage = await p.evaluate(() =>
       JSON.stringify([
         localStorage,
