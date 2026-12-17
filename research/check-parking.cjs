@@ -222,6 +222,36 @@ async function local() {
       return r.continue();
     });
     for (const lang of ["en", "ko", "ja"]) await check(p, addr, lang);
+    await p.setViewportSize({ width: 390, height: 844 });
+    for (const lang of ["en", "ko", "ja"]) {
+      const target = new URL(
+        "parking.html?lang=" +
+          lang +
+          "&model=vehicle&target=person&cut=0.35&view=grid&still=9#pk-stills",
+        addr,
+      );
+      await p.goto(target.href);
+      await p.waitForFunction((l) => {
+        const panel = document.querySelector("#pk-stills");
+        const top = panel?.getBoundingClientRect().top;
+        return (
+          document.documentElement.lang === l &&
+          top >= 0 &&
+          top <= 32 &&
+          panel.querySelector('[data-still="9"][aria-pressed=true]')
+        );
+      }, lang);
+      assert.deepEqual(await p.locator(".pk-absolute b").allTextContents(), [
+        "0",
+        "0",
+        "15",
+        "12",
+        "1",
+        "3",
+      ]);
+      await p.locator('[data-still="10"]').click();
+      assert.equal(new URL(p.url()).hash, "#pk-stills");
+    }
     await p.goto(
       new URL(
         "parking.html?model=no&target=no&view=unknown&still=-1&cut=NaN",

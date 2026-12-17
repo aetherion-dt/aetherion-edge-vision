@@ -216,7 +216,7 @@ export function route(clip, frame = 0) {
       Math.floor(frame / 20) +
       "&slot=1",
     windsor: guide(),
-    tipper: "./?lang=" + lang + "&clip=tipper&frame=112",
+    tipper: "evidence.html?lang=" + lang + "&frame=112",
     backward: "fall-review.html?lang=" + lang + "&clip=backward&frame=" + frame,
   }[clip];
 }

@@ -350,6 +350,7 @@
       still: index + 1,
     }))
       u.searchParams.set(key, value);
+    if (location.hash === "#pk-stills") u.hash = location.hash;
     return u.href;
   }
   function dimension(v) {
@@ -674,6 +675,25 @@
   } catch {
     // The source link remains usable if the embedded table is incomplete.
   }
-  addEventListener("visionlanguage", render);
+  // The per-still panel is inserted after parsing and may be replaced once
+  // more when the requested language loads. Native fragment scrolling can
+  // land on the old panel, or run before the panel exists.
+  function alignStill() {
+    if (location.hash !== "#pk-stills") return;
+    requestAnimationFrame(() => {
+      if (location.hash === "#pk-stills")
+        root.querySelector("#pk-stills")?.scrollIntoView({ block: "start" });
+    });
+  }
+  addEventListener("visionlanguage", () => {
+    const here = root.querySelector("#pk-stills")?.getBoundingClientRect().top;
+    render();
+    if (Math.abs(here) < 90) alignStill();
+  });
+  addEventListener("pageshow", (event) => {
+    const navigation = performance.getEntriesByType("navigation")[0];
+    if (!event.persisted && navigation?.type !== "back_forward") alignStill();
+  });
+  addEventListener("hashchange", alignStill);
   render();
 })();

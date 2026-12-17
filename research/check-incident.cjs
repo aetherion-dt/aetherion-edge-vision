@@ -15,11 +15,12 @@ async function run() {
     args: ["--use-fake-device-for-media-stream"],
   });
   try {
-    const p = await b.newPage({
+    const context = await b.newContext({
       viewport: { width: 1440, height: 990 },
       acceptDownloads: false,
       serviceWorkers: "block",
     });
+    const p = await context.newPage();
     const errors = [],
       blocked = [],
       requests = [];
@@ -108,6 +109,23 @@ async function run() {
         assert.equal(await p.locator(".ix-stat.ix-pass").count(), 1);
         await p.click("button[data-cut='0.49']");
         assert.equal(await p.locator(".ix-stat.ix-pass").count(), 2);
+        const link = new URL(
+          await p.locator("#ixDeep").getAttribute("href"),
+          base,
+        );
+        assert.equal(link.origin, new URL(base).origin);
+        assert.equal(link.pathname, "/evidence.html");
+        assert.equal(link.searchParams.get("frame"), "112");
+        assert.equal(link.searchParams.get("iou"), "49");
+        assert.equal(link.searchParams.get("lang"), "ko");
+        const linked = await p.context().newPage();
+        try {
+          await linked.goto(link.href);
+          await linked.waitForSelector("#threshold");
+          assert.equal(await linked.locator("#threshold").inputValue(), "49");
+        } finally {
+          await linked.close();
+        }
       }
       if (clip === "bridge") {
         assert(

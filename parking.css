@@ -837,3 +837,6 @@ html:lang(ko) #parking :is(p, small, button, h1, h2, div, span) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+#parking #pk-stills {
+  scroll-margin-top: 16px;
+}
