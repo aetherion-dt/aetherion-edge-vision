@@ -192,6 +192,12 @@ The [production dataset](https://data.mendeley.com/datasets/xjmtb22pff/1) lists 
 
 [**Compare the clocks ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=park&using=avg#source-clock)　·　[Source audit](docs/source-clock.md)
 
+**Do out-of-order timestamps mean a video is damaged?** Of 42 excavation files, 40 had timestamps that moved backwards in file order. All 40 passed the display-order check. Two different files had malformed packets, including one with an apparently regular clock.
+
+[![Packet checks and exclusions](docs/images/streams/order.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&archive=0&frame=4#field-streams)
+
+[Follow the simulated frames ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&archive=0&frame=4#field-streams) · [Packet checks and exclusions](docs/field-streams.md)
+
 <!-- scene-audit -->
 The construction workbook lists at least two people in **68 rows with an image count**. In the campus annotations, **19 of 35 camera files** left after the source checks contain two person entries and a car entry at the same time. These figures describe which records to inspect. They add **zero** approved recordings to the independent evaluation.
 

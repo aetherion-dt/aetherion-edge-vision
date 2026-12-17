@@ -192,6 +192,12 @@ YOLO26sで毎秒3枚を処理し、中間の映像を一部隠したときに正
 
 [**時刻を比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg#source-clock)　·　[検証方法と出典](docs/source-clock.ja.md)
 
+**時刻が逆戻りすると映像は壊れている？** 掘削工事の映像42件のうち、読み出し順と表示順が異なる40件は、すべて表示時刻の検査を通過しました。パケットが破損していたのは残る2件です。うち1件は時刻に異常がありませんでした。
+
+[![パケットの検査と除外基準](docs/images/streams/order.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams)
+
+[合成例で表示順を確認 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams) · [パケットの検査と除外基準](docs/field-streams.ja.md)
+
 <!-- scene-audit -->
 作業現場のシーン表には、画像数が記載され、2人以上とされた行が **68件** ありました。大学構内の資料では、配布元が記載した例外を除いたカメラ別ファイル **35本のうち19本** で、人の項目2件以上と車の項目の時間帯が重なりました。原映像を確認する順番を決めるための集計です。独立評価に新たに登録した映像は **0本** です。
 

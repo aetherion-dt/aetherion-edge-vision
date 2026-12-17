@@ -21,7 +21,7 @@
 
 해시 32개가 여러 행동 분류에 나타납니다. 한 장면에 여러 행동을 표시했을 수 있습니다. 같은 파일을 개발용과 평가용에 나누어 넣지 않으려면 공통 해시 9개를 먼저 확인해야 합니다. 해시가 달라도 같은 영상의 재인코딩본이거나 같은 장소·참여자를 담았을 수 있습니다.
 
-굴착 공사 자료 2판에는 RAR 21개와 TXT 1개가 있습니다. 영상 압축 파일 4개의 헤더에는 MP4 항목이 42개 있습니다. 압축을 풀어 파일을 검증하지 않았으므로 길이, 해상도, 촬영 거리, 인원수와 고유 장면 수는 알 수 없습니다.
+굴착 공사 자료 2판에는 RAR 21개와 TXT 1개가 있습니다. 영상 압축 파일 4개에서 MP4 파일 42개를 하나씩 검사했습니다. 38편이 기술 검사를 통과했고 3편만 비공개 검토용으로 남겼습니다. 촬영 거리와 인원수, 같은 촬영에서 파생된 영상의 중복 여부는 아직 알 수 없습니다. [패킷 검사와 제외 기준](../docs/field-streams.ko.md) · [합성 예시로 표시 순서 확인 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams)
 
 [시간 검증 · 원본 9개, 영상 비공개](../docs/source-clock.ko.md) · [**시각표 비교하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg#source-clock)
 

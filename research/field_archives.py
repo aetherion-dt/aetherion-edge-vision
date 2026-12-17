@@ -1,6 +1,6 @@
 """Verify four pinned RAR5 listings using small HTTPS ranges. No extraction.
 
-Entry counts come from archive headers. Payload checksums were not verified,
+Entry counts come from archive headers. This range-only path skips payloads,
 names are not published, and a filename extension is not a playable recording.
 Only collect() contacts the publisher. This is not a general archive reader.
 """
@@ -43,7 +43,7 @@ def read_range(url, size, start, end):
             time.sleep(5*(attempt+1))
 
 
-def header(buf, pos):
+def header(buf, pos, with_crc=False):
     """Read only metadata for one ordinary file or structural block."""
     check(pos+5 <= len(buf), "Short archive header")
     crc = int.from_bytes(buf[pos:pos+4], "little")
@@ -73,19 +73,27 @@ def header(buf, pos):
     item = None
     if kind == 2:
         mode, raw, _attrs = word(), word(), word()
-        j += 4*int(bool(mode & 2)) + 4*int(bool(mode & 4))
+        j += 4*int(bool(mode & 2))
+        checksum = None
+        if mode & 4:
+            check(j+4 <= stop, "Truncated CRC")
+            checksum = int.from_bytes(buf[j:j+4], "little")
+            j += 4
         method, _system, n = word(), word(), word()
         check(j+n <= stop, "Invalid archive name length")
         if not mode & 1:
             check(buf[j:j+n].lower().endswith(b".mp4") and packed and raw,
                   "Unexpected file extension or empty entry")
             item = ("mp4", packed, raw, (method >> 7) & 7)
+            if with_crc:
+                check(checksum is not None, "Missing member CRC")
+                item += (checksum,)
         j += n
     check(j <= stop, "Header length mismatch")
     return kind, stop+packed-pos, item
 
 
-def entries(size, get):
+def entries(size, get, with_crc=False):
     start = end = pos = requests = 0
     data, items = b"", []
     for _ in range(64):
@@ -98,7 +106,7 @@ def entries(size, get):
         if pos == 0:
             check(data.startswith(b"Rar!\x1a\x07\x01\x00"), "Expected RAR5")
             pos = 8
-        kind, step, row = header(data, pos-start)
+        kind, step, row = header(data, pos-start, with_crc)
         check(0 < step <= size-pos, "Block outside archive")
         if row is not None:
             items.append(row)

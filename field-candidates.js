@@ -47,11 +47,12 @@ window.mountFieldCandidates = (before) => {
       "両方にあるハッシュ値を1回差し引きます。1本の映像に複数のラベルが付くこともあります。値が違っても場面や参加者が同じ可能性があります。",
     ],
     archives: ["Archives listed", "압축 파일", "圧縮ファイル"],
-    unverified: [
-      "Four of the archives list 42 MP4 entries in their headers. We have not extracted them. A file extension cannot verify playback or the number of distinct recordings.",
-      "이 중 압축 파일 4개의 헤더에서 MP4 항목 42개를 확인했습니다. 압축을 풀지는 않았습니다. 확장자만으로는 실제 재생 여부나 중복을 제외한 영상 수를 알 수 없습니다.",
-      "このうち4つの圧縮ファイルのヘッダーに、MP4の項目が42件ありました。展開していないため、再生の可否や重複を除いた本数は分かりません。",
+    inspected: [
+      "Four video archives contain 42 MP4 files. Separate checks found damaged packets in two files. The number of independent recordings is still unknown.",
+      "영상 압축 파일 4개에 MP4 파일 42개가 있습니다. 별도 검사에서 파일 2개의 패킷 손상을 확인했습니다. 독립된 촬영본 수는 아직 알 수 없습니다.",
+      "映像用の圧縮ファイル4件にMP4が42件入っていました。別の検査で2件にパケットの破損が見つかりました。独立した撮影の件数は未確認です。",
     ],
+    inside: ["Inspect the packets", "패킷 검사 보기", "パケットの検査を見る"],
     note: [
       "File inventory · no footage added",
       "파일 목록 · 영상 추가 없음",
@@ -86,6 +87,7 @@ window.mountFieldCandidates = (before) => {
   root.append(heading, body);
   before.before(root);
   window.mountSourceClock?.(before);
+  window.mountFieldStreams?.(before);
   window.mountSceneCoverage?.(before);
   let data,
     failed = false,
@@ -144,7 +146,10 @@ window.mountFieldCandidates = (before) => {
       " <small>" +
       t("archives") +
       " · RAR</small></div><p>" +
-      t("unverified") +
+      t("inspected") +
+      ' <a href="#field-streams">' +
+      t("inside") +
+      "</a>" +
       "</p></div></div>" +
       '<div class="fi-links"><small>' +
       t("note") +

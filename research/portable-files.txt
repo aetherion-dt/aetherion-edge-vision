@@ -110,6 +110,9 @@ docs/dropouts.md
 docs/fall-review.ja.md
 docs/fall-review.ko.md
 docs/fall-review.md
+docs/field-streams.ja.md
+docs/field-streams.ko.md
+docs/field-streams.md
 docs/focus.ja.md
 docs/focus.ko.md
 docs/focus.md
@@ -365,6 +368,12 @@ docs/images/source-clock/airport.ko.jpg
 docs/images/source-clock/interval.ja.jpg
 docs/images/source-clock/interval.jpg
 docs/images/source-clock/interval.ko.jpg
+docs/images/streams/order.ja.jpg
+docs/images/streams/order.jpg
+docs/images/streams/order.ko.jpg
+docs/images/streams/phone.ja.jpg
+docs/images/streams/phone.jpg
+docs/images/streams/phone.ko.jpg
 docs/images/studies.png
 docs/images/study-index/desktop.ja.jpg
 docs/images/study-index/desktop.jpg
@@ -556,6 +565,7 @@ research/check-slot-order.cjs
 research/check-slots.cjs
 research/check-source-clock.cjs
 research/check-source-local.cjs
+research/check-streams.cjs
 research/check-timing.cjs
 research/check-tracker.cjs
 research/check-transformer.cjs
@@ -666,6 +676,8 @@ research/paired_summary.py
 research/people.py
 research/pilot.cjs
 research/pilot_report.py
+research/pit-sources.json
+research/pit_inventory.py
 research/playback_inputs.py
 research/plot_pilot.cjs
 research/plume-plan.json
@@ -834,6 +846,7 @@ test_media_audit.py
 test_offline.py
 test_operations.py
 test_packet_clock.py
+test_pit_inventory.py
 test_plume_protocol.py
 test_prefix.py
 test_prepare_inputs.py

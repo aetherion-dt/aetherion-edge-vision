@@ -21,7 +21,7 @@
 
 32件のハッシュ値が複数の行動分類に現れました。同じ場面に複数の行動が含まれることもあります。同じファイルを開発用と評価用の両方に入れないよう、まず共通する9件を確認します。ハッシュ値が異なっても、同じ映像の再エンコード版や、同じ場所・参加者を撮影した映像の可能性があります。
 
-掘削工事データの第2版にはRARが21件、TXTが1件あります。映像用圧縮ファイル4件のヘッダーにはMP4が42項目ありました。中身は展開も検証もしていません。長さ、解像度、撮影距離、人数、重複を除いた場面数は未確認です。
+掘削工事データの第2版にはRARが21件、TXTが1件あります。映像用の圧縮ファイル4件に含まれるMP4を42件調べ、技術面の条件を満たした38件から確認用に3件だけ残しました。撮影距離、人数や、同じ撮影に由来する映像の重複は未確認です。 [パケットの検査と除外基準](../docs/field-streams.ja.md) · [合成例で表示順を確認 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams)
 
 [時刻の検証・原本9本、映像は非公開](../docs/source-clock.ja.md) · [**時刻を比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg#source-clock)
 

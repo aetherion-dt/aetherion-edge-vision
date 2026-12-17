@@ -49,7 +49,7 @@ FFmpeg · [AVPacket](https://ffmpeg.org/doxygen/trunk/structAVPacket.html) · [A
 
 For the production release, use only training-folder entries that occur once by SHA-256 across the whole release. Within each of four selected classes choose the first hash after deterministic ordering with the recorded seed. The four files agree with the publisher hashes. This descriptive sample is small and comes from the same facility. Its class mix does not estimate event frequency.
 
-Separately, the four archives with video titles in the excavation release have 12, 22, 6 and 2 file entries ending in MP4. We read small ranges and checked the header CRCs. We did not decompress the contents, verify payloads, count distinct videos or add them to this sample.
+The initial range check found 12, 22, 6 and 2 MP4 entries in the four excavation archives. In a subsequent study we verified all 42 extracted files. We keep that inventory separate from these nine recordings. [Packet checks and exclusions](field-streams.md) · [Follow the simulated frames ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&archive=0&frame=4#field-streams)
 
 The audit code is Apache-2.0. No model weights were used. We publish relative intervals, derived measures and a selection rule. No source clips, audio, absolute timestamps or individual factory file keys are included. The source terms below apply separately.
 

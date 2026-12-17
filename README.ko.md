@@ -192,6 +192,12 @@ YOLO26s로 초당 3장을 관측하고 중간 화면을 가렸을 때 올바르�
 
 [**시각표 비교하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg#source-clock)　·　[검증 방법과 출처](docs/source-clock.ko.md)
 
+**표시 시각이 뒤섞이면 영상이 손상된 걸까요?** 굴착 공사 영상 42편 중 40편에서 파일 순서와 표시 순서가 달랐지만, 모두 표시 시각 검사를 통과했습니다. 패킷이 손상된 영상은 나머지 2편이었습니다. 그중 한 편은 시각 정보도 정상이었습니다.
+
+[![패킷 검사와 제외 기준](docs/images/streams/order.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams)
+
+[합성 예시로 표시 순서 확인 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams) · [패킷 검사와 제외 기준](docs/field-streams.ko.md)
+
 <!-- scene-audit -->
 산업현장 장면표에서 이미지 수를 기재하고 사람이 두 명 이상인 행은 **68개**였습니다. 캠퍼스 자료에서는 배포처의 예외 목록을 적용하고 남은 카메라 파일 **35개 중 19개**에서 사람 항목 두 개 이상과 자동차 항목의 시간이 겹쳤습니다. 원본 검토 순서를 정하는 데 쓰는 수치입니다. 독립 평가에 새로 등록한 영상은 **0편**입니다.
 

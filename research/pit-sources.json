@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "release": 2,
+  "doi": "10.17632/xjm2czccx9.2",
+  "source": "https://data.mendeley.com/datasets/xjm2czccx9/2",
+  "license": "CC BY 4.0",
+  "archiveHeaderSHA256": "89c6d76fb39399cbfa39f0e8819f7899dcb03add0a6fb6f09cd659f863b2c683",
+  "files": [
+    [
+      "Engineering_video1.rar",
+      527281904,
+      "09ef33f18672d319058dbc225e5a62df1c0782d6478dd6e47fc64cd41a0d7f7e"
+    ],
+    [
+      "Engineering_video2.rar",
+      384549980,
+      "461b80dd7426ef4bde3170dcd0c13fd4b5d6412ee65cb623045dab2139ca1a93"
+    ],
+    [
+      "Engineering_video3.rar",
+      529247409,
+      "abb44071c450313a383b2f356808e4c741a5cd92b2872c7e52152effc5738b01"
+    ],
+    [
+      "Engineering_video4.rar",
+      723240398,
+      "42da270b838478922ec7c010c88c0104d8bd2c044f05db06b0ec7c084f314ede"
+    ]
+  ],
+  "scope": "Technical inventory before any visual or model review. One source release. A filename, archive or unique encoded stream cannot establish an independent session, location, group of participants, or even a multi-person scene.",
+  "checks": "Match original archive length and SHA-256, check listing CRCs and entry sizes against the earlier inventory, discard member names. Stream one member to a private temporary file at a time and compare each extracted file with its RAR5 CRC-32. Check all demuxed video packet bytes against their original offsets and SHA-256. Reject all streams with invalid length-prefixed H.264 packets. Compare complete file SHA-256s and ordered video packet payload digests independently of container headers, timestamps and audio. No pixel or audio export. This cannot exclude edited or re-encoded copies.",
+  "clock": "Keep the prior strict read-order diagnostic. Separately inspect presentation order only if PTS are all unique, DTS increase, there are no damaged/discarded packet flags, the stream origin is known, absolute displacement in the sorted sequence is at most eight packets, all adjacent presentation gaps are at most twice the median and no gap exceeds 250 ms. Never infer a wall clock from the nominal frame rate. A diagnostic pass grants no approval for review or release.",
+  "eligibility": {
+    "shortEdge": 1080,
+    "longEdge": 1920,
+    "minimumSpanMS": 5000,
+    "maxDisplacement": 8,
+    "maxGapMS": 250,
+    "seed": "pit-20261217:",
+    "limitPerArchive": 1
+  },
+  "selection": "Group by ordered encoded video packet bytes, retaining the earliest archive and entry. Exclude damaged streams first. Remove known prior exposure, low resolution, missing duration, insufficient presentation span, and unresolved clocks before sorting by SHA-256 of seed + full file digest within each archive. Retain at most one private candidate per archive, if explicitly requested. No clip, timestamp list, file key, site or person can be published by this check.",
+  "diagnostics": "During screening two files triggered H.264 diagnostics. The packet-length check was added in response, before any scene review or model scoring. The presentation-time diagnostic remains separate from this exclusion. Unexpected parser errors stop the audit."
+}

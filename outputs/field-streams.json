@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "design": "5e7e19c33469f007caf476575295380647ee5fb7e0e54f7c43f71b22c63a4667",
+  "archiveBytes": 2164319691,
+  "expandedBytes": 2170274965,
+  "rowDigest": "6ce22ebbc2a261a90e0c123391d920e745b3b5154222721ec5fdf13870fb45c8",
+  "totals": {
+    "entries": 42,
+    "distinctFiles": 42,
+    "distinctStreams": 42,
+    "repeatedStreams": 0,
+    "extraFiles": 0,
+    "extraStreams": 0,
+    "resolution": {
+      "1280x720": 1,
+      "1920x1080": 25,
+      "2160x3840": 1,
+      "2560x1440": 1,
+      "3840x2160": 11,
+      "3842x2160": 1,
+      "4096x2160": 1,
+      "640x360": 1
+    },
+    "high": 40,
+    "strict": 1,
+    "reordered": 40,
+    "ordered": 41,
+    "reorderedAndOrdered": 40,
+    "maxShift": 3,
+    "damagedPackets": 3,
+    "packets": 47201,
+    "gates": {
+      "damaged": 2,
+      "prior": 0,
+      "size": 2,
+      "duration": 0,
+      "clock": 0,
+      "short": 0,
+      "eligible": 38
+    },
+    "candidateLimit": 3,
+    "candidateMS": 68065
+  },
+  "perArchive": [
+    {
+      "entries": 12,
+      "distinctFiles": 12,
+      "distinctStreams": 12,
+      "repeatedStreams": 0,
+      "extraFiles": 0,
+      "extraStreams": 0,
+      "resolution": {
+        "1920x1080": 3,
+        "2560x1440": 1,
+        "3840x2160": 5,
+        "3842x2160": 1,
+        "4096x2160": 1,
+        "640x360": 1
+      },
+      "high": 11,
+      "strict": 0,
+      "reordered": 12,
+      "ordered": 12,
+      "reorderedAndOrdered": 12,
+      "maxShift": 3,
+      "damagedPackets": 0,
+      "packets": 8051,
+      "gates": {
+        "damaged": 0,
+        "prior": 0,
+        "size": 1,
+        "duration": 0,
+        "clock": 0,
+        "short": 0,
+        "eligible": 11
+      },
+      "candidateLimit": 1,
+      "candidateMS": 28061
+    },
+    {
+      "entries": 22,
+      "distinctFiles": 22,
+      "distinctStreams": 22,
+      "repeatedStreams": 0,
+      "extraFiles": 0,
+      "extraStreams": 0,
+      "resolution": {
+        "1280x720": 1,
+        "1920x1080": 18,
+        "2160x3840": 1,
+        "3840x2160": 2
+      },
+      "high": 21,
+      "strict": 0,
+      "reordered": 22,
+      "ordered": 22,
+      "reorderedAndOrdered": 22,
+      "maxShift": 3,
+      "damagedPackets": 0,
+      "packets": 19366,
+      "gates": {
+        "damaged": 0,
+        "prior": 0,
+        "size": 1,
+        "duration": 0,
+        "clock": 0,
+        "short": 0,
+        "eligible": 21
+      },
+      "candidateLimit": 1,
+      "candidateMS": 21004
+    },
+    {
+      "entries": 6,
+      "distinctFiles": 6,
+      "distinctStreams": 6,
+      "repeatedStreams": 0,
+      "extraFiles": 0,
+      "extraStreams": 0,
+      "resolution": {
+        "1920x1080": 2,
+        "3840x2160": 4
+      },
+      "high": 6,
+      "strict": 0,
+      "reordered": 6,
+      "ordered": 6,
+      "reorderedAndOrdered": 6,
+      "maxShift": 3,
+      "damagedPackets": 0,
+      "packets": 9710,
+      "gates": {
+        "damaged": 0,
+        "prior": 0,
+        "size": 0,
+        "duration": 0,
+        "clock": 0,
+        "short": 0,
+        "eligible": 6
+      },
+      "candidateLimit": 1,
+      "candidateMS": 19000
+    },
+    {
+      "entries": 2,
+      "distinctFiles": 2,
+      "distinctStreams": 2,
+      "repeatedStreams": 0,
+      "extraFiles": 0,
+      "extraStreams": 0,
+      "resolution": {
+        "1920x1080": 2
+      },
+      "high": 2,
+      "strict": 1,
+      "reordered": 0,
+      "ordered": 1,
+      "reorderedAndOrdered": 0,
+      "maxShift": 0,
+      "damagedPackets": 3,
+      "packets": 10074,
+      "gates": {
+        "damaged": 2,
+        "prior": 0,
+        "size": 0,
+        "duration": 0,
+        "clock": 0,
+        "short": 0,
+        "eligible": 0
+      },
+      "candidateLimit": 0,
+      "candidateMS": 0
+    }
+  ],
+  "reviewed": 0,
+  "registered": 0,
+  "reviewedQuietMS": 0
+}
