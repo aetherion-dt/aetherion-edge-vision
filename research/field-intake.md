@@ -4,6 +4,8 @@
 
 **We have accepted 0 new field recordings and verified 0 event-free hours.** We excluded all 41 demo clips, two separate stills, four previously inspected candidates and both campus recordings. The counts below come from the initial file inventory. We later checked the original bytes and timestamps of selected files without looking at their images or running predictions.
 
+[**Prepare offline review forms**](../docs/annotation.md) · [Practice on eight public clips](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en) · [Event policy](annotation-policy.json). Public practice files are ineligible. The offline form reads only the assigned file from disk and keeps predictions out of the review.
+
 [![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
 
 [Switch the counting method](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Aggregate results](../outputs/field-candidates.json) · [Prior exposure](data-manifest.md) · [Collection plan](field-intake-plan.json)

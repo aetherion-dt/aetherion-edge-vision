@@ -112,6 +112,11 @@
     "M3 6h18M3 18h18M4 10v4m4-4v4m8-4v4m4-4v4",
     { en: "Missing frames", ko: "프레임 누락과 낙상", ja: "フレーム欠落と転倒" },
   );
+  add("annotation", "M3 3h18v12H3zM4 20h4m3 0h9M8 6v6m6-6v6", {
+    en: "Mark an event",
+    ko: "사건 구간 기록",
+    ja: "事象の記録",
+  });
   add(
     "focus",
     "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",

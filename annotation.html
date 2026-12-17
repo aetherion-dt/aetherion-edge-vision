@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Mark the start and end of a visible event on eight public clips. Reveal precomputed AI signals after your own review. Private field forms are separate and work offline."
+    />
+    <meta name="referrer" content="same-origin" />
+    <title>Mark a scene · Aetherion Edge Vision</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja"
+    />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="annotation.css" />
+  </head>
+  <body>
+    <!-- review-start -->
+    <main id="annotator" translate="no">
+      <div class="an-links" id="anTop">
+        <div id="anNav" hidden>
+          <a id="anCatalog"
+            ><span aria-hidden="true">← </span><span data-l="catalog"></span
+          ></a>
+          <a href="#marks" data-l="list"></a>
+          <a href="#guide" data-l="guide"></a>
+          <a id="anStudy" data-l="handoff"></a>
+        </div>
+        <div id="anLocal" hidden>
+          <span>Aetherion Edge Vision</span>
+          <label
+            ><span data-l="language" class="an-sr"></span
+            ><select id="anLocale">
+              <option value="en">English</option>
+              <option value="ko">한국어</option>
+              <option value="ja">日本語</option>
+            </select></label
+          >
+          <button type="button" id="anTheme" data-l="light"></button>
+        </div>
+      </div>
+      <div class="an-head">
+        <div>
+          <h1 id="anTitle">Mark a scene</h1>
+          <p id="anPurpose"></p>
+        </div>
+        <strong id="anBadge"></strong>
+      </div>
+      <noscript
+        >JavaScript is needed to read the local video clock and mark
+        intervals.</noscript
+      >
+      <div role="status" id="anBoot">Preparing the workspace…</div>
+      <div id="anScenes" hidden>
+        <div id="anExamples" role="group"></div>
+        <div id="anSwap" hidden role="group">
+          <b data-l="unsaved"></b>
+          <button id="anStay" type="button" data-l="stay"></button>
+          <button id="anLeave" type="button" data-l="leave"></button>
+        </div>
+      </div>
+      <div id="anChooser" hidden>
+        <h2 data-l="open"></h2>
+        <p data-l="noTransmit"></p>
+        <label
+          ><span data-l="select"></span
+          ><input
+            type="file"
+            id="anInput"
+            accept="video/mp4,video/webm,video/quicktime,video/x-matroska,application/octet-stream"
+        /></label>
+        <progress id="anVerify" hidden></progress>
+        <p id="anLocalStatus" role="status"></p>
+      </div>
+      <div id="anLab" hidden>
+        <div id="anWorkspace" class="an-layout">
+          <div class="an-view an-box">
+            <div class="an-bar">
+              <h2 id="anScene"></h2>
+              <span id="anOrigin"></span>
+              <div class="an-public" hidden>
+                <button type="button" id="anInspect"></button
+                ><a id="anSkip" href="#anLesson" hidden data-l="skip"></a>
+              </div>
+            </div>
+            <div id="anStage">
+              <video
+                id="anMovie"
+                aria-hidden="true"
+                muted
+                playsinline
+                disablepictureinpicture
+                preload="none"
+              ></video>
+              <canvas
+                id="anScreen"
+                width="960"
+                height="540"
+                role="img"
+              ></canvas>
+              <div id="anRulerGuide" hidden></div>
+              <span id="anMeasureValue" hidden></span>
+              <div id="anPreparing">
+                <span></span
+                ><button
+                  hidden
+                  id="anRetry"
+                  type="button"
+                  data-l="retry"
+                ></button>
+              </div>
+            </div>
+            <div id="anModelBar" hidden></div>
+            <div class="an-player">
+              <button id="anPlay" type="button" class="an-button"></button>
+              <button id="anPrev" type="button"></button>
+              <output id="anStamp" aria-live="off"></output>
+              <button id="anNext" type="button"></button>
+              <label
+                ><span class="an-sr" data-l="speed"></span>
+                <select id="anSpeed">
+                  <option value=".25">0.25×</option>
+                  <option value=".5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+            </div>
+            <div class="an-timeline">
+              <div id="anBands" aria-hidden="true"></div>
+              <label
+                ><span class="an-sr" data-l="seek"></span>
+                <input
+                  id="anPosition"
+                  type="range"
+                  min="0"
+                  max="0"
+                  value="0"
+                  step="1"
+                />
+              </label>
+              <div id="anClock"><span></span><span></span><span></span></div>
+            </div>
+            <div class="an-pair" id="anQuick">
+              <button type="button" id="anQuickStart">
+                <span data-l="start"></span><b>—</b>
+              </button>
+              <button type="button" id="anQuickEnd">
+                <span data-l="end"></span><b>—</b>
+              </button>
+            </div>
+            <div class="an-row">
+              <div class="an-group" id="anZoom" role="group">
+                <button data-zoom="1" type="button">1×</button>
+                <button data-zoom="2" type="button">2×</button>
+                <button data-zoom="4" type="button">4×</button>
+              </div>
+              <button
+                id="anMeasure"
+                type="button"
+                data-l="measure"
+                aria-pressed="false"
+              ></button>
+              <button id="anCenter" type="button" data-l="center"></button>
+            </div>
+            <p id="anHint"></p>
+            <p id="anCredit" hidden></p>
+          </div>
+          <div id="anEdit" class="an-box">
+            <div class="an-bar">
+              <h2 id="anAction" data-l="mark"></h2>
+              <button type="button" id="anClear" data-l="clear"></button>
+            </div>
+            <label class="an-wide"
+              ><span data-l="kind"></span
+              ><select id="anKind"></select
+            ></label>
+            <p id="anRule"></p>
+            <div class="an-pair">
+              <button type="button" id="anStart">
+                <span data-l="start"></span><b>—</b>
+              </button>
+              <button type="button" id="anEnd">
+                <span data-l="end"></span><b>—</b>
+              </button>
+            </div>
+            <div class="an-row">
+              <button type="button" id="anWhole" data-l="whole"></button>
+              <output id="anLength" aria-live="off"></output>
+            </div>
+            <p data-l="ends"></p>
+            <div class="an-censor">
+              <label hidden
+                ><input type="checkbox" id="anLeft" /><span
+                  data-l="prior"
+                ></span
+              ></label>
+              <label hidden
+                ><input type="checkbox" id="anRight" /><span
+                  data-l="later"
+                ></span
+              ></label>
+            </div>
+            <div class="an-grid">
+              <label
+                ><span data-l="certainty"></span
+                ><select id="anCertainty">
+                  <option value="" data-l="choose"></option>
+                  <option value="observed" data-l="observed"></option>
+                  <option value="unclear" data-l="unclear"></option></select
+              ></label>
+              <label
+                ><span data-l="visibility"></span
+                ><select id="anVisibility">
+                  <option value="" data-l="choose"></option>
+                  <option value="full" data-l="full"></option>
+                  <option value="partial" data-l="partial"></option>
+                  <option value="blocked" data-l="blocked"></option></select
+              ></label>
+            </div>
+            <div class="an-grid">
+              <label
+                ><span data-l="pixels"></span
+                ><input
+                  id="anPixels"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="—"
+                  inputmode="numeric"
+                  autocomplete="off"
+              /></label>
+              <div>
+                <span data-l="at"></span
+                ><output id="anMeasured" aria-live="off">—</output>
+              </div>
+            </div>
+            <div id="anFall" hidden>
+              <h3 data-l="extra"></h3>
+              <button data-point="impactMS" type="button">
+                <span data-l="impact"></span><b>—</b>
+              </button>
+              <button data-point="floorInMS" type="button">
+                <span data-l="down"></span><b>—</b>
+              </button>
+              <button data-point="floorOutMS" type="button">
+                <span data-l="up"></span><b>—</b>
+              </button>
+              <p data-l="change"></p>
+            </div>
+            <p id="anWarn" role="alert"></p>
+            <button
+              class="an-button"
+              id="anSave"
+              type="button"
+              data-l="save"
+            ></button>
+          </div>
+        </div>
+        <section class="an-box" id="marks" aria-labelledby="anList">
+          <div class="an-bar">
+            <h2 id="anList" data-l="list"></h2>
+            <span id="anCount"></span>
+          </div>
+          <p id="anEmpty" data-l="empty"></p>
+          <div id="anItems"></div>
+          <div class="an-checks">
+            <label id="anClean"
+              ><input type="checkbox" id="anNoMarks" /><span
+                data-l="none"
+              ></span
+            ></label>
+            <label
+              ><input type="checkbox" id="anDoubt" /><span data-l="doubt"></span
+            ></label>
+            <label class="an-private" hidden
+              ><input type="checkbox" id="anAll" /><span data-l="all"></span
+            ></label>
+            <label class="an-private" hidden
+              ><input type="checkbox" id="anBlind" /><span data-l="blind"></span
+            ></label>
+          </div>
+          <p id="anNote" role="status"></p>
+          <button id="anUndo" hidden type="button" data-l="undo"></button>
+          <div class="an-row">
+            <button
+              type="button"
+              id="anReveal"
+              class="an-button"
+              hidden
+              data-l="reveal"
+            ></button>
+            <button type="button" id="anReturn" data-l="download"></button>
+            <a href="#anWorkspace" data-l="return"></a>
+          </div>
+          <p id="anDelivery"></p>
+        </section>
+        <div id="anLesson" hidden tabindex="-1"></div>
+      </div>
+      <section id="guide" class="an-box" aria-labelledby="anGuide">
+        <h2 id="anGuide" data-l="guide"></h2>
+        <div class="an-help">
+          <p data-l="how"></p>
+          <p data-l="howScale"></p>
+          <p data-l="howUnclear"></p>
+        </div>
+        <p id="anPracticeLimits"></p>
+        <p class="an-safety" data-l="safety"></p>
+        <a href="#annotator" data-l="top"></a>
+      </section>
+    </main>
+    <!-- review-end -->
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="annotation-copy.js"></script>
+    <script src="annotation-practice.js"></script>
+    <script src="annotation.js"></script>
+  </body>
+</html>

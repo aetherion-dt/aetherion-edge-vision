@@ -71,6 +71,14 @@ YOLO26s로 초당 3장을 관측하고 중간 화면을 가렸을 때 올바르�
 
 *5.60초, 112번 프레임. 두 모델 모두 트럭을 찾았습니다. 주황색 상자는 트럭 뒤쪽의 설비까지 포함해 사람이 표시한 영역과 덜 겹칩니다.* [Ds02006 · 퍼블릭 도메인 · 발췌 및 주석](media/SOURCES.ko.md#guide-visuals)
 
+## 어디서부터 사건으로 볼까요?
+
+[**공개 영상에 직접 표시하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor)　·　[도로 포장 0.40초](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anWorkspace)　·　[결과와 비공개 검토 방법](docs/annotation.ko.md)
+
+눈에 보이는 구간을 먼저 표시한 뒤 미리 계산한 두 신호를 비교하세요. 도로 포장 장면에서 안전모 신호가 나온 횟수는 **40번 중 8번과 0번**이었습니다. 확대 화면에서 17 × 17픽셀 상자를 확인해 보세요. 이 숫자만으로 어느 모델이 맞는지는 알 수 없습니다. 현장 검토에는 예측을 숨기고 검토자의 기기에서 원본을 확인하는 별도 양식을 씁니다.
+
+[![주차장 화재 2.80초에서 두 예측을 나란히 확대한 Chrome 실제 화면. Marius Nilsen, CC BY 3.0.](docs/images/annotation/scene.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)
+
 ## 30초 만에 판정 차이 확인하기
 
 1. 비교 홈에서 **검출 상자는 왜 다를까?** 메뉴를 엽니다. 영상 아래 범례를 눌러 흰색 기준선과 두 모델의 상자를 하나씩 켜 보세요.

@@ -1,4 +1,9 @@
 [
+  "annotation-copy.js",
+  "annotation-practice.js",
+  "annotation.css",
+  "annotation.html",
+  "annotation.js",
   "app.js",
   "bands-copy.js",
   "bands.css",
@@ -281,6 +286,7 @@
   "outputs/paired-alerts.json",
   "outputs/person-pairs.json",
   "outputs/playback-inputs.json",
+  "outputs/practice-signals.json",
   "outputs/precision.json",
   "outputs/prefix-study.json",
   "outputs/range.json",

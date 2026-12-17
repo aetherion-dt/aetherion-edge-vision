@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "key": "scene-intervals-v1",
+  "scope": "Record visible events anywhere in one camera view. No subject identity, safety obligation or cause can be inferred. Human field review is separate from public practice.",
+  "time": "All intervals are half-open milliseconds on the source presentation clock, clipped to the registered interval. At a boundary between frames the previous observation remains current. Marking an end includes the displayed frame and stops at the following boundary. A recording starting with the event in progress is left censored. Events extending beyond the last frame are right censored.",
+  "targets": [
+    "flame",
+    "smoke",
+    "vehicle",
+    "noHelmet",
+    "fall"
+  ],
+  "context": [
+    "helmet",
+    "sit",
+    "kneel",
+    "pickup"
+  ],
+  "policy": {
+    "flame": "Visible flame, not light or smoke alone.",
+    "smoke": "Visible smoke. Use uncertainty if cloud, steam or dust cannot be ruled out.",
+    "vehicle": "At least one visible car, motorcycle, bus or truck, stationary or moving. Do not label a person or a license plate.",
+    "noHelmet": "At least one readable, visibly uncovered head. A cap, occluded head or unclear equipment is uncertain. Do not judge obligations.",
+    "fall": "Onset of a visible loss of balance to the end of descent. Mark impact and time down separately. Keep a deliberate sit, kneel or pickup separate.",
+    "helmet": "At least one visible hard hat on a head.",
+    "sit": "Controlled descent onto a seat.",
+    "kneel": "Lowering one or both knees to a supporting surface.",
+    "pickup": "Reaching down and retrieving an item."
+  },
+  "certainty": [
+    "observed",
+    "unclear"
+  ],
+  "visibility": [
+    "full",
+    "partial",
+    "blocked"
+  ],
+  "scale": "Optional height in source pixels at the selected instant. Measure the whole visible region for fire, smoke or a vehicle, the head for helmet status, and the visible figure for an action. A missing scale is unknown.",
+  "review": "Record presence within a scene. An event continues while any instance of the same category is visible. Preserve uncertain spans. An entirely blocked or unreadable head cannot establish an observed helmet status. A blocked region cannot be marked observed. Use a second review for every uncertain or otherwise borderline interval and for the fixed sample in field-intake-plan.json.",
+  "privacy": "No names, text notes, frame grabs, coordinates, face templates or permanent IDs. Keep all returns private. A code identifies one assignment within this study only.",
+  "limits": "Registration, labels, review independence, event definitions and scoring must be checked before any evaluation. An uncertainty cannot certify quiet exposure. Browser controls record an attestation, never proof that a human watched."
+}

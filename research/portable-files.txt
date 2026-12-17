@@ -86,6 +86,9 @@ data/browser-timing-v1/soak/03.json.gz
 data/browser-timing-v1/soak/04.json.gz
 data/browser-timing-v1/soak/manifest.json
 data/browser-timing-v1/trace-index.csv
+docs/annotation.ja.md
+docs/annotation.ko.md
+docs/annotation.md
 docs/bands.ja.md
 docs/bands.ko.md
 docs/bands.md
@@ -116,6 +119,15 @@ docs/frame-clock.md
 docs/hardware.ja.md
 docs/hardware.ko.md
 docs/hardware.md
+docs/images/annotation/compare.ja.jpg
+docs/images/annotation/compare.jpg
+docs/images/annotation/compare.ko.jpg
+docs/images/annotation/phone.ja.jpg
+docs/images/annotation/phone.jpg
+docs/images/annotation/phone.ko.jpg
+docs/images/annotation/scene.ja.jpg
+docs/images/annotation/scene.jpg
+docs/images/annotation/scene.ko.jpg
 docs/images/bands/compare.ja.jpg
 docs/images/bands/compare.jpg
 docs/images/bands/compare.ko.jpg
@@ -448,6 +460,9 @@ research/alert_playback.py
 research/alert_score.py
 research/alert_study.py
 research/align_visual.py
+research/annotation-policy.json
+research/annotation_fixture.py
+research/annotation_spec.py
 research/aspect-plan.json
 research/aspect_audit.py
 research/association-macos-arm64.txt
@@ -465,6 +480,7 @@ research/bands_preview.py
 research/bands_score.py
 research/bands_trial.py
 research/bench-runtime.cjs
+research/blind_review.py
 research/browser-input-plan.json
 research/browser-inputs.cjs
 research/browser_inputs.py
@@ -487,6 +503,7 @@ research/causal.cjs
 research/causal.py
 research/check-actions.cjs
 research/check-alerts.cjs
+research/check-annotation.cjs
 research/check-bands.cjs
 research/check-cadence-ui.cjs
 research/check-cadence-unit.cjs
@@ -515,6 +532,7 @@ research/check-frame-clock.cjs
 research/check-health.cjs
 research/check-incident.cjs
 research/check-interruptions.cjs
+research/check-intervals.cjs
 research/check-language-links.cjs
 research/check-layout.cjs
 research/check-local.cjs
@@ -650,6 +668,7 @@ research/plot_pilot.cjs
 research/points.cjs
 research/portable-files.txt
 research/pose_external.py
+research/practice_signals.py
 research/prefix-native.cjs
 research/prefix-plan.json
 research/prefix-runs.json
@@ -775,6 +794,7 @@ test_action_study.py
 test_aerial.py
 test_alert_review.py
 test_alert_study.py
+test_annotation.py
 test_aspect_audit.py
 test_association.py
 test_bands.py

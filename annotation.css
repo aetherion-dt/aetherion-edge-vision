@@ -1,0 +1,1198 @@
+/* The local sheet is self-contained. Keep every selector within the form. */
+body.an-local {
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.4vw, 44px) 44px;
+  max-width: 1590px;
+  background: #070f19;
+}
+html.day body.an-local {
+  background: #edf3fa;
+}
+#annotator {
+  --paper: #101d2c;
+  --card: #17283a;
+  --lane: #233448;
+  --rule: #34495f;
+  --mid: #879bb4;
+  --sub: #b3c4d9;
+  --text: #f3f8ff;
+  --a: #6aecd0;
+  --tint: #103932;
+  --b: #ffce80;
+  --v: #bdb8ff;
+  --bad: #ffae98;
+  --gut: clamp(14px, 1.3vw, 21px);
+  --radius: 17px;
+  --stripe: var(--v);
+  color-scheme: dark;
+  color: var(--text);
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Hiragino Sans",
+    system-ui,
+    sans-serif;
+  max-width: 1456px;
+  margin: 0 auto;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+html.day #annotator {
+  color-scheme: light;
+  --paper: #fff;
+  --card: #f1f6fb;
+  --lane: #e4ebf4;
+  --rule: #c5d2e0;
+  --mid: #6c7a90;
+  --sub: #485f79;
+  --text: #102740;
+  --a: #006953;
+  --tint: #d7f6ee;
+  --b: #914800;
+  --v: #5444b7;
+  --bad: #9e341b;
+}
+#annotator *,
+#annotator *:before,
+#annotator *:after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#annotator [hidden] {
+  display: none !important;
+}
+#annotator :is(h1, h2, h3, p, dl, dd) {
+  margin: 0;
+}
+#annotator :is(h1, h2, h3, b, strong) {
+  color: var(--text);
+  font-weight: 725;
+}
+#annotator h1 {
+  font-size: clamp(26px, 2.6vw, 39px);
+  line-height: 1.24;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+#annotator h2 {
+  font-size: clamp(17px, 1.44vw, 21px);
+  letter-spacing: -0.03em;
+  line-height: 1.33;
+}
+#annotator h3 {
+  font-size: 16px;
+}
+#annotator p {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+#annotator :is(a, button, input, select) {
+  touch-action: manipulation;
+}
+#annotator a {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--a);
+  font-weight: 665;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-decoration-line: none;
+}
+#annotator a:hover {
+  text-decoration-line: underline;
+}
+#annotator :focus-visible {
+  outline: 3px solid var(--v);
+  outline-offset: 3px;
+}
+#annotator button,
+#annotator select,
+#annotator input:not([type="checkbox"], [type="range"]) {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--text);
+  max-width: 100%;
+  padding: 8px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.28;
+  min-height: 39px;
+  white-space: normal;
+}
+#annotator input[type="number"] {
+  cursor: text;
+}
+#annotator :is(button, select):enabled:hover {
+  border-color: var(--a);
+  background: var(--tint);
+}
+#annotator button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#annotator button[aria-pressed="true"] {
+  color: var(--a) !important;
+  background: var(--tint) !important;
+  border-color: var(--a) !important;
+}
+#annotator .an-button {
+  background: #71efd0 !important;
+  color: #042d26 !important;
+  border-color: transparent !important;
+  font-size: 15px;
+  font-weight: 730;
+  min-height: 44px;
+}
+html.day #annotator .an-button {
+  background: #006953 !important;
+  color: white !important;
+}
+#annotator .an-button:enabled:hover {
+  box-shadow: inset 0 0 0 2px #0004;
+}
+#annotator input {
+  accent-color: var(--a);
+}
+#annotator input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  margin: 1px 0 0;
+  cursor: pointer;
+}
+#annotator .an-sr {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
+}
+#annotator
+  :is(
+    .an-links > div,
+    .an-head,
+    .an-bar,
+    .an-row,
+    .an-keys,
+    .an-item,
+    .an-public,
+    #anSwap,
+    .an-checks,
+    .an-censor
+  ) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#annotator :is(.an-head, .an-bar, .an-keys, #anLocal) {
+  justify-content: space-between;
+}
+#annotator :is(#anNav, #anLocal) {
+  gap: 6px clamp(14px, 1.8vw, 33px);
+  margin: 11px 0 15px;
+}
+#annotator #anLocal {
+  margin-top: 0;
+  padding: 15px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+#annotator #anLocal > span {
+  margin-right: auto;
+  font-size: 17px;
+  font-weight: 760;
+}
+#annotator .an-head {
+  margin: 8px 0 19px;
+  gap: 14px;
+}
+#annotator .an-head > div {
+  flex: 1 1 500px;
+}
+#annotator .an-head p {
+  font-size: clamp(14px, 1.15vw, 16px);
+  margin-top: 6px;
+  max-width: 78ch;
+}
+#annotator :is(#anBadge, .an-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--a);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 13px;
+  letter-spacing: 0.01em;
+}
+#annotator #anBadge:before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  background: var(--a);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--a) 14%, transparent);
+}
+#annotator #anExamples {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+#annotator #anExamples button {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+#annotator #anExamples img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.35;
+  object-fit: cover;
+  object-position: center;
+  background: var(--card);
+}
+#annotator #anExamples span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.27;
+  padding: 8px 10px;
+}
+#annotator #anExamples button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--a);
+}
+#annotator #anExamples button[aria-pressed="true"]:before {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #75f4d2;
+  color: #00251c;
+  font-size: 14px;
+  font-weight: 800;
+  width: 23px;
+  height: 23px;
+  line-height: 23px;
+  text-align: center;
+  border-radius: 50%;
+  box-shadow: 0 1px 8px #0005;
+}
+#annotator :is(#anSwap, .an-box, #anChooser, #anBoot) {
+  padding: var(--gut);
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 21px #050e1d0a;
+}
+#annotator #anSwap {
+  margin-top: 16px;
+  border-color: var(--b);
+}
+#annotator #anSwap b {
+  flex: 1 1 220px;
+}
+#annotator #anChooser > p {
+  margin: 8px 0;
+}
+#annotator #anChooser label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 670;
+}
+#annotator #anChooser input {
+  overflow: hidden;
+  flex: 0 1 340px;
+}
+#annotator #anVerify {
+  width: 100%;
+  accent-color: var(--a);
+  margin-top: 14px;
+}
+#annotator #anLocalStatus {
+  color: var(--b);
+  font-weight: 670;
+}
+#annotator :is(.an-layout, #marks, #guide, #anLesson) {
+  margin-top: 18px;
+}
+#annotator :is(#marks, #anLesson, #anWorkspace, #guide, #anEdit) {
+  scroll-margin-top: 18px;
+}
+#annotator .an-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(350px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+#annotator .an-view {
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+#annotator .an-view > .an-bar {
+  padding: 12px var(--gut);
+  gap: 8px 13px;
+}
+#annotator .an-view > .an-bar > span {
+  margin-right: auto;
+}
+#annotator #anInspect {
+  font-size: 13px;
+  background: var(--tint);
+  color: var(--a);
+  border-color: var(--a);
+}
+#annotator :is(#anOrigin, #anCount) {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--sub);
+}
+#annotator #anStage {
+  position: relative;
+  width: 100%;
+  background: #081222;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+#annotator #anMovie {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+#annotator #anScreen {
+  display: block;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0c192b;
+  cursor: zoom-in;
+  border: 0;
+  border-radius: 0;
+}
+#annotator #anStage.measuring #anScreen {
+  touch-action: none;
+  cursor: crosshair;
+}
+#annotator #anPreparing {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #0b192b;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  color: #d5e6fb;
+  padding: 18px;
+}
+#annotator #anRulerGuide {
+  position: absolute;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #88ffe4;
+  box-shadow: 0 0 0 1px #000b;
+  pointer-events: none;
+}
+#annotator #anRulerGuide:before,
+#annotator #anRulerGuide:after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  width: 21px;
+  height: 2px;
+  background: #88ffe4;
+  box-shadow: 0 0 0 1px #000b;
+}
+#annotator #anRulerGuide:after {
+  bottom: 0;
+}
+#annotator #anMeasureValue {
+  pointer-events: none;
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #052725;
+  color: #85fbe0;
+  font-size: 16px;
+  font-weight: 730;
+}
+#annotator .an-player {
+  display: grid;
+  grid-template-columns: minmax(77px, auto) 42px minmax(86px, 1fr) 42px minmax(
+      84px,
+      auto
+    );
+  gap: 10px;
+  align-items: center;
+  padding: 14px var(--gut) 2px;
+}
+#annotator :is(#anPrev, #anNext) {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 5px;
+}
+#annotator #anStamp {
+  text-align: center;
+  font-size: clamp(15px, 1.48vw, 21px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+  letter-spacing: 0;
+}
+#annotator #anSpeed {
+  width: 100%;
+  padding: 8px 5px;
+}
+#annotator .an-timeline {
+  padding: 12px var(--gut) 0;
+}
+#annotator #anBands {
+  display: grid;
+  margin: 0 8px;
+  gap: 4px;
+  position: relative;
+}
+#annotator .an-line,
+#annotator .an-strip {
+  height: 9px;
+  border-radius: 3px;
+  position: relative;
+  background: var(--lane);
+}
+#annotator .an-line i,
+#annotator .an-strip i {
+  height: 100%;
+  border-radius: 2px;
+  position: absolute;
+  min-width: 2px;
+  top: 0;
+  display: block;
+  background: var(--stripe);
+}
+#annotator .an-line i.unclear,
+#annotator .an-strip i.unclear {
+  background: repeating-linear-gradient(
+    125deg,
+    var(--mid) 0 3px,
+    var(--paper) 3px 5px
+  );
+}
+#annotator .an-line.draft {
+  opacity: 0.83;
+  outline: 1px dashed var(--v);
+}
+#annotator #anBands:after,
+#annotator .an-strip:after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  left: var(--cursor, 0);
+  background: var(--text);
+  margin-left: -1px;
+  box-shadow: 0 0 0 1px var(--paper);
+  pointer-events: none;
+}
+#annotator #anPosition {
+  margin: 1px 0 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  height: 31px;
+  cursor: pointer;
+}
+#annotator #anClock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: var(--sub);
+  font-weight: 610;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+#annotator .an-view > .an-row {
+  margin: 14px var(--gut) 9px;
+}
+#annotator .an-view > p {
+  margin: 4px var(--gut);
+}
+#annotator :is(#anCredit, #anCredit a) {
+  font-size: 13px;
+}
+#annotator .an-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--card);
+  padding: 3px;
+  border-radius: 11px;
+}
+#annotator .an-group button {
+  padding: 7px 12px;
+  min-height: 35px;
+  border-radius: 8px;
+  background: transparent;
+  border-color: transparent;
+}
+#annotator #anEdit {
+  display: grid;
+  gap: 12px;
+}
+#annotator #anEdit :is(label > span, .an-grid > div > span) {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 675;
+  display: block;
+  margin-bottom: 5px;
+}
+#annotator :is(#anEdit select, #anEdit input[type="number"]) {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 8px;
+  font-size: 15px;
+}
+#annotator select option {
+  color: var(--text);
+  background: var(--paper);
+}
+#annotator #anEdit :is(select, input[type="number"]) {
+  background: var(--card);
+}
+#annotator :is(.an-pair, .an-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+#annotator .an-pair button {
+  padding: 12px;
+  text-align: left;
+  background: var(--card);
+  border-left: 3px solid var(--v);
+  display: grid;
+  gap: 5px;
+  align-self: stretch;
+}
+#annotator .an-pair button:nth-child(2) {
+  border-left-color: var(--b);
+}
+#annotator .an-pair button span {
+  font-size: 13px;
+  color: var(--sub);
+}
+#annotator .an-pair button b {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+}
+#annotator
+  :is(
+    .an-pair button b,
+    #anMeasured,
+    #anLength,
+    #anFall button b,
+    .an-stat dd
+  ) {
+  font-variant-numeric: tabular-nums;
+}
+#annotator :is(#anMeasured, #anLength) {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--v);
+}
+#annotator #anMeasured {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  line-height: 1.3;
+}
+#annotator :is(#anWarn, #anNote) {
+  font-weight: 660;
+  color: var(--bad);
+}
+#annotator :is(#anWarn, #anNote):empty {
+  display: none;
+}
+#annotator #anNote {
+  color: var(--b);
+}
+#annotator #anFall {
+  padding-top: 8px;
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid var(--rule);
+}
+#annotator #anFall button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  gap: 8px;
+}
+#annotator #anFall button b {
+  flex: 0 0 auto;
+  max-width: 50%;
+  text-align: right;
+}
+#annotator :is(.an-censor, .an-checks) label {
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+  align-items: flex-start;
+  font-size: 14px;
+  padding: 6px 0;
+}
+#annotator .an-censor:has(label[hidden] + label[hidden]) {
+  display: none;
+}
+#annotator :is(#marks, #guide, #anLesson section) {
+  display: grid;
+  gap: 13px;
+}
+#annotator .an-checks {
+  display: grid;
+  gap: 0;
+}
+#annotator #anUndo {
+  justify-self: start;
+}
+#annotator .an-item {
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+#annotator .an-item > div {
+  flex: 1 1 224px;
+}
+#annotator .an-item.pending > div b {
+  color: var(--b);
+}
+#annotator button.an-time {
+  margin: 0 0 0 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--v);
+  border-color: transparent;
+  font-weight: 670;
+  text-align: left;
+}
+#annotator .an-help {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  counter-reset: help;
+}
+#annotator .an-help p {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 15px;
+}
+#annotator .an-help p:before {
+  counter-increment: help;
+  content: "0" counter(help);
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--a);
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+#annotator .an-safety {
+  font-weight: 650;
+  color: var(--b);
+}
+#annotator #guide > a {
+  justify-self: start;
+}
+#annotator #anModelBar {
+  background: var(--card);
+  padding: 11px var(--gut);
+  display: grid;
+  gap: 8px;
+}
+#annotator .an-model-0 {
+  --stripe: var(--a);
+}
+#annotator .an-model-1 {
+  --stripe: var(--b);
+}
+#annotator .an-keys > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 660;
+  color: var(--sub);
+}
+#annotator .an-keys > span:before,
+#annotator .an-stat h3:before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--stripe);
+}
+#annotator .an-stat h3:before {
+  margin-right: 9px;
+}
+#annotator .an-keys b {
+  color: var(--stripe);
+  font-variant-numeric: tabular-nums;
+}
+#annotator .an-keys b[data-state="quiet"] {
+  color: var(--sub);
+}
+#annotator :is(.an-switch-bar, .an-switch-panel) {
+  justify-content: space-between;
+}
+#annotator .an-sample {
+  padding: 5px 10px;
+  min-height: 31px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#annotator .an-plot {
+  background: var(--card);
+  border-radius: 13px;
+  padding: 12px 16px;
+  display: grid;
+  gap: 10px;
+}
+#annotator .an-strip-row {
+  display: grid;
+  grid-template-columns: minmax(108px, 16%) minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+#annotator .an-strip-button {
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  width: 100%;
+  min-height: 32px;
+}
+#annotator .an-strip {
+  height: 24px;
+}
+#annotator .an-strip i {
+  border-right: 1px solid var(--card);
+}
+#annotator .an-strip-row > span:last-child {
+  text-align: right;
+  font-size: 16px;
+  font-weight: 730;
+  font-variant-numeric: tabular-nums;
+}
+#annotator .an-strip-row.an-axis > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#annotator .an-strip-row.an-axis {
+  color: var(--sub);
+}
+#annotator .an-remark {
+  border-inline-start: 3px solid var(--v);
+  padding-left: 11px;
+}
+#annotator .an-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 376px), 1fr));
+  gap: 16px;
+}
+#annotator .an-stat {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+}
+#annotator .an-stat dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 8px;
+}
+#annotator .an-stat dt {
+  display: flex;
+  align-items: end;
+  min-height: 2.9em;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.33;
+}
+#annotator .an-stat dd {
+  font-size: clamp(17px, 1.65vw, 24px);
+  letter-spacing: -0.022em;
+  font-weight: 710;
+}
+#annotator .an-stat button {
+  font-size: 13px;
+  min-height: 36px;
+}
+#annotator #anLesson .an-row:last-child {
+  gap: 10px 20px;
+}
+@media (min-width: 960px) and (min-height: 930px) {
+  #annotator .an-view {
+    position: sticky;
+    top: 12px;
+  }
+}
+@media (max-width: 1140px) {
+  #annotator .an-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(352px, 1fr);
+    gap: 14px;
+  }
+  #annotator #anExamples {
+    gap: 8px;
+  }
+  #annotator #anExamples span {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #annotator .an-player {
+    gap: 6px;
+  }
+}
+@media (max-width: 970px) {
+  #annotator .an-layout {
+    grid-template-columns: 1fr;
+  }
+  #annotator #anExamples {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #annotator #anExamples button {
+    flex-direction: row;
+    align-items: center;
+  }
+  #annotator #anExamples img {
+    width: 34%;
+    aspect-ratio: 1;
+    height: 100%;
+    object-fit: cover;
+    max-height: 55px;
+  }
+  #annotator #anExamples span {
+    font-size: 13px;
+  }
+  #annotator #anExamples button[aria-pressed="true"]:before {
+    top: 4px;
+    right: auto;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    font-size: 12px;
+  }
+  #annotator .an-view {
+    position: static;
+  }
+  #annotator .an-help {
+    grid-template-columns: 1fr;
+  }
+  #annotator .an-keys > span {
+    font-size: 14px;
+  }
+  #annotator :is(select, input[type="number"]) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 690px) {
+  #annotator .an-head {
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  #annotator .an-head > div {
+    flex-basis: 100%;
+  }
+  #annotator h1 {
+    font-size: 26px;
+  }
+  #annotator #anBadge {
+    font-size: 12px;
+    padding: 5px 11px;
+  }
+  #annotator #anExamples {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #annotator #anExamples button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #annotator #anExamples img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.14;
+    max-height: 65px;
+  }
+  #annotator #anExamples span {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+    text-align: center;
+    line-height: 1.18;
+    padding: 6px 3px;
+  }
+  #annotator #anNav {
+    margin: 12px 0;
+    gap: 5px 16px;
+  }
+  #annotator #anNav a {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  #annotator .an-view > .an-bar {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  #annotator .an-view > .an-bar .an-public {
+    width: 100%;
+    gap: 10px;
+  }
+  #annotator .an-view > .an-bar .an-public :is(button, a) {
+    min-height: 34px;
+  }
+  #annotator #anEdit .an-grid > label > span,
+  #annotator #anEdit .an-grid > div > span {
+    font-size: 13px;
+  }
+  #annotator .an-strip-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+  #annotator .an-strip-row > .an-strip-button {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #annotator .an-strip-row.an-axis {
+    display: block;
+  }
+  #annotator .an-strip-row.an-axis > span {
+    display: none;
+  }
+  #annotator .an-stat {
+    padding: 13px;
+  }
+  #annotator .an-stat dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #annotator .an-item > div {
+    flex-basis: 100%;
+  }
+  #annotator .an-time {
+    max-width: calc(100% - 10px);
+  }
+  #annotator .an-player {
+    padding: 12px 10px 3px;
+    grid-template-columns: 1fr 1fr 1fr 86px;
+    gap: 6px;
+  }
+  #annotator #anStamp {
+    grid-row: 1;
+    grid-column: 2/4;
+    font-size: 17px;
+  }
+  #annotator #anPlay {
+    grid-row: 1;
+    grid-column: 1;
+    font-size: 14px;
+    padding: 6px;
+  }
+  #annotator .an-player label {
+    grid-row: 1;
+    grid-column: 4;
+  }
+  #annotator #anPrev {
+    grid-row: 2;
+    grid-column: 1/3;
+  }
+  #annotator #anNext {
+    grid-row: 2;
+    grid-column: 3/5;
+  }
+  #annotator .an-pair button {
+    padding: 11px 8px;
+  }
+  #annotator .an-layout {
+    gap: 14px;
+  }
+  #annotator .an-view > .an-row {
+    gap: 7px;
+  }
+  #annotator .an-row :is(button, a) {
+    font-size: 14px;
+  }
+  #annotator .an-group button {
+    padding: 8px 10px;
+  }
+  #annotator #anModelBar {
+    padding: 10px 12px;
+  }
+  #annotator :is(#marks, #anLesson, #anWorkspace, #guide, #anEdit) {
+    scroll-margin-top: 7px;
+  }
+}
+@media (max-width: 375px) {
+  #annotator {
+    --gut: 12px;
+    --radius: 13px;
+  }
+  #annotator .an-head h1 {
+    font-size: 23px;
+  }
+  #annotator #anExamples span {
+    font-size: 11.5px;
+  }
+  #annotator .an-pair,
+  #annotator .an-grid {
+    gap: 8px;
+  }
+  #annotator #anEdit .an-grid {
+    grid-template-columns: 1fr;
+  }
+  #annotator #anMeasured {
+    min-height: 26px;
+  }
+  #annotator .an-pair button b {
+    font-size: 15px;
+  }
+  #annotator .an-keys > span {
+    font-size: 13px;
+  }
+  #annotator .an-player {
+    gap: 5px;
+  }
+}
+@media (forced-colors: active) {
+  #annotator .an-strip i,
+  #annotator .an-line i {
+    background: CanvasText;
+  }
+  #annotator .an-strip i.unclear {
+    border: 1px dashed CanvasText;
+    background: Canvas;
+  }
+}
+
+#annotator #anQuick {
+  display: none;
+}
+#annotator #anBadge {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+#annotator .an-checks {
+  display: grid;
+  justify-items: start;
+}
+#annotator #anStage video {
+  max-width: 100%;
+  min-height: 0;
+}
+@media (max-width: 970px) {
+  #annotator #anQuick {
+    display: grid;
+    margin: 10px var(--gut) 5px;
+  }
+  #annotator #anQuick button {
+    padding: 8px 10px;
+    gap: 3px;
+  }
+}
+
+#annotator #anPeek {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  margin-top: 3px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  min-height: clamp(195px, 18vw, 295px);
+}
+#annotator #anPeek > button {
+  justify-self: start;
+}
+#annotator .an-crops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#annotator .an-crops > div {
+  flex: 1 1 0;
+  background: var(--card);
+  border-radius: 11px;
+  overflow: hidden;
+}
+#annotator .an-crops > div:only-child {
+  grid-column: 1/-1;
+  max-width: 280px;
+}
+#annotator .an-crops canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+}
+#annotator .an-crops p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px 6px;
+  font-size: 12px;
+  padding: 7px 9px;
+  line-height: 1.36;
+}
+#annotator .an-crops b {
+  color: var(--stripe);
+}
+#annotator .an-crops span {
+  font-weight: 630;
+  font-variant-numeric: tabular-nums;
+}
+#annotator #anPeek > p {
+  font-size: 13px;
+}
+@media (max-width: 970px) {
+  #annotator #anPeek {
+    min-height: 0;
+  }
+}

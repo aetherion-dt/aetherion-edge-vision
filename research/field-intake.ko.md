@@ -4,6 +4,8 @@
 
 **새로 등록한 현장 영상 0편, 검토가 끝난 무사건 구간 0시간.** 기존 데모 영상 41편, 별도 사진 2장, 선정 과정에서 살펴본 다른 원본 4개와 캠퍼스 영상 2편을 제외했습니다. 아래는 최초 배포 목록으로 집계한 결과입니다. 이후 일부 원본은 영상을 직접 보거나 추론하지 않고 파일 바이트와 재생 시각을 대조했습니다.
 
+[**오프라인 검토 양식 만들기**](../docs/annotation.ko.md) · [공개 영상 8편으로 연습](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko) · [사건 기록 기준](annotation-policy.json). 연습 파일은 현장 검토에 넣을 수 없습니다. 오프라인 양식은 배정한 파일만 기기에서 열며 예측은 포함하지 않습니다.
+
 [![한국어 데이터 목록을 Chrome에서 캡처한 화면. 고유 해시 544개와 123개 중 공통 9개를 빼면 658개가 됩니다.](../docs/images/field-intake/candidates.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check)
 
 [직접 집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [집계 결과](../outputs/field-candidates.json) · [기존 자료의 사용 이력](data-manifest.ko.md) · [수집 계획](field-intake-plan.json)

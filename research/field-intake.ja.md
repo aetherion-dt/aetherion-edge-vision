@@ -4,6 +4,8 @@
 
 **新規登録は0本、対象の事象が起きていないと確認した時間も0時間です。** デモ映像41本、追加の写真2枚、選定時に確認した別の原本4件とキャンパス映像2本を除外しました。以下は最初の一覧調査の集計です。その後、一部の原本では画像を表示せず、推論も行わずに、ファイル内容と表示時刻を確認しました。
 
+[**オフライン用フォームの準備**](../docs/annotation.ja.md) · [公開映像8本で練習](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja) · [記録の基準](annotation-policy.json)。練習ファイルは現場の評価には使えません。オフライン版は配布されたファイルだけを端末で開き、予測を表示しません。
+
 [![Chromeで開いた日本語のデータ一覧。異なるハッシュ値は各フォルダに544件と123件あり、共通の9件を引くと658件になります。](../docs/images/field-intake/candidates.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check)
 
 [集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [集計結果](../outputs/field-candidates.json) · [既存資料の利用履歴](data-manifest.ja.md) · [収集計画](field-intake-plan.json)

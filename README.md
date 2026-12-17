@@ -71,6 +71,14 @@ In a separate pilot on 200 images, YOLO26s PPE matched **30 → 56 of 179** visi
 
 *At 5.60 seconds, the orange box includes part of the machinery behind the truck. It overlaps less of the hand-drawn reference relative to their combined area.* [Ds02006 · public domain · excerpt with overlays](media/SOURCES.md#guide-visuals)
 
+## When would you mark the start?
+
+[**Mark a public scene ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=windsor)　·　[Road work at 0.40 s](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anWorkspace)　·　[Results and private review guide](docs/annotation.md)
+
+Mark the visible interval, then reveal two precomputed signals. On the road work clip, one detector produces a hard-hat signal at **8 of 40 samples**, the other at **0 of 40**. Check the 17 × 17 pixel box in the magnified view. Neither count tells us which model is right. The separate field form hides predictions and checks the assigned original on the reviewer's device.
+
+[![Chrome screenshot of the same fire at 2.80 s with two precomputed predictions. Marius Nilsen, CC BY 3.0.](docs/images/annotation/scene.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=windsor&tick=56&reveal=1#anWorkspace)
+
 ## Inspect a disagreement in 30 seconds
 
 1. Open **Why do the boxes differ?** on the comparison page. Use the legend on the video to toggle each prediction and the white reference box.

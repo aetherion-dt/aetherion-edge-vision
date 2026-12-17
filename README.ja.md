@@ -71,6 +71,14 @@ YOLO26sで毎秒3枚を処理し、中間の映像を一部隠したときに正
 
 *映像の5.60秒地点です。オレンジ色の枠にはトラックの後ろの機械も入っているため、人が付けた正解枠との重なりの割合が小さくなります。* [Ds02006 · パブリックドメイン · 抜粋、検出枠を追加](media/SOURCES.ja.md#guide-visuals)
 
+## 事象の始まりをどこに置きますか
+
+[**公開映像に区間を記録する ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=windsor)　·　[舗装作業を0.40秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anWorkspace)　·　[結果と非公開映像の確認手順](docs/annotation.ja.md)
+
+画面で確認できる区間を記録してから、計算済みの二つの信号を重ねてみてください。舗装作業の映像でヘルメットの信号が出たのは **40回中8回と0回** でした。拡大画面で17 × 17ピクセルの枠を確かめてください。回数だけではどちらが正しいかは分かりません。現場映像の確認には、予測を伏せて担当者の端末で元映像を照合する別のフォームを使います。
+
+[![駐車場の火災を2.80秒で止めて二つの予測を拡大したChrome画面。Marius Nilsen、CC BY 3.0。](docs/images/annotation/scene.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=windsor&tick=56&reveal=1#anWorkspace)
+
 ## 30秒で判定の違いを確かめる
 
 1. 比較画面で **「検出枠がずれる理由を見る」** を開きます。映像内の凡例を押すと、白い正解枠と各モデルの検出枠を個別に表示できます。
