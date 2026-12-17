@@ -24,6 +24,8 @@ Hold A at 36 s. Switch between **Published formula** and **File start times** to
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · two cropped views with overlays](media/SOURCES.md#offsets-credits) · [Mobile](docs/images/offsets/phone.jpg) · [Distant person study](docs/tiles.md)
 
+**Distant people.** With YOLO26s and up to 12 boxes per frame, SCAHI F2 matched 171 labels NMS missed and missed 141 NMS found. Removing one parking view reversed the net gain. [Three cameras, five ways to select boxes and one-second tracking](docs/tiles.md)
+
 ## Same second, different hard-hat decision?
 
 [**Run the models in your browser**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=local&sample=bridge&at=4&model=ppe) · [Inspect box 1](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=scene&sample=bridge&at=4&slot=1) · [Rotate a simulated scene](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=lab&angle=90&zoom=0) · [Explore the warehouse results](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study)

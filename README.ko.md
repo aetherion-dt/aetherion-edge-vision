@@ -24,6 +24,8 @@ A를 36초에 두고 **문서 보정식**과 **파일명 시각**을 번갈아 �
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 원본에서 잘라낸 두 장면과 검출 표시](media/SOURCES.ko.md#offsets-credits) · [모바일 화면](docs/images/offsets/phone.ko.jpg) · [원거리 사람 검출 실험](docs/tiles.ko.md)
 
+**멀리 있는 사람 찾기**　YOLO26s에서 한 화면에 최대 12개를 남기면 SCAHI F2가 NMS보다 171개를 새로 찾고 141개를 놓쳤습니다. 주차장 한 방향을 빼면 차이가 뒤집힙니다. [세 카메라에서 상자를 고르는 다섯 방법과 1초 추적](docs/tiles.ko.md)
+
 ## 같은 영상의 4초인데 왜 판정이 바뀔까요?
 
 [**내 브라우저에서 모델 실행**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=local&sample=bridge&at=4&model=ppe) · [첫 장면과 근거](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=scene&sample=bridge&at=4&slot=1) · [그림으로 각도 실험](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=lab&angle=90&zoom=0) · [창고 평가](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study)

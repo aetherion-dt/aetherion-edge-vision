@@ -6,7 +6,66 @@
 
 A person at a tile boundary may appear in several boxes. Greedy non-maximum suppression (NMS) keeps a high-scoring box and removes close overlaps. SCAHI combines evidence across views of the same frame. **Both get the same input boxes and can return at most 12 per frame.** We count newly matched and lost references separately.
 
-## What we will measure
+## What changed at the same output limit?
+
+On YOLO26s, SCAHI F2 matched **171 additional rectangles but lost 141**, a net gain of 30 over NMS. One parking view accounts for the gain. Leave out G424 and the difference falls to −31. Across the three leave-one-camera checks it ranges from −31 to +47. We are keeping the current defaults. This is an exploratory comparison at one site.
+
+| View | Labels | Whole | 4 tiles | NMS | F2 | F3 | F2 only¹ | NMS only¹ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| G340 | 879 | 212 | 379 | 389 | 372 | 370 | 23 | 40 |
+| G424 | 2,326 | 969 | 1,247 | 1,192 | 1,253 | 1,236 | 140 | 79 |
+| G423 | 424 | 296 | 333 | 335 | 321 | 321 | 8 | 22 |
+| YOLO26s | 3,629 | 1,477 | 1,959 | 1,916 | 1,946 | 1,927 | 171 | 141 |
+| YOLO11n | 3,629 | 1,068 | 1,598 | 1,572 | 1,580 | 1,550 | 168 | 160 |
+
+¹ Pairwise comparison between F2 and NMS. Each model row pools the three views. At most 12 boxes per frame, IoU ≥ 0.50. Whole, tiles and the three combined methods cost one, four and five calls respectively. On YOLO26s, among the 3,012 labels shorter than 64 pixels, F2 matched 1,566 and NMS matched 1,524. On 357 keyframe labels the counts were 189 and 188.
+
+| Model | Limit | NMS outputs | F2 outputs | NMS matches | F2 matches | Difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| YOLO26s | 4 | 3,279 | 3,217 | 1,241 | 1,316 | +75 |
+| YOLO26s | 12 | 8,534 | 7,696 | 1,916 | 1,946 | +30 |
+| YOLO26s | 24 | 13,229 | 11,682 | 2,100 | 2,056 | −44 |
+| YOLO11n | 4 | 3,416 | 3,334 | 1,019 | 1,071 | +52 |
+| YOLO11n | 12 | 9,465 | 8,783 | 1,572 | 1,580 | +8 |
+| YOLO11n | 24 | 15,624 | 13,798 | 1,816 | 1,748 | −68 |
+
+The limit is a ceiling. Actual counts vary. With a limit of 24, NMS matched more on both detectors. Even at 12, changing the minimum IoU to 0.30 put F2 behind NMS by 24 on YOLO26s. The labels are incomplete, so fewer outputs do not establish a lower false alarm rate.
+
+<details>
+<summary>How much did F2 gain or lose in each 30-second segment?</summary>
+
+| YOLO26s | 0 s | 30 s | 60 s | 90 s | 120 s | 150 s | 180 s | 210 s | 240 s | 270 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| G340 | -1 | 2 | -2 | 0 | 0 | -1 | -2 | -5 | -9 | 1 |
+| G424 | 0 | 12 | 11 | 14 | 8 | 2 | 3 | 4 | 1 | 6 |
+| G423 | 0 | -1 | 0 | -5 | 0 | -8 | 2 | -4 | 1 | 1 |
+
+Column headers are start times. Each cell is F2 minus NMS at 12 boxes and 0.50 IoU. Adjacent segments share subjects.
+
+</details>
+
+## Could the tracker keep the same link for one second?
+
+Each row covers 3,132 pairs across 625 overlapping windows. At 1 Hz the motion-only ARC-SORT variant kept 97 more links than OC-SORT, but links to other labeled destinations rose from 6 to 23. In 2,285 pairs at least one endpoint lacked a qualifying detection. A different annotation can still refer to the same person. Unverified means the linked box was outside the labeled matches.
+
+| Input | Tracker | Same | Unverified | Other label | Lost | Start withheld | Missing endpoint |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 Hz | OC-SORT | 778 | 10 | 5 | 20 | 34 | 2,285 |
+| 3 Hz | ARC-SORT | 809 | 13 | 4 | 21 | 0 | 2,285 |
+| 1 Hz | OC-SORT | 593 | 8 | 6 | 48 | 192 | 2,285 |
+| 1 Hz | ARC-SORT | 690 | 27 | 23 | 107 | 0 | 2,285 |
+| 1 Hz + empty updates | OC-SORT | 596 | 6 | 7 | 46 | 192 | 2,285 |
+| 1 Hz + empty updates | ARC-SORT | 702 | 26 | 26 | 93 | 0 | 2,285 |
+| 3 Hz with a gap | OC-SORT | 764 | 7 | 8 | 34 | 34 | 2,285 |
+| 3 Hz with a gap | ARC-SORT | 778 | 13 | 8 | 48 | 0 | 2,285 |
+
+Both trackers received the same YOLO26s NMS boxes from all five views, up to 24 with score ≥ 0.15. Endpoints required a score ≥ 0.35 and IoU ≥ 0.50. We reset state for every window and allowed one second of history. Empty updates keep the clock at 3 Hz. The gap removes two inputs between endpoints after a full history. These are simulated interruptions. A box touching another box does not prove occlusion.
+
+Two passes through the recordings produced identical hashes for the inputs, proposals, rankings and counts. Across **54,000 forward calls** on one Apple M4 Pro, the YOLO26s full-frame path averaged 34.1 and 34.7 ms per call, plus 33.6 and 34.4 ms per tile. NMS on all five views took 0.20 and 0.21 ms per frame on average. F2 took 3.10 and 3.23 ms after assembling its inputs. NMS timing covers 3 Hz and F2 timing 1 Hz. These CPU timings include processing specific to the experiment and do not estimate live browser latency.
+
+[Counts for every setting](../outputs/tiles.json) · [Verification code](../research/tiles_report.py) · [Frozen plan in Git](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f8de7310b9fb7ddc35ed4b45481ab84ef108f9a1/research/tiles-plan.json)
+
+## How we measured it
 
 1. Use five minutes each from two parking cameras and one passage camera. Each second, process the whole frame once and four overlapping corner crops with about 20% overlap. Each forward pass uses 640 × 640 pixels.
 2. Read YOLO26s scores in memory before the limit on the number of outputs. On the same combined pool of person candidates, compare greedy NMS with SCAHI F2, which gives less weight to evidence near internal tile edges. Count one-to-one matches with an intersection over union (IoU) of at least 0.50.
@@ -52,6 +111,9 @@ for pass in first second; do
     done
   done
 done
+python research/tiles_report.py --compare
 ```
 
 `scale` means YOLO26s and `vehicle` means YOLO11n. The second run checks the pixel, proposal and ranked-list digests and the full counts for each camera. Timings are recorded separately. After diagnosing a failure, rerun just the missing invocation. Keep originals private. The trial does not export individual tracks.
+
+To verify the published counts without any downloads, run `python -S research/tiles_report.py` and `python -S -m unittest test_tiles_report`. The full comparison checks the two local reruns against the release, excluding times.

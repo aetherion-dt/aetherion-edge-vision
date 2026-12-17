@@ -848,6 +848,7 @@ research/tiles-macos-arm64.txt
 research/tiles-plan.json
 research/tiles_detector.py
 research/tiles_inputs.py
+research/tiles_report.py
 research/tiles_score.py
 research/tiles_trial.py
 research/tracker-native.cjs
@@ -956,6 +957,7 @@ test_slots.py
 test_source_clock.py
 test_stream_report.py
 test_tiles.py
+test_tiles_report.py
 test_trials.py
 test_video_input_report.py
 test_viewport.py

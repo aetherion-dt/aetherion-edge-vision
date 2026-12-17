@@ -24,6 +24,8 @@ Aを36秒で止め、**資料の補正式** と **ファイル名の時刻** を
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 元映像の一部を切り出し、検出枠を追加](media/SOURCES.ja.md#offsets-credits) · [スマートフォン表示](docs/images/offsets/phone.ja.jpg) · [遠くの人物を検出する実験](docs/tiles.ja.md)
 
+**遠くの人を捉える**　YOLO26s で1画面あたり最大12枠を残すと、SCAHI F2 は NMS の取りこぼしを171件拾い、NMS が拾えた141件を逃しました。駐車場の映像を1台分外すと差が逆転します。[カメラ3台で比較した5通りの枠の選び方と1秒間の追跡](docs/tiles.ja.md)
+
 ## 同じ動画の4秒地点で、なぜ判定が変わるのでしょうか
 
 [**ブラウザーでモデルを実行**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=local&sample=bridge&at=4&model=ppe) · [1番の枠を確認](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=scene&sample=bridge&at=4&slot=1) · [イラストで角度を変える](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=lab&angle=90&zoom=0) · [倉庫での評価](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study)

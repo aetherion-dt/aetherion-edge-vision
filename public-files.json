@@ -337,6 +337,7 @@
   "outputs/slot-study.json",
   "outputs/source-clock.json",
   "outputs/temporal-trial.json",
+  "outputs/tiles.json",
   "outputs/tracker-comparison.json",
   "outputs/truck-reference.json",
   "outputs/two-view-study.json",

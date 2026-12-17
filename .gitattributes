@@ -418,3 +418,6 @@ offsets-worker.js text eol=lf
 offsets-infer.js text eol=lf
 offsets.js text eol=lf
 research/tiles_*.py text eol=lf
+outputs/tiles.json text eol=lf
+research/tiles_report.py text eol=lf
+test_tiles_report.py text eol=lf
