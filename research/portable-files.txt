@@ -217,6 +217,9 @@ docs/images/focus/live.ko.jpg
 docs/images/focus/phone.ja.jpg
 docs/images/focus/phone.jpg
 docs/images/focus/phone.ko.jpg
+docs/images/focus/recovery.ja.svg
+docs/images/focus/recovery.ko.svg
+docs/images/focus/recovery.svg
 docs/images/focus/study.ja.jpg
 docs/images/focus/study.jpg
 docs/images/focus/study.ko.jpg
@@ -386,6 +389,7 @@ outputs/GMDCSA24-PILOT.ja.md
 outputs/GMDCSA24-PILOT.ko.md
 outputs/GMDCSA24-PILOT.md
 outputs/browser-endurance.json
+outputs/focus-camera.json
 outputs/four-streams.json
 outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
@@ -542,8 +546,10 @@ research/field_candidates.py
 research/field_intake.py
 research/fire_distance.py
 research/focus-camera-plan.json
+research/focus-camera-runs.json
 research/focus-plan.json
 research/focus_browser.cjs
+research/focus_camera_chart.py
 research/focus_core.py
 research/focus_examples.py
 research/focus_media.py
@@ -684,6 +690,7 @@ research/verify_association.py
 research/verify_browser_timing.py
 research/verify_campus.py
 research/verify_endurance.py
+research/verify_focus_camera.py
 research/verify_frame_clock.py
 research/verify_prefix.py
 research/verify_seconds.py
@@ -729,6 +736,7 @@ test_experiments.py
 test_field_candidates.py
 test_field_intake.py
 test_focus.py
+test_focus_camera.py
 test_frame_clock.py
 test_home.py
 test_industrial.py

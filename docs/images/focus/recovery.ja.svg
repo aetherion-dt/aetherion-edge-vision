@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tt dd" width="1056" height="568" viewBox="0 0 1056 568">
+<title id="tt">映像と判定が消えるまでの時間</title>
+<desc id="dd">模擬カメラ   /   パソコン1台   /   各30分を6回. 映像トラック停止 21 - 23 ms. タブ非表示イベント 1 - 2 ms. トラック無効化 21 - 65 ms. ページ凍結イベント 1 - 1 ms. フレームの途絶 3447 - 3593 ms</desc>
+<rect width="1056" height="568" fill="#eef5fc" rx="18"/>
+<g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+<text x="37" y="44" font-size="19" font-weight="600" fill="#276253" text-anchor="start">模擬カメラ   /   パソコン1台   /   各30分を6回</text>
+<text x="36" y="94" font-size="34" font-weight="720" fill="#17334a" text-anchor="start">映像と判定が消えるまでの時間</text>
+<line x1="653" y1="133" x2="676" y2="133" stroke="#147a6a" stroke-width="8" stroke-linecap="round"/>
+<text x="690" y="139" font-size="17" font-weight="500" fill="#17334a" text-anchor="start">所要時間の範囲（ms）</text>
+<line x1="873" y1="124" x2="873" y2="142" stroke="#ae4f07" stroke-width="4" stroke-linecap="round"/>
+<text x="888" y="139" font-size="17" font-weight="500" fill="#17334a" text-anchor="start">試験の上限</text>
+<text x="283.0" y="184" font-size="16" font-weight="500" fill="#476075" text-anchor="middle">0</text>
+<line x1="283.0" y1="198" x2="283.0" y2="463" stroke="#ccdbe9" stroke-width="1" stroke-linecap="round"/>
+<text x="399.89" y="184" font-size="16" font-weight="500" fill="#476075" text-anchor="middle">1000</text>
+<line x1="399.89" y1="198" x2="399.89" y2="463" stroke="#ccdbe9" stroke-width="1" stroke-linecap="round"/>
+<text x="516.78" y="184" font-size="16" font-weight="500" fill="#476075" text-anchor="middle">2000</text>
+<line x1="516.78" y1="198" x2="516.78" y2="463" stroke="#ccdbe9" stroke-width="1" stroke-linecap="round"/>
+<text x="633.67" y="184" font-size="16" font-weight="500" fill="#476075" text-anchor="middle">3000</text>
+<line x1="633.67" y1="198" x2="633.67" y2="463" stroke="#ccdbe9" stroke-width="1" stroke-linecap="round"/>
+<text x="750.56" y="184" font-size="16" font-weight="500" fill="#476075" text-anchor="middle">4000</text>
+<line x1="750.56" y1="198" x2="750.56" y2="463" stroke="#ccdbe9" stroke-width="1" stroke-linecap="round"/>
+<text x="809.0" y="184" font-size="16" font-weight="500" fill="#476075" text-anchor="middle">4500</text>
+<line x1="809.0" y1="198" x2="809.0" y2="463" stroke="#ccdbe9" stroke-width="1" stroke-linecap="round"/>
+<text x="37" y="184" font-size="17" font-weight="600" fill="#476075" text-anchor="start">中断条件</text>
+<text x="237" y="184" font-size="17" font-weight="600" fill="#476075" text-anchor="middle">n</text>
+<text x="1015" y="184" font-size="17" font-weight="600" fill="#476075" text-anchor="end">ms</text>
+<text x="37" y="224" font-size="18" font-weight="640" fill="#17334a" text-anchor="start">映像トラック停止</text>
+<text x="237" y="224" font-size="19" font-weight="500" fill="#476075" text-anchor="middle">12</text>
+<line x1="283" y1="217" x2="809.0" y2="217" stroke="#c5d6e7" stroke-width="4" stroke-linecap="round"/>
+<line x1="399.89" y1="206" x2="399.89" y2="228" stroke="#ae4f07" stroke-width="4" stroke-linecap="round"/>
+<line x1="285.45" y1="217" x2="285.69" y2="217" stroke="#147a6a" stroke-width="11" stroke-linecap="round"/>
+<text x="1015" y="224" font-size="21" font-weight="700" fill="#075a51" text-anchor="end">21 - 23</text>
+<text x="37" y="281" font-size="18" font-weight="640" fill="#17334a" text-anchor="start">タブ非表示イベント</text>
+<text x="237" y="281" font-size="19" font-weight="500" fill="#476075" text-anchor="middle">6</text>
+<line x1="283" y1="274" x2="809.0" y2="274" stroke="#c5d6e7" stroke-width="4" stroke-linecap="round"/>
+<line x1="399.89" y1="263" x2="399.89" y2="285" stroke="#ae4f07" stroke-width="4" stroke-linecap="round"/>
+<line x1="283.12" y1="274" x2="283.23" y2="274" stroke="#147a6a" stroke-width="11" stroke-linecap="round"/>
+<text x="1015" y="281" font-size="21" font-weight="700" fill="#075a51" text-anchor="end">1 - 2</text>
+<text x="37" y="338" font-size="18" font-weight="640" fill="#17334a" text-anchor="start">トラック無効化</text>
+<text x="237" y="338" font-size="19" font-weight="500" fill="#476075" text-anchor="middle">6</text>
+<line x1="283" y1="331" x2="809.0" y2="331" stroke="#c5d6e7" stroke-width="4" stroke-linecap="round"/>
+<line x1="399.89" y1="320" x2="399.89" y2="342" stroke="#ae4f07" stroke-width="4" stroke-linecap="round"/>
+<line x1="285.45" y1="331" x2="290.6" y2="331" stroke="#147a6a" stroke-width="11" stroke-linecap="round"/>
+<text x="1015" y="338" font-size="21" font-weight="700" fill="#075a51" text-anchor="end">21 - 65</text>
+<text x="37" y="395" font-size="18" font-weight="640" fill="#17334a" text-anchor="start">ページ凍結イベント</text>
+<text x="237" y="395" font-size="19" font-weight="500" fill="#476075" text-anchor="middle">6</text>
+<line x1="283" y1="388" x2="809.0" y2="388" stroke="#c5d6e7" stroke-width="4" stroke-linecap="round"/>
+<line x1="399.89" y1="377" x2="399.89" y2="399" stroke="#ae4f07" stroke-width="4" stroke-linecap="round"/>
+<line x1="283.12" y1="388" x2="283.12" y2="388" stroke="#147a6a" stroke-width="11" stroke-linecap="round"/>
+<text x="1015" y="395" font-size="21" font-weight="700" fill="#075a51" text-anchor="end">1</text>
+<text x="37" y="452" font-size="18" font-weight="640" fill="#17334a" text-anchor="start">フレームの途絶</text>
+<text x="237" y="452" font-size="19" font-weight="500" fill="#476075" text-anchor="middle">6</text>
+<line x1="283" y1="445" x2="809.0" y2="445" stroke="#c5d6e7" stroke-width="4" stroke-linecap="round"/>
+<line x1="809.0" y1="434" x2="809.0" y2="456" stroke="#ae4f07" stroke-width="4" stroke-linecap="round"/>
+<line x1="685.92" y1="445" x2="702.98" y2="445" stroke="#147a6a" stroke-width="11" stroke-linecap="round"/>
+<text x="1015" y="452" font-size="21" font-weight="700" fill="#075a51" text-anchor="end">3447 - 3593</text>
+<line x1="36" y1="490" x2="1019" y2="490" stroke="#b7cadc" stroke-width="1" stroke-linecap="round"/>
+<text x="37" y="535" font-size="18" font-weight="500" fill="#344f67" text-anchor="start">中断した時点からの経過時間です。コマが届かなくなっても、表示はすぐには消えません。</text>
+</g>
+</svg>

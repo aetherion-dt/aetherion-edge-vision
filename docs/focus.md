@@ -81,6 +81,30 @@ The six previously selected frames contain 15 small people. One AI-assisted visu
 
 A separate scale test shrank the same 200 images to a 480 px long edge on a flat gray 1920 × 1080 canvas. Visible no-helmet matches moved from 11 to 47 and unmatched detections from 3 to 13. This synthetic condition isolates scale. It cannot represent distance, lens blur, motion or occlusion at a new site.
 
+<a id="camera-recovery"></a>
+
+## If the image stops, does the last decision stay on screen?
+
+On one Mac, the simulated camera recovered **36 times in 36 attempts**. We saw **no old result reappear after clearing**. When only the picture stalled, clearing still took **3,447–3,593 ms**. This does not test a physical unplug or operating-system sleep.
+
+![Camera recovery check](images/focus/recovery.svg)
+
+| Interruption | Attempts | Clear time (ms) | Test limit (ms) |
+| --- | ---: | ---: | ---: |
+| Stop | 12 | 21–23 | 1000 |
+| Visibility event | 6 | 1–2 | 1000 |
+| Disable track | 6 | 21–65 | 1000 |
+| Page freeze event | 6 | 1 | 1000 |
+| Frames stalled | 6 | 3447–3593 | 4500 |
+
+Explicit stop, track disable, a hidden-tab event and a page-freeze event cleared within 65 ms here. If the track stayed active and the source stopped drawing, the playhead could keep advancing. The viewer watches for fresh frames, allowing a gap of about 3.5 s. **A previous decision can therefore remain visible before clearing.** The display is unsafe as an alarm.
+
+A repeating road image fed a simulated 900 × 540 video track at a requested 10 FPS. YOLO26s person and PPE inference ran in the browser. We ran Chrome 159.0.8154.60 (WebGPU and WASM) and Playwright WebKit 26.4 (WASM) side by side on the same Apple M4 Pro, macOS 27.2.1. Each mode ran for 30 minutes twice, timed from the first result. These overlapping runs cannot establish relative speed, continuous field uptime or behavior on other hardware.
+
+We waited 1.7 s after clearing, then requested a new stream and started inference again. It took 887–4,783 ms from requesting the stream to the first new result. The wait and the time to clear are excluded. The browser never resumed capture on its own. The checks cover the visible state, model timing and track lifecycle. They cannot prove secure erasure from system memory.
+
+[Plan](../research/focus-camera-plan.json) · [Run logs](../research/focus-camera-runs.json) · [Report](../outputs/focus-camera.json) · [Verification](../research/verify_focus_camera.py)
+
 ## Reproduce the comparison
 
 Open the demo without installing anything. For a repeatable **local** run, start in the repository root. Check the model and media licenses below before downloading. These examples use a POSIX shell. The local server binds to loopback only.
@@ -103,6 +127,16 @@ NODE_PATH="$PWD/work/focus-tests/node_modules" node research/focus_browser.cjs
 ```
 
 The [camera test plan](../research/focus-camera-plan.json) defines six interruptions in 30 minutes and two trials per browser and execution mode. The [runner](../research/measure-focus-camera.cjs) sends the credited road image through a simulated video track. With the server above running, try `NODE_PATH="$PWD/work/focus-tests/node_modules" node research/measure-focus-camera.cjs chrome-gpu pulse-check --short`. Omit `--short` and choose a new folder name for a full run. Other modes are `chrome-cpu` and `webkit-cpu`. WebKit needs the browser build for the matching Playwright version. These tests target stale displays and recovery only.
+
+Rebuild the published summary without a camera or network connection. The three commands below need only Python 3.10 or later. For an optional Git check, add `--git` to the first command with the full history available.
+
+```sh
+python3 research/verify_focus_camera.py
+python3 research/focus_camera_chart.py
+python3 -m unittest test_focus_camera
+```
+
+For a new run use a separate checkout of [the measured revision](https://github.com/aetherion-dt/aetherion-edge-vision/tree/70db019d7c5cb07c6c2ebe4aca862307670a2cd9). Use Playwright Core 1.66.0 for Chrome and 1.59.1 for its matching WebKit build. Start the three modes together, wait until all three finish, then repeat. Name the six folders `repeat-<mode>-1` and `repeat-<mode>-2`. The current verifier can collect these files under `work/` with `python3 research/verify_focus_camera.py --collect repeat`. A short run, a fallback to a different backend or an interrupted test cannot be mixed into this six-run summary. Preserve failed traces separately.
 
 To reproduce the **CPU study**, keep the model cache prepared above. Save the exact archive linked below as `work/v1/ppe.zip`. A new archive at the same address is a different input. The runner rejects any other digest. The site preparation command retrieves the nine selected stills and required annotations. Use new, empty study names. Keep private traces, review sheets, images and scores out of Git.
 

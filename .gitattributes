@@ -280,3 +280,7 @@ research/review_moments.py text eol=lf
 test_review_moments.py text eol=lf
 research/check-incident.cjs text eol=lf
 research/capture-incident.cjs text eol=lf
+research/focus-camera-runs.json text eol=lf
+research/verify_focus_camera.py text eol=lf
+test_focus_camera.py text eol=lf
+docs/images/focus/*.svg text eol=lf

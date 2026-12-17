@@ -1,0 +1,512 @@
+[
+  {
+    "schema": 1,
+    "short": false,
+    "plan": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+    "runner": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+    "inputs": {
+      "focus.html": "1e36146c9ca3d619973fbe78a14b2452fd3a0bc4e7ae88afbaccb4b400776456",
+      "focus.js": "541e395499c3677e9e180bc2f7396039a9d307a901370d74e4cf56a121a69d3f",
+      "focus-ui.js": "11eee3ebb3990e080556bb4b5898c4e149544832c80d0dbd9fa61812dc80ef9a",
+      "focus-runner.js": "1e549f263bc32a0f819326b37cf962541103cbeb8c8c8be13c69ecb51611a982",
+      "focus-worker.js": "512edc7b52bd2c40de0ba655d0289563595e1af53ca988c89869587c59423e11",
+      "focus-core.js": "5ee3491ee49c306ec3709407bd7b420a2073d89a07dd023f3a9dca4252817e27",
+      "focus-draw.js": "6aa5b7d1dd148b59c8b38ebdfe70651b7194e36230e20c149266a5c2cd37e730",
+      "focus-pixels.js": "a89c3db6ccb289a80e2ea5dee88d400ae502de586baaf017dc38e6bc74bad725",
+      "focus-copy.js": "f2586d7f149457397130e9554871f8454967bb75b5e9aa38d088bd33a5ec660a",
+      "focus.css": "e37c9e0ed6681b0954bc6a687117a28fc39470a8fc1c9fb4990d3a526773632e",
+      "outputs/focus-assets.json": "75424e7460a6169eeec1de246ef9f497ff9dad40911264fb5ee4e5471ef99616",
+      "media/focus/road.jpg": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79"
+    },
+    "mode": "chrome-gpu",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "159.0.8154.60",
+    "requests": 85,
+    "blocked": 0,
+    "errors": 0,
+    "trials": [
+      {
+        "kind": "stop",
+        "atMS": 270005,
+        "priorUpdates": 1228,
+        "clearMS": 22,
+        "recoverMS": 936
+      },
+      {
+        "kind": "hidden",
+        "atMS": 570004,
+        "priorUpdates": 2589,
+        "clearMS": 1,
+        "recoverMS": 930
+      },
+      {
+        "kind": "stalled",
+        "atMS": 870005,
+        "priorUpdates": 3957,
+        "clearMS": 3456,
+        "recoverMS": 887
+      },
+      {
+        "kind": "disabled",
+        "atMS": 1170004,
+        "priorUpdates": 5315,
+        "clearMS": 22,
+        "recoverMS": 888
+      },
+      {
+        "kind": "freeze",
+        "atMS": 1470005,
+        "priorUpdates": 6691,
+        "clearMS": 1,
+        "recoverMS": 894
+      },
+      {
+        "kind": "stop",
+        "atMS": 1770006,
+        "priorUpdates": 8060,
+        "clearMS": 22,
+        "recoverMS": 895
+      }
+    ],
+    "pass": true,
+    "startMS": 1389,
+    "summary": {
+      "elapsedMS": 1800004,
+      "updates": 8187,
+      "maxGapMS": 270,
+      "stale": 0,
+      "unexpected": 0,
+      "wrongSource": 0,
+      "engine": {
+        "gpu": 8187,
+        "cpu": 0
+      }
+    }
+  },
+  {
+    "schema": 1,
+    "short": false,
+    "plan": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+    "runner": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+    "inputs": {
+      "focus.html": "1e36146c9ca3d619973fbe78a14b2452fd3a0bc4e7ae88afbaccb4b400776456",
+      "focus.js": "541e395499c3677e9e180bc2f7396039a9d307a901370d74e4cf56a121a69d3f",
+      "focus-ui.js": "11eee3ebb3990e080556bb4b5898c4e149544832c80d0dbd9fa61812dc80ef9a",
+      "focus-runner.js": "1e549f263bc32a0f819326b37cf962541103cbeb8c8c8be13c69ecb51611a982",
+      "focus-worker.js": "512edc7b52bd2c40de0ba655d0289563595e1af53ca988c89869587c59423e11",
+      "focus-core.js": "5ee3491ee49c306ec3709407bd7b420a2073d89a07dd023f3a9dca4252817e27",
+      "focus-draw.js": "6aa5b7d1dd148b59c8b38ebdfe70651b7194e36230e20c149266a5c2cd37e730",
+      "focus-pixels.js": "a89c3db6ccb289a80e2ea5dee88d400ae502de586baaf017dc38e6bc74bad725",
+      "focus-copy.js": "f2586d7f149457397130e9554871f8454967bb75b5e9aa38d088bd33a5ec660a",
+      "focus.css": "e37c9e0ed6681b0954bc6a687117a28fc39470a8fc1c9fb4990d3a526773632e",
+      "outputs/focus-assets.json": "75424e7460a6169eeec1de246ef9f497ff9dad40911264fb5ee4e5471ef99616",
+      "media/focus/road.jpg": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79"
+    },
+    "mode": "chrome-cpu",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "159.0.8154.60",
+    "requests": 85,
+    "blocked": 0,
+    "errors": 0,
+    "trials": [
+      {
+        "kind": "stop",
+        "atMS": 270005,
+        "priorUpdates": 74,
+        "clearMS": 23,
+        "recoverMS": 4617
+      },
+      {
+        "kind": "hidden",
+        "atMS": 570005,
+        "priorUpdates": 160,
+        "clearMS": 1,
+        "recoverMS": 4463
+      },
+      {
+        "kind": "stalled",
+        "atMS": 870005,
+        "priorUpdates": 247,
+        "clearMS": 3485,
+        "recoverMS": 4448
+      },
+      {
+        "kind": "disabled",
+        "atMS": 1170006,
+        "priorUpdates": 334,
+        "clearMS": 21,
+        "recoverMS": 4257
+      },
+      {
+        "kind": "freeze",
+        "atMS": 1470006,
+        "priorUpdates": 421,
+        "clearMS": 1,
+        "recoverMS": 4298
+      },
+      {
+        "kind": "stop",
+        "atMS": 1770004,
+        "priorUpdates": 507,
+        "clearMS": 22,
+        "recoverMS": 4324
+      }
+    ],
+    "pass": true,
+    "startMS": 4486,
+    "summary": {
+      "elapsedMS": 1800005,
+      "updates": 515,
+      "maxGapMS": 4439,
+      "stale": 0,
+      "unexpected": 0,
+      "wrongSource": 0,
+      "engine": {
+        "gpu": 0,
+        "cpu": 515
+      }
+    }
+  },
+  {
+    "schema": 1,
+    "short": false,
+    "plan": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+    "runner": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+    "inputs": {
+      "focus.html": "1e36146c9ca3d619973fbe78a14b2452fd3a0bc4e7ae88afbaccb4b400776456",
+      "focus.js": "541e395499c3677e9e180bc2f7396039a9d307a901370d74e4cf56a121a69d3f",
+      "focus-ui.js": "11eee3ebb3990e080556bb4b5898c4e149544832c80d0dbd9fa61812dc80ef9a",
+      "focus-runner.js": "1e549f263bc32a0f819326b37cf962541103cbeb8c8c8be13c69ecb51611a982",
+      "focus-worker.js": "512edc7b52bd2c40de0ba655d0289563595e1af53ca988c89869587c59423e11",
+      "focus-core.js": "5ee3491ee49c306ec3709407bd7b420a2073d89a07dd023f3a9dca4252817e27",
+      "focus-draw.js": "6aa5b7d1dd148b59c8b38ebdfe70651b7194e36230e20c149266a5c2cd37e730",
+      "focus-pixels.js": "a89c3db6ccb289a80e2ea5dee88d400ae502de586baaf017dc38e6bc74bad725",
+      "focus-copy.js": "f2586d7f149457397130e9554871f8454967bb75b5e9aa38d088bd33a5ec660a",
+      "focus.css": "e37c9e0ed6681b0954bc6a687117a28fc39470a8fc1c9fb4990d3a526773632e",
+      "outputs/focus-assets.json": "75424e7460a6169eeec1de246ef9f497ff9dad40911264fb5ee4e5471ef99616",
+      "media/focus/road.jpg": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79"
+    },
+    "mode": "webkit-cpu",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "26.4",
+    "requests": 86,
+    "blocked": 0,
+    "errors": 0,
+    "trials": [
+      {
+        "kind": "stop",
+        "atMS": 270005,
+        "priorUpdates": 75,
+        "clearMS": 21,
+        "recoverMS": 4536
+      },
+      {
+        "kind": "hidden",
+        "atMS": 570005,
+        "priorUpdates": 162,
+        "clearMS": 1,
+        "recoverMS": 4416
+      },
+      {
+        "kind": "stalled",
+        "atMS": 870004,
+        "priorUpdates": 249,
+        "clearMS": 3593,
+        "recoverMS": 4314
+      },
+      {
+        "kind": "disabled",
+        "atMS": 1170005,
+        "priorUpdates": 337,
+        "clearMS": 65,
+        "recoverMS": 4165
+      },
+      {
+        "kind": "freeze",
+        "atMS": 1470004,
+        "priorUpdates": 425,
+        "clearMS": 1,
+        "recoverMS": 4237
+      },
+      {
+        "kind": "stop",
+        "atMS": 1770005,
+        "priorUpdates": 511,
+        "clearMS": 21,
+        "recoverMS": 4136
+      }
+    ],
+    "pass": true,
+    "startMS": 4483,
+    "summary": {
+      "elapsedMS": 1800003,
+      "updates": 519,
+      "maxGapMS": 4470,
+      "stale": 0,
+      "unexpected": 0,
+      "wrongSource": 0,
+      "engine": {
+        "gpu": 0,
+        "cpu": 519
+      }
+    }
+  },
+  {
+    "schema": 1,
+    "short": false,
+    "plan": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+    "runner": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+    "inputs": {
+      "focus.html": "1e36146c9ca3d619973fbe78a14b2452fd3a0bc4e7ae88afbaccb4b400776456",
+      "focus.js": "541e395499c3677e9e180bc2f7396039a9d307a901370d74e4cf56a121a69d3f",
+      "focus-ui.js": "11eee3ebb3990e080556bb4b5898c4e149544832c80d0dbd9fa61812dc80ef9a",
+      "focus-runner.js": "1e549f263bc32a0f819326b37cf962541103cbeb8c8c8be13c69ecb51611a982",
+      "focus-worker.js": "512edc7b52bd2c40de0ba655d0289563595e1af53ca988c89869587c59423e11",
+      "focus-core.js": "5ee3491ee49c306ec3709407bd7b420a2073d89a07dd023f3a9dca4252817e27",
+      "focus-draw.js": "6aa5b7d1dd148b59c8b38ebdfe70651b7194e36230e20c149266a5c2cd37e730",
+      "focus-pixels.js": "a89c3db6ccb289a80e2ea5dee88d400ae502de586baaf017dc38e6bc74bad725",
+      "focus-copy.js": "f2586d7f149457397130e9554871f8454967bb75b5e9aa38d088bd33a5ec660a",
+      "focus.css": "e37c9e0ed6681b0954bc6a687117a28fc39470a8fc1c9fb4990d3a526773632e",
+      "outputs/focus-assets.json": "75424e7460a6169eeec1de246ef9f497ff9dad40911264fb5ee4e5471ef99616",
+      "media/focus/road.jpg": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79"
+    },
+    "mode": "chrome-gpu",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "159.0.8154.60",
+    "requests": 85,
+    "blocked": 0,
+    "errors": 0,
+    "trials": [
+      {
+        "kind": "stop",
+        "atMS": 270004,
+        "priorUpdates": 1246,
+        "clearMS": 21,
+        "recoverMS": 992
+      },
+      {
+        "kind": "hidden",
+        "atMS": 570005,
+        "priorUpdates": 2623,
+        "clearMS": 1,
+        "recoverMS": 903
+      },
+      {
+        "kind": "stalled",
+        "atMS": 870004,
+        "priorUpdates": 3996,
+        "clearMS": 3490,
+        "recoverMS": 1069
+      },
+      {
+        "kind": "disabled",
+        "atMS": 1170003,
+        "priorUpdates": 5355,
+        "clearMS": 45,
+        "recoverMS": 903
+      },
+      {
+        "kind": "freeze",
+        "atMS": 1470003,
+        "priorUpdates": 6734,
+        "clearMS": 1,
+        "recoverMS": 951
+      },
+      {
+        "kind": "stop",
+        "atMS": 1770004,
+        "priorUpdates": 8109,
+        "clearMS": 21,
+        "recoverMS": 912
+      }
+    ],
+    "pass": true,
+    "startMS": 1373,
+    "summary": {
+      "elapsedMS": 1800003,
+      "updates": 8235,
+      "maxGapMS": 279,
+      "stale": 0,
+      "unexpected": 0,
+      "wrongSource": 0,
+      "engine": {
+        "gpu": 8235,
+        "cpu": 0
+      }
+    }
+  },
+  {
+    "schema": 1,
+    "short": false,
+    "plan": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+    "runner": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+    "inputs": {
+      "focus.html": "1e36146c9ca3d619973fbe78a14b2452fd3a0bc4e7ae88afbaccb4b400776456",
+      "focus.js": "541e395499c3677e9e180bc2f7396039a9d307a901370d74e4cf56a121a69d3f",
+      "focus-ui.js": "11eee3ebb3990e080556bb4b5898c4e149544832c80d0dbd9fa61812dc80ef9a",
+      "focus-runner.js": "1e549f263bc32a0f819326b37cf962541103cbeb8c8c8be13c69ecb51611a982",
+      "focus-worker.js": "512edc7b52bd2c40de0ba655d0289563595e1af53ca988c89869587c59423e11",
+      "focus-core.js": "5ee3491ee49c306ec3709407bd7b420a2073d89a07dd023f3a9dca4252817e27",
+      "focus-draw.js": "6aa5b7d1dd148b59c8b38ebdfe70651b7194e36230e20c149266a5c2cd37e730",
+      "focus-pixels.js": "a89c3db6ccb289a80e2ea5dee88d400ae502de586baaf017dc38e6bc74bad725",
+      "focus-copy.js": "f2586d7f149457397130e9554871f8454967bb75b5e9aa38d088bd33a5ec660a",
+      "focus.css": "e37c9e0ed6681b0954bc6a687117a28fc39470a8fc1c9fb4990d3a526773632e",
+      "outputs/focus-assets.json": "75424e7460a6169eeec1de246ef9f497ff9dad40911264fb5ee4e5471ef99616",
+      "media/focus/road.jpg": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79"
+    },
+    "mode": "chrome-cpu",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "159.0.8154.60",
+    "requests": 85,
+    "blocked": 0,
+    "errors": 0,
+    "trials": [
+      {
+        "kind": "stop",
+        "atMS": 270004,
+        "priorUpdates": 79,
+        "clearMS": 21,
+        "recoverMS": 4496
+      },
+      {
+        "kind": "hidden",
+        "atMS": 570003,
+        "priorUpdates": 167,
+        "clearMS": 1,
+        "recoverMS": 4318
+      },
+      {
+        "kind": "stalled",
+        "atMS": 870005,
+        "priorUpdates": 254,
+        "clearMS": 3490,
+        "recoverMS": 4783
+      },
+      {
+        "kind": "disabled",
+        "atMS": 1170006,
+        "priorUpdates": 341,
+        "clearMS": 23,
+        "recoverMS": 4272
+      },
+      {
+        "kind": "freeze",
+        "atMS": 1470004,
+        "priorUpdates": 429,
+        "clearMS": 1,
+        "recoverMS": 4321
+      },
+      {
+        "kind": "stop",
+        "atMS": 1770004,
+        "priorUpdates": 516,
+        "clearMS": 22,
+        "recoverMS": 4380
+      }
+    ],
+    "pass": true,
+    "startMS": 4501,
+    "summary": {
+      "elapsedMS": 1800004,
+      "updates": 523,
+      "maxGapMS": 4151,
+      "stale": 0,
+      "unexpected": 0,
+      "wrongSource": 0,
+      "engine": {
+        "gpu": 0,
+        "cpu": 523
+      }
+    }
+  },
+  {
+    "schema": 1,
+    "short": false,
+    "plan": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+    "runner": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+    "inputs": {
+      "focus.html": "1e36146c9ca3d619973fbe78a14b2452fd3a0bc4e7ae88afbaccb4b400776456",
+      "focus.js": "541e395499c3677e9e180bc2f7396039a9d307a901370d74e4cf56a121a69d3f",
+      "focus-ui.js": "11eee3ebb3990e080556bb4b5898c4e149544832c80d0dbd9fa61812dc80ef9a",
+      "focus-runner.js": "1e549f263bc32a0f819326b37cf962541103cbeb8c8c8be13c69ecb51611a982",
+      "focus-worker.js": "512edc7b52bd2c40de0ba655d0289563595e1af53ca988c89869587c59423e11",
+      "focus-core.js": "5ee3491ee49c306ec3709407bd7b420a2073d89a07dd023f3a9dca4252817e27",
+      "focus-draw.js": "6aa5b7d1dd148b59c8b38ebdfe70651b7194e36230e20c149266a5c2cd37e730",
+      "focus-pixels.js": "a89c3db6ccb289a80e2ea5dee88d400ae502de586baaf017dc38e6bc74bad725",
+      "focus-copy.js": "f2586d7f149457397130e9554871f8454967bb75b5e9aa38d088bd33a5ec660a",
+      "focus.css": "e37c9e0ed6681b0954bc6a687117a28fc39470a8fc1c9fb4990d3a526773632e",
+      "outputs/focus-assets.json": "75424e7460a6169eeec1de246ef9f497ff9dad40911264fb5ee4e5471ef99616",
+      "media/focus/road.jpg": "9193d91ff80ab09577fbdc7d06580e7b44fd7ccf81177f9cc2761d44e946ad79"
+    },
+    "mode": "webkit-cpu",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "26.4",
+    "requests": 86,
+    "blocked": 0,
+    "errors": 0,
+    "trials": [
+      {
+        "kind": "stop",
+        "atMS": 270004,
+        "priorUpdates": 80,
+        "clearMS": 21,
+        "recoverMS": 4349
+      },
+      {
+        "kind": "hidden",
+        "atMS": 570005,
+        "priorUpdates": 168,
+        "clearMS": 2,
+        "recoverMS": 4265
+      },
+      {
+        "kind": "stalled",
+        "atMS": 870004,
+        "priorUpdates": 255,
+        "clearMS": 3447,
+        "recoverMS": 4728
+      },
+      {
+        "kind": "disabled",
+        "atMS": 1170005,
+        "priorUpdates": 343,
+        "clearMS": 62,
+        "recoverMS": 4141
+      },
+      {
+        "kind": "freeze",
+        "atMS": 1470007,
+        "priorUpdates": 431,
+        "clearMS": 1,
+        "recoverMS": 4253
+      },
+      {
+        "kind": "stop",
+        "atMS": 1770006,
+        "priorUpdates": 519,
+        "clearMS": 22,
+        "recoverMS": 4322
+      }
+    ],
+    "pass": true,
+    "startMS": 4488,
+    "summary": {
+      "elapsedMS": 1800005,
+      "updates": 526,
+      "maxGapMS": 4522,
+      "stale": 0,
+      "unexpected": 0,
+      "wrongSource": 0,
+      "engine": {
+        "gpu": 0,
+        "cpu": 526
+      }
+    }
+  }
+]

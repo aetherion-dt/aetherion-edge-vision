@@ -36,6 +36,8 @@ At 9 seconds, the full frame gives no answer for person 01. A crop of the same f
 
 In a separate pilot on 200 images, YOLO26s PPE matched **30 → 56 of 179** visible no-helmet labels. The crop gained 33 matches, lost 7 and still missed 123. On nine worksite images, the same model held its decision on **all 14** small people it located, even with a crop. No individual helmet labels exist there. **For research only. Never use these outputs for safety decisions.**
 
+[**Camera recovery check ↗**](docs/focus.md#camera-recovery)　On one Mac, the simulated camera recovered **36 times in 36 attempts**. We saw **no old result reappear after clearing**. When only the picture stalled, clearing still took **3,447–3,593 ms**. This does not test a physical unplug or operating-system sleep.
+
 ## Two boxes on one truck
 
 <picture>

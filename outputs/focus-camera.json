@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "scope": "simulated video input, real browser inference, one host",
+  "measuredRevision": "70db019d7c5cb07c6c2ebe4aca862307670a2cd9",
+  "planSHA256": "a0f0e47b097581231362407604fe46556fd7a6cb7da88c975c6c1b32c35ebb55",
+  "runnerSHA256": "f523ab1ad65e52a261596803650e0420371e8d2ab4ede608454019a6968b6574",
+  "inputsSHA256": "7c44770ad5dcca12ec85b67c8f180ce2b9886adf820644b1e550658c75c0ef9e",
+  "tracesSHA256": "f75ffdc34e748ea49267d7ad499b88d05b748f726bfccfcfc405b7f1edea6902",
+  "platform": "darwin",
+  "arch": "arm64",
+  "browsers": {
+    "chrome": "159.0.8154.60",
+    "webkit": "26.4"
+  },
+  "modes": [
+    "chrome-gpu",
+    "chrome-cpu",
+    "webkit-cpu"
+  ],
+  "repeats": 2,
+  "runs": 6,
+  "runDurationMS": 1800000,
+  "interrupted": 36,
+  "reconnected": 36,
+  "stale": 0,
+  "unexpected": 0,
+  "wrongSource": 0,
+  "blocked": 0,
+  "errors": 0,
+  "observeAfterMS": 1700,
+  "recoverLimitMS": 25000,
+  "recoverMS": {
+    "min": 887,
+    "median": 4261.0,
+    "max": 4783
+  },
+  "interruptions": [
+    {
+      "kind": "stop",
+      "count": 12,
+      "clearLimitMS": 1000,
+      "clearMS": {
+        "min": 21,
+        "median": 21.5,
+        "max": 23
+      },
+      "recoverMS": {
+        "min": 895,
+        "median": 4323.0,
+        "max": 4617
+      }
+    },
+    {
+      "kind": "hidden",
+      "count": 6,
+      "clearLimitMS": 1000,
+      "clearMS": {
+        "min": 1,
+        "median": 1.0,
+        "max": 2
+      },
+      "recoverMS": {
+        "min": 903,
+        "median": 4291.5,
+        "max": 4463
+      }
+    },
+    {
+      "kind": "stalled",
+      "count": 6,
+      "clearLimitMS": 4500,
+      "clearMS": {
+        "min": 3447,
+        "median": 3487.5,
+        "max": 3593
+      },
+      "recoverMS": {
+        "min": 887,
+        "median": 4381.0,
+        "max": 4783
+      }
+    },
+    {
+      "kind": "disabled",
+      "count": 6,
+      "clearLimitMS": 1000,
+      "clearMS": {
+        "min": 21,
+        "median": 34.0,
+        "max": 65
+      },
+      "recoverMS": {
+        "min": 888,
+        "median": 4153.0,
+        "max": 4272
+      }
+    },
+    {
+      "kind": "freeze",
+      "count": 6,
+      "clearLimitMS": 1000,
+      "clearMS": {
+        "min": 1,
+        "median": 1.0,
+        "max": 1
+      },
+      "recoverMS": {
+        "min": 894,
+        "median": 4245.0,
+        "max": 4321
+      }
+    }
+  ]
+}
