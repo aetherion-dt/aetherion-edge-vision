@@ -14,6 +14,21 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+## 駐車場の 3.00 秒で、片方だけが煙に反応したのはなぜ？
+
+[**同じ画像で比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=scene&clip=windsor&tick=15)　·　[49 件を再集計](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame)　·　[二つのモデルを実行](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=local)　·　[検証方法と結果](docs/plume.ja.md)
+
+同じ時点で、一方のモデルは煙を囲み、もう一方のスコアはしきい値に届きませんでした。枠を消したり、画像を押して拡大したりしてみてください。映像例 8 件のスコアは計算済みです。**ブラウザーで実行** では、実行を選んだときだけモデルを読み込みます。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/plume/phone.ja.jpg">
+  <img src="docs/images/plume/scene.ja.jpg" alt="公開された駐車場映像の 3.00 秒を計算した画面。右側だけに煙の信号が出ています。">
+</picture>
+
+<sub>Chrome で撮影 · 映像の抜粋、サムネイル、枠の追加 · [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm), Huangdan2060, Media News, Local Black Biz, Vandross01 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · LarsMueller, Mostafameraji · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [映像の出典とクレジット](media/SOURCES.ja.md)</sub>
+
+別のデータセット FIRESENSE では、炎のある 11 件に両モデルが反応しました。炎のない 16 件では従来の 640 ピクセルのモデルが 15 件、YOLO26s 928 が 2 件に反応しました。煙のない 9 件では従来の 320 ピクセルのモデルが 3 件、YOLO26s 928 が 0 件でした。毎秒 5 回の観測で 2 回の反応を条件に、映像単位で集計しました。この正解ラベルから時刻や枠の精度は判断できません。研究用です。安全の判断には使わないでください。
+
 ## 途中で映像の一部が隠れても、1秒後に同じ人を追えますか？
 
 [**境界線を動かして比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1)　·　[両方が追跡を始めた場合](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1#paired)　·　[実験方法とデータ](docs/bands.ja.md)

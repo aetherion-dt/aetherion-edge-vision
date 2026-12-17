@@ -14,16 +14,35 @@ from quickstart import Handler, ROOT, ThreadingHTTPServer, public_path
 CACHE = ROOT / 'work' / 'offline'
 CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/'
 HF = 'https://huggingface.co/'
+PLUME_CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'
+PLUME_PIN = '3c5873eceac0e3b453f0079119f0a2abcf476df9724d404a44dbeeb80330af24'
 MODELS = json.loads((ROOT/'browser-models.json').read_bytes())
 RUNTIME = json.loads((ROOT/'research/ort-web.json').read_bytes())
 PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS), 'study': tuple(MODELS),
-            'focus': ('scale','ppe','newppe')}
+            'focus': ('scale','ppe','newppe'), 'plume': ()}
 # The experimental graph is generated locally. It is never fetched by this server.
 STUDY_ROUTE = '/weights/rtv4-s.onnx'
 STUDY_FILE = ROOT / 'work' / 'evidence' / 'rtv4' / 'rtv4-s.onnx'
 
 
+def plume_assets():
+    """Keep the newer runtime in separate files. Only pinned public ONNX files are fetched."""
+    raw = (ROOT/'outputs/plume-assets.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PLUME_PIN:
+        raise ValueError("Check the fire and smoke model manifest")
+    config = json.loads(raw)
+    paths = {'/plume-runtime/'+name: ('plume-'+name, PLUME_CDN+name, digest)
+             for name, (_, digest) in config['runtime'].items()}
+    for key, model in config['models'].items():
+        path = model['path']
+        if path:
+            paths['/plume-weights/'+path] = ('plume-'+key+'.onnx', HF+path, model['graphSHA256'])
+    return paths
+
+
 def assets(profile):
+    if profile == 'plume':
+        return plume_assets()
     paths = {'/runtime/'+name:(name,CDN+name,digest) for name,digest in RUNTIME.items()}
     for key in PROFILES[profile]:
         path,digest=MODELS[key]
@@ -99,10 +118,14 @@ class Offline(Handler):
         elif file and file.suffix in ('.html','.js'):
             base=f'http://127.0.0.1:{self.server.server_port}'
             content=file.read_text(encoding='utf-8').replace(CDN,base+'/runtime/')
+            if file.name == 'plume-worker.js':
+                content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/plume-weights/')
             if file.name in ('onnx-common.js','focus-worker.js'):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')
+                if file.name == 'plume.html':
+                    content=content.replace('<head>', '<head><meta name="edge-local" content="on">', 1)
                 if STUDY_ROUTE in self.server.assets:
                     content=content.replace('<head>', '<head><meta name="edge-study" content="rtv4">', 1)
             body=content.encode('utf-8')

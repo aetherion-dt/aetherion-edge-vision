@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "plan": "e4522a17c78b5d607be3bafb98abf69a81a6b4428ba096cbfef5a6665690c730",
+  "version": "1.31.1",
+  "npm": {
+    "url": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+    "license": "MIT",
+    "integrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw=="
+  },
+  "runtime": {
+    "ort.webgpu.min.js": [
+      70811,
+      "03f4423bd12fdbf5eb4ffcf6c1a3c471c760e10c2a1533f1ca64f5a7619c7731"
+    ],
+    "ort.wasm.min.js": [
+      53796,
+      "b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443"
+    ],
+    "ort-wasm-simd-threaded.mjs": [
+      24738,
+      "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+    ],
+    "ort-wasm-simd-threaded.wasm": [
+      14848852,
+      "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    ],
+    "ort-wasm-simd-threaded.asyncify.mjs": [
+      53457,
+      "59cf781530e1a16df2a291d78798e3ec1152467edaec402d6f9599d85047c302"
+    ],
+    "ort-wasm-simd-threaded.asyncify.wasm": [
+      28747738,
+      "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec"
+    ]
+  },
+  "models": {
+    "fire": {
+      "name": "Flame 640",
+      "license": "MIT on Hub card",
+      "size": 640,
+      "outputs": [
+        "flame"
+      ],
+      "anchors": 8400,
+      "sourceSHA256": "ffd84518c8942daa0c2a1efee6947150d26d32fa3606170debbb51598637429e",
+      "graphSHA256": "ffd84518c8942daa0c2a1efee6947150d26d32fa3606170debbb51598637429e",
+      "path": "sumit96verma/fire_detection/resolve/dcbb35294c4357cba4b30e85a8ae46b0b5513054/models/fire_detection.onnx",
+      "bytes": 12265181,
+      "card": "https://huggingface.co/sumit96verma/fire_detection/tree/dcbb35294c4357cba4b30e85a8ae46b0b5513054"
+    },
+    "smoke": {
+      "name": "Fire + smoke 320",
+      "license": "MIT on Hub card",
+      "size": 320,
+      "outputs": [
+        "flame",
+        "smoke"
+      ],
+      "anchors": 2100,
+      "sourceSHA256": "f2699b753e78be8d392bfa63e64bf102ea3ceb8b6086a59dfd8192b61a0c6fad",
+      "graphSHA256": "f2699b753e78be8d392bfa63e64bf102ea3ceb8b6086a59dfd8192b61a0c6fad",
+      "path": "fiacecson20/cctv-ai-fire-smoke/resolve/343990e42d99a5d27e9f35fc7c80880dc5f43f45/best.onnx",
+      "bytes": 12139911,
+      "card": "https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/tree/343990e42d99a5d27e9f35fc7c80880dc5f43f45"
+    },
+    "dual": {
+      "name": "D-Fire YOLOv8n",
+      "license": "AGPL-3.0 on Hub card",
+      "size": 640,
+      "outputs": [
+        "smoke",
+        "flame"
+      ],
+      "anchors": 8400,
+      "sourceSHA256": "e0f424ebecedd80ba9be95e06d22a68015098762ceecade0eebfd3029a35f48c",
+      "graphSHA256": "e0f424ebecedd80ba9be95e06d22a68015098762ceecade0eebfd3029a35f48c",
+      "path": "tanzfisch/fire-smoke-yolov8n-onnx/resolve/209a8de93ad707768a2ed86a90fe99593b562ab5/fire-smoke-yolov8n.onnx",
+      "bytes": 12239248,
+      "card": "https://huggingface.co/tanzfisch/fire-smoke-yolov8n-onnx/tree/209a8de93ad707768a2ed86a90fe99593b562ab5"
+    },
+    "lookout": {
+      "name": "Lookout YOLO11n",
+      "license": "AGPL-3.0 on Hub card",
+      "size": 1280,
+      "outputs": [
+        "smoke"
+      ],
+      "anchors": 33600,
+      "sourceSHA256": "a57792ebf357366d93c1ab01f9e9054c306ed2fad6cddf8df5fc2bd2df9005bf",
+      "graphSHA256": "a57792ebf357366d93c1ab01f9e9054c306ed2fad6cddf8df5fc2bd2df9005bf",
+      "path": "TianchenGuan/FireSmockDetect-models/resolve/72fa71650cdaced5b9fd712e7df8a0ff4dc846ec/v6A_y11n/v6A_y11n.onnx",
+      "bytes": 11108812,
+      "card": "https://huggingface.co/TianchenGuan/FireSmockDetect-models/tree/72fa71650cdaced5b9fd712e7df8a0ff4dc846ec"
+    },
+    "viewer": {
+      "name": "Fire Viewer YOLO26s",
+      "license": "AGPL-3.0 on Hub card",
+      "size": 928,
+      "outputs": [
+        "flame",
+        "smoke"
+      ],
+      "anchors": 17661,
+      "sourceSHA256": "f3fcb00b6db761c901ba78241332d98bf4dfc5a2d0d59e08efb403a7aaf7e7d1",
+      "graphSHA256": "a55719bb2019f03a89ba537f449928843e72c3a54711feb7eb9ff71afe50fb1c",
+      "path": null,
+      "bytes": 38307406,
+      "card": "https://huggingface.co/fireviewer/yolo26s-flame-smoke-V3-928px-v3-e30/tree/7aa537cdd47be36d628f8a9b5636caa4d98f0799"
+    },
+    "viewer640": {
+      "name": "Fire Viewer YOLO26s",
+      "license": "AGPL-3.0 on Hub card",
+      "size": 640,
+      "outputs": [
+        "flame",
+        "smoke"
+      ],
+      "anchors": 8400,
+      "sourceSHA256": "f3fcb00b6db761c901ba78241332d98bf4dfc5a2d0d59e08efb403a7aaf7e7d1",
+      "graphSHA256": "f95567abb87b05caeb009c0e0ec47997cefefa175b77aea80faacc01b72d5644",
+      "path": null,
+      "bytes": 38122182,
+      "card": "https://huggingface.co/fireviewer/yolo26s-flame-smoke-V3-928px-v3-e30/tree/7aa537cdd47be36d628f8a9b5636caa4d98f0799"
+    }
+  },
+  "tasks": {
+    "flame": {
+      "primaryPair": [
+        "fire",
+        "viewer"
+      ],
+      "methods": [
+        "fire",
+        "viewer",
+        "viewer640",
+        "smoke",
+        "dual"
+      ],
+      "sizeControl": [
+        "viewer640",
+        "viewer"
+      ]
+    },
+    "smoke": {
+      "primaryPair": [
+        "smoke",
+        "viewer"
+      ],
+      "methods": [
+        "smoke",
+        "viewer",
+        "viewer640",
+        "dual",
+        "lookout"
+      ],
+      "sizeControl": [
+        "viewer640",
+        "viewer"
+      ]
+    }
+  },
+  "scenes": [
+    "windsor",
+    "warehouse",
+    "grozny",
+    "roof",
+    "facade",
+    "burn",
+    "fire",
+    "berlin"
+  ]
+}

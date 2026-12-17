@@ -4,6 +4,94 @@
 
 [Study plan and fixed inputs](../research/plume-plan.json) · [Local parameter reader](../research/plume_parameters.py) · [Optional conversion](../research/plume_export.py) · [Practice on public scenes](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=warehouse&reveal=1)
 
+## What changed on the 49 recordings?
+
+[**Compare the two flame detectors ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame) · [Smoke](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke) · [Hold the weights fixed](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame&a=viewer640&b=viewer) · [Change only the rule](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame&a=viewer&b=viewer&rule=pair)
+
+The biggest difference was on clips **without** the target. On the 16 flame-negative recordings, both primary models signalled on the same two clips. Only Flame 640 signalled on another 13. Neither signalled on the remaining one. On the nine smoke-negative recordings, only the 320-pixel baseline signalled on three. Neither model signalled on the other six.
+
+![Actual study view showing the paired counts for 27 flame clips](images/plume/study.jpg)
+
+The table gives **clips with a signal / clips in that group**. The left number is desirable in the positive columns and undesirable in the negative columns. Each model gets the same frames. The prespecified rule uses 5 Hz, threshold 0.25 and two hits in up to three scheduled positions. No clip was withheld at this setting.
+
+| Model and input | Flame present | Flame absent | Smoke present | Smoke absent |
+|---|---:|---:|---:|---:|
+| Flame 640 | 11/11 | 15/16 | — | — |
+| Flame + smoke 320 | 11/11 | 10/16 | 13/13 | 3/9 |
+| D-Fire YOLOv8n 640 | 11/11 | 7/16 | 13/13 | 3/9 |
+| Lookout YOLO11n 1280 | — | — | 13/13 | 2/9 |
+| Fire Viewer YOLO26s 640 | 11/11 | 3/16 | 13/13 | 0/9 |
+| Fire Viewer YOLO26s 928 | 11/11 | 2/16 | 13/13 | 0/9 |
+
+**Is input size enough to explain this?** Using the same YOLO26s weights at 640 and 928 pixels changed one flame-negative clip, from 3/16 to 2/16. Both sizes gave 0/9 on smoke-negative clips. With YOLO26s at 928, requiring confirmation instead of a single hit took the flame-negative count from 4/16 to 2/16. Both rules signalled on all 11 positive clips. The boxes can be in different places. The two hits need not describe the same object.
+
+**Would the same clips count at 1 Hz?** [Try five starting offsets](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke&hz=1&phase=2). Shift the first observation in steps of 200 ms. The smoke baseline signalled on 12–13 of 13 positives and 0–1 of 9 negatives. On flame negatives, the baseline signalled on 12–15 of 16, YOLO26s 928 on 1–2 of 16. Two hits can be 400 ms apart at 5 Hz or 2 s apart at 1 Hz. This check changes both the sampling rate and the time available for confirmation. The five offsets reuse the same footage.
+
+**Limits.** A clip can count as a hit even if the detector reacted to a different object or a different moment. The published labels apply to whole clips. We cannot rule out overlap with training footage or related scenes. These small counts do not establish a ranking for a new site. They cannot tell us the warning time or the hourly false alarm rate. Do not use the demo for safety decisions or emergency alerts.
+
+## Three ways to inspect an answer
+
+1. [**Replay eight excerpts**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=scene&clip=windsor&tick=15). At 3.00 s in the car park, compare the smoke signals. Use **Next difference**, tap either image to zoom both views or **Stack views** on a phone. The bars are precomputed scores. A dot marks a signal under the selected rule. The highest-scoring box is shown when it reaches the threshold. Enlarging the view does not rerun inference.
+2. [**Recount the study**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke&filter=gaps&row=S%2B02). The browser reads an anonymous score file and recalculates the counts. Open a row to inspect the time series. A missing observation occupies a slot and cannot confirm a hit. This view never loads a FIRESENSE video.
+3. [**Run two models in the browser**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=local&task=smoke). Choose a public clip, a local video or a camera. Select **Run both models** to load the runtime and models. They see one shared snapshot. The live view scores each frame it can process. Pause a public clip for a comparison against its stored CPU scores at the same sample time. Decoding and arithmetic can change the scores.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="images/plume/phone.jpg">
+  <img src="images/plume/scene.jpg" alt="A public car park scene at 3.00 seconds. Only the right-hand model signals smoke. Precomputed results.">
+</picture>
+
+The eight excerpts come from seven source recordings. Roof and House front share a source. They have no reference labels in this exercise and do not enter the 49-clip results. The motorway is useful for inspecting unexpected signals. Replaying one of these scenes cannot establish a detection rate.
+
+![Chrome running two ONNX models on a shared public frame with the precomputed scores below](images/plume/live.jpg)
+
+<sub>Chrome screenshots · Edited excerpts, thumbnails and overlays · [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm), Huangdan2060, Media News, Local Black Biz, Vandross01 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · LarsMueller, Mostafameraji · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [Public video and credits](../media/SOURCES.md)</sub>
+
+The live tab starts with a pair that can be downloaded on demand. **Run on the current clip** carries the selected models across. The YOLO26s graphs are local-only. Select the exact `work/plume/viewer640.onnx` or `work/plume/viewer.onnx` built below. A changed file stops the run. You can also select one of the four hosted ONNX graphs. Model downloads go to the listed sources. No input video, camera frame, local filename or model file is uploaded. Stop and clear, change views or hide the page to disconnect the camera. No persistent identifiers are assigned.
+
+The optional [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) runtime is MIT-licensed. [Pinned assets](../outputs/plume-assets.json) list the expected graph and runtime hashes. WebGPU can fall back to WASM. A provider label alone cannot identify the operations run on the GPU. The milliseconds below each image cover one model run and output decoding, excluding video decoding and startup. The two models run in sequence.
+
+## Inspect or repeat the checks
+
+We decoded 39,614 frames, compared with 40,184 declared by the containers. Five clips differed. [S−09](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke&row=S-09) had 182 decoded frames despite a declared count of 748. Of 8,783 scheduled observations, 34 in S+02 lacked a new frame. Each of two CPU runs made 43,745 inferences. The [score file](../outputs/plume.json) matched byte for byte. No images or boxes from the 49 clips are in that file.
+
+[Independent recount](../research/verify_plume.py) · [Teaching data](../outputs/plume-scenes.json) · [Regression tests](../test_plume_release.py) · [Browser checks](../research/check-plume.cjs) · [Frame alignment](../research/check-plume-sync.cjs) · [Live checks](../research/check-plume-live.cjs)
+
+```sh
+python3 -S research/verify_plume.py
+python3 -S research/verify_plume.py --table
+python3 -S research/plume_scenes.py
+python3 -S -m unittest test_plume_release
+```
+
+```sh
+python3 offline.py prepare --profile plume
+python3 offline.py check --profile plume
+python3 offline.py serve --profile plume --port 8846
+```
+
+The recount uses the standard library. It checks 360 conditions and 3,600 ordered comparisons. The optional server commands download four graph files and six runtime files once. Leave the server running and open `http://127.0.0.1:8846/plume.html?lang=en`. After preparation the demo runs from the loopback server. External references still require a connection.
+
+The optional browser checks use Node.js, Playwright Core, installed Chrome or Playwright WebKit and FFmpeg for frame alignment. Use a separate terminal in the project root. Repeat with `ENGINE=webkit` and the matching WebKit binary. Set `TEST_CONVERTED=yes` on the live check only after building both local graphs.
+
+```sh
+node research/check-plume.cjs http://127.0.0.1:8846/
+node research/check-plume-sync.cjs http://127.0.0.1:8846/
+node research/check-plume-live.cjs http://127.0.0.1:8846/
+```
+
+Chrome and WebKit on one Mac displayed all 3,300 expected scores. At all 330 sampled instants in each browser, we checked the presentation time and compared the displayed frame with FFmpeg’s decode. At 96 × 54 pixels, normalised RGB edges were closest to the expected frame among that frame and up to four neighbours on each side. This tests alignment on these excerpts. It does not imply pixel equality across browsers. The live tests ran real models with 13 simulated camera conditions, including denial, a stalled stream and a late connection. Physical camera reliability remains untested here.
+
+The protocol below predates the first score. To check a full rerun, append these commands to the CPU steps from a clean work directory.
+
+```sh
+"$run" -S research/verify_plume.py --run first --other second
+cmp work/plume/first/scores.json outputs/plume.json
+"$run" research/plume_scenes.py --compute one
+"$run" research/plume_scenes.py --compute two
+cmp work/plume/scenes-one.json work/plume/scenes-two.json
+cmp work/plume/scenes-one.json outputs/plume-scenes.json
+```
+
 ## Protocol frozen on 17 December 2026
 
 At the time we fixed this plan, we had checked the file hashes and the presentation times of 39,614 decoded frames across 49 recordings. We tested the conversion on procedural charts. We had not inspected any model scores on FIRESENSE. This section defines the analysis in advance.
@@ -17,7 +105,7 @@ At the time we fixed this plan, we had checked the file hashes and the presentat
 
 ## Source terms
 
-No source videos, checkpoints or converted models are distributed in this study. The two earlier cards list MIT. The three other cards list AGPL-3.0. The optional local export uses Ultralytics 8.4.226. Check the terms of the framework, model, base model and training data separately before use. The [project license](../LICENSE) does not grant rights to those third-party artifacts.
+We distribute no FIRESENSE video, checkpoints or converted models. The teaching videos have their own credits above. The two earlier cards list MIT. The three other cards list AGPL-3.0. The optional local export uses Ultralytics 8.4.226. Check the terms of the framework, model, base model and training data separately before use. The [project license](../LICENSE) does not grant rights to those third-party artifacts.
 
 [FIRESENSE · Nikos Grammalidis, Kosmas Dimitropoulos, Enis Cetin](https://doi.org/10.5281/zenodo.836749) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Flame 640](https://huggingface.co/sumit96verma/fire_detection) · [Fire + smoke 320](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke) · [D-Fire YOLOv8n](https://huggingface.co/tanzfisch/fire-smoke-yolov8n-onnx) · [Lookout YOLO11n](https://huggingface.co/TianchenGuan/FireSmockDetect-models) · [Fire Viewer YOLO26s](https://huggingface.co/fireviewer/yolo26s-flame-smoke-V3-928px-v3-e30/tree/7aa537cdd47be36d628f8a9b5636caa4d98f0799) · [Ultralytics](https://www.ultralytics.com/license) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html)
 

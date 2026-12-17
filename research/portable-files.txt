@@ -337,6 +337,18 @@ docs/images/parking-aerial/page.ja.jpg
 docs/images/parking-aerial/page.jpg
 docs/images/parking-aerial/page.ko.jpg
 docs/images/pilot-results.svg
+docs/images/plume/live.ja.jpg
+docs/images/plume/live.jpg
+docs/images/plume/live.ko.jpg
+docs/images/plume/phone.ja.jpg
+docs/images/plume/phone.jpg
+docs/images/plume/phone.ko.jpg
+docs/images/plume/scene.ja.jpg
+docs/images/plume/scene.jpg
+docs/images/plume/scene.ko.jpg
+docs/images/plume/study.ja.jpg
+docs/images/plume/study.jpg
+docs/images/plume/study.ko.jpg
 docs/images/pose-desk.png
 docs/images/prior-history/compare.ja.jpg
 docs/images/prior-history/compare.jpg
@@ -552,6 +564,9 @@ research/check-monitor-nav.cjs
 research/check-offline.cjs
 research/check-origins.cjs
 research/check-parking.cjs
+research/check-plume-live.cjs
+research/check-plume-sync.cjs
+research/check-plume.cjs
 research/check-prefix.cjs
 research/check-recovery.cjs
 research/check-runtime.cjs
@@ -685,6 +700,7 @@ research/plume_collect.py
 research/plume_export.py
 research/plume_fetch.py
 research/plume_parameters.py
+research/plume_scenes.py
 research/plume_score.py
 research/points.cjs
 research/portable-files.txt
@@ -788,6 +804,7 @@ research/verify_endurance.py
 research/verify_focus_camera.py
 research/verify_frame_clock.py
 research/verify_loss.py
+research/verify_plume.py
 research/verify_prefix.py
 research/verify_seconds.py
 research/verify_site_trial.py
@@ -848,6 +865,7 @@ test_operations.py
 test_packet_clock.py
 test_pit_inventory.py
 test_plume_protocol.py
+test_plume_release.py
 test_prefix.py
 test_prepare_inputs.py
 test_range.py

@@ -14,6 +14,21 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+## Why did two smoke detectors disagree at 3.00 seconds?
+
+[**See the car park ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=scene&clip=windsor&tick=15)　·　[Recount 49 clips](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame)　·　[Run two models](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=local)　·　[Read the study](docs/plume.md)
+
+At the same instant one model marked the smoke and the other stayed below the threshold. Toggle the boxes or tap the image to zoom. These eight practice clips have precomputed scores. **Run in browser** starts real inference only when you ask.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/plume/phone.jpg">
+  <img src="docs/images/plume/scene.jpg" alt="A public car park scene at 3.00 seconds. Only the right-hand model signals smoke. Precomputed results.">
+</picture>
+
+<sub>Chrome screenshots · Edited excerpts, thumbnails and overlays · [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm), Huangdan2060, Media News, Local Black Biz, Vandross01 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · LarsMueller, Mostafameraji · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [Public video and credits](media/SOURCES.md)</sub>
+
+On a separate FIRESENSE sample, both models signalled on all 11 flame-positive clips. Among 16 flame-negative clips, Flame 640 signalled on 15 and YOLO26s 928 on 2. On the nine smoke-negative clips, the 320-pixel baseline signalled on three and YOLO26s 928 on none. These are clip counts at 5 Hz with two hits required. The labels give no timing or box accuracy. Research only. Never use for safety decisions.
+
 ## Can a tracker still follow the same person a second later?
 
 [**Move the divider ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1)　·　[Compare both starting decisions](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1#paired)　·　[Method and data](docs/bands.md)

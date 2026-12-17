@@ -1,0 +1,1304 @@
+/* Local rules keep both sides of the comparison visible at phone widths. */
+#plume {
+  --pa: #74e6ce;
+  --pb: #ffcf80;
+  --pab: #133a3a;
+  --pbb: #423122;
+  --p-warn: #ffb58b;
+  --p-text: color-mix(in srgb, var(--ink), var(--dim) 35%);
+  --p-flat: color-mix(in srgb, var(--surface), var(--dim) 5%);
+  --p-rule: color-mix(in srgb, var(--ink) 22%, var(--surface));
+  --p-stroke: color-mix(in srgb, var(--ink) 42%, var(--surface));
+  --data: var(--pa);
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  max-width: 1490px;
+  margin: 0 auto;
+  container: plume / inline-size;
+  overflow-wrap: anywhere;
+  padding: 4px 0 24px;
+}
+html.day #plume {
+  --pa: #006d5f;
+  --pb: #975000;
+  --pab: #d8f5ec;
+  --pbb: #ffedd3;
+  --p-warn: #a3470e;
+}
+#plume [hidden] {
+  display: none !important;
+}
+#plume * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#plume [data-side="A"] {
+  --data: var(--pa);
+  --soft: var(--pab);
+}
+#plume [data-side="B"] {
+  --data: var(--pb);
+  --soft: var(--pbb);
+}
+#plume :is(h1, h2, h3, p, summary, small, dl, dd, dt, label) {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  color: var(--ink);
+  font-size: inherit;
+}
+#plume h1 {
+  font-size: clamp(26px, 3cqi, 40px);
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+  font-weight: 750;
+}
+#plume h2 {
+  font-size: clamp(19px, 2cqi, 25px);
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#plume :is(p, small) {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#plume :is(a, button, select, .pl-file, input[type="range"], summary) {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#plume a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 630;
+}
+#plume :is(button, select, .pl-file) {
+  border-radius: 9px;
+  min-height: 40px;
+  padding: 8px 13px;
+  font-weight: 630;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--p-stroke);
+  white-space: normal;
+  box-shadow: none;
+}
+#plume :is(button, .pl-file) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+}
+#plume select {
+  text-overflow: ellipsis;
+}
+#plume :is(button, select, input, summary, a, canvas):focus-visible,
+#plume .pl-file:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+#plume :is(button, .pl-file, select):hover {
+  border-color: var(--accent);
+}
+#plume button[aria-pressed="true"] {
+  background: var(--chip);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#plume button.pl-primary {
+  background: var(--accent) !important;
+  color: #071d21 !important;
+  border-color: var(--accent) !important;
+}
+html.day #plume button.pl-primary {
+  color: white !important;
+}
+html.day #plume button[aria-pressed="true"],
+html.day #plume button:hover:not(.pl-primary) {
+  background: var(--chip) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+#plume button:disabled,
+#plume input:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+#plume button svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#plume
+  :is(
+    .pl-upper,
+    .pl-head,
+    .pl-tools,
+    .pl-under,
+    .pl-meta,
+    .pl-spread,
+    .pl-deck,
+    .pl-methods,
+    #plStudyControls,
+    .pl-out,
+    .pl-end
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#plume
+  :is(
+    .pl-head-actions,
+    .pl-inline,
+    .pl-transport,
+    .pl-inputs,
+    .pl-live-controls,
+    .pl-switch,
+    .pl-trace-meta
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#plume .pl-upper {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 4px 0 8px;
+}
+#plume .pl-upper a {
+  padding: 4px 0;
+  text-decoration: none;
+}
+#plume .pl-head-actions {
+  gap: 12px;
+  font-size: 14px;
+}
+#plume .pl-head p {
+  margin-top: 5px;
+  font-size: 15px;
+  color: var(--p-text);
+}
+#plume #plMessage:not(:empty) {
+  color: var(--accent);
+  margin: 8px 0;
+}
+#plume :is(#plBoot, .pl-about, #plDevice, #plReel, .pl-model, .pl-block) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#plume #plBoot {
+  padding: 30px;
+}
+#plume .pl-switch {
+  padding: 3px;
+  background: var(--p-flat);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  gap: 3px;
+}
+#plume .pl-switch button {
+  border-color: transparent;
+  background: none;
+}
+#plume #plTabs {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 17px 0 14px;
+  max-width: 100%;
+}
+#plume #plTabs button {
+  min-height: 43px;
+  font-size: 15px;
+  padding: 8px 20px;
+}
+#plume #plTabs button[aria-pressed="true"] {
+  background: var(--chip);
+  border-color: var(--accent);
+}
+#plume #plRoot {
+  display: grid;
+  gap: 12px;
+}
+#plume #plThumbs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+#plume #plThumbs button {
+  border-radius: 11px;
+  position: relative;
+  width: 100%;
+  height: clamp(66px, 6.6cqi, 94px);
+  overflow: hidden;
+  background: #172235 !important;
+  display: block;
+  padding: 0;
+  isolation: isolate;
+  border: 2px solid transparent !important;
+}
+#plume #plThumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.79;
+}
+#plume #plThumbs button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #081321f5 2%,
+    #081321c4 29%,
+    transparent 78%
+  );
+  z-index: -1;
+}
+#plume #plThumbs button:is([aria-pressed="true"], :hover) {
+  border-color: var(--pa) !important;
+  box-shadow: 0 0 0 1px var(--pa);
+}
+#plume #plThumbs button[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  color: #031a13;
+  background: #6ef6d4;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 50%;
+  font-weight: 800;
+}
+#plume #plThumbs button span {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  right: 4px;
+  text-align: left;
+  color: #fff;
+  font-size: clamp(12px, 1.2cqi, 15px);
+  font-weight: 680;
+}
+#plume #plPicker {
+  display: none;
+}
+#plume .pl-methods {
+  gap: 9px 12px;
+}
+#plume .pl-tight,
+#plume #plPicker {
+  align-items: center;
+  gap: 8px;
+  color: var(--p-text);
+  font-size: 14px;
+  font-weight: 540;
+}
+#plume .pl-tight {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+#plume .pl-context {
+  display: flex;
+  align-items: center;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font-size: 14px;
+}
+#plume #plSource {
+  padding: 4px 10px;
+  color: var(--accent);
+  background: var(--chip);
+  border-radius: 6px;
+  font-size: 13px;
+}
+#plume .pl-context span {
+  flex: 1 1 350px;
+}
+#plume .pl-pair {
+  display: grid;
+  gap: clamp(8px, 1.2cqi, 18px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#plume .pl-model {
+  overflow: hidden;
+}
+#plume .pl-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  flex-wrap: wrap;
+}
+#plume .pl-select > b,
+#plume #plReading [data-side] > b,
+#plume .pl-line > div > strong:first-child,
+#plume #plReference strong {
+  display: inline-grid;
+  place-items: center;
+  color: var(--data);
+  background: var(--soft);
+  width: 33px;
+  height: 33px;
+  font-size: 17px;
+  font-weight: 760;
+  border-radius: 9px;
+  flex: none;
+}
+#plume .pl-select select {
+  color: var(--ink);
+  padding: 6px 9px;
+  font-size: 15px;
+  flex: 1 1 158px;
+  max-width: 310px;
+}
+#plume .pl-select span {
+  margin-left: auto;
+  color: var(--data);
+  font-weight: 660;
+  font-size: 13px;
+}
+#plume .pl-window {
+  position: relative;
+  background: #07101c;
+}
+#plume canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#plume canvas:focus-visible {
+  outline-offset: -4px;
+}
+#plume .pl-window span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #d7e4f1;
+  text-align: center;
+  font-size: 14px;
+  padding: 9px;
+}
+#plume .pl-out {
+  padding: 11px 14px;
+  gap: 6px 12px;
+  font-size: 14px;
+  color: var(--p-text);
+}
+#plume .pl-out b {
+  font-size: 17px;
+  font-weight: 730;
+  color: var(--ink);
+}
+#plume [data-result] {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--p-text);
+  background: var(--p-flat);
+}
+#plume [data-result="hit"] {
+  color: var(--data);
+  background: var(--soft);
+}
+#plume [data-result="waiting"],
+#plume [data-result="hold"] {
+  color: var(--p-warn);
+}
+#plume .pl-tools {
+  font-size: 14px;
+  color: var(--dim);
+}
+#plume .pl-tools button {
+  min-height: 37px;
+  font-size: 13px;
+  padding: 6px 11px;
+}
+#plume #plZoomHint {
+  margin-top: 6px;
+}
+#plume :is(#plReel, .pl-block, #plDevice) {
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 1.5cqi, 20px);
+}
+#plume #plReel {
+  gap: 7px;
+}
+#plume .pl-deck {
+  margin-bottom: 4px;
+}
+#plume .pl-transport output {
+  font-size: 15px;
+  font-weight: 690;
+  padding: 0 4px;
+}
+#plume :is(#plPrev, #plNext) {
+  font-size: 21px;
+  line-height: 1;
+  width: 40px;
+}
+#plume .pl-wave {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+#plume .pl-wave > b {
+  color: var(--pa);
+}
+#plume .pl-wave:has(#plWaveB) > b {
+  color: var(--pb);
+}
+#plume :is(.pl-wave div, .pl-mini, .pl-big-wave) {
+  position: relative;
+  background: var(--p-flat);
+  border-radius: 5px;
+  overflow: hidden;
+}
+#plume :is(.pl-wave div, .pl-mini, .pl-big-wave) svg {
+  display: block;
+  width: 100%;
+  height: 43px;
+  color: var(--p-text);
+}
+#plume :is(.pl-wave, .pl-big-wave) i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-right: 2px solid var(--ink);
+  pointer-events: none;
+}
+#plume input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  cursor: ew-resize;
+}
+#plume :is(.pl-under, .pl-meta, .pl-spread) {
+  font-size: 14px;
+  color: var(--dim);
+}
+#plume #plReading {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 5px;
+  margin-top: 5px;
+}
+#plume #plReading > div {
+  display: grid;
+  gap: 6px;
+}
+#plume #plReading span {
+  font-size: 14px;
+  font-weight: 620;
+}
+#plume #plReading [data-side] > b {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+}
+#plume .pl-about {
+  padding: 13px 16px;
+}
+#plume .pl-about summary {
+  font-weight: 650;
+  font-size: 15px;
+}
+#plume .pl-about p,
+#plume #plLicenses {
+  margin-top: 9px;
+}
+#plume #plLicenses {
+  font-size: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 6px;
+}
+#plume .pl-end {
+  padding: 6px 0 17px;
+  justify-content: flex-start;
+  font-size: 14px;
+}
+#plume .pl-end a {
+  padding: 6px 0;
+}
+#plume #plFootage {
+  font-size: 13px;
+}
+
+/* Clip-level evidence and pairing */
+#plume #plAnalysis {
+  display: grid;
+  gap: 12px;
+}
+#plume #plStudyControls > strong {
+  color: var(--accent);
+  font-size: 13px;
+}
+#plume .pl-stats {
+  padding: 0 15px 14px;
+  display: grid;
+  gap: 10px;
+}
+#plume .pl-rate > div:first-child {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  line-height: 1.24;
+}
+#plume .pl-rate b {
+  font-size: clamp(23px, 2.2cqi, 33px);
+  color: var(--data);
+  letter-spacing: -0.04em;
+}
+#plume .pl-rate small {
+  font-size: 16px;
+  letter-spacing: normal;
+}
+#plume .pl-rate > div:last-child {
+  border-radius: 4px;
+  height: 10px;
+  background: var(--p-rule);
+  overflow: hidden;
+}
+#plume .pl-rate i {
+  display: block;
+  background: var(--data);
+  height: 100%;
+}
+#plume .pl-rate[data-k="FP"] i {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--data),
+    var(--data) 4px,
+    var(--soft) 4px,
+    var(--soft) 7px
+  );
+}
+#plume .pl-stats dl {
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#plume .pl-stats dt {
+  font-size: 13px;
+  color: var(--dim);
+}
+#plume .pl-stats dd {
+  font-weight: 730;
+  font-size: 16px;
+}
+#plume #plVerdict {
+  font-size: clamp(17px, 1.65cqi, 23px);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+#plume .pl-paired {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+#plume .pl-paired > strong {
+  font-size: 15px;
+}
+#plume .pl-paired > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+#plume .pl-paired span {
+  font-size: 13px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 9px;
+  padding: 9px 3px;
+  flex-wrap: wrap;
+  border-radius: 9px;
+  background: var(--p-flat);
+  text-align: center;
+  color: var(--p-text);
+}
+#plume .pl-paired span b {
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+}
+#plume .pl-paired span[data-kind="loss"] {
+  color: var(--pa);
+  background: var(--pab);
+}
+#plume .pl-paired span[data-kind="gain"] {
+  color: var(--pb);
+  background: var(--pbb);
+}
+#plume .pl-flag {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--p-text);
+}
+#plume .pl-probe {
+  display: grid;
+  grid-template-columns: auto minmax(90px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+#plume #plProbePanel {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--p-rule);
+  border-radius: 13px;
+  scroll-margin-top: 90px;
+}
+#plume .pl-trace-meta {
+  font-size: 14px;
+  gap: 6px 14px;
+}
+#plume .pl-line {
+  display: grid;
+  gap: 6px;
+}
+#plume .pl-line > div:first-child,
+#plume #plReference > div {
+  display: flex;
+  align-items: center;
+  gap: 5px 14px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+#plume .pl-line > div > strong:first-child {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+}
+#plume .pl-big-wave svg {
+  height: 70px;
+}
+#plume #plTraceList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#plume #plTraceList button {
+  display: grid;
+  grid-template-columns: 48px 65px 1fr 78px;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px 6px;
+  text-align: left;
+  align-items: center;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 9px;
+  color: var(--p-text);
+  border-color: var(--line);
+}
+#plume #plTraceList button b,
+#plume #plTraceList button span:nth-child(2),
+#plume #plTraceList button strong {
+  grid-row: 1/3;
+}
+#plume #plTraceList button strong {
+  text-align: right;
+  grid-column: 4;
+}
+#plume #plTraceList button span:nth-child(2) {
+  font-weight: 470;
+}
+#plume #plTraceList button b {
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+}
+#plume #plTraceList button .pl-mini {
+  display: block;
+  grid-column: 3;
+}
+#plume .pl-mini svg {
+  height: 18px;
+}
+#plume .pl-shifts {
+  display: grid;
+  gap: 7px;
+}
+#plume :is(.pl-allrow, .pl-shifts button) {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 13px;
+  align-items: center;
+  border-color: var(--p-rule);
+  min-height: 47px;
+  text-align: left;
+  font-size: 14px;
+}
+#plume .pl-allrow {
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+#plume .pl-allrow > div,
+#plume .pl-shifts button > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+}
+#plume .pl-allrow > div > strong {
+  font-size: 13px;
+}
+#plume .pl-shifts button strong {
+  color: var(--data);
+}
+#plume .pl-shifts button > span {
+  font-weight: 530;
+}
+#plume #plFast {
+  justify-self: start;
+}
+/* On-device inference */
+#plume .pl-inputs {
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+#plume .pl-file {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  cursor: pointer;
+  border-color: var(--accent);
+}
+#plume .pl-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+#plume #plNeedGraph {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#plume #plNeedGraph p {
+  flex: 1 1 330px;
+}
+#plume #plDeviceNote {
+  display: grid;
+  gap: 6px;
+}
+#plume #plStatus {
+  font-size: 14px;
+  color: var(--accent);
+}
+#plume #plStatus[data-error="true"] {
+  color: var(--p-warn);
+}
+#plume #plLiveMeter {
+  font-size: 14px;
+  color: var(--dim);
+}
+#plume .pl-position {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 9px;
+}
+#plume #plReference:not(:empty) {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--p-rule);
+  display: grid;
+  gap: 9px;
+}
+#plume #plReference strong {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+@container plume (max-width:1010px) {
+  #plume #plTraceList {
+    grid-template-columns: 1fr;
+  }
+  #plume .pl-select select {
+    font-size: 14px;
+  }
+  #plume #plTabs button {
+    padding: 8px 10px;
+  }
+  #plume #plReading {
+    grid-template-columns: 1fr auto;
+  }
+  #plume #plReading p {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #plume #plRoot .pl-methods {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #plume #plTask {
+    justify-self: start;
+  }
+  #plume #plPresets {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #plume .pl-paired {
+    grid-template-columns: 1fr;
+  }
+  #plume .pl-probe {
+    grid-template-columns: auto 1fr;
+  }
+  #plume .pl-probe output {
+    grid-column: 1/-1;
+  }
+  #plume .pl-head-actions button {
+    min-height: 36px;
+  }
+}
+@container plume (max-width:840px) {
+  #plume #plPicker {
+    display: flex;
+  }
+  #plume #plThumbs {
+    display: none;
+  }
+  #plume #plScene {
+    flex: 1;
+  }
+  #plume .pl-select {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+    padding: 8px;
+  }
+  #plume .pl-select select {
+    max-width: none;
+    width: 100%;
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #plume .pl-select span {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 12px;
+  }
+  #plume .pl-select > b {
+    height: 26px;
+    width: 26px;
+    font-size: 15px;
+  }
+  #plume :is(.pl-allrow, .pl-shifts button) {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  #plume :is(.pl-allrow, .pl-shifts button) > b {
+    grid-column: 1/-1;
+  }
+  #plume .pl-paired span {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1px;
+  }
+  #plume .pl-stats dl {
+    grid-template-columns: 1fr;
+  }
+  #plume .pl-stats dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+@container plume (max-width:610px) {
+  #plume .pl-upper {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #plume .pl-upper span:last-child {
+    flex-basis: 100%;
+  }
+  #plume .pl-head {
+    gap: 8px 3px;
+  }
+  #plume .pl-head p {
+    font-size: 14px;
+  }
+  #plume .pl-head-actions {
+    font-size: 13px;
+  }
+  #plume #plTabs {
+    display: grid;
+    width: 100%;
+    margin: 12px 0;
+  }
+  #plume #plTabs button {
+    font-size: 13px;
+    padding: 7px 4px;
+  }
+  #plume #plTabs svg,
+  #plume #plTask svg,
+  #plume #plOverlay svg {
+    display: none;
+  }
+  #plume .pl-switch {
+    gap: 2px;
+    padding: 2px;
+  }
+  #plume #plRoot {
+    gap: 9px;
+  }
+  #plume :is(button, select, .pl-file) {
+    font-size: 13px;
+    padding: 7px 9px;
+    min-height: 39px;
+  }
+  #plume .pl-tight {
+    gap: 5px;
+    font-size: 13px;
+  }
+  #plume #plPresets {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 5px;
+  }
+  #plume #plPresets button {
+    padding: 7px 5px;
+    line-height: 1.28;
+  }
+  #plume .pl-context {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #plume .pl-model {
+    border-radius: 11px;
+  }
+  #plume .pl-select {
+    padding: 6px;
+    gap: 5px;
+  }
+  #plume .pl-select select {
+    font-size: 13px;
+    padding: 5px;
+    min-height: 38px;
+  }
+  #plume .pl-out {
+    padding: 9px 8px;
+    gap: 6px;
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 13px;
+  }
+  #plume .pl-out b {
+    font-size: 15px;
+  }
+  #plume .pl-out [data-result] {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+  #plume .pl-window span {
+    font-size: 12px;
+    padding: 4px;
+  }
+  #plume #plReading {
+    grid-template-columns: 1fr;
+  }
+  #plume .pl-stats {
+    padding: 3px 8px 9px;
+    gap: 9px;
+  }
+  #plume .pl-rate > div:first-child {
+    font-size: 13px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #plume .pl-rate small {
+    font-size: 14px;
+  }
+  #plume .pl-stats dt {
+    font-size: 12px;
+  }
+  #plume .pl-stats dd {
+    font-size: 14px;
+  }
+  #plume .pl-paired > div {
+    gap: 3px;
+  }
+  #plume .pl-paired span {
+    font-size: 12px;
+  }
+  #plume .pl-paired span b {
+    font-size: 18px;
+  }
+  #plume .pl-trace-meta {
+    font-size: 13px;
+  }
+  #plume #plTraceList button {
+    grid-template-columns: 39px 48px 1fr 52px;
+    gap: 3px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  #plume #plTraceList button b {
+    font-size: 12px;
+  }
+  #plume #plProbePanel {
+    padding: 9px;
+  }
+  #plume :is(.pl-allrow, .pl-shifts button) > :not(b) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #plume .pl-inline:has(#plZoom) {
+    gap: 5px;
+  }
+  #plume #plZoom button {
+    padding: 5px 9px;
+  }
+  #plume .pl-tools button {
+    padding: 6px 9px;
+  }
+  #plume .pl-transport {
+    gap: 6px;
+  }
+  #plume .pl-transport output {
+    font-size: 13px;
+  }
+  #plume .pl-transport button {
+    padding: 6px 10px;
+  }
+  #plume #plKinds {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #plume #plExample {
+    width: 100%;
+  }
+  #plume #plExample select {
+    flex: 1;
+  }
+  #plume .pl-live-controls strong {
+    flex: 1 1 100%;
+  }
+  #plume .pl-position {
+    font-size: 13px;
+  }
+}
+@container plume (max-width:370px) {
+  #plume #plTask button {
+    padding: 7px;
+  }
+  #plume .pl-methods .pl-tight {
+    display: grid;
+    gap: 2px;
+  }
+  #plume .pl-methods .pl-tight span {
+    font-size: 12px;
+  }
+  #plume .pl-methods .pl-tight select {
+    min-height: 35px;
+  }
+  #plume .pl-methods {
+    gap: 6px;
+  }
+  #plume #plTabs button {
+    font-size: 12px;
+  }
+  #plume #plTraceList button {
+    grid-template-columns: 38px 41px 1fr 48px;
+  }
+  #plume .pl-tools button,
+  #plume #plZoom button {
+    padding: 5px 7px;
+  }
+  #plume .pl-transport output {
+    flex-basis: 100%;
+  }
+  #plume #plProbePanel .pl-probe {
+    grid-template-columns: 1fr;
+  }
+}
+
+#plume #plSwitchLayout {
+  display: none;
+}
+@container plume (max-width:840px) {
+  #plume #plSwitchLayout {
+    display: flex;
+    margin-left: auto;
+  }
+  #plume #plExpand {
+    font-size: 13px;
+    padding: 6px 9px;
+    min-height: 36px;
+  }
+  #plume .pl-context #plExplain {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #plume .pl-methods .pl-tight {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+  }
+  #plume .pl-methods #plTask {
+    min-width: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #plume .pl-methods #plTask button {
+    min-width: 40px;
+  }
+  #plume.pl-stacked #plPair {
+    grid-template-columns: 1fr;
+  }
+  #plume.pl-stacked .pl-model .pl-select {
+    display: flex;
+  }
+  #plume.pl-stacked .pl-model .pl-select select {
+    flex: 1 1 132px;
+    width: auto;
+  }
+  #plume.pl-stacked .pl-model .pl-out {
+    align-items: center;
+    flex-direction: row;
+  }
+}
+@container plume (max-width:610px) {
+  #plume .pl-upper {
+    margin-top: 0;
+  }
+  #plume .pl-upper a,
+  #plume .pl-head p {
+    display: none;
+  }
+  #plume .pl-upper span:last-child {
+    font-size: 12px;
+  }
+  #plume .pl-head-actions {
+    gap: 7px;
+  }
+  #plume .pl-head-actions button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  #plume .pl-head-actions button svg {
+    display: none;
+  }
+  #plume #plTabs {
+    margin: 10px 0;
+  }
+  #plume .pl-methods .pl-tight {
+    max-width: 130px;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  #plume .pl-methods .pl-tight span {
+    font-size: 12px;
+  }
+  #plume .pl-methods #plTask {
+    min-width: 108px;
+  }
+  #plume #plTask button {
+    min-height: 39px;
+    font-size: 14px;
+  }
+  #plume .pl-methods #plPresets {
+    grid-template-columns: 1.5fr 1.2fr 1fr;
+  }
+  #plume .pl-methods #plPresets button {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  #plume .pl-context {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #plume #plSource {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+  #plume #plStudyControls {
+    gap: 5px;
+  }
+  #plume #plStudyControls > strong {
+    font-size: 12px;
+  }
+  #plume #plStudyControls .pl-inline {
+    gap: 6px;
+  }
+  #plume .pl-select select {
+    padding-right: 0;
+  }
+}
+@container plume (max-width:355px) {
+  #plume .pl-head h1 {
+    font-size: 22px;
+  }
+  #plume .pl-methods #plPresets {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+  #plume .pl-head-actions {
+    gap: 9px;
+  }
+  #plume #plTask {
+    min-width: 0;
+  }
+  #plume .pl-methods #plTask button {
+    font-size: 13px;
+    padding: 6px;
+  }
+  #plume #plExpand {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+}

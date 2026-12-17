@@ -14,6 +14,21 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+## 주차장 3.00초, 한쪽만 연기를 표시한 이유는?
+
+[**같은 화면 비교 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=scene&clip=windsor&tick=15)　·　[49편 다시 집계](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame)　·　[두 모델 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=local)　·　[검증 방법과 결과](docs/plume.ko.md)
+
+같은 순간에 한 모델은 연기를 표시했고, 다른 모델은 기준값에 미치지 못했습니다. 상자를 끄거나 화면을 눌러 확대해 보세요. 예시 8편의 점수는 미리 계산했습니다. **브라우저 추론**에서는 직접 실행할 때만 모델을 불러옵니다.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/plume/phone.ko.jpg">
+  <img src="docs/images/plume/scene.ko.jpg" alt="공개 주차장 영상 3.00초를 사전 계산한 화면. 오른쪽에만 연기 신호가 표시됩니다.">
+</picture>
+
+<sub>Chrome 캡처 · 영상 발췌, 미리보기 및 상자 추가 · [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm), Huangdan2060, Media News, Local Black Biz, Vandross01 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · LarsMueller, Mostafameraji · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [영상 출처와 제작자](media/SOURCES.ko.md)</sub>
+
+별도 자료인 FIRESENSE에서 불꽃이 있는 11편에는 두 모델이 모두 반응했습니다. 불꽃이 없는 16편에서는 기존 640 모델이 15편, YOLO26s 928이 2편에 반응했습니다. 연기가 없는 9편에는 기존 320 모델이 3편, YOLO26s 928이 0편에 반응했습니다. 초당 5회 관찰해 두 번 확인한 영상 단위 결과입니다. 이 정답으로 시점이나 상자 위치의 정확도는 알 수 없습니다. 연구용이므로 실제 안전 판정에 사용하지 마세요.
+
 ## 중간에 화면이 가려져도 1초 뒤 같은 사람을 찾을까요?
 
 [**경계선을 움직여 보기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1)　·　[두 방법이 모두 추적을 시작한 경우](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1#paired)　·　[실험 방법과 데이터](docs/bands.ko.md)
