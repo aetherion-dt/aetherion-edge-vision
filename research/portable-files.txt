@@ -426,6 +426,9 @@ docs/images/study-index/desktop.ko.jpg
 docs/images/study-index/mobile.ja.jpg
 docs/images/study-index/mobile.jpg
 docs/images/study-index/mobile.ko.jpg
+docs/images/tiles/audit.ja.jpg
+docs/images/tiles/audit.jpg
+docs/images/tiles/audit.ko.jpg
 docs/images/tiles/frame.ja.jpg
 docs/images/tiles/frame.jpg
 docs/images/tiles/frame.ko.jpg
@@ -490,6 +493,9 @@ docs/site-trial.md
 docs/source-clock.ja.md
 docs/source-clock.ko.md
 docs/source-clock.md
+docs/support.ja.md
+docs/support.ko.md
+docs/support.md
 docs/tiles.ja.md
 docs/tiles.ko.md
 docs/tiles.md
@@ -863,6 +869,7 @@ research/support-plan.json
 research/support_bridge.cjs
 research/support_campus.py
 research/support_cases.py
+research/support_report.py
 research/support_sample.py
 research/support_stats.py
 research/support_trial.py
@@ -989,6 +996,7 @@ test_slot_windows.py
 test_slots.py
 test_source_clock.py
 test_stream_report.py
+test_support.py
 test_tiles.py
 test_tiles_device.py
 test_tiles_report.py

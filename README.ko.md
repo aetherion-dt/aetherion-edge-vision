@@ -22,7 +22,7 @@
 
 [![멀리 있는 작업자를 같은 배율로 확대한 두 화면. 흰 점선 4번과 겹침 기준을 충족한 것은 오른쪽 F2 상자입니다.](docs/images/tiles/frame.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4)
 
-[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 정지 화면 발췌·확대 및 상자 표시](media/SOURCES.ko.md#tiles-credits) · [모바일 화면](docs/images/tiles/phone.ko.jpg) · [방법과 한계](docs/tiles.ko.md)
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 정지 화면 발췌·확대 및 상자 표시](media/SOURCES.ko.md#tiles-credits) · [모바일 화면](docs/images/tiles/phone.ko.jpg) · [방법과 한계](docs/tiles.ko.md) · [8개 카메라 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=audit) · [점수를 바로잡으면 사람을 더 찾을 수 있을까?](docs/support.ko.md)
 
 **900장 전체를 보면** YOLO26s에서 한 화면에 최대 12개, IoU 0.50 이상일 때 F2는 NMS가 놓친 주석 171개를 찾고 NMS가 찾은 141개를 놓쳤습니다. 상한을 24개로 높이면 차이가 +30개에서 −44개로 뒤집힙니다. 한 시설에서 연출한 장면이며 모든 사람에게 주석이 달려 있지는 않습니다.
 

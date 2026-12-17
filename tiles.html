@@ -87,6 +87,12 @@
           ><span class="t-mini" data-t="quickScore"></span
           ><span class="t-long" data-t="score">Score check</span>
         </button>
+        <button data-view="audit" data-label="audit">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h8v16H3zM14 4h7v16h-7zM6 8v4M18 10v6" /></svg
+          ><span class="t-mini" data-t="quickAudit"></span
+          ><span class="t-long" data-t="audit">Across datasets</span>
+        </button>
       </div>
       <div id="tStatus" role="status" hidden></div>
       <div id="tFail" class="t-card t-row" hidden>
@@ -496,12 +502,99 @@
         </details>
         <p data-t="singlePoint"></p>
         <div class="t-row t-links">
+          <button data-go="audit" data-t="toAudit"></button>
           <button data-go="trigger" data-t="seeIt"></button>
           <a href="outputs/tiles-clusters.json" data-t="clusterData"></a>
           <a
             href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/research/support-plan.json"
             rel="noreferrer"
             data-t="followup"
+          ></a>
+        </div>
+      </div>
+      <div id="tAudit" hidden>
+        <div class="t-bar t-reportHead">
+          <span class="t-pin" data-t="recorded"></span>
+          <div class="t-row t-settings">
+            <label
+              ><span data-t="model"></span
+              ><select id="tAuditModel">
+                <option value="scale">YOLO26s</option>
+                <option value="vehicle">YOLO11n</option>
+              </select></label
+            >
+            <label
+              ><span data-t="auditMethod"></span
+              ><select id="tMethod">
+                <option value="aligned" data-t="aligned"></option>
+                <option value="floor" data-t="floor"></option>
+                <option value="omit" data-t="omit"></option></select
+            ></label>
+            <label
+              ><span data-t="limit"></span
+              ><select id="tAuditCap">
+                <option>4</option>
+                <option>12</option>
+                <option>24</option>
+              </select></label
+            >
+            <label
+              ><span>IoU ≥</span
+              ><select id="tAuditCut">
+                <option value="30">0.30</option>
+                <option value="50">0.50</option>
+                <option value="70">0.70</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <h2 class="t-large" data-t="auditTitle"></h2>
+        <p data-t="auditLead"></p>
+        <div
+          class="t-duo"
+          id="tSites"
+          role="group"
+          aria-live="polite"
+          data-label="perDataset"
+        ></div>
+        <p data-t="sceneHint"></p>
+        <div class="t-card">
+          <div class="t-bar">
+            <h3 data-t="auditChoose"></h3>
+            <span data-t="inspectGroup"></span>
+          </div>
+          <div id="tByView"></div>
+        </div>
+        <div class="t-card">
+          <div class="t-bar">
+            <h3 data-t="timeTitle"></h3>
+            <strong id="tWhichCamera"></strong>
+          </div>
+          <p data-t="timelineNote"></p>
+          <div id="tBlocks" role="group" data-label="rankShift"></div>
+          <div id="tBlockDetails" aria-live="polite"></div>
+          <details class="t-more">
+            <summary data-t="auditDetails"></summary>
+            <p data-t="auditFixed"></p>
+            <div id="tScoreAudit"></div>
+            <div id="tHeights"></div>
+          </details>
+        </div>
+        <p data-t="rankOnly"></p>
+        <p data-t="auditScope"></p>
+        <div class="t-row t-links">
+          <button data-go="score" data-t="toScore"></button>
+          <a href="outputs/tiles-support.json" data-t="auditData"></a>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/research/support-plan.json"
+            rel="noreferrer"
+            data-t="followup"
+          ></a>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/support.md"
+            id="tMethodPaper"
+            rel="noreferrer"
+            data-t="auditHow"
           ></a>
         </div>
       </div>
@@ -568,6 +661,7 @@
     <script src="tiles-source.js"></script>
     <script src="tiles-preview.js"></script>
     <script src="tiles-infer.js"></script>
+    <script src="tiles-audit.js"></script>
     <script src="tiles.js"></script>
   </body>
 </html>

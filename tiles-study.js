@@ -52,7 +52,8 @@ window.TilesStudy = ({ $, t, set, el, press, fmt, update }) => {
       row.append(h);
       for (const n of entries) {
         const cell = row.insertCell();
-        if (typeof n === "number") cell.textContent = fmt(n);
+        if (typeof n === "string") cell.textContent = n;
+        else if (typeof n === "number") cell.textContent = fmt(n);
         else {
           cell.textContent = signed(n.delta);
           cell.dataset.tone = tone(n.delta);
@@ -290,5 +291,5 @@ window.TilesStudy = ({ $, t, set, el, press, fmt, update }) => {
     drawScore(clusters, s, pic);
   }
   $("Square").oninput = synthetic;
-  return { study, motion, score, drawScore };
+  return { study, motion, score, drawScore, table };
 };

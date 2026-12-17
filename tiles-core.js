@@ -9,6 +9,7 @@
 })(globalThis, (F, B) => {
   "use strict";
   const pins = Object.freeze({
+    audit: "608679b8373b5352bac1f8b65246dc04ce1da04815f4c0963f53da2e9f5b9b89",
     frames: "079192db288e99be32a3cb15b050e62304ba16982c4d64a7ae611268c66c2997",
     results: "a0c811c9cc850d5cb7a828c4fd34d4cd7480fcd7c196f2522559e5dff77e6fbc",
     clusters:
@@ -18,7 +19,13 @@
     parity: "d6d2ed817469730ee7c56e3eab9d3b1d1f262a4cfec61ca9ee7dc51006a9fd5e",
   });
   const cameras = ["G424", "G340", "G423"],
-    views = ["frame", "local", "study", "motion", "score"];
+    views = ["frame", "local", "study", "motion", "score", "audit"];
+  const groups = Object.freeze({
+    meva: cameras,
+    campus2: ["F2C17", "F2C24"],
+    campus1: ["F1C1", "F1C2", "F1C12"],
+  });
+  const auditCams = Object.freeze(Object.values(groups).flat());
   const models = ["scale", "vehicle"],
     detectors = { scale: "YOLO26s", vehicle: "YOLO11n" };
   const methods = ["whole", "tiles", "nms", "F2", "F3"],
@@ -63,6 +70,12 @@
       rate: pick("rate", rates),
       group: pick("group", strata),
       pool: pick("pool", ["nms", "whole"]),
+      auditCam: pick("camera", auditCams, "G424"),
+      period: pick(
+        "period",
+        Array.from({ length: 10 }, (_, i) => String(i)),
+        "3",
+      ),
       condition: pick("condition", ["aligned", "floor", "omit"]),
     };
     return entry;
@@ -83,6 +96,10 @@
       p.set("box", s.box + 1);
       p.set("left", s.left);
       p.set("right", s.right);
+    } else if (s.view === "audit") {
+      p.set("camera", s.auditCam);
+      p.set("condition", s.condition);
+      p.set("period", s.period);
     } else p.set("site", s.site);
     if (s.view === "motion") {
       for (const k of ["pool", "rate", "group"]) p.set(k, s[k]);
@@ -268,6 +285,8 @@
   return Object.freeze({
     pins,
     cameras,
+    groups,
+    auditCams,
     views,
     models,
     detectors,

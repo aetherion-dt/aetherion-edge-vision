@@ -22,7 +22,7 @@
 
 [![同じ作業員を拡大した画面。白い破線の注釈4に対応したのは右の F2 です。](docs/images/tiles/frame.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4)
 
-[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 静止画を抜粋し拡大、枠を追加](media/SOURCES.ja.md#tiles-credits) · [スマートフォン表示](docs/images/tiles/phone.ja.jpg) · [手順と注意点](docs/tiles.ja.md)
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 静止画を抜粋し拡大、枠を追加](media/SOURCES.ja.md#tiles-credits) · [スマートフォン表示](docs/images/tiles/phone.ja.jpg) · [手順と注意点](docs/tiles.ja.md) · [カメラ8台で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=audit) · [得点を補正すると、見つかる人は増えるか](docs/support.ja.md)
 
 **900枚全体では** YOLO26s、1画面最大12枠、IoU 0.50以上の条件で、F2 は NMS が取りこぼした注釈を171件拾い、NMS が捉えた141件を逃しました。上限を24枠にすると差は +30件から −44件に逆転します。1施設での演出映像で、すべての人に注釈があるわけではありません。
 

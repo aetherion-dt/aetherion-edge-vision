@@ -454,3 +454,7 @@ research/support_sample.py text eol=lf
 research/support_stats.py text eol=lf
 research/check-tiles.cjs text eol=lf
 research/capture-tiles.cjs text eol=lf
+outputs/tiles-support.json text eol=lf
+research/support_report.py text eol=lf
+test_support.py text eol=lf
+tiles-audit.js text eol=lf

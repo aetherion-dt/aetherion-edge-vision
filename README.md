@@ -22,7 +22,7 @@ The person bent over near the cones is just **52 pixels tall** in the annotation
 
 [![One distant worker in the same crop. NMS misses annotation 4 and SCAHI F2 matches it.](docs/images/tiles/frame.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4)
 
-[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Selected frames, crops and overlays](media/SOURCES.md#tiles-credits) · [Try it on a phone](docs/images/tiles/phone.jpg) · [Method and limits](docs/tiles.md)
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Selected frames, crops and overlays](media/SOURCES.md#tiles-credits) · [Try it on a phone](docs/images/tiles/phone.jpg) · [Method and limits](docs/tiles.md) · [Compare all eight cameras](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=audit) · [Does fixing a ranking score help find people?](docs/support.md)
 
 **What changes across 900 frames?** With YOLO26s and IoU ≥ 0.50, F2 matched 171 annotations NMS missed and lost 141 that NMS matched at the 12-box limit. Raise the limit to 24 and the difference flips from +30 to −44. All three views are from one staged facility. The annotations are incomplete.
 

@@ -334,4 +334,4 @@ CPU 実験と同じ公開動画3本から1フレームずつ取り出し、音�
 
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
 
-各言語の [Chrome 画面6枚](../docs/images/tiles) のうち、frame・phone・score は G424、live は G340 の画像を使用しています。live はブラウザー上で ONNX モデルを実行した結果です。study と motion は集計画面です。注釈と枠を含む部分を JPEG に切り出しました。個人のファイルやウェブカメラの映像は使用していません。
+各言語の [Chrome 画面7枚](../docs/images/tiles) のうち、frame・phone・score は G424、live は G340 の画像を使用しています。live はブラウザー上で ONNX モデルを実行した結果です。study、motion、audit は集計画面です。注釈と枠を含む部分を JPEG に切り出しました。個人のファイルやウェブカメラの映像は使用していません。

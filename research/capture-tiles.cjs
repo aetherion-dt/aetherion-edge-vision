@@ -76,6 +76,14 @@ async function capture() {
         ],
         ["score", 1480, true, "view=score", ".t-kicker", "#tMove"],
         [
+          "audit",
+          1480,
+          true,
+          "view=audit&camera=G424&period=3",
+          ".t-kicker",
+          "#tByView",
+        ],
+        [
           "live",
           1540,
           true,

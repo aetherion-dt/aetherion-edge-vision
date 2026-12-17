@@ -1542,3 +1542,272 @@ html.day #tiles select:hover {
 #tiles .t-thumb > span {
   white-space: nowrap;
 }
+/* Keep the two datasets side by side and the subsections for the two
+   campus scenarios separate. The 30 s bars show counts, never certainty. */
+#tAudit .t-card,
+#tSites {
+  margin-block: 14px;
+}
+#tAudit .t-duo .t-card {
+  margin-block: 0;
+}
+#tSites h3 {
+  font-size: 22px;
+}
+#tSites .t-auditName {
+  display: grid;
+  gap: 2px;
+}
+#tiles #tSites .t-delta {
+  font-weight: 740;
+  font-size: 34px;
+  color: var(--tone, var(--ink));
+  line-height: 1.2;
+}
+#tSites .t-card > b {
+  display: block;
+  font-size: 16px;
+}
+#tSites .t-gains {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+#tSites .t-bar strong {
+  color: var(--tone, var(--ink));
+  font-size: 16px;
+}
+#tSites .t-bar span,
+#tAudit .t-bar > span:not(.t-pin) {
+  font-size: 14px;
+  color: var(--dim);
+}
+#tSites .t-peakRatio {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--well);
+}
+#tSites .t-peakRatio p {
+  font-size: 13px;
+}
+#tSites .t-track {
+  background: var(--edge);
+  height: 11px;
+  margin: 8px 0;
+}
+#tByView {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#tByView h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding-bottom: 4px;
+  font-weight: 620;
+}
+#tByView h4 small {
+  font-weight: 500;
+}
+#tiles #tByView button {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) 1fr 41px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-block: 6px;
+  padding-inline: 10px;
+}
+#tByView button strong {
+  text-align: left;
+}
+#tByView button span {
+  color: var(--dim);
+  font-weight: 560;
+}
+#tByView button b {
+  font-size: 17px;
+  color: var(--tone, var(--ink));
+  text-align: right;
+}
+#tByView .t-subset {
+  border: 0;
+  border-radius: 10px;
+}
+#tBlocks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 7px;
+}
+#tiles #tBlocks button {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  justify-items: stretch;
+  padding: 6px;
+}
+#tBlocks button span {
+  border-radius: 6px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 72px;
+  background: var(--well);
+}
+#tBlocks button i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--violet);
+  border-radius: 4px;
+}
+#tBlocks button[aria-pressed="true"] i {
+  background: var(--accent);
+}
+#tBlocks small {
+  font-size: 13px;
+}
+#tBlockDetails {
+  font-size: 15px;
+  font-weight: 600;
+}
+#tAudit details .t-reportTable {
+  margin-block: 12px;
+}
+#tAudit .t-more {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+#tAudit .t-more p {
+  margin-top: 12px;
+}
+#tAudit p + p {
+  margin-top: 5px;
+}
+#tAudit .t-settings {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+@media (max-width: 1170px) {
+  #tiles #tTabs button {
+    padding-inline: 8px;
+  }
+  #tByView h4 {
+    align-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #tSites .t-gains {
+    gap: 7px;
+  }
+  #tSites .t-gains .t-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+@media (max-width: 920px) {
+  #tByView {
+    gap: 10px;
+  }
+  #tiles #tByView button {
+    padding-inline: 7px;
+    gap: 4px;
+    grid-template-columns: 60px 1fr 32px;
+  }
+  #tiles #tTabs button {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  #tiles #tTabs button:not(:first-child) svg {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #tiles #tTabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #tiles #tTabs button:not(:first-child) svg {
+    display: block;
+  }
+  #tByView {
+    grid-template-columns: 1fr;
+  }
+  #tByView h4 {
+    flex-direction: row;
+    align-content: space-between;
+  }
+  #tiles #tAudit .t-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 5px 9px;
+  }
+  #tiles #tAudit .t-settings label {
+    display: grid;
+    gap: 4px;
+  }
+  #tiles #tAudit .t-settings select {
+    width: 100%;
+  }
+  #tBlocks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #tBlocks button span {
+    height: 39px;
+  }
+  #tBlocks small {
+    font-size: 12px;
+  }
+  #tiles #tSites .t-card {
+    padding: 12px;
+  }
+  #tAudit .t-reportHead {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #tAudit .t-reportHead > .t-pin {
+    justify-self: start;
+  }
+  #tSites .t-gains .t-bar {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+}
+@media (max-width: 410px) {
+  #tiles #tTabs button {
+    font-size: 11.5px;
+  }
+  #tiles #tTabs {
+    gap: 3px;
+  }
+  #tSites .t-gains .t-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  #tAudit .t-gains span {
+    font-size: 13px;
+  }
+  #tAudit .t-card .t-bar {
+    gap: 5px;
+  }
+}
+@media (max-width: 343px) {
+  #tiles #tTabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #tiles #tTabs button {
+    min-height: 41px;
+    flex-direction: row;
+  }
+  #tBlocks {
+    gap: 4px;
+  }
+}

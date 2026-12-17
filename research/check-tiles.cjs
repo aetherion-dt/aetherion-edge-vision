@@ -104,6 +104,55 @@ function unit() {
         }
     }
   }
+  const V = require("../tiles-audit.js"),
+    audit = require("../outputs/tiles-support.json");
+  assert.equal(sha("outputs/tiles-support.json"), H.pins.audit);
+  V.verify(audit);
+  assert.deepEqual(
+    [
+      V.record(audit, frame, V.sites.MEVA).diff,
+      V.record(audit, frame, V.sites.MEVA).lead,
+    ],
+    [17, 139],
+  );
+  assert.throws(() => V.record(audit, frame, ["G340", "G340"]));
+  assert.throws(() => V.record(audit, frame, ["F2C17", "G424"]));
+  assert.throws(() => V.verify({ ...audit, plan: "bad" }));
+  assert.equal(H.read("?view=audit&camera=none&period=-1").auditCam, "G424");
+  for (const model of H.models)
+    for (const condition of ["aligned", "floor", "omit"])
+      for (const cap of H.limits)
+        for (const cut of H.cuts) {
+          for (const cameras of Object.values(V.sites)) {
+            const test = {
+              ...frame,
+              view: "audit",
+              model,
+              condition,
+              cap,
+              cut,
+              auditCam: cameras.at(-1),
+              period: "6",
+            };
+            assert.deepEqual(H.read(H.canonical(test, "ja")), test);
+            const all = V.record(audit, test, cameras);
+            assert.equal(
+              all.diff,
+              cameras.reduce(
+                (sum, c) => sum + V.record(audit, test, [c]).diff,
+                0,
+              ),
+            );
+            assert.equal(
+              all.scores.frames,
+              cameras.reduce((sum, c) => sum + audit.sources[c].seconds, 0),
+            );
+            assert.equal(
+              V.blocks(audit, test).at(-1).end,
+              audit.sources[test.auditCam].seconds,
+            );
+          }
+        }
   const reported = H.motion(data, { ...frame, rate: "sparse" });
   assert.deepEqual(
     [
@@ -268,6 +317,11 @@ async function browser(url) {
           /[가-힣]/.test(document.getElementById("tiles").innerText)
         )
           wrong.push("language");
+        for (const label of document.querySelectorAll("#tTabs .t-mini")) {
+          const box = label.getBoundingClientRect();
+          if (box.height > parseFloat(getComputedStyle(label).lineHeight) + 1)
+            wrong.push("wrapped " + label.textContent);
+        }
         for (const canvas of document.querySelectorAll(".t-feed canvas")) {
           const img = canvas.getBoundingClientRect();
           if (!img.width) continue;
@@ -335,11 +389,13 @@ async function browser(url) {
         ["study", "Study"],
         ["motion", "Motion"],
         ["score", "Score"],
+        ["audit", "Audit"],
         ["local", "Personal"],
       ]) {
         await to(view, id);
         const sizes = [
           [320, 568],
+          [344, 650],
           [390, 844],
           [844, 390],
           [1170, 790],
@@ -370,6 +426,30 @@ async function browser(url) {
     await select("Feed", "whole");
     await click("[data-rate=gap]");
     assert.equal(await p.locator("[data-tick=empty]").count(), 2);
+    await to("audit", "Audit");
+    await select("AuditModel", "scale");
+    await select("Method", "aligned");
+    await select("AuditCap", "12");
+    await select("AuditCut", "50");
+    assert.match(await text("Sites"), /\+17/);
+    assert.equal(await p.locator("#tByView button").count(), 8);
+    await click("#tAudit details summary");
+    for (const cam of H.auditCams) {
+      await click("[data-subset=" + cam + "]");
+      assert((await text("WhichCamera")).startsWith(cam));
+    }
+    await select("Method", "floor");
+    await select("AuditModel", "vehicle");
+    await select("AuditCap", "4");
+    await select("AuditCut", "70");
+    await click("#tBlocks button:last-child");
+    await p.waitForFunction(
+      () => new URL(location.href).searchParams.get("period") === "9",
+    );
+    assert.match(await text("BlockDetails"), /270/);
+    assert(!(await text("ScoreAudit")).match(/NaN|undefined/));
+    await check("audit details", 320, 650);
+    await select("Method", "aligned");
     await to("score", "Score");
     for (const [k, word] of [
       ["aligned", "27"],

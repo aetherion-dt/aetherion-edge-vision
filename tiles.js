@@ -50,6 +50,7 @@
     phase = "idle";
   let data = null,
     frames = null,
+    cohorts = null,
     clusters = null,
     frame = null,
     reference = null;
@@ -72,6 +73,7 @@
   });
   const base = { $, el, set, press, t, fmt };
   const study = TilesStudy({ ...base, update });
+  const audit = TilesAudit({ ...base, update, table: study.table });
   const panel = TilesPreview({ ...base, choose });
   const device = TilesInference({
     ...base,
@@ -128,6 +130,7 @@
     const project =
       "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/";
     const suffix = locale() === "en" ? ".md" : "." + locale() + ".md";
+    $("MethodPaper").href = project + "docs/support" + suffix;
     $("Notes").href = project + "docs/tiles" + suffix;
     $("Credit").href = project + "media/SOURCES" + suffix + "#tiles-credits";
     for (const k of ["Left", "Right"]) {
@@ -160,6 +163,10 @@
     for (const [name, k] of Object.entries({
       Detector: "model",
       StudyModel: "model",
+      AuditModel: "model",
+      Method: "condition",
+      AuditCap: "cap",
+      AuditCut: "cut",
       Left: "left",
       Right: "right",
       Limit: "cap",
@@ -178,6 +185,7 @@
       phase !== "ready" || !["study", "motion"].includes(s.view);
     $("Study").hidden = s.view !== "study";
     $("Motion").hidden = s.view !== "motion";
+    $("Audit").hidden = phase !== "ready" || s.view !== "audit";
     $("Score").hidden = phase !== "ready" || s.view !== "score";
     $("Work").hidden = !pic || !["frame", "local"].includes(s.view);
     $("Work").setAttribute("aria-busy", String(phase === "loading"));
@@ -219,6 +227,9 @@
         break;
       case "motion":
         study.motion(data, s);
+        break;
+      case "audit":
+        audit.render(cohorts, s);
         break;
       case "score":
         study.score(clusters, s, pic);
@@ -314,6 +325,17 @@
         current();
         pic = canvas;
         frame = chosen;
+      } else if (s.view === "audit") {
+        if (!cohorts) {
+          const r = await C.json(
+            "outputs/tiles-support.json",
+            H.pins.audit,
+            signal,
+          );
+          current();
+          TilesAuditLogic.verify(r);
+          cohorts = r;
+        }
       } else if (!data) {
         const result = await C.json(
           "outputs/tiles.json",
@@ -393,6 +415,10 @@
   for (const [id, k] of Object.entries({
     Detector: "model",
     StudyModel: "model",
+    AuditModel: "model",
+    Method: "condition",
+    AuditCap: "cap",
+    AuditCut: "cut",
     Left: "left",
     Right: "right",
     Limit: "cap",

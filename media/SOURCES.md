@@ -333,4 +333,4 @@ The three views are drawn from the same licensed material as the CPU comparison.
 
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
 
-The six [Chrome captures](../docs/images/tiles) per language show the interface and counts. Frame, phone and score use G424. Live uses G340 after one local ONNX run. Study and motion show aggregates. JPEG crops include labels and overlays. No personal input or camera feed appears in these captures.
+The seven [Chrome captures](../docs/images/tiles) per language show the interface and counts. Frame, phone and score use G424. Live uses G340 after one local ONNX run. Study, motion and audit show aggregates. JPEG crops include labels and overlays. No personal input or camera feed appears in these captures.
