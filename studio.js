@@ -194,9 +194,12 @@
     // The async search panel is inserted above these anchors. Keep a
     // deep link in view while loading, unless the visitor starts navigating.
     const anchor = location.hash;
-    const restore = ["#source-clock", "#field-check", "#source-audit"].includes(
-      anchor,
-    );
+    const restore = [
+      "#source-clock",
+      "#field-check",
+      "#field-streams",
+      "#source-audit",
+    ].includes(anchor);
     const navigation = new AbortController();
     if (restore)
       for (const event of ["wheel", "touchstart", "pointerdown", "keydown"])

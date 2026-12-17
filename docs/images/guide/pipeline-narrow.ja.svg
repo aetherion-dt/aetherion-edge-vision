@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="492" viewBox="0 0 520 492" role="img" aria-labelledby="name desc">
+<title id="name">同じフレームで2モデルを比較</title><desc id="desc">同じフレームを2つのワーカーに渡し、両方の結果を待ちます。</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">
+<rect x="0" y="0" width="520" height="492" rx="24" fill="#0b1c31"/>
+<text x="26" y="39" font-size="28" font-weight="760" fill="#f6faff" text-anchor="start">同じフレームで2モデルを比較</text>
+<rect x="24" y="66" width="472" height="82" rx="14" fill="#132d47"/>
+<rect x="43" y="79" width="69" height="44" rx="6" fill="#46607c"/>
+<rect x="48" y="85" width="69" height="44" rx="6" fill="#80a1b9"/>
+<rect x="53" y="91" width="69" height="44" rx="6" fill="#13354c"/>
+<path d="M70 101 h34 v23 H70 z" stroke="#69efd7" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="149" y="100" font-size="24" font-weight="730" fill="#f6faff" text-anchor="start">フレームを選択</text>
+<text x="149" y="128" font-size="19" font-weight="500" fill="#b8cde0" text-anchor="start">サンプル・動画・カメラ</text>
+<path d="M260 148 V171 H137 v22 m-7 -8 l7 8 7 -8" stroke="#69efd7" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="202" width="226" height="98" rx="14" fill="#132d47"/>
+<rect x="24" y="202" width="6" height="98" rx="3" fill="#69efd7"/>
+<text x="137" y="241" font-size="25" font-weight="760" fill="#69efd7" text-anchor="middle">A   YOLO11n</text>
+<text x="137" y="274" font-size="19" font-weight="600" fill="#b8cde0" text-anchor="middle">Worker 1   /   WASM</text>
+<path d="M137 300 V324 H260" stroke="#69efd7" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260 148 V171 H383 v22 m-7 -8 l7 8 7 -8" stroke="#ffbd66" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="270" y="202" width="226" height="98" rx="14" fill="#132d47"/>
+<rect x="270" y="202" width="6" height="98" rx="3" fill="#ffbd66"/>
+<text x="383" y="241" font-size="25" font-weight="760" fill="#ffbd66" text-anchor="middle">B   YOLO26n</text>
+<text x="383" y="274" font-size="19" font-weight="600" fill="#b8cde0" text-anchor="middle">Worker 2   /   WASM</text>
+<path d="M383 300 V324 H260" stroke="#ffbd66" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260 324 v23 m-7 -8 l7 8 7 -8" stroke="#b8cde0" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="356" width="472" height="112" rx="14" fill="#132d47"/>
+<rect x="44" y="378" width="91" height="68" rx="7" fill="#0b1c31"/>
+<path d="M85 392 H55 V433 H85" stroke="#69efd7" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93 388 H124 V431 H93" stroke="#ffbd66" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 383 V441" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="89" cy="412" r="6" fill="#ffffff"/>
+<text x="154" y="405" font-size="24" font-weight="730" fill="#f6faff" text-anchor="start">両方の結果がそろったら</text>
+<text x="154" y="435" font-size="21" font-weight="500" fill="#b8cde0" text-anchor="start">境界線を動かして比較</text>
+</g>
+</svg>

@@ -120,6 +120,49 @@ const test = async (b) => {
   assert.equal(count, 2);
   await area.locator("summary").click();
   await page.waitForFunction(() => !location.hash);
+  // Force content above the anchor to arrive late. Do not pull the page
+  // back down when the visitor has already started using the keyboard.
+  for (const navigate of [false, true]) {
+    let release;
+    const gate = new Promise((finish) => {
+      release = finish;
+    });
+    const pattern = "**/outputs/moments.json";
+    await page.route(pattern, async (route) => {
+      await gate;
+      await route.fallback();
+    });
+    await page.goto(at("ko", navigate ? 2 : 3, 4), {
+      waitUntil: "domcontentloaded",
+    });
+    await page.locator("#fsRead").waitFor();
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      for (let n = 0; n < 4; n++) await new Promise(requestAnimationFrame);
+    });
+    if (navigate) {
+      await page.keyboard.press("Home");
+      await page.evaluate(() =>
+        window.scrollTo({ top: 0, behavior: "instant" }),
+      );
+    }
+    release();
+    await page.locator("#momentCover img").waitFor();
+    await page.evaluate(async () => {
+      await document.querySelector("#momentCover img").decode();
+      await document.fonts.ready;
+      for (let n = 0; n < 4; n++) await new Promise(requestAnimationFrame);
+    });
+    const top = await area.evaluate((el) => el.getBoundingClientRect().top);
+    if (!navigate)
+      assert(top >= -2 && top < 140, "Deep link shifted to y=" + top);
+    else
+      assert(
+        (await page.evaluate(() => window.scrollY)) < 8,
+        "User scroll was lost",
+      );
+    await page.unroute(pattern);
+  }
   const out = path.resolve(__dirname, "../work/streams-test");
   if (process.env.CAPTURE === "yes") fs.mkdirSync(out, { recursive: true });
   for (const lang of ["ko", "en", "ja"]) {

@@ -22,13 +22,13 @@ def load(stem):
 
 
 class Figure:
-    def __init__(self, height, title, desc, dark=False):
+    def __init__(self, height, title, desc, dark=False, width=1200):
         self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="name desc">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="name desc">',
             f'<title id="name">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>',
             '<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK KR, Noto Sans CJK JP, sans-serif">',
         ]
-        self.box(0, 0, 1200, height, DEEP if dark else PAPER, 24)
+        self.box(0, 0, width, height, DEEP if dark else PAPER, 24)
         self.title = title
         self.color = "#f6faff" if dark else INK
 
@@ -441,6 +441,119 @@ def compression(t, number="03"):
     return g.finish()
 
 
+def narrow_pipeline(t):
+    title = t("One frame, two models", "하나의 프레임, 두 모델", "同じフレームで2モデルを比較")
+    desc = t(
+        "The browser gives two workers the same frame and waits for both.",
+        "브라우저가 같은 프레임을 두 워커에 보내 두 결과를 기다립니다.",
+        "同じフレームを2つのワーカーに渡し、両方の結果を待ちます。",
+    )
+    g = Figure(492, title, desc, True, 520)
+    g.text(26, 39, title, 28, None, 760)
+    g.box(24, 66, 472, 82, PANEL, 14)
+    for i, fill in enumerate(("#46607c", "#80a1b9", "#13354c")):
+        g.box(43 + 5*i, 79 + 6*i, 69, 44, fill, 6)
+    g.line("M70 101 h34 v23 H70 z", GREEN, 2.5)
+    g.text(149, 100, t("Select a frame", "비교할 장면 선택", "フレームを選択"), 24, None, 730)
+    g.text(149, 128, t("Sample, local file or camera", "샘플·내 파일·웹캠", "サンプル・動画・カメラ"), 19, PALE)
+    for j, color in enumerate((GREEN, AMBER)):
+        x = 137 + 246 * j
+        g.line(f"M260 148 V171 H{x} v22 m-7 -8 l7 8 7 -8", color, 3)
+        g.box(x-113, 202, 226, 98, PANEL, 14)
+        g.box(x-113, 202, 6, 98, color, 3)
+        g.text(x, 241, ("A   YOLO11n", "B   YOLO26n")[j], 25, color, 760, "middle")
+        g.text(x, 274, f"Worker {j+1}   /   WASM", 19, PALE, 600, "middle")
+        g.line(f"M{x} 300 V324 H260", color, 3)
+    g.line("M260 324 v23 m-7 -8 l7 8 7 -8", PALE, 3)
+    g.box(24, 356, 472, 112, PANEL, 14)
+    g.box(44, 378, 91, 68, DEEP, 7)
+    g.line("M85 392 H55 V433 H85", GREEN, 3)
+    g.line("M93 388 H124 V431 H93", AMBER, 3)
+    g.line("M89 383 V441", "#ffffff", 2)
+    g.dot(89, 412, 6, "#ffffff")
+    g.text(154, 405, t("Wait for both results", "두 결과가 도착하면", "両方の結果がそろったら"), 24, None, 730)
+    g.text(154, 435, t("Compare the split view", "경계선을 옮겨 비교", "境界線を動かして比較"), 21, PALE)
+    return g.finish()
+
+
+def narrow_frames(t):
+    frames, raw = truck_data()
+    cut = raw["iou"]
+    title = t("One truck, ten frames", "트럭 한 대, 프레임 열 장", "1台を10フレームで比較")
+    desc = t("Best IoU per model", "모델별 최대 IoU", "モデル別の最大IoU")
+    g = Figure(684, title, desc, False, 520)
+    g.text(24, 43, title, 27, INK, 760)
+    g.text(24, 83, desc, 21, MUTED, 650)
+    g.box(306, 55, 190, 39, "#deeee9", 18)
+    g.text(401, 82, f"IoU ≥ {cut:.2f}", 22, TEAL, 770, "middle")
+    g.text(70, 138, t("Frame", "프레임", "フレーム"), 19, MUTED, 660, "middle")
+    g.line("M24 605 H496", LINE, 2)
+    g.text(70, 651, t("Hits", "적중", "一致"), 20, MUTED, 700, "middle")
+    for j, (n, pair) in enumerate(frames):
+        y = 154 + 44*j
+        split = (pair[0] >= cut) != (pair[1] >= cut)
+        if split:
+            g.box(23, y+4, 5, 29, RUST, 2)
+        g.text(70, y+27, f"{n:03d}", 22, RUST if split else MUTED, 730, "middle")
+        for i, value in enumerate(pair):
+            x = 122 + i*190
+            hit = value >= cut
+            g.box(x, y, 183, 38, "#d4eee8" if hit else "#ffead5", 8)
+            g.text(x+91, y+27, f"{value:.4f}", 23, TEAL if hit else RUST, 730, "middle")
+    for i, name in enumerate(["YOLO11n", "YOLO26n"]):
+        x = 213 + 190*i
+        count = sum(p[i] >= cut for _, p in frames)
+        g.text(x, 138, name, 23, INK, 740, "middle")
+        g.text(x, 652, f"{count}/{len(frames)}", 27,
+               TEAL if count == len(frames) else RUST, 770, "middle")
+    return g.finish()
+
+
+def narrow_compression(t):
+    report = load("detector-stress")
+    rows = {r["key"]: r["cells"] for r in report["summary"]}
+    n, small = len(report["rows"]), report["truth"][1]
+    title = t("JPEG recompression", "JPEG 재압축 전후", "JPEG再圧縮の前後")
+    desc = t("Fixed thresholds", "점수 기준 고정", "しきい値は固定")
+    g = Figure(629, title, desc, True, 520)
+    g.text(26, 42, title, 27, None, 760)
+    g.text(494, 42, t(f"{n} photos", f"사진 {n}장", f"写真{n}枚"), 20, PALE, 640, "end")
+    for i, color in enumerate((GREEN, AMBER)):
+        name, cut = report["policies"][i]
+        x = (37, 247)[i]
+        if i:
+            g.box(x-6, 73, 12, 12, color, 1)
+        else:
+            g.dot(x, 79, 7, color)
+        g.text(x+15, 86, f"{name} / {cut:.2f}", 19, color, 740)
+    for j, (col, caption, cap) in enumerate([
+        (2, t(f"Small people found / {small}", f"작은 사람 {small}건 중 적중 수",
+              f"小さく写る人物{small}件のうち正検出"), 320),
+        (1, t("False positives, all sizes", "모든 크기의 사람 오탐 수", "誤検出数・全サイズ"), 130),
+    ]):
+        top = 113 + 253*j
+        g.box(22, top, 476, 237, PANEL, 14)
+        g.text(43, top+37, caption, 22, None, 730)
+        g.text(119, top+214, t("Original", "원본", "元の画像"), 20, PALE, 630, "middle")
+        g.text(401, top+214, "JPEG Q30", 20, PALE, 630, "middle")
+        for i, color in enumerate((GREEN, AMBER)):
+            pts = []
+            for k, key in enumerate(("original", "jpeg")):
+                val = rows[key][i]["counts"][col]
+                x = 119 + 282*k
+                y = round(top + 202 - 148*val/cap, 1)
+                pts.append((x, y))
+                if i:
+                    g.box(x-6, y-6, 12, 12, color, 1)
+                else:
+                    g.dot(x, y, 7, color)
+                above = val > rows[key][1-i]["counts"][col]
+                g.text(x+(18 if k else -18), y+(-3 if above else 18),
+                       str(val), 24, color, 780, "start" if k else "end")
+            g.line("M{} {} L{} {}".format(*pts[0], *pts[1]), color, 3.5)
+    return g.finish()
+
+
 def render():
     for i, suffix in enumerate(("", ".ko", ".ja")):
 
@@ -452,6 +565,9 @@ def render():
             ("frames", disagreement),
             ("costs", costs),
             ("compression", compression),
+            ("pipeline-narrow", narrow_pipeline),
+            ("frames-narrow", narrow_frames),
+            ("compression-narrow", narrow_compression),
         ]:
             yield DEST / (name + suffix + ".svg"), draw(t)
 

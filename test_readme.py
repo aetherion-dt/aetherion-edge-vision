@@ -1,0 +1,123 @@
+"""Keep the entry points, figures and reported observations consistent."""
+
+import hashlib
+import html
+import re
+from collections import Counter
+from pathlib import Path
+from unittest import TestCase
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from research import render_guide as guide
+
+
+ROOT = Path(__file__).resolve().parent
+LANGS = [("en", ""), ("ko", ".ko"), ("ja", ".ja")]
+CHAPTERS = ["views", "browser", "falls", "tracking", "channels", "detectors", "local"]
+
+
+def references(source):
+    for link, attr in re.findall(r'\]\(([^) ]+)\)|(?:href|src|srcset)="([^"]+)"', source):
+        yield html.unescape(link or attr)
+
+
+def without_locale(ref):
+    ref = re.sub(r"lang=(en|ko|ja)\b", "lang=*", ref)
+    ref = re.sub(r"\.(ko|ja)(?=\.(md|jpg|svg|html)\b)", "", ref)
+    return re.sub(r"-(EN|KO|JA)\.pdf$", ".pdf", ref)
+
+
+class StartGuide(TestCase):
+    def test_three_editions(self):
+        expected = {}
+        for lang, suffix in LANGS:
+            for name in ["README", *("docs/walkthrough/" + s for s in CHAPTERS)]:
+                page = ROOT / (name + suffix + ".md")
+                source = page.read_text(encoding="utf-8")
+                self.assertTrue(source.startswith("# "), name)
+                links = list(references(source))
+                for ref in links:
+                    u = urlsplit(ref)
+                    if u.hostname in ("aetherion-dt.github.io", "127.0.0.1"):
+                        if u.hostname != "127.0.0.1":
+                            self.assertTrue(u.path.startswith("/aetherion-edge-vision/"))
+                            dest = u.path.removeprefix("/aetherion-edge-vision/")
+                            self.assertTrue((ROOT / (dest or "index.html")).is_file(), ref)
+                        if "lang" in parse_qs(u.query):
+                            self.assertEqual(parse_qs(u.query)["lang"], [lang], ref)
+                    elif u.scheme:
+                        self.assertEqual(u.scheme, "https", ref)
+                    else:
+                        path = (page.parent / unquote(u.path)).resolve() if u.path else page
+                        self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), ref)
+                if name == "README":
+                    self.assertEqual(source.count("<picture>"), 5)
+                    self.assertEqual(source.count('media="(max-width: 640px)"'), 5)
+                    for key in CHAPTERS:
+                        self.assertIn(f"docs/walkthrough/{key}{suffix}.md", links)
+                    for key in ("truck-reference", "detector-stress", "alert-playback",
+                                "plume", "focus-study"):
+                        self.assertIn(f"outputs/{key}.json", links)
+                normalized = Counter(map(without_locale, links))
+                self.assertEqual(expected.setdefault(name, normalized), normalized,
+                                 (name, lang, expected[name] - normalized, normalized - expected[name]))
+
+    def test_figures(self):
+        for path, data in guide.render():
+            self.assertEqual(path.read_text(encoding="utf-8"), data, path.name)
+        for row in (guide.DEST / "sha256.txt").read_text().splitlines():
+            digest, file = row.split("  ")
+            payload = (guide.DEST / file).read_bytes()
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), digest, file)
+
+    def check_numbers(self, *numbers):
+        for lang, suffix in LANGS:
+            source = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
+            visible = re.sub(r"\]\([^)]+\)|<[^>]+>", " ", source)
+            for value in numbers:
+                self.assertRegex(visible, r"(?<![\d.])" + re.escape(str(value)) + r"(?!\d)", lang)
+
+    def test_one_truck(self):
+        frames, reference = guide.truck_data()
+        cutoff = reference["iou"]
+        self.assertEqual((len(frames), cutoff), (10, 0.5))
+        self.assertEqual([sum(p[i] >= cutoff for _, p in frames) for i in (0, 1)], [10, 7])
+        self.assertEqual([n for n, (a, b) in frames if (a >= cutoff) != (b >= cutoff)],
+                         [48, 112, 144])
+        boundary = dict(frames)[112][1]
+        self.assertTrue(0.49 <= boundary < 0.50)
+        self.check_numbers("10/10", "7/10", f"{boundary:.4f}", "0.50", "0.49")
+
+    def test_pose(self):
+        clip = guide.load("alert-playback")["clips"]["backward"]["conditions"]["full"]
+        first = [clip[key]["alerts"][0][0] for key in ("trend", "instant")]
+        self.assertEqual(first, [3800, 4200])
+        self.check_numbers(*(f"{ms / 1000:.2f}" for ms in first))
+
+    def test_ppe(self):
+        condition = guide.load("focus-study")["results"]["native"]
+        self.assertEqual(condition["images"], 200)
+        model = condition["models"]["newppe"]
+        for key, matches, extra in [("full", 30, 8), ("focus", 56, 7)]:
+            d = model[key]["noHelmet"]
+            self.assertEqual((d["targets"], d["matched"], d["extra"]), (179, matches, extra))
+            self.assertEqual(d["missed"], 179 - matches)
+        self.check_numbers(200, 179, 30, 56, 123)
+
+    def test_flame(self):
+        models = guide.load("plume")["summary"]["flame"]["results"]
+        for name, false in [("fire", 15), ("viewer", 2)]:
+            d = models[name]["confirm"]
+            self.assertEqual([d[k] for k in ("P", "N", "TP", "FP")], [11, 16, 11, false])
+        self.check_numbers(11, 16, 15, 2, "0.25")
+
+    def test_jpeg(self):
+        stress = guide.load("detector-stress")
+        self.assertEqual(len(stress["rows"]), 300)
+        self.assertEqual(stress["policies"][:2], [["YOLO26s", 0.35], ["RT-DETRv4-S", 0.51]])
+        self.assertEqual(stress["truth"][1], 697)
+        matches = {row["key"]: [cell["counts"][2] for cell in row["cells"][:2]]
+                   for row in stress["summary"]}
+        self.assertEqual(matches["original"], [284, 259])
+        self.assertEqual(matches["jpeg"], [145, 170])
+        self.check_numbers(284, 259, 145, 170, "0.35", "0.51")

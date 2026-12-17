@@ -29,6 +29,7 @@ const locs = "en ko ja";
       const suffix = code === "en" ? "" : "." + code;
       const p = await b.newPage({
         viewport: { width: 1456, height: 1240 },
+        colorScheme: "dark",
         reducedMotion: "reduce",
         locale: code,
         deviceScaleFactor: 1.5,
@@ -131,6 +132,8 @@ const locs = "en ko ja";
         "scale",
       );
       await shot("inference", "#tExample", "#tBoards", 8, 9);
+      await p.setViewportSize({ width: 390, height: 844 });
+      await shot("worker-phone", "#tExample", "#tBoards", 6, 6);
       await p.close();
     }
     console.log("errors", errors);
