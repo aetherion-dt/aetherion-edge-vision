@@ -1004,6 +1004,10 @@ research/tiles_parity.py
 research/tiles_report.py
 research/tiles_score.py
 research/tiles_trial.py
+research/torso-export.txt
+research/torso-plan.json
+research/torso_data.py
+research/torso_export.py
 research/tracker-native.cjs
 research/tracker_rules.py
 research/trajectory.py

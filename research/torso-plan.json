@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "frozenBefore": "All ONNX runs on the selected photos. Selection used the COCO annotations. Model loading, export and engineering checks use non-study inputs.",
+  "question": "When the same shoulders and hips survive a four-pixel shift, how often do they also fit the labels? At the same number of kept poses, do shifts recover more correct torsos than sorting by detector score?",
+  "scope": "Paired, descriptive validation of a review rule on a subset of COCO val2017. It is neither a new dataset nor a guarantee of unseen training images. No track identities, fall detection, timing claims or safety decisions. Pixel height is not camera distance. This is not official COCO AP or a model ranking.",
+  "source": {
+    "labels": "Person keypoints, COCO 2017 v1.0 val, COCO Consortium, CC BY 4.0. Selection, derived error categories and pooled counts.",
+    "terms": "https://cocodataset.org/dataset/termsofuse.htm",
+    "attribution": "https://creativecommons.org/licenses/by/4.0/",
+    "photos": "Local evaluation only. License ID 4 indicates CC BY 2.0 in the release metadata. Separate photographers and source terms apply. No photos, URLs to individual photos or embedded metadata distributed.",
+    "annotations": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
+    "photosRoot": "https://s3.amazonaws.com/images.cocodataset.org/val2017/",
+    "labelsSHA256": "788e2dae83c86bd547be7fab269d6399df5671063d29a61360cdb2cc370d2b14",
+    "directoryTailBytes": 1000000,
+    "directoryTailSHA256": "09cc31ac775e066f58d76ca7c455732525657ae7deae6d47872ea2b5d5a117a2"
+  },
+  "enrollment": [
+    "Exclude 900 prior photos by index and check disjoint byte fingerprints. The 625-byte exclusion mask follows the 5000 image IDs in ascending order, most significant bit first. Every selected photo must agree with the validation ZIP directory size and CRC32.",
+    "Use all license-4 images without person crowd annotations and at least one complete torso, plus 50 controls with no person annotations. Rank controls by ascending SHA-256 of ev-pose-controls-v1/ followed by decimal image ID. A missing annotation does not prove absence.",
+    "A target has labeled coordinates for both shoulders and hips (COCO 5, 6, 11, 12 zero-based). Tag hidden if any is v=1, including positions inferred by annotators. Small means annotated height under 120 original pixels. Both tags can apply. Never use face geometry for scoring.",
+    "Report at image level, never deduplicate people across photos. No collection, model, threshold or inclusion changes in response to outcomes."
+  ],
+  "inputs": {
+    "environment": "Python 3.12.11, NumPy 2.2.6, OpenCV 4.12.0, ONNX Runtime 1.32.0 CPU, two intra-op threads and one inter-op thread on arm64 macOS. Run twice in separate processes and compare all score ranks and outcome counts. Save no images in reports.",
+    "conditions": [
+      "native",
+      "half"
+    ],
+    "native": "Decode each JPEG as 8-bit RGB ignoring EXIF orientation. Use native dimensions and annotation coordinates.",
+    "half": "Paired resolution stress. Downsample each axis to floor(size / 2) with OpenCV INTER_AREA and return to native dimensions with INTER_LINEAR_EXACT before testing shifts. Keep labels fixed. This does not simulate a particular camera.",
+    "shifts": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        -4
+      ]
+    ],
+    "warp": "Translate source pixels before resize. Pad with 114, use half-pixel bilinear interpolation with clamped taps and map predictions back by subtracting the shift. Keep full floating-point boxes and joints without clipping. No tracking or pooling across images.",
+    "yolo": "Both YOLO heads. Fit to centered 640 square using half-up integer size, left/top floor padding, round half up RGB, divide by 255 and cast to float32. Decode with unrounded uniform scale. Score at least 0.25, descending detector score then anchor index, suppress IoU strictly above 0.50.",
+    "rf": "RF-DETR Keypoint Preview. Stretch to 576 square, no antialias, RGB float in [0,1], channel means [0.485,0.456,0.406], SD [0.229,0.224,0.225]. Take the top 100 sigmoid logits over all classes before fusion, lower flat index on ties. Person class 1 uses slots 17 through 33. Apply the official 0.2 trace fusion over 17 joints and sigmoid findability. No NMS. Rank by fused score then query index.",
+    "differences": "Identical scene pixels and shifts. Different native resize, score definitions and compute budgets. Score thresholds do not make outputs calibrated or costs equal."
+  },
+  "models": {
+    "fall": {
+      "model": "YOLO11n Pose",
+      "license": "AGPL-3.0",
+      "ref": "browser-models.json#fall",
+      "onnxSHA256": "03d1f811198048b80f65b6ceeb6eb06f53fbcb818609c39539c9cae2f852966b"
+    },
+    "multi": {
+      "model": "YOLO26n Pose",
+      "license": "AGPL-3.0",
+      "ref": "browser-models.json#multi",
+      "onnxSHA256": "1ae2d703adde222642da15936666b990ce91505cc57845c66dbcefc2e72f96e9"
+    },
+    "rf": {
+      "model": "RF-DETR Keypoint Preview",
+      "license": "Apache-2.0",
+      "variant": "RFDETRKeypointPreview in rfdetr 1.13.2",
+      "docs": "https://rfdetr.roboflow.com/latest/learn/run/keypoints/",
+      "weights": "https://repo.roboflow.com/rfdetr/rf-detr-keypoint-preview-xlarge.pth",
+      "weightsSHA256": "2b70ddf51d2b9e026b340030c7d9bd2cdca2532d081ec16fce8d1695b0ce6d98",
+      "wheelSHA256": "52c8c543b91a4e7a17d1ba2797c5777ddd4080d00be74fd0e585b0ecd616f99c",
+      "onnxSHA256": "e27b4391d79a120e0b2f7ff7aec37e7be36fbdcd7e993e799386d5c1f393ac58"
+    }
+  },
+  "scoring": [
+    "For each view retain finite positive-size boxes with source centers inside the frame, model score >=0.25 and all four torso joint scores >=0.30. Order by score with deterministic ties.",
+    "Match eligible base poses once to complete labels by descending box IoU >=0.50, then prediction order and ascending annotation ID. A matched pose is correct if 2D root mean squared Euclidean error of the four named joints is at most 10% of the longer GT box side. Also report 5%. No left/right swaps.",
+    "After assignment, ignore an unmatched prediction only if it overlaps an incomplete person at IoU >=0.50 and no complete target at that threshold. All remaining unmatched predictions, including duplicates and control detections, count as incorrect under these annotations. A near miss is not proof of a false alarm.",
+    "For each direction match all eligible base poses to eligible shifted poses in descending IoU >=0.50, then base order and shifted order, once per endpoint, before any ignore decision. A vote requires four-joint RMS <=10% of the longer base prediction side. A failed pair consumes both endpoints. Retain >=3 votes out of 4. Do not rematch retained predictions to labels.",
+    "Compare against all eligible poses and top K at the same per-model, per-condition retained count, sorted by detector score. Also sort by weakest torso joint score and, for RF, by smaller findability-weighted mean trace over 17 joints. Ties use photo order then base order. Labels only adjudicate outcomes and determine the ignore mask."
+  ],
+  "analysis": {
+    "primary": "For each model on native photos, difference in number of correct poses (10% RMS) at equal K, repeat minus detector score. K includes all retained, non-ignored poses across the full slice. Recompute K and global ranks in each photo bootstrap. No selection of a winning model.",
+    "paired": "Secondary comparisons at 5%, above alternatives, half resolution, unchanged gate, correct retained / all targets, correct / retained, base rejection, unmatched counts, control photos with any accepted prediction, and counts by 0 to 4 votes. Report matched and correct by target height and visibility with all targets as denominator, counting misses.",
+    "resampling": "Draw 5000 paired resamples of the 296 photos with replacement via numpy.random.default_rng(261217).integers(0,296,(5000,296)). Reuse the same draws for all models and conditions. Report linearly interpolated 2.5 and 97.5 percentiles on differences in counts. No correction for related photos, dataset exposure or multiple comparisons. Intervals describe this selected slice.",
+    "records": "Publish aggregate counts and an auditable table of ranks, categories and counts by photo order. No identity, coordinates, raw scores, embeddings or temporal identifiers. A pixel-based proxy on annotated stills cannot estimate event recall, alert delay or field reliability."
+  },
+  "data": {
+    "annotationsBytes": 252907541,
+    "annotationsSHA256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+    "excludedMSB": "fffffffffffffff726dfed585f37dd2651d7ff9a77f302de2766942020201614420204123110094610000092223910802458980c351406042033026450300430108400640462040a10035201a148002a80c800c1040002103812c42030b00c020080000440808003054113280f220001e04880090023020816080000201bc0915061180618c2002188081208d08020281820200800120082002100c05001045100020c00008a0400c0024308608020042a00000284000a0008080000000100800045000001240249000980021013000000840020000002a000010012010006180004080c3002200012000000200602824040002280010001040410000200106202022000040200404020008100042260000280004083a208086a000840040c020001000101020202a200140040220080010010040040844001810140222008241480201000186010c60880820002004020801001000208004840200220020000020a68000100008002e0012802c08024020006000000000004358000a004400004220420400040c1000000a000100004880000002c2000011331900000e0030200828004044000040210228558048200a0800110044420011a08030014002404c0408200000404612018214000944820c010680d020a00080548054080204050020000000000200008110000001200c49101000a000a000140042409804a010000000c0002802108060004001000000b000001002001108095240880e0004008003040068040008c020020008130000044000004402000024120001014050001001020050821024001000420108160800002a10010000100002000240104008414409039190840a100500025df46c3a74f",
+    "selection": {
+      "licensed": 857,
+      "eligibleLicenseAfterExclusion": 700,
+      "nonCrowd": 668,
+      "photosWithTargets": 246,
+      "noPersonAnnotation": 50,
+      "severalTargets": 95,
+      "targets": 469,
+      "incomplete": 185,
+      "hidden": 153,
+      "under120": 95,
+      "under120Hidden": 45,
+      "orderSHA256": "425a93ce575cfcb6fab3e4b31222dc5f9df2f0b054db52971901c5d2ed46ad7a"
+    },
+    "orderedPhotoSHA256": "d7a73f96cf699a1333a0aae88fbee6669bd84fa97d9f67df32563b3986f1e4f4"
+  },
+  "pins": {
+    "research/torso_data.py": "8595adff445ba5effcd77893e34d632edbccae7458caf28a69a70547ef296b73",
+    "research/torso_export.py": "aaf277ba64361d0e8e00e2f6bce9e513092c6f91b648fcec57758982bb81c6e0",
+    "research/torso-export.txt": "f4475e4597920217c3d8caa8cf84546df7cd1b07b1657b0e6a325230cb35131a",
+    "research/field-exposure.json": "d5271e31cb33257f8585decc2457955b4dd8f16cf0b316128f37b420d9e819eb",
+    "browser-models.json": "6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636",
+    "camera-geometry.js": "d812467b1842a2e756a83874f68f453ff4982663df4bd37ef0e31e8b6c152eb1",
+    "onnx-common.js": "cce23651171791b46179357042f61e652f5ca19425279260265f16553d366247"
+  }
+}

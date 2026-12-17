@@ -488,3 +488,7 @@ research/crop-stability-runs.json text eol=lf
 outputs/crop-stability.json text eol=lf
 camera-geometry.js text eol=lf
 camera-worker.js text eol=lf
+research/torso-plan.json text eol=lf
+research/torso-export.txt text eol=lf
+research/torso_data.py text eol=lf
+research/torso_export.py text eol=lf
