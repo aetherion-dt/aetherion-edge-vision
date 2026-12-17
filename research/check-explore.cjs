@@ -382,7 +382,16 @@ async function test() {
       for (const [key, target] of links) {
         if (
           !visitAll &&
-          !["side", "field", "crew", "pose", "desk", "monitor"].includes(key)
+          ![
+            "side",
+            "field",
+            "crew",
+            "pose",
+            "desk",
+            "monitor",
+            "pairpose",
+            "posecrop",
+          ].includes(key)
         )
           continue;
         await q.goto(target);
@@ -430,7 +439,12 @@ async function test() {
             () => document.querySelector("#plLocalClip")?.value === "windsor",
           );
         }
-        if (page === "browser") {
+        if (page === "browser" && at.searchParams.get("study") === "crop") {
+          await q.waitForSelector("#cropStudy[data-frame='101']");
+          assert(await q.isHidden("#camReady"));
+        } else if (page === "browser") {
+          if (at.searchParams.get("pair") === "1")
+            assert(await q.isChecked("#pair"));
           assert.equal(
             await q.inputValue("#mode"),
             at.searchParams.get("model"),

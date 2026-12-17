@@ -1,0 +1,539 @@
+/* The stills show input geometry. All marks underneath come from the frozen report. */
+#cropStudy {
+  --where: 0%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#camLab #cropStudy .camHead {
+  margin: 0;
+}
+#camLab #cropStudy .camHead p {
+  text-wrap: pretty;
+}
+#cropStudy
+  :is(
+    .cRow,
+    .cAdjust,
+    .cPicHead,
+    .cPicHead b,
+    .cOut > div,
+    .cCall,
+    .cRun,
+    .cSource,
+    #cLegend > span
+  ) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#cropStudy :is(.cRow, .cPicHead, .cCall) {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#cropStudy :is(.cAdjust, #shiftPad, .cCriteria) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#cropStudy .cAdjust > b {
+  font-size: 14px;
+  margin-inline-end: 6px;
+}
+#cropStudy .cAdjust button:not(:first-child) {
+  font-size: 19px;
+  padding: 0;
+  width: 42px;
+}
+#sAnswer {
+  position: absolute;
+  top: 60px;
+  right: 12px;
+  z-index: 5;
+  background: var(--cam-card);
+  box-shadow: var(--cam-shadow);
+  border: 1px solid var(--cam-line);
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+#cropStudy :is(.cViews, .cTwin) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#cropStudy .cViews {
+  margin: 14px 0 10px;
+}
+#cropStudy .cPic {
+  min-width: 0;
+  background: var(--cam-fill);
+  border: 1px solid var(--cam-line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+#cropStudy .cPicHead {
+  padding: 9px 14px;
+}
+#cropStudy .cPicHead em {
+  color: var(--cam-mint);
+  font-size: 17px;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+  font-style: normal;
+}
+#cropStudy .cPicHead > span {
+  font-size: 13px;
+  color: var(--cam-sub);
+}
+#cropStudy .cFrame {
+  position: relative;
+  background: #071321;
+}
+#cropStudy .sim {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: #071321e3;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 610;
+}
+#cropStudy .cFrame canvas {
+  aspect-ratio: 16/9;
+  width: 100%;
+  display: block;
+}
+#cropStudy .cOut {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 10px 0;
+  color: var(--cam-sub);
+  font-size: 13px;
+}
+#cropStudy .cOut > div {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1px 13px;
+}
+#cropStudy .cOut > div + div {
+  border-inline-start: 1px solid var(--cam-line);
+}
+#cropStudy .cOut strong {
+  font-size: 15px;
+  font-weight: 670;
+}
+#cropStudy .cOut [data-hit="true"] {
+  color: var(--cam-mint);
+}
+#cropStudy .cOut > div:nth-child(2) [data-hit="true"] {
+  color: var(--cam-sky);
+}
+#cropStudy #cLegend {
+  color: var(--cam-sub);
+  font-size: 13px;
+  margin: 0 0 12px;
+  gap: 3px 12px;
+}
+#cropStudy #cLegend i {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  border: 2px solid var(--cam-mint);
+  border-radius: 2px;
+}
+#cropStudy #cTransport {
+  border-top: 1px solid var(--cam-line);
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+}
+#cropStudy #cCurrent {
+  font-size: 14px;
+  font-weight: 650;
+  min-width: 116px;
+  text-align: center;
+}
+#cropStudy #cJump span:last-child {
+  font-size: 16px;
+  color: var(--cam-mint);
+}
+#cropStudy #cSelect {
+  min-width: 0;
+}
+#cropStudy .cCriteria {
+  flex-wrap: wrap;
+}
+#cropStudy .cAxis {
+  margin: 11px 0;
+  color: var(--cam-sub);
+  font-size: 13px;
+}
+#cropStudy .cLanes {
+  border-top: 1px solid var(--cam-line);
+  border-bottom: 1px solid var(--cam-line);
+}
+#cropStudy .cLane {
+  display: grid;
+  grid-template-columns: 134px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  align-items: center;
+}
+#cropStudy .cLane > b {
+  color: var(--cam-mint);
+}
+#cropStudy .cLane:nth-child(2) > b {
+  color: var(--cam-sky);
+}
+#cropStudy .cLane + .cLane {
+  border-top: 1px solid var(--cam-line);
+}
+#cropStudy .cLine {
+  display: grid;
+  grid-template-columns: 81px minmax(0, 1fr) 86px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+#cropStudy .cLine > span {
+  font-size: 13px;
+  color: var(--cam-sub);
+}
+#cropStudy .cLine > strong {
+  text-align: right;
+}
+#cropStudy .cStrip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+#cropStudy .cBand {
+  display: block;
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  background: repeating-linear-gradient(
+    to right,
+    var(--cam-well) 0%,
+    var(--cam-well) calc(20% - 1px),
+    var(--cam-line) calc(20% - 1px),
+    var(--cam-line) 20%
+  );
+  border-radius: 4px;
+}
+#cropStudy .cBand canvas {
+  width: 100%;
+  height: 29px;
+  display: block;
+}
+#cropStudy .cBand::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--where);
+  width: 2px;
+  background: var(--cam-warm);
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--cam-card);
+}
+#cropStudy .cLimit {
+  margin: 12px 0 0;
+}
+#cropStudy .cCall {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#cropStudy .cCall > div:first-child {
+  flex: 1 1 365px;
+}
+#cropStudy .cRun {
+  flex-wrap: wrap;
+}
+#cropStudy .cRun a {
+  padding: 12px 16px;
+  min-height: 44px;
+  border: 1px solid var(--cam-mint);
+  border-radius: 10px;
+  justify-content: center;
+  text-align: center;
+}
+#cropStudy .cRun #sCrop {
+  color: var(--cam-contrast);
+  background: var(--cam-action);
+}
+#cropStudy .cTwin section {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+#cropStudy .cTwin p,
+#cropStudy .cCall p,
+#shiftMethod p {
+  margin-top: 7px;
+}
+#cropStudy table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 16px;
+  font-size: 14px;
+}
+#cropStudy thead th {
+  padding: 0 2px 6px;
+}
+#cropStudy thead button {
+  width: 100%;
+  font: inherit;
+  font-weight: 640;
+  display: block;
+  padding: 6px;
+  line-height: 1.22;
+  white-space: normal;
+}
+#cropStudy #griddirection button {
+  font-size: 19px;
+}
+#cropStudy tbody th {
+  font-weight: 650;
+  text-align: left;
+}
+#cropStudy tbody td {
+  text-align: center;
+  font-size: 15px;
+}
+#cropStudy tbody :is(td, th) {
+  border-top: 1px solid var(--cam-line);
+  padding: 9px 0;
+}
+#shiftMethod {
+  scroll-margin-top: 88px;
+}
+#shiftMethod summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 675;
+}
+#cropStudy .cSource {
+  color: var(--cam-sub);
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+#cropStudy .cSource a {
+  font-size: 13px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+#camSplash button {
+  margin: 10px auto;
+}
+@media (max-width: 1100px) {
+  #cropStudy :is(.cViews, .cTwin) {
+    gap: 10px;
+  }
+  #cropStudy .cLane {
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+  #cropStudy table button span {
+    display: block;
+  }
+  #cropStudy .cAdjust > b {
+    display: none;
+  }
+  #cropStudy .cAdjust {
+    flex: 1;
+    justify-content: center;
+  }
+  #cropStudy .cViews .cOut > div {
+    gap: 1px 8px;
+  }
+}
+@media (max-width: 870px) {
+  #cropStudy .cTwin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cropStudy .cLane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  #cropStudy .cPicHead {
+    padding: 7px 10px;
+  }
+  #cropStudy .cOut > div {
+    flex-direction: column;
+  }
+  #cropStudy .cIntro {
+    gap: 5px;
+  }
+  #cropStudy .cLine {
+    grid-template-columns: 74px minmax(0, 1fr) 76px;
+    gap: 6px;
+  }
+  #cropStudy #cTransport {
+    gap: 8px;
+  }
+  #cropStudy .cAxis {
+    gap: 4px;
+  }
+}
+@media (max-width: 700px) {
+  #cropStudy .cViews {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 9px;
+  }
+  #cropStudy .cAdjust {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  #cropStudy #shiftPad {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+  }
+  #cropStudy #shiftPad button {
+    width: 100%;
+    padding: 6px 1px;
+    font-size: 13px;
+  }
+  #cropStudy #shiftPad button:not(:first-child) {
+    font-size: 18px;
+  }
+  #cropStudy .cOut {
+    padding: 6px 0;
+  }
+  #cropStudy .cOut > div {
+    flex-direction: row;
+  }
+  #cropStudy .cCriteria {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  #cropStudy .cCriteria button {
+    padding: 7px 3px;
+    font-size: 13px;
+  }
+  #cropStudy .cRun {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  #cropStudy .cRun a {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+  #cropStudy .cRun svg {
+    display: none;
+  }
+  #cropStudy .cPicHead em {
+    font-size: 15px;
+  }
+  #cropStudy #cTransport {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  #cropStudy #cSelect {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #cropStudy #cJump {
+    font-size: 13px;
+    padding: 5px 8px;
+    min-height: 37px;
+  }
+  #cropStudy #cJump span:last-child {
+    display: none;
+  }
+  #cropStudy .cAxis > span {
+    display: none;
+  }
+  #cropStudy table {
+    font-size: 12px;
+  }
+  #cropStudy #gridblock button {
+    padding: 3px;
+    font-size: 12px;
+  }
+  #cropStudy .cTwin .camCard {
+    padding: 13px;
+  }
+  #cropStudy #cCurrent {
+    font-size: 13px;
+    min-width: 0;
+  }
+  #cropStudy #cLegend {
+    margin-bottom: 8px;
+  }
+  #cropStudy .cLine {
+    grid-template-columns: 68px minmax(0, 1fr) 66px;
+    font-size: 13px;
+  }
+  #cropStudy .cLine > span {
+    font-size: 12px;
+  }
+  #cropStudy .cPic {
+    border-radius: 9px;
+  }
+}
+@media (max-width: 420px) {
+  #cropStudy #sLabel {
+    font-size: 11px;
+  }
+  #cropStudy #cTransport {
+    gap: 5px;
+  }
+  #cropStudy .cTwin .camCard {
+    padding: 10px;
+  }
+  #cropStudy .cPicHead {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  #cropStudy .cOut {
+    font-size: 12px;
+  }
+  #cropStudy .cOut > div {
+    flex-direction: column;
+  }
+  #cropStudy .cOut strong {
+    font-size: 13px;
+  }
+  #cropStudy #cJump {
+    padding: 5px;
+  }
+  #cropStudy #gridblock button {
+    padding: 2px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  #cropStudy #cJump {
+    font-size: 12px;
+  }
+  #cropStudy #cCurrent {
+    font-size: 12px;
+  }
+  #cropStudy #cTransport button {
+    padding: 3px;
+  }
+  #cropStudy .transportButtons {
+    gap: 0;
+  }
+  #cropStudy #cTransport .transportButtons button {
+    width: 30px;
+  }
+  #cropStudy #gridblock thead th {
+    padding-inline: 1px;
+  }
+}
+#studyPlay {
+  scroll-margin-top: 82px;
+}

@@ -1,0 +1,1289 @@
+/* A video surface stays dark in both themes. Device controls follow the site theme. */
+:root {
+  color-scheme: dark;
+  --cam-page: #09121f;
+  --cam-ink: #eef5ff;
+  --cam-sub: #aac0d6;
+  --cam-card: #111f30;
+  --cam-well: #192c41;
+  --cam-fill: #0e1b2a;
+  --cam-line: #2d4158;
+  --cam-rail: #3c5066;
+  --cam-mint: #70ebc9;
+  --cam-action: #63e6c0;
+  --cam-soft: #153c3a;
+  --cam-contrast: #082e2d;
+  --cam-sky: #8ccaff;
+  --cam-bluebg: #1d3552;
+  --cam-warm: #ffbf73;
+  --cam-shadow: 0 3px 12px #01091424;
+}
+:root.day {
+  --cam-page: #edf3fa;
+  --cam-ink: #132b44;
+  --cam-sub: #4c647b;
+  --cam-card: #fff;
+  --cam-well: #eff5fa;
+  --cam-fill: #f6f9fd;
+  --cam-line: #d2dfeb;
+  --cam-rail: #b5c7d9;
+  --cam-mint: #006e5b;
+  --cam-soft: #d9f6ee;
+  --cam-action: #006d5b;
+  --cam-contrast: #fff;
+  --cam-sky: #175ea0;
+  --cam-bluebg: #e3efff;
+  --cam-warm: #a54913;
+  --cam-shadow: 0 3px 12px #18386207;
+}
+body {
+  margin: 0;
+  background: var(--cam-page);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--cam-ink);
+}
+#camLab,
+#camLab * {
+  box-sizing: border-box;
+}
+#camLab {
+  max-width: 1470px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 19px 0 46px;
+  color: var(--cam-ink);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+}
+#camLab [hidden] {
+  display: none !important;
+}
+#camLab :is(p, h1, h2, b, strong, small, div, span, a) {
+  overflow-wrap: anywhere;
+}
+#camLab :is(h1, h2, h3, p, strong, em, summary, label) {
+  margin: 0;
+  color: inherit;
+}
+#camLab h1 {
+  font-size: clamp(25px, 2.25vw, 34px);
+  line-height: 1.23;
+  letter-spacing: -0.035em;
+}
+#camLab h2 {
+  font-size: 17px;
+  line-height: 1.33;
+  letter-spacing: -0.016em;
+}
+#camLab p {
+  font-size: 14px;
+  color: var(--cam-sub);
+  line-height: 1.63;
+}
+#camLab svg {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#camLab :is(button, select, input) {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  cursor: pointer;
+  color: var(--cam-ink) !important;
+}
+#camLab :is(button, select) {
+  background: var(--cam-well) !important;
+  border: 1px solid var(--cam-line) !important;
+  border-radius: 10px;
+  min-height: 43px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+#camLab
+  :is(
+    button,
+    a[data-icon],
+    div[data-icon],
+    .panelTitle,
+    .camLaunch,
+    .reportTitle,
+    .transportButtons,
+    .frameHead,
+    .frameFoot,
+    .chartHead
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#camLab button {
+  touch-action: manipulation;
+  justify-content: center;
+  line-height: 1.3;
+  font-weight: 650;
+}
+#camLab a {
+  text-decoration: none;
+  color: var(--cam-mint);
+  font-size: 14px;
+  font-weight: 620;
+}
+#camLab a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#camLab button:not(:disabled):hover {
+  color: var(--cam-ink) !important;
+  background: var(--cam-fill) !important;
+  border-color: var(--cam-mint) !important;
+}
+#camLab :focus-visible {
+  outline: 3px solid var(--cam-sky);
+  outline-offset: 2px;
+}
+#camLab :disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+#camLab button[aria-pressed="true"],
+#camLab button.chosenSource {
+  color: var(--cam-mint) !important;
+  border-color: var(--cam-mint) !important;
+  background: var(--cam-soft) !important;
+}
+#camLab button.iconBtn {
+  width: 42px;
+  padding: 0;
+  min-height: 40px;
+  flex: none;
+}
+#camLab .camHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 17px;
+}
+#camLab .camHead p {
+  margin-top: 4px;
+  font-size: 15px;
+}
+#camLab .camHops,
+.lowerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 20px;
+}
+#camLab .camHops {
+  flex-shrink: 0;
+}
+#camLab .camHops a {
+  min-height: 39px;
+}
+#tasks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 15px;
+}
+#camLab #tasks button {
+  min-width: 0;
+  background: var(--cam-card) !important;
+  color: var(--cam-sub) !important;
+  min-height: 46px;
+  white-space: normal;
+}
+#camLab #tasks button[aria-pressed="true"] {
+  background: var(--cam-soft) !important;
+  color: var(--cam-mint) !important;
+  border-color: var(--cam-mint) !important;
+}
+#workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(306px, 26vw, 372px);
+  gap: 16px;
+  align-items: start;
+}
+#camLab :is(.mainFlow, .sideFlow) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 16px;
+  align-content: start;
+}
+#camLab .camCard {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--cam-line);
+  border-radius: 17px;
+  padding: 18px;
+  background: var(--cam-card);
+  box-shadow: var(--cam-shadow);
+}
+#camLab #viewer {
+  padding: 0;
+  overflow: hidden;
+}
+#camLab .frameHead {
+  padding: 13px 16px;
+  justify-content: space-between;
+}
+#camLab .camColumn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#camLab .deviceState {
+  color: var(--cam-sky);
+  background: var(--cam-bluebg);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-weight: 670;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#camLab .deviceState::before {
+  content: "";
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#camLab .deviceState[data-state="running"] {
+  color: var(--cam-mint);
+  background: var(--cam-soft);
+}
+#camLab .deviceState:is([data-state="error"], [data-state="loading"]) {
+  color: var(--cam-warm);
+  background: var(--cam-well);
+}
+#engineBadge,
+#timecode,
+#stats,
+.reportTitle > span,
+#gapText {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--cam-sub);
+  font-variant-numeric: tabular-nums;
+}
+#engineBadge {
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+#surface,
+#camStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #071321;
+  overflow: hidden;
+  isolation: isolate;
+}
+#screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #071321;
+}
+#camLab :where(#viewLabel, #ratioTag, .tagA, .tagB) {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: 70%;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-weight: 710;
+  font-size: 13px;
+  background: #061527d9;
+  color: #fff;
+  pointer-events: none;
+}
+#camLab #ratioTag {
+  left: auto;
+  top: auto;
+  bottom: 12px;
+  right: 12px;
+  border: 1px solid #fff5;
+}
+#camLab #labelA {
+  color: #6dffd5;
+}
+#camLab #labelB {
+  left: auto;
+  right: 12px;
+  color: #9ad9ff;
+}
+#camCompare,
+#camShade {
+  position: absolute;
+  inset: 0;
+}
+#camLab #divider {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#seam {
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 5px #07132188;
+  position: absolute;
+  left: 50%;
+  inset-block: 0;
+  pointer-events: none;
+}
+#seam i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #071321c9;
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+#camCompare:focus-within #seam i {
+  outline: 3px solid #70ffe4;
+  outline-offset: 3px;
+}
+#camShade {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 15px;
+  background: #09172dc4;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  pointer-events: none;
+}
+#camShade strong {
+  max-width: 36ch;
+}
+#spinner {
+  width: 29px;
+  height: 29px;
+  border: 3px solid #8cb2c655;
+  border-top-color: #71ffda;
+  border-radius: 50%;
+  animation: camSpin 0.85s linear infinite;
+}
+@keyframes camSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #spinner {
+    animation: none;
+  }
+}
+#transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 8px;
+  border-bottom: 1px solid var(--cam-line);
+}
+#camLab .transportButtons {
+  gap: 3px;
+}
+#camLab .transportButtons button {
+  padding: 0;
+  width: 37px;
+  min-height: 37px;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+#camLab #pause {
+  color: var(--cam-mint) !important;
+  background: var(--cam-soft) !important;
+}
+#camLab #pause:enabled svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+#camLab :is(#playhead, #cSelect) {
+  width: 100%;
+  min-width: 40px;
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent !important;
+  accent-color: var(--cam-mint);
+  height: 32px;
+  --done: 0%;
+}
+#camLab :is(#playhead, #cSelect)::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--cam-mint) var(--done),
+    var(--cam-rail) var(--done)
+  );
+}
+#camLab :is(#playhead, #cSelect)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 15px;
+  width: 15px;
+  box-shadow: 0 0 0 2px var(--cam-card);
+  border-radius: 50%;
+  background: var(--cam-mint);
+  margin-top: -5px;
+}
+#camLab :is(#playhead, #cSelect)::-moz-range-track {
+  height: 5px;
+  background: var(--cam-rail);
+}
+#camLab :is(#playhead, #cSelect)::-moz-range-thumb {
+  background: var(--cam-mint);
+  border-radius: 50%;
+  border: 0;
+}
+#timecode {
+  min-width: 72px;
+  text-align: right;
+  white-space: nowrap;
+}
+#camLab .frameFoot {
+  padding: 10px 14px;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#share {
+  margin-left: auto !important;
+}
+#camLab .segmented {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+  background: var(--cam-fill);
+  border: 1px solid var(--cam-line);
+}
+#camLab .segmented button {
+  background: transparent !important;
+  border-color: transparent !important;
+  padding: 5px 11px;
+  font-size: 13px;
+  min-height: 32px;
+  line-height: 1.25;
+  border-radius: 7px;
+  color: var(--cam-sub) !important;
+}
+#camLab .segmented button[aria-pressed="true"] {
+  color: var(--cam-mint) !important;
+  background: var(--cam-soft) !important;
+  border-color: transparent !important;
+}
+#feedback {
+  padding: 8px 14px;
+  background: var(--cam-soft);
+  color: var(--cam-mint);
+}
+
+#camLab :is(.panelTitle, .reportTitle, .chartHead) {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+}
+#camLab .camForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#camLab .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--cam-sub);
+  font-weight: 620;
+  min-width: 0;
+}
+#camLab .field select {
+  font-size: 14px;
+  width: 100%;
+  font-weight: 570;
+  padding-right: 6px;
+  text-overflow: ellipsis;
+}
+#camLab #sample {
+  flex: 1;
+  background: var(--cam-action) !important;
+  color: var(--cam-contrast) !important;
+  min-height: 46px;
+  border-color: var(--cam-action) !important;
+  font-weight: 780;
+  font-size: 15px;
+}
+#camLab #sample:hover {
+  filter: brightness(1.08);
+}
+#camLab #sample svg {
+  fill: currentColor;
+}
+#camLab #stop {
+  width: 46px;
+  height: 46px;
+}
+#camLab #stop:enabled:hover {
+  color: var(--cam-warm) !important;
+  border-color: currentColor !important;
+}
+#camLab .privateButtons,
+.selectGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+#camLab .privateButtons button {
+  font-size: 14px;
+  padding: 7px 5px;
+  min-width: 0;
+}
+#camLab #state {
+  font-size: 14px;
+  color: var(--cam-mint) !important;
+  font-weight: 580;
+}
+#camLab #state.error {
+  color: var(--cam-warm) !important;
+}
+#context {
+  border-top: 1px solid var(--cam-line);
+  color: var(--cam-sub);
+  font-size: 12px;
+  padding-top: 10px;
+}
+#camLab #sourceNotice {
+  font-size: 13px;
+  margin-top: -5px;
+}
+#camLab .toggle {
+  color: var(--cam-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 31px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 560;
+}
+#camLab .toggle input {
+  accent-color: var(--cam-mint);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+:root:not(.day) #camLab .toggle input:checked {
+  accent-color: var(--cam-action);
+}
+#pairNames {
+  display: flex;
+  gap: 4px 13px;
+  flex-wrap: wrap;
+  margin-top: -4px;
+}
+#pairNames > span {
+  font-size: 13px;
+  font-weight: 625;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#tileSetting,
+#tileNote {
+  margin-top: 8px !important;
+}
+#camLab
+  :is(
+    #tileNote,
+    #modeHint,
+    #paceHint,
+    #camTrust p,
+    #regionHint,
+    #inspectNote,
+    #historyCaption
+  ) {
+  font-size: 13px;
+  line-height: 1.58;
+}
+#camLab #paceHint {
+  margin-top: -6px;
+}
+#camLab #camTrust {
+  background: var(--cam-fill);
+  box-shadow: none;
+}
+#camLab #camTrust p {
+  margin-top: 7px;
+}
+#camLab #camTrust [data-icon] {
+  color: var(--cam-mint);
+}
+#camLab #camTrust p:last-child {
+  color: var(--cam-ink);
+  font-weight: 590;
+}
+#score {
+  display: grid;
+  gap: 10px;
+  margin-top: 13px;
+}
+#score.takeTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#camLab .modelReport {
+  min-width: 0;
+  background: var(--cam-fill);
+  border-radius: 12px;
+  border: 1px solid var(--cam-line);
+  padding: 13px 15px;
+}
+#camLab .reportTitle strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+}
+#camLab :is(.markA, .markB) {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--cam-soft);
+  color: var(--cam-mint);
+  font-weight: 760;
+  font-size: 13px;
+}
+#camLab .markB {
+  background: var(--cam-bluebg);
+  color: var(--cam-sky);
+}
+#camLab .reportNumbers {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+#camLab .reportNumbers > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 2px;
+  color: var(--cam-sub);
+  font-size: 13px;
+}
+#camLab .reportNumbers b {
+  font-size: 24px;
+  color: var(--cam-ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+#camLab .reportNumbers .strong b {
+  color: var(--cam-mint);
+}
+#camLab .reportNumbers .alert b {
+  color: var(--cam-warm);
+}
+#camLab .reportNumbers .typeCounts {
+  align-self: center;
+  flex: 4;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#camLab .typeCounts span {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--cam-well);
+}
+#camLab .modelReport p.none {
+  font-size: 13px;
+  margin-top: 8px;
+}
+#historyCard {
+  margin-top: 16px;
+}
+.chartHead {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 610;
+  color: var(--cam-sub);
+}
+#observation > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  color: var(--cam-mint);
+}
+#observation .obsB {
+  color: var(--cam-sky);
+}
+#observation b {
+  font-size: 12px;
+  width: 1em;
+  text-align: center;
+}
+#observation > div > div {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: 3px;
+}
+#observation i {
+  height: 24px;
+  border-radius: 3px;
+  background: var(--cam-well);
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+#observation i::after {
+  content: "";
+  width: 100%;
+  height: var(--h, 0%);
+  position: absolute;
+  bottom: 0;
+  background: currentColor;
+}
+#observation i.hit::after {
+  background: var(--cam-warm);
+}
+#observation i.hold::after {
+  background: var(--cam-sub);
+}
+#observation i.blank::after {
+  height: 2px;
+  background: var(--cam-rail);
+}
+#camLab #historyCaption {
+  margin-top: 7px;
+}
+#camLab #inspectLine {
+  display: flex;
+  align-items: center;
+  gap: 10px 15px;
+  padding-top: 14px;
+  margin-top: 15px;
+  border-top: 1px solid var(--cam-line);
+}
+#camLab #inspect {
+  flex: none;
+}
+#camLab #frameMap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 37%);
+  gap: 20px;
+  align-items: center;
+}
+#framing .segmented {
+  display: inline-flex;
+  margin: 12px 0 7px;
+}
+#camLab #region button {
+  min-width: 54px;
+}
+#mapBox {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+}
+#camLab #mapPick {
+  display: block;
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0 !important;
+  cursor: crosshair;
+  background: #071321 !important;
+}
+#camLab #mini {
+  width: 100%;
+  display: block;
+}
+#camLab #camRead {
+  margin-top: 16px;
+}
+#camLab summary {
+  cursor: pointer;
+  font-weight: 670;
+  line-height: 1.5;
+}
+#camLab .readFlow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 17px;
+}
+#camLab .readFlow h2 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+#camLab .lowerLinks {
+  margin-top: 20px;
+  padding: 0 5px;
+}
+#camLab .lowerLinks a {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+}
+#camLab :is(#stats, .reportTitle > span, #gapText) {
+  font-size: 13px;
+  color: var(--cam-sub) !important;
+}
+#camSplash {
+  padding: 80px 0;
+  text-align: center;
+}
+@media (min-width: 1101px) and (max-width: 1350px), (max-width: 1100px) {
+  #camLab {
+    width: 96%;
+  }
+  #camLab .camCard:not(#viewer) {
+    padding: 15px;
+  }
+  #workspace,
+  #camLab :is(.mainFlow, .sideFlow) {
+    gap: 12px;
+  }
+  #camLab .modelReport {
+    padding: 11px 12px;
+  }
+  #camLab .reportNumbers {
+    gap: 7px;
+  }
+  #camLab .reportNumbers > div {
+    font-size: 12px;
+  }
+  #camLab #tasks button {
+    gap: 6px;
+    padding-inline: 6px;
+  }
+  #camLab .camHops {
+    gap: 3px 15px;
+  }
+  #camLab .camHops a {
+    font-size: 13px;
+  }
+  #camLab .segmented button {
+    padding-inline: 9px;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1209px), (max-width: 950px) {
+  #camLab .camHead {
+    align-items: flex-start;
+  }
+  #camLab .camHops {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #camLab .camHops a {
+    min-height: 30px;
+  }
+  #camLab .camHead p {
+    font-size: 14px;
+  }
+  #camLab .frameFoot,
+  #camLab .frameHead {
+    padding: 10px;
+  }
+  #camLab .segmented button {
+    padding-inline: 7px;
+  }
+  #camLab #inspectLine {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #camLab .reportNumbers {
+    gap: 6px;
+  }
+  #camLab .reportTitle strong {
+    font-size: 14px;
+  }
+  #camLab .reportTitle > span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 899px) {
+  #camLab {
+    width: min(95%, 780px);
+    padding-top: 12px;
+  }
+  #workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #camLab :is(.mainFlow, .sideFlow) {
+    display: contents;
+  }
+  #viewer {
+    order: 1;
+  }
+  #inputs {
+    order: 2;
+  }
+  #board {
+    order: 3;
+  }
+  #methods {
+    order: 4;
+  }
+  #frameMap {
+    order: 5;
+  }
+  #camTrust {
+    order: 6;
+  }
+  #tasks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 10px;
+  }
+  #camLab #tasks button {
+    font-size: 14px;
+    min-height: 42px;
+  }
+  #camLab .camHead {
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+  #camLab .readFlow {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  #camLab #inputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 10px 15px;
+    align-items: start;
+  }
+  #inputs .panelTitle,
+  #inputs #state,
+  #inputs #context,
+  #inputs #sourceNotice {
+    grid-column: 1/-1;
+  }
+  #inputs .field {
+    grid-column: 1;
+    grid-row: 2/4;
+    align-self: center;
+  }
+  #inputs .privateButtons,
+  #inputs .camLaunch {
+    grid-column: 2;
+  }
+  #camLab #sourceNotice {
+    margin-top: -4px;
+  }
+  #camLab #inspectLine {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 610px) {
+  #camLab {
+    width: 94%;
+    padding-top: 6px;
+  }
+  #camLab .camHops {
+    flex-direction: row;
+    gap: 5px 14px;
+    align-items: center;
+  }
+  #camLab .camHead {
+    display: block;
+    margin: 3px 0 10px;
+  }
+  #camLab .camHead p {
+    display: none;
+  }
+  #camLab .camHops a {
+    min-height: 34px;
+    gap: 5px;
+  }
+  #camLab .camHops svg {
+    min-width: 16px;
+    width: 16px;
+    height: 16px;
+  }
+  #camLab h1 {
+    font-size: 23px;
+  }
+  #camLab h2 {
+    font-size: 16px;
+  }
+  #tasks {
+    gap: 5px;
+  }
+  #camLab #tasks button {
+    font-size: 13px;
+    padding: 7px 4px;
+    gap: 5px;
+    line-height: 1.3;
+  }
+  #camLab #tasks svg {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+  }
+  #camLab #inputs {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+  }
+  #inputs .field {
+    align-self: stretch;
+  }
+  #camLab #inputs .field > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #camLab #inputs .field select,
+  #camLab select {
+    font-size: 16px;
+  }
+  #camLab :is(.camCard, .modelReport) {
+    border-radius: 13px;
+  }
+  #camLab .camCard:not(#viewer) {
+    padding: 14px;
+  }
+  #camLab .frameHead {
+    padding: 9px 11px;
+    gap: 6px;
+  }
+  #camLab .camColumn {
+    gap: 5px 8px;
+    font-size: 13px;
+  }
+  #camLab .deviceState {
+    font-size: 11px;
+  }
+  #engineBadge {
+    font-size: 11px;
+    max-width: 34%;
+    white-space: normal;
+  }
+  #camLab :where(#viewLabel, #ratioTag, .tagA, .tagB) {
+    font-size: 11px;
+    padding: 3px 7px;
+    top: 6px;
+    left: 6px;
+  }
+  #camLab :is(.tagB, #ratioTag) {
+    right: 6px;
+    left: auto;
+  }
+  #camLab #ratioTag {
+    top: auto;
+    bottom: 6px;
+  }
+  #transport {
+    padding: 5px 8px;
+    gap: 7px;
+  }
+  #timecode {
+    font-size: 12px;
+  }
+  #camLab .frameFoot {
+    padding: 6px 8px;
+  }
+  #camLab .segmented button {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  #camLab #paint {
+    flex: 1;
+  }
+  #camLab #paint button {
+    flex: 1 1 auto;
+  }
+  #camLab #modelView {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  #camLab #modelView button {
+    flex: 1;
+  }
+  #score.takeTwo {
+    grid-template-columns: 1fr;
+  }
+  #camLab .reportNumbers b {
+    font-size: 21px;
+  }
+  #camLab .reportNumbers > div {
+    font-size: 13px;
+  }
+  #camLab .reportNumbers {
+    margin-top: 9px;
+  }
+  #camLab #inspectLine {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #camLab #frameMap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #camLab #mapBox {
+    max-width: 310px;
+  }
+  #camLab .lowerLinks {
+    gap: 3px 16px;
+  }
+  #camLab #camTrust [data-icon] {
+    font-size: 14px;
+  }
+  #camLab #state {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  #camLab h1 {
+    font-size: 21px;
+  }
+  #camLab #tasks button {
+    font-size: 12px;
+  }
+  #camLab #tasks svg {
+    display: none;
+  }
+  #camLab .transportButtons {
+    gap: 0;
+  }
+  #camLab .transportButtons button {
+    width: 32px;
+  }
+  #camLab .segmented button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #camLab .camCard:not(#viewer) {
+    padding: 11px;
+  }
+  #camLab .reportNumbers > div {
+    font-size: 12px;
+  }
+}
+
+#camLab :is(#labelA, #labelB) {
+  max-width: 44%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#camLab #paint button {
+  white-space: nowrap;
+}
+#camLab .camColumn {
+  line-height: 1.4;
+}
+@media (max-width: 610px) {
+  #camLab #labelB {
+    right: 6px;
+  }
+  #camLab #paint button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 390px) {
+  #camLab #paint button {
+    padding-inline: 4px;
+  }
+  #camLab #share {
+    width: 35px;
+  }
+}
+#viewer {
+  scroll-margin-top: 74px;
+}
+
+/* Twin panels contain two renders of a single completed observation. */
+#camLab #surface[data-panels="across"] {
+  aspect-ratio: 32/9;
+}
+#camLab #surface[data-panels="stack"] {
+  aspect-ratio: 8/9;
+}
+#camLab #surface[data-panels="across"] #labelB {
+  left: calc(50% + 10px);
+  right: auto;
+}
+#camLab #surface[data-panels="stack"] #labelB {
+  top: calc(50% + 9px);
+  right: auto;
+  left: 10px;
+  max-width: 80%;
+}
+#camLab #surface[data-panels="stack"] #labelA {
+  left: 10px;
+  top: 9px;
+  max-width: 80%;
+}
+#camLab #surface[data-panels="across"] :is(#labelA, #labelB) {
+  top: 8px;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+#camLab #surface[data-panels="across"] #labelA {
+  left: 10px;
+}
+#camLab #surface[data-panels="across"] #ratioTag {
+  bottom: 7px;
+  right: 7px;
+  padding: 3px 7px;
+}
+#camLab #modelView button {
+  white-space: nowrap;
+}
+@media (max-width: 610px) {
+  #camLab #modelView button {
+    flex: 1 0 auto;
+  }
+  #camLab #modelView button[data-camera="a"],
+  #camLab #modelView button[data-camera="b"] {
+    flex: 0 0 15%;
+  }
+}

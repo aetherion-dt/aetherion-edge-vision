@@ -6,6 +6,14 @@
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
+## 同じ人物を2画面で比較する
+
+[姿勢推定モデルを二つ実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ja)　**2画面** を選ぶと、同じ時刻の推定結果を並べて確認できます。**骨格のみ** で元の映像を隠せます。手元の映像の接続を切るときは四角い終了ボタンを押します。
+
+[画像をずらしても同じ姿勢になるか](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja)　遠くから撮影した工事現場の計算済みの結果を見て、数が変わるコマを選びます。その場で両モデルを実行できます。
+
+[使い方・集計・限界](../camera-lab.ja.md)
+
 ## 同じトラックを囲む二つの枠
 
 <picture>

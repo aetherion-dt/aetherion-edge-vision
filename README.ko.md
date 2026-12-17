@@ -19,9 +19,14 @@
 
 > **연구·교육용 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
+**화면을 4픽셀 옮겨도 같은 자세가 나올까요?** 멀리서 찍은 공사 현장 한 장면에서 한 자세가 세 방향 이상 일치한 프레임을 셌습니다. 250프레임 중 전체 화면의 평가 구역에서는 두 모델 모두 0개, 중앙을 3배로 확대하면 **YOLO11n은 39개, YOLO26n은 8개**였습니다. 여러 번 일치한 자세도 틀릴 수 있습니다. [저장된 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko) · [확대해 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ko) · [방법과 집계](docs/camera-lab.ko.md)
+
 ## 공개 장면과 내 영상으로 실험하기
 
 설치 없이 바로 열 수 있습니다. [내 파일](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=file&mode=run)이나 [웹캠](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=camera&mode=run)으로 가능한 실험을 찾은 뒤 입력을 고르고 모델을 실행하세요. 처음에는 가중치와 추론 엔진을 내려받을 수 있습니다. 화면과 검색은 한국어·영어·일본어를 지원합니다.
+
+**[역에서 같은 사람의 자세 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ko)** · 브라우저 추론<br>
+YOLO11n과 YOLO26n을 함께 실행하세요. 비교선을 옮기거나 **두 화면**을 선택하세요. 내 영상의 원본을 감추려면 **뼈대만**을 선택하세요.
 
 **[주차장 차량 화재](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ko)** · 브라우저 추론<br>
 연기 모델 두 개를 실행해 같은 프레임에서 점수를 비교합니다.
@@ -41,14 +46,14 @@
 **[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=ko)** · 브라우저 추론<br>
 AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사례 네 편 재생](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko&clip=inspect)은 가중치가 필요 없습니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko">
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&amp;clip=hall&amp;at=2.8&amp;pair=1&amp;line=59&amp;lang=ko">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/explore/phone.ko.jpg">
-    <img src="docs/images/explore/gallery.ko.jpg" alt="Chrome에서 연 데모 찾기. 여섯 장면에 추론과 재생 방식이 표시되고 주제, 입력, 실행 방식으로 좁힐 수 있습니다." width="100%">
+    <source media="(max-width: 640px)" srcset="docs/images/camera-lab/phone.ko.jpg">
+    <img src="docs/images/camera-lab/pair.ko.jpg" alt="Chrome에서 같은 시각의 역 통로 영상을 두 모델로 분석한 화면. 휴대폰 화면은 원본을 가리고 뼈대만 표시합니다." width="100%">
   </picture>
 </a>
 
-<sub>[화면 사용법](docs/explore.ko.md) · [장면별 출처와 편집 내역](media/SOURCES.ko.md) · Arman Keresh · Marius Nilsen · Alam et al. · Mikael Maffei / Sounds of Changes · Ds02006</sub>
+<sub>Chrome · WASM · Slleong · Kwasa Damansara Station 2 · CC0 · [무음 발췌·결과 표시](media/SOURCES.ko.md) · [화면 사용법](docs/explore.ko.md)</sub>
 
 ## 브라우저가 두 모델을 비교하는 과정
 

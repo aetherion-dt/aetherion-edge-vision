@@ -168,6 +168,66 @@ window.demoTasks = [
     ],
   },
   {
+    key: "pairpose",
+    to: "browser.html?model=multi&clip=hall&at=2.8&pair=1",
+    tags: ["tracking", "people", "fall"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "YOLO11n YOLO26n pose split compare webcam WebGPU 관절 뼈대 비교 슬라이더 자세 포즈 스켈레톤 골격 比較 骨格 同時",
+    text: [
+      [
+        "Two pose models, one frame",
+        "Run both models on a busy concourse. Drag the divider over a person or hide the video to compare just the skeletons.",
+      ],
+      [
+        "같은 프레임에서 자세 모델 두 개 비교",
+        "사람이 오가는 장면에서 두 모델을 실행하세요. 비교선을 움직이거나 원본을 가리고 뼈대만 볼 수 있습니다.",
+      ],
+      [
+        "同じコマで姿勢推定を比較",
+        "人が行き交う場面で両モデルを実行します。境界線を動かしたり、映像を隠して骨格だけを比べたりできます。",
+      ],
+    ],
+    own: [
+      [
+        "Compare pose models on your device",
+        "Open a file or connect a webcam. Both models see the same frame. Try the skeleton view or pause for the four-pixel test.",
+      ],
+      [
+        "내 영상에서 자세 추정 비교",
+        "파일이나 웹캠으로 두 모델을 실행합니다. 뼈대만 보거나 한 프레임에서 멈춰 4픽셀씩 옮겨 보세요.",
+      ],
+      [
+        "手元の映像で姿勢を比較",
+        "動画やウェブカメラの同じ映像で両モデルを動かします。骨格だけを表示したり、静止画を4画素ずらして試したりできます。",
+      ],
+    ],
+  },
+  {
+    key: "posecrop",
+    to: "browser.html?study=crop&frame=101&metric=repeat",
+    tags: ["people", "tracking"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "S09 IITU CC BY YOLO11n YOLO26n pose test-time translations 4px 3x 원거리 공사 현장 4픽셀 흔들림 확대 자세 4画素 拡大 遠景 保持 画角",
+    text: [
+      [
+        "Can four pixels change a pose?",
+        "Compare a distant construction scene with a 3× crop over 250 frames. Pick a moment and run both models in your browser.",
+      ],
+      [
+        "4픽셀만 옮겨도 자세가 달라질까요?",
+        "멀리서 찍은 공사 현장 250프레임에서 전체와 중앙 확대로 나온 결과를 비교하세요. 원하는 장면에서 두 모델을 직접 실행할 수 있습니다.",
+      ],
+      [
+        "画像を4画素ずらすと姿勢は変わるか",
+        "遠くから撮影した工事現場の250コマで全景と3倍表示を比べます。選んだコマで両モデルを実行できます。",
+      ],
+    ],
+  },
+  {
     key: "monitor",
     to: "dispatch.html?clip=inspect&view=monitor",
     tags: ["channels"],

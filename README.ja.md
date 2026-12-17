@@ -19,9 +19,14 @@
 
 > **研究・教育用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
 
+**4画素ずらしても同じ姿勢が得られるか。** 工事現場を遠くから撮影した250コマで、一つの姿勢が3方向以上で一致したコマを数えました。全景の対象範囲では両モデルとも0コマ。中央を3倍に拡大すると **YOLO11nで39コマ、YOLO26nで8コマ** でした。一致していても推定が誤っている可能性はあります。[保存結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja) · [拡大して実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ja) · [手順と集計](docs/camera-lab.ja.md)
+
 ## 公開映像や手元の動画で試す
 
 公開デモはインストール不要です。[手元のファイル](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=file&mode=run)や[ウェブカメラ](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=camera&mode=run)で使えるデモを探し、入力を選んで実行します。初回はモデルの重みと実行環境の取得が必要な場合があります。画面表示と検索は日本語・英語・韓国語に対応しています。
+
+**[駅の同じ人物で姿勢推定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ja)** · ブラウザ推論<br>
+同じコマをYOLO11nとYOLO26nで解析し、境界線を動かすか **2画面** に切り替えます。手元の映像を隠すには **骨格のみ** を選びます。
 
 **[駐車場の車両火災](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ja)** · ブラウザ推論<br>
 煙を検出する2つのモデルを実行し、同じフレームのスコアを比べます。
@@ -41,14 +46,14 @@
 **[4画面の監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=ja)** · ブラウザ推論<br>
 推論を開始し、イベントを選んで該当フレームを確認します。[4つの事例の再生](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ja&clip=inspect)にモデルの取得は不要です。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja">
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&amp;clip=hall&amp;at=2.8&amp;pair=1&amp;line=59&amp;lang=ja">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/explore/phone.ja.jpg">
-    <img src="docs/images/explore/gallery.ja.jpg" alt="Chromeで開いたデモ一覧。推論と再生を区別し、テーマ、入力、実行方法で絞り込めます。" width="100%">
+    <source media="(max-width: 640px)" srcset="docs/images/camera-lab/phone.ja.jpg">
+    <img src="docs/images/camera-lab/pair.ja.jpg" alt="駅の通路の同じコマをChromeで2つのモデルにかけた結果。スマートフォンでは骨格だけを表示。" width="100%">
   </picture>
 </a>
 
-<sub>[画面の使い方](docs/explore.ja.md) · [映像の出典と編集内容](media/SOURCES.ja.md) · Arman Keresh · Marius Nilsen · Alam et al. · Mikael Maffei / Sounds of Changes · Ds02006</sub>
+<sub>Chrome · WASM · Slleong · Kwasa Damansara Station 2 · CC0 · [音声なしの抜粋・推定結果を表示](media/SOURCES.ja.md) · [画面の使い方](docs/explore.ja.md)</sub>
 
 ## ブラウザで2つのモデルを比べる仕組み
 

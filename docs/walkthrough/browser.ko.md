@@ -6,6 +6,14 @@
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
+## 같은 사람을 두 화면에서 비교하기
+
+[자세 모델 두 개 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　**두 화면**을 선택하면 같은 시각의 결과를 나란히 봅니다. **뼈대만**을 누르면 원본이 가려집니다. 개인 입력을 끊으려면 사각형 종료 버튼을 누르세요.
+
+[화면을 옮겨도 같은 자세가 나올까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　멀리서 찍은 공사 현장에서 미리 계산한 결과를 둘러보세요. 숫자가 달라지는 프레임을 찾아 그 자리에서 두 모델을 실행해 볼 수 있습니다.
+
+[사용법·집계·한계](../camera-lab.ko.md)
+
 ## 트럭 한 대에 그려진 두 상자
 
 <picture>

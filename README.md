@@ -19,9 +19,14 @@ Choose **Analyze this frame**. One model processes the whole image and four over
 
 > **Research and teaching only. Do not use these signals for safety decisions or emergency alerts.**
 
+**Does a four-pixel shift matter?** In one distant construction clip, we looked for a single pose that matched in at least three directions. Out of 250 frames, the marked area in the full view yielded 0 for both models. A 3× crop yielded **39 for YOLO11n and 8 for YOLO26n**. A repeatable pose can still be wrong. [Explore the saved frames](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en) · [Run on the crop](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=en) · [Method and counts](docs/camera-lab.md)
+
 ## Choose a scene or bring a video
 
 The hosted demos need no installation. [Filter by local file](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=file&mode=run) or [camera](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=camera&mode=run). Open a task, select the input and start the model. First use may download model weights and the runtime. The language menu and search work in English, Korean and Japanese.
+
+**[Compare two pose models at the station](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=en)** · Browser inference<br>
+Run YOLO11n and YOLO26n together. Drag the divider or switch to **Two views**. On your own video, select **Skeleton only** to hide the original.
 
 **[Smoke over a parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=en)** · Browser inference<br>
 Run two smoke models, pause and compare the same frame.
@@ -41,14 +46,14 @@ Align two views of a parking lot and run vehicle detection on both.
 **[Four channels](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=en)** · Browser inference<br>
 Start AI, open an event and review the frame. [Replay four examples](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=en&clip=inspect) without downloading weights.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en">
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&amp;clip=hall&amp;at=2.8&amp;pair=1&amp;line=59&amp;lang=en">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/explore/phone.jpg">
-    <img src="docs/images/explore/gallery.jpg" alt="The interactive demo finder in Chrome. Six scenes with labels for inference or replay and filters for topics, inputs and methods." width="100%">
+    <source media="(max-width: 640px)" srcset="docs/images/camera-lab/phone.jpg">
+    <img src="docs/images/camera-lab/pair.jpg" alt="Chrome running two pose models at the same station timestamp. The phone view hides source pixels." width="100%">
   </picture>
 </a>
 
-<sub>[How to navigate](docs/explore.md) · [Image credits and edits](media/SOURCES.md) · Arman Keresh · Marius Nilsen · Alam et al. · Mikael Maffei / Sounds of Changes · Ds02006</sub>
+<sub>Chrome · WASM · Slleong · Kwasa Damansara Station 2 · CC0 · [Silent excerpt and overlays](media/SOURCES.md) · [How to navigate](docs/explore.md)</sub>
 
 ## How the live comparison works
 

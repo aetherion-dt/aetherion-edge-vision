@@ -142,7 +142,7 @@ class Offline(Handler):
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/plume-weights/')
             if file.name in ('ceiling-worker.js','offsets-worker.js','tiles-worker.js'):
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/weights/')
-            if file.name in ('onnx-common.js','focus-worker.js'):
+            if file.name in ('onnx-common.js','focus-worker.js','camera-worker.js'):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')

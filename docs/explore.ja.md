@@ -8,6 +8,14 @@
 
 <sub>Arman Keresh · IITU v1 · CC BY 4.0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [映像の出典、編集内容とライセンス](../media/SOURCES.ja.md)</sub>
 
+## 同じ人物を2画面で比較する
+
+[姿勢推定モデルを二つ実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ja)　**2画面** を選ぶと、同じ時刻の推定結果を並べて確認できます。**骨格のみ** で元の映像を隠せます。手元の映像の接続を切るときは四角い終了ボタンを押します。
+
+[画像をずらしても同じ姿勢になるか](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja)　遠くから撮影した工事現場の計算済みの結果を見て、数が変わるコマを選びます。その場で両モデルを実行できます。
+
+[使い方・集計・限界](camera-lab.ja.md)
+
 ## カードの表示と操作
 
 | 表示 | 最初の操作 |

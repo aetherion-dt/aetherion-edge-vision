@@ -1,146 +1,311 @@
 <!doctype html>
-<html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>Aetherion Edge Vision · Browser AI</title>
-  <link rel="stylesheet" href="viewer.css" />
-  <style>
-    .lab {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 22px;
-    }
-    .lab section,
-    .lab aside {
-      background: #111c27;
-      border: 1px solid #293947;
-      border-radius: 16px;
-      padding: 18px;
-      min-width: 0;
-    }
-    #screen {
-      position: static;
-      height: auto;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16/9;
-      object-fit: contain;
-      background: #03080e;
-      border-radius: 10px;
-    }
-    .lab button,
-    .lab select {
-      width: 100%;
-      padding: 13px;
-      background: #24394b;
-      border-radius: 9px;
-      border: 0;
-      color: white;
-      font: inherit;
-      margin: 6px 0;
-      cursor: pointer;
-    }
-    .lab button:hover,
-    #sample {
-      background: #67e9c0;
-      color: #07241d;
-    }
-    .lab p {
-      color: #acc0d0;
-    }
-    #state {
-      color: #67e9c0;
-      overflow-wrap: anywhere;
-    }
-    #score {
-      font-size: 22px;
-      font-weight: bold;
-      margin: 16px 0;
-    }
-    #stats {
-      font: 14px monospace;
-      color: #95c7ff;
-    }
-    @media (max-width: 850px) {
-      .lab {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-  <header>
-    <a class="brand" href="./"><b>◈</b> AETHERION <span>Edge Vision</span></a
-    ><a href="compare.html">모델 비교 ↗</a><a href="./">← 분석 리플레이</a>
-  </header>
-  <main>
-    <div class="top">
-      <h1>브라우저 실시간 감지</h1>
-      <span>ONNX · LOCAL WASM</span>
-    </div>
-    <div class="lab">
-      <section>
-        <canvas id="screen" width="960" height="540"></canvas>
-        <div id="score">입력 소스를 선택하세요</div>
-        <div id="stats">— FPS · — ms</div>
-        <p id="state" role="status">대기 중</p>
-        <video hidden muted playsinline></video>
-      </section>
-      <aside>
-        <label
-          >01　감지 모델<select id="mode">
-            <option value="vehicle">차량 · YOLO11n</option>
-            <option value="newcar">차량 · YOLO26n</option>
-            <option value="person">사람 · YOLO11n</option>
-            <option value="rf">사람 · RF-DETR Nano</option><option value="dfine">사람 · D-FINE Nano</option>
-            <option value="newperson">사람 · YOLO26n</option>
-            <option value="ppe">안전모 · YOLO11n</option>
-            <option value="newppe">안전모 · YOLO26s</option>
-            <option value="fire">불꽃 · Fire</option>
-            <option value="fall">쓰러짐 · YOLO11n Pose</option>
-            <option value="multi">다중 추적 · YOLO26n Pose</option>
-          </select></label
-        >
-        <div id="zoomOption" hidden>
-          <label><input type="checkbox" style="width:auto" id="zoom" /> <span>원거리 확대 비교</span></label><label><span>확대 영역</span><select id="layout"><option value="two">2개 영역 · 총 3회 추론</option><option value="grid">6개 영역 · 총 7회 추론</option></select></label>
-          <small>주황색은 전체 화면, 하늘색 점선은 확대 시 추가된 후보입니다. 중복이나 오탐이 있을 수 있습니다.</small>
-          <div id="pair" hidden><span>전체 화면</span> <b id="baseCount"></b> ＋ <span>확대 추가</span> <b style="color:#52caff" id="extraCount"></b></div>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Run pose, helmet, people, vehicle, flame and smoke models locally. Compare two ONNX graphs on one frame, inspect distant workers and test small image shifts. Research preview only."
+    />
+    <title>Run vision models in this browser · Aetherion Edge Vision</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="camera-lab.css" />
+    <link rel="stylesheet" href="camera-study.css" />
+  </head>
+  <body>
+    <main id="camLab" translate="no">
+      <div id="camSplash" role="status">Aetherion Edge Vision</div>
+      <div id="camReady" hidden>
+        <div class="camHead">
+          <div>
+            <h1 data-c="title"></h1>
+            <p data-c="intro"></p>
+          </div>
+          <div class="camHops">
+            <a id="camStudy" href="browser.html?study=crop" data-icon="plot"
+              ><span data-c="study"></span
+            ></a>
+            <a id="camGuide" href="#camRead" data-icon="help"
+              ><span data-c="guide"></span
+            ></a>
+          </div>
         </div>
-        <div id="motionOption" hidden>
-          <input type="checkbox" style="width: auto" id="motion" /><label
-            for="motion"
-            >가림 뒤 속도 예측 연결 · 실험</label
-          >
+        <div id="tasks" role="group" data-label="task"></div>
+        <div id="workspace">
+          <div class="mainFlow">
+            <div id="viewer" class="camCard">
+              <div class="frameHead">
+                <div class="camColumn">
+                  <span id="signal" class="deviceState"></span
+                  ><b id="sourceName"></b>
+                </div>
+                <span id="engineBadge"></span>
+              </div>
+              <div id="surface">
+                <canvas
+                  id="screen"
+                  width="960"
+                  height="540"
+                  role="img"
+                  data-label="player"
+                ></canvas>
+                <span id="viewLabel" hidden></span>
+                <span id="ratioTag" hidden></span>
+                <div id="camCompare" hidden>
+                  <b class="tagA" id="labelA">A</b
+                  ><b class="tagB" id="labelB">B</b>
+                  <div id="seam">
+                    <i aria-hidden="true" data-icon="drag"></i>
+                  </div>
+                  <input
+                    type="range"
+                    id="divider"
+                    data-label="divider"
+                    min="3"
+                    max="97"
+                    value="50"
+                  />
+                </div>
+                <div id="camShade" hidden>
+                  <span id="spinner" hidden></span
+                  ><strong id="shadeText"></strong>
+                </div>
+              </div>
+              <div id="transport">
+                <div class="transportButtons">
+                  <button
+                    id="backStep"
+                    data-icon="previous"
+                    data-label="backStep"
+                  ></button>
+                  <button
+                    id="pause"
+                    data-icon="pause"
+                    data-label="pause"
+                  ></button>
+                  <button
+                    id="nextStep"
+                    data-icon="next"
+                    data-label="nextStep"
+                  ></button>
+                </div>
+                <input
+                  type="range"
+                  id="playhead"
+                  data-label="seek"
+                  min="0"
+                  max="1"
+                  step=".001"
+                  value="0"
+                />
+                <span id="timecode">0.00 / —</span>
+              </div>
+              <div class="frameFoot">
+                <div
+                  id="paint"
+                  class="segmented"
+                  role="group"
+                  data-label="display"
+                >
+                  <button data-paint="overlay" data-c="overlay"></button>
+                  <button data-paint="skeleton" data-c="skeleton"></button>
+                  <button data-paint="raw" data-c="raw"></button>
+                </div>
+                <div
+                  class="segmented"
+                  id="modelView"
+                  role="group"
+                  data-label="showModel"
+                  hidden
+                >
+                  <button data-camera="a">A</button
+                  ><button data-camera="split" data-c="split"></button
+                  ><button data-camera="both" data-c="both"></button
+                  ><button data-camera="b">B</button>
+                </div>
+                <button
+                  id="share"
+                  class="iconBtn"
+                  data-icon="link"
+                  data-label="copyLink"
+                ></button>
+              </div>
+              <div id="feedback" role="status" hidden></div>
+            </div>
+            <div id="board" class="camCard" aria-labelledby="boardTitle">
+              <div class="panelTitle">
+                <h2 id="boardTitle" data-c="readings"></h2>
+                <span id="stats">—</span>
+              </div>
+              <div id="score"></div>
+              <div id="historyCard" hidden>
+                <div class="chartHead">
+                  <span data-c="lastFrames"></span><span id="gapText"></span>
+                </div>
+                <div id="observation" role="img" data-label="lastFrames"></div>
+                <p id="historyCaption"></p>
+              </div>
+              <div id="inspectLine" hidden>
+                <button id="inspect" data-icon="focus">
+                  <span data-c="inspect"></span>
+                </button>
+                <p id="inspectNote"></p>
+              </div>
+            </div>
+            <div id="frameMap" class="camCard">
+              <div id="framing">
+                <h2 data-c="region"></h2>
+                <div
+                  class="segmented"
+                  role="group"
+                  data-label="region"
+                  id="region"
+                >
+                  <button data-zoom="1" data-c="full"></button>
+                  <button data-zoom="2">2×</button>
+                  <button data-zoom="3">3×</button>
+                </div>
+                <p id="regionHint"></p>
+              </div>
+              <div id="mapBox">
+                <button id="mapPick" data-label="mapPick">
+                  <canvas id="mini" width="384" height="216"></canvas>
+                </button>
+                <button
+                  id="resetMap"
+                  data-icon="target"
+                  class="iconBtn"
+                  data-label="center"
+                ></button>
+              </div>
+            </div>
+          </div>
+          <div class="sideFlow">
+            <div class="camCard camForm" id="inputs">
+              <div class="panelTitle">
+                <h2 data-c="input"></h2>
+                <a href="catalog.html" data-c="catalog"></a>
+              </div>
+              <label class="field"
+                ><span data-c="public"></span
+                ><select id="example"></select
+              ></label>
+              <div class="camLaunch">
+                <button id="sample" data-icon="play">
+                  <span data-c="run"></span>
+                </button>
+                <button
+                  id="stop"
+                  class="iconBtn"
+                  data-icon="end"
+                  data-label="stop"
+                ></button>
+              </div>
+              <div class="privateButtons">
+                <button id="openFile" data-icon="file">
+                  <span data-c="file"></span>
+                </button>
+                <input id="file" type="file" accept="video/*" hidden />
+                <button id="camera" data-icon="camera">
+                  <span data-c="camera"></span>
+                </button>
+              </div>
+              <div id="state" role="status" aria-live="polite"></div>
+              <div id="context"></div>
+              <p id="sourceNotice"></p>
+            </div>
+            <div id="methods" class="camCard camForm">
+              <h2 data-c="method"></h2>
+              <label id="modelChoice" class="field"
+                ><span data-c="model"></span
+                ><select id="mode"></select
+              ></label>
+              <label id="pairOption" class="toggle"
+                ><input id="pair" type="checkbox" /><span data-c="pair"></span
+              ></label>
+              <div id="pairNames"></div>
+              <label id="motionOption" class="toggle"
+                ><input type="checkbox" id="motion" /><span
+                  data-c="motion"
+                ></span
+              ></label>
+              <div id="zoomOption" hidden>
+                <label class="toggle"
+                  ><input type="checkbox" id="zoom" /><span
+                    data-c="tiles"
+                  ></span
+                ></label>
+                <label id="tileSetting" class="field"
+                  ><span data-c="tileCount"></span
+                  ><select id="layout">
+                    <option value="two" data-c="two"></option>
+                    <option value="grid" data-c="six"></option></select
+                ></label>
+                <p id="tileNote" data-c="extra"></p>
+              </div>
+              <div class="selectGrid">
+                <label class="field"
+                  ><span data-c="engine"></span
+                  ><select id="engine">
+                    <option value="wasm">WASM</option>
+                    <option value="webgpu">WebGPU</option>
+                  </select></label
+                >
+                <label class="field"
+                  ><span data-c="pace"></span
+                  ><select id="pace">
+                    <option value="live" data-c="live"></option>
+                    <option value="five" data-c="five"></option></select
+                ></label>
+              </div>
+              <p id="modeHint"></p>
+              <p id="paceHint"></p>
+            </div>
+            <div id="camTrust" class="camCard">
+              <div data-icon="shield"><strong data-c="private"></strong></div>
+              <p data-c="privacy"></p>
+              <p data-c="warning"></p>
+            </div>
+          </div>
         </div>
-        <p>02　영상 입력</p>
-        <select id="example" aria-label="공개 영상 선택"></select>
-        <p id="context"></p>
-        <button id="sample">▶　공개 영상으로 실행</button
-        ><button id="openFile">내 동영상 열기</button
-        ><input hidden type="file" accept="video/*" id="file" /><button
-          id="camera"
-        >
-          웹캠 연결</button
-        ><button id="stop">■　종료 및 화면 지우기</button>
-        <p>
-          선택한 모델을 Hugging Face에서 내려받습니다. 영상은 이 탭에서 처리하며
-          업로드하지 않습니다. 모델 변경 시 입력이 종료됩니다.
-        </p>
-        <a
-          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
-          >영상 및 모델 출처 ↗</a
-        >
-      </aside>
-    </div>
-    <p>
-      연구용 후보 표시 · 기기 속도에 따라 프레임을 건너뜁니다. 쓰러짐은 한
-      사람의 어깨와 골반 변화로 추정합니다. 가림·다인 장면에서는 판정을 보류할
-      수 있습니다. 안전 경보로 사용하지 마세요.
-    </p>
-  </main>
-  <script src="samples.js"></script>
-  <script src="onnx-common.js"></script>
-  <script src="track.js"></script>
-  <script src="browser.js"></script>
-  <script src="navigation.js"></script>
-  <script src="campus-link.js"></script>
+        <details class="camCard" id="camRead">
+          <summary data-c="explain"></summary>
+          <div class="readFlow">
+            <div>
+              <h2 data-c="readTime"></h2>
+              <p data-c="clock"></p>
+            </div>
+            <div>
+              <h2 data-c="readPose"></h2>
+              <p data-c="poseRule"></p>
+            </div>
+            <div>
+              <h2 data-c="readSetup"></h2>
+              <p data-c="tuning"></p>
+            </div>
+          </div>
+        </details>
+        <div class="lowerLinks">
+          <a id="camSources" data-c="credits"></a>
+          <a href="bands.html?study=elapsed" data-c="elapsed"></a>
+          <a href="dispatch.html" data-c="monitor"></a>
+          <a href="explore.html" data-c="more"></a>
+        </div>
+      </div>
+      <div id="cropStudy" hidden></div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="track.js"></script>
+    <script src="camera-clips.js"></script>
+    <script src="camera-geometry.js"></script>
+    <script src="camera-review.js"></script>
+    <script src="camera-copy.js"></script>
+    <script src="camera-draw.js"></script>
+    <script src="camera-view.js"></script>
+    <script src="camera-player.js"></script>
+    <script src="browser.js"></script>
+  </body>
 </html>

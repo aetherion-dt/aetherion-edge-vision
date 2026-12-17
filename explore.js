@@ -91,8 +91,7 @@
         words[row.kind],
         ...kinds[row.kind],
       ];
-      if (row.kind === "run" && !row.to.startsWith("browser.html"))
-        list.push("WebGPU");
+      if (row.kind === "run") list.push("WebGPU");
       for (const tag of row.tags) list.push(...tags[tag], words[tag]);
       for (const [id, labels] of Object.entries(inputs))
         if (id !== "all" && row.sources.includes(id[0])) list.push(...labels);

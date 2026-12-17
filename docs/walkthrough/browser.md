@@ -6,6 +6,14 @@
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
+## Compare the same person in both views
+
+[Run the two pose models](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=en)　Choose **Two views** to see both estimates for the selected time. Try **Skeleton only** to hide the frame. The square stop button disconnects a private source.
+
+[Does shifting the image affect the pose?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en)　Explore the saved measurements on a distant construction site. Jump to a frame where the counts change, then run both models locally.
+
+[Instructions, counts and limits](../camera-lab.md)
+
 ## Two boxes on one truck
 
 <picture>
