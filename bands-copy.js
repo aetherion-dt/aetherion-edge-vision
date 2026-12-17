@@ -1,5 +1,6 @@
 // English, Korean, Japanese. The selected video time is independent of the study totals.
 window.bandCopy = {
+  elapsedStudy: ["Vary the timing", "관측 간격 비교", "観測間隔を比較"],
   clock: [
     "Test an empty update between observations",
     "관측 사이에 빈 목록을 보내 비교",

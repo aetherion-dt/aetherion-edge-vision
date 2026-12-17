@@ -31,6 +31,7 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="studio.css" />
     <link rel="stylesheet" href="bands.css" />
+    <link rel="stylesheet" href="elapsed.css" />
   </head>
   <body>
     <main id="bandLab" translate="no">
@@ -49,6 +50,9 @@
           </p>
         </div>
         <div class="btTopActions">
+          <a id="btInterval" href="bands.html?study=elapsed"
+            ><span data-word="elapsedStudy">Vary the timing</span> →</a
+          >
           <a href="#breakdown"
             ><span data-word="allRules">All five methods</span> ↓</a
           >
@@ -310,6 +314,10 @@
         </div>
       </div>
     </main>
+    <div id="etLoading" translate="no" role="status" hidden>
+      <p></p>
+      <a href="bands.html">←</a>
+    </div>
     <script src="navigation.js"></script>
     <script src="campus-link.js"></script>
     <script src="bands-copy.js"></script>

@@ -33,7 +33,7 @@
 元映像を読み込まず、骨格だけで最初の検出時刻を比べます。[観測を間引く](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&clip=forward&tick=20)
 
 **[すれ違う歩行者](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall&lang=ja)** · 結果を再生<br>
-通路ですれ違う人の軌跡を確認します。[遮蔽を加えて比較](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1#paired)
+通路ですれ違う人の軌跡を確認します。[遮蔽を加えて比較](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1#paired) · [長い間隔を移動](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3) ([研究ノート](docs/elapsed.ja.md))
 
 **[2台のカメラに映る車](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&at=36.0&clock=filename&lang=ja)** · ブラウザ推論<br>
 再生位置をそろえて、両方の画面で車両を検出します。

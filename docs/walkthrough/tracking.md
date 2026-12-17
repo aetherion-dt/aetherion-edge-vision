@@ -6,6 +6,12 @@
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
+## Compare the same boxes on two clocks
+
+Try a long gap at the end and then at the start. In camera 24, switching from equal steps to video time changed correct links from **55 to 49** in the first case and from **57 to 60** in the second. Moving the gap selects different images. Read each comparison separately. Select ARC-SORT in the table. The counts for ARC-SORT and UT with video time are 88 and 49 out of 279 pairs, or 47 and 49 among the 66 where both started.
+
+[Try the two clocks ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)　·　[Protocol and reproducible results](../elapsed.md)
+
 ## Inspect four distant views
 
 Open [the loading docks, rail yard, airport walkway and parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=en). Select **Start AI**. Follow a worker behind a column, then compare cars in shadow and in sunlight. The walkway camera is moving. The drone stays in place. Each clip loops independently every eight seconds. [Open one clip](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=en)

@@ -116,6 +116,9 @@ docs/detector-trial.md
 docs/dropouts.ja.md
 docs/dropouts.ko.md
 docs/dropouts.md
+docs/elapsed.ja.md
+docs/elapsed.ko.md
+docs/elapsed.md
 docs/explore.ja.md
 docs/explore.ko.md
 docs/explore.md
@@ -248,6 +251,15 @@ docs/images/dropouts/replay.jpg
 docs/images/dropouts/replay.ko.jpg
 docs/images/dual.png
 docs/images/duel.png
+docs/images/elapsed/clock.ja.jpg
+docs/images/elapsed/clock.jpg
+docs/images/elapsed/clock.ko.jpg
+docs/images/elapsed/methods.ja.jpg
+docs/images/elapsed/methods.jpg
+docs/images/elapsed/methods.ko.jpg
+docs/images/elapsed/phone.ja.jpg
+docs/images/elapsed/phone.jpg
+docs/images/elapsed/phone.ko.jpg
 docs/images/experiments.png
 docs/images/explore/camera.ja.jpg
 docs/images/explore/camera.jpg
@@ -639,6 +651,7 @@ research/campus_trial.py
 research/caption.py
 research/capture-bands.cjs
 research/capture-clocks.cjs
+research/capture-elapsed.cjs
 research/capture-explore.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
@@ -681,6 +694,7 @@ research/check-dispatch.cjs
 research/check-distance.cjs
 research/check-dropouts.cjs
 research/check-dual.cjs
+research/check-elapsed.cjs
 research/check-endurance.cjs
 research/check-evidence.cjs
 research/check-explore.cjs
@@ -766,6 +780,9 @@ research/edge_precision.py
 research/edge_probe.py
 research/elapsed-macos-arm64.txt
 research/elapsed-plan.json
+research/elapsed-runs.json
+research/elapsed_peer.py
+research/elapsed_trial.py
 research/expanded.py
 research/experiment-v02.ja.md
 research/experiment-v02.ko.md
@@ -978,6 +995,7 @@ research/verify_bands.py
 research/verify_browser_timing.py
 research/verify_campus.py
 research/verify_ceiling.py
+research/verify_elapsed.py
 research/verify_endurance.py
 research/verify_focus_camera.py
 research/verify_frame_clock.py
@@ -1026,6 +1044,7 @@ test_demo_package.py
 test_detector_evidence.py
 test_dispatch.py
 test_dual.py
+test_elapsed.py
 test_endurance.py
 test_expanded.py
 test_experiments.py

@@ -506,6 +506,29 @@ window.demoTasks = [
     ],
   },
   {
+    key: "intervals",
+    to: "bands.html?study=elapsed&cam=24&pace=early&mask=1",
+    tags: ["people", "tracking"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "clock timestamps irregular timing dropped frames PTS Ultralytics Tracker cadence gaps 3 Hz ToCaDa ARC-SORT OC-SORT ByteTrack fps 시간 불규칙 간격 누락 관측 추적 주차장 時刻 不規則 間隔 追跡 駐車場",
+    text: [
+      [
+        "Three frames, uneven gaps",
+        "Compare a fixed time step with the recorded gaps. Check which one-second links changed.",
+      ],
+      [
+        "초당 세 장, 간격이 다르면?",
+        "일정한 간격과 영상에 기록된 간격을 비교하고 1초 뒤의 연결 결과가 몇 쌍이나 달라졌는지 확인하세요.",
+      ],
+      [
+        "同じ毎秒3枚でも、間隔が違うと？",
+        "等間隔と映像の記録時刻で、1秒後の追跡結果が何組変わるかを比べます。",
+      ],
+    ],
+  },
+  {
     key: "occlusion",
     to: "bands.html?cam=24&rate=3&mask=1#paired",
     tags: ["people", "tracking"],

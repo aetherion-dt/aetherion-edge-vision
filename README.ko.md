@@ -33,7 +33,7 @@
 원본 영상 없이 관절 그림으로 첫 경보 시점을 비교합니다. [프레임을 일부 빼고 보기](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&clip=forward&tick=20)
 
 **[교차하는 보행자](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall&lang=ko)** · 결과 재생<br>
-통로에서 사람이 스쳐 갈 때의 추적 결과를 봅니다. [가림 조건으로 비교](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1#paired)
+통로에서 사람이 스쳐 갈 때의 추적 결과를 봅니다. [가림 조건으로 비교](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1#paired) · [긴 공백 옮기기](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3) ([연구 노트](docs/elapsed.ko.md))
 
 **[두 카메라에 찍힌 차량](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&at=36.0&clock=filename&lang=ko)** · 브라우저 추론<br>
 두 영상의 재생 시점을 맞추고 양쪽에서 차량을 검출합니다.

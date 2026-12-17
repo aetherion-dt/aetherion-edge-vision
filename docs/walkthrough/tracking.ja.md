@@ -6,6 +6,12 @@
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
+## 同じ検出枠で時間の渡し方を変える
+
+長い間隔を最後に置き、次に最初に移してみてください。カメラ24で等間隔から記録時刻に切り替えると、正解数は前者で **55組から49組**、後者で **57組から60組** になります。間隔を移すと画像も変わるため、条件ごとに比べます。表でARC-SORTを選ぶと、ARC-SORTと記録時刻を使ったUTの正解数は全279組で88組と49組、双方が開始した66組では47組と49組です。
+
+[2本の時間軸を比べる ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)　·　[実験条件と再現手順](../elapsed.ja.md)
+
 ## 遠くの被写体が見えにくくなるのはどんなとき？
 
 [倉庫、鉄道の作業現場、空港の通路、駐車場を並べて表示](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=ja)し、**AI 開始**を押します。柱の陰から再び現れる作業員に注目してください。駐車場では日陰と日なたで車の見え方を比べてみましょう。空港では移動しながら、駐車場ではドローンを上空の一点にとどめて撮影しています。各映像は8秒ごとに繰り返します。 [1本ずつ見る](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ja)

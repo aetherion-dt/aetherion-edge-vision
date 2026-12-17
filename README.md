@@ -33,7 +33,7 @@ Pick a worker on the bridge and switch from the full view to a crop. [Run it you
 Replay only the skeleton. Compare first alerts, then [remove observations](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&clip=forward&tick=20).
 
 **[People crossing paths](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall&lang=en)** · Saved results<br>
-Inspect short tracks in a corridor and [try an occlusion](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1#paired).
+Inspect short tracks in a corridor and [try an occlusion](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1#paired). · [Move the longest gap](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3) ([study](docs/elapsed.md))
 
 **[Vehicles on two cameras](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&at=36.0&clock=filename&lang=en)** · Browser inference<br>
 Align two views of a parking lot and run vehicle detection on both.

@@ -6,6 +6,12 @@
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
+## 같은 상자에 두 가지 시간 간격을 적용하면?
+
+긴 공백을 마지막에 두었다가 처음으로 옮겨 보세요. 24번에서 일정 간격을 기록된 간격으로 바꾸면 정답 수가 앞의 경우 **55쌍에서 49쌍**, 뒤의 경우 **57쌍에서 60쌍**이 됩니다. 공백을 옮기면 입력 이미지도 달라지므로 각 조건 안에서 비교하세요. 아래 표에서 ARC-SORT를 고르면 ARC-SORT와 기록 간격을 쓴 UT가 맞힌 수는 전체 279쌍에서 88쌍과 49쌍, 둘 다 시작한 66쌍에서는 47쌍과 49쌍입니다.
+
+[두 시간축 비교하기 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)　·　[실험 조건과 재현 방법](../elapsed.ko.md)
+
 ## 원거리에서 무엇이 잘 보이지 않을까요?
 
 [물류센터·철도 작업장·공항 통로·주차장을 함께 열고](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=distance&lang=ko) **AI 시작**을 누르세요. 기둥 뒤에서 다시 나타나는 작업자를 찾아보세요. 주차장에서는 그늘과 햇빛 아래의 차를 비교해 보세요. 공항은 이동하면서, 주차장은 드론이 한곳에 머물며 촬영했습니다. 네 영상은 각각 8초마다 처음부터 재생됩니다. [영상 한 편씩 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=distance&lang=ko)

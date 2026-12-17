@@ -3,6 +3,34 @@
   const $ = (id) => document.getElementById("bt" + id);
   const options = new URL(location.href).searchParams;
   const langs = ["en", "ko", "ja"];
+  if (options.get("study") === "elapsed") {
+    const loading = document.getElementById("etLoading");
+    document.getElementById("bandLab").remove();
+    loading.hidden = false;
+    let failed = false;
+    function info() {
+      const code = document.documentElement.lang;
+      const msg = (key) => window.bandCopy[key][langs.indexOf(code)];
+      loading.querySelector("p").textContent = msg(
+        failed ? "error" : "loading",
+      );
+      const back = loading.querySelector("a");
+      back.textContent = "← " + msg("title");
+      back.href = "bands.html?lang=" + code;
+    }
+    info();
+    addEventListener("visionlanguage", info);
+    import("./elapsed.js")
+      .then(({ start }) => {
+        start(loading);
+        removeEventListener("visionlanguage", info);
+      })
+      .catch(() => {
+        failed = true;
+        info();
+      });
+    return;
+  }
   let lang = options.get("lang");
   if (!langs.includes(lang))
     lang = langs.includes(document.documentElement.lang)
@@ -145,6 +173,16 @@
     for (const k of Object.keys(modes)) u.searchParams.set(k, state[k]);
     u.searchParams.set("lang", lang);
     u.searchParams.set("tick", state.tick);
+    $("Interval").href =
+      "bands.html?" +
+      new URLSearchParams({
+        study: "elapsed",
+        lang,
+        cam: state.cam,
+        model: state.model,
+        mask: state.mask,
+        pace: "early",
+      });
     if (u.href !== location.href) history.replaceState(history.state, "", u);
   }
   async function loadChecked(file, check) {

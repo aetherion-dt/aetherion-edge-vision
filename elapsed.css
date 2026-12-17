@@ -1,0 +1,1231 @@
+#timeLab {
+  --et-edge: #31465e;
+  --et-field: #16263a;
+  --et-label: #b8c9dd;
+  --et-blue: #9abfff;
+  --et-mint: #61e6c2;
+  --et-coral: #ff9988;
+  --et-warm: #ffd09b;
+  --et-slate: #586d87;
+  --et-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  max-width: 1392px;
+  margin: auto;
+  padding: 8px 0 48px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.012em;
+}
+html.day #timeLab {
+  --et-edge: #bdcddd;
+  --et-field: #eef4fa;
+  --et-label: #405c7d;
+  --et-blue: #235fb5;
+  --et-mint: #006a59;
+  --et-coral: #b13525;
+  --et-warm: #944e0e;
+  --et-slate: #a4b7cc;
+}
+#timeLab [hidden],
+#etLoading[hidden] {
+  display: none !important;
+}
+#timeLab
+  :where(
+    div,
+    section,
+    label,
+    p,
+    button,
+    a,
+    table,
+    td,
+    th,
+    header,
+    span,
+    small
+  ) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#timeLab :is(h1, h2, h3) {
+  color: var(--ink);
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+#timeLab h1 {
+  font-size: clamp(24px, 2.28vw, 35px);
+}
+#timeLab h2 {
+  font-size: clamp(18px, 1.48vw, 22px);
+}
+#timeLab p {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.6;
+  word-break: normal;
+  text-wrap: pretty;
+}
+html[lang="ko"] #timeLab :is(h1, h2, p, a, label, span, small, b, button) {
+  word-break: keep-all;
+}
+#timeLab :is(select, button) {
+  font: inherit;
+  font-weight: 640;
+  cursor: pointer;
+  line-height: 1.32;
+  padding: 8px 12px;
+  border: 1px solid var(--et-edge) !important;
+  border-radius: 10px;
+  min-height: 40px;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+}
+#timeLab select {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 10px 22px;
+}
+#timeLab button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+#timeLab button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#timeLab :is(button, select):hover:not(:disabled) {
+  border-color: var(--et-mint) !important;
+  background: var(--et-field) !important;
+  color: var(--et-mint) !important;
+}
+#timeLab button[aria-pressed="true"] {
+  background: var(--chip) !important;
+  border-color: var(--et-mint) !important;
+  color: var(--et-mint) !important;
+}
+#timeLab a {
+  color: var(--et-mint);
+  font-weight: 630;
+}
+#timeLab a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#timeLab :is(a, button, select):focus-visible {
+  outline: 3px solid var(--et-blue);
+  outline-offset: 3px;
+  z-index: 2;
+}
+#timeLab svg {
+  flex-shrink: 0;
+}
+#timeLab .etCrumbs,
+#timeLab .etHead,
+#timeLab .etKicker,
+#timeLab .etAxisTitle {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#timeLab :is(.etCrumbs a, .etSaved, .etDown) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+}
+#timeLab .etCrumbs {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+#timeLab .etSaved {
+  color: var(--et-label);
+  font-size: 13px;
+}
+.etSaved i {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--et-blue);
+  border-radius: 2px;
+}
+#timeLab .etHead {
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 18px;
+}
+#timeLab .etHead p {
+  margin-top: 8px;
+  font-size: 15px;
+}
+#timeLab .etSharing {
+  flex-shrink: 0;
+  position: relative;
+}
+#etFeedback:not(:empty) {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 3;
+  width: max-content;
+  max-width: min(240px, 56vw);
+  padding: 7px 10px;
+  border: 1px solid var(--et-edge);
+  background: var(--surface);
+  color: var(--et-mint);
+  font-size: 13px;
+  border-radius: 8px;
+}
+#timeLab .etControls {
+  display: grid;
+  gap: 12px;
+  grid-template-columns:
+    minmax(140px, 1fr) minmax(140px, 0.85fr) minmax(132px, 0.8fr)
+    minmax(230px, 1.3fr) auto;
+  align-items: end;
+  margin-bottom: 16px;
+}
+#timeLab .etControls :is(label, div):not(.etToggle) {
+  display: grid;
+  gap: 5px;
+  color: var(--et-label);
+  font-size: 13px;
+  font-weight: 620;
+}
+#timeLab .etToggle {
+  display: flex;
+  gap: 5px;
+}
+#timeLab .etToggle button {
+  flex: auto;
+  padding: 7px;
+}
+#timeLab #etReset {
+  font-size: 13px;
+}
+#timeLab .etGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+#timeLab .etPanel {
+  box-sizing: border-box;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 20px;
+  padding: clamp(16px, 1.55vw, 24px);
+}
+#timeLab .etLeft {
+  padding: 16px;
+}
+#timeLab .etPace {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 14px;
+}
+#timeLab .etPace button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  padding: 10px 4px;
+}
+#timeLab .etPace svg {
+  width: 72px;
+  max-width: 93%;
+  height: 15px;
+}
+#timeLab #etRateNote {
+  margin: 2px 4px 12px;
+}
+#timeLab .etTheater {
+  overflow: hidden;
+  background: #0c1c2b;
+  border-radius: 13px;
+}
+#timeLab .etMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 16/9;
+  isolation: isolate;
+}
+#etPhoto {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+}
+#timeLab .etLabels,
+#timeLab #etImgState,
+#timeLab #etZoom {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 7px;
+  background: #06101fe3 !important;
+  color: #f7fcff !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 660;
+  padding: 6px 9px;
+}
+#timeLab .etLabels {
+  left: 10px;
+  top: 10px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 20px);
+}
+#timeLab .etLabels b {
+  color: #71f3cf;
+  font-weight: 740;
+}
+#timeLab #etStamp {
+  font: 600 12px var(--et-mono);
+}
+#timeLab #etImgState {
+  bottom: 10px;
+  left: 10px;
+}
+#timeLab #etImgState.on {
+  color: #ffcb95 !important;
+}
+#timeLab #etZoom {
+  bottom: 10px;
+  right: 10px;
+  min-height: 36px;
+  border-color: #abc8e25c !important;
+}
+#timeLab #etZoom:hover:not(:disabled) {
+  background: #081729 !important;
+  color: #72e6c5 !important;
+}
+#timeLab .etTransport {
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #f6fbff;
+}
+#timeLab .etTransport button {
+  color: #f3f8fd !important;
+  background: #1e3248 !important;
+  border: 1px solid #34526f !important;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+#timeLab .etTransport b {
+  font-size: 13px;
+  color: #c0d4ea;
+  flex: 1;
+  text-align: center;
+}
+#timeLab .etTransport #etPlay {
+  background: #73e7c7 !important;
+  color: #0a332b !important;
+  border-color: #73e7c7 !important;
+}
+#etPlay[aria-pressed="true"] svg:first-child,
+#etPlay[aria-pressed="false"] svg:nth-child(2) {
+  display: none;
+}
+#timeLab #etImageFail {
+  background: #0a1829;
+  padding: 15px;
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+}
+#timeLab #etImageFail p {
+  color: #fff;
+  text-align: center;
+}
+#timeLab .etAxisArea {
+  padding: 18px 6px 11px;
+}
+#timeLab .etAxisTitle h2 {
+  font-size: 17px;
+}
+#timeLab .etAxisTitle small {
+  color: var(--et-label);
+  font: 650 14px var(--et-mono);
+}
+#timeLab .etLines {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 12px 22px;
+  margin-block: 10px;
+  align-items: center;
+  padding-right: 19px;
+}
+#etAssumed {
+  grid-area: 1/1;
+}
+#etRecorded {
+  grid-area: 2/1;
+}
+#timeLab .etAxisWord {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--et-label);
+}
+#timeLab .etAxisWord b {
+  font: 760 21px var(--et-mono);
+  letter-spacing: -0.04em;
+}
+#timeLab #etAssumed b {
+  color: var(--et-blue);
+}
+#timeLab #etRecorded b {
+  color: var(--et-mint);
+}
+#timeLab .etAxis {
+  position: relative;
+  grid-column: 2;
+  height: 50px;
+  isolation: isolate;
+  --et-row: var(--et-blue);
+}
+#timeLab .etAxis.real {
+  grid-row: 2;
+  --et-row: var(--et-mint);
+}
+#timeLab .etAxis.equal {
+  grid-row: 1;
+}
+#timeLab .etAxis::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  background: var(--et-row);
+  height: 2px;
+  opacity: 0.7;
+}
+#etRails {
+  grid-area: 1/2/3/3;
+  align-self: stretch;
+  width: 100%;
+  height: calc(100% - 50px);
+  margin-top: 25px;
+  pointer-events: none;
+}
+#etRails path {
+  stroke: var(--et-slate);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+#etRails path.current {
+  stroke: var(--et-mint);
+  stroke-width: 2.6;
+  stroke-dasharray: none;
+}
+#timeLab .etAxis button {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 39px;
+  padding: 0;
+  border: 0 !important;
+  top: 5px;
+  background: transparent !important;
+  color: var(--et-row) !important;
+  border-radius: 50%;
+}
+#timeLab .etAxis button span {
+  border: 2px solid var(--et-row);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font: 700 13px var(--et-mono);
+}
+#timeLab .etAxis button:is([aria-pressed="true"], :hover) span {
+  background: var(--et-row);
+  color: var(--surface);
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 5px var(--et-row);
+}
+#timeLab #etHint,
+#timeLab .etCredit p,
+#timeLab .etCredit {
+  font-size: 13px;
+}
+#timeLab .etCredit {
+  border-top: 1px solid var(--line);
+  padding: 12px 6px 0;
+  color: var(--dim);
+}
+#timeLab .etCredit p {
+  margin-bottom: 4px;
+}
+#timeLab .etRight {
+  display: grid;
+  gap: 14px;
+}
+#timeLab .etKicker {
+  font-size: 13px;
+  letter-spacing: 0;
+  margin-bottom: 9px;
+}
+#timeLab .etKicker b {
+  color: var(--et-mint);
+  font-size: 13px;
+}
+#timeLab .etKicker span {
+  color: var(--et-label);
+}
+#timeLab .etResult h2 {
+  margin-bottom: 4px;
+}
+#timeLab .etCounts {
+  display: grid;
+  grid-template-columns: 1fr minmax(110px, 28%);
+  align-items: stretch;
+  gap: 22px;
+  margin: 18px 0;
+}
+#timeLab .etBarGroup + .etBarGroup {
+  margin-top: 14px;
+}
+#timeLab .etBarGroup {
+  color: var(--et-blue);
+  font-weight: 680;
+}
+#timeLab .etBarGroup.real {
+  color: var(--et-mint);
+}
+#timeLab .etBarGroup div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+#timeLab .etBarGroup strong {
+  font-size: 26px;
+  line-height: 1;
+  color: inherit;
+  font-weight: 740;
+}
+#timeLab .etTrack {
+  height: 9px;
+  border-radius: 9px;
+  background: var(--et-field);
+}
+#timeLab .etTrack b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+}
+#timeLab .etNet {
+  background: var(--et-field);
+  border-radius: 14px;
+  text-align: center;
+  padding: 8px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+}
+#timeLab .etNet b {
+  font-size: 36px;
+  line-height: 1.14;
+  letter-spacing: -0.05em;
+  font-weight: 750;
+}
+#timeLab .etNet :is(span, small) {
+  font-size: 13px;
+  color: var(--et-label);
+  font-weight: 610;
+}
+#timeLab .etTrio {
+  display: flex;
+  gap: 1px;
+  justify-content: space-around;
+  border: 1px solid var(--line);
+  margin: 10px 0 13px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--line);
+}
+#timeLab .etTrio > div {
+  flex: 1 1 33%;
+  padding: 8px 6px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+#timeLab .etTrio span {
+  font-size: 13px;
+  color: var(--et-label);
+  font-weight: 630;
+}
+#timeLab .etTrio b {
+  font-size: 18px;
+}
+#timeLab .inc,
+#etWin,
+#etSecondaryGain {
+  color: var(--et-mint);
+}
+#timeLab .dec,
+#etLose,
+#etSecondaryLoss {
+  color: var(--et-coral);
+}
+#timeLab .etObservation {
+  color: var(--ink);
+  font-weight: 640;
+}
+#timeLab :is(#etPaired, #etOmit, #etPhase, #etPhaseMethod) {
+  margin-top: 6px;
+  font-size: 13px;
+}
+#timeLab .etSweep h2 {
+  margin-bottom: 6px;
+}
+#timeLab .etSweepBody {
+  display: grid;
+  gap: 4px;
+  margin: 10px auto;
+}
+#timeLab .etSweepBody :is(.etSweepHead, button) {
+  display: grid;
+  grid-template-columns: 1.34fr 1fr 1fr 0.72fr;
+  align-items: center;
+  text-align: right;
+  gap: 7px;
+  padding: 7px 12px;
+  font-size: 14px;
+  min-height: 36px;
+}
+#timeLab .etSweepBody .etSweepHead {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--dim);
+}
+#timeLab .etSweepBody :is(.etSweepHead, button) span:first-child {
+  text-align: left;
+}
+#timeLab .etDown {
+  margin-top: 6px;
+  font-size: 13px;
+}
+#timeLab .etDetailed,
+#timeLab .etNotes {
+  margin-top: 16px;
+  scroll-margin-top: 32px;
+}
+#timeLab :is(.etDetailed, .etNotes) h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+#timeLab h2 small {
+  font: 690 14px var(--et-mono);
+  color: var(--et-mint);
+}
+#timeLab #etTable {
+  margin: 16px 0;
+}
+#timeLab table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  table-layout: fixed;
+  font-size: 14px;
+  color: var(--ink);
+}
+#timeLab :is(th, td) {
+  padding: 10px;
+  text-align: right;
+  white-space: normal;
+  background: none;
+  border: none;
+  line-height: 1.38;
+}
+#timeLab thead th {
+  font-size: 13px;
+  color: var(--et-label);
+}
+#timeLab th:first-child {
+  text-align: left;
+  width: 24%;
+}
+#timeLab tbody :is(td, th) {
+  background: var(--et-field);
+}
+#timeLab tbody th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+#timeLab tbody td:last-child {
+  border-radius: 0 10px 10px 0;
+  color: var(--et-mint);
+}
+#timeLab tbody tr.marked :is(td, th) {
+  background: var(--chip);
+}
+#timeLab tbody tr[data-kind="timed"] th {
+  padding-left: 19px;
+  color: var(--et-mint);
+}
+#timeLab tbody th button {
+  font-size: 14px;
+  padding: 7px 10px;
+  min-height: 35px;
+  text-align: left;
+}
+#timeLab td small {
+  display: none;
+}
+#timeLab #etCompare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  background: var(--et-field);
+  padding: 16px 18px;
+  border-radius: 13px;
+}
+#timeLab #etCompare h3 {
+  margin-bottom: 5px;
+}
+#timeLab #etAllCount {
+  grid-column: 1/-1;
+  font-weight: 710;
+  text-align: center;
+  color: var(--ink);
+  font-size: 14px;
+}
+#timeLab #etPhaseMethod:not([hidden]) {
+  margin-bottom: 8px;
+}
+#timeLab .etCompact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  flex: 0 0 auto;
+}
+#timeLab .etCompact span {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  min-width: 90px;
+}
+#timeLab .etCompact small {
+  font-size: 13px;
+  color: var(--dim);
+}
+#timeLab .etCompact b {
+  font-size: 21px;
+}
+#timeLab .etColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 22px;
+  margin: 16px 0;
+}
+#timeLab .etLinks {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+#timeLab .etLinks a {
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1100px) {
+  #timeLab .etGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  #timeLab .etLeft {
+    padding: 12px;
+  }
+  #timeLab .etPace button {
+    font-size: 12px;
+  }
+  #timeLab .etControls {
+    gap: 7px;
+  }
+  #timeLab .etLines {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  #timeLab .etAxisWord b {
+    font-size: 19px;
+  }
+  #timeLab .etAxis button {
+    width: 35px;
+  }
+  #timeLab .etAxis button span {
+    width: 23px;
+    height: 23px;
+  }
+  #timeLab .etTrio > div {
+    display: grid;
+    justify-items: center;
+    gap: 0;
+  }
+  #timeLab .etCounts {
+    gap: 12px;
+  }
+}
+@media (max-width: 920px) {
+  #timeLab {
+    max-width: 720px;
+  }
+  #timeLab .etGrid {
+    grid-template-columns: 1fr;
+  }
+  #timeLab .etHead {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #timeLab .etSharing {
+    justify-self: start;
+  }
+  #timeLab .etControls {
+    grid-template-columns: 1.18fr 1fr 0.85fr;
+    gap: 10px;
+  }
+  #timeLab .etControls > div {
+    grid-column: span 2;
+  }
+  #timeLab .etControls > div > span {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  #timeLab #etReset {
+    align-self: stretch;
+  }
+  #etFeedback:not(:empty) {
+    left: 0;
+    right: auto;
+  }
+  #timeLab .etPace button {
+    font-size: 14px;
+  }
+  #timeLab .etColumns {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  #timeLab .etLinks {
+    gap: 8px 20px;
+  }
+  #timeLab #etCompare {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #timeLab #etAllCount {
+    text-align: left;
+  }
+  #timeLab .etCompact span {
+    justify-items: start;
+  }
+  #timeLab .etLines {
+    grid-template-columns: 124px minmax(0, 1fr);
+  }
+  #timeLab table {
+    font-size: 13px;
+  }
+  #timeLab thead th {
+    font-size: 12px;
+  }
+  #timeLab :is(th, td) {
+    padding: 8px 6px;
+  }
+}
+@media (max-width: 710px) {
+  #timeLab #etTable table,
+  #timeLab tbody {
+    display: block;
+  }
+  #timeLab #etTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #timeLab #etTable tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 6px;
+    background: var(--et-field);
+    border-radius: 13px;
+    padding: 11px;
+    margin-bottom: 8px;
+    border: 1px solid transparent;
+  }
+  #timeLab #etTable tbody tr.marked {
+    background: var(--chip);
+    border-color: var(--et-mint);
+  }
+  #timeLab #etTable tbody :is(td, th) {
+    display: grid;
+    padding: 0;
+    background: none;
+    text-align: left;
+    gap: 1px;
+  }
+  #timeLab #etTable tbody th {
+    grid-column: 1/-1;
+    width: auto;
+  }
+  #timeLab #etTable tbody th b {
+    font-size: 15px;
+    padding: 4px 1px;
+  }
+  #timeLab #etTable tbody th button {
+    justify-content: space-between;
+  }
+  #timeLab #etTable tbody th button::after {
+    content: "→";
+    padding-inline: 4px;
+  }
+  #timeLab #etTable td small {
+    display: block;
+    font-size: 12px;
+    color: var(--et-label);
+  }
+  #timeLab #etTable td b {
+    font-size: 16px;
+  }
+}
+@media (max-width: 580px) {
+  #timeLab .etHead {
+    gap: 9px;
+    margin: 0 0 14px;
+  }
+  #timeLab .etHead p {
+    font-size: 14px;
+  }
+  #timeLab .etCrumbs {
+    gap: 8px;
+    margin-bottom: 9px;
+    font-size: 12px;
+  }
+  #timeLab .etSaved {
+    font-size: 12px;
+  }
+  #timeLab #etShare {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+  #timeLab .etControls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 7px;
+  }
+  #timeLab .etControls > div {
+    grid-column: auto;
+  }
+  #timeLab .etControls > div > span {
+    position: static;
+    clip-path: none;
+  }
+  #timeLab .etControls > div {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  #timeLab .etControls > div {
+    display: flex !important;
+    align-items: center;
+    gap: 9px !important;
+  }
+  #timeLab .etControls > div > span {
+    min-width: 3.7em;
+  }
+  #timeLab .etToggle {
+    flex: 1;
+  }
+  #timeLab select {
+    padding: 8px 7px;
+  }
+  #timeLab #etReset {
+    align-self: end;
+    min-height: 40px;
+    padding: 7px 5px;
+  }
+  #timeLab .etPanel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  #timeLab .etLeft {
+    padding: 10px;
+  }
+  #timeLab .etPace {
+    gap: 5px;
+  }
+  #timeLab .etPace button {
+    font-size: 12px;
+    padding: 7px 3px;
+  }
+  #timeLab .etPace svg {
+    width: 54px;
+    max-width: 97%;
+    height: 12px;
+  }
+  #timeLab .etTransport {
+    gap: 5px;
+    padding: 6px 7px;
+  }
+  #timeLab .etTransport button {
+    padding: 6px 9px;
+  }
+  #timeLab .etMedia .etLabels {
+    left: 6px;
+    top: 6px;
+    font-size: 11px;
+  }
+  #timeLab #etZoom {
+    right: 6px;
+    bottom: 6px;
+    min-height: 34px;
+  }
+  #timeLab #etImgState {
+    left: 6px;
+    bottom: 6px;
+  }
+  #timeLab #etStamp {
+    font-size: 11px;
+  }
+  #timeLab .etAxisArea {
+    padding: 13px 3px 11px;
+  }
+  #timeLab .etLines {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 40px 15px 40px auto;
+    padding: 0 17px;
+    gap: 0;
+  }
+  #etAssumed {
+    grid-area: 1/1;
+  }
+  #etRecorded {
+    grid-area: 5/1;
+  }
+  #timeLab .etAxis {
+    grid-column: 1;
+    height: 40px;
+  }
+  #timeLab .etAxis.equal {
+    grid-row: 2;
+  }
+  #timeLab .etAxis.real {
+    grid-row: 4;
+  }
+  #etRails {
+    grid-area: 2/1/5/2;
+    height: calc(100% - 40px);
+    margin-top: 20px;
+  }
+  #timeLab .etAxisWord {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 -13px;
+  }
+  #timeLab .etAxisWord b {
+    font-size: 18px;
+  }
+  #timeLab .etAxis button {
+    top: 0;
+    width: min(39px, 16%);
+    height: 40px;
+  }
+  #timeLab .etAxis button span {
+    width: 24px;
+    height: 24px;
+  }
+  #timeLab .etCounts {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 28%;
+  }
+  #timeLab .etBarGroup strong {
+    font-size: 24px;
+  }
+  #timeLab .etNet b {
+    font-size: 29px;
+  }
+  #timeLab .etNet :is(span, small) {
+    font-size: 12px;
+  }
+  #timeLab .etTrio > div span {
+    text-align: center;
+    font-size: 12px;
+  }
+  #timeLab .etSweepBody :is(.etSweepHead, button) {
+    font-size: 13px;
+    padding: 9px 7px;
+    grid-template-columns: 1.28fr 1fr 1fr 0.68fr;
+    gap: 6px;
+  }
+  #timeLab .etSweepBody .etSweepHead {
+    font-size: 12px;
+  }
+  #timeLab .etDetailed,
+  #timeLab .etNotes {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 385px) {
+  #timeLab .etPace {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #timeLab .etPace button {
+    flex-direction: row;
+    gap: 3px;
+  }
+  #timeLab .etPace svg {
+    width: 40px;
+  }
+  #timeLab .etTransport {
+    gap: 4px;
+    padding: 6px;
+  }
+  #timeLab .etTransport button {
+    padding: 5px 7px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  #timeLab #etFieldValue {
+    font-size: 12px;
+  }
+  #timeLab .etControls :is(label, div):not(.etToggle) {
+    font-size: 12px;
+  }
+  #timeLab #etReset {
+    font-size: 12px;
+  }
+  #timeLab #etReset svg {
+    display: none;
+  }
+  #timeLab .etNet {
+    padding: 7px 3px;
+  }
+  #timeLab .etKicker {
+    gap: 6px;
+  }
+  #timeLab .etPanel {
+    padding: 12px;
+  }
+  #timeLab .etLeft {
+    padding: 8px;
+  }
+  #timeLab .etSweepBody :is(.etSweepHead, button) {
+    padding-inline: 5px;
+  }
+  #timeLab .etCompact span {
+    min-width: 70px;
+  }
+}
+
+#timeLab #etRecap,
+#timeLab .etInline {
+  display: none;
+}
+#etResult {
+  scroll-margin-top: 32px;
+}
+@media (max-width: 920px) {
+  #timeLab .etSharing {
+    display: flex;
+    width: 100%;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #timeLab #etRecap {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 5px 0;
+    min-height: 36px;
+  }
+  #timeLab #etFeedback:not(:empty) {
+    left: auto;
+    right: 0;
+  }
+}
+@media (max-width: 710px) {
+  #timeLab .etInline:not(:empty) {
+    display: block;
+    font-size: 12px;
+    color: var(--et-label);
+    padding-top: 6px;
+    font-weight: 580;
+  }
+  #timeLab #etShare span {
+    display: none;
+  }
+  #timeLab #etShare {
+    padding: 7px 9px;
+    min-width: 39px;
+  }
+}
+
+#timeLab .etControls select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 42px;
+  padding-inline: 11px 29px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--et-label) 50%),
+    linear-gradient(135deg, var(--et-label) 50%, transparent 50%) !important;
+  background-position:
+    calc(100% - 16px) center,
+    calc(100% - 11px) center !important;
+  background-size:
+    5px 5px,
+    5px 5px !important;
+  background-repeat: no-repeat !important;
+}
+#timeLab .etControls #etReset,
+#timeLab .etControls button {
+  min-height: 42px;
+}
+@media (max-width: 385px) {
+  #timeLab .etControls select {
+    padding-inline: 6px 21px;
+    background-position:
+      calc(100% - 12px) center,
+      calc(100% - 7px) center !important;
+  }
+}
+#timeLab .etControls select:hover:not(:disabled) {
+  background-color: var(--et-field) !important;
+}
+html[lang="ja"] #timeLab h1 span {
+  display: inline-block;
+}
