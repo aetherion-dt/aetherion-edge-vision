@@ -14,6 +14,18 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+## 同じ動画の4秒地点で、なぜ判定が変わるのでしょうか
+
+[**ブラウザーでモデルを実行**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=local&sample=bridge&at=4&model=ppe) · [1番の枠を確認](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=scene&sample=bridge&at=4&slot=1) · [イラストで角度を変える](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=lab&angle=90&zoom=0) · [倉庫での評価](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study)
+
+橋の工事現場で**読み込んで実行**を選び、続いて**基準の画素で再実行**を押してください。同じ人についても、動画から読み取った画像と可逆圧縮で保存した基準画像でヘルメットの判定が変わる場合があります。保留を未着用とみなすことはできません。
+
+[![ブラウザーでの2回の実行とCPUの事前計算を見比べ、RGBの違いを強調した画面](docs/images/ceiling/pixels.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=local&sample=bridge&at=4&model=ppe)
+
+[橋の映像と編集内容](media/SOURCES.ja.md#focus) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [ブラウザーごとの再現結果](docs/ceiling-pixels.ja.md)
+
+別の実験では[倉庫の映像から切り出した72枚](docs/ceiling.ja.md)で人物ごとに範囲を絞り、YOLO26s PPEを実行しました。人物枠の上部40%を使っても、胴体の向きを使っても、未着用の正解59件のうち検出できたのは同じ10件でした。43件では、人物と対応付ける前に、正解と十分に重なる未着用候補がありませんでした。1本の映像を対象とした研究です。実際の安全判断には使わないでください。
+
 ## 駐車場の 3.00 秒で、片方だけが煙に反応したのはなぜ？
 
 [**同じ画像で比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=scene&clip=windsor&tick=15)　·　[49 件を再集計](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame)　·　[二つのモデルを実行](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=local)　·　[検証方法と結果](docs/plume.ja.md)

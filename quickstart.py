@@ -20,7 +20,7 @@ def public_path(url):
     # The allowlist is checked above. No other files in docs are served.
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
-    if name == "sitemap.xml":
+    if name in ("sitemap.xml", "media/ceiling-bridge-04.png"):
         return file
     if file.parent == ROOT and (
         file.suffix in (".html", ".css", ".js") or file.name in ("visual-prompts.json", "browser-models.json", "expanded-head.json", "expanded-report.json", "gap-head.json", "gap-summary.json")

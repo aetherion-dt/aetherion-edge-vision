@@ -14,6 +14,18 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+## 같은 영상의 4초인데 왜 판정이 바뀔까요?
+
+[**내 브라우저에서 모델 실행**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=local&sample=bridge&at=4&model=ppe) · [첫 장면과 근거](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=scene&sample=bridge&at=4&slot=1) · [그림으로 각도 실험](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=lab&angle=90&zoom=0) · [창고 평가](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study)
+
+교량 공사 장면에서 **모델 불러와 실행**을 누른 뒤 **기준 픽셀로 다시 실행**을 선택하세요. 같은 사람의 안전모를 살펴봐도 영상에서 직접 읽은 화면과 무손실 기준 이미지에서 판정이 달라질 수 있습니다. 아래 예시에서 보류는 미착용을 뜻하지 않습니다.
+
+[![브라우저에서 직접 실행한 두 판정과 사전 계산을 비교하고 RGB 차이를 확대해 표시한 화면](docs/images/ceiling/pixels.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=local&sample=bridge&at=4&model=ppe)
+
+[교량 영상·편집 정보](media/SOURCES.ko.md#focus) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [브라우저별 재현 결과](docs/ceiling-pixels.ko.md)
+
+별도의 [창고 영상 72장](docs/ceiling.ko.md)에서는 사람별로 확대해 YOLO26s PPE를 실행했습니다. 안전모 후보를 사람과 연결할 때 상단 40%를 쓰든 몸 방향을 쓰든 미착용 정답 59개 중 같은 10개를 찾았습니다. 43개는 연결 전에 이미 충분히 겹치는 미착용 후보가 없었습니다. 한 영상에서 나온 연구 결과이며 실제 안전 판단에 쓰지 마세요.
+
 ## 주차장 3.00초, 한쪽만 연기를 표시한 이유는?
 
 [**같은 화면 비교 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=scene&clip=windsor&tick=15)　·　[49편 다시 집계](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame)　·　[두 모델 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=local)　·　[검증 방법과 결과](docs/plume.ko.md)

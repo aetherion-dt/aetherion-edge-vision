@@ -14,6 +14,18 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+## Same second, different hard-hat decision?
+
+[**Run the models in your browser**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=local&sample=bridge&at=4&model=ppe) · [Inspect box 1](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=scene&sample=bridge&at=4&slot=1) · [Rotate a simulated scene](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=lab&angle=90&zoom=0) · [Explore the warehouse results](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study)
+
+At 4 seconds on the bridge, choose **Load and run**, then **Run with reference pixels**. Compare the same worker in the video and a lossless image of that frame. The two inputs can produce different decisions. A withheld decision tells us nothing conclusive about whether the person is wearing a hard hat.
+
+[![Two browser runs and a saved CPU result alongside a magnified view of the RGB differences](docs/images/ceiling/pixels.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=local&sample=bridge&at=4&model=ppe)
+
+[Bridge video and edits](media/SOURCES.md#focus) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [Reproduce the browser comparison](docs/ceiling-pixels.md)
+
+In a separate test on [72 warehouse frames](docs/ceiling.md), we ran YOLO26s PPE on tight person crops. Whether we used the top 40% or torso direction to assign candidates, we matched the same 10 of 59 uncovered-head labels. For 43 labels, no candidate of the right class overlapped enough to qualify for assignment. This is research on one recording. Do not use it for safety decisions.
+
 ## Why did two smoke detectors disagree at 3.00 seconds?
 
 [**See the car park ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=scene&clip=windsor&tick=15)　·　[Recount 49 clips](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame)　·　[Run two models](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=local)　·　[Read the study](docs/plume.md)

@@ -267,6 +267,8 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 - [Hämeensilta Bridge Construction Site](focus/bridge.mp4) · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · 48~60초, 1920 × 1080, 무음 H.264, 초당 20프레임
 - [Himeji Castle Construction Workers](focus/crew.jpg) · [Kojach](https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 1620 × 1080 JPEG
 
+[교량 검사용 무손실 화면](ceiling-bridge-04.png)은 위 발췌 영상의 4.00초 지점(0부터 센 80번 프레임)입니다. 브라우저에서 영상을 읽은 색상값과 사전 계산에 사용한 값을 비교할 수 있습니다. [해시와 이용 조건](../outputs/ceiling-reference.json) · [검증 방법](../docs/ceiling.ko.md). 확대 화면, 상자, 색상 차이 강조는 모두 같은 자료에서 만들었습니다. 별도 장면으로 세지 않습니다. [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
 캡처 안의 원저작물에는 위 조건이 적용됩니다. 에테리온이 화면 캡처에 추가한 부분의 이용 조건은 다음과 같습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 - [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/tree/ca72a12b15efcbcac31b5f4664f7bd9771914459) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/tree/c96a0853f101d74fee5f253b62922b0f38cf86d0) — AGPL-3.0

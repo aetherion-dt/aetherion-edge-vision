@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "study": "Exploratory source to pixel to decision audit",
+  "trigger": "A public teaching example at second 4 of the bridge excerpt showed different top-band outputs on the first CPU and browser checks. This motivated the audit. It is included and disclosed, not an unseen case.",
+  "scope": "All 14 previously inspected, credited examples. No warehouse frames, private files or camera inputs. Agreement only. No labels, accuracy or generalization claim.",
+  "sceneSHA256": "4c36324f8ab73b511216b7aa8c9943c6e6825a6ee1c9a378df85db2be6b3188c",
+  "sourceSHA256": "703accd70551b0ca61cc7a33ec5e9c33456c29c2a30d02d141d02785d8452490",
+  "graphSHA256": "9f0b108a5e0fd6e703e72dcaabd054e9993d71b89716ea59fa818d3385a2e966",
+  "versions": ["Chrome, WASM only", "Chrome, WebGPU requested with WASM fallback", "Playwright WebKit, WASM only"],
+  "runs": 2,
+  "scenes": {"bridge": 12, "crew": 1, "road": 1},
+  "models": ["ppe", "newppe"],
+  "crop": "focus",
+  "rules": ["band", "axis"],
+  "conditions": [
+    "reference: original Python CPU run, OpenCV pixels",
+    "fixed: browser worker with the same OpenCV RGBA bytes, no canvas round trip",
+    "native: same browser worker after the browser decodes the same source time into its own canvas"
+  ],
+  "checks": [
+    "Validate all file pins. Deny non-loopback requests. No camera, saving frames or input uploads.",
+    "For OpenCV input, compare little-endian FP32 prepared tensor hashes for person tiles, pose pass and crops from fixed person boxes. Do not claim parity on crops whose person boxes shift.",
+    "Check exact frame presentation for video. Compute RGB absolute differences in memory, excluding alpha. Report channel mean and maximum and exact frame count. Never publish pixel buffers.",
+    "Within each engine, compare reference to fixed, fixed to native, and reference to native. Retain all per-frame results privately. Record repeat variability and actual provider requests. Do not infer which accelerator ran each operator.",
+    "Pair boxes greedily by descending score in the left arm with greatest remaining IoU of at least 0.50. Break ties by index. Report left-only, right-only and matched counts. A change is a different one of helmet, noHelmet, absent or conflict for a matched box. Do not treat an unmatched box as an agreement.",
+    "Report the known discrepancy separately from the aggregate. A pipeline change may alter crop selection, which is part of the measured difference. Avoid causal claims about specific codecs or numerical libraries."
+  ]
+}

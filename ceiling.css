@@ -1,0 +1,1291 @@
+/* The paired crops stay adjacent on small screens. */
+#ceiling {
+  --a: #66ebd2;
+  --b: #ffca79;
+  --muted: color-mix(in srgb, var(--ink), var(--dim) 54%);
+  --soft: color-mix(in srgb, var(--surface), var(--ink) 4%);
+  --faint: color-mix(in srgb, var(--surface), var(--ink) 10%);
+  --bar: color-mix(in srgb, var(--surface), var(--ink) 20%);
+  --edge: color-mix(in srgb, var(--surface), var(--ink) 44%);
+  --gap: clamp(10px, 1.4cqi, 22px);
+  --text: var(--ink);
+  max-width: 1460px;
+  margin: 0 auto;
+  container: ceiling/inline-size;
+  overflow-wrap: anywhere;
+  padding: 4px 0 32px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.5;
+}
+html.day #ceiling {
+  --a: #006c61;
+  --b: #965200;
+}
+#ceiling [hidden] {
+  display: none !important;
+}
+#ceiling * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#ceiling :is(h1, h2, h3, p, small, label, summary, dl, dd, dt) {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  color: var(--ink);
+  font-size: inherit;
+}
+#ceiling h1 {
+  font-size: clamp(25px, 2.75cqi, 40px);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+#ceiling h2 {
+  font-size: clamp(17px, 1.66cqi, 23px);
+  letter-spacing: -0.026em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#ceiling :is(p, small) {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#ceiling :is(a, button, select, input, summary) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#ceiling :is(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+#ceiling a {
+  color: var(--a);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+#ceiling :is(button, select, input[type="file"]) {
+  font: inherit;
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  max-width: 100%;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  min-height: 42px;
+  white-space: normal;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+#ceiling :is(button, select):hover {
+  border-color: var(--accent);
+}
+#ceiling button[aria-pressed="true"] {
+  color: var(--a);
+  background: var(--chip);
+  border-color: var(--a);
+  box-shadow: inset 0 0 0 1px var(--a);
+}
+#ceiling :disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+#ceiling input {
+  accent-color: var(--a);
+  margin: 0;
+}
+#ceiling input[type="range"] {
+  width: 100%;
+  min-height: 38px;
+}
+#ceiling input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#ceiling output {
+  font-weight: 680;
+}
+#ceiling .c-line,
+.c-links,
+.c-tags,
+#cTabs button,
+#cSamples,
+#cSamples button,
+.c-checks,
+.c-checks label,
+#cSlots,
+.c-fields,
+.c-pair label,
+#ceiling .c-transport {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#ceiling .c-line {
+  justify-content: space-between;
+}
+#ceiling .c-small {
+  font-size: 13px;
+  margin: 6px 0 14px;
+  color: var(--muted);
+  gap: 6px;
+}
+#ceiling .c-small a {
+  font-weight: 680;
+}
+#ceiling .c-small span[data-t="warning"] {
+  color: var(--b);
+}
+#ceiling .c-head {
+  margin-bottom: 17px;
+  gap: 12px;
+}
+#ceiling #cSubtitle {
+  margin-top: 6px;
+  font-size: clamp(14px, 1.35cqi, 17px);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+#ceiling .c-links {
+  font-size: 14px;
+  gap: 16px;
+}
+#ceiling #cStatus:not(:empty) {
+  margin-bottom: 12px;
+  font-weight: 680;
+  color: var(--a);
+  user-select: all;
+}
+#ceiling #cTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 5px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  margin: 10px 0 14px;
+}
+#ceiling #cTabs button {
+  justify-content: center;
+  gap: 8px;
+  border-color: transparent;
+  min-height: 46px;
+  font-size: 15px;
+  color: var(--muted);
+  border-radius: 11px;
+}
+#ceiling #cTabs svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#ceiling #cTabs button[aria-pressed="true"] {
+  background: #76efd3;
+  color: #092e2c;
+  box-shadow: none;
+}
+#ceiling #cTabs button:not([aria-pressed="true"]):hover {
+  background: var(--soft);
+  border-color: var(--edge);
+}
+#ceiling .c-panel,
+#cAbout {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: var(--gap);
+  border-radius: 17px;
+  margin-bottom: 12px;
+}
+#ceiling #cLoading,
+#ceiling #cEmpty {
+  padding: clamp(28px, 4cqi, 58px) 18px;
+  text-align: center;
+  background: var(--soft);
+  border-radius: 12px;
+  font-size: 16px;
+}
+#ceiling #cEmpty p {
+  color: var(--muted);
+  max-width: 60ch;
+  margin: auto;
+}
+#cSceneBar {
+  margin: 4px 0 14px;
+}
+#ceiling #cSamples button {
+  padding: 5px 14px 5px 5px;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+#cSamples img {
+  width: 62px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--line);
+}
+#ceiling #cNext {
+  border-color: var(--line);
+  color: var(--a);
+}
+#ceiling #cNext::after {
+  content: " →";
+}
+#ceiling .c-strap {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  gap: 8px;
+  font-size: 14px;
+}
+#ceiling #cMode {
+  background: var(--chip);
+  color: var(--a);
+  padding: 4px 9px;
+  font-size: 13px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+#ceiling #cMode[data-active="lab"] {
+  background: var(--soft);
+  color: var(--b);
+}
+#ceiling #cDetail {
+  color: var(--muted);
+}
+#ceiling .c-fields {
+  align-items: end;
+  gap: 10px 16px;
+}
+#ceiling .c-fields > label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 175px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--muted);
+}
+#ceiling .c-fields select {
+  width: 100%;
+}
+#ceiling .c-fields .c-dial {
+  flex: 2 1 260px;
+}
+#ceiling #cControl {
+  margin-bottom: 14px;
+  align-items: center;
+}
+#ceiling #cControl > label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 0 1 auto;
+}
+#ceiling #cControl > label span {
+  flex: none;
+}
+#ceiling #cControl select {
+  width: auto;
+  flex: 1 1 auto;
+}
+#ceiling .c-checks {
+  margin-left: auto;
+  gap: 14px;
+}
+#ceiling .c-checks label {
+  cursor: pointer;
+  gap: 7px;
+  font-size: 14px;
+  min-height: 42px;
+}
+#ceiling .c-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: var(--gap);
+}
+#ceiling .c-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--gap) * 0.68);
+}
+#ceiling [data-side="A"] {
+  --hue: var(--a);
+}
+#ceiling [data-side="B"] {
+  --hue: var(--b);
+}
+#ceiling .c-pair section,
+#cContext {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(9px, 1cqi, 14px);
+}
+#ceiling .c-pair section {
+  border-color: color-mix(in srgb, var(--hue) 38%, var(--surface));
+  background: color-mix(in srgb, var(--hue) 5%, var(--surface));
+}
+#ceiling .c-pair label {
+  flex-wrap: nowrap;
+  margin-bottom: 11px;
+}
+#ceiling .c-pair label b,
+#ceiling .c-letter {
+  font-size: 14px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--hue);
+  border: 1px solid var(--hue);
+  height: 27px;
+  width: 27px;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 750;
+}
+#ceiling .c-pair label select {
+  width: 100%;
+  font-weight: 720;
+  color: var(--hue);
+  border: 0;
+  background: transparent;
+  padding: 6px 2px;
+  min-height: 40px;
+  font-size: clamp(14px, 1.2cqi, 17px);
+}
+#ceiling .c-pair option {
+  background: var(--surface);
+  color: var(--ink);
+}
+#ceiling .c-pair h3 {
+  margin: 10px 0 4px;
+  font-size: clamp(15px, 1.35cqi, 20px);
+  color: var(--hue);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#ceiling .c-pair p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+#ceiling canvas {
+  display: block;
+  width: 100%;
+  border-radius: 9px;
+  background: #0c1725;
+  height: auto;
+}
+#ceiling #cFull {
+  cursor: crosshair;
+}
+#ceiling #cContext .c-line {
+  min-height: 40px;
+  margin-bottom: 11px;
+}
+#ceiling #cContext h2 {
+  font-size: clamp(15px, 1.24cqi, 18px);
+}
+#ceiling #cBoxes {
+  color: var(--muted);
+  font-size: 13px;
+}
+#ceiling #cSlots {
+  margin-top: 10px;
+  gap: 6px;
+}
+#ceiling #cSlots button {
+  padding: 6px 8px;
+  flex: 1 1 auto;
+  min-height: 38px;
+}
+#ceiling #cStatusBox {
+  margin-top: 8px;
+}
+#ceiling .c-transport {
+  display: grid;
+  margin-top: 15px;
+  grid-template-columns: auto 44px minmax(30px, 1fr) 44px auto;
+}
+#ceiling .c-transport button {
+  padding: 7px;
+}
+#ceiling .c-transport output {
+  text-align: right;
+  font-size: 14px;
+}
+#ceiling .c-legend {
+  margin: 13px 0 5px;
+  gap: 8px;
+}
+#ceiling .c-legend p {
+  flex: 1 1 300px;
+}
+#ceiling #cTry {
+  color: var(--a);
+  border-color: var(--a);
+}
+#ceiling .c-read {
+  margin: 10px 0;
+  background: var(--soft);
+  padding: 13px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#ceiling .c-read p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+#ceiling summary {
+  font-size: 15px;
+  font-weight: 670;
+  line-height: 1.5;
+  padding: 8px 0;
+}
+#ceiling #cRows {
+  display: grid;
+  gap: 7px;
+}
+#ceiling .c-record {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  gap: 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 14px;
+}
+#ceiling .c-record b {
+  color: var(--hue, var(--ink));
+}
+#ceiling #cCredit {
+  font-size: 13px;
+  margin-top: 12px;
+}
+#ceiling #cCredit:empty {
+  display: none;
+}
+#ceiling #cAbout,
+#ceiling .c-footer {
+  margin-top: 15px;
+}
+#ceiling #cAbout {
+  padding-block: 8px;
+}
+#ceiling #cAbout p {
+  margin: 6px 0 10px;
+}
+#ceiling #cLive {
+  color: var(--a);
+  font-size: 15px;
+  margin-top: 12px;
+}
+#ceiling #cTraffic {
+  margin: 6px 0;
+}
+#ceiling .c-footer {
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+@container ceiling (max-width:1020px) {
+  #ceiling .c-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ceiling #cContext {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 17px;
+  }
+  #ceiling #cFull {
+    grid-area: 1/1/4/2;
+  }
+  #ceiling #cContext .c-line {
+    align-self: end;
+    min-height: 0;
+    margin: 0;
+  }
+  #ceiling #cSlots {
+    margin: 0;
+  }
+  #ceiling #cStatusBox {
+    margin: 0;
+    align-self: start;
+  }
+  #ceiling .c-pair section {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 6px 13px;
+    align-content: start;
+  }
+  #ceiling .c-pair section label {
+    grid-column: 1/3;
+    margin: 0;
+  }
+  #ceiling .c-pair canvas {
+    grid-area: 2/1/4/2;
+  }
+  #ceiling .c-pair h3 {
+    align-self: end;
+    margin: 0;
+  }
+  #ceiling .c-pair p {
+    align-self: start;
+  }
+  #ceiling #cControl {
+    gap: 6px 13px;
+  }
+}
+@container ceiling (max-width:755px) {
+  #ceiling .c-links {
+    gap: 12px;
+  }
+  #ceiling .c-head {
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+  #ceiling .c-pair section {
+    display: block;
+  }
+  #ceiling .c-pair label {
+    gap: 7px;
+  }
+  #ceiling .c-pair canvas {
+    margin: 4px 0 9px;
+  }
+  #ceiling .c-pair h3 {
+    margin-bottom: 5px;
+  }
+  #ceiling #cSamples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    gap: 6px;
+  }
+  #ceiling #cSamples button {
+    justify-content: center;
+    padding: 5px;
+    gap: 6px;
+  }
+  #ceiling #cSamples img {
+    width: 45px;
+    height: 34px;
+  }
+  #ceiling #cSceneBar {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  #ceiling #cNext {
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    min-height: 34px;
+  }
+  #ceiling #cTabs {
+    margin-block: 9px;
+    gap: 3px;
+  }
+  #ceiling #cTabs button {
+    font-size: 14px;
+    gap: 5px;
+    padding: 7px 4px;
+  }
+  #ceiling .c-checks {
+    margin-left: 0;
+  }
+  #ceiling #cControl > label {
+    display: grid;
+    gap: 3px;
+    flex: 1 1 40%;
+  }
+  #ceiling #cControl select {
+    width: 100%;
+  }
+  #ceiling .c-fields {
+    gap: 9px;
+  }
+  #ceiling .c-fields > label {
+    flex: 1 1 140px;
+  }
+  #ceiling .c-fields .c-dial {
+    flex-basis: 100%;
+  }
+  #ceiling #cControl {
+    gap: 2px 10px;
+    margin-bottom: 5px;
+  }
+  #ceiling .c-small {
+    margin: 4px 0 9px;
+  }
+}
+@container ceiling (max-width:555px) {
+  #ceiling h1 {
+    font-size: 24px;
+  }
+  #ceiling p,
+  #ceiling #cSubtitle,
+  #ceiling button,
+  #ceiling select {
+    font-size: 13px;
+  }
+  #ceiling .c-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #ceiling .c-head > div:first-child {
+    display: contents;
+  }
+  #ceiling #cSubtitle {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+  }
+  #ceiling .c-links {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    align-items: end;
+  }
+  #ceiling #cShare {
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  #ceiling #cTabs {
+    padding: 4px;
+  }
+  #ceiling #cTabs button {
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.16;
+    padding: 7px 3px;
+    font-size: 13px;
+  }
+  #ceiling #cTabs svg {
+    width: 18px;
+    height: 18px;
+  }
+  #ceiling #cSamples button {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  #ceiling #cSamples img {
+    width: 100%;
+    height: 32px;
+  }
+  #ceiling #cContext {
+    display: block;
+  }
+  #ceiling #cContext .c-line {
+    margin-bottom: 7px;
+  }
+  #ceiling #cSlots {
+    margin: 6px 0;
+  }
+  #ceiling #cSlots button {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+  #ceiling .c-strap {
+    padding-bottom: 8px;
+    gap: 5px;
+    margin-bottom: 7px;
+    font-size: 13px;
+  }
+  #ceiling .c-pair label b {
+    height: 21px;
+    width: 21px;
+    font-size: 12px;
+  }
+  #ceiling .c-pair section {
+    padding: 7px;
+    border-radius: 11px;
+  }
+  #ceiling .c-pair label {
+    gap: 3px;
+  }
+  #ceiling .c-pair label select {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 4px 0;
+  }
+  #ceiling .c-pair h3 {
+    font-size: 14px;
+  }
+  #ceiling .c-checks {
+    gap: 12px;
+  }
+  #ceiling .c-checks label {
+    font-size: 13px;
+  }
+  #ceiling .c-transport {
+    grid-template-columns: auto 35px minmax(25px, 1fr) 35px auto;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  #ceiling .c-transport button {
+    min-height: 38px;
+    padding: 4px 6px;
+  }
+  #ceiling .c-transport output {
+    font-size: 12px;
+  }
+  #ceiling .c-read {
+    padding: 10px 11px;
+    font-size: 14px;
+  }
+  #ceiling .c-record {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@container ceiling (max-width:360px) {
+  #ceiling .c-pair label {
+    display: block;
+  }
+  #ceiling .c-pair label select {
+    display: block;
+  }
+  #ceiling .c-head {
+    display: flex;
+  }
+  #ceiling .c-links {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  #ceiling #cControl {
+    gap: 5px;
+  }
+  #ceiling :is(button, select) {
+    padding-inline: 5px;
+  }
+  #ceiling .c-panel {
+    padding: 8px;
+  }
+  #ceiling .c-transport {
+    grid-template-columns: auto 33px minmax(25px, 1fr) 33px;
+  }
+  #ceiling .c-transport output {
+    grid-column: 1/-1;
+  }
+}
+
+/* Keep the selected control legible under the shared light theme. */
+html.day #ceiling button[aria-pressed="true"] {
+  background: #d7f6ed !important;
+  color: #064b45 !important;
+  border-color: var(--a) !important;
+}
+html.day #ceiling #cTabs button[aria-pressed="true"],
+html.day #ceiling button.primary {
+  color: #fff !important;
+  background: #006654 !important;
+  border-color: #006654 !important;
+}
+html.day #ceiling [data-side] select {
+  color: var(--hue) !important;
+  background: transparent !important;
+}
+html.day #ceiling .c-pair section,
+html.day #ceiling .c-points {
+  border-color: color-mix(in srgb, var(--hue) 45%, var(--surface)) !important;
+  background: color-mix(in srgb, var(--hue) 4%, var(--surface)) !important;
+}
+html.day #ceiling label input[type="checkbox"] {
+  accent-color: #006454;
+}
+html.day #ceiling button:hover:not(:disabled) {
+  color: #fff !important;
+  background: #096350 !important;
+  border-color: #096350 !important;
+}
+html.day #ceiling #cNext:not(:hover) {
+  background: transparent !important;
+  color: #006153 !important;
+}
+#ceiling .c-study-title {
+  margin-bottom: 15px;
+}
+.c-study-title span {
+  font-size: 14px;
+  color: var(--a);
+  font-weight: 700;
+}
+#ceiling #cPrimary {
+  border-color: var(--a);
+  color: var(--a);
+}
+#ceiling .c-commit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+  align-items: baseline;
+  margin: 15px 0 12px;
+}
+#ceiling .c-commit b {
+  color: var(--a);
+}
+#ceiling .c-commit span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.c-study-pair,
+.c-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+#ceiling .c-points {
+  border-color: color-mix(in srgb, var(--hue) 38%, var(--surface));
+  background: color-mix(in srgb, var(--hue) 5%, var(--surface));
+}
+.c-study-head,
+.c-hero {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#ceiling .c-study-head h3 {
+  font-size: clamp(15px, 1.5cqi, 21px);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--hue);
+  text-wrap: balance;
+}
+#ceiling .c-hero {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 12px 0 10px;
+}
+#ceiling .c-hero strong {
+  color: var(--hue);
+  font-size: clamp(36px, 4.7cqi, 66px);
+  font-weight: 730;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+#ceiling .c-hero > span {
+  font-size: clamp(17px, 1.8cqi, 23px);
+  color: var(--muted);
+}
+#ceiling .c-hero small {
+  color: var(--muted);
+}
+.c-bar {
+  height: 10px;
+  overflow: hidden;
+  background: var(--faint);
+  border-radius: 6px;
+}
+.c-bar span {
+  display: block;
+  background: var(--hue);
+  height: 100%;
+  border-radius: inherit;
+}
+#ceiling .c-points-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+}
+#ceiling .c-points-grid > div {
+  border-top: 1px solid var(--bar);
+  padding-top: 7px;
+}
+#ceiling :is(.c-bins, .c-points-grid) dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+#ceiling :is(.c-bins, .c-points-grid) dd {
+  font-size: clamp(17px, 1.65cqi, 22px);
+  font-weight: 690;
+}
+#ceiling [data-bin="both"] {
+  --bin: var(--ink);
+}
+#ceiling [data-bin="loss"] {
+  --bin: var(--a);
+}
+#ceiling [data-bin="gain"] {
+  --bin: var(--b);
+}
+#ceiling [data-bin="neither"] {
+  --bin: var(--edge);
+}
+#ceiling .c-stack {
+  display: flex;
+  height: 18px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 16px;
+  background: var(--faint);
+}
+#ceiling .c-stack span {
+  height: 100%;
+  background: var(--bin);
+}
+#ceiling .c-stack span[data-bin="neither"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--edge) 0 4px,
+    var(--bar) 4px 6px
+  );
+}
+#ceiling .c-bins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 12px 0 16px;
+  gap: 14px;
+}
+#ceiling .c-bins div {
+  padding-left: 11px;
+  border-left: 4px solid var(--bin);
+}
+#ceiling .c-pairing strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+#ceiling #cAnalysis p {
+  margin-top: 8px;
+  line-height: 1.55;
+}
+#ceiling .c-f-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2px 12px;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+}
+#ceiling .c-f-step b {
+  grid-area: 1/1/3/2;
+  font-weight: 570;
+}
+#ceiling .c-track {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr) 23px;
+  gap: 9px;
+  align-items: center;
+}
+#ceiling .c-track span,
+#ceiling .c-track strong {
+  color: var(--hue);
+  font-weight: 680;
+}
+#ceiling .c-track strong {
+  text-align: right;
+}
+#ceiling .c-funnel > p,
+#ceiling .c-six p {
+  margin-bottom: 15px;
+}
+#ceiling .c-block-table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  margin-top: 9px;
+  table-layout: fixed;
+}
+#ceiling .c-block-table :is(th, td) {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+#ceiling .c-block-table th {
+  font-weight: 650;
+}
+#ceiling .c-block-table thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+#ceiling .c-block-table th:first-child {
+  width: 26%;
+  text-align: left;
+}
+#ceiling .c-block-table td:is([data-bin="loss"], [data-bin="gain"]) {
+  color: var(--bin);
+  font-weight: 720;
+}
+#ceiling .c-block-table tr[data-highlight] {
+  background: var(--soft);
+}
+#ceiling .c-six h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+#ceiling .c-stress .c-links {
+  font-size: 14px;
+  margin-top: 12px;
+}
+@container ceiling (max-width:920px) {
+  .c-study-grid {
+    grid-template-columns: 1fr;
+  }
+  #ceiling .c-points-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container ceiling (max-width:690px) {
+  #ceiling .c-points-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  #ceiling .c-points-grid > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 6px;
+  }
+  #ceiling .c-points-grid dt,
+  #ceiling .c-bins dt {
+    font-size: 13px;
+  }
+  #ceiling .c-points-grid dd {
+    font-size: 16px;
+  }
+  #ceiling .c-study-head {
+    gap: 6px;
+  }
+  #ceiling .c-hero {
+    gap: 0 4px;
+  }
+  #ceiling .c-hero small {
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  #ceiling .c-bins {
+    gap: 8px;
+  }
+  #ceiling .c-bins div {
+    padding-left: 6px;
+  }
+  #ceiling .c-block-table :is(th, td) {
+    font-size: 13px;
+    padding: 8px 3px;
+  }
+  #ceiling .c-block-table thead th {
+    font-size: 12px;
+  }
+  #ceiling .c-block-table th:first-child {
+    width: 24%;
+  }
+  #ceiling .c-f-step {
+    font-size: 13px;
+  }
+}
+@container ceiling (max-width:420px) {
+  #ceiling .c-bins {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+  #ceiling .c-study-head {
+    flex-direction: column;
+    align-items: start;
+  }
+  #ceiling .c-study-head h3 {
+    font-size: 14px;
+  }
+  #ceiling .c-points {
+    padding: 10px;
+  }
+  #ceiling .c-f-step {
+    gap: 3px 7px;
+  }
+  #ceiling .c-track {
+    gap: 4px;
+  }
+}
+
+#ceiling #cConfig {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--soft);
+  border-color: var(--line);
+  min-height: 35px;
+}
+#ceiling #cAgainst {
+  padding: 15px 0;
+  margin: 10px 0;
+  border-block: 1px solid var(--bar);
+}
+#ceiling #cAgainst strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+#ceiling #cAgainst p {
+  margin-top: 7px;
+}
+#ceiling #cAgainst table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-block: 10px;
+  font-size: 14px;
+}
+#ceiling #cAgainst :is(th, td) {
+  padding: 7px 10px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+#ceiling #cAgainst th {
+  font-weight: 660;
+}
+#ceiling #cAgainst tbody th {
+  color: var(--hue);
+}
+#ceiling #cAgainst [data-delta] td {
+  font-weight: 680;
+  background: var(--soft);
+}
+@container ceiling (max-width:555px) {
+  #ceiling #cAgainst :is(th, td) {
+    padding: 7px 5px;
+    font-size: 13px;
+  }
+  #ceiling .c-small {
+    font-size: 12px;
+  }
+  #ceiling #cConfig {
+    font-size: 13px;
+  }
+}
+
+/* Grid controls can shrink to their intrinsic size while a native WebKit
+   selector wraps. Reserve a stable line for each control and its label. */
+#ceiling .c-fields > label:not(.c-dial) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  min-height: 67px;
+}
+#ceiling #cControl > label {
+  min-height: 0;
+}
+#ceiling .c-fields select {
+  height: 44px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#ceiling .c-pair select {
+  white-space: nowrap;
+}
+
+#ceiling #cPixels {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 15px;
+  margin: 0 0 14px;
+}
+#ceiling #cPixels h2 {
+  font-size: clamp(17px, 1.5cqi, 21px);
+}
+#ceiling #cPixelHint,
+#ceiling #cPixelNumber {
+  margin: 7px 0 0;
+  color: var(--muted);
+}
+#ceiling #cFix {
+  color: var(--a);
+  border-color: var(--a);
+}
+#ceiling #cPixelChoice {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+#ceiling #cHeat {
+  padding: 6px 0 12px;
+}
+#ceiling #cPixelEffect {
+  font-size: 17px;
+}
+#ceiling #cRGB {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 13px 0;
+  max-width: 900px;
+}
+#ceiling #cRGB figure {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 7px;
+}
+#ceiling #cRGB figcaption {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 650;
+}
+@container ceiling (max-width:565px) {
+  #ceiling #cPixels {
+    padding: 11px;
+  }
+  #ceiling #cPixelChoice button {
+    flex: 1;
+  }
+  #ceiling #cRGB {
+    gap: 6px;
+  }
+  #ceiling #cRGB figcaption {
+    font-size: 12px;
+  }
+}
+
+#ceiling #cAnalysis .c-missed {
+  border-left: 3px solid var(--b);
+  background: var(--soft);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  margin-block: 14px;
+  color: var(--ink);
+  font-size: 15px;
+}
+html.day #ceiling #cAnalysis {
+  background: transparent !important;
+}
+
+#ceiling #cAgainst :is(td, th)[data-active] {
+  background: var(--chip);
+  color: var(--a);
+}
+@container ceiling (max-width:480px) {
+  #ceiling #cAgainst :is(th, td) {
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 6px 3px;
+  }
+}

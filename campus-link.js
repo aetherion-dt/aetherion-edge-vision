@@ -122,6 +122,11 @@
     ko: "불꽃·연기 비교",
     ja: "炎と煙の比較",
   });
+  add("ceiling", "M3 20h18M5 17v-3a7 7 0 0 1 14 0v3M4 17h16M9 10V5h6v5M8 3l8 0", {
+    en: "Posture and hard hats",
+    ko: "자세와 안전모",
+    ja: "姿勢とヘルメット",
+  });
   add(
     "focus",
     "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",

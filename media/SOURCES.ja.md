@@ -267,6 +267,8 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 - [Hämeensilta Bridge Construction Site](focus/bridge.mp4) · [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · 48～60秒、1920 × 1080、音声なし、H.264、20 fps
 - [Himeji Castle Construction Workers](focus/crew.jpg) · [Kojach](https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 1620 × 1080 JPEG
 
+[橋の工事の検証用画像](ceiling-bridge-04.png)は上記の抜粋の4.00秒（0から数えた80番目のフレーム）を可逆形式で保存したものです。ブラウザーで動画から得られる画素値を事前計算に用いた値と比べられます。[ハッシュと利用条件](../outputs/ceiling-reference.json)・[検証方法](../docs/ceiling.ja.md)。切り出し、枠、色の差の強調にも同じ資料を使い、独立した場面には数えません。 [Mikael Maffei / Sounds of Changes](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
 キャプチャに含まれる原著作物には上記の条件が適用されます。エテリオンが画面に加えた部分のライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。
 
 - [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [YOLO11n PPE](https://huggingface.co/haroonx02/construction-ppe-yolo11n/tree/ca72a12b15efcbcac31b5f4664f7bd9771914459) · [YOLO26s PPE](https://huggingface.co/mpa-17/yolo26s-construction-ppe/tree/c96a0853f101d74fee5f253b62922b0f38cf86d0) — AGPL-3.0
