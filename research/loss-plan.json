@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "base": "6b5735dccc447950cd73bdf6aa93a9ad981bc13f",
+  "question": "Given exactly the same number of scheduled observations from each clip, what changes when losses are evenly spaced or contiguous? Which annotated falls could not possibly satisfy the interval score with the remaining evidence?",
+  "stage": "Exploratory analysis using known datasets. Earlier results, clip lengths, gait features, recording labels and six replays are known. Freeze this protocol before evaluating the new schedules. No new field registrations, clinical validation, site transfer claim or model selection.",
+  "references": [
+    "https://data.mendeley.com/datasets/7w7fccy7ky/5",
+    "https://zenodo.org/records/12921216",
+    "https://zenodo.org/records/13354453",
+    "https://arxiv.org/abs/2604.09327"
+  ],
+  "files": {
+    "research/action-plan.json": "15c820156caf5544b75d1a5dad5fead1e61bca7077293b8d1bc452cc7bf0a272",
+    "research/action_inputs.py": "95352cf499a76cbe8eade50f49a39d73f7cc733575bb7a572f8ecbcae398380d",
+    "research/action_study.py": "d66a06bd9e86ee0a407a45ca4fa2dc416f65e97d3708455f5047e26c19cca332",
+    "research/action_features.py": "84641edfbc874656bb7dba25ded48678574d037c5c2a6a7a4407b3da0423dca1",
+    "research/alert-plan.json": "36bc916546f9102c14baafb964414608c3c81ba0daecfb7eaf18bf09511ff8c5",
+    "research/alert_study.py": "62192ea1bc1520db8198e2e55c2bb0d7f5c45bbcdbda9fbd816c0db8efb05d00",
+    "research/alert_score.py": "28e630d3b9163a8a9fc6142c818fc07f8fbc0ead21a87fdb440deeb9f79d2740",
+    "research/alert_labels.py": "333757611c0970b17ecb3a3d1ecf214df0bb39c89154c99068018499f6317677",
+    "research/paired-alert-plan.json": "aeb12479ed43e54d5d13ab5df1ee004d97deaa4046310195d4e7a833d70cccfc",
+    "research/paired_alerts.py": "df90526f5de95c1a731b66be501523cc127dbf2f7eabb13550d3b467c39616b6",
+    "research/alert-playback-plan.json": "3246aabffe20b6a83e57701aee48119da82c1484af246eb86f8d83b4525ff988",
+    "research/alert_playback.py": "5f48c82522eb17ce22a0dad8c9b3b427c85233cf2876adf53a0448b853b2f3dc",
+    "research/field.py": "0c768797fccbeafbd4087399245c4d99782eb303266a14a4ab5428523cc9c447",
+    "research/model_duel.py": "7586684213aac3d43a1ad7b903ad2190d1febc01c111c1bead6af2d36e9a8cf8",
+    "media/provenance.json": "e8e44a10c6fec7f6418bc9dc5b38e46e29221c558ec2e78a6449b1dab32e8011",
+    "outputs/action-study.json": "dca907c3fe046c2bf844658f103d28ec75e64330127924a5eddf54110d44c751",
+    "outputs/alert-study.json": "753d620cd5a4b53d4972d7695c4eabfb47d390d93ddce97f046945da769ad3ef",
+    "outputs/paired-alerts.json": "a70a054c9f650d0a44dd938897e7603eca6a5d79f3495637580deb94996e0a5c",
+    "outputs/alert-playback.json": "70293a2f700b07a35837912011d2e8bb2cbb11e6449ac8f2e5fdaf3dc4a188ea",
+    "research/field-intake-plan.json": "ab9b79c94e3017570716eadce3127f0daa89b56a3ec3709059f158bc9356b473"
+  },
+  "inputs": "Use the verified YOLO26n Pose caches from action-plan.json. One shared pose sequence for both rules. The source index has a nominal 200 ms step. No original PTS or real-time delay can be inferred. Rebuild teaching examples separately from six existing CC BY 4.0 MP4 excerpts on their verified 20 fps grids. Never add those examples to the study.",
+  "cohort": "CAUCAFall v5, 100 clips, five disjoint participant folds as in action-plan.json. Train only on the 80 clean training clips in a fold. For the separate GMDCSA-24 v2.0 clips with v2.1 labels refit on all 100 unaltered CAUCA clips. Exclude pilot participant 1 and the same two incomplete intervals. Score 61 staged falls and 65 daily clips.",
+  "rules": [
+    "instant",
+    "trend"
+  ],
+  "fit": "Re-use the two five-class ridge fits, z-score clipping, class weights, 1.5 s causal history and reset on a usable gap strictly greater than 550 ms. Mask joints at y >= 0.65 only in the lower condition, after pose extraction. Apply the established common quality gates. No imputed joints, appearance, time compression or interpolation. Preserve the separate existing quality rules for clip and event reports.",
+  "stepMS": 200,
+  "mergeMS": 300,
+  "block": 8,
+  "phases": 8,
+  "drop": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "lower": [
+    0,
+    0.35
+  ],
+  "thresholds": [
+    0.3,
+    0.1,
+    0.5
+  ],
+  "schedule": "Zero is the clean timing control. For n samples reserve a minimum of one original sample at each edge. Use b=floor((n-2)/8) full blocks. Keep all r=n-8b remaining samples, floor(r/2) at the beginning and the rest at the end. In the interior, let j start at zero and keep a sample iff (j-phase) mod (2k) < k for run length k in {1,2,4}. Each 8-tick block supplies four ticks and loses four. No annotation or classifier affects the intervention. Repeat cycles at all 8 offsets. The schedules have 2, 4 and 8 distinct rotations. Each interior tick appears in exactly 4 of the 8 phases for every k. The budget is scheduled inputs, not usable detections.",
+  "primary": "GMDCSA-24. For each fixed rule separately compare four consecutive losses minus alternating losses on the same 61 fall recordings over the eight offsets, without the lower mask, at temporal IoU >= 0.30. Report paired recoveries, paired losses, mean count difference per offset, range across offsets and number of distinct clips that change. Additional analyses are descriptive. Never promote a method or pool phases as independent subjects.",
+  "clip": "Pool each class's largest three usable scores per clip. Reuse the 0.05 margin. Report the full 5 x 6 confusion matrix including abstentions and mean recall over fall, sit, kneel, pickup. Other includes walking and jumping. Whole-clip pooling cannot yield a first alert.",
+  "event": "Use one online label on each retained tick, following alert-plan.json. A positive alert covers only [t,t+200 ms) capped at clip end. Merge positive spans separated by at most 300 ms. Never stretch an observation across a skipped tick before merging. One reference at most per video. Pick highest qualifying tIoU, earliest on ties. Fragments and unmatched predictions count toward false positives. Report precision, recall, signed matched delay from reference onset, early starts and no-decision events. Use first-start timing from paired-alert-plan.json separately. Count abstentions over delivered ticks and losses separately. Report daily alerts per 65 clips and per nominal replay hour only for these short resets. No event-free site rate.",
+  "gates": [
+    "clock",
+    "delivery",
+    "pose",
+    "decision",
+    "response",
+    "matched"
+  ],
+  "ceiling": "For each reference and threshold, ask whether any legal alert interval can pass. Candidate endpoints must be present on the nominal grid, then delivered, then pose-usable, then have a decision for that method. Split available ticks into components at gaps strictly larger than 200+300 ms. Any two ordered ticks within one component, including the same tick, delimit a possible interval when all intermediate available ticks are positive. Exhaust all such endpoints, cap the right end, and use exact integer crossings. Count first failed stage, or response when a decision-supported match was possible but absent, or matched. This is an upper bound under a fixed scoring convention, not an alert or an explanation of real-world causes.",
+  "diagnostics": "Report first eligible alert start within the first 1000 ms separately from a qualifying match. Include any positive tick in that first-second window, even if an earlier alert exists. For paired count changes compare four versus one and two versus one at the same phase. Compare rules on matched source clips, including both gains and losses and paired signed timing on common matches. Compare the unmodified and lower-mask baselines to existing counts.",
+  "tests": "Brute-force the ceiling on short toy grids. Reconcile unmodified clip scores and aggregate event counts against both existing controls and all three thresholds. Verify both methods use identical observed poses. Check each input digest, support nesting, label counts, schedule balance and invariance to the phase alias. Repeat all counts in a second process. Abort on mismatch. Publish aggregate results only.",
+  "examples": "Use only the six approved public examples, their existing face-free diagrams, per-tick decision letters and the published annotation status. No new footage, raw landmarks, private recording key, participant-level scores or new weights. Use no source video requests in skeleton-only mode. Clearly mark simulated loss, post-extraction mask and precomputed decisions.",
+  "retention": "Keep live defaults unchanged. Before any future field promotion require the separate collection and review plan, a fully declared event protocol, no observed per-site drop in precision or recall, no increase in false alarms on paired reviewed quiet time, and at most one nominal 200 ms step of additional paired p90 delay. This is an internal research screen. Small or missing denominators cannot justify a change or establish safe operation."
+}

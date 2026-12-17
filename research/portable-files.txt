@@ -605,6 +605,7 @@ research/industrial_eval.py
 research/jetson.py
 research/lab-requirements.txt
 research/locked.py
+research/loss-plan.json
 research/measure-focus-camera.cjs
 research/measure-frame-clock.cjs
 research/measure-slots.cjs

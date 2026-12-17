@@ -311,3 +311,4 @@ research/check-source-clock.cjs text eol=lf
 research/source-clock-sample.json text eol=lf
 test_source_clock.py text eol=lf
 docs/source-clock*.md text eol=lf
+research/loss-plan.json text eol=lf
