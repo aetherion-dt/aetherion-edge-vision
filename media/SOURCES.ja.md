@@ -315,3 +315,7 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 2018年3月7日に撮影した演技映像です。A は31秒から47秒の直前まで、左上 (256, 0) から896 × 384ピクセルを切り出しました。B は23秒から55秒の直前まで、左上 (648, 140) から560 × 240ピクセルを使いました。人物や車のナンバーが大きく映る部分を除き、音声と付加情報を削除して30 fps の H.264 に再圧縮しました。グラフは0.1秒の間に輝度が20以上変わった画素の割合です。最初の時点には比較する前のフレームがありません。
 
 [時刻の比較](../docs/offsets.ja.md)は同じ配布元の公開注釈を集計したものです。2本の編集映像は探索用で、主な比較から除いています。コードとモデルの重みには別の利用条件が適用されます。
+
+[ブラウザーでの画面収録](../research/capture-offsets.cjs)にはこの編集映像を使いました。`turn` は再生画面と画素の変化、`phone` はスマートフォン幅の表示、`direct` は Chrome で2モデルを実行して YOLO26s の枠を選んだ画面、`study` は動作の記録を集計した画面です。経過時間、グラフ、検出枠を追加しました。
+
+[YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)

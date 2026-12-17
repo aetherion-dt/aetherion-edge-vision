@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Compare two views of a parking lot. Change how you align the camera clocks, try local vehicle detection or inspect an 80-pair timing study. Research use only."
+    />
+    <title>Two cameras. Same moment? · Aetherion Edge Vision</title>
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="offsets.css" />
+  </head>
+  <body>
+    <main id="offsets" translate="no">
+      <div class="o-bar o-note">
+        <a id="oHome" href="./">← <span data-t="home">All demos</span></a>
+        <span data-t="warning"
+          >Research only. Never use for safety decisions.</span
+        >
+      </div>
+      <div class="o-bar o-heading">
+        <h1 data-t="title">Two cameras. Same moment?</h1>
+        <div class="o-row o-links">
+          <button type="button" id="oShare" hidden data-t="share"></button>
+          <a
+            id="oNotes"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/offsets.md"
+            rel="noreferrer"
+            ><span data-t="notes">Methods</span> ↗</a
+          >
+        </div>
+      </div>
+      <div id="oModes" class="o-row" role="group" data-label="view">
+        <button type="button" data-tab="pair">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 5h20v14H2zM12 5v14M5 9h3M16 15h3" /></svg
+          ><span data-t="pair">Parking lot</span>
+        </button>
+        <button type="button" data-tab="study">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 3v17h17M8 6h10M8 11h6M8 16h12" /></svg
+          ><span data-t="study">Timing study</span>
+        </button>
+        <button type="button" data-tab="local">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h13v4H8v9H3zM8 8h13v12H8zM13 11l4 3-4 3z" /></svg
+          ><span data-t="local">My videos</span>
+        </button>
+      </div>
+      <div id="oNotice" role="status"></div>
+      <div id="oWorkspace" hidden>
+        <div id="oExample">
+          <div id="oGuide" class="o-bar">
+            <strong data-t="lead"></strong>
+            <span data-t="marker"></span
+            ><button id="oQuick" type="button" data-t="quick"></button>
+          </div>
+          <div id="oClocks" role="group" data-label="clocks">
+            <button data-clock="written">
+              <span data-t="written"></span><b>+6.0 s</b>
+            </button>
+            <button data-clock="elapsed">
+              <span data-t="elapsed"></span><b>0.0 s</b>
+            </button>
+            <button data-clock="filename">
+              <span data-t="filename"></span><b>−6.0 s</b>
+            </button>
+          </div>
+        </div>
+        <div id="oPick" class="o-card" hidden>
+          <h2 data-t="choose"></h2>
+          <p data-t="privacy"></p>
+          <div class="o-files">
+            <label class="o-picker"
+              ><span data-t="fileA"></span>
+              <span class="o-path"
+                ><b id="oActionA"></b><span id="oInfoA"></span
+              ></span>
+              <input type="file" accept="video/*" id="oFileA" /></label
+            ><label class="o-picker"
+              ><span data-t="fileB"></span>
+              <span class="o-path"
+                ><b id="oActionB"></b><span id="oInfoB"></span
+              ></span>
+              <input type="file" accept="video/*" id="oFileB"
+            /></label>
+          </div>
+          <div class="o-bar">
+            <p id="oPicked"></p>
+            <div class="o-row">
+              <button type="button" id="oSwap" data-t="swap"></button
+              ><button type="button" id="oClear" data-t="clear"></button>
+            </div>
+          </div>
+        </div>
+        <div id="oDesk">
+          <div id="oLayer" class="o-row" hidden>
+            <b data-t="visible"></b>
+            <div
+              id="oLayers"
+              role="group"
+              data-label="overlay"
+              class="o-row"
+            ></div>
+          </div>
+          <div id="oScreens">
+            <div class="o-view o-a">
+              <div class="o-bar o-time">
+                <div><b>A</b><span id="oCameraA"></span></div>
+                <span id="oTimeA">—</span>
+              </div>
+              <canvas
+                id="oCanvasA"
+                data-label="pictureA"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                width="896"
+                height="384"
+              ></canvas>
+              <div id="oSubtitleA" class="o-caption"></div>
+            </div>
+            <div class="o-view o-b">
+              <div class="o-bar o-time">
+                <div><b>B</b><span id="oCameraB"></span></div>
+                <span id="oTimeB">—</span>
+              </div>
+              <canvas
+                id="oCanvasB"
+                data-label="pictureB"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                width="896"
+                height="384"
+              ></canvas>
+              <div id="oSubtitleB" class="o-caption"></div>
+            </div>
+          </div>
+          <div id="oTransport" class="o-card">
+            <div id="oWatch">
+              <button id="oPlay" class="o-primary" data-t="play"></button>
+              <button id="oPrevious" data-label="earlier">−0.1</button>
+              <input
+                id="oTime"
+                data-label="time"
+                type="range"
+                min="310"
+                max="469"
+                step="1"
+              />
+              <button id="oNext" data-label="later">+0.1</button>
+              <output for="oTime" id="oCurrent"></output>
+            </div>
+            <div id="oAdjust">
+              <label for="oShift" data-t="shift"></label>
+              <input id="oShift" type="range" min="-80" max="80" step="1" />
+              <output for="oShift" id="oDiff"></output>
+              <button type="button" id="oReset" data-t="reset"></button>
+            </div>
+            <p id="oExplain"></p>
+          </div>
+          <div class="o-bar o-help">
+            <span id="oModeLabel"></span>
+            <span data-t="zoom"></span>
+          </div>
+          <div id="oChange" class="o-card">
+            <div class="o-bar">
+              <h2 data-t="change"></h2>
+              <span id="oScale"></span>
+            </div>
+            <div id="oSignals" data-label="time" role="group">
+              <div class="o-wave o-a">
+                <b>A</b>
+                <div id="oWaveA"></div>
+                <span id="oAmountA"></span>
+              </div>
+              <div class="o-wave o-b">
+                <b>B</b>
+                <div id="oWaveB"></div>
+                <span id="oAmountB"></span>
+              </div>
+            </div>
+            <p data-t="pre"></p>
+          </div>
+          <div id="oModels" class="o-card">
+            <div class="o-bar">
+              <h2 data-t="models"></h2>
+              <span class="o-key" data-t="device"></span>
+            </div>
+            <p id="oDownload"></p>
+            <div id="oOptions" class="o-row">
+              <label
+                ><span data-t="model"></span
+                ><select id="oModel">
+                  <option value="both" data-t="both"></option>
+                  <option value="vehicle">YOLO11n</option>
+                  <option value="scale">YOLO26s</option>
+                </select></label
+              >
+              <label
+                ><span data-t="backend"></span
+                ><select id="oBackend">
+                  <option value="wasm">WASM</option>
+                  <option value="gpu" data-t="gpu"></option></select
+              ></label>
+              <button
+                id="oRun"
+                class="o-primary"
+                type="button"
+                data-t="run"
+              ></button>
+              <button id="oStop" type="button" data-t="stop" hidden></button>
+            </div>
+            <div id="oAIState" role="status"></div>
+            <div id="oResults" hidden>
+              <div id="oCounts" role="group" data-label="overlay"></div>
+              <button id="oInspect" data-t="inspect"></button>
+              <p data-t="method"></p>
+            </div>
+          </div>
+        </div>
+        <div id="oSource">
+          <p data-t="credit"></p>
+          <div class="o-row o-links">
+            <a
+              href="https://mevadata.org/resources/README-meva-kf1-data.html"
+              rel="noreferrer"
+              >MEVA KF1 1.0 · Kitware Inc. / IARPA</a
+            >
+            <a
+              href="https://mevadata.org/resources/MEVA-data-license.txt"
+              rel="noreferrer"
+              >CC BY 4.0</a
+            >
+            <a
+              id="oSourceInfo"
+              href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.md#offsets-credits"
+              rel="noreferrer"
+              data-t="sources"
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div id="oStudy" hidden>
+        <h2 data-t="question"></h2>
+        <p data-t="onset"></p>
+        <div class="o-filters">
+          <label
+            ><span data-t="cohort"></span
+            ><select id="oCohort">
+              <option value="comparison" data-t="comparison"></option>
+              <option value="discovery" data-t="discovery"></option>
+              <option value="zero" data-t="zero"></option></select
+          ></label>
+          <label
+            ><span data-t="tolerance"></span
+            ><select id="oTolerance">
+              <option value="15">±0.5 s</option>
+              <option value="30">±1.0 s</option>
+              <option value="60">±2.0 s</option>
+            </select></label
+          >
+          <label
+            ><span data-t="rotate"></span
+            ><select id="oTurn">
+              <option value="0" data-t="off"></option>
+              <option value="75">+75 s</option>
+              <option value="150">+150 s</option>
+              <option value="225">+225 s</option>
+            </select></label
+          >
+        </div>
+        <div class="o-chart o-card">
+          <div class="o-bar">
+            <h3 data-t="total"></h3>
+            <span id="oExposure"></span>
+          </div>
+          <div id="oBars"></div>
+          <p id="oBaseline"></p>
+        </div>
+        <div class="o-card">
+          <div class="o-bar">
+            <h3 data-t="outcomes"></h3>
+            <span id="oPairs"></span>
+          </div>
+          <div id="oBreakdown"></div>
+          <p id="oEmpty"></p>
+          <p id="oCaveat" data-t="caveat"></p>
+        </div>
+        <p id="oSummary" aria-live="polite"></p>
+        <div id="oBreak" class="o-card">
+          <div class="o-bar">
+            <h3 data-t="subgroups"></h3>
+            <select id="oDetail" data-label="detail">
+              <option value="days" data-t="days"></option>
+              <option value="cameras" data-t="cameras"></option>
+            </select>
+          </div>
+          <p id="oDayCount"></p>
+          <div id="oGrid" tabindex="0" role="region" data-label="table"></div>
+        </div>
+        <p id="oDetailNotice" data-t="restriction"></p>
+        <div class="o-row o-links">
+          <a href="outputs/offsets.json" data-t="data"></a>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/research/offsets-plan.json"
+            rel="noreferrer"
+            data-t="protocol"
+          ></a>
+          <a href="https://mevadata.org/" rel="noreferrer"
+            >MEVA · Kitware Inc. / IARPA</a
+          >
+          <a
+            href="https://mevadata.org/resources/MEVA-data-license.txt"
+            rel="noreferrer"
+            >CC BY 4.0</a
+          >
+        </div>
+      </div>
+      <div id="oFailure" hidden>
+        <p data-t="error"></p>
+        <button id="oRetry" data-t="retry"></button>
+      </div>
+      <footer class="o-bar">
+        <div class="o-row o-links">
+          <a href="campus.html" id="oCompare" data-t="compare"></a
+          ><a href="bands.html" id="oBand" data-t="band"></a>
+        </div>
+        <a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision"
+          rel="noreferrer"
+          >GitHub ↗</a
+        >
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="plume-paint.js"></script>
+    <script src="offsets-core.js"></script>
+    <script src="offsets-copy.js"></script>
+    <script src="offsets-infer.js"></script>
+    <script src="offsets.js"></script>
+  </body>
+</html>

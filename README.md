@@ -14,6 +14,16 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+## Two cameras. Same moment?
+
+[Watch the white SUV turn](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename) · [Check 80 clip pairs](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=study) · [Use two local videos](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=local) · [Method and evidence](docs/offsets.md)
+
+Hold A at 36 s. Switch between **Published formula** and **File start times** to see B jump between 42 and 30 s. The two calculations differ by 12 seconds. The actual camera times remain unknown. Select **Try vehicle AI**, run both detectors, then switch the boxes above the two views.
+
+[![Chrome running YOLO26s on the two parking views with the file start times selected](docs/images/offsets/direct.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · two cropped views with overlays](media/SOURCES.md#offsets-credits) · [Mobile](docs/images/offsets/phone.jpg) · [Distant person study](docs/tiles.md)
+
 ## Same second, different hard-hat decision?
 
 [**Run the models in your browser**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=local&sample=bridge&at=4&model=ppe) · [Inspect box 1](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=scene&sample=bridge&at=4&slot=1) · [Rotate a simulated scene](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=lab&angle=90&zoom=0) · [Explore the warehouse results](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study)

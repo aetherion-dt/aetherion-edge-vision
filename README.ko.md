@@ -14,6 +14,16 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+## 두 카메라, 같은 순간일까요?
+
+[흰색 SUV가 회전하는 장면](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename) · [80쌍의 동작 기록](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=study) · [내 영상 두 편](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=local) · [이용 방법과 근거](docs/offsets.ko.md)
+
+A를 36초에 두고 **문서 보정식**과 **파일명 시각**을 번갈아 누르세요. B가 42초와 30초 사이를 오갑니다. 이 12초는 두 계산의 차이입니다. 실제 시계 오차는 알 수 없습니다. **차량 AI 체험**에서 두 모델을 직접 실행한 뒤 화면 위의 버튼으로 상자를 바꿔 보세요.
+
+[![Chrome에서 실제로 실행한 YOLO26s가 두 방향에서 찍은 주차장 차량을 표시한 화면](docs/images/offsets/direct.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 원본에서 잘라낸 두 장면과 검출 표시](media/SOURCES.ko.md#offsets-credits) · [모바일 화면](docs/images/offsets/phone.ko.jpg) · [원거리 사람 검출 실험](docs/tiles.ko.md)
+
 ## 같은 영상의 4초인데 왜 판정이 바뀔까요?
 
 [**내 브라우저에서 모델 실행**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=local&sample=bridge&at=4&model=ppe) · [첫 장면과 근거](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=scene&sample=bridge&at=4&slot=1) · [그림으로 각도 실험](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=lab&angle=90&zoom=0) · [창고 평가](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study)

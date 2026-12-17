@@ -29,3 +29,29 @@
 S. Becker, J. Bayer, D. Münch, W. Hübner. [When Does Sliced Inference Pay Off? Resolution, Tiling and Dense Fusion for Small Object Detection](https://arxiv.org/abs/2611.12657) (2026). [scalespace.py](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/scahi/fusion/scalespace.py) · © 2026 Fraunhofer IOSB · [NOTICE](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/NOTICE) · [Apache-2.0](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/LICENSES/Apache-2.0.txt)
 
 SHA-256 · [tiles-plan.json](../research/tiles-plan.json) · `35b134fd3d92298324353d4e892aeadc57e352676e9e3794bf27955448f6b10c`
+
+## 원거리 사람 검출 재현
+
+별도 Python 3.12 환경에서 실행하세요. 해시로 고정한 패키지 목록은 macOS의 Apple Silicon용입니다. 원본·주석과 외부 코드의 이용 조건을 먼저 확인하세요. 명령을 실행하면 `work/tiles/raw`에 주석과 원본 세 편, `work/tiles/vendor`에 공개 CPU 파일과 저작권 문서, `work/offline`에 두 모델과 브라우저 런타임을 받습니다. 조회한 파일 13개의 고정 주소와 크기는 [검증 계획](../research/tiles-plan.json)에 있습니다.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes \
+  -r research/association-macos-arm64.txt -r research/bands-macos-arm64.txt \
+  -r research/tiles-macos-arm64.txt
+python research/tiles_inputs.py --get sources
+python research/tiles_inputs.py --get core
+python offline.py prepare --profile offsets
+python research/tiles_inputs.py
+python -m unittest test_tiles
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 SUPERVISION_NO_ANALYTICS=1
+for pass in first second; do
+  for model in scale vehicle; do
+    for camera in G340 G424 G423; do
+      python -B research/tiles_trial.py "$pass" "$camera" "$model" || exit 1
+    done
+  done
+done
+```
+
+`scale`은 YOLO26s, `vehicle`은 YOLO11n입니다. 두 번째 실행에서는 각 카메라별로 픽셀, 후보 상자, 최종 정렬 결과의 해시와 전체 집계를 대조합니다. 시간은 별도로 기록합니다. 중간에 실패하면 원인을 확인한 뒤 아직 없는 실행만 다시 시작하세요. 원본과 개별 궤적은 공개하지 않습니다.

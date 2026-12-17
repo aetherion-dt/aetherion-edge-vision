@@ -314,3 +314,7 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 Staged recordings from 7 March 2018. We selected [31, 47) seconds of A and cropped 896 × 384 at (256, 0). For B we took [23, 55) seconds and cropped 560 × 240 at (648, 140). We excluded close views of people and plates, removed audio and metadata, then re-encoded as 30 fps H.264. The chart measures the fraction of pixels whose luma changed by at least 20 in 100 ms. The first sample has no prior frame.
 
 [The clock study](../docs/offsets.md) aggregates activity labels released by the same project. The two examples belong to the exploratory group, outside the primary comparison. Separate terms apply to code and model weights.
+
+[Browser captures](../research/capture-offsets.cjs) use these excerpts. `turn` shows playback and pixel changes. `phone` uses a mobile viewport. `direct` shows the YOLO26s overlay after running both models in Chrome. `study` shows aggregate action labels. We added elapsed times, charts and detector overlays.
+
+[YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)

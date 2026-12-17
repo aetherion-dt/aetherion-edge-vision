@@ -1,0 +1,1014 @@
+#offsets {
+  --a: var(--accent);
+  --b: var(--gold);
+  --border: color-mix(in srgb, var(--line) 86%, var(--ink));
+  --muted: color-mix(in srgb, var(--surface) 94%, var(--ink));
+  --active: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  --note: var(--dim);
+  max-width: 1260px;
+  margin: 16px auto 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+#offsets [hidden] {
+  display: none !important;
+}
+html:lang(ko) #offsets {
+  word-break: keep-all;
+}
+#offsets
+  :is(button, a, select, input, canvas[tabindex], [tabindex]):focus-visible {
+  outline: 3px solid var(--violet) !important;
+  outline-offset: 3px;
+}
+#offsets :is(button, select) {
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 10px;
+  border-color: var(--border);
+  letter-spacing: -0.01em;
+  max-width: 100%;
+  padding: 9px 14px;
+}
+#offsets button {
+  transition:
+    background-color 0.14s,
+    border-color 0.14s;
+}
+#offsets button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+#offsets button:not(:disabled):hover {
+  border-color: var(--a);
+}
+#offsets button.o-primary {
+  background: var(--a) !important;
+  color: #0b2330 !important;
+  border-color: transparent !important;
+  font-weight: 750;
+}
+html.day #offsets button.o-primary {
+  color: white !important;
+}
+#offsets button.o-primary:not(:disabled):hover {
+  filter: brightness(1.07);
+}
+#offsets :is(h1, h2, h3) {
+  color: var(--ink);
+  line-height: 1.32;
+}
+#offsets h1 {
+  font-size: clamp(27px, 2.6vw, 39px);
+  letter-spacing: -0.04em;
+}
+#offsets h2 {
+  font-size: clamp(18px, 1.48vw, 22px);
+  letter-spacing: -0.025em;
+}
+#offsets h3 {
+  font-size: 17px;
+}
+#offsets p,
+#offsets footer {
+  color: var(--note);
+  line-height: 1.58;
+  font-size: 14px;
+}
+#offsets a {
+  color: var(--a);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+#offsets a:hover {
+  text-decoration-thickness: 2px;
+}
+.o-note {
+  color: var(--note);
+  font-size: 13px;
+}
+.o-bar,
+.o-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.o-bar {
+  justify-content: space-between;
+}
+.o-links {
+  gap: 11px 18px;
+  font-size: 14px;
+}
+.o-heading {
+  margin-block: 13px 16px;
+}
+#oShare {
+  background: transparent;
+  min-height: 36px !important;
+}
+#oModes {
+  border-bottom: 1px solid var(--border);
+  gap: 24px;
+  flex-wrap: nowrap;
+}
+#oModes button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px 13px;
+  background: transparent !important;
+  color: var(--note) !important;
+  border: 0 !important;
+  border-radius: 0;
+  margin: 0 0 -1px;
+  position: relative;
+  font-size: 15px;
+}
+#oModes button:is([aria-pressed="true"], :hover) {
+  color: var(--a) !important;
+}
+#oModes button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--a);
+}
+#oModes svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#oNotice:not(:empty),
+#oAIState:not(:empty) {
+  color: var(--a);
+  font-size: 14px;
+  margin: 10px 0;
+}
+#oGuide {
+  margin: 16px 0 12px;
+  gap: 4px 16px;
+}
+#oGuide strong {
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+#oGuide span,
+.o-help,
+#oScale,
+#oExposure,
+#oPairs {
+  font-size: 13px;
+  color: var(--note);
+}
+#oClocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 13px;
+}
+#oClocks button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 10px;
+  min-width: 0;
+  min-height: 51px;
+  padding-inline: clamp(8px, 1.4vw, 20px);
+  color: var(--ink) !important;
+  background-color: var(--surface) !important;
+  border-radius: 12px;
+}
+#oClocks button b {
+  font-size: 17px;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+#offsets :is(#oCounts, #oClocks) button[aria-pressed="true"] {
+  border-color: var(--a) !important;
+  background: var(--active) !important;
+  color: var(--a) !important;
+  box-shadow: inset 0 0 0 1px var(--a);
+}
+#offsets :is(#oCounts, #oClocks) button:hover {
+  border-color: var(--a) !important;
+  background: var(--active) !important;
+  color: var(--a) !important;
+}
+#oScreens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.o-a {
+  --h: var(--a);
+}
+.o-b {
+  --h: var(--b);
+}
+.o-view {
+  min-width: 0;
+  background: var(--surface);
+  border-radius: 15px;
+  box-shadow: 0 4px 22px #010b1812;
+  border: 1px solid var(--border);
+}
+.o-view canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 3;
+  background: #061220;
+  cursor: zoom-in;
+}
+.o-view canvas[aria-pressed="true"] {
+  cursor: zoom-out;
+}
+.o-time {
+  padding: 9px 14px;
+}
+.o-time div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 680;
+  color: var(--ink);
+}
+.o-time b,
+.o-wave b {
+  border: 1px solid color-mix(in srgb, var(--h) 55%, transparent);
+  color: var(--h);
+  background: color-mix(in srgb, var(--h) 8%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 7px;
+  width: 28px;
+  height: 27px;
+}
+.o-time > span {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--h);
+  font-weight: 710;
+}
+.o-caption {
+  padding: 6px 14px;
+  color: var(--note);
+  font-size: 13px;
+  min-height: 32px;
+}
+#oScreens[aria-busy="true"] .o-view canvas {
+  opacity: 0.76;
+}
+.o-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-top: 16px;
+}
+#oTransport {
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+#oWatch,
+#oAdjust {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+}
+#oWatch {
+  grid-template-columns: minmax(102px, auto) auto 1fr auto minmax(66px, auto);
+}
+#oWatch button,
+#oAdjust button {
+  padding-inline: 12px;
+}
+#offsets input[type="range"] {
+  appearance: auto;
+  accent-color: var(--a);
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  min-height: 36px;
+  width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+  background: transparent !important;
+  cursor: pointer;
+}
+html.day #offsets input[type="range"] {
+  color-scheme: light;
+}
+#oWatch #oCurrent,
+#oAdjust #oDiff {
+  color: var(--a);
+  font-size: 17px;
+  font-weight: 750;
+  white-space: nowrap;
+  text-align: center;
+}
+#oAdjust {
+  grid-template-columns: minmax(102px, auto) 1fr minmax(81px, auto) minmax(
+      82px,
+      auto
+    );
+  margin: 10px 0 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#oAdjust label {
+  font-size: 14px;
+  font-weight: 680;
+  text-align: center;
+  color: var(--b);
+}
+#oAdjust #oDiff {
+  color: var(--b);
+}
+#oAdjust #oShift {
+  accent-color: var(--b);
+}
+#offsets #oExplain {
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+.o-help {
+  margin: 10px 3px 0;
+  gap: 4px 12px;
+}
+#oSignals {
+  margin: 16px 0;
+}
+.o-wave {
+  display: grid;
+  grid-template-columns: auto 1fr 63px;
+  align-items: center;
+  gap: 13px;
+  color: var(--h);
+}
+.o-wave + .o-wave {
+  margin-top: 8px;
+}
+.o-wave > span {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 700;
+}
+.o-wave > div {
+  position: relative;
+  color: var(--h);
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(6.25% - 1px),
+    var(--border) calc(6.25% - 1px),
+    var(--border) 6.25%
+  );
+  height: 55px;
+  cursor: crosshair;
+}
+.o-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#oModels p,
+#oPick p,
+#oStudy p {
+  margin-top: 8px;
+}
+.o-key {
+  color: var(--a);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--active);
+}
+#oOptions,
+.o-files,
+.o-filters {
+  margin-top: 18px;
+  gap: 14px;
+  align-items: end;
+}
+#offsets :is(#oOptions, .o-files, .o-filters) label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--note);
+  min-width: 0;
+}
+#oOptions label {
+  flex: 1 1 176px;
+}
+.o-files,
+.o-filters,
+#oCounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+.o-files input {
+  border: 1px dashed var(--border);
+  padding: 14px;
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+}
+.o-files input::file-selector-button {
+  cursor: pointer;
+  margin-inline-end: 10px;
+}
+#oCounts {
+  gap: 13px;
+}
+#oCounts button {
+  display: grid;
+  gap: 6px;
+  text-align: start;
+}
+#oCounts strong {
+  font-size: 20px;
+  color: inherit;
+}
+#oCounts small {
+  color: inherit;
+  font-size: 13px;
+}
+#oSource {
+  margin: 22px 2px 0;
+}
+#oSource .o-row,
+#oStudy .o-row {
+  margin-top: 12px;
+  font-size: 13px;
+}
+#offsets footer {
+  padding: 20px 2px 26px;
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+#oFailure {
+  margin: 20px 0;
+}
+#oFailure button {
+  margin-top: 10px;
+}
+#oStudy {
+  padding-top: 20px;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.o-filters {
+  grid-template-columns: 1.3fr 1fr 1fr;
+}
+#oBars {
+  margin: 20px 0;
+}
+.o-meter {
+  display: grid;
+  grid-template-columns: minmax(132px, 20%) 1fr 62px;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+.o-meter + .o-meter {
+  margin-top: 14px;
+}
+.o-meter b {
+  color: var(--tone);
+  text-align: end;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+.o-meter > div {
+  height: 22px;
+  background: var(--muted);
+  border-radius: 6px;
+}
+.o-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--tone);
+}
+#oBreakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+#oBreakdown div {
+  border-radius: 12px;
+  background: var(--muted);
+  padding: 12px 16px;
+  font-size: 14px;
+}
+#oBreakdown b {
+  display: block;
+  color: var(--ink);
+  font-size: 25px;
+}
+#offsets #oCaveat {
+  border-inline-start: 3px solid var(--b);
+  padding-inline-start: 12px;
+}
+#oSummary {
+  font-weight: 660;
+}
+#oGrid {
+  overflow-x: auto;
+  margin-top: 14px;
+  max-width: 100%;
+}
+#oGrid table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  min-width: 565px;
+  text-align: right;
+}
+#oGrid th,
+#oGrid td {
+  color: var(--ink);
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+#oGrid th {
+  font-weight: 650;
+}
+#oGrid th:first-child {
+  text-align: start;
+}
+#oGrid thead th {
+  color: var(--note);
+  font-size: 13px;
+}
+#oGrid tbody tr:hover {
+  background: var(--muted);
+}
+#oGrid tbody td:nth-child(3) {
+  color: var(--a);
+  font-weight: 700;
+}
+@media (max-width: 840px) {
+  #oClocks button {
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 8px;
+  }
+  #oClocks button span {
+    font-size: 13px;
+  }
+  #oScreens {
+    gap: 10px;
+  }
+  #oOptions {
+    gap: 10px;
+  }
+  #oOptions label {
+    flex: 1 1 176px;
+  }
+  #oWatch,
+  #oAdjust {
+    gap: 8px;
+  }
+  #oAdjust {
+    grid-template-columns: auto 1fr auto auto;
+  }
+  .o-note {
+    gap: 5px 14px;
+  }
+}
+@media (max-width: 690px) {
+  #offsets {
+    margin-top: 10px;
+  }
+  .o-heading {
+    margin: 12px 0;
+    gap: 8px;
+  }
+  #offsets h1 {
+    font-size: 25px;
+  }
+  .o-heading .o-links {
+    font-size: 13px;
+    gap: 14px;
+  }
+  #oShare {
+    font-size: 12px !important;
+    padding: 6px 9px !important;
+    min-height: 34px !important;
+  }
+  #oModes {
+    gap: 15px;
+  }
+  #oModes button {
+    gap: 5px;
+    font-size: 14px;
+    padding-bottom: 10px;
+  }
+  #oModes svg {
+    width: 18px;
+    height: 18px;
+  }
+  #oScreens {
+    grid-template-columns: 1fr;
+  }
+  .o-time {
+    padding: 5px 10px;
+  }
+  .o-time b {
+    width: 24px;
+    height: 23px;
+    font-size: 13px;
+  }
+  .o-time > span {
+    font-size: 17px;
+  }
+  .o-caption {
+    min-height: 26px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .o-card {
+    padding: 15px;
+    margin-top: 13px;
+    border-radius: 13px;
+  }
+  #oGuide {
+    margin: 11px 0 10px;
+  }
+  #oGuide strong {
+    font-size: 15px;
+  }
+  #oGuide span {
+    display: none;
+  }
+  #oClocks {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  #oClocks button {
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  #oClocks button b {
+    font-size: 15px;
+  }
+  #oClocks button span {
+    font-size: 12px;
+  }
+  #oTransport {
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  #oWatch {
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 2px 9px;
+  }
+  #oWatch #oTime {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  #oWatch button,
+  #oAdjust button {
+    padding-inline: 9px;
+  }
+  #oAdjust {
+    gap: 5px 10px;
+    padding-top: 6px;
+    margin-top: 8px;
+  }
+  #oAdjust label {
+    font-size: 13px;
+  }
+  #oWatch #oCurrent,
+  #oAdjust #oDiff {
+    font-size: 15px;
+    text-align: right;
+  }
+  #offsets #oExplain {
+    font-size: 13px;
+  }
+  .o-help {
+    font-size: 12px;
+  }
+  .o-wave {
+    gap: 9px;
+    grid-template-columns: auto 1fr 53px;
+  }
+  .o-wave > span {
+    font-size: 14px;
+  }
+  .o-wave > div {
+    height: 40px;
+  }
+  .o-files,
+  .o-filters {
+    grid-template-columns: 1fr;
+  }
+  #oCounts {
+    grid-template-columns: 1fr;
+  }
+  #oOptions label {
+    flex-basis: 176px;
+  }
+  .o-meter {
+    font-size: 13px;
+    gap: 10px;
+    grid-template-columns: minmax(88px, 31%) 1fr 43px;
+  }
+  .o-meter b {
+    font-size: 19px;
+  }
+  .o-meter > div {
+    height: 16px;
+  }
+  #oBreakdown {
+    gap: 6px;
+  }
+  #oBreakdown div {
+    padding: 10px;
+    font-size: 13px;
+  }
+  #oBreakdown b {
+    font-size: 21px;
+  }
+}
+@media (max-width: 440px) {
+  .o-heading {
+    display: block;
+  }
+  .o-heading .o-links {
+    margin-top: 7px;
+    justify-content: space-between;
+  }
+  #oModes {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  #oModes button {
+    font-size: 13px;
+    text-align: center;
+  }
+  #oModes svg {
+    display: none;
+  }
+  #oAdjust {
+    grid-template-columns: 1fr auto auto;
+  }
+  #oAdjust #oShift {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  #oAdjust label {
+    text-align: left;
+  }
+  #oClocks button span {
+    font-size: 11.8px;
+  }
+  #oWatch button {
+    font-size: 13px;
+  }
+  .o-card {
+    padding: 13px;
+  }
+  .o-note {
+    font-size: 12px;
+  }
+  .o-note span {
+    max-width: 72%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #offsets button {
+    transition: none;
+  }
+}
+
+/* Keep the active pair and its controls together, including on compact screens. */
+#offsets #oQuick {
+  color: var(--a) !important;
+  background-color: var(--active) !important;
+  padding: 6px 12px;
+  min-height: 36px;
+}
+#oGuide > span {
+  margin-inline-start: auto;
+}
+#offsets #oLayers button[aria-pressed="true"] {
+  color: var(--a) !important;
+  background-color: var(--active) !important;
+  border-color: var(--a) !important;
+  box-shadow: inset 0 0 0 1px var(--a);
+}
+#oLayer {
+  margin: 8px 0 12px;
+  gap: 8px 14px;
+}
+#oLayers {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#oLayer b {
+  font-size: 14px;
+  color: var(--note);
+}
+#offsets #oLayers button {
+  padding: 7px 14px;
+  min-height: 38px;
+}
+#offsets .o-picker {
+  position: relative;
+  cursor: pointer;
+}
+#offsets .o-picker input {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  cursor: pointer;
+  position: absolute;
+  opacity: 0;
+}
+.o-path {
+  display: flex;
+  gap: 6px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--note);
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  min-height: 65px;
+  background-color: var(--muted);
+}
+.o-path b {
+  font-size: 14px;
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 8px;
+}
+.o-path.chosen {
+  border-color: var(--a);
+  background-color: var(--active);
+  color: var(--a);
+}
+.o-picker:focus-within .o-path {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+.o-picker:hover .o-path {
+  border-style: solid;
+  border-color: var(--a);
+}
+#offsets select {
+  min-width: 0;
+  appearance: none;
+  min-height: 44px;
+  padding-right: 34px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--note) 50%),
+    linear-gradient(135deg, var(--note) 50%, transparent 50%) !important;
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 13px) 50% !important;
+  background-size: 5px 5px !important;
+  background-repeat: no-repeat !important;
+}
+html.day #offsets #oModes button:is(:hover, :active, :focus) {
+  background: transparent !important;
+  color: var(--a) !important;
+}
+@media (max-width: 690px) {
+  #offsets #oQuick {
+    font-size: 12px;
+    padding: 5px 8px;
+    min-height: 33px;
+  }
+  #oLayer b {
+    display: none;
+  }
+  #offsets #oLayers button {
+    font-size: 13px;
+    padding: 6px 11px;
+  }
+  #oWatch {
+    grid-template-columns: auto auto minmax(60px, 1fr) auto auto;
+    gap: 6px;
+  }
+  #oWatch #oTime {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  #offsets #oWatch button {
+    padding-inline: 9px;
+  }
+  #oGuide {
+    margin: 7px 0;
+  }
+}
+@media (max-width: 440px) {
+  #offsets h1 {
+    font-size: 22px;
+  }
+  #oGuide strong {
+    font-size: 13px;
+  }
+  #oGuide {
+    gap: 4px 7px;
+  }
+  #offsets #oWatch button {
+    min-height: 39px;
+  }
+  #offsets #oPlay {
+    padding-inline: 10px;
+  }
+  #oWatch #oCurrent {
+    font-size: 14px;
+  }
+  #oModes button {
+    padding-block: 5px 8px;
+    min-height: 36px;
+  }
+  .o-heading {
+    margin-block: 10px 5px;
+  }
+  .o-heading .o-links {
+    margin-top: 4px;
+  }
+  #oScreens {
+    gap: 8px;
+  }
+  #oTransport {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 360px) {
+  #oWatch {
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 1px 8px;
+  }
+  #oWatch #oTime {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  #offsets #oLayers button {
+    padding-inline: 8px;
+  }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  #oScreens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .o-time {
+    padding: 4px 10px;
+  }
+  .o-caption {
+    font-size: 12px;
+    padding-block: 4px;
+  }
+  #oWatch {
+    grid-template-columns: auto auto 1fr auto auto;
+  }
+  #oTransport {
+    padding-block: 8px;
+  }
+  #oClocks button {
+    flex-direction: row;
+    min-height: 40px;
+    font-size: 13px;
+  }
+}

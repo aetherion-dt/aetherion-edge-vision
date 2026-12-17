@@ -14,6 +14,16 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+## 2台のカメラ、同じ瞬間？
+
+[白いSUVが曲がる場面](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename) · [80組の動作記録](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=study) · [手元の動画2本](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=local) · [比較の手順と根拠](docs/offsets.ja.md)
+
+Aを36秒で止め、**資料の補正式** と **ファイル名の時刻** を切り替えると、Bは42秒と30秒の間を行き来します。12秒は二つの計算結果の差です。実際の撮影時刻は確認できていません。**車両AIを試す** で両方のモデルを実行すると、映像の上にあるボタンで枠を切り替えられます。
+
+[![Chrome で YOLO26s を実行し、二方向から撮った駐車場の車両に枠を付けた画面](docs/images/offsets/direct.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 元映像の一部を切り出し、検出枠を追加](media/SOURCES.ja.md#offsets-credits) · [スマートフォン表示](docs/images/offsets/phone.ja.jpg) · [遠くの人物を検出する実験](docs/tiles.ja.md)
+
 ## 同じ動画の4秒地点で、なぜ判定が変わるのでしょうか
 
 [**ブラウザーでモデルを実行**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=local&sample=bridge&at=4&model=ppe) · [1番の枠を確認](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=scene&sample=bridge&at=4&slot=1) · [イラストで角度を変える](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=lab&angle=90&zoom=0) · [倉庫での評価](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study)

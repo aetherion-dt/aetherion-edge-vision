@@ -4,6 +4,23 @@
 
 [比較計画](../research/offsets-plan.json) · [配布元の時刻表](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/meva-clip-camera-and-time-table.txt) · [補正式の説明](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/clip-table-readme.md) · [動作ラベルの対象一覧](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware/list-of-annotated-meva-clips.txt)
 
+[二つの映像を開く](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename) · [時刻の比較結果](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=study) · [手元の動画2本](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=local)
+
+[![Aを36秒に固定しBを30秒に合わせた映像と画素の変化を示すグラフ](images/offsets/turn.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
+
+## 操作の手順
+
+- Aで白い車が曲がる場面を再生します。基準を切り替えると、AはそのままでBの再生位置だけが変わります。時刻はそれぞれの **元ファイルの先頭からの経過時間** です。映像を選んで拡大し、矢印キーで表示範囲を移動できます。車の自動追跡や、同じ車かどうかの判定は行いません。
+- 下のグラフは0.1秒間で輝度が20以上変わった画素の割合です。動画から **事前に計算** しました。グラフの山が重なっても同じ出来事とは限りません。[スマートフォンでの表示](images/offsets/phone.ja.jpg)
+- **車両AIを試す** で YOLO11n、YOLO26s または両方を選び、**2画面を解析** を押します。再生が止まり、表示中の2枚を使ってブラウザー内で推論します。再生を再開したり時刻を変えたりすると、前の枠は消えます。拡大は表示だけに反映されます。初回は実行環境と選んだモデルの重みを取得します。画像やファイル名は送信しません。
+- **手元の動画** で動画を2本選び、Bの時刻を前後60秒の範囲で動かしてみてください。再生できるのは両方の映像が重なる区間です。端末内の動画を移動したときの時刻は目安です。ファイルの保存やリンクによる共有は行いません。
+
+[![Chrome で両方のモデルを実行し、YOLO26s の枠を選択した画面](images/offsets/direct.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
+
+乗用車・バス・トラックの候補のうち得点0.35以上のものを対象に、同じ分類でIoUが0.50を超える重複を除きます。YOLO26s はモデル内部でも候補を絞ります。同じ映像の同じ時点でも、デコードの方式で枠が変わる場合があります。枠の数から精度やモデルの優劣は判断できません。研究用です。安全に関する判断には使わないでください。
+
+[![三つの基準で開始時刻が合った件数と、組ごとの増減](images/offsets/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=study)
+
 ## 同じ瞬間を探す3つの方法
 
 [MEVA](https://mevadata.org/)に収録された2018年3月7日の駐車場の例です。ファイル名によると、A（G340）の開始は16時55分00秒、B（G424）はその6秒後です。Aの40秒地点に当たる映像を、Bのどこで探せばよいでしょうか。
@@ -67,4 +84,25 @@ python research/offsets_inputs.py --fetch actions
 python -S research/offsets_eval.py --recount
 python -S research/offsets_media.py --fetch
 python -S research/offsets_media.py --rebuild
+```
+
+## ブラウザーでの検証
+
+Chrome 159 と WebKit 26.4 でそれぞれ520組を確認しました。三つの基準で各160時点、さらに±8秒で端の20時点ずつです。どちらのブラウザーでも1,040枚すべてで表示時刻は指定値の2ミリ秒以内でした。縮小した画像のRGBの輪郭は、FFmpegで読み出した前後のフレームよりも、指定したフレームに近い結果でした。公開した編集映像の再生を確認する検査であり、撮影時の時計の精度は分かりません。
+
+最初の二つのコマンドは Python 3.9 以降でオフライン用の環境を準備します。以降の検証には Node.js、Playwright Core、Chrome、WebKit と FFmpeg を使います。キャプチャーの保存先 `work/offsets-captures` は新規に作成します。
+
+```sh
+python offline.py prepare --profile offsets
+python offline.py serve --profile offsets --port 8787
+```
+
+[http://127.0.0.1:8787/offsets.html?lang=ja](http://127.0.0.1:8787/offsets.html?lang=ja)
+
+```sh
+node research/check-offsets.cjs
+INFER=1 node research/check-offsets.cjs http://127.0.0.1:8787/
+node research/check-offsets-sync.cjs http://127.0.0.1:8787/
+ENGINE=webkit node research/check-offsets-sync.cjs http://127.0.0.1:8787/
+node research/capture-offsets.cjs http://127.0.0.1:8787/
 ```

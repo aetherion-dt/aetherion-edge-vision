@@ -348,6 +348,18 @@ docs/images/incident/phone.ko.jpg
 docs/images/journal.png
 docs/images/local-pair.png
 docs/images/mixed.png
+docs/images/offsets/direct.ja.jpg
+docs/images/offsets/direct.jpg
+docs/images/offsets/direct.ko.jpg
+docs/images/offsets/phone.ja.jpg
+docs/images/offsets/phone.jpg
+docs/images/offsets/phone.ko.jpg
+docs/images/offsets/study.ja.jpg
+docs/images/offsets/study.jpg
+docs/images/offsets/study.ko.jpg
+docs/images/offsets/turn.ja.jpg
+docs/images/offsets/turn.jpg
+docs/images/offsets/turn.ko.jpg
 docs/images/operations.png
 docs/images/overview.png
 docs/images/paired-check.png
@@ -545,6 +557,7 @@ research/capture-bands.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
 research/capture-incident.cjs
+research/capture-offsets.cjs
 research/capture-origins.cjs
 research/capture-studies.cjs
 research/catalogue.py
@@ -601,6 +614,8 @@ research/check-layout.cjs
 research/check-local.cjs
 research/check-monitor-nav.cjs
 research/check-offline.cjs
+research/check-offsets-sync.cjs
+research/check-offsets.cjs
 research/check-origins.cjs
 research/check-parking.cjs
 research/check-plume-live.cjs
@@ -831,6 +846,10 @@ research/test_duel.py
 research/tile_check.py
 research/tiles-macos-arm64.txt
 research/tiles-plan.json
+research/tiles_detector.py
+research/tiles_inputs.py
+research/tiles_score.py
+research/tiles_trial.py
 research/tracker-native.cjs
 research/tracker_rules.py
 research/trajectory.py
@@ -912,6 +931,7 @@ test_media_audit.py
 test_offline.py
 test_offsets.py
 test_offsets_release.py
+test_offsets_web.py
 test_operations.py
 test_packet_clock.py
 test_pit_inventory.py
@@ -935,6 +955,7 @@ test_slot_windows.py
 test_slots.py
 test_source_clock.py
 test_stream_report.py
+test_tiles.py
 test_trials.py
 test_video_input_report.py
 test_viewport.py

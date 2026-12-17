@@ -4,6 +4,23 @@
 
 [검증 계획](../research/offsets-plan.json) · [배포처의 시각표](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/meva-clip-camera-and-time-table.txt) · [보정식 설명](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/clip-table-readme.md) · [동작 주석 목록](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware/list-of-annotated-meva-clips.txt)
 
+[두 카메라 열기](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename) · [시각 비교 결과](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=study) · [내 영상 두 편](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=local)
+
+[![A에 36초를 고정하고 B를 30초에 맞춘 주차장 두 화면과 화소 변화 그래프](images/offsets/turn.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename)
+
+## 직접 해 보기
+
+- A에서 흰 차가 방향을 바꾸는 구간을 재생하세요. 기준을 바꾸면 A는 그대로이고 B의 위치만 바뀝니다. 상단의 시각은 각 **원본 파일에서 지난 시간**입니다. 영상을 누르면 확대되고 화살표 키로 이동합니다. 차를 자동으로 따라가거나 두 화면에서 같은 차량인지 확인하는 기능은 없습니다.
+- 아래 그래프는 0.1초 사이에 밝기가 20 이상 바뀐 화소의 비율입니다. 영상에서 **미리 계산**했습니다. 같은 높이라고 같은 사건이 일어났다는 뜻은 아닙니다. [휴대전화 화면](images/offsets/phone.ko.jpg)
+- **차량 AI 체험**에서 YOLO11n, YOLO26s 또는 두 모델을 고른 뒤 **두 화면 분석**을 누르세요. 실행 시점에 정지한 두 프레임에서 브라우저가 직접 추론합니다. 재생하거나 시각을 바꾸면 이전 상자가 사라집니다. 확대는 표시만 바꿉니다. 첫 실행 때 런타임과 선택한 가중치를 받습니다. 영상과 파일명은 보내지 않습니다.
+- **내 영상 두 편** 탭에서 지원되는 파일 두 편을 고르고 B의 시각을 앞뒤로 최대 60초 옮겨 보세요. 겹치는 구간만 재생됩니다. 로컬 파일의 탐색 시각은 근삿값입니다. 링크로 공유하거나 브라우저에 저장하지 않습니다.
+
+[![두 프레임을 실제로 분석한 뒤 YOLO26s 상자를 표시한 화면](images/offsets/direct.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename)
+
+점수 0.35 이상인 승용차·버스·트럭을 대상으로 같은 분류에서 IoU가 0.50을 넘는 상자를 줄였습니다. YOLO26s는 내부에서도 후보를 거릅니다. 같은 영상의 같은 시점도 브라우저의 디코더에 따라 상자가 달라질 수 있습니다. 상자 수를 정확도나 모델 순위로 해석하지 마세요. 연구용이며 실제 안전 판정에 사용할 수 없습니다.
+
+[![세 시각에서 동작 시작 기록의 일치 건수와 쌍별 차이](images/offsets/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=study)
+
 ## 같은 시각을 가리키는 세 가지 방법
 
 [MEVA](https://mevadata.org/)의 2018년 3월 7일 주차장 예시입니다. A(G340)의 파일명은 16시 55분 00초에, B(G424)는 6초 뒤에 시작합니다. A에서 40초가 지난 장면은 B의 몇 초에 있을까요?
@@ -67,4 +84,25 @@ python research/offsets_inputs.py --fetch actions
 python -S research/offsets_eval.py --recount
 python -S research/offsets_media.py --fetch
 python -S research/offsets_media.py --rebuild
+```
+
+## 브라우저 검증
+
+Chrome 159와 WebKit 26.4에서 각각 520쌍을 확인했습니다. 세 가지 기본 시간차에서 160시점씩, ±8초에서 경계 20시점씩입니다. 브라우저마다 1,040장의 표시 시각이 목표값에서 2ms 이내였고, 색상 경계 패턴이 FFmpeg의 바로 앞뒤 프레임보다 예상 프레임에 더 가까웠습니다. 이는 공개 편집본 탐색 검사입니다. 원본 두 카메라의 시계가 서로 맞는다는 증거는 아닙니다.
+
+로컬에 모델을 미리 받으려면 아래 명령을 사용하세요. 첫 두 명령에는 Python 3.9 이상이 필요합니다. 추가 검증에는 Node.js, Playwright Core, Chrome, WebKit과 FFmpeg를 사용합니다. 화면 캡처는 새 `work/offsets-captures` 폴더에 남습니다.
+
+```sh
+python offline.py prepare --profile offsets
+python offline.py serve --profile offsets --port 8787
+```
+
+[http://127.0.0.1:8787/offsets.html?lang=ko](http://127.0.0.1:8787/offsets.html?lang=ko)
+
+```sh
+node research/check-offsets.cjs
+INFER=1 node research/check-offsets.cjs http://127.0.0.1:8787/
+node research/check-offsets-sync.cjs http://127.0.0.1:8787/
+ENGINE=webkit node research/check-offsets-sync.cjs http://127.0.0.1:8787/
+node research/capture-offsets.cjs http://127.0.0.1:8787/
 ```

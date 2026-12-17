@@ -4,6 +4,23 @@
 
 [Fixed comparison plan](../research/offsets-plan.json) · [Clip table](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/meva-clip-camera-and-time-table.txt) · [Offset equation](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/clip-table-readme.md) · [Evaluation list](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware/list-of-annotated-meva-clips.txt)
 
+[Open both views](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename) · [Inspect the study](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=study) · [Use two local videos](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=local)
+
+[![Camera A at 36 s and B at 30 s with the two pixel change traces](images/offsets/turn.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
+
+## Try the comparison
+
+- Play the turn in A. Switching clocks keeps A fixed and changes where you look in B. The times refer to the **original files**. Select a view to zoom in, then pan with the arrow keys. The demo does not follow a car or decide whether two views show the same vehicle.
+- The **precomputed** traces show the share of pixels whose luma changed by at least 20 over 100 ms. Two peaks can coincide by chance. [See the mobile layout](images/offsets/phone.jpg)
+- Select **Try vehicle AI**, choose YOLO11n, YOLO26s or both, then select **Run on both views**. The browser pauses playback and runs real inference on the displayed pair. Seeking or resuming clears the boxes. Zoom affects only the display. First use downloads the runtime and selected weights. Images and filenames stay on the device.
+- Under **My videos**, select two supported local files and shift B by up to 60 s in either direction. Playback covers the common interval. Local seek times are approximate. The app does not save the files or include them in a link.
+
+[![The two frames after running both models in Chrome, with YOLO26s selected](images/offsets/direct.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
+
+We show cars, buses and trucks scoring at least 0.35 and suppress same-class overlaps above 0.50 IoU. YOLO26s also filters proposals inside its graph. Browser decoding can change the boxes at the same timestamp. Counts cannot establish accuracy or rank the detectors. Research only. Never use this for safety decisions.
+
+[![Matched start counts under three clocks with a breakdown by clip pair](images/offsets/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=study)
+
 ## Three ways to find the same moment
 
 For one pair of parking views in [MEVA](https://mevadata.org/) on 7 March 2018, the filename for A (G340) starts at 16:55:00. B (G424) starts six seconds later by its filename. Where would you look in B for a moment 40 seconds into A?
@@ -67,4 +84,25 @@ python research/offsets_inputs.py --fetch actions
 python -S research/offsets_eval.py --recount
 python -S research/offsets_media.py --fetch
 python -S research/offsets_media.py --rebuild
+```
+
+## Browser checks
+
+We checked 520 pairs each in Chrome 159 and WebKit 26.4. Each preset covers 160 positions, plus 20 at each extreme of ±8 s. In each browser all 1,040 presentation timestamps were within 2 ms of the target. Downsampled RGB edges were closer to the intended FFmpeg frame than to either available neighbor. This checks playback of the published excerpts. The cameras' physical clocks are still unverified.
+
+Use the first two commands with Python 3.9+ to prepare the optional offline profile. The remaining commands use Node.js with Playwright Core, Chrome, WebKit and FFmpeg. Captures require a fresh `work/offsets-captures` directory.
+
+```sh
+python offline.py prepare --profile offsets
+python offline.py serve --profile offsets --port 8787
+```
+
+[http://127.0.0.1:8787/offsets.html?lang=en](http://127.0.0.1:8787/offsets.html?lang=en)
+
+```sh
+node research/check-offsets.cjs
+INFER=1 node research/check-offsets.cjs http://127.0.0.1:8787/
+node research/check-offsets-sync.cjs http://127.0.0.1:8787/
+ENGINE=webkit node research/check-offsets-sync.cjs http://127.0.0.1:8787/
+node research/capture-offsets.cjs http://127.0.0.1:8787/
 ```

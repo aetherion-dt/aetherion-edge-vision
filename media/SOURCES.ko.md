@@ -315,3 +315,7 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 2018년 3월 7일 연출 영상입니다. A는 [31, 47)초에서 왼쪽 256, 위 0픽셀을 기준으로 896 × 384만 남겼고 B는 [23, 55)초에서 왼쪽 648, 위 140픽셀을 기준으로 560 × 240만 남겼습니다. 가까운 인물과 번호판이 있는 부분을 제외하고 음성 및 부가 정보를 제거한 뒤 30 fps H.264로 다시 인코딩했습니다. 그래프는 0.1초 사이에 밝깃값이 20 이상 바뀐 픽셀의 비율입니다. 첫 시점은 비교할 이전 프레임이 없습니다.
 
 [동작 주석 분석](../docs/offsets.ko.md)은 같은 배포처의 공개 기록을 집계했습니다. 두 편집 영상은 탐색용 예시이고 주 비교에서는 제외했습니다. 코드와 모델의 이용 조건은 별도입니다.
+
+[브라우저 캡처](../research/capture-offsets.cjs)는 이 편집본을 사용했습니다. `turn`은 재생과 화소 변화, `phone`은 모바일 폭, `direct`는 Chrome에서 두 모델을 직접 실행한 뒤 YOLO26s를 선택한 화면, `study`는 동작 기록을 집계한 화면입니다. 촬영 시각 표기와 차트, 검출 상자를 덧붙였습니다.
+
+[YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)

@@ -29,3 +29,29 @@ We use just the CPU file below from a recent preprint. Its license does not cove
 S. Becker, J. Bayer, D. Münch, W. Hübner. [When Does Sliced Inference Pay Off? Resolution, Tiling and Dense Fusion for Small Object Detection](https://arxiv.org/abs/2611.12657) (2026). [scalespace.py](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/scahi/fusion/scalespace.py) · © 2026 Fraunhofer IOSB · [NOTICE](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/NOTICE) · [Apache-2.0](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/LICENSES/Apache-2.0.txt)
 
 SHA-256 · [tiles-plan.json](../research/tiles-plan.json) · `35b134fd3d92298324353d4e892aeadc57e352676e9e3794bf27955448f6b10c`
+
+## Reproduce the person detection study
+
+Use a separate Python 3.12 environment. These hash-locked wheels target Apple Silicon on macOS. Review the data and upstream terms first. The commands retrieve three recordings and their annotations under `work/tiles/raw`, one CPU file and its notices under `work/tiles/vendor`, and the weights and browser runtime under `work/offline`. The [protocol](../research/tiles-plan.json) pins the 13 source and license files separately from the weights.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes \
+  -r research/association-macos-arm64.txt -r research/bands-macos-arm64.txt \
+  -r research/tiles-macos-arm64.txt
+python research/tiles_inputs.py --get sources
+python research/tiles_inputs.py --get core
+python offline.py prepare --profile offsets
+python research/tiles_inputs.py
+python -m unittest test_tiles
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 SUPERVISION_NO_ANALYTICS=1
+for pass in first second; do
+  for model in scale vehicle; do
+    for camera in G340 G424 G423; do
+      python -B research/tiles_trial.py "$pass" "$camera" "$model" || exit 1
+    done
+  done
+done
+```
+
+`scale` means YOLO26s and `vehicle` means YOLO11n. The second run checks the pixel, proposal and ranked-list digests and the full counts for each camera. Timings are recorded separately. After diagnosing a failure, rerun just the missing invocation. Keep originals private. The trial does not export individual tracks.

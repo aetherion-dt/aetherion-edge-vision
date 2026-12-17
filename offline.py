@@ -19,7 +19,8 @@ PLUME_PIN = '3c5873eceac0e3b453f0079119f0a2abcf476df9724d404a44dbeeb80330af24'
 MODELS = json.loads((ROOT/'browser-models.json').read_bytes())
 RUNTIME = json.loads((ROOT/'research/ort-web.json').read_bytes())
 PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS), 'study': tuple(MODELS),
-            'focus': ('scale','ppe','newppe'), 'plume': (), 'ceiling': ('scale','multi','ppe','newppe')}
+            'focus': ('scale','ppe','newppe'), 'plume': (), 'offsets': ('vehicle', 'scale'),
+            'ceiling': ('scale','multi','ppe','newppe')}
 # The experimental graph is generated locally. It is never fetched by this server.
 STUDY_ROUTE = '/weights/rtv4-s.onnx'
 STUDY_FILE = ROOT / 'work' / 'evidence' / 'rtv4' / 'rtv4-s.onnx'
@@ -43,6 +44,15 @@ def plume_assets():
 def assets(profile):
     if profile == 'plume':
         return plume_assets()
+    if profile == 'offsets':
+        if hashlib.sha256((ROOT/'browser-models.json').read_bytes()).hexdigest() != (
+                '6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636'):
+            raise ValueError("Check the parking model manifest")
+        paths = {k:v for k,v in plume_assets().items() if k.startswith('/plume-runtime/')}
+        for key in PROFILES[profile]:
+            path,digest = MODELS[key]
+            paths['/weights/'+path] = (key+'.onnx', HF+path, digest)
+        return paths
     if profile == 'ceiling':
         raw = (ROOT/'outputs/ceiling-assets.json').read_bytes()
         if hashlib.sha256(raw).hexdigest() != "9f0b108a5e0fd6e703e72dcaabd054e9993d71b89716ea59fa818d3385a2e966":
@@ -130,13 +140,13 @@ class Offline(Handler):
             content=file.read_text(encoding='utf-8').replace(CDN,base+'/runtime/')
             if file.name == 'plume-worker.js':
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/plume-weights/')
-            if file.name == 'ceiling-worker.js':
+            if file.name in ('ceiling-worker.js','offsets-worker.js'):
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/weights/')
             if file.name in ('onnx-common.js','focus-worker.js'):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')
-                if file.name in ('plume.html','ceiling.html'):
+                if file.name in ('plume.html','ceiling.html','offsets.html'):
                     content=content.replace('<head>', '<head><meta name="edge-local" content="on">', 1)
                 if STUDY_ROUTE in self.server.assets:
                     content=content.replace('<head>', '<head><meta name="edge-study" content="rtv4">', 1)

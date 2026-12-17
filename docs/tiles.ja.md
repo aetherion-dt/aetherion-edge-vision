@@ -29,3 +29,29 @@
 S. Becker, J. Bayer, D. Münch, W. Hübner. [When Does Sliced Inference Pay Off? Resolution, Tiling and Dense Fusion for Small Object Detection](https://arxiv.org/abs/2611.12657) (2026). [scalespace.py](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/scahi/fusion/scalespace.py) · © 2026 Fraunhofer IOSB · [NOTICE](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/NOTICE) · [Apache-2.0](https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/LICENSES/Apache-2.0.txt)
 
 SHA-256 · [tiles-plan.json](../research/tiles-plan.json) · `35b134fd3d92298324353d4e892aeadc57e352676e9e3794bf27955448f6b10c`
+
+## 遠くの人物を検出する実験の再現方法
+
+別の Python 3.12 環境を用意します。ハッシュを固定したパッケージは Apple Silicon 搭載の Mac 用です。先にデータと外部コードの利用条件をご確認ください。以下のコマンドで `work/tiles/raw` に原動画3本と注釈、`work/tiles/vendor` に CPU 用のコード1本と権利表示、`work/offline` に2モデルとブラウザー用の実行環境を取得します。原資料や利用条件を含む13ファイルの情報は[事前計画](../research/tiles-plan.json)に記載しています。
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes \
+  -r research/association-macos-arm64.txt -r research/bands-macos-arm64.txt \
+  -r research/tiles-macos-arm64.txt
+python research/tiles_inputs.py --get sources
+python research/tiles_inputs.py --get core
+python offline.py prepare --profile offsets
+python research/tiles_inputs.py
+python -m unittest test_tiles
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 SUPERVISION_NO_ANALYTICS=1
+for pass in first second; do
+  for model in scale vehicle; do
+    for camera in G340 G424 G423; do
+      python -B research/tiles_trial.py "$pass" "$camera" "$model" || exit 1
+    done
+  done
+done
+```
+
+`scale` は YOLO26s、`vehicle` は YOLO11n を表します。2回目はカメラごとに、画素・候補・並べ替えた結果のハッシュと集計値を照合します。処理時間は別に記録します。途中で失敗した場合は原因を確認してから、未完了の処理だけをやり直してください。元映像を公開せず、個別の軌跡も出力しません。
