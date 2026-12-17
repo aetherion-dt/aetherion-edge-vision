@@ -669,8 +669,11 @@ research/pilot_report.py
 research/playback_inputs.py
 research/plot_pilot.cjs
 research/plume-plan.json
+research/plume_collect.py
 research/plume_export.py
+research/plume_fetch.py
 research/plume_parameters.py
+research/plume_score.py
 research/points.cjs
 research/portable-files.txt
 research/pose_external.py
@@ -831,6 +834,7 @@ test_media_audit.py
 test_offline.py
 test_operations.py
 test_packet_clock.py
+test_plume_protocol.py
 test_prefix.py
 test_prepare_inputs.py
 test_range.py

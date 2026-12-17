@@ -20,3 +20,34 @@ At the time we fixed this plan, we had checked the file hashes and the presentat
 No source videos, checkpoints or converted models are distributed in this study. The two earlier cards list MIT. The three other cards list AGPL-3.0. The optional local export uses Ultralytics 8.4.226. Check the terms of the framework, model, base model and training data separately before use. The [project license](../LICENSE) does not grant rights to those third-party artifacts.
 
 [FIRESENSE · Nikos Grammalidis, Kosmas Dimitropoulos, Enis Cetin](https://doi.org/10.5281/zenodo.836749) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Flame 640](https://huggingface.co/sumit96verma/fire_detection) · [Fire + smoke 320](https://huggingface.co/fiacecson20/cctv-ai-fire-smoke) · [D-Fire YOLOv8n](https://huggingface.co/tanzfisch/fire-smoke-yolov8n-onnx) · [Lookout YOLO11n](https://huggingface.co/TianchenGuan/FireSmockDetect-models) · [Fire Viewer YOLO26s](https://huggingface.co/fireviewer/yolo26s-flame-smoke-V3-928px-v3-e30/tree/7aa537cdd47be36d628f8a9b5636caa4d98f0799) · [Ultralytics](https://www.ultralytics.com/license) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html)
+
+## Reproduce the CPU comparison locally
+
+[Check or obtain inputs](../research/plume_fetch.py) · [Collect traces](../research/plume_collect.py) · [Score clips](../research/plume_score.py) · [Small synthetic tests](../test_plume_protocol.py) · [Protocol before scoring](https://github.com/aetherion-dt/aetherion-edge-vision/tree/a788dd74fbe2466d186466d5d8d691aa5be1f683)
+
+Start in the project root. Use a fresh work directory on a local filesystem, Python 3.12.11 and both FFmpeg and ffprobe 8.1.1. The commands below use a POSIX shell and the package versions tested on Apple silicon. Read the source terms first. Each `--fetch` line downloads the selected group. Omit it if you already have those exact files. Without arguments the helper only verifies local bytes. The first unit test run skips tensor checks if NumPy or OpenCV is absent.
+
+```sh
+python3.12 -m unittest test_plume_protocol
+python3.12 research/plume_fetch.py --fetch archives
+python3.12 research/plume_fetch.py --fetch onnx
+python3.12 research/plume_fetch.py --fetch checkpoint
+python3.12 -m venv work/plume/build-env
+python3.12 -m venv work/plume/score-env
+build=work/plume/build-env/bin/python
+run=work/plume/score-env/bin/python
+"$build" -m pip install ultralytics==8.4.226 torch==2.15.0 torchvision==0.29.2 \
+  onnx==1.23.2 protobuf==7.37.0 numpy==2.5.5 onnxruntime==1.32.0
+"$run" -m pip install numpy==2.2.6 opencv-python-headless==4.12.0.88 onnxruntime==1.32.0
+"$build" research/plume_export.py --size 640
+"$build" research/plume_export.py --size 928
+"$run" research/plume_fetch.py
+"$run" -m unittest test_plume_protocol
+"$run" research/plume_collect.py first
+"$run" research/plume_collect.py second
+cmp work/plume/first/scores.json work/plume/second/scores.json
+```
+
+The optional conversion reads only a single checksum-pinned checkpoint and extracts numeric EMA arrays. It checks 708 entries against the installed architecture, then compares each graph with its unfused PyTorch reference on two procedural inputs. Both graph sizes were built twice with identical hashes per size. Across all four checks the largest absolute difference was below 0.0053 pixel for coordinates and 0.00000014 for scores. This checks conversion fidelity only. A different export hash stops collection. Do not edit the manifest to force acceptance.
+
+Run names create private directories under `work/plume/`. Use `--resume` only for your own interrupted run with intact, trusted local rows. Use a second empty directory to test reproducibility. Every model sees the same image at a given tick. A score of `-1` means no fresh observation. A gap still takes a slot in the three-position window. A clip with no possible pair is held, even if every visible frame scores zero. Scores are integers scaled by 10,000. Do not compare their numerical values across models as calibrated probabilities.

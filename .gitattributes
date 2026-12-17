@@ -342,3 +342,7 @@ research/plume-plan.json text eol=lf
 research/plume_export.py text eol=lf
 research/plume_parameters.py text eol=lf
 docs/plume*.md text eol=lf
+research/plume_collect.py text eol=lf
+research/plume_score.py text eol=lf
+research/plume_fetch.py text eol=lf
+test_plume_protocol.py text eol=lf
