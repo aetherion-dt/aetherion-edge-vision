@@ -14,6 +14,18 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+## Which box belongs to the person by the cones?
+
+[**Look by the cones**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4) · [My file or camera](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local) · [900 frames](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study) · [Track at 1 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse) · [Why 128.86?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)
+
+The person bent over near the cones is just **52 pixels tall** in the annotation. Look at the white dashed rectangle. In this example only the green F2 box meets the overlap rule. Switch to [Behind the cars](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G340&box=5) for a counterexample. Choose **Analyze this frame** to replace the saved CPU result with a run on your device.
+
+[![One distant worker in the same crop. NMS misses annotation 4 and SCAHI F2 matches it.](docs/images/tiles/frame.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Selected frames, crops and overlays](media/SOURCES.md#tiles-credits) · [Try it on a phone](docs/images/tiles/phone.jpg) · [Method and limits](docs/tiles.md)
+
+**What changes across 900 frames?** With YOLO26s and IoU ≥ 0.50, F2 matched 171 annotations NMS missed and lost 141 that NMS matched at the 12-box limit. Raise the limit to 24 and the difference flips from +30 to −44. All three views are from one staged facility. The annotations are incomplete.
+
 ## Two cameras. Same moment?
 
 [Watch the white SUV turn](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename) · [Check 80 clip pairs](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=study) · [Use two local videos](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=local) · [Method and evidence](docs/offsets.md)
@@ -23,8 +35,6 @@ Hold A at 36 s. Switch between **Published formula** and **File start times** to
 [![Chrome running YOLO26s on the two parking views with the file start times selected](docs/images/offsets/direct.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · two cropped views with overlays](media/SOURCES.md#offsets-credits) · [Mobile](docs/images/offsets/phone.jpg) · [Distant person study](docs/tiles.md)
-
-**Distant people.** With YOLO26s and up to 12 boxes per frame, SCAHI F2 matched 171 labels NMS missed and missed 141 NMS found. Removing one parking view reversed the net gain. [Three cameras, five ways to select boxes and one-second tracking](docs/tiles.md)
 
 ## Same second, different hard-hat decision?
 

@@ -332,3 +332,5 @@ The three views are drawn from the same licensed material as the CPU comparison.
 - [G423 · 207 s · 6210](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [PNG](tiles/g423.png)
 
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
+
+The six [Chrome captures](../docs/images/tiles) per language show the interface and counts. Frame, phone and score use G424. Live uses G340 after one local ONNX run. Study and motion show aggregates. JPEG crops include labels and overlays. No personal input or camera feed appears in these captures.

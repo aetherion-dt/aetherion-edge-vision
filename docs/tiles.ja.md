@@ -6,6 +6,31 @@
 
 分割した画像の境目に人が立っていると、一人に複数の枠が付くことがあります。得点の高い枠から順に残して重複を除く NMS と、複数の画像から得た情報をまとめる SCAHI を比べます。**両者に同じ候補を渡し、残せる枠は各フレーム最大12個とします。** 新たに対応が付いた枠と、逆に見失った枠を別々に数えます。
 
+## 枠を実際に比べる
+
+[**カラーコーンのそばを見る**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4) · [手元の動画・カメラ](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local) · [900枚で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study) · [毎秒1枚で追跡](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse) · [なぜ128.86？](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)
+
+腰をかがめた作業員の注釈は高さ **52ピクセル**。白い破線と見比べてください。この場面で重なりの基準を満たすのは右の緑の枠だけです。[車の向こう](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G340&box=5)では逆の結果になります。検出を実行すると、計算済みの表示が手元のブラウザーでの結果に切り替わります。
+
+[![同じ作業員を拡大した画面。白い破線の注釈4に対応したのは右の F2 です。](images/tiles/frame.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 静止画を抜粋し拡大、枠を追加](../media/SOURCES.ja.md#tiles-credits) · [スマートフォン表示](images/tiles/phone.ja.jpg) · [廊下](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G423&box=1)
+
+画像の下で番号を選びます。白い破線は公開データの注釈、実線は対応した候補です。対応が付かない場合は最も重なる候補を示します。別の注釈に割り当てられた枠は二重に数えません。サムネイルは矢印キーでも選べます。共有リンクは同じ画像と設定を開き、CPU で計算済みの結果を表示します。
+
+<details>
+<summary>端末で検出し、全体と分割画像4枚を確かめる</summary>
+
+**この画像を解析** を押すと、選んだ検出器で画面全体と分割した4枚を順に調べます。実行環境は WebGPU + WASM または WASM と表示されます。計測はモデルの準備が終わってから始まります。注釈と照合できるのは公開例だけです。900枚の集計と1秒間の追跡結果は CPU で計算済みです。
+
+[![車の向こうの場面を Chrome で5回推論した結果](images/tiles/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G340&box=5)
+
+利用できるファイルか、撮影に同意のある映像を使ってください。動画を一時停止し、1枚を選びます。カメラは選択後に停止します。解析ボタンを押すまで推論は始まりません。手元のファイルでは A と B の番号はその画像での順位、IoU は候補同士の重なりです。正解の注釈はありません。0.005以上を候補に含めるため背景にも枠が付くことがあります。終了時に画像を消去してください。
+
+このページは画像、ファイル名、端末 ID を送信・保存しません。オンライン推論では jsDelivr から実行用ファイルを、Hugging Face から選択したモデルを取得します。オフライン版はその通信も端末内で完結します。モデルの重みにはコードの Apache-2.0 とは別の条件が適用されます。下記の利用条件を確認してください。研究用です。実際の安全判断には使用しないでください。
+
+</details>
+
 ## 残す枠の上限を変えるとどうなるか
 
 YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、NMS が拾えた141件を逃しました**。差し引き30件の増加です。駐車場を一方向から撮った G424 を除くと、逆に31件少なくなります。カメラを1台ずつ外して求めた差は −31件から +47件まで。1施設での予備実験のため、既定の設定は変えません。
@@ -44,6 +69,8 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 
 </details>
 
+[![枠の上限を4、12、24に変えると F2 と NMS の差が逆転する集計画面](images/tiles/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study)
+
 ## 実際の3枚で残った枠を比べる
 
 測定を終えてから、違いが分かる場面を**カメラごとに1枚ずつ**選びました。平均的な性能を示すための標本ではありません。G424 のカラーコーン脇にある高さ52ピクセルの注釈は、NMS と F2 のうち F2 だけが捉えました。駐車場の G340 と通路の G423 で選んだ注釈は、逆に NMS だけが捉えました。番号は各画像の中だけで使います。
@@ -55,6 +82,8 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 **得点が1を超えた理由**　G424 の113秒の場面で、F3 の第1候補の得点は128.86でした。ピークの位置では大きさに応じた重みが0でも、近くの候補から0.00012886の寄与がありました。ゼロ除算を避けるために加えた0.000001がそのまま分母となり、値が大きくなりました。これは順位を決める値です。確率としては解釈できません。元の数値を残したまま、どの程度起こるか、また分母だけを変えるとどの枠が残るかを調べます。
 
 [静止画の出典](../media/SOURCES.ja.md#tiles-credits) · [照合記録](../outputs/tiles-parity.json) · [得点の検証計画](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
+
+[![得点の式だけを変えると首位の枠が27位になる例](images/tiles/score.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)
 
 ## 1秒後も同じ注釈につながったか
 
@@ -76,6 +105,8 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 映像の読み出しから2回実行し、画素・候補・順位・集計のハッシュが一致しました。2モデルで**計54,000回の推論**です。Apple M4 Pro 1台での YOLO26s の全体処理は、各回の平均が34.1 ms と34.7 ms。分割画像1枚につき33.6 ms と34.4 ms が加わります。5枚分をまとめた NMS は平均0.20 ms と0.21 ms、F2 は入力を組み立てた後で3.10 ms と3.23 ms でした。NMS は毎秒3回、F2 は毎秒1回の計測です。実験用の検査を含む CPU での値で、ブラウザでの遅延は別途測る必要があります。
 
 [全条件の集計](../outputs/tiles.json) · [検証コード](../research/tiles_report.py) · [実行前に公開した条件](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f8de7310b9fb7ddc35ed4b45481ab84ef108f9a1/research/tiles-plan.json)
+
+[![毎秒1回だけ観測したときの、1秒後につながった注釈数](images/tiles/motion.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse)
 
 ## 比較の手順
 
@@ -162,4 +193,14 @@ npm install --prefix work/tiles/qa/wk playwright-core@1.59.1
 node work/tiles/qa/wk/node_modules/playwright-core/cli.js install webkit
 NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit node "$testfile" "$base" > work/tiles/qa/tl-browser-webkit.json
 python research/tiles_parity.py --from-dir work/tiles/qa
+```
+
+画面テストは3言語、2種類の配色、戻る操作、狭い画面、破損データ、ローカル動画、公開写真を使った仮想カメラを確認します。実際のカメラは開きません。推論オプションを付けるとオフラインのモデルも実行します。画面の保存先は新しい `work/tiles-captures` フォルダーです。使用する前に確認してください。
+
+```sh
+python -S research/support_cases.py
+node research/check-tiles.cjs
+TILES_LIVE=1 node research/check-tiles.cjs "$base"
+NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit TILES_LIVE=1 node research/check-tiles.cjs "$base"
+node research/capture-tiles.cjs "$base"
 ```

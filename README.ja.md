@@ -14,6 +14,18 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+## カラーコーンのそばの作業員。どの枠が合っていますか？
+
+[**カラーコーンのそばを見る**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4) · [手元の動画・カメラ](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local) · [900枚で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study) · [毎秒1枚で追跡](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse) · [なぜ128.86？](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)
+
+腰をかがめた作業員の注釈は高さ **52ピクセル**。白い破線と見比べてください。この場面で重なりの基準を満たすのは右の緑の枠だけです。[車の向こう](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G340&box=5)では逆の結果になります。検出を実行すると、計算済みの表示が手元のブラウザーでの結果に切り替わります。
+
+[![同じ作業員を拡大した画面。白い破線の注釈4に対応したのは右の F2 です。](docs/images/tiles/frame.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 静止画を抜粋し拡大、枠を追加](media/SOURCES.ja.md#tiles-credits) · [スマートフォン表示](docs/images/tiles/phone.ja.jpg) · [手順と注意点](docs/tiles.ja.md)
+
+**900枚全体では** YOLO26s、1画面最大12枠、IoU 0.50以上の条件で、F2 は NMS が取りこぼした注釈を171件拾い、NMS が捉えた141件を逃しました。上限を24枠にすると差は +30件から −44件に逆転します。1施設での演出映像で、すべての人に注釈があるわけではありません。
+
 ## 2台のカメラ、同じ瞬間？
 
 [白いSUVが曲がる場面](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename) · [80組の動作記録](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=study) · [手元の動画2本](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=local) · [比較の手順と根拠](docs/offsets.ja.md)
@@ -23,8 +35,6 @@ Aを36秒で止め、**資料の補正式** と **ファイル名の時刻** を
 [![Chrome で YOLO26s を実行し、二方向から撮った駐車場の車両に枠を付けた画面](docs/images/offsets/direct.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 元映像の一部を切り出し、検出枠を追加](media/SOURCES.ja.md#offsets-credits) · [スマートフォン表示](docs/images/offsets/phone.ja.jpg) · [遠くの人物を検出する実験](docs/tiles.ja.md)
-
-**遠くの人を捉える**　YOLO26s で1画面あたり最大12枠を残すと、SCAHI F2 は NMS の取りこぼしを171件拾い、NMS が拾えた141件を逃しました。駐車場の映像を1台分外すと差が逆転します。[カメラ3台で比較した5通りの枠の選び方と1秒間の追跡](docs/tiles.ja.md)
 
 ## 同じ動画の4秒地点で、なぜ判定が変わるのでしょうか
 

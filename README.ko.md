@@ -14,6 +14,18 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+## 주황색 고깔 옆 작업자, 어느 상자가 맞을까요?
+
+[**주황색 고깔 옆 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4) · [내 파일·카메라](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local) · [900장 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=study) · [초당 한 장씩 추적](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=motion&rate=sparse) · [점수가 왜 128.86일까?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score&condition=aligned)
+
+허리를 숙인 작업자의 주석 높이는 **52픽셀**입니다. 흰 점선을 기준으로 보세요. 이 장면에서는 오른쪽 초록색 F2 상자만 겹침 기준을 넘습니다. [차량 너머](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G340&box=5)에서는 반대입니다. **이 장면 분석**을 누르면 미리 계산한 결과 대신 내 브라우저에서 실행한 결과가 표시됩니다.
+
+[![멀리 있는 작업자를 같은 배율로 확대한 두 화면. 흰 점선 4번과 겹침 기준을 충족한 것은 오른쪽 F2 상자입니다.](docs/images/tiles/frame.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 정지 화면 발췌·확대 및 상자 표시](media/SOURCES.ko.md#tiles-credits) · [모바일 화면](docs/images/tiles/phone.ko.jpg) · [방법과 한계](docs/tiles.ko.md)
+
+**900장 전체를 보면** YOLO26s에서 한 화면에 최대 12개, IoU 0.50 이상일 때 F2는 NMS가 놓친 주석 171개를 찾고 NMS가 찾은 141개를 놓쳤습니다. 상한을 24개로 높이면 차이가 +30개에서 −44개로 뒤집힙니다. 한 시설에서 연출한 장면이며 모든 사람에게 주석이 달려 있지는 않습니다.
+
 ## 두 카메라, 같은 순간일까요?
 
 [흰색 SUV가 회전하는 장면](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename) · [80쌍의 동작 기록](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=study) · [내 영상 두 편](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=local) · [이용 방법과 근거](docs/offsets.ko.md)
@@ -23,8 +35,6 @@ A를 36초에 두고 **문서 보정식**과 **파일명 시각**을 번갈아 �
 [![Chrome에서 실제로 실행한 YOLO26s가 두 방향에서 찍은 주차장 차량을 표시한 화면](docs/images/offsets/direct.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ko&view=pair&at=36.0&clock=filename)
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 원본에서 잘라낸 두 장면과 검출 표시](media/SOURCES.ko.md#offsets-credits) · [모바일 화면](docs/images/offsets/phone.ko.jpg) · [원거리 사람 검출 실험](docs/tiles.ko.md)
-
-**멀리 있는 사람 찾기**　YOLO26s에서 한 화면에 최대 12개를 남기면 SCAHI F2가 NMS보다 171개를 새로 찾고 141개를 놓쳤습니다. 주차장 한 방향을 빼면 차이가 뒤집힙니다. [세 카메라에서 상자를 고르는 다섯 방법과 1초 추적](docs/tiles.ko.md)
 
 ## 같은 영상의 4초인데 왜 판정이 바뀔까요?
 

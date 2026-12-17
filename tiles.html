@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Compare person detection on a whole image and four tiles. Try YOLO26s and YOLO11n on your device and check NMS, SCAHI, score bounds and tracking at different frame rates."
+    />
+    <title>Spot people at a distance · Aetherion Edge Vision</title>
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="tiles.css" />
+  </head>
+  <body>
+    <main id="tiles" translate="no">
+      <div class="t-bar t-kicker">
+        <a id="tHome" href="./">← <span data-t="home">All demos</span></a>
+        <span data-t="warn"
+          >Research only. Never use for safety decisions.</span
+        >
+      </div>
+      <header class="t-bar t-head">
+        <h1 data-t="title">Spot people at a distance</h1>
+        <div class="t-row">
+          <a
+            rel="noreferrer"
+            id="tNotes"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/tiles.md"
+            ><span data-t="methods">Methods</span> ↗</a
+          >
+          <button id="tShare" data-t="share" hidden></button>
+        </div>
+      </header>
+      <div id="tTabs" role="group" data-label="views">
+        <button data-view="frame" data-label="frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 8V3h6m6 0h6v5m0 8v5h-6M9 21H3v-5M8 16v-1a4 3 0 0 1 8 0v1M12 6a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5"
+            /></svg
+          ><span class="t-mini" data-t="quickFrame"></span
+          ><span class="t-long" data-t="frame">Compare</span>
+        </button>
+        <button data-view="local" data-label="local">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 5h14v14H2zM16 10l6-3v10l-6-3zM6 12h6m-3-3v6" /></svg
+          ><span class="t-mini" data-t="quickLocal"></span
+          ><span class="t-long" data-t="local">My files &amp; camera</span>
+        </button>
+        <button data-view="study" data-label="study">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3v17h18M7 6h12M7 11h8m-8 5h10" /></svg
+          ><span class="t-mini" data-t="quickStudy"></span
+          ><span class="t-long" data-t="study">Detection study</span>
+        </button>
+        <button data-view="motion" data-label="motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 5h6v6H3zM15 13h6v6h-6zM12 8h2m3 0h1v2M12 16h-2m-3 0H6v-2"
+            /></svg
+          ><span class="t-mini" data-t="quickMotion"></span
+          ><span class="t-long" data-t="motion">Tracking</span>
+        </button>
+        <button data-view="score" data-label="score">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 18h20M4 14l5-6 4 4 7-8m-5 0h5v5" /></svg
+          ><span class="t-mini" data-t="quickScore"></span
+          ><span class="t-long" data-t="score">Score check</span>
+        </button>
+      </div>
+      <div id="tStatus" role="status" hidden></div>
+      <div id="tFail" class="t-card t-row" hidden>
+        <p data-t="failure"></p>
+        <button id="tRetry" data-t="retry"></button>
+      </div>
+      <div id="tPersonal" class="t-card" hidden>
+        <div class="t-bar">
+          <h2 data-t="myTitle"></h2>
+          <span class="t-pin" data-t="private"></span>
+        </div>
+        <p data-t="privacy"></p>
+        <div class="t-row">
+          <input
+            id="tFile"
+            hidden
+            type="file"
+            accept=".png,.jpg,.jpeg,.webp,.mp4,.m4v,.webm,.mov,image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm"
+          />
+          <button id="tChoose" data-t="pickFile"></button
+          ><button id="tCamera" data-t="camera"></button>
+          <button id="tClear" data-t="clear" hidden></button>
+        </div>
+        <div id="tSource" hidden>
+          <video
+            id="tVideo"
+            muted
+            playsinline
+            controls
+            preload="metadata"
+            data-label="preview"
+          ></video>
+          <div class="t-bar">
+            <p id="tVideoHint"></p>
+            <button id="tFreeze" data-t="freeze" class="primary"></button>
+          </div>
+        </div>
+        <div role="status" id="tFileState"></div>
+        <p data-t="localLimits"></p>
+      </div>
+      <div id="tWork" hidden>
+        <div class="t-bar t-choice">
+          <div id="tViews" role="group" data-label="scene">
+            <button data-camera="G424">
+              <span data-t="G424"></span><small>G424</small>
+            </button>
+            <button data-camera="G340">
+              <span data-t="G340"></span><small>G340</small>
+            </button>
+            <button data-camera="G423">
+              <span data-t="G423"></span><small>G423</small>
+            </button>
+          </div>
+          <div class="t-row t-settings">
+            <label
+              ><span data-t="model"></span
+              ><select id="tDetector">
+                <option value="scale">YOLO26s</option>
+                <option value="vehicle">YOLO11n</option>
+              </select></label
+            >
+            <label
+              ><span data-t="limit"></span
+              ><select id="tLimit">
+                <option>4</option>
+                <option>12</option>
+                <option>24</option>
+              </select></label
+            >
+            <label id="tCutLabel"
+              ><span>IoU ≥</span
+              ><select id="tCut">
+                <option value="30">0.30</option>
+                <option value="50">0.50</option>
+                <option value="70">0.70</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div id="tExample" tabindex="-1" class="t-bar">
+          <div>
+            <span id="tMode" class="t-pin"></span><strong id="tPrompt"></strong>
+          </div>
+          <div id="tMeta"></div>
+          <p id="tLowScores" hidden data-t="lowScores"></p>
+        </div>
+        <div id="tBoards">
+          <section id="tFull" class="t-feed">
+            <div class="t-bar t-top">
+              <h2 data-t="wholeFrame"></h2>
+              <button
+                type="button"
+                id="tGrid"
+                aria-pressed="false"
+                data-t="tilesGuide"
+              ></button>
+            </div>
+            <div class="t-image">
+              <canvas id="tWide" role="img" width="960" height="540"></canvas>
+            </div>
+            <div class="t-bar t-base">
+              <span id="tStamp"></span><span id="tSize"></span>
+            </div>
+          </section>
+          <div class="t-crops" id="tPair">
+            <section class="t-feed t-A">
+              <div class="t-top">
+                <strong aria-hidden="true">A</strong
+                ><select id="tLeft" data-label="left"></select>
+              </div>
+              <div class="t-image">
+                <canvas id="tA" width="600" height="460" role="img"></canvas>
+              </div>
+              <div class="t-base">
+                <b id="tTagA"></b><span id="tMetricA"></span>
+              </div>
+            </section>
+            <section class="t-feed t-B">
+              <div class="t-top">
+                <strong aria-hidden="true">B</strong
+                ><select id="tRight" data-label="right"></select>
+              </div>
+              <div class="t-image">
+                <canvas id="tB" width="600" height="460" role="img"></canvas>
+              </div>
+              <div class="t-base">
+                <b id="tTagB"></b><span id="tMetricB"></span>
+              </div>
+            </section>
+          </div>
+          <div id="tMini" class="t-bar" hidden>
+            <button id="tStepBack" data-label="prev">←</button>
+            <span id="tNow" aria-live="polite"></span>
+            <button id="tStepOn" data-label="next">→</button>
+          </div>
+        </div>
+        <div id="tTools" class="t-bar t-tools">
+          <div class="t-row">
+            <label class="t-check"
+              ><input id="tShow" type="checkbox" checked /><span
+                data-t="show"
+              ></span
+            ></label>
+            <span class="t-dash" id="tLegendRef" data-t="ref"></span
+            ><span class="t-solid" data-t="prediction"></span>
+          </div>
+          <div class="t-row">
+            <label class="t-zoom"
+              ><span data-t="zoom"></span
+              ><input
+                id="tZoom"
+                type="range"
+                min="70"
+                max="190"
+                step="10"
+                value="100"
+            /></label>
+            <button id="tReset" data-t="reset"></button>
+          </div>
+        </div>
+        <button id="tNoBoxes" data-t="defaults" hidden></button>
+        <div id="tSelections" class="t-card">
+          <div class="t-bar">
+            <h2 id="tPickTitle"></h2>
+            <div class="t-row">
+              <button id="tPrev" data-label="prev">←</button
+              ><span id="tIndex"></span
+              ><button id="tNext" data-label="next">→</button>
+            </div>
+          </div>
+          <div id="tStrip" role="group" data-label="list"></div>
+          <div id="tDescription" aria-live="polite"></div>
+        </div>
+        <div id="tRunPanel" class="t-card">
+          <div class="t-bar">
+            <h2 data-t="tryHere"></h2>
+            <div class="t-row">
+              <button
+                type="button"
+                id="tAgain"
+                data-t="backCPU"
+                hidden
+              ></button>
+              <button class="primary" id="tRun" data-t="run"></button
+              ><button id="tCancel" data-t="cancel" hidden></button>
+            </div>
+          </div>
+          <div class="t-row t-tweaks">
+            <label class="t-check"
+              ><input type="checkbox" id="tGPU" checked /><span
+                data-t="gpu"
+              ></span
+            ></label>
+            <span id="tDownload"></span>
+          </div>
+          <button id="tBackResult" hidden data-t="backResult"></button>
+          <div id="tProgress" role="status" hidden></div>
+          <div id="tWorkSteps" hidden></div>
+          <div id="tPerf" hidden></div>
+          <p id="tDeviceCaution" data-t="deviceCaution"></p>
+        </div>
+        <details class="t-card t-more">
+          <summary data-t="what"></summary>
+          <p data-t="pool"></p>
+          <p data-t="threshold"></p>
+          <p data-t="difference"></p>
+          <p data-t="matchRule"></p>
+          <p data-t="scope"></p>
+          <div class="t-row">
+            <button data-go="study" data-t="toStudy"></button
+            ><button data-go="score" data-t="toScore"></button>
+          </div>
+        </details>
+      </div>
+      <div id="tReports" hidden>
+        <div class="t-bar t-reportHead">
+          <span class="t-pin" data-t="recorded"></span>
+          <div class="t-row t-settings">
+            <label
+              ><span data-t="model"></span
+              ><select id="tStudyModel">
+                <option value="scale">YOLO26s</option>
+                <option value="vehicle">YOLO11n</option>
+              </select></label
+            >
+            <label
+              ><span data-t="viewpoint"></span
+              ><select id="tSite">
+                <option value="all" data-t="allCams"></option>
+                <option>G424</option>
+                <option>G340</option>
+                <option>G423</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div id="tStudy" hidden>
+          <div class="t-bar t-compact">
+            <div class="t-row" id="tBudget" role="group" data-label="limit">
+              <b data-t="limit"></b><button data-limit="4">4</button
+              ><button data-limit="12">12</button
+              ><button data-limit="24">24</button>
+            </div>
+            <div class="t-row" id="tThreshold" role="group" data-label="iou">
+              <b>IoU ≥</b><button data-cut="30">0.30</button
+              ><button data-cut="50">0.50</button
+              ><button data-cut="70">0.70</button>
+            </div>
+          </div>
+          <h2 class="t-large" id="tHeadline" aria-live="polite"></h2>
+          <div class="t-stats" id="tChanges"></div>
+          <div class="t-duo">
+            <div class="t-card">
+              <h3 data-t="allMethods"></h3>
+              <p id="tEligible"></p>
+              <div id="tHitChart"></div>
+              <p data-t="budgetNote"></p>
+            </div>
+            <div class="t-card">
+              <h3 data-t="changeLimit"></h3>
+              <p data-t="changeLimitHint"></p>
+              <div id="tSwap"></div>
+              <p id="tSensitivity"></p>
+            </div>
+          </div>
+          <div class="t-card">
+            <div class="t-bar">
+              <h3 data-t="each"></h3>
+              <span data-t="camerasHint"></span>
+            </div>
+            <div id="tCameras"></div>
+          </div>
+          <details class="t-card t-more" id="tBreakDetails">
+            <summary data-t="subsets"></summary>
+            <p data-t="subsetsHint"></p>
+            <div id="tSplit"></div>
+          </details>
+          <p data-t="dataScope"></p>
+        </div>
+        <div id="tMotion" hidden>
+          <div class="t-row t-settings">
+            <label
+              ><span data-t="input"></span
+              ><select id="tFeed">
+                <option value="nms" data-t="nmsFull"></option>
+                <option value="whole" data-t="whole"></option></select
+            ></label>
+            <label
+              ><span data-t="subset"></span
+              ><select id="tSubset">
+                <option value="all" data-t="allPairs"></option>
+                <option value="multi" data-t="multi"></option>
+                <option value="overlap" data-t="overlap"></option>
+                <option value="short" data-t="short"></option></select
+            ></label>
+          </div>
+          <div class="t-card">
+            <h2 data-t="cadence"></h2>
+            <div id="tSchedule" role="group" data-label="cadence">
+              <button data-rate="full" data-t="full"></button
+              ><button data-rate="sparse" data-t="sparse"></button
+              ><button data-rate="clock" data-t="clock"></button
+              ><button data-rate="gap" data-t="gap"></button>
+            </div>
+            <div id="tSequence" aria-hidden="true"></div>
+            <p id="tExplanation"></p>
+          </div>
+          <h2 class="t-large" id="tLinkTitle" aria-live="polite"></h2>
+          <div class="t-stats" id="tChances"></div>
+          <div class="t-card">
+            <div class="t-bar">
+              <h3 data-t="kept"></h3>
+              <span id="tPairTotal"></span>
+            </div>
+            <div id="tLinks"></div>
+            <p data-t="otherCaveat"></p>
+          </div>
+          <div class="t-card">
+            <h3 data-t="outcomes"></h3>
+            <div id="tOutcomes"></div>
+            <p data-t="singleCaveat"></p>
+          </div>
+          <details class="t-card t-more">
+            <summary data-t="details"></summary>
+            <p data-t="window"></p>
+            <p data-t="strata"></p>
+            <p data-t="motionScope"></p>
+          </details>
+        </div>
+        <div class="t-row t-links">
+          <a href="outputs/tiles.json" data-t="counts"></a
+          ><a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/research/tiles-plan.json"
+            rel="noreferrer"
+            data-t="protocol"
+          ></a
+          ><button data-go="frame" data-t="toFrame"></button>
+        </div>
+      </div>
+      <div id="tScore" hidden>
+        <div class="t-bar t-reportHead">
+          <span data-t="recorded" class="t-pin"></span
+          ><span>YOLO26s · G424 · 01:53</span>
+        </div>
+        <h2 class="t-large" data-t="why"></h2>
+        <p data-t="notProbability"></p>
+        <div class="t-row" id="tAdjust" role="group" data-label="alternatives">
+          <button data-variant="aligned" data-t="aligned"></button
+          ><button data-variant="floor" data-t="floor"></button
+          ><button data-variant="omit" data-t="omit"></button>
+        </div>
+        <div id="tTestScene" class="t-duo">
+          <section class="t-feed t-A">
+            <div class="t-top">
+              <h3 data-t="originalTop"></h3>
+              <b>128.86</b>
+            </div>
+            <div class="t-image">
+              <canvas
+                id="tPrior"
+                width="860"
+                height="480"
+                role="img"
+                data-label="prior"
+              ></canvas>
+            </div>
+            <div id="tOldScore" class="t-base"></div>
+          </section>
+          <section class="t-feed t-B">
+            <div class="t-top">
+              <h3 data-t="newTop"></h3>
+              <b id="tTop"></b>
+            </div>
+            <div class="t-image">
+              <canvas
+                id="tNew"
+                width="860"
+                height="480"
+                role="img"
+                data-label="nextTop"
+              ></canvas>
+            </div>
+            <div id="tNewScore" class="t-base"></div>
+          </section>
+        </div>
+        <div class="t-card t-formula">
+          <h3 data-t="trace"></h3>
+          <p data-t="traceHelp"></p>
+          <div id="tEquation"></div>
+          <p id="tMove" aria-live="polite"></p>
+        </div>
+        <details class="t-card t-more" id="tProof">
+          <summary data-t="synthetic"></summary>
+          <p data-t="syntheticDesc"></p>
+          <label class="t-zoom"
+            ><span data-t="side"></span
+            ><input
+              id="tSquare"
+              type="range"
+              min="9"
+              max="18"
+              step="0.05"
+              value="10.50" /><output id="tSide" for="tSquare"></output
+          ></label>
+          <div id="tSynthetic"></div>
+          <p data-t="boundNote"></p>
+        </details>
+        <p data-t="singlePoint"></p>
+        <div class="t-row t-links">
+          <button data-go="trigger" data-t="seeIt"></button>
+          <a href="outputs/tiles-clusters.json" data-t="clusterData"></a>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/research/support-plan.json"
+            rel="noreferrer"
+            data-t="followup"
+          ></a>
+        </div>
+      </div>
+      <footer>
+        <div class="t-bar">
+          <div class="t-row t-links">
+            <a id="tMeet" href="offsets.html" data-t="clocks"></a
+            ><a id="tCover" href="bands.html" data-t="bands"></a
+            ><a id="tHelmets" href="focus.html" data-t="helmets"></a>
+          </div>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision"
+            rel="noreferrer"
+            >GitHub ↗</a
+          >
+        </div>
+        <p id="tLicense">
+          <a href="https://mevadata.org/" rel="noreferrer"
+            >MEVA KF1 · Kitware Inc. / IARPA</a
+          >
+          ·
+          <a
+            href="https://mevadata.org/resources/MEVA-data-license.txt"
+            rel="noreferrer"
+            >CC BY 4.0</a
+          >
+          · <span data-t="modified"></span>
+          <a
+            id="tCredit"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.md#tiles-credits"
+            rel="noreferrer"
+            data-t="credit"
+          ></a>
+        </p>
+        <p>
+          <a href="https://arxiv.org/abs/2611.12657" rel="noreferrer"
+            >SCAHI · Becker et al.</a
+          >
+          ·
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/research/scahi-NOTICE.txt"
+            rel="noreferrer"
+            >© 2026 Fraunhofer IOSB · CPU &amp; JS · Apache-2.0</a
+          >
+          ·
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/browser-models.json"
+            rel="noreferrer"
+            >YOLO26s &amp; YOLO11n · AGPL-3.0</a
+          >
+          · <a href="outputs/tiles-parity.json" data-t="parity"></a>
+        </p>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="tiles-fusion.js"></script>
+    <script src="tiles-bounds.js"></script>
+    <script src="tiles-core.js"></script>
+    <script src="tiles-copy.js"></script>
+    <script src="tiles-paint.js"></script>
+    <script src="tiles-study.js"></script>
+    <script src="tiles-source.js"></script>
+    <script src="tiles-preview.js"></script>
+    <script src="tiles-infer.js"></script>
+    <script src="tiles.js"></script>
+  </body>
+</html>

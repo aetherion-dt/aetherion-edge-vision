@@ -333,3 +333,5 @@ CPU 실험에 사용한 공개 영상 세 편에서 한 프레임씩 추출했�
 - [G423 · 207 s · 6210](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [PNG](tiles/g423.png)
 
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
+
+언어별 [Chrome 화면 6장](../docs/images/tiles) 중 frame·phone·score에는 G424, live에는 G340 장면을 넣었습니다. live는 브라우저에서 ONNX 모델을 직접 실행한 결과입니다. study·motion은 집계 화면입니다. 주석과 상자를 포함한 화면 영역만 JPEG로 저장했습니다. 개인 파일과 웹캠 화면은 쓰지 않았습니다.

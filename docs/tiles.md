@@ -6,6 +6,31 @@
 
 A person at a tile boundary may appear in several boxes. Greedy non-maximum suppression (NMS) keeps a high-scoring box and removes close overlaps. SCAHI combines evidence across views of the same frame. **Both get the same input boxes and can return at most 12 per frame.** We count newly matched and lost references separately.
 
+## Try the comparison
+
+[**Look by the cones**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4) · [My file or camera](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local) · [900 frames](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study) · [Track at 1 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse) · [Why 128.86?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)
+
+The person bent over near the cones is just **52 pixels tall** in the annotation. Look at the white dashed rectangle. In this example only the green F2 box meets the overlap rule. Switch to [Behind the cars](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G340&box=5) for a counterexample. Choose **Analyze this frame** to replace the saved CPU result with a run on your device.
+
+[![One distant worker in the same crop. NMS misses annotation 4 and SCAHI F2 matches it.](images/tiles/frame.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4)
+
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Selected frames, crops and overlays](../media/SOURCES.md#tiles-credits) · [Try it on a phone](images/tiles/phone.jpg) · [Hallway](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G423&box=1)
+
+Select a number under the image. The white dashes trace the public annotation. Each solid rectangle is the candidate assigned to that annotation, or the closest overlap if no candidate qualifies. A candidate already paired to a different label cannot be counted twice. Arrow keys move between thumbnails. A public view link restores the example and settings. It always opens the saved CPU result.
+
+<details>
+<summary>Run a detector on this device and check the five passes</summary>
+
+Click **Analyze this frame**. One worker processes the whole frame and its four tiles with the selected detector. The badge reports WebGPU + WASM or WASM. Timing begins after model setup. Only the public examples have reference labels. The counts for all 900 frames and the one-second links always come from the CPU study.
+
+[![Chrome ran the model on the parking view in five passes](images/tiles/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G340&box=5)
+
+Use a file you have permission to process or a consenting camera source. Pause a video and choose one frame. The camera stops once you select a frame. Analysis starts only on a separate click. In the local tab, A and B numbers are ranks within that frame. The IoU is between candidate boxes, with no ground truth. A very low cut of 0.005 can admit background. Clear the image when you finish.
+
+No frame, file name or device ID is sent or stored by this page. Online inference fetches runtime files from jsDelivr and the selected model from Hugging Face. Use the offline pack to keep those requests on loopback. Model weights are separate from the Apache-2.0 code. See the license links below. This is a research tool. Do not use it to make safety decisions.
+
+</details>
+
 ## What changed at the same output limit?
 
 On YOLO26s, SCAHI F2 matched **171 additional rectangles but lost 141**, a net gain of 30 over NMS. One parking view accounts for the gain. Leave out G424 and the difference falls to −31. Across the three leave-one-camera checks it ranges from −31 to +47. We are keeping the current defaults. This is an exploratory comparison at one site.
@@ -44,6 +69,8 @@ Column headers are start times. Each cell is F2 minus NMS at 12 boxes and 0.50 I
 
 </details>
 
+[![At a limit of 4, 12 or 24, F2 minus NMS changes sign](images/tiles/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study)
+
 ## Which boxes survive in three real frames?
 
 We chose **one frame per camera after seeing the results**. These stills show how a match changes. They should not be used to estimate average performance. The 52-pixel label near the cones in G424 matched only with F2 in the NMS vs F2 comparison. The selected labels in the G340 parking lot and G423 passage matched only with NMS. The boxes in a single frame have no persistent identifiers.
@@ -55,6 +82,8 @@ Then we loaded the three PNGs and ran both ONNX models twice per browser configu
 **A score above one.** In G424 at 113 s the first F3 output scored 128.86. For this peak, the scale window gave zero coverage, while nearby predictions still contributed 0.00012886. Dividing by the numerical safeguard of 0.000001 amplified that contribution. We show the original ranking score. It has no probability interpretation. We will check how often this happens and whether changing only the denominator affects which boxes survive.
 
 [Licensed examples](../media/SOURCES.md#tiles-credits) · [Measured comparisons](../outputs/tiles-parity.json) · [Score experiment](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
+
+[![The first-ranked box drops to rank 27 when only its scoring rule changes](images/tiles/score.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)
 
 ## Could the tracker keep the same link for one second?
 
@@ -76,6 +105,8 @@ Both trackers received the same YOLO26s NMS boxes from all five views, up to 24 
 Two passes through the recordings produced identical hashes for the inputs, proposals, rankings and counts. Across **54,000 forward calls** on one Apple M4 Pro, the YOLO26s full-frame path averaged 34.1 and 34.7 ms per call, plus 33.6 and 34.4 ms per tile. NMS on all five views took 0.20 and 0.21 ms per frame on average. F2 took 3.10 and 3.23 ms after assembling its inputs. NMS timing covers 3 Hz and F2 timing 1 Hz. These CPU timings include processing specific to the experiment and do not estimate live browser latency.
 
 [Counts for every setting](../outputs/tiles.json) · [Verification code](../research/tiles_report.py) · [Frozen plan in Git](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f8de7310b9fb7ddc35ed4b45481ab84ef108f9a1/research/tiles-plan.json)
+
+[![One-second pair counts with only one update per second](images/tiles/motion.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse)
 
 ## How we measured it
 
@@ -162,4 +193,14 @@ npm install --prefix work/tiles/qa/wk playwright-core@1.59.1
 node work/tiles/qa/wk/node_modules/playwright-core/cli.js install webkit
 NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit node "$testfile" "$base" > work/tiles/qa/tl-browser-webkit.json
 python research/tiles_parity.py --from-dir work/tiles/qa
+```
+
+The interface check exercises three languages, two themes, history, narrow screens, a corrupt data file, a local video and a virtual camera made from a public still. It never opens a real camera. The live option additionally runs the offline models. The capture script writes a new directory at `work/tiles-captures`. Inspect it before using any image.
+
+```sh
+python -S research/support_cases.py
+node research/check-tiles.cjs
+TILES_LIVE=1 node research/check-tiles.cjs "$base"
+NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit TILES_LIVE=1 node research/check-tiles.cjs "$base"
+node research/capture-tiles.cjs "$base"
 ```
