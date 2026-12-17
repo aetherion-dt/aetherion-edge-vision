@@ -284,3 +284,5 @@ research/focus-camera-runs.json text eol=lf
 research/verify_focus_camera.py text eol=lf
 test_focus_camera.py text eol=lf
 docs/images/focus/*.svg text eol=lf
+research/bands-plan.json text eol=lf
+research/bands-macos-arm64.txt text eol=lf

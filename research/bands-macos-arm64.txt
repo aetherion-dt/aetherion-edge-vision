@@ -1,0 +1,5 @@
+# Add to association-macos-arm64.txt in a clean CPython 3.12 environment.
+# Install both with --only-binary=:all: --require-hashes.
+arcsort==0.1.1 --hash=sha256:690a10e8aa42b49aa2c32937533ff8d67b26a7b876dc10758eee15d3f9db2c09
+lap==0.5.14 --hash=sha256:85950881498b172730219942d1019d82e57a1492ab5fcddbea7d72b2bb72210e
+loguru==0.8.0 --hash=sha256:e0fba09d6f76ba2d2f4bd1757122942f5a670c702e988b5efaeab99dacba0069

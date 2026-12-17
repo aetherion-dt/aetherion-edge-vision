@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "base": "047eb7a09962454f3f2b59d3dc3dc22f72d52f76",
+  "question": "If fewer intermediate frames arrive, can the same pair of distant detections still be linked one second apart? What changes when part of each intermediate image is hidden before detection?",
+  "stage": "Exploratory comparison on a known session. The earlier 15 s study, aggregate annotation counts, annotation availability, simulated one-box tracker smoke tests and motion presets were inspected. This plan precedes running these detector perturbations or scoring trackers in the extended intervals. No new training, private identities, persistent IDs, cross-camera links, speed comparison, field validation or claim of state-of-the-art accuracy.",
+  "source": {
+    "name": "Toulouse Campus Surveillance Dataset",
+    "version": "2.0.0",
+    "doi": "10.5281/zenodo.3697806",
+    "url": "https://zenodo.org/records/3697806",
+    "license": "CC BY 4.0",
+    "scenario": 2,
+    "cameras": [
+      17,
+      24
+    ],
+    "duration": "Two overlapping views of one scripted session. Both video hashes and the annotation archive must agree with two-view-inputs.json."
+  },
+  "pins": {
+    "research/bands-macos-arm64.txt": "7f89a288d53ba112bdc1bf701822fe264fbdd95978f1ac4d449cc0680b8a606a",
+    "research/association-macos-arm64.txt": "6abab4c26005e00c250128f74beffe864f5220ead4a3c22d7feb54eb1a184f57",
+    "research/two-view-inputs.json": "fed0bf652361f8631a3231b56866ab121775245d26ab0558c47d23cee4993838",
+    "research/two-view-plan.json": "55584a08df9d8312a33f2654c18244158de4718ad414bc980aac72b0cc4693dc",
+    "research/campus_source.py": "856a1a58b6a33d07798f264b007b022eb970fd4bcf87080129d3c42d9a26ce1c",
+    "research/aerial-plan.json": "0075853369897105ba9535433838409071a4abc07e6b6fcecc5fb5c2ce6a8dd8",
+    "research/aerial_inputs.py": "0d2708524c3c842e84cdcf1de9a8798568f918de007561fa99e1056a894179f0",
+    "research/aerial_trial.py": "5e26f8f74b7d74fa23b538915bfe1aaa36d657a59a8e6678333c7b7c515ae8d1",
+    "research/aerial_metrics.py": "4f77e5409d39d9c6ead1052746700f721ac9507ef76adf61fa838647fb8363a1",
+    "research/tracker_rules.py": "7fbf03e553cae459642681610df77ce9e800b9eac506e27d0d66b01c2624463c",
+    "track.js": "ee5389ed0a7f4457dbd26cb223afcd1798671ed2cb738d2ad709bbdbadf00acd"
+  },
+  "sample": {
+    "starts": [
+      1,
+      339
+    ],
+    "excludeInclusive": [
+      179,
+      195
+    ],
+    "tickHz": 6,
+    "frameStep": 5,
+    "history": 6,
+    "window": 6,
+    "eligible": "All integer starts t except where [t-1,t+1] intersects the earlier 180..194 s sample. Require at least one small person marked as fully visible by the authors in both t and t+1 within one annotation object. Keep unique starts per view. Use exact timestamps, person or human, positive bounds, double annotations to 1920 x 1080 with clipping, height at most 120 px at both ends before clipping. All fully visible people, including larger ones, compete at matching. One reference counts one person at one adjacent pair of timestamps. Do not infer independent people.",
+    "geom": {
+      "17": {
+        "windows": 263,
+        "pairs": 432,
+        "multi": 331,
+        "overlap": 31,
+        "band": 132,
+        "frames": 1714
+      },
+      "24": {
+        "windows": 192,
+        "pairs": 279,
+        "multi": 159,
+        "overlap": 2,
+        "band": 82,
+        "frames": 1249
+      }
+    },
+    "strata": "Report all, at least two marked people at each endpoint, a reference box touching another marked person with strictly positive intersection at either endpoint, and at least half the width of one endpoint behind a projected artificial strip. These subsets overlap. Box intersection is not proof of actual occlusion. Do not infer how much of the person was hidden between endpoints."
+  },
+  "detector": {
+    "models": [
+      "scale",
+      "vehicle"
+    ],
+    "layout": "squares",
+    "inputCut": 0.15,
+    "endpointCut": 0.35,
+    "iou": 0.5,
+    "definition": "Use the fixed YOLO26s and YOLO11n CPU pipelines. Four square crops, nearest original frame with a verified PTS. First descending confidence, then highest IoU with the unused reference boxes. Break ties in input order. No interpolation of annotations. Only detection lists, local time and no appearance features reach a tracker."
+  },
+  "perturbation": {
+    "mask": "Keep the one-second history through t and the endpoint at t+1 clear. Only for the five intermediate ticks between t and t+1 set all three channels to 114 in six full-height columns [320k+128,320k+192), k = 0..5. This fixed pattern covers 20% of pixels and uses no target position. Rerun the detector on these frames. This is a synthetic obstruction on real images.",
+    "step": 320,
+    "offset": 128,
+    "width": 64,
+    "value": 114,
+    "conditions": [
+      "clear6",
+      "mask6",
+      "clear3",
+      "mask3",
+      "clear2",
+      "mask2",
+      "clear1",
+      "clock3",
+      "clockMask3"
+    ],
+    "clock": "Keep one out of every 1, 2, 3, or 6 ticks throughout the history and scored second. All have both endpoints. An absent tick makes no call. At 1 Hz no intermediate image remains. Two clock controls keep the 3 Hz input but send empty lists on skipped ticks to the package trackers at 6 Hz. The local rule always uses elapsed time without empty calls."
+  },
+  "methods": [
+    "local",
+    "byte",
+    "oc",
+    "single",
+    "arc"
+  ],
+  "settings": {
+    "local": "track.js createTracker(true,true,true), actual seconds, zero pose features, per-window reset.",
+    "packages": "trackers 2.7.1 ByteTrackTracker and OCSORTTracker. Use tracker_rules.OPTIONS where accepted, frame_rate equal to update Hz and all other defaults.",
+    "arc": "ARC-SORT 0.1.1 CPU motion components. No frame, ReID, learned weights or camera motion. Use input box output, min_hits 1, track_buffer 30, track_high_thresh .25, track_low_thresh .15, new_track_thresh .25, match_thresh .25, use_byte true. Enable IMM and adaptive EIoU with library defaults for arc. Disable IMM and EIoU together for the single-model control. This ablates a bundle, not individual mechanisms. No paper preset. Do not modify package code.",
+    "sources": [
+      "https://arxiv.org/abs/2610.22306",
+      "https://github.com/Athlitix/arcsort/tree/3f7ca1c1d112e01788efd178a4a31a6444e78263",
+      "https://pypi.org/project/arcsort/0.1.1/",
+      "https://pypi.org/project/trackers/2.7.1/"
+    ],
+    "reset": "New instance per window, method and condition. No association across two windows or cameras. Exact detection-index return, or unique same detection box at input precision for ARC-SORT. Reject ambiguous matches."
+  },
+  "primary": {
+    "detector": "scale",
+    "condition": "mask3",
+    "first": "oc",
+    "second": "arc",
+    "contrast": "Report the paired change in correct one-second links per all eligible references, each camera separately. Include both gains and losses. Always show links to another marked person, unverified destinations and lack of a usable link. Among references with both endpoints detected, also report the conditional result. Never pool the cameras to declare a winner.",
+    "drop": "Split by floor(t/30). Report min..max total count change after omitting any occupied block. Windows share frames. No significance testing."
+  },
+  "outcomes": [
+    "miss",
+    "withheld",
+    "lost",
+    "other",
+    "unverified",
+    "same"
+  ],
+  "meaning": "Miss if either endpoint was not matched by the detector. Withheld if there is no usable track at the start. Lost if its number is absent from the final output. Other if its destination is another matched annotation. Unverified if the destination has no matched annotation. Same if the destination is the intended box. These six outcomes partition all eligible pairs. No claim of a verified identity switch in unlabelled regions.",
+  "checks": "Test synthetic scenes first. Validate decoded timestamps against the source, fixed endpoint denominators and invariant input across methods. Recompute all scoring in two fresh processes with no network access by the predictor. Store only aggregate transitions, block counts and integrity digests. Publish failures. Keep existing defaults regardless of the result.",
+  "display": "An optional illustration uses the first start with the most small reference pairs across the two cameras together, breaking ties by number of pairs crossing a projected band at either endpoint then earliest time. If either excerpt is unsuitable for privacy or licensing, use a schematic instead. Do not select on predictions or publish raw detections, identity trails or audio."
+}

@@ -422,6 +422,8 @@ research/association-plan.json
 research/association-runs.json
 research/association_trial.py
 research/audit_captions.py
+research/bands-macos-arm64.txt
+research/bands-plan.json
 research/bench-runtime.cjs
 research/browser-input-plan.json
 research/browser-inputs.cjs
