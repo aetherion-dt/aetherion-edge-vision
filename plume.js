@@ -520,14 +520,22 @@
     if (!load?.ready) return;
     if (!rendering) seek(load, nonce);
   }
+  // Only the eight public excerpts have the known 20 fps clock. Some
+  // decoders coalesce a seek within the already presented first frame.
+  // Visit a different verified frame before seeking back. Neither view
+  // can submit the intermediate image for display or inference.
+  async function seekSample(video, seconds, signal) {
+    if (seconds === 0 && video.currentTime < 0.001)
+      await P.seek(video, 0.112, signal, 0.1);
+    await P.seek(video, seconds + 0.012, signal, seconds);
+  }
   async function seek(job, tag) {
     rendering = true;
     try {
       for (;;) {
         const next = goal,
           version = requested;
-        // Seek inside the first frame of the sampled 200 ms interval.
-        await P.seek(job.v, next / 5 + 0.012, job.controller.signal, next / 5);
+        await seekSample(job.v, next / 5, job.controller.signal);
         if (tag !== nonce) return;
         if (version !== requested) continue;
         s.image = P.frame(job.v);
@@ -862,6 +870,7 @@
         notice,
         resetZoom,
         credit,
+        seekSample,
       };
       study = window.PlumeStudy(ctx);
       device = window.PlumeLocal(ctx);

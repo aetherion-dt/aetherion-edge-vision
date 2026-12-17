@@ -15,6 +15,7 @@ window.PlumeLocal = ({
   draw: paint,
   resetZoom,
   credit,
+  seekSample,
 }) => {
   const C = PlumeCore,
     P = PlumePaint;
@@ -515,12 +516,8 @@ window.PlumeLocal = ({
         s.pending = true;
         paint();
         message("prep");
-        await P.seek(
-          v,
-          at + (mode === "example" ? 0.012 : 0),
-          r.controller.signal,
-          mode === "example" ? at : null,
-        );
+        if (mode === "example") await seekSample(v, at, r.controller.signal);
+        else await P.seek(v, at, r.controller.signal);
         if (!current(r)) return;
         if (token !== r.token) continue;
         message("busy");

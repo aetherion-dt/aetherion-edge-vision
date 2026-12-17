@@ -127,7 +127,9 @@ async function run(browser) {
   await p.addInitScript(synthetic);
   let checkpoint = "boot";
   try {
-    await p.goto(new URL("plume.html?lang=en&view=local", base).href);
+    await p.goto(
+      new URL("plume.html?lang=en&view=local&clip=windsor&tick=0", base).href,
+    );
     assert(await p.locator('meta[name="edge-local"]').count());
     await get("Start").waitFor();
     assert(
@@ -190,6 +192,11 @@ async function run(browser) {
     checkpoint = "public scene";
     assert.equal(workers.length, 0);
     await get("Start").click();
+    await readPair(["smoke", "dual"], "windsor", 0);
+    await get("Scrub").fill("3");
+    await p.waitForFunction(
+      () => plCurrent.textContent === "3.00 s" && plReference.textContent,
+    );
     await readPair(["smoke", "dual"], "windsor", 15);
     await get("Overlay").click();
     assert(

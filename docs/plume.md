@@ -79,6 +79,8 @@ node research/check-plume-sync.cjs http://127.0.0.1:8846/
 node research/check-plume-live.cjs http://127.0.0.1:8846/
 ```
 
+Try a [cold start at 0.00 s](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=scene&clip=windsor&tick=0). WebKit sometimes presented the first frame only once, so seeking within that frame could time out. The player and the live demo now visit another timestamp and verify the first frame on return. The intermediate image never reaches the canvas or the model. The check covers all eight public clips. Matching a timestamp still leaves room for [small differences in color values](ceiling-pixels.md).
+
 Chrome and WebKit on one Mac displayed all 3,300 expected scores. At all 330 sampled instants in each browser, we checked the presentation time and compared the displayed frame with FFmpeg’s decode. At 96 × 54 pixels, normalised RGB edges were closest to the expected frame among that frame and up to four neighbours on each side. This tests alignment on these excerpts. It does not imply pixel equality across browsers. The live tests ran real models with 13 simulated camera conditions, including denial, a stalled stream and a late connection. Physical camera reliability remains untested here.
 
 The protocol below predates the first score. To check a full rerun, append these commands to the CPU steps from a clean work directory.

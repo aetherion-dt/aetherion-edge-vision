@@ -229,15 +229,31 @@ async function run(b) {
   const exceptions = [];
   for (const key of assets.scenes) {
     const meta = media.clips[key];
-    // Tick 1 on load ensures the first explicit request (tick 0) is a real seek.
+    // A cold load of frame zero must show the requested frame, even if the
+    // decoder coalesces presentations within one frame.
     await p.goto(
-      new URL("plume.html?lang=en&view=scene&clip=" + key + "&tick=1", base)
+      new URL("plume.html?lang=en&view=scene&clip=" + key + "&tick=0", base)
         .href,
     );
     await p.waitForFunction(
       () =>
         document.getElementById("plAShade")?.hidden &&
         window.tracePixels?.count > 0,
+    );
+    const initial = await p.evaluate(() => ({
+      count: window.tracePixels.count,
+      time: window.tracePixels.pts,
+      frame: document.getElementById("plFrame").textContent,
+    }));
+    assert.equal(initial.count, 1, "An intermediate frame was drawn");
+    assert(Number.isFinite(initial.time) && Math.abs(initial.time) <= 0.002);
+    assert.match(initial.frame, /frame 0 /);
+    // Force a genuine backwards seek before scanning all timestamps.
+    await p.locator("#plSeek").fill("1");
+    await p.waitForFunction(
+      () =>
+        window.tracePixels.count > 1 &&
+        document.getElementById("plFrame").textContent.includes("frame 4 "),
     );
     const [images, rows] = await Promise.all([
       reference(key, meta),
