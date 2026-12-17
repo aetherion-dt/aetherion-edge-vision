@@ -267,3 +267,5 @@ focus.html text eol=lf
 outputs/focus-*.json text eol=lf
 media/focus-sources.json text eol=lf
 docs/focus*.md text eol=lf
+research/focus-camera-plan.json text eol=lf
+research/measure-focus-camera.cjs text eol=lf

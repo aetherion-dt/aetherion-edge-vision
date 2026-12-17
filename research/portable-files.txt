@@ -524,6 +524,7 @@ research/field.py
 research/field_candidates.py
 research/field_intake.py
 research/fire_distance.py
+research/focus-camera-plan.json
 research/focus-plan.json
 research/focus_browser.cjs
 research/focus_core.py
@@ -547,6 +548,7 @@ research/industrial_eval.py
 research/jetson.py
 research/lab-requirements.txt
 research/locked.py
+research/measure-focus-camera.cjs
 research/measure-frame-clock.cjs
 research/measure-slots.cjs
 research/measure-viewport.cjs

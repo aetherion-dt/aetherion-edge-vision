@@ -102,6 +102,8 @@ npm install --prefix work/focus-tests --ignore-scripts --no-save playwright-core
 NODE_PATH="$PWD/work/focus-tests/node_modules" node research/focus_browser.cjs
 ```
 
+The [camera test plan](../research/focus-camera-plan.json) defines six interruptions in 30 minutes and two trials per browser and execution mode. The [runner](../research/measure-focus-camera.cjs) sends the credited road image through a simulated video track. With the server above running, try `NODE_PATH="$PWD/work/focus-tests/node_modules" node research/measure-focus-camera.cjs chrome-gpu pulse-check --short`. Omit `--short` and choose a new folder name for a full run. Other modes are `chrome-cpu` and `webkit-cpu`. WebKit needs the browser build for the matching Playwright version. These tests target stale displays and recovery only.
+
 To reproduce the **CPU study**, keep the model cache prepared above. Save the exact archive linked below as `work/v1/ppe.zip`. A new archive at the same address is a different input. The runner rejects any other digest. The site preparation command retrieves the nine selected stills and required annotations. Use new, empty study names. Keep private traces, review sheets, images and scores out of Git.
 
 [Construction-PPE · November 2026](https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip) · SHA-256 `e5817aa9c73f33e525d76ca6bc6af4e4eac9dcea9bcfef1cfd1a71c09fbc1232`

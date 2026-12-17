@@ -102,6 +102,8 @@ npm install --prefix work/focus-tests --ignore-scripts --no-save playwright-core
 NODE_PATH="$PWD/work/focus-tests/node_modules" node research/focus_browser.cjs
 ```
 
+[카메라 검사 계획](../research/focus-camera-plan.json)은 30분에 여섯 번 입력을 중단하고 브라우저와 실행 방식별로 두 번씩 시험합니다. [실행 스크립트](../research/measure-focus-camera.cjs)는 공개 도로 포장 사진을 가상 카메라로 보냅니다. 위 서버를 켠 상태에서 `NODE_PATH="$PWD/work/focus-tests/node_modules" node research/measure-focus-camera.cjs chrome-gpu pulse-check --short`로 짧게 점검하세요. 30분간 실행하려면 `--short`를 빼고 새 폴더 이름을 지정합니다. `chrome-cpu`와 `webkit-cpu`도 선택할 수 있습니다. WebKit은 Playwright 버전에 맞는 브라우저 빌드가 필요합니다. 이전 판정이 다시 나타나는지와 복구 여부만 확인합니다.
+
 **CPU 실험**에는 위에서 준비한 모델 캐시를 사용합니다. 아래 링크의 정확한 버전을 `work/v1/ppe.zip`으로 저장하세요. 같은 주소에서 파일이 교체될 수 있으므로 해시가 다르면 실행을 중단합니다. 현장 자료 준비 명령은 지정한 사진 9장과 필요한 정답을 가져옵니다. 새로운 연구 폴더 이름을 사용하세요. 원본, 개인별 점수, 검토표와 실행 기록은 로컬에 보관하고 Git에 올리지 마세요.
 
 [Construction-PPE · November 2026](https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip) · SHA-256 `e5817aa9c73f33e525d76ca6bc6af4e4eac9dcea9bcfef1cfd1a71c09fbc1232`

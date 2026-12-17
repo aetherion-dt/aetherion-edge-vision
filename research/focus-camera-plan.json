@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "revision": "03e16556edcdd254b07da1d89fa8d2fa9dbbc33d",
+  "scope": "Lifecycle regression on one computer using a simulated camera. The actual YOLO26s person and PPE models run on a repeating public still. No recording, identity, real device, physical unplug, operating system sleep, throughput comparison or safety claim.",
+  "engines": ["chrome-gpu", "chrome-cpu", "webkit-cpu"],
+  "repeats": 2,
+  "durationMS": 1800000,
+  "trialOffsetsMS": [270000, 570000, 870000, 1170000, 1470000, 1770000],
+  "interruptions": ["stop", "hidden", "stalled", "disabled", "freeze", "stop"],
+  "clearByMS": {"stop": 1000, "hidden": 1000, "stalled": 4500, "disabled": 1000, "freeze": 1000},
+  "observeAfterMS": 1700,
+  "recoverByMS": 25000,
+  "video": {"input": "media/focus/road.jpg", "width": 900, "height": 540, "fps": 10, "audio": false},
+  "criteria": "Start the clock on the first live result. Before each interruption require a live result and at least one proposal. Check that the track stops, source is obscured, both details are empty, timings are hidden and no boxes, thumbnails or stale result state return after clearing or before restarting. A local reconnect must yield a result. Fail any missed deadline, unexpected stream loss, page error, non-loopback page request or non-GET page request. Use a separate short check only to test the harness."
+}
