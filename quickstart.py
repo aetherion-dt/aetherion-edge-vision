@@ -28,7 +28,8 @@ def public_path(url):
         return file
     if name in ("media/tiles/g340.png", "media/tiles/g424.png", "media/tiles/g423.png"):
         return file
-    if name in ("media/offsets/a.mp4", "media/offsets/b.mp4"):
+    if name in ("media/offsets/a.mp4", "media/offsets/b.mp4",
+                "media/field/slab.mp4", "media/field/slab.jpg"):
         return file
     if file.parent == ROOT / "media" / "focus" and file.suffix in (".mp4", ".jpg"):
         return file

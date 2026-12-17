@@ -12,13 +12,14 @@ import re
 from zipfile import BadZipFile, ZipFile
 
 if __package__:
-    from . import media_audit as media
+    from . import media_audit as media, site_excerpt
 else:
-    import media_audit as media
+    import media_audit as media, site_excerpt
 
 
 ROOT = media.ROOT
 PIN = "d5271e31cb33257f8585decc2457955b4dd8f16cf0b316128f37b420d9e819eb"
+EXCERPT = "44b4f87c420d9f65c226853699b9c43d7165502bd1db3965ec5256f1ae3ff771"
 RECEIPT = "research/field-exposure.json"
 COUNTS = dict(coco=900, warehouse=72, construction=200, flame=27, smoke=22, screened=8)
 check = media.require
@@ -53,6 +54,12 @@ def inventory(receipt):
               "Excerpt ancestry changed")
     groups["campus"] = {v["video"] for k, v in inputs.items() if k not in cameras}
     groups["fixedView"] = {r["sha256"] for r in media.read("research/site-clock-inputs.json")["samples"]}
+    # Keep the historical receipt byte-for-byte. Verify later derivatives and
+    # require their source recording to be in the exclusion set as well.
+    check(media.digest(site_excerpt.RECEIPT) == EXCERPT, "Changed moving excerpt")
+    clip = site_excerpt.audit()
+    check(clip["originSHA256"] in groups["fixedView"], "Unexpected fixed camera source")
+    groups["fixedViewExcerpt"] = {v["sha256"] for v in clip["assets"].values()}
     groups["constructionSite"] = {r["sha256"] for r in media.read("research/site-trial-inputs.json")["images"]}
     groups["aerial"] = {r["sha256"] for r in media.read("outputs/aerial-inputs.json")["frames"]}
     check(all(re.fullmatch("[a-f0-9]{64}", k) for v in groups.values() for k in v),
@@ -73,7 +80,8 @@ def supplement(prior):
     details = dict(counts, originalFullSHA256=len(previous), additionalFullSHA256=len(all_files - previous),
                    fullSHA256=len(all_files), prefixSHA256=len(prefixes + extra),
                    groupSizesBeforeUnion={k: len(groups[k]) for k in sorted(groups)},
-                   exposureReceiptSHA256=PIN, exposureCodeSHA256=media.digest("research/field_exposure.py"))
+                   movingExcerptSHA256=EXCERPT, exposureReceiptSHA256=PIN,
+                   exposureCodeSHA256=media.digest("research/field_exposure.py"))
     return details, all_files, set(legacy), prefixes + extra
 
 

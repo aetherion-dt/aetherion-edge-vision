@@ -2,7 +2,7 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-We transcoded short excerpts to silent H.264 MP4 at 960 × 540 and 20 FPS. JPEG previews use the two-second frame except where noted. Detection boxes, scores, and pose coordinates are derived separately. Original media retain their stated licenses. No affiliation or endorsement is implied.
+Unless a section specifies a different format, we transcoded short excerpts to silent H.264 MP4 at 960 × 540 and 20 FPS. JPEG previews use the two-second frame except where noted. Detection boxes, scores, and pose coordinates are derived separately. Original media retain their stated licenses. No affiliation or endorsement is implied.
 
 | Clip | Author and original | Terms |
 | --- | --- | --- |
@@ -341,6 +341,8 @@ The seven [Chrome captures](../docs/images/tiles) per language show the interfac
 ## Fixed construction camera and time displays
 
 Arman Keresh · [IITU Multi-Temporal Building Floor-Count Dataset, v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1) · 2026-06-01 · [DOI 10.17632/ww7rt2rnk6.1](https://doi.org/10.17632/ww7rt2rnk6.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[Video](field/slab.mp4) · [Poster](field/slab.jpg) · [Timing and hashes](../outputs/site-excerpt.json) · [Reproduction](../research/site_excerpt.py). One additional moving excerpt from S09. Frames 374–623 inclusive (zero based), 14.999–25.026 s with the end excluded. We kept a 960 × 540 crop starting at (550, 110), removed the audio and metadata from the source, and re-encoded as H.264. All 250 presentation times retain their original spacing. The JPEG shows frame 212 within the excerpt. Demo captures may include further crops and model overlays. This previously viewed building scene has no event or equipment labels.
 
 Eight JPEGs and the related page captures use two public videos. From S04 and S09 we took decoded frame indices 0, 410, 661 and 820. Each still is cropped to 1,440 × 864 at (392, 8) and resized to 960 × 576. The displayed time is transcribed at second precision. The captures also include timing marks, crops and detector outputs. No audio, full recording or equipment identifier is included. The asset license applies separately from the code and model terms.
 

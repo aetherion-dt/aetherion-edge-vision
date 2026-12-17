@@ -764,6 +764,7 @@ research/compare-ceiling.cjs
 research/compare.py
 research/compare_data.py
 research/compare_sessions.py
+research/crop-stability-plan.json
 research/crossover-plan.json
 research/data-manifest.ja.md
 research/data-manifest.ko.md
@@ -934,6 +935,7 @@ research/site-trial-plan.json
 research/site-trial-runs.json
 research/site-trial-selection.json
 research/site_clock.py
+research/site_excerpt.py
 research/site_frames.py
 research/site_inputs.py
 research/site_labels.py
@@ -1081,6 +1083,7 @@ test_scenes.py
 test_seconds.py
 test_session_comparison.py
 test_site_clock.py
+test_site_excerpt.py
 test_site_labels.py
 test_site_scale.py
 test_site_sensitivity.py

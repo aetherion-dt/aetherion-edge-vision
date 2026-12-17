@@ -3,9 +3,11 @@
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
 <!-- clocks -->
-**We have accepted 0 independent field recordings and verified 0 event-free hours.** The initial discovery reports retain their original 348 full-file fingerprints. The active intake check now excludes **1,674 distinct SHA-256 fingerprints**, 36 legacy SHA-1 values and three byte prefixes. Files include photographs, excerpts and originals. Counting hashes does not count independent recordings.
+**We have accepted 0 independent field recordings and verified 0 event-free hours.** The initial discovery reports retain their original 348 full-file fingerprints. The active intake check now excludes **1,676 distinct SHA-256 fingerprints**, 36 legacy SHA-1 values and three byte prefixes. Files include photographs, excerpts and originals. Counting hashes does not count independent recordings.
 
-[Receipt of added exclusions](field-exposure.json) · [Local checks](field_exposure.py) · [Construction camera clock audit](../docs/clocks.md). The additional checks cover 1,326 new whole-file hashes after deduplication, including 49 FIRESENSE videos, the MEVA and campus recordings, eleven IITU members, still-image studies and published crops. The two additional prefixes cover old screening files whose full extent we cannot certify.
+[Receipt of added exclusions](field-exposure.json) · [Local checks](field_exposure.py) · [Construction camera clock audit](../docs/clocks.md). The additional checks cover 1,328 new whole-file hashes after deduplication, including 49 FIRESENSE videos, the MEVA and campus recordings, eleven IITU members, still-image studies and published crops. The two additional prefixes cover old screening files whose full extent we cannot certify.
+
+[The S09 video crop and its JPEG](../outputs/site-excerpt.json) add two file hashes from an already reviewed camera. Both derivatives and their source stay outside the independent test set.
 
 The command `history` and all private registration steps use this extended set. Older candidate reports retain their historical values. To verify a past freeze, use the matching project revision. Do not rewrite an old lock. Use `python3.12 -S research/field_exposure.py --archives --coco` only with the four local study archives and the original 900-image cache present. No network request is made. Re-encodes, shared people, related locations and edited excerpts still need a manual check.
 <!-- /clocks -->

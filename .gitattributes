@@ -479,3 +479,6 @@ research/elapsed_peer.py text eol=lf
 research/elapsed_trial.py text eol=lf
 research/elapsed-runs.json text eol=lf
 outputs/elapsed.json text eol=lf
+research/site_excerpt.py text eol=lf
+research/crop-stability-plan.json text eol=lf
+outputs/site-excerpt.json text eol=lf

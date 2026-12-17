@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "previous": "49c50c77e683e8096bdecb7830566d433f9ee46e",
+  "question": "On a distant construction scene, does spending more of the input grid on one fixed area yield more frames with a local pose that persists under small translations?",
+  "scope": "One previously viewed recording. We chose the moment and central area by watching the public frames. A still from S09 has already been used in related detector work. The paired shift and pose outputs on this crop are unseen at the time of this plan. No labels, independent site, individual identification, safety inference, product ranking or accuracy estimate.",
+  "source": {
+    "name": "S09",
+    "sample": "media/field/slab.mp4",
+    "manifest": "outputs/site-excerpt.json",
+    "version": 1,
+    "doi": "10.17632/ww7rt2rnk6.1",
+    "credit": "Arman Keresh",
+    "license": "CC BY 4.0",
+    "frames": 250,
+    "frameSize": [
+      960,
+      540
+    ],
+    "sampling": "Every presentation frame in order. The precise times are in the manifest. Each frame is scored independently."
+  },
+  "pins": {
+    "browser-models.json": "6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636",
+    "research/ort-web.json": "54d999158fe9de28a2bdeed77be83b0fdda27607f1bb3c77bd63f03a2504920d",
+    "onnx-common.js": "cce23651171791b46179357042f61e652f5ca19425279260265f16553d366247",
+    "research/site_excerpt.py": "ae81398446fe7d151fc0c40c42dc62fcea371daf2cc213525ce08b3263216c46",
+    "outputs/site-excerpt.json": "44b4f87c420d9f65c226853699b9c43d7165502bd1db3965ec5256f1ae3ff771",
+    "media/field/slab.mp4": "9cb9c84bec2fc956b4334e05b6ceb0603dedbfcf36b0a1b37dc7383c5977805c"
+  },
+  "models": {
+    "fall": "YOLO11n Pose",
+    "multi": "YOLO26n Pose"
+  },
+  "execution": "Use the two unchanged ONNX graphs pinned in browser-models.json. Run a single ONNX Runtime Web 1.22.0 CPU WASM thread in a local Chrome worker using pinned runtime bytes. Supply the same FFmpeg 8.1.1 decoded RGBA bytes to both models. Also test actual video playback in the demo separately. Browser video decoding, device speed, sampling and an optional GPU can change live outputs.",
+  "views": {
+    "wide": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "crop": [
+      320,
+      180,
+      320,
+      180
+    ]
+  },
+  "shifts": [
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      -4,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      -4
+    ]
+  ],
+  "area": [
+    336,
+    198,
+    624,
+    342
+  ],
+  "torso": [
+    5,
+    6,
+    11,
+    12
+  ],
+  "policy": {
+    "side": 640,
+    "fill": 114,
+    "inputCut": 0.1,
+    "strong": 0.25,
+    "joint": 0.3,
+    "iou": 0.5,
+    "error": 0.1,
+    "minimum": 3
+  },
+  "images": "Apply each integer translation to the 960 by 540 image before taking the fixed xywh view. Pad outside the original with gray 114. Resize each view by pixel-center bilinear interpolation with edges clamped to that view, round channels to bytes, pad to 640 square and scale RGB by 1/255. Decode both graphs with onnx-common.js including per-class NMS above 0.50 IoU. Undo all geometry and shifts before scoring. No new pixels are acquired by zooming.",
+  "eligibility": "Retain finite positive-area pose boxes scoring at least 0.25 whose centers are in the same half-open xyxy area in original coordinates. Require all four named joints at score >= 0.30 with finite locations for torso availability. Report the per-frame count with a box and with a torso before testing shifts.",
+  "matching": "For each nonzero shift separately match eligible torsos to the unshifted torsos by descending box IoU, then ascending base and shifted output index within the sorted detections. Require IoU >= 0.50. Consume endpoints once. Require RMS displacement of the four corresponding joints after undoing the shift <= 0.10 times the unshifted box's longer side. A failed displacement check does not release either endpoint. Store a five-bin count of unshifted torsos with zero to four agreeing shifts, no coordinates.",
+  "primary": "For each model report the number of frames with at least one unshifted torso surviving at least three of the four translations. Compare the crop to the wide image on the same 250 frames. Retain gains, losses, both, neither, net difference, and the same table within each consecutive 50-frame block. No pooling between models. Correlated frames do not supply independent trials.",
+  "secondary": "Report both models separately for mere box presence, four-joint availability, and unanimous support. Include shifted frame agreement diagnostics. Stable errors are possible and unobserved workers cannot be counted. Differences can reflect scene context and input resolution, not just subject scale.",
+  "guard": "Two full CPU browser passes must reproduce the RGBA digest and all 5000 prediction summaries per pass. Keep the aggregate report, program and input hashes, and per-frame anonymous counts only. Publish a protocol change separately before inspecting a revised run if any guard fails. No threshold search or selection on the measured results.",
+  "related": [
+    "https://arxiv.org/abs/2008.05787",
+    "https://arxiv.org/abs/2607.26921v3"
+  ]
+}
