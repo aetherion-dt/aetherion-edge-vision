@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "fps": 20,
+  "kind": "precomputed-public-examples",
+  "holdout": false,
+  "inputs": {
+    "media/focus/bridge.mp4": "fe3aeabf8cff4b9583a46cfb0f106cc5b5065ecba4d5ccf9e4de432d1e34a56c",
+    "media/windsor.mp4": "3e193a2445365d698c2e5d0edd7fdb19fa992292fe138a2108b32219d1919fcf",
+    "media/tipper.mp4": "4420743c79413642514935b699ae2afd5b8aa1cfd7eff9a75cda7ec2eae01f0c",
+    "media/backward.mp4": "3c5de58300a31095e6c654c561ce714a33ce86ca57a4f4f7540786c5e5d82d60",
+    "browser-models.json": "6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636",
+    "media/focus-sources.json": "703accd70551b0ca61cc7a33ec5e9c33456c29c2a30d02d141d02785d8452490",
+    "media/alert-pose-backward.png": "d340662b083fe79f51e876388aaa4b03bb3eedca73265b4542aea63e586c2bcc",
+    "media/roads.json": "1b4311de1d8f667cb5b4fbd449fc9fd1b7cefde3f92a2e3afb029d971035b281",
+    "media/scenes.json": "613cf6602f980f58dc812600ad133d970001e896ca146b323c742cd7f503cd3c",
+    "media/fire-distance.json": "5623a8347c03e40b0dd5f90c684b1f3a9a210baff9061eb0cba447701f5879fe",
+    "outputs/focus-examples.json": "afd656422d75a7671819836deb556421b1687e078bb3f455fbd74176536c1810",
+    "outputs/alert-playback.json": "70293a2f700b07a35837912011d2e8bb2cbb11e6449ac8f2e5fdaf3dc4a188ea",
+    "outputs/truck-reference.json": "69004bd005da757ada22567ce5f25d07289bd5285f72cc9bb477ff549e901d70",
+    "outputs/home-compare.json": "3542bc7bdc505734a643d427d9048b8ff74c70e43eee75c27d6a52ed96c17c87",
+    "research/detect.py": "7c90f5e707607d9081d6e1a48c4dbe7fc5273509c5f62da9487550fb29c5da67",
+    "research/fire_distance.py": "b263e4898cc613f5eb2e340e7b9db5cff5302d1875a58b97fcb8eb996a85b119",
+    "research/review_moments.py": "782ffc4a2d8af27749be68a14d700778f6b9b490117a0da5d2ee3bbd028a9059"
+  },
+  "bridge": [
+    {
+      "frame": 180,
+      "proposals": 3,
+      "signals": 2
+    },
+    {
+      "frame": 120,
+      "proposals": 4,
+      "signals": 0
+    }
+  ],
+  "windsor": [
+    {
+      "frame": 80,
+      "boxes": [
+        {
+          "score": 0.494,
+          "box": [
+            0.3774999976158142,
+            0.26600000262260437,
+            0.48030000925064087,
+            0.5656999945640564
+          ],
+          "iou": 0.5740532
+        },
+        {
+          "score": 0.245,
+          "box": [
+            0.5335000157356262,
+            0.20720000565052032,
+            0.5766000151634216,
+            0.2883000075817108
+          ],
+          "iou": 0.0
+        },
+        {
+          "score": 0.147,
+          "box": [
+            0.4731000065803528,
+            0.44440001249313354,
+            0.5321999788284302,
+            0.5564000010490417
+          ],
+          "iou": 0.13011778
+        }
+      ],
+      "reference": [
+        0.375,
+        0.35555556,
+        0.50833333,
+        0.56296296
+      ]
+    },
+    {
+      "frame": 140,
+      "boxes": [
+        {
+          "score": 0.31,
+          "box": [
+            0.5182999968528748,
+            0.11819999665021896,
+            0.5597000122070312,
+            0.19869999587535858
+          ],
+          "iou": 0.0
+        },
+        {
+          "score": 0.298,
+          "box": [
+            0.44369998574256897,
+            0.3531000018119812,
+            0.5016999840736389,
+            0.42329999804496765
+          ],
+          "iou": 0.19012782
+        },
+        {
+          "score": 0.247,
+          "box": [
+            0.37770000100135803,
+            0.33880001306533813,
+            0.49959999322891235,
+            0.4675999879837036
+          ],
+          "iou": 0.81422875
+        }
+      ],
+      "reference": [
+        0.37083333,
+        0.33333333,
+        0.49166667,
+        0.47407407
+      ]
+    }
+  ],
+  "tipper": {
+    "frame": 112,
+    "models": [
+      {
+        "box": [
+          0.35929998755455017,
+          0.40869998931884766,
+          0.7838000059127808,
+          0.7451000213623047
+        ],
+        "score": 0.489,
+        "iou": 0.88441659
+      },
+      {
+        "box": [
+          0.20389999449253082,
+          0.3061999976634979,
+          0.7847999930381775,
+          0.7402999997138977
+        ],
+        "score": 0.551,
+        "iou": 0.49982473
+      }
+    ],
+    "reference": [
+      0.39583333,
+      0.41481481,
+      0.78333333,
+      0.74074074
+    ]
+  },
+  "backward": {
+    "frame": 76,
+    "startsMS": {
+      "trend": 3800,
+      "instant": 4200
+    },
+    "tile": [
+      384,
+      216,
+      8
+    ]
+  }
+}

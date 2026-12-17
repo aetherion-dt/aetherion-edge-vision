@@ -270,6 +270,18 @@ docs/images/guide/recall.ko.jpg
 docs/images/guide/sha256.txt
 docs/images/health.png
 docs/images/home-v2.png
+docs/images/incident/channels.ja.jpg
+docs/images/incident/channels.jpg
+docs/images/incident/channels.ko.jpg
+docs/images/incident/closeup.ja.jpg
+docs/images/incident/closeup.jpg
+docs/images/incident/closeup.ko.jpg
+docs/images/incident/fire.ja.jpg
+docs/images/incident/fire.jpg
+docs/images/incident/fire.ko.jpg
+docs/images/incident/phone.ja.jpg
+docs/images/incident/phone.jpg
+docs/images/incident/phone.ko.jpg
 docs/images/journal.png
 docs/images/local-pair.png
 docs/images/mixed.png
@@ -325,6 +337,9 @@ docs/images/validation.png
 docs/images/visual.png
 docs/images/wall.png
 docs/images/web-demo.jpg
+docs/incident.ja.md
+docs/incident.ko.md
+docs/incident.md
 docs/input-resolution.ja.md
 docs/input-resolution.ko.md
 docs/input-resolution.md
@@ -415,6 +430,7 @@ research/campus_trial.py
 research/caption.py
 research/capture-fall-review.cjs
 research/capture-guide.cjs
+research/capture-incident.cjs
 research/capture-origins.cjs
 research/capture-studies.cjs
 research/catalogue.py
@@ -448,6 +464,7 @@ research/check-four-streams.cjs
 research/check-frame-clock-unit.cjs
 research/check-frame-clock.cjs
 research/check-health.cjs
+research/check-incident.cjs
 research/check-interruptions.cjs
 research/check-language-links.cjs
 research/check-layout.cjs
@@ -598,6 +615,7 @@ research/review-check.cjs
 research/review.ja.md
 research/review.ko.md
 research/review.md
+research/review_moments.py
 research/run_session_controls.py
 research/runtime-results.json
 research/safety_train.py
@@ -686,6 +704,7 @@ research/worker-endurance-plan.json
 research/worker-endurance-runs.json
 research/worker-plan.json
 research/worker-runs.json
+research/worker-v1/dispatch.js.txt
 research/worker-v1/measure-workers.cjs.txt
 research/world.cjs
 research/world.py
@@ -723,6 +742,7 @@ test_prefix.py
 test_prepare_inputs.py
 test_range.py
 test_recorded_sessions.py
+test_review_moments.py
 test_scale_strata.py
 test_scene_scan.py
 test_scenes.py

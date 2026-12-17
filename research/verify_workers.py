@@ -72,7 +72,12 @@ RUNNER_ARCHIVE = ROOT / "research/worker-v1/measure-workers.cjs.txt"
 
 
 def measured_source(data, name):
-    """Use the original short-session runner only for the corresponding revision."""
+    """Use archived source only for sessions that measured those exact bytes."""
+    if name == "dispatch.js" and data["revision"] in (
+            MEASURED, "f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99"):
+        check(data["sourceSHA256"][name] == "9efeb964da5bba02de86b1ffae95a96076c26215e09eba489803f92500732062",
+              "Changed worker experiment input dispatch.js")
+        return RUNNER_ARCHIVE.with_name("dispatch.js.txt")
     if name == RUNNER and data["revision"] == MEASURED:
         check(data["sourceSHA256"][name] == RUNNER_SHA, "Incorrect short-session runner")
         return RUNNER_ARCHIVE

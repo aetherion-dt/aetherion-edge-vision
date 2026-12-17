@@ -695,6 +695,20 @@
         "1秒間の追跡 · 途中の観測を除いて5通りの方法を比較 →",
       );
     }
+    const reviewStudy = $("incidentStudyLink");
+    if (reviewStudy) {
+      reviewStudy.href = "dispatch.html?clip=inspect&lang=" + lang;
+      reviewStudy.querySelector("strong").textContent = t(
+        "Review events across four channels",
+        "4개 채널에서 사건 장면 다시 보기",
+        "4つの映像から気になる場面を確認",
+      );
+      reviewStudy.querySelector("small").textContent = t(
+        "Inspect a frame, then run the monitor in your browser with the same clips.",
+        "장면을 선택해 감지 근거를 확인하고, 같은 영상으로 관제를 시작해 보세요.",
+        "検出の根拠を確認したら、同じ映像でブラウザのリアルタイム解析を試せます。",
+      );
+    }
     const focusStudy = $("focusStudyLink");
     if (focusStudy) {
       focusStudy.href = "focus.html?sample=road&slot=3&lang=" + lang;

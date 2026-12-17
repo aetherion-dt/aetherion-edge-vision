@@ -12,6 +12,18 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+## 불꽃을 제대로 짚었는데 왜 검출에서 빠졌을까요?
+
+[**4채널 사건 검토 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko)　·　[주차장 장면으로 바로 가기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=windsor)　·　[브라우저에서 관제 시작하기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&view=monitor)　·　[해석과 재현 방법](docs/incident.ko.md)
+
+**CH 02**에서 **4.00초**와 **7.00초**를 비교해 보세요. 7초에는 불꽃과 가장 많이 겹친 상자의 점수가 **0.247**로 기준 **0.25**에 못 미칩니다. 한 프레임만 앞으로 가도 저장된 상자가 사라집니다. 수치가 어느 장면에 해당하는지 직접 확인할 수 있습니다.
+
+[![교량 공사, 주차장 화재, 덤프트럭, 연출한 낙상 영상을 각각의 사건 시점에 맞춘 화면](docs/images/incident/channels.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko)
+
+<sub>Chrome · 사전 계산 사례 · Mikael Maffei / Sounds of Changes · Marius Nilsen · Ds02006 · Alam et al. · [각 영상의 출처·이용 조건·편집 내역](media/SOURCES.ko.md#incident)</sub>
+
+서로 다른 공개 영상 네 편을 사건 시점에 맞췄습니다. **실시간 관제 열기 → AI 시작**을 누르면 같은 영상을 관제용 모델로 직접 분석합니다. 사전 계산 예시와는 모델과 설정이 다릅니다. **연구용입니다. 실제 안전 판정에 사용하지 마세요.**
+
 ## 사람은 보이는데, 안전모도 보일까요?
 
 [**교량 공사 9초 지점 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1)　·　[결과 차트 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko#results)　·　[실험 방법·한계·재현 절차](docs/focus.ko.md)

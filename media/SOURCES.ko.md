@@ -274,3 +274,20 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 - [ONNX Runtime Web 1.22.0](https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE) — MIT
 
 모델 파일은 별도 다운로드합니다. 머리 검출·분류 모델의 출처 목록에는 동일조건변경허락 자료도 포함돼 있습니다. 저장소에는 학습 이미지와 가중치를 넣지 않았습니다.
+
+<a id="incident"></a>
+
+## 4채널 관제에서 사건이 감지된 장면 찾기
+
+[화면 캡처](../docs/images/incident) · [4채널 관제에서 사건이 감지된 장면 찾기](../docs/incident.ko.md)
+
+무음 발췌 영상에 검출 상자, 확대 화면, 자세 표시와 시간을 덧붙였습니다. 원본별 이용 조건이 유지됩니다. 이 캡처를 위해 새 원본 영상을 배포하지 않습니다.
+
+| CH | 영상·제작자 | 조건 |
+| --- | --- | --- |
+| 01 | [Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · 48–60 s · Mikael Maffei / Sounds of Changes | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 02 | [Car fire in Parking Lot, WINDSOR](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · 0–8 s · Marius Nilsen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 03 | [NewAsphaltToleBi](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · 2–10 s · Ds02006 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| 04 | GMDCSA-24 · [v2.0](https://zenodo.org/records/12921216) · [v2.1](https://zenodo.org/records/13354453) · Subject 2/Fall/13.mp4 · 0–8.9 s · Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+[Chrome](../research/capture-incident.cjs) · `channels` — CH 01–04 · `closeup` — CH 01 · `fire` — CH 02 · `phone` — CH 03

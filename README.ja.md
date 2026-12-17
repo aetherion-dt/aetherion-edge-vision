@@ -12,6 +12,18 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+## 炎を捉えた枠が、なぜ検出として数えられないのか
+
+[**4つの映像を開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja)　·　[駐車場の場面へ](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=windsor)　·　[ブラウザで監視を試す](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&view=monitor)　·　[見方と再現手順](docs/incident.ja.md)
+
+**CH 02** で **4.00秒** と **7.00秒** を見比べてください。7秒の時点で炎と最もよく重なった枠のスコアは **0.247**。基準の **0.25** にわずかに届きません。1コマ進めると枠が消え、どの瞬間の数値なのかが分かります。
+
+[![橋の改修、駐車場の車両火災、ダンプトラック、転倒の実演をそれぞれの注目時点にそろえた画面](docs/images/incident/channels.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja)
+
+<sub>Chrome · 計算済みの例 · Mikael Maffei / Sounds of Changes · Marius Nilsen · Ds02006 · Alam et al. · [各映像の出典・利用条件・編集内容](media/SOURCES.ja.md#incident)</sub>
+
+別々に撮影された4本を、それぞれの注目時点にそろえています。**リアルタイム監視へ** を開いてAIを起動すると、同じ映像を監視用のモデルと設定で解析できます。**研究用です。実際の安全判断には使わないでください。**
+
 ## 人は見えても、ヘルメットまで見えるでしょうか
 
 [**橋の工事現場を9秒から見る ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1)　·　[グラフを切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja#results)　·　[検証方法・限界・再現手順](docs/focus.ja.md)

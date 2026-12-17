@@ -152,7 +152,7 @@
     mark: ["Mark reviewed", "검토 완료 처리", "確認済みにする"],
     undo: ["Reopen", "다시 열기", "再確認"],
     stale: ["Waiting for frames", "프레임 대기", "フレーム待ち"],
-    ppe: ["No helmet", "안전모 미착용", "未着用"],
+    ppe: ["Possible bare head", "안전모 미착용 후보", "未着用の可能性"],
     fire: ["Flame", "불꽃", "炎"],
     none: ["Select a source", "입력을 선택하세요", "入力を選択してください"],
     reset: ["Grid", "전체 보기", "一覧"],
@@ -469,6 +469,18 @@
   const visual = makeVisualReview(inputs, t);
   const query = new URLSearchParams(location.search);
   const requested = query.get("clip");
+  const inspection = requested === "inspect";
+  const fileFor = (key) => key === "bridge" ? "media/focus/bridge.mp4" : "media/" + key + ".mp4";
+  if (inspection) {
+    labels.bridge = ["Bridge works", "교량 공사", "橋の改修工事"];
+    meta.bridge = extra.bridge = {
+      mode: "ppe",
+      source: "https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm",
+      license: "CC BY 3.0",
+      by: "Mikael Maffei / Sounds of Changes",
+    };
+    clips.push("bridge");
+  }
   const synthetic = requested === "signal";
   let cameraCheck = null;
   const distanceLab =
@@ -479,7 +491,7 @@
     clips.includes(c.key) &&
     !c.url &&
     !c.v.srcObject &&
-    c.v.currentSrc === new URL("media/" + c.key + ".mp4", location.href).href;
+    c.v.currentSrc === new URL(fileFor(c.key), location.href).href;
   const frameClock = FrameClock.mount(
     $("frameClock"),
     timingLab,
@@ -778,8 +790,8 @@
               : extra[key].mode;
         else if (["ppe", "fire", "multi", "smoke"].includes(c.model.value))
           c.model.value = key === "gate" ? "vehicle" : "rf";
-        c.v.poster = "media/" + key + ".jpg";
-        c.v.src = "media/" + key + ".mp4";
+        c.v.poster = key === "bridge" ? "media/focus/bridge-thumb.jpg" : "media/" + key + ".jpg";
+        c.v.src = fileFor(key);
       } else if (key === "file") {
         c.url = URL.createObjectURL(file);
         c.v.src = c.url;
@@ -894,6 +906,20 @@
       }
     }
   };
+  let incident = null;
+  if (!timingLab && !synthetic) {
+    try {
+      const mod = await import("./incident.js");
+      incident = mod.mount({
+        inspection, local: t, ch, meta, models,
+        media: (key) => clips.includes(key) ? fileFor(key) : null,
+        active: () => ai,
+      });
+    } catch {
+      // Keep the monitor usable if the optional review module is unavailable.
+      if (inspection) $("notice").textContent = t("error");
+    }
+  }
   const presets = $("presets").querySelectorAll("a");
   const advanced = $("analysisOptions");
   $("scenePicker").onchange = () => {
@@ -974,7 +1000,7 @@
       ?.focus({ preventScroll: true });
     $("screens").scrollIntoView({ block: "start" });
   };
-  const pool = distanceLab
+  const pool = inspection ? ["bridge", "windsor", "tipper", "backward"] : distanceLab
     ? Object.keys(distant)
     : Object.hasOwn(fires, requested)
       ? ["windsor", "grozny", "warehouse", "roof"]
@@ -1272,6 +1298,7 @@
     if ($("metadata").checked) {
       snapshot.getContext("2d").clearRect(0, 0, 480, 270);
       events.forEach((e) => (e.image = null));
+      incident?.dropBoxes(events.filter((e) => clips.includes(e.source)));
     }
     review();
   };
@@ -1355,6 +1382,7 @@
     if (!visible.length) $("events").textContent = t("empty");
     if (!visible.includes(selected)) selected = null;
     $("reviewPanel").hidden = !selected;
+    incident?.select(selected && clips.includes(selected.source) ? selected : null);
     window.monitorReview?.select(
       selected?.type === "multi" ? selected.source : null,
       selected?.model,
@@ -1398,6 +1426,7 @@
   };
   $("wipe").onclick = () => {
     snapshot.getContext("2d").clearRect(0, 0, 480, 270);
+    incident?.clear();
     events.length = 0;
     review();
   };
@@ -1648,6 +1677,8 @@
           : snapshot.toDataURL("image/jpeg", 0.8),
         done: false,
       });
+      if (incident && publicVideo(c))
+        incident.record(events[0], task.frameUS, group, $("metadata").checked);
       if (events.length > 40) events.pop();
       review();
     }
@@ -1760,7 +1791,7 @@
       task.frameUS = FrameClock.capture(
         direct || v,
         (input) => ctx.drawImage(input, (960 - w) / 2, (540 - h) / 2, w, h),
-        task.stamp !== null || !!workerTest,
+        task.stamp !== null || !!workerTest || (!!incident && publicVideo(c)),
       );
     } catch (error) {
       fail(error.message);
@@ -1867,6 +1898,7 @@
     if (synthetic && !inputs[0].v.srcObject?.active) return;
     if (inputs.every((c) => c.key === "off"))
       inputs.forEach((c) => attach(c, order[c.i]));
+    incident?.toMonitor();
     ai = true;
     signal("boundary", { channel: 0, reason: "start" });
     if ($("visual").checked) visual.start();
@@ -2082,6 +2114,7 @@
   language();
   $("start").disabled = false;
   window.monitorReview?.ready?.();
+  incident?.ready();
   window.addEventListener("visionlanguage", language);
   if (synthetic) {
     const c = inputs[0];

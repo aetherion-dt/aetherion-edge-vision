@@ -930,8 +930,14 @@ footer,
   }
 }
 
-#focusStudyLink {
+#studyPair {
   margin: 16px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 12px;
+}
+#studyPair a {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -942,14 +948,25 @@ footer,
   background: #14332e;
   color: #7dffdc;
 }
-html.day #focusStudyLink { background: #e6f7f3; color: #075541; border-color: #83c7b6; }
-#focusStudyLink img { width: clamp(78px, 14vw, 135px); height: 72px; flex: none; object-fit: cover; border-radius: 8px; }
-#focusStudyLink strong { font-size: clamp(15px, 1.25vw, 20px); display: block; line-height: 1.35; color: inherit; }
-#focusStudyLink small { display: block; color: #d1e4ee; margin-top: 4px; font-size: 13px; }
-html.day #focusStudyLink small { color: #38556a; }
-#focusStudyLink span:last-child { margin: 0 12px 0 auto; font-size: 23px; }
-#focusStudyLink:is(:hover,:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+html.day #studyPair a { background: #e6f7f3; color: #075541; border-color: #83c7b6; }
+#studyPair a img { width: clamp(78px, 12vw, 112px); height: 72px; flex: none; object-fit: cover; border-radius: 8px; }
+#studyPair a strong { font-size: clamp(15px, 1.25vw, 20px); display: block; line-height: 1.35; color: inherit; }
+#studyPair a small { display: block; color: #d1e4ee; margin-top: 4px; font-size: 13px; }
+html.day #studyPair a small { color: #38556a; }
+#studyPair a span:last-child { margin: 0 12px 0 auto; font-size: 23px; }
+#studyPair a:is(:hover,:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 500px) {
-  #focusStudyLink { gap: 10px; }
-  #focusStudyLink span:last-child { margin: 0 3px 0 auto; font-size: 16px; }
+  #studyPair a { gap: 10px; }
+  #studyPair a span:last-child { margin: 0 3px 0 auto; font-size: 16px; }
 }
+
+#studyPair #incidentStudyLink { background: #152c4b; color: #a4d5ff; border-color: #41658a; }
+html.day #studyPair #incidentStudyLink { background: #e9f3ff; color: #154a78; border-color: #91b7d9; }
+#studyPair a span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  #studyPair a { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  #studyPair a img { width: 100%; height: 96px; grid-column: 1 / -1; object-position: 50% 42%; }
+}
+#studyPair a small { text-wrap: pretty; }
+#studyPair a strong { text-wrap: balance; }
+#studyPair:lang(ko) a { word-break: keep-all; }

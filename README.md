@@ -12,6 +12,18 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+## Why can a box line up with the flames and still miss the cutoff?
+
+[**Open all four channels ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en)　·　[Jump to the parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en&moment=windsor)　·　[Run the monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en&view=monitor)　·　[How to read the results](docs/incident.md)
+
+Open **CH 02** and switch from **4.00 s** to **7.00 s**. The box with the most overlap has a score of **0.247**, just below **0.25**. Move one frame forward and the saved boxes disappear. Step back to see exactly which frame the numbers describe.
+
+[![Four clips aligned to an event in each recording. Select the bridge, the parking lot fire, the truck or the staged fall.](docs/images/incident/channels.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=en)
+
+<sub>Chrome · Precomputed examples · Mikael Maffei / Sounds of Changes · Marius Nilsen · Ds02006 · Alam et al. · [Sources, licenses and edits](media/SOURCES.md#incident)</sub>
+
+The four public clips come from different recordings. Each starts at its own example. Select **Open live monitoring → Start AI** to run separate monitor models on the same clips in your browser. **For research only. Never use for safety decisions.**
+
 ## Can the model see a hard hat from here?
 
 [**Open the bridge at 9 s ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1)　·　[Try the chart](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en#results)　·　[Method, limits and reproduction](docs/focus.md)

@@ -2,7 +2,7 @@
 const WorkerMinutes = (() => {
   "use strict";
   const digest =
-    "580c08e3bd4d3d03199e1a5509c733bbd1dfe74edab86a4bce83c61057591a14";
+    "e0efa5e013c116374cac65ec0eb0650eeabb05aecaf51b601b1a41c81300a874";
   const json = "outputs/worker-endurance.json";
   const git =
     "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/";

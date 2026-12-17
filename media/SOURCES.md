@@ -273,3 +273,20 @@ The source terms above still apply to the material in the captures. Aetherion re
 - [ONNX Runtime Web 1.22.0](https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE) — MIT
 
 Model files are fetched separately. The head model’s attribution file also lists training images under share-alike terms. No training images or weights are packaged here.
+
+<a id="incident"></a>
+
+## Follow an event back to its frame
+
+[Screenshots](../docs/images/incident) · [Follow an event back to its frame](../docs/incident.md)
+
+Silent excerpts with boxes, close-ups, pose overlays and timing labels. Each source keeps its own license. No new footage is distributed with these screenshots.
+
+| CH | Clip and author | Terms |
+| --- | --- | --- |
+| 01 | [Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · 48–60 s · Mikael Maffei / Sounds of Changes | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 02 | [Car fire in Parking Lot, WINDSOR](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · 0–8 s · Marius Nilsen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 03 | [NewAsphaltToleBi](https://commons.wikimedia.org/wiki/File:NewAsphaltToleBi.ogv) · 2–10 s · Ds02006 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| 04 | GMDCSA-24 · [v2.0](https://zenodo.org/records/12921216) · [v2.1](https://zenodo.org/records/13354453) · Subject 2/Fall/13.mp4 · 0–8.9 s · Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+[Chrome](../research/capture-incident.cjs) · `channels` — CH 01–04 · `closeup` — CH 01 · `fire` — CH 02 · `phone` — CH 03
