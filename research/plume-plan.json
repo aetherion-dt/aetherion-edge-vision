@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "design": "FIRESENSE-presence-v1",
+  "frozenAgainst": "c8fc96e1f49cf54502121c3d70d1c42aa9d883d8",
+  "question": "In the same recordings, what changes when one high-scoring frame must be corroborated at a second time? Does changing input size alone affect the answer?",
+  "scope": "Descriptive clip presence only. Registry and source clocks inspected before this plan. Exports validated on procedural arrays only. No FIRESENSE predictions inspected. Unknown overlap with model training or related video families precludes independent field claims.",
+  "source": {
+    "title": "FIRESENSE database of videos for flame and smoke detection",
+    "creators": [
+      "Nikos Grammalidis",
+      "Kosmas Dimitropoulos",
+      "Enis Cetin"
+    ],
+    "doi": "10.5281/zenodo.836749",
+    "published": "2017-07-31",
+    "version": null,
+    "record": 836749,
+    "license": "CC BY 4.0"
+  },
+  "archives": {
+    "flame": {
+      "name": "fire_videos.1406.zip",
+      "bytes": 622676845,
+      "md5": "7cfe8286cc4b45193149186bf67ea00d",
+      "sha256": "15bff18ba386d98769bd9d8c992ad6a16af38170eb49c0d8bb7fec8bc0f72982",
+      "positive": 11,
+      "negative": 16
+    },
+    "smoke": {
+      "name": "smoke_videos.1407.zip",
+      "bytes": 197589846,
+      "md5": "5ee6bc867c4a9332b4e75f308c26fc23",
+      "sha256": "876035a132f81119504e9fa53634d56215dd84b29c986d373bff4ee638b37eea",
+      "positive": 13,
+      "negative": 9
+    }
+  },
+  "models": {
+    "fire": {
+      "name": "Flame 640",
+      "url": "https://huggingface.co/sumit96verma/fire_detection/resolve/dcbb35294c4357cba4b30e85a8ae46b0b5513054/models/fire_detection.onnx",
+      "license": "MIT on Hub card",
+      "sourceSHA256": "ffd84518c8942daa0c2a1efee6947150d26d32fa3606170debbb51598637429e",
+      "graphSHA256": "ffd84518c8942daa0c2a1efee6947150d26d32fa3606170debbb51598637429e",
+      "size": 640,
+      "outputs": [
+        "flame"
+      ],
+      "anchors": 8400
+    },
+    "smoke": {
+      "name": "Fire + smoke 320",
+      "url": "https://huggingface.co/fiacecson20/cctv-ai-fire-smoke/resolve/343990e42d99a5d27e9f35fc7c80880dc5f43f45/best.onnx",
+      "license": "MIT on Hub card",
+      "sourceSHA256": "f2699b753e78be8d392bfa63e64bf102ea3ceb8b6086a59dfd8192b61a0c6fad",
+      "graphSHA256": "f2699b753e78be8d392bfa63e64bf102ea3ceb8b6086a59dfd8192b61a0c6fad",
+      "size": 320,
+      "outputs": [
+        "flame",
+        "smoke"
+      ],
+      "anchors": 2100
+    },
+    "dual": {
+      "name": "D-Fire YOLOv8n",
+      "url": "https://huggingface.co/tanzfisch/fire-smoke-yolov8n-onnx/resolve/209a8de93ad707768a2ed86a90fe99593b562ab5/fire-smoke-yolov8n.onnx",
+      "license": "AGPL-3.0 on Hub card",
+      "sourceSHA256": "e0f424ebecedd80ba9be95e06d22a68015098762ceecade0eebfd3029a35f48c",
+      "graphSHA256": "e0f424ebecedd80ba9be95e06d22a68015098762ceecade0eebfd3029a35f48c",
+      "size": 640,
+      "outputs": [
+        "smoke",
+        "flame"
+      ],
+      "anchors": 8400
+    },
+    "lookout": {
+      "name": "Lookout YOLO11n",
+      "url": "https://huggingface.co/TianchenGuan/FireSmockDetect-models/resolve/72fa71650cdaced5b9fd712e7df8a0ff4dc846ec/v6A_y11n/v6A_y11n.onnx",
+      "license": "AGPL-3.0 on Hub card",
+      "sourceSHA256": "a57792ebf357366d93c1ab01f9e9054c306ed2fad6cddf8df5fc2bd2df9005bf",
+      "graphSHA256": "a57792ebf357366d93c1ab01f9e9054c306ed2fad6cddf8df5fc2bd2df9005bf",
+      "size": 1280,
+      "outputs": [
+        "smoke"
+      ],
+      "anchors": 33600
+    },
+    "viewer": {
+      "name": "Fire Viewer YOLO26s",
+      "url": "https://huggingface.co/fireviewer/yolo26s-flame-smoke-V3-928px-v3-e30/resolve/7aa537cdd47be36d628f8a9b5636caa4d98f0799/best.pt",
+      "license": "AGPL-3.0 on Hub card",
+      "sourceSHA256": "f3fcb00b6db761c901ba78241332d98bf4dfc5a2d0d59e08efb403a7aaf7e7d1",
+      "graphSHA256": "a55719bb2019f03a89ba537f449928843e72c3a54711feb7eb9ff71afe50fb1c",
+      "size": 928,
+      "outputs": [
+        "flame",
+        "smoke"
+      ],
+      "anchors": 17661
+    },
+    "viewer640": {
+      "name": "Fire Viewer YOLO26s",
+      "url": "https://huggingface.co/fireviewer/yolo26s-flame-smoke-V3-928px-v3-e30/resolve/7aa537cdd47be36d628f8a9b5636caa4d98f0799/best.pt",
+      "license": "AGPL-3.0 on Hub card",
+      "sourceSHA256": "f3fcb00b6db761c901ba78241332d98bf4dfc5a2d0d59e08efb403a7aaf7e7d1",
+      "graphSHA256": "f95567abb87b05caeb009c0e0ec47997cefefa175b77aea80faacc01b72d5644",
+      "size": 640,
+      "outputs": [
+        "flame",
+        "smoke"
+      ],
+      "anchors": 8400
+    }
+  },
+  "tasks": {
+    "flame": {
+      "primaryPair": [
+        "fire",
+        "viewer"
+      ],
+      "methods": [
+        "fire",
+        "viewer",
+        "viewer640",
+        "smoke",
+        "dual"
+      ],
+      "sizeControl": [
+        "viewer640",
+        "viewer"
+      ]
+    },
+    "smoke": {
+      "primaryPair": [
+        "smoke",
+        "viewer"
+      ],
+      "methods": [
+        "smoke",
+        "viewer",
+        "viewer640",
+        "dual",
+        "lookout"
+      ],
+      "sizeControl": [
+        "viewer640",
+        "viewer"
+      ]
+    }
+  },
+  "excluded": [
+    {
+      "sha256": "57478ad2269bf3a1691619c98bb2e85bdf83265d1acbb4deb94592c9b223e21d",
+      "reason": "A separate smoke graph retained a DFL projection and 64 regression channels despite a YOLO26 description. Omitted before prediction. Do not infer model generation from a card alone."
+    }
+  ],
+  "weights": "No weights in this repository. Model cards, training sets, base models, converted artifacts and project code have separate terms. No network or model downloads during inference.",
+  "clock": {
+    "total": 49,
+    "decoded": 39614,
+    "stepMS": 200,
+    "rate": 5,
+    "maxGapMS": 250,
+    "unit": "Each publisher AVI entry in its own archive and positive or negative folder, sorted within each stratum by SHA-256. One vote per clip. Never infer a smoke label from a flame label or vice versa.",
+    "grid": "Exact frame PTS from ffprobe, anchored at the first actual frame, ending after the final frame duration. At each tick choose the most recent available frame at or before the tick. A repeated source frame on consecutive ticks is unavailable on the later tick. Do not synthesize new frames. Stop on missing timestamps, an unverified file, excessive gap, decode failure or a count mismatch.",
+    "decoding": "FFmpeg 8.1.1, original encoded pixels, no display aspect stretch, no rotation. Single video stream. Use full decoded BGR24 frames in presentation order. The clips with non-square sample aspect ratio retain their stored pixel grid."
+  },
+  "input": "No training or tuning. Full frame bilinear resize to fit, nearest integer dimensions, extra padding on right or bottom, fill 114, RGB float32 divided by 255, NCHW. Compare models on exactly the same decoded frames. Fixed ONNX Runtime CPU inference. No flip, tiling, ROI, scene memory or confidence calibration.",
+  "reduction": "At each time use the maximum score of anchors whose winning class matches the target and whose positive-size box intersects the image after unpadding. Break class ties by smallest output index. Discard boxes afterwards. Floor 10000 times the float score for the public trace. Use -1 for unavailable frames. The dense YOLO26s export uses the published end2end=False branch.",
+  "rules": {
+    "divisor": 10000,
+    "primaryThreshold": 2500,
+    "thresholds": [
+      1000,
+      2500,
+      5000
+    ],
+    "primaryStride": 1,
+    "strides": [
+      1,
+      5
+    ],
+    "primary": "confirm",
+    "methods": [
+      "single",
+      "confirm"
+    ],
+    "single": "Positive if any available tick at or above threshold.",
+    "confirm": "Positive if two distinct available ticks at or above threshold occur within three consecutive scheduled positions. A gap or missing position still consumes a position. At 5 Hz the maximum separation is 400 ms.",
+    "defer": "If the clock cannot possibly support the required rule, withhold the verdict. Keep such clips in denominators for recall and false-positive clips and report them separately. Do not count a withheld negative as a true negative.",
+    "secondary": "Run both rules at every threshold. For every fifth tick, show each of the five phases separately. The corroboration window becomes two seconds at 1 Hz. These are sensitivity checks only. Do not select a best threshold or phase."
+  },
+  "outcomes": [
+    "TP, FP, TN, FN, withheld positives, withheld negatives, positive and negative counts by task",
+    "Primary positive hit fraction TP/P and false-positive clip fraction FP/N with raw counts. Positive misses include withheld positives. Precision TP/(TP+FP) undefined without a predicted positive.",
+    "Paired signal gains, losses, shared signals and shared absences separately on positives and negatives. Preserve withheld counts. Predefined baseline versus YOLO26s 928, same YOLO26s at 640 versus 928 and single versus confirm on each export.",
+    "Count the clips on whose own time grid two distinct observations could never meet the rule. Do not interpret clip time as event delay."
+  ],
+  "limits": "No frame truth, onset, time-to-detection, per-hour false alarms, localization accuracy, population interval, statistical independence, product ranking, safety inference or evidence for changing defaults. Small archival sample. Keep other datasets and teaching clips separate.",
+  "release": "Publish the plan before model scoring. Release code, measurements, pixel-free traces and local checks. Do not distribute the AVI files, frame crops, local paths or weights. Repeat every trace from the same frozen settings.",
+  "conversion": {
+    "plume_parameters.py": "30eaead0670ba4ba05061a4314d899ce1e66f2dbeb3ac6b47d1fc789f6cc0925",
+    "plume_export.py": "9ecd485f1c25003c810b93faa0cb1a016f18335a79f18d36349bfeaf2a6da51c"
+  }
+}

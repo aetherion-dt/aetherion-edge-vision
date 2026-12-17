@@ -397,6 +397,9 @@ docs/one-second.md
 docs/parking-aerial.ja.md
 docs/parking-aerial.ko.md
 docs/parking-aerial.md
+docs/plume.ja.md
+docs/plume.ko.md
+docs/plume.md
 docs/pose-actions.ja.md
 docs/pose-actions.ko.md
 docs/pose-actions.md
@@ -665,6 +668,9 @@ research/pilot.cjs
 research/pilot_report.py
 research/playback_inputs.py
 research/plot_pilot.cjs
+research/plume-plan.json
+research/plume_export.py
+research/plume_parameters.py
 research/points.cjs
 research/portable-files.txt
 research/pose_external.py
