@@ -107,6 +107,9 @@ docs/ceiling.md
 docs/channel-cadence.ja.md
 docs/channel-cadence.ko.md
 docs/channel-cadence.md
+docs/clocks.ja.md
+docs/clocks.ko.md
+docs/clocks.md
 docs/detector-trial.ja.md
 docs/detector-trial.ko.md
 docs/detector-trial.md
@@ -207,6 +210,18 @@ docs/images/ceiling/scene.ko.jpg
 docs/images/ceiling/study.ja.jpg
 docs/images/ceiling/study.jpg
 docs/images/ceiling/study.ko.jpg
+docs/images/clocks/gap.ja.jpg
+docs/images/clocks/gap.jpg
+docs/images/clocks/gap.ko.jpg
+docs/images/clocks/inference.ja.jpg
+docs/images/clocks/inference.jpg
+docs/images/clocks/inference.ko.jpg
+docs/images/clocks/phone.ja.jpg
+docs/images/clocks/phone.jpg
+docs/images/clocks/phone.ko.jpg
+docs/images/clocks/read.ja.jpg
+docs/images/clocks/read.jpg
+docs/images/clocks/read.ko.jpg
 docs/images/console.jpg
 docs/images/continuity/compare.ja.jpg
 docs/images/continuity/compare.jpg
@@ -578,6 +593,7 @@ research/campus_source.py
 research/campus_trial.py
 research/caption.py
 research/capture-bands.cjs
+research/capture-clocks.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
 research/capture-incident.cjs
@@ -612,6 +628,7 @@ research/check-campus-browser.cjs
 research/check-ceiling-live.cjs
 research/check-ceiling.cjs
 research/check-clock-charts.cjs
+research/check-clocks.cjs
 research/check-continuity.cjs
 research/check-device.cjs
 research/check-dispatch.cjs
@@ -711,6 +728,7 @@ research/external_all.py
 research/external_four.py
 research/extract_distance.py
 research/extract_pose.py
+research/field-exposure.json
 research/field-intake-plan.json
 research/field-intake.ja.md
 research/field-intake.ko.md
@@ -718,6 +736,7 @@ research/field-intake.md
 research/field.py
 research/field_archives.py
 research/field_candidates.py
+research/field_exposure.py
 research/field_intake.py
 research/fire_distance.py
 research/focus-camera-plan.json
@@ -838,6 +857,7 @@ research/second_trial.py
 research/session-age-plan.json
 research/shadow.py
 research/signal_eval.py
+research/site-clock-inputs.json
 research/site-labels.ja.md
 research/site-labels.ko.md
 research/site-labels.md
@@ -847,6 +867,8 @@ research/site-trial-inputs.json
 research/site-trial-plan.json
 research/site-trial-runs.json
 research/site-trial-selection.json
+research/site_clock.py
+research/site_frames.py
 research/site_inputs.py
 research/site_labels.py
 research/site_scale.py
@@ -988,6 +1010,7 @@ test_scene_scan.py
 test_scenes.py
 test_seconds.py
 test_session_comparison.py
+test_site_clock.py
 test_site_labels.py
 test_site_scale.py
 test_site_sensitivity.py

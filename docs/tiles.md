@@ -6,6 +6,10 @@
 
 A person at a tile boundary may appear in several boxes. Greedy non-maximum suppression (NMS) keeps a high-scoring box and removes close overlaps. SCAHI combines evidence across views of the same frame. **Both get the same input boxes and can return at most 12 per frame.** We count newly matched and lost references separately.
 
+<!-- clocks -->
+[**Try an unlabelled construction still**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3) · [Check the clocks and missing frames](clocks.md). This example needs a click to run inference. IoU compares one candidate with another.
+<!-- /clocks -->
+
 ## Try the comparison
 
 [**Look by the cones**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4) · [My file or camera](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local) · [900 frames](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study) · [Track at 1 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse) · [Why 128.86?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)

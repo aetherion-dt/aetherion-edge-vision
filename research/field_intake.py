@@ -14,9 +14,9 @@ import re
 import subprocess
 
 if __package__:
-    from . import focus_media, media_audit, packet_clock
+    from . import field_exposure, focus_media, media_audit, packet_clock
 else:
-    import focus_media, media_audit, packet_clock
+    import field_exposure, focus_media, media_audit, packet_clock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +99,7 @@ def campus_sources():
 
 
 def history():
+    """Keep the discovery snapshot reproducible. For registration use current_history()."""
     for name, expected in PLAN["history"].items():
         require(media_audit.digest(name) == expected, "Recheck the prior inventory before adding data")
     ledger = media_audit.read("media/provenance.json")
@@ -130,6 +131,11 @@ def history():
                   sourceSHA1=len(legacy), prefixSHA256=len(prefixes),
                   reusableAsUnseen=ledger["newHoldoutCount"])
     return counts, full, legacy, prefixes
+
+
+def current_history():
+    """Include later exclusions before registering or verifying any private study."""
+    return field_exposure.supplement(history())
 
 
 def inspect_source(path, expected, prior):
@@ -372,7 +378,7 @@ def folder(name):
 def run(action, name=None):
     if action == "history":
         require(name is None, "History takes no study name")
-        return dict(previouslyUsed=history()[0], collectionGoal=GOAL)
+        return dict(previouslyUsed=current_history()[0], collectionGoal=GOAL)
     directory = folder(name)
     registry_file = directory / "register.json"
     freeze_file = directory / "freeze.json"
@@ -389,7 +395,7 @@ def run(action, name=None):
     registry = read(registry_file)
     require(exact(registry, ["schema", "records"]) and type(registry["schema"]) is int
             and registry["schema"] == 1 and type(registry["records"]) is list, "Invalid register")
-    prior = history()
+    prior = current_history()
     records = registry["records"]
     assignments, totals = allocate(records, local_inspector(directory, prior))
     lock = freeze_document(registry, assignments, prior[0], totals)

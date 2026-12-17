@@ -335,3 +335,15 @@ CPU 実験と同じ公開動画3本から1フレームずつ取り出し、音�
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
 
 各言語の [Chrome 画面7枚](../docs/images/tiles) のうち、frame・phone・score は G424、live は G340 の画像を使用しています。live はブラウザー上で ONNX モデルを実行した結果です。study、motion、audit は集計画面です。注釈と枠を含む部分を JPEG に切り出しました。個人のファイルやウェブカメラの映像は使用していません。
+
+<!-- clocks -->
+<a id="clock-credits"></a>
+
+## 工事現場の定点カメラと映像内の時計
+
+Arman Keresh · [IITU Multi-Temporal Building Floor-Count Dataset, v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1) · 2026-06-01 · [DOI 10.17632/ww7rt2rnk6.1](https://doi.org/10.17632/ww7rt2rnk6.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+公開映像S04とS09から、0始まりで数えた0、410、661、820番のコマを選びました。左から392、上から8ピクセルの位置を起点に1,440 × 864の範囲を切り抜き、960 × 576のJPEG 8枚に縮小しています。写真の時計は秒単位で読みました。キャプチャーには時刻表示や拡大画像、検出結果が含まれます。音声、元映像全体、機器識別子は含みません。画像、コード、モデルにはそれぞれの利用条件があります。
+
+[各ファイルのハッシュ](../research/site-clock-inputs.json) · [静止画のハッシュ](../outputs/site-stills.json) · [時刻の調査](../docs/clocks.ja.md) · [画面を再現](../research/capture-clocks.cjs)
+<!-- /clocks -->

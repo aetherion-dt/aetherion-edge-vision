@@ -14,6 +14,18 @@
 
 **연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](docs/detector-trial.ko.md)
 
+<!-- clocks -->
+## 같은 장면을 다시 보려면 몇 초로 가야 할까요?
+
+[**세 가지 시각 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=read&sample=S04&step=4) · [누락 구간 찾기](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=trace&sample=S04&packet=1081) · [공사 현장에서 사람 검출](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3) · [계산 방법](docs/clocks.ko.md)
+
+한 장면이 평균 FPS로는 **33.598초**, 파일의 재생 시각으로는 **43.315초**에 해당합니다. 화면 속 시계는 **170초**가 지났다고 표시합니다. 다시 재생할 때는 파일의 표시 시각을 씁니다. 현장에서 실제로 지난 시간은 확인할 수 없습니다.
+
+[![공사 현장 사진에서 Chrome으로 사람을 검출하고 두 방식으로 상자를 합친 결과](docs/images/clocks/inference.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3)
+
+[Arman Keresh · IITU v1 · CC BY 4.0 · 일부 영역 발췌 및 검출 표시](media/SOURCES.ko.md#clock-credits) · [시각 대조 캡처](docs/images/clocks/read.ko.jpg) · [모바일](docs/images/clocks/phone.ko.jpg)
+<!-- /clocks -->
+
 ## 주황색 고깔 옆 작업자, 어느 상자가 맞을까요?
 
 [**주황색 고깔 옆 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4) · [내 파일·카메라](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local) · [900장 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=study) · [초당 한 장씩 추적](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=motion&rate=sparse) · [점수가 왜 128.86일까?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score&condition=aligned)

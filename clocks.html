@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Compare the time shown in a construction camera image with nominal and decoded video times. Inspect missing timestamps in 11 samples. Open research demo."
+    />
+    <title>One frame, three clocks · Aetherion Edge Vision</title>
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="clocks.css" />
+  </head>
+  <body>
+    <main id="clocks" translate="no">
+      <div class="cc-line cc-small cc-utility">
+        <a id="cHome" href="./">← <span data-t="home">All demos</span></a>
+        <span data-t="safety"
+          >Research only. Never use for safety decisions.</span
+        >
+      </div>
+      <header class="cc-line">
+        <h1 data-t="title">One frame, three clocks</h1>
+        <div class="cc-row">
+          <a
+            id="cMethods"
+            class="cc-link"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/clocks.md"
+            rel="noreferrer"
+            ><span data-t="method">How we measured time</span> ↗</a
+          >
+          <button id="cShare" type="button" hidden data-t="share">
+            Copy link
+          </button>
+        </div>
+      </header>
+      <div class="cc-line cc-head">
+        <div class="cc-tabs" id="cViews" role="group" data-label="view" hidden>
+          <button type="button" data-view="read" data-t="images">
+            Read the frame
+          </button>
+          <button type="button" data-view="trace" data-t="trace">
+            11 timelines
+          </button>
+        </div>
+        <span class="cc-status" data-t="prefilled"
+          >Precomputed · No AI running</span
+        >
+      </div>
+      <p id="cLoad" role="status" data-t="loading">Checking data…</p>
+      <div id="cError" role="alert" hidden>
+        <p data-t="failed">Could not verify the data.</p>
+        <button type="button" id="cRetry" data-t="retry">Try again</button>
+      </div>
+      <p id="cFeedback" role="status"></p>
+      <section id="cRead" data-label="images" hidden>
+        <div class="cc-grid">
+          <div class="cc-photo cc-panel">
+            <div
+              id="cCases"
+              class="cc-samples"
+              role="group"
+              data-label="choose"
+            >
+              <button data-case="S04">
+                <b>S04</b><span data-t="case04"></span>
+              </button>
+              <button data-case="S09">
+                <b>S09</b><span data-t="case09"></span>
+              </button>
+            </div>
+            <div class="cc-window" id="cPhoto">
+              <canvas
+                width="960"
+                height="576"
+                id="cPicture"
+                role="img"
+              ></canvas>
+              <div id="cImageError" hidden>
+                <span data-t="noPicture"></span
+                ><button id="cAgain" data-t="retry"></button>
+              </div>
+              <p id="cImageBusy" data-t="checking"></p>
+              <span class="cc-frame" id="cStamp"></span>
+              <span
+                class="cc-reticle"
+                id="cMark"
+                hidden
+                aria-hidden="true"
+              ></span>
+            </div>
+            <div
+              class="cc-stops"
+              id="cSteps"
+              role="group"
+              data-label="shot"
+            ></div>
+            <div class="cc-line cc-caption">
+              <small id="cCaption"></small>
+              <button id="cZoom" type="button" data-t="zoom"></button>
+            </div>
+          </div>
+          <div class="cc-panel cc-measures">
+            <div class="cc-line cc-inset">
+              <h2 data-t="elapsed"></h2>
+              <span id="cNumber"></span>
+            </div>
+            <div class="cc-unit" data-n="nominal">
+              <div class="cc-line">
+                <span data-t="nominal"></span><b id="cNom"></b>
+              </div>
+              <div class="cc-meter" aria-hidden="true"><i id="cM1"></i></div>
+              <div id="cFormula" class="cc-code"></div>
+            </div>
+            <div class="cc-unit" data-n="pts">
+              <div class="cc-line">
+                <span data-t="presentation"></span><b id="cPts"></b>
+              </div>
+              <div class="cc-meter" aria-hidden="true"><i id="cM2"></i></div>
+              <div id="cDelta"></div>
+            </div>
+            <div class="cc-unit" data-n="burn">
+              <div class="cc-line">
+                <span data-t="overlay"></span><b id="cWall"></b>
+              </div>
+              <div class="cc-meter" aria-hidden="true"><i id="cM3"></i></div>
+              <div id="cTranscribe" class="cc-code"></div>
+            </div>
+            <p class="cc-explain" id="cNote"></p>
+            <button id="cInspect" class="cc-primary" data-t="inspect"></button>
+          </div>
+        </div>
+        <aside class="cc-panel cc-action">
+          <div>
+            <h2 id="cNextTitle"></h2>
+            <p id="cNow"></p>
+          </div>
+          <a href="tiles.html" id="cAI" data-t="ai"></a>
+          <button id="cInstead" type="button" data-t="go09"></button>
+        </aside>
+        <details class="cc-detail">
+          <summary data-t="clocks"></summary>
+          <p data-t="methodA"></p>
+          <p data-t="methodB"></p>
+          <p data-t="methodC"></p>
+        </details>
+      </section>
+      <section id="cTrace" data-label="trace" hidden>
+        <div class="cc-summary" id="cSummary"></div>
+        <div class="cc-desk">
+          <div class="cc-panel cc-inspector">
+            <div class="cc-line">
+              <label class="cc-row"
+                ><span data-t="file"></span>
+                <select id="cSelect"></select
+              ></label>
+              <span id="cCodec"></span>
+            </div>
+            <div class="cc-line cc-record">
+              <h2 id="cSelected"></h2>
+              <span id="cQuality"></span>
+            </div>
+            <div class="cc-legend">
+              <span data-t="decodable"></span><span data-t="gap"></span>
+            </div>
+            <div class="cc-slider" id="cSlider">
+              <div class="cc-track" id="cTrack" aria-hidden="true"></div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                id="cCursor"
+                data-label="seek"
+              />
+            </div>
+            <div class="cc-line cc-axis">
+              <span>0 s</span><span id="cLength"></span>
+            </div>
+            <div class="cc-row cc-actions">
+              <button type="button" id="cBack" data-label="back">←</button>
+              <button type="button" id="cForward" data-label="forward">
+                →
+              </button>
+              <button id="cGap" data-t="nextGap"></button>
+              <button id="cPeak" data-t="peak"></button>
+            </div>
+            <div
+              id="cDetail"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <button id="cToRead" data-t="see"></button>
+            <div class="cc-interpret">
+              <h3 data-t="readPlot"></h3>
+              <p data-t="interpretation"></p>
+              <p data-t="sampling"></p>
+            </div>
+          </div>
+          <aside class="cc-panel cc-plots">
+            <h2 data-t="timeline"></h2>
+            <div class="cc-line cc-small">
+              <span data-t="span"></span><span data-t="absent"></span>
+            </div>
+            <div id="cList" role="group" data-label="choose"></div>
+            <p data-t="hint"></p>
+          </aside>
+        </div>
+      </section>
+      <footer>
+        <p>
+          <a
+            href="https://data.mendeley.com/datasets/ww7rt2rnk6/1"
+            rel="noreferrer"
+            >IITU v1 · Arman Keresh ↗</a
+          >
+          ·
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            rel="noreferrer"
+            >CC BY 4.0</a
+          >
+          · <span data-t="credit"></span>
+        </p>
+        <div class="cc-row">
+          <a href="offsets.html" id="cPair" data-t="pair"></a>
+          <a href="catalog.html" id="cCatalog" data-t="catalog"></a>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision"
+            rel="noreferrer"
+            >GitHub ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="clocks-core.js"></script>
+    <script src="clocks-copy.js"></script>
+    <script src="clocks.js"></script>
+  </body>
+</html>

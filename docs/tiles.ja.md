@@ -6,6 +6,10 @@
 
 分割した画像の境目に人が立っていると、一人に複数の枠が付くことがあります。得点の高い枠から順に残して重複を除く NMS と、複数の画像から得た情報をまとめる SCAHI を比べます。**両者に同じ候補を渡し、残せる枠は各フレーム最大12個とします。** 新たに対応が付いた枠と、逆に見失った枠を別々に数えます。
 
+<!-- clocks -->
+[**工事現場の静止画で試す**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3) · [三つの時刻と欠落区間を確認](clocks.ja.md)。モデルは実行ボタンを押してから読み込みます。正解枠のないこの例では、二つの候補の重なりをIoUで示します。
+<!-- /clocks -->
+
 ## 枠を実際に比べる
 
 [**カラーコーンのそばを見る**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4) · [手元の動画・カメラ](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local) · [900枚で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study) · [毎秒1枚で追跡](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse) · [なぜ128.86？](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)

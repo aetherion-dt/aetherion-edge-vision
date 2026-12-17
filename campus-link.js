@@ -127,6 +127,9 @@
     ko: "자세와 안전모",
     ja: "姿勢とヘルメット",
   });
+  add("clocks", "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2", {
+    en: "Three clocks", ko: "세 가지 시각", ja: "三つの時刻",
+  });
   add("offsets", "M3 5v14M21 5v14M7 8h9l-2-2m3 10H8l2 2M12 4v16", {
     en: "Camera clocks",
     ko: "카메라 시간차",

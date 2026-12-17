@@ -14,6 +14,18 @@
 
 **研究概要**　[JPEG再圧縮で人物の検出数はどう変わる？](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[実験方法とデータ](docs/detector-trial.ja.md)
 
+<!-- clocks -->
+## 同じコマをもう一度見るには？
+
+[**三つの時刻を比較**](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=read&sample=S04&step=4) · [欠落区間を確認](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=trace&sample=S04&packet=1081) · [工事現場で人物検出](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3) · [計算方法](docs/clocks.ja.md)
+
+同じコマが平均FPSでは **33.598秒**、ファイルの再生時刻では **43.315秒**に当たります。映像内の時計は **170秒**進んでいます。もう一度再生する際はファイルの表示時刻を使います。現場で実際に過ぎた時間は確認できません。
+
+[![Chromeで人物検出を実行し、工事現場の検出枠を2通りの方法でまとめた結果](docs/images/clocks/inference.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3)
+
+[Arman Keresh · IITU v1 · CC BY 4.0 · 切り抜きと検出枠の表示](media/SOURCES.ja.md#clock-credits) · [時刻を比較した画面](docs/images/clocks/read.ja.jpg) · [スマートフォン表示](docs/images/clocks/phone.ja.jpg)
+<!-- /clocks -->
+
 ## カラーコーンのそばの作業員。どの枠が合っていますか？
 
 [**カラーコーンのそばを見る**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4) · [手元の動画・カメラ](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local) · [900枚で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study) · [毎秒1枚で追跡](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse) · [なぜ128.86？](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)

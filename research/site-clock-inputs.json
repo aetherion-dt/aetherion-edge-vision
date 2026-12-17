@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "source": {
+    "title": "IITU Multi-Temporal Building Floor-Count Dataset: 12-Month Fixed-Viewpoint Construction Sequence",
+    "credit": "Arman Keresh",
+    "version": 1,
+    "issued": "2026-06-01",
+    "doi": "10.17632/ww7rt2rnk6.1",
+    "page": "https://data.mendeley.com/datasets/ww7rt2rnk6/1",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "archiveBytes": 5098033632,
+    "publisherSHA256": "90be70f7954529c2a7dbcf52aa2e2180489651f32dd2e61596cfaa675d075a1c",
+    "verification": "Directory and selected members obtained via ranges. Uncompressed length, CRC-32 and SHA-256 checked on each selection. No claim of a local hash of the entire archive."
+  },
+  "design": "Exploratory after inspection. One fixed viewpoint. No model, labels, safety result or incident-free time. Do not treat filename prefixes as confirmed recording months.",
+  "selection": "Sort MP4 and MOV members outside __MACOSX by local header offset. Within each six-digit basename prefix select the smallest uncompressed byte count, then the earliest local header. Ordinals are one-based in this filtered order.",
+  "clock": "Compare ordered video packet PTS with decoded frame PTS for these HEVC and H.264 files. Use exact integer milliseconds from the first packet. No estimate of wall time or shutter exposure.",
+  "nominal": "For decoded frame i starting at zero, compare i times the declared video duration divided by the number of packets with its decoded PTS. Count absolute discrepancies strictly greater than 250 ms before rounding. This is an illustrative tolerance.",
+  "samples": [
+    {
+      "key": "S01",
+      "prefix": "202506",
+      "listed": 23,
+      "ordinal": 100,
+      "bytes": 464859,
+      "crc32": "527f0d1a",
+      "sha256": "955ef19bf101db35278d3d9a80b21b36209c12a8aebee7e74e6dcd1a65101816"
+    },
+    {
+      "key": "S02",
+      "prefix": "202507",
+      "listed": 10,
+      "ordinal": 48,
+      "bytes": 23772722,
+      "crc32": "00055c58",
+      "sha256": "c18ff02a3d3a309463e9dc19a0957a3b8ea26c68f8bd6fca7a9fd29eeb89498f"
+    },
+    {
+      "key": "S03",
+      "prefix": "202508",
+      "listed": 11,
+      "ordinal": 82,
+      "bytes": 2529096,
+      "crc32": "2f3700e2",
+      "sha256": "017d028520137ec3d3268689f30145b7cc0f41dab9c3dad4f1e05ae0ffdf2543"
+    },
+    {
+      "key": "S04",
+      "prefix": "202509",
+      "listed": 11,
+      "ordinal": 38,
+      "bytes": 8777871,
+      "crc32": "b1b90eef",
+      "sha256": "3aee3e55e24b5557078ed547d0b28f3dc8b30eccd195553a5c529c62efa1ccb7"
+    },
+    {
+      "key": "S05",
+      "prefix": "202510",
+      "listed": 16,
+      "ordinal": 77,
+      "bytes": 1429736,
+      "crc32": "d4a2bf4d",
+      "sha256": "41e3e48dc12bb680155ce70601f897a9f496bf4fe67e4070bb188775b55e0ea0"
+    },
+    {
+      "key": "S06",
+      "prefix": "202511",
+      "listed": 16,
+      "ordinal": 17,
+      "bytes": 8873603,
+      "crc32": "c0dcbb2c",
+      "sha256": "319caefb39570194898399533e7ecc213fb5a340510ec27221f1a185b2563625"
+    },
+    {
+      "key": "S07",
+      "prefix": "202601",
+      "listed": 5,
+      "ordinal": 53,
+      "bytes": 1323957,
+      "crc32": "2347a9c2",
+      "sha256": "d6cd60c3ceaec1b4be594337b9741c9137c5adc28e0ed71f45509817959688cb"
+    },
+    {
+      "key": "S08",
+      "prefix": "202602",
+      "listed": 6,
+      "ordinal": 73,
+      "bytes": 907122,
+      "crc32": "cbd8e97a",
+      "sha256": "a32bb336593d15d1b7307b053eab04cad64278c5ba325e5f77bcaf5bbec101d5"
+    },
+    {
+      "key": "S09",
+      "prefix": "202603",
+      "listed": 4,
+      "ordinal": 46,
+      "bytes": 15281301,
+      "crc32": "5ea43bd5",
+      "sha256": "937a0027472050c1eff9c1600f2ecfc4c0b4658a4c200d3c098f8c8a71b300de"
+    },
+    {
+      "key": "S10",
+      "prefix": "202604",
+      "listed": 3,
+      "ordinal": 93,
+      "bytes": 14278649,
+      "crc32": "631cee50",
+      "sha256": "49237b0ad0fff6646b3059bea2a74b6982d2bf85804828cd83b6c297646490dc"
+    },
+    {
+      "key": "S11",
+      "prefix": "202605",
+      "listed": 3,
+      "ordinal": 29,
+      "bytes": 13636386,
+      "crc32": "b2616e02",
+      "sha256": "05bf1e5f12d9a3ea21dd0a378bcf4cce2e4fe0ee168ac9bbb4d97550972beca2"
+    }
+  ]
+}

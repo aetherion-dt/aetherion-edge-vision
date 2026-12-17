@@ -335,3 +335,15 @@ CPU 실험에 사용한 공개 영상 세 편에서 한 프레임씩 추출했�
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
 
 언어별 [Chrome 화면 7장](../docs/images/tiles) 중 frame·phone·score에는 G424, live에는 G340 장면을 넣었습니다. live는 브라우저에서 ONNX 모델을 직접 실행한 결과입니다. study·motion·audit은 집계 화면입니다. 주석과 상자를 포함한 화면 영역만 JPEG로 저장했습니다. 개인 파일과 웹캠 화면은 쓰지 않았습니다.
+
+<!-- clocks -->
+<a id="clock-credits"></a>
+
+## 고정형 공사 현장 카메라와 화면 속 시계
+
+Arman Keresh · [IITU Multi-Temporal Building Floor-Count Dataset, v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1) · 2026-06-01 · [DOI 10.17632/ww7rt2rnk6.1](https://doi.org/10.17632/ww7rt2rnk6.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+공개 영상 S04와 S09에서 디코딩 순번 0, 410, 661, 820의 화면을 골랐습니다. 왼쪽 392, 위 8픽셀 지점부터 1,440 × 864 영역을 잘라 960 × 576 JPEG 8장으로 줄였습니다. 사진의 시각을 초 단위로 읽었습니다. 화면 캡처에 시각 표시와 일부 영역 확대, 검출 결과가 포함됩니다. 소리와 전체 영상, 기기 식별자는 포함하지 않았습니다. 이미지와 코드, 모델의 이용 조건은 각각 다릅니다.
+
+[파일별 해시](../research/site-clock-inputs.json) · [사진 해시](../outputs/site-stills.json) · [시각 분석](../docs/clocks.ko.md) · [화면 캡처 재현](../research/capture-clocks.cjs)
+<!-- /clocks -->

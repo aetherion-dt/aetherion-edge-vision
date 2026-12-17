@@ -334,3 +334,15 @@ The three views are drawn from the same licensed material as the CPU comparison.
 [SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
 
 The seven [Chrome captures](../docs/images/tiles) per language show the interface and counts. Frame, phone and score use G424. Live uses G340 after one local ONNX run. Study, motion and audit show aggregates. JPEG crops include labels and overlays. No personal input or camera feed appears in these captures.
+
+<!-- clocks -->
+<a id="clock-credits"></a>
+
+## Fixed construction camera and time displays
+
+Arman Keresh · [IITU Multi-Temporal Building Floor-Count Dataset, v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1) · 2026-06-01 · [DOI 10.17632/ww7rt2rnk6.1](https://doi.org/10.17632/ww7rt2rnk6.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Eight JPEGs and the related page captures use two public videos. From S04 and S09 we took decoded frame indices 0, 410, 661 and 820. Each still is cropped to 1,440 × 864 at (392, 8) and resized to 960 × 576. The displayed time is transcribed at second precision. The captures also include timing marks, crops and detector outputs. No audio, full recording or equipment identifier is included. The asset license applies separately from the code and model terms.
+
+[Member hashes](../research/site-clock-inputs.json) · [JPEG hashes](../outputs/site-stills.json) · [Clock analysis](../docs/clocks.md) · [Recreate the views](../research/capture-clocks.cjs)
+<!-- /clocks -->

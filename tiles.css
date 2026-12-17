@@ -619,7 +619,8 @@ html.day #tiles button.primary {
 #tPerf p + p {
   margin-top: 5px;
 }
-#tiles #tPersonal {
+#tiles #tPersonal,
+#tiles #tBuilding {
   margin-bottom: 18px;
 }
 #tVideo {
@@ -1810,4 +1811,25 @@ html.day #tiles select:hover {
   #tBlocks {
     gap: 4px;
   }
+}
+
+#tBuilding {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+#tiles #tBuilding p {
+  margin: 0;
+}
+#tiles #tBuilding .t-bar {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+#tiles #tBuilding .t-bar p {
+  flex: 1 1 260px;
+}
+
+#tiles #tRunPanel + #tExample {
+  margin-top: 17px;
+  scroll-margin-top: 16px;
 }

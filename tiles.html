@@ -99,6 +99,31 @@
         <p data-t="failure"></p>
         <button id="tRetry" data-t="retry"></button>
       </div>
+      <div id="tBuilding" class="t-card" hidden>
+        <div class="t-bar">
+          <h2 id="tBuildingTitle"></h2>
+          <a id="tClock" data-t="siteClock" href="clocks.html"></a>
+        </div>
+        <p data-t="siteAbout"></p>
+        <div class="t-bar">
+          <p>
+            <a
+              href="https://data.mendeley.com/datasets/ww7rt2rnk6/1"
+              rel="noreferrer"
+              >IITU v1 · Arman Keresh</a
+            >
+            ·
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              rel="noreferrer"
+              >CC BY 4.0</a
+            >
+            ·
+            <span id="tStillAt"></span>
+          </p>
+          <button id="tOwn" type="button" data-t="siteOwn"></button>
+        </div>
+      </div>
       <div id="tPersonal" class="t-card" hidden>
         <div class="t-bar">
           <h2 data-t="myTitle"></h2>
@@ -114,7 +139,8 @@
           />
           <button id="tChoose" data-t="pickFile"></button
           ><button id="tCamera" data-t="camera"></button>
-          <button id="tClear" data-t="clear" hidden></button>
+          <button id="tSiteTry" data-t="siteTry" type="button"></button
+          ><button id="tClear" data-t="clear" hidden></button>
         </div>
         <div id="tSource" hidden>
           <video
@@ -662,6 +688,7 @@
     <script src="tiles-preview.js"></script>
     <script src="tiles-infer.js"></script>
     <script src="tiles-audit.js"></script>
+    <script src="clocks-core.js"></script>
     <script src="tiles.js"></script>
   </body>
 </html>

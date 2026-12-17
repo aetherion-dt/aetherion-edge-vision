@@ -276,9 +276,9 @@ globalThis.TileWords = Object.freeze({
     "廊下の奥に注目。",
   ],
   localHint: [
-    "Compare the same area in both views.",
-    "두 화면에서 같은 영역을 비교하세요.",
-    "同じ場所を見比べてください。",
+    "Select a box to compare it with the closest overlapping candidate.",
+    "상자를 고르면 반대편에서 가장 많이 겹치는 후보가 보입니다.",
+    "枠を選ぶと、もう一方で最も重なる候補を表示します。",
   ],
   localFirst: [
     "Run the detector to see the candidates.",
@@ -663,9 +663,9 @@ globalThis.TileWords = Object.freeze({
   quickMotion: ["Track", "추적", "追跡"],
   quickScore: ["Score", "점수", "得点"],
   localExplain: [
-    "Numbers refer to boxes in this frame only. Both panels show the closest candidate by overlap. These files have no labels.",
-    "번호는 이 장면의 후보를 가리킵니다. 두 화면에 선택 영역과 가장 많이 겹친 후보를 표시합니다. 사용자 영상에는 정답 주석이 없습니다.",
-    "番号はこの画像内の候補を表します。選択した枠と最も重なる候補を左右に表示します。手元の映像に正解の注釈はありません。",
+    "The selected box is the reference. IoU shows how much the other box overlaps it. This frame has no reference labels, so we can’t measure accuracy.",
+    "선택한 상자를 기준으로 반대편 후보가 얼마나 겹치는지 IoU로 보여 줍니다. 정답 주석이 없어 정확도는 알 수 없습니다.",
+    "選んだ枠を基準に、もう一方の候補との重なりをIoUで示します。正解の注釈がないため、精度は分かりません。",
   ],
   snap: [
     "Selected frame · {w} × {h}",
@@ -813,4 +813,38 @@ globalThis.TileWords = Object.freeze({
     "カメラ別集計・JSON",
   ],
   keptCount: ["Boxes kept", "남은 상자", "残した枠"],
+  siteInput: ["On-device AI", "브라우저 AI", "端末でAI"],
+  siteShort: ["AI", "AI", "AI"],
+  siteTitle: [
+    "Construction site · {name}",
+    "공사 현장 · {name}",
+    "工事現場 · {name}",
+  ],
+  siteAbout: [
+    "Public crop, no reference boxes. Run a model to see candidate boxes. They can miss workers or pick up background detail.",
+    "정답 상자가 없는 공개 사진입니다. 모델을 실행해 후보를 확인하세요. 작업자를 놓치거나 배경을 사람으로 볼 수 있습니다.",
+    "正解枠のない公開画像です。モデルを実行して候補を確認できます。作業員を見落としたり背景を人物と取り違えたりすることがあります。",
+  ],
+  siteClock: [
+    "Back to the three clocks",
+    "세 가지 시각으로 돌아가기",
+    "三つの時刻に戻る",
+  ],
+  siteOwn: [
+    "Use my own file or camera",
+    "내 파일·카메라로 전환",
+    "自分のファイル・カメラに切り替える",
+  ],
+  siteTry: [
+    "Try a construction site example",
+    "공사 현장 예시로 체험",
+    "工事現場の例で試す",
+  ],
+  siteSource: [
+    "Cropped still · Playback time {time} s",
+    "발췌한 정지 화면 · 재생 시각 {time}초",
+    "切り抜いた静止画 · 再生時刻 {time}秒",
+  ],
+  anchorBox: ["Selected", "선택한 상자", "選択した枠"],
+  seeCandidates: ["See the candidates ↓", "후보 보기 ↓", "候補を見る ↓"],
 });

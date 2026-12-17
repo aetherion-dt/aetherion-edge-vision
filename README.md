@@ -14,6 +14,18 @@
 
 **Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](docs/detector-trial.md)
 
+<!-- clocks -->
+## When did this frame actually play?
+
+[**Read three clocks**](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=read&sample=S04&step=4) · [Inspect the missing frames](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=trace&sample=S04&packet=1081) · [Run a detector on a construction site](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3) · [Methods](docs/clocks.md)
+
+On the same decoded frame, average FPS suggests **33.598 s**, playback says **43.315 s**, and the clock printed on the picture has advanced **170 s**. Only the presentation timestamp tells us where this frame plays. We cannot verify the elapsed time on site.
+
+[![Chrome running person detection at a construction site with two ways to combine boxes.](docs/images/clocks/inference.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3)
+
+[Arman Keresh · IITU v1 · CC BY 4.0 · Cropped still and model overlays](media/SOURCES.md#clock-credits) · [Recorded timing comparison](docs/images/clocks/read.jpg) · [Mobile](docs/images/clocks/phone.jpg)
+<!-- /clocks -->
+
 ## Which box belongs to the person by the cones?
 
 [**Look by the cones**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4) · [My file or camera](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local) · [900 frames](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study) · [Track at 1 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse) · [Why 128.86?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)

@@ -44,7 +44,15 @@
   }
   const fmt = (n) => n.toLocaleString(locale());
   language();
-  let s = H.read(location.search),
+  // Only one of seven reviewed public stills may enter via URL. Files picked
+  // on the device and any camera stream always use a clean local URL.
+  function query() {
+    const x = H.read(location.search);
+    const token = new URLSearchParams(location.search).get("still");
+    if (x.view === "local" && CameraClock.stillKey(token)) x.still = token;
+    return x;
+  }
+  let s = query(),
     generation = 0,
     request = null,
     phase = "idle";
@@ -87,7 +95,7 @@
   });
   const source = TilesSource({
     ...base,
-    valid: local,
+    valid: () => local() && !s.still,
     reset,
     accept: (canvas, at) => {
       pic = canvas;
@@ -98,7 +106,7 @@
     },
   });
   function locationForView() {
-    return H.canonical(s, locale());
+    return H.canonical(s, locale()) + (s.still ? "&still=" + s.still : "");
   }
   function save(push = false) {
     clearTimeout(hrefTimer);
@@ -147,8 +155,16 @@
     source.words();
   }
   function controls() {
-    document.title =
-      t(s.view) + " · " + t("title") + " · Aetherion Edge Vision";
+    const label = s.still ? "siteInput" : s.view;
+    document.title = t(label) + " · " + t("title") + " · Aetherion Edge Vision";
+    const tab = document.querySelector('#tTabs [data-view="local"]');
+    tab.setAttribute("aria-label", t(s.still ? "siteInput" : "local"));
+    tab.querySelector(".t-mini").textContent = t(
+      s.still ? "siteShort" : "quickLocal",
+    );
+    tab.querySelector(".t-long").textContent = t(
+      s.still ? "siteInput" : "local",
+    );
     each("[data-view]", (b) => press(b, b.dataset.view === s.view));
     for (const [name, k] of Object.entries({
       camera: "cam",
@@ -180,13 +196,29 @@
     set("Status", phase === "loading" ? t("loading") : "");
     $("Fail").hidden = phase !== "failed";
     $("Share").hidden = local() || phase !== "ready";
-    $("Personal").hidden = !local();
+    $("Personal").hidden = !local() || !!s.still;
+    $("Building").hidden = !s.still || phase !== "ready";
+    $("Credit").closest("p").hidden = !!s.still;
+    if (s.still && phase === "ready") {
+      const src = CameraClock.stillKey(s.still);
+      set("BuildingTitle", t("siteTitle", { name: src.sample }));
+      set("StillAt", t("siteSource", { time: time.toFixed(3) }));
+      $("Clock").href = "clocks.html" + CameraClock.canonical(src, locale());
+    }
     $("Reports").hidden =
       phase !== "ready" || !["study", "motion"].includes(s.view);
     $("Study").hidden = s.view !== "study";
     $("Motion").hidden = s.view !== "motion";
     $("Audit").hidden = phase !== "ready" || s.view !== "audit";
     $("Score").hidden = phase !== "ready" || s.view !== "score";
+    // Put the start button before a large user image. On annotated examples
+    // the precomputed comparison remains the first thing to read.
+    const runPanel = $("RunPanel"),
+      target = local()
+        ? $("Example")
+        : $("Work").querySelector("details.t-more");
+    if (runPanel.nextElementSibling !== target) target.before(runPanel);
+    set("BackResult", t(local() ? "seeCandidates" : "backResult"));
     $("Work").hidden = !pic || !["frame", "local"].includes(s.view);
     $("Work").setAttribute("aria-busy", String(phase === "loading"));
   }
@@ -208,6 +240,11 @@
       selected: local() ? localIndex : s.box,
       engine: device.name(direct?.engine),
     });
+    if (s.still)
+      set(
+        "Stamp",
+        CameraClock.stillKey(s.still).sample + " · " + time.toFixed(3) + " s",
+      );
     change = current.changes;
     if (local()) localIndex = current.index;
     $("Boards").dataset.source = direct ? "browser" : local() ? "local" : "cpu";
@@ -300,16 +337,50 @@
       { signal } = controller;
     source.release();
     reset();
-    phase = local() ? "ready" : "loading";
+    phase = local() && !s.still ? "ready" : "loading";
     controls();
-    if (local()) return;
+    if (local() && !s.still) return;
     const timeout = setTimeout(() => controller.abort(), 60000);
     const current = () => {
       signal.throwIfAborted();
       C.check(generation === turn);
     };
     try {
-      if (["frame", "score"].includes(s.view)) {
+      if (s.still) {
+        const q = CameraClock.stillKey(s.still);
+        C.check(q);
+        const data = await C.json(
+          "outputs/site-stills.json",
+          CameraClock.pins.stills,
+          signal,
+        );
+        current();
+        const pick = CameraClock.images(data)[q.sample].shots[q.step];
+        const raw = await C.fetchBytes(
+          pick.file,
+          pick.sha256,
+          pick.bytes,
+          signal,
+        );
+        current();
+        const bitmap = await createImageBitmap(
+          new Blob([raw], { type: "image/jpeg" }),
+        );
+        try {
+          current();
+          C.check(bitmap.width === 960 && bitmap.height === 576);
+          const out = el("canvas");
+          out.width = 960;
+          out.height = 576;
+          out
+            .getContext("2d", { willReadFrequently: true, alpha: false })
+            .drawImage(bitmap, 0, 0);
+          pic = out;
+          time = pick.ptsMS / 1000;
+        } finally {
+          bitmap.close();
+        }
+      } else if (["frame", "score"].includes(s.view)) {
         if (!frames || !clusters) {
           const [images, peaks] = await Promise.all([
             C.json("outputs/tiles-frames.json", H.pins.frames, signal),
@@ -373,6 +444,7 @@
       });
       view = "frame";
     }
+    delete s.still;
     s.view = view;
     save(true);
     load();
@@ -432,6 +504,20 @@
         [k]: typeof s[k] === "number" ? Number(e.target.value) : e.target.value,
       });
   }
+  function inputMode(token) {
+    if (!local()) return;
+    save();
+    if (token) s.still = token;
+    else delete s.still;
+    save(true);
+    load();
+    document
+      .querySelector('#tTabs [data-view="local"]')
+      .focus({ preventScroll: true });
+    $("Tabs").scrollIntoView({ block: "start" });
+  }
+  $("Own").onclick = () => inputMode(null);
+  $("SiteTry").onclick = () => inputMode("s09-3");
   $("NoBoxes").onclick = () => update({ left: "nms", right: "F2" });
   $("Retry").onclick = load;
   $("Again").onclick = () => {
@@ -459,7 +545,7 @@
   });
   addEventListener("popstate", () => {
     clearTimeout(hrefTimer);
-    s = H.read(location.search);
+    s = query();
     load();
     remember();
   });

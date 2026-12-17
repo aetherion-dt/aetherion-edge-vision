@@ -80,6 +80,7 @@ window.TilesPreview = ({ $, t, el, set, fmt, press, choose }) => {
     return {
       row: a.rows[pos],
       position: pos,
+      selected: entry.side === side,
       overlap: entry.side === side ? 1 : best.overlap,
     };
   }
@@ -102,8 +103,7 @@ window.TilesPreview = ({ $, t, el, set, fmt, press, choose }) => {
       pos < 0
         ? ""
         : local
-          ? "IoU " +
-            x.overlap.toFixed(3) +
+          ? (x.selected ? t("anchorBox") : "IoU " + x.overlap.toFixed(3)) +
             " · " +
             t("size", { n: Math.round(x.row[4] - x.row[2]) })
           : step + " · IoU " + x.overlap.toFixed(3);

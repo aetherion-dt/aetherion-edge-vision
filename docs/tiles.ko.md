@@ -6,6 +6,10 @@
 
 한 사람이 두 조각의 경계에 서면 여러 상자가 생길 수 있습니다. 점수가 가장 높은 상자부터 남기고 겹친 상자를 지우는 NMS와 여러 조각에서 나온 단서를 합치는 SCAHI를 비교합니다. **두 방식에 같은 상자를 넣고, 화면마다 최대 12개만 남깁니다.** 사람을 한 명 더 찾았더라도 다른 사람을 놓쳤다면 두 건을 따로 셉니다.
 
+<!-- clocks -->
+[**정답 주석이 없는 공사 현장 사진으로 실험하기**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3) · [세 가지 시각과 누락 구간 확인](clocks.ko.md). 실행 버튼을 눌러야 모델을 불러옵니다. 이 예시의 IoU는 두 후보가 겹치는 정도입니다.
+<!-- /clocks -->
+
 ## 검출 상자를 직접 비교하기
 
 [**주황색 고깔 옆 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4) · [내 파일·카메라](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local) · [900장 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=study) · [초당 한 장씩 추적](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=motion&rate=sparse) · [점수가 왜 128.86일까?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score&condition=aligned)
