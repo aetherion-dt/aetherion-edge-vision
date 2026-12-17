@@ -302,3 +302,15 @@ Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Ch
 The publisher reports that faces and plates were blurred. We kept that processing and took 13 frames from each of F2C17 and F2C24, scenario 2, from 218 to 220 seconds inclusive at 6 Hz. We removed audio, reduced each frame to 768 × 432 and encoded each view as a 4 × 4 JPEG sheet, leaving three cells unused. The viewer draws the six artificial strips. The browser screenshots contain excerpts and our charts. The excerpts and adaptations retain CC BY 4.0. No endorsement is implied.
 
 [bands-17.jpg](bands-17.jpg) · [bands-24.jpg](bands-24.jpg) · [SHA-256](bands-assets.json) · [ToCaDa](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)
+
+<a id="offsets-credits"></a>
+
+## Two MEVA parking views and activity times
+
+Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA) · [KF1 1.0](https://mevadata.org/resources/README-meva-kf1-data.html) · [drops-123-r13](https://mevadata.org/transcoding-faq.html) · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)
+
+[A · G340](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [B · G424](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [SHA-256](../outputs/offsets-media.json)
+
+Staged recordings from 7 March 2018. We selected [31, 47) seconds of A and cropped 896 × 384 at (256, 0). For B we took [23, 55) seconds and cropped 560 × 240 at (648, 140). We excluded close views of people and plates, removed audio and metadata, then re-encoded as 30 fps H.264. The chart measures the fraction of pixels whose luma changed by at least 20 in 100 ms. The first sample has no prior frame.
+
+[The clock study](../docs/offsets.md) aggregates activity labels released by the same project. The two examples belong to the exploratory group, outside the primary comparison. Separate terms apply to code and model weights.

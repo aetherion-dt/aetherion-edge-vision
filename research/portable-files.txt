@@ -460,6 +460,9 @@ docs/site-trial.md
 docs/source-clock.ja.md
 docs/source-clock.ko.md
 docs/source-clock.md
+docs/tiles.ja.md
+docs/tiles.ko.md
+docs/tiles.md
 docs/tracker-start.ja.md
 docs/tracker-start.ko.md
 docs/tracker-start.md
@@ -716,6 +719,9 @@ research/models.py
 research/moments.py
 research/monitor.cjs
 research/offsets-plan.json
+research/offsets_eval.py
+research/offsets_inputs.py
+research/offsets_media.py
 research/one-second-plan.json
 research/one-second-runs.json
 research/opportunity-plan.json
@@ -823,6 +829,8 @@ research/test-gap.cjs
 research/test-telemetry.cjs
 research/test_duel.py
 research/tile_check.py
+research/tiles-macos-arm64.txt
+research/tiles-plan.json
 research/tracker-native.cjs
 research/tracker_rules.py
 research/trajectory.py
@@ -902,6 +910,8 @@ test_local_playback.py
 test_loss.py
 test_media_audit.py
 test_offline.py
+test_offsets.py
+test_offsets_release.py
 test_operations.py
 test_packet_clock.py
 test_pit_inventory.py

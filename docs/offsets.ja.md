@@ -29,3 +29,42 @@
 計画ファイルのSHA-256は `c54752da872ee683d881962cbe3212253c812ce4d6d0378071348f1039c0bd5d` です。この検証に使うのは動作ラベルだけです。個人の特定やカメラをまたいだ人物の照合は行いません。
 
 [MEVA KF1 1.0](https://mevadata.org/resources/README-meva-kf1-data.html) · Kitware Inc.、Intelligence Advanced Research Projects Activity（IARPA）· [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)。配布元のデータから時刻と件数を計算しました。[コードの利用条件](../LICENSE)は別です。
+
+## 主な比較対象80組の結果
+
+ファイル名の開始時刻を使うと、同じ種類の動作の開始時刻が前後1秒以内に収まったのは **373件** でした。両方の動画を同時に再生すると156件、文書の補正式では77件です。ファイル名と補正式の差は296件ですが、組ごとに結果は異なります。
+
+| 条件 | ファイル名 | 経過時間 | 補正式 | どの方法でも一致がなかった組 |
+|---|---:|---:|---:|---:|
+| ±0.5秒 | 245 | 60 | 32 | 38/80 |
+| **±1秒** | **373** | **156** | **77** | **34/80** |
+| ±2秒 | 467 | 271 | 184 | 34/80 |
+| Bの時刻に75秒を足し、末尾を超えた分は先頭に戻す場合、±1秒 | 31 | 34 | 36 | 63/80 |
+| 探索に使った駐車場、±1秒 | 37 | 16 | 17 | 10/16 |
+| 開始時刻が同じ対照群、±1秒 | 1,626 | 1,626 | 1,626 | 14/59 |
+
+- 補正式と比べ、ファイル名を使うと43組で一致が増え、2組で減り、35組は同数でした。9組は少なくとも片方に対象となる記録がありませんでした。開始記録はA側1,919件、B側1,848件です。同じ映像が複数の組に登場するため、固有の出来事の数とは限りません。
+- 時間帯ごとにまとめると31区間で増え、9区間は同じでした。日別では6日とも増え、1日ずつ除いても差は154〜293件でした。一つの施設で演じた動作です。偶然の一致やカメラの画角の違いも結果に影響します。
+- 299ファイルに含まれる記録のうち種類と開始フレームが重複した212件をまとめ、11,181件を残しました。空の入力19件も含めています。時刻順に対応を付ける方法と、動的計画法で別に求めた結果が一致しました。
+
+## 再計算の手順
+
+[集計結果](../outputs/offsets.json) · [比較用コード](../research/offsets_eval.py) · [映像の切り出しと画素の変化](../research/offsets_media.py) · [出典と編集内容](../media/SOURCES.ja.md#offsets-credits) · [次の実験](tiles.ja.md)
+
+以下は公開ファイルだけで確認できます。動画の検査には FFmpeg と ffprobe が必要です。モデルは使いません。
+
+```sh
+python -S research/offsets_eval.py
+python -S research/offsets_media.py
+python -m unittest test_offsets test_offsets_release
+```
+
+原資料から再計算する場合は Python 3.12 と PyYAML 6.0.4 を使います。最初の三つは時刻表と動作の注釈を読みます。最後の二つで初めて元の動画2本を取得し、同じ手順で編集します。検証に使った FFmpeg は8.1.1です。ビルドが違うと出力のバイト列が変わる場合があります。原資料と中間ファイルは `work/offsets` に保管し、共有しないでください。
+
+```sh
+python research/offsets_inputs.py --fetch table
+python research/offsets_inputs.py --fetch actions
+python -S research/offsets_eval.py --recount
+python -S research/offsets_media.py --fetch
+python -S research/offsets_media.py --rebuild
+```

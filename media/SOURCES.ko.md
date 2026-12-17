@@ -303,3 +303,15 @@ Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Ch
 배포처에서 얼굴과 번호판을 흐리게 처리한 영상을 사용했습니다. 시나리오 2의 F2C17과 F2C24에서 218초부터 220초까지 양끝을 포함해 초당 6장 간격으로 각각 13장을 뽑았습니다. 소리를 제외하고 768 × 432로 축소해 카메라마다 4 × 4 JPEG 한 장에 배열했습니다. 세 칸은 비웠습니다. 여섯 개의 가림띠는 브라우저가 그립니다. 캡처에는 발췌 화면과 자체 그래프가 들어 있습니다. 발췌·편집한 이미지는 CC BY 4.0입니다. 원저자가 이 실험을 보증한다는 의미는 없습니다.
 
 [bands-17.jpg](bands-17.jpg) · [bands-24.jpg](bands-24.jpg) · [SHA-256](bands-assets.json) · [ToCaDa](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)
+
+<a id="offsets-credits"></a>
+
+## MEVA 주차장 두 화면과 동작 시각
+
+Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA) · [KF1 1.0](https://mevadata.org/resources/README-meva-kf1-data.html) · [drops-123-r13](https://mevadata.org/transcoding-faq.html) · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)
+
+[A · G340](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [B · G424](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [SHA-256](../outputs/offsets-media.json)
+
+2018년 3월 7일 연출 영상입니다. A는 [31, 47)초에서 왼쪽 256, 위 0픽셀을 기준으로 896 × 384만 남겼고 B는 [23, 55)초에서 왼쪽 648, 위 140픽셀을 기준으로 560 × 240만 남겼습니다. 가까운 인물과 번호판이 있는 부분을 제외하고 음성 및 부가 정보를 제거한 뒤 30 fps H.264로 다시 인코딩했습니다. 그래프는 0.1초 사이에 밝깃값이 20 이상 바뀐 픽셀의 비율입니다. 첫 시점은 비교할 이전 프레임이 없습니다.
+
+[동작 주석 분석](../docs/offsets.ko.md)은 같은 배포처의 공개 기록을 집계했습니다. 두 편집 영상은 탐색용 예시이고 주 비교에서는 제외했습니다. 코드와 모델의 이용 조건은 별도입니다.

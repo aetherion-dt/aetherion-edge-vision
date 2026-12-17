@@ -303,3 +303,15 @@ Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Ch
 配布元が顔とナンバープレートをぼかした映像を使用しました。シナリオ2のF2C17とF2C24から、218～220秒の両端を含め、毎秒6枚の間隔で各13枚を抽出しました。音声を除き、各画像を768 × 432に縮小して4行4列のJPEGにまとめ、3枠は空けました。6本の帯はブラウザー上で描画します。画面のキャプチャーには抜粋と独自のグラフが含まれます。抜粋・加工した画像はCC BY 4.0です。原著者の推奨を意味するものではありません。
 
 [bands-17.jpg](bands-17.jpg) · [bands-24.jpg](bands-24.jpg) · [SHA-256](bands-assets.json) · [ToCaDa](https://records.sigmm.org/2020/03/05/dataset-column-tocada-dataset-with-multi-viewpoint-synchronized-videos/)
+
+<a id="offsets-credits"></a>
+
+## MEVA の駐車場映像2本と動作の時刻
+
+Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA) · [KF1 1.0](https://mevadata.org/resources/README-meva-kf1-data.html) · [drops-123-r13](https://mevadata.org/transcoding-faq.html) · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)
+
+[A · G340](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [B · G424](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [SHA-256](../outputs/offsets-media.json)
+
+2018年3月7日に撮影した演技映像です。A は31秒から47秒の直前まで、左上 (256, 0) から896 × 384ピクセルを切り出しました。B は23秒から55秒の直前まで、左上 (648, 140) から560 × 240ピクセルを使いました。人物や車のナンバーが大きく映る部分を除き、音声と付加情報を削除して30 fps の H.264 に再圧縮しました。グラフは0.1秒の間に輝度が20以上変わった画素の割合です。最初の時点には比較する前のフレームがありません。
+
+[時刻の比較](../docs/offsets.ja.md)は同じ配布元の公開注釈を集計したものです。2本の編集映像は探索用で、主な比較から除いています。コードとモデルの重みには別の利用条件が適用されます。

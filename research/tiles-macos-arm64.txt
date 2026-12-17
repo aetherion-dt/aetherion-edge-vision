@@ -1,0 +1,5 @@
+# Add to association-macos-arm64.txt and bands-macos-arm64.txt in a clean CPython 3.12 environment.
+ml-dtypes==0.7.0 --hash=sha256:3cfe29fc79a00f4555c5319a32c549c10ec075ec888974ab4c0a59598e1f0f48
+onnx==1.19.1 --hash=sha256:3612193a89ddbce5c4e86150869b9258780a82fb8c4ca197723a4460178a6ce9
+pandas==3.1.2 --hash=sha256:88f565b046befa51b6729a4c1e919302209cf4026ef0414264f01514842b0984
+typing-extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8

@@ -29,3 +29,42 @@ We chose the following comparison after inspecting the table and part of the par
 Plan SHA-256 `c54752da872ee683d881962cbe3212253c812ce4d6d0378071348f1039c0bd5d`. This check uses action labels only. It never identifies people or links individuals across cameras.
 
 [MEVA KF1 1.0](https://mevadata.org/resources/README-meva-kf1-data.html) · Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA) · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt). We derived times and counts from the supplied data. The [code license](../LICENSE) is separate.
+
+## What happened in the 80 comparison pairs?
+
+Using the start times in the filenames gave **373 matches** between starts of the same activity class within one second. Equal elapsed time gave 156 and the documented equation gave 77. The difference of 296 between the filename and equation readings was uneven across pairs.
+
+| Setting | Filenames | Elapsed | Equation | Pairs with no matches under any rule |
+|---|---:|---:|---:|---:|
+| ±0.5 s | 245 | 60 | 32 | 38/80 |
+| **±1 s** | **373** | **156** | **77** | **34/80** |
+| ±2 s | 467 | 271 | 184 | 34/80 |
+| Rotate B by +75 s, ±1 s | 31 | 34 | 36 | 63/80 |
+| Parking examples, ±1 s | 37 | 16 | 17 | 10/16 |
+| Equal-start controls, ±1 s | 1,626 | 1,626 | 1,626 | 14/59 |
+
+- The filename reading produced more matches in 43 pairs, fewer in two and the same count as the equation in 35. Nine pairs had no eligible starts on at least one side. We counted 1,919 starts on side A and 1,848 on B, including reuse of the same clips across pairs.
+- Grouping by time slot gave 31 increases and nine ties. All six days had a positive difference. Leaving out each day in turn gave differences between 154 and 293. These were staged activities at one facility. Coincidences and different fields of view can both affect agreement.
+- From 299 files we retained 11,181 starts after removing 212 duplicate class and frame combinations. We included 19 empty inputs. Earliest-first pairing and an independent dynamic program yielded identical counts.
+
+## Reproduce the counts
+
+[Aggregate](../outputs/offsets.json) · [Counting code](../research/offsets_eval.py) · [Crops and pixel changes](../research/offsets_media.py) · [Source and edits](../media/SOURCES.md#offsets-credits) · [Next experiment](tiles.md)
+
+These offline checks use the published files. Install FFmpeg and ffprobe for the video check. No model is required.
+
+```sh
+python -S research/offsets_eval.py
+python -S research/offsets_media.py
+python -m unittest test_offsets test_offsets_release
+```
+
+For a full recount use Python 3.12 with PyYAML 6.0.4. The first three commands use clock metadata and activity annotations. Only the last two need the two original recordings. We compared encodes using FFmpeg 8.1.1. A different encoder build can change file bytes. Keep originals and intermediate files private in `work/offsets`.
+
+```sh
+python research/offsets_inputs.py --fetch table
+python research/offsets_inputs.py --fetch actions
+python -S research/offsets_eval.py --recount
+python -S research/offsets_media.py --fetch
+python -S research/offsets_media.py --rebuild
+```

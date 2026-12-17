@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "prior": "ee44e73753b788e5d24c8aa4d4a1756d0570bbad",
+  "question": "At a fixed limit on person candidates, does coverage-aware fusion match more annotated rectangles than greedy NMS on identical whole-frame and tile predictions?",
+  "status": "Development only. Visual activity, metadata, reference geometry counts and overlap informed the choice of three clips before inference. No MEVA detector outputs were inspected. Two views show the same staged parking session. All three cameras are at one training site. This is not a new held-out field sample.",
+  "data": {
+    "dataset": "Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA)",
+    "portal": "https://mevadata.org/",
+    "license": "CC BY 4.0",
+    "terms": "https://mevadata.org/resources/MEVA-data-license.txt",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "edition": "KF1 1.0, drops-123-r13 and DIVA-phase-2/MEVA/kitware KPF types and geometry",
+    "mediaRoot": "https://mevadata-public-01.s3.amazonaws.com/",
+    "labelRoot": "annotation/DIVA-phase-2/MEVA/kitware/",
+    "licenseFile": {
+      "path": "LICENSE",
+      "bytes": 19055,
+      "sha256": "bdeedfb765049c87f92a2450369ad70882fca3371190b2a6b7e560e103c922e8"
+    },
+    "streams": {
+      "G340": {
+        "title": "parking A",
+        "width": 1920,
+        "height": 1080,
+        "frames": 9000,
+        "fps": 30,
+        "video": {
+          "key": "drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi",
+          "bytes": 136971392,
+          "sha256": "d6b2eb3b13f4de4ae6f30a9e5709b0f8bcd97fecb57c5626f2e7450b25dc6a95"
+        },
+        "annotations": {
+          "types": {
+            "bytes": 4192,
+            "sha256": "bf22999442ac16a271fd43e70090bacc82c325a00cacf7a471be83d11e6f31e5"
+          },
+          "geom": {
+            "bytes": 2872568,
+            "sha256": "b5fd112b901882a938be9f32e63493ff74bc1ff6fdf5102dd034b83aa8ecb554"
+          }
+        },
+        "rawPersonRows1Hz": 951,
+        "rectangles1Hz": 879
+      },
+      "G424": {
+        "title": "parking B",
+        "width": 1920,
+        "height": 1080,
+        "frames": 9008,
+        "fps": 30,
+        "video": {
+          "key": "drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi",
+          "bytes": 115078230,
+          "sha256": "25f4b020999c2deec38f322157e9c1a7baea0f9d5ecfb4ee3a71985808b1292c"
+        },
+        "annotations": {
+          "types": {
+            "bytes": 8498,
+            "sha256": "a856e14ac63f2fd6947ad36dc413355af3afa6019b632195d4f5e1853fec3544"
+          },
+          "geom": {
+            "bytes": 8059837,
+            "sha256": "6375d1db5342030939b83e9f410d05aaee84a655c004abcf557d25a2a4dfd44c"
+          }
+        },
+        "rawPersonRows1Hz": 2470,
+        "rectangles1Hz": 2326
+      },
+      "G423": {
+        "title": "passage",
+        "width": 1920,
+        "height": 1072,
+        "frames": 9000,
+        "fps": 30,
+        "video": {
+          "key": "drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi",
+          "bytes": 96453698,
+          "sha256": "ce2e458198f02c72af3840d02071caa34eb4ebcac13333fb14db8893af6d2363"
+        },
+        "annotations": {
+          "types": {
+            "bytes": 5568,
+            "sha256": "4d2a5c489d4fdfff7366290cf71ea6f82c887ed3c1d0f963794c739ed2f35d32"
+          },
+          "geom": {
+            "bytes": 1289587,
+            "sha256": "39efbd18180c6469d8fad2899049e468ed46a7e1e0449d6f550db4286ce5cebc"
+          }
+        },
+        "rawPersonRows1Hz": 445,
+        "rectangles1Hz": 424
+      }
+    },
+    "timing": "Frame zero is ts0=0. Decode all frames in order, verify the 30 Hz time base and dimensions. Use the first 9000 in each recording, independently of any cross-camera alignment. Frame t=30s for integer second s from 0 to 299 for coverage. Also take t+10 and t+20 for association. No other times.",
+    "labels": "Positive-area person rectangles from KPF g0 (x1 y1 x2 y2, width x2-x1), half-open, clipped to the view. Include interpolation. Merge only exactly equal rectangles at the same time. Use lexicographic coordinate order for ties. Keep a sensitivity count where any duplicate is a keyframe. Activity annotations are incomplete for person detection. No negatives, false-positive estimates, site precision, event or safety metrics.",
+    "caveat": "The passage is 1920x1072 and misses the field intake floor. All footage stays in the development pool."
+  },
+  "models": {
+    "scale": {
+      "source": "https://huggingface.co/qtpose/yolo26s-detect-onnx/resolve/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5/yolo26s_detect.onnx",
+      "sha256": "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80",
+      "bytes": 38264385,
+      "license": "AGPL-3.0",
+      "name": "YOLO26s",
+      "output": "node 401 /model/model.23/Concat_3_output_0 before selection, exposed only in memory",
+      "layout": "xyxy"
+    },
+    "vehicle": {
+      "source": "https://huggingface.co/webnn/yolo11n/resolve/9c5acfdd74aaff2d0f47c51b878506361039a51f/onnx/yolo11n.onnx",
+      "sha256": "7d8fd1717d9d5bbab6986cd134afb620649c7a394303d55b1e09fc00804cc5c1",
+      "bytes": 10720228,
+      "license": "AGPL-3.0",
+      "name": "YOLO11n",
+      "output": "standard dense output",
+      "layout": "cxcywh"
+    }
+  },
+  "core": {
+    "paper": "https://arxiv.org/abs/2611.12657",
+    "repo": "https://github.com/beckerio/scahi",
+    "revision": "e30796121b7b0fc8ee736c7c6632a2427c8ee098",
+    "license": "Apache-2.0 for scalespace.py only",
+    "files": {
+      "scahi/fusion/scalespace.py": {
+        "bytes": 20039,
+        "sha256": "03359e5b21425632f9b9282d8b762d8351910eb0a2948a9b0541d3b7db0ee0ef"
+      },
+      "NOTICE": {
+        "bytes": 663,
+        "sha256": "cc3f532ea06151eaf0428adaea8d9c03f155e1a1ac2975fca14b59e61e05d093"
+      },
+      "LICENSES/Apache-2.0.txt": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    "parameters": {
+      "tau_splat": 0.005,
+      "tau_peak": 0.001,
+      "cell_factor": 5.0,
+      "bins_per_oct": 5,
+      "nc": 1
+    },
+    "other": "Default FusionParams otherwise, including iou_cluster 0.5 and final_nms false. No calibration. Empty std contribution for F2 and F3. Mean boxes. Run CPU only. This is a one-class adaptation of a preprint method."
+  },
+  "pixels": "One full image and four corner tiles of width ceil(W/1.8) and height ceil(H/1.8) in row-major order. Nominal overlap 0.20. BGR decoded by PyAV to OpenCV INTER_LINEAR, gain 640/max(w,h), dimensions rounded nearest even on ties. Add floor of half the leftover padding at left and top with value 114. Convert to RGB float32 NCHW and divide by 255. One 640x640 input at a time.",
+  "proposals": "1x84x8400, finite. Class 0 probability >=0.005 and >= all others. Positive dimensions. Undo padding and divide by gain, retain centres inside the tile, add tile origin, clip corners to the full view. Keep this exact pool for all mergers. Sort in descending score, ties in incoming order. Drop zero area after clipping. Do not automatically apply a common score threshold after fusion.",
+  "methods": {
+    "whole": "Greedy NMS only on the whole pass, one inference.",
+    "tiles": "Greedy NMS on the four tile passes, four inferences.",
+    "nms": "Greedy NMS on all five passes sorted together. Suppress if IoU > 0.50. Use the same convention for every greedy NMS.",
+    "F2": "SCAHI border weighting on the same five passes.",
+    "F3": "SCAHI border and scale weighting on the same five passes."
+  },
+  "coverage": {
+    "primary": "Pooled count for YOLO26s, F2 minus nms, at most 12 outputs per frame and IoU >= 0.50. Process by descending score. Choose the highest-IoU free label then break ties by label order. Report gains and losses per rectangle. No tuning or ranking.",
+    "secondary": "Both models, all methods. Repeat greedy assignment for each cap and IoU. Also count any overlap meeting IoU per reference without exclusivity, and actual outputs up to each cap. Decompose nms vs whole and F3 vs nms. Stratify primary setting by camera, consecutive 30 s segments, annotated height (<64, 64-127, >=128 px), keyframe subset, and whether the reference intersects an internal tile edge (strict crossing). Retain frames with no labels for cost and output counts.",
+    "caps": [
+      4,
+      12,
+      24
+    ],
+    "ious": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "dependence": "Repeated rectangles, camera overlap and adjacent seconds are correlated. Show per-camera and block counts and the range after dropping one camera. No independent-person claims or significance tests."
+  },
+  "motion": {
+    "purpose": "Separate secondary test of association at 3 versus 1 Hz. Do not compare differently scaled fusion scores. No tuning.",
+    "inputs": "For each model use only greedy deployment candidates from whole and nms, at most 24, score >=0.15. Use the same sorted inputs for each tracker. For evaluation, bind detections with score >=0.35 and IoU >=0.50 one to one. No reference data in tracker inputs.",
+    "reference": "For each integer s=1..298, require the same local KPF person key at seconds s and s+1 and a unique rectangle per key at both ends. Exclude a pair when either rectangle belongs to multiple keys. Use every distinct rectangle including ambiguous ones to bind detections. The key is local to the recording and retained only in memory. No identity inference, appearance, linkage between views or saved tracks.",
+    "sequence": "Fresh state for each 2 s window with a 1 s lead-in. Ticks from -6 to 6 relative to s in sixths of a second. Full 3 Hz at steps of two. Sparse 1 Hz at steps of six. Fixed clock uses the sparse frames with explicit empty intervening 3 Hz updates. The gap variant keeps the full 3 Hz history but replaces ticks 2 and 4 with empty updates. This is artificial input loss, not proven occlusion.",
+    "adapters": "Use bands_methods.factory() and its frozen options. OC-SORT and ARC-SORT motion only, plus the single-motion ablation. Compare retained links, misses at either endpoint, withheld starts, lost links, links to a different labeled destination or an unverified destination. Separate endpoints overlapping another annotated box by positive area and those both under 128 px high. The tags are source tracks, not verified distinct people.",
+    "methods": [
+      "oc",
+      "single",
+      "arc"
+    ],
+    "conditions": [
+      "full",
+      "sparse",
+      "clock",
+      "gap"
+    ]
+  },
+  "repeat": "Two CPU passes from video per model. Hash sampled pixels, shared proposals, ranked lists and aggregates. Check the 26s dense coordinates and scores against the normal selected output. Record wall time separately. Stop on incompatible inputs or outputs. Document any deviations before interpreting a result.",
+  "release": "Source pins, aggregate results by camera and block, code and a few licensed teaching excerpts only. Exclude weights, derivatives of model files, original recordings, trajectories, per-person keys and unredacted close views."
+}
