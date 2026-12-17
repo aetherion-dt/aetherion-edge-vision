@@ -1,0 +1,1151 @@
+// The badge describes the first action after opening the link. Samples do not start inference.
+// Text is in English, Korean and Japanese. Use only fixed local demo routes.
+window.demoTasks = [
+  {
+    key: "crew",
+    to: "tiles.html?view=local&still=s09-3",
+    tags: ["people"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "CCTV S09 IITU YOLO26s YOLO11n 원거리 현장 멀리 작게 アルマトイ 遠景",
+    text: [
+      [
+        "Spot the crew in a wide shot",
+        "Run one detector on the full photo and four crops. Pick a box and compare two ways of merging the results.",
+      ],
+      [
+        "공사 현장의 작은 사람 찾기",
+        "한 모델로 사진 전체와 네 조각을 분석합니다. 상자를 골라 결과를 합치는 방식에 따라 무엇이 달라지는지 보세요.",
+      ],
+      [
+        "遠景の作業員を探す",
+        "同じモデルで写真全体と4分割した画像を解析します。枠を一つ選んで、統合方法による違いを確認しましょう。",
+      ],
+    ],
+    own: [
+      [
+        "Find small people in the distance",
+        "Choose a camera or a local file. Pause on a frame and compare two ways to merge overlapping boxes.",
+      ],
+      [
+        "작게 보이는 사람 찾기",
+        "카메라나 파일을 선택해 한 장면을 분석하세요. 겹치는 상자를 합치는 두 방식을 비교할 수 있습니다.",
+      ],
+      [
+        "小さく写った人物を探す",
+        "カメラかファイルを選び、1フレームを解析します。重なる枠をまとめる2通りの方法を比べます。",
+      ],
+    ],
+    ownPath: "tiles.html?view=local",
+  },
+  {
+    key: "smoke",
+    to: "plume.html?view=local&task=smoke",
+    tags: ["fire"],
+    kind: "run",
+    sources: "pcf",
+    aliases: "Windsor parking 연기 불 화염 주차장 車両火災",
+    text: [
+      [
+        "Is that smoke above the car?",
+        "Run two smoke models on a parking lot video. Pause to compare their scores on the same frame.",
+      ],
+      [
+        "차 위로 피어오르는 연기",
+        "주차장 영상을 두 모델로 분석합니다. 같은 순간에 멈춰 연기 점수를 비교해 보세요.",
+      ],
+      [
+        "車の上に立ち上る煙",
+        "駐車場の映像で2つのモデルを実行します。一時停止して、同じフレームで煙のスコアを比べてみましょう。",
+      ],
+    ],
+    own: [
+      [
+        "Compare smoke signals",
+        "Select a video or camera and run both models. Compare their scores on the same input.",
+      ],
+      [
+        "연기 신호 비교하기",
+        "내 영상이나 카메라를 선택하고 두 모델을 실행하세요. 같은 입력에서 연기 점수를 비교할 수 있습니다.",
+      ],
+      [
+        "煙のスコアを比較",
+        "動画かカメラを選び、両方のモデルを実行します。同じ入力に対する煙のスコアを比べます。",
+      ],
+    ],
+  },
+  {
+    key: "pose",
+    to: "fall-review.html?clip=backward&frame=76&mode=pose",
+    tags: ["fall"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "GMDCSA 3.8 skeleton pose privacy 개인정보 관절 뼈대 포즈 転ぶ 姿勢 骨格",
+    text: [
+      [
+        "When does a fall first register?",
+        "Replay a staged fall as a skeleton. Compare the first alert from a single pose with one that uses motion.",
+      ],
+      [
+        "쓰러짐을 처음 잡은 순간",
+        "연출한 낙상을 뼈대로만 재생합니다. 한 프레임의 자세와 직전 움직임을 함께 봤을 때의 경보 시점을 비교하세요.",
+      ],
+      [
+        "転倒にいつ気づくか",
+        "演技による転倒を骨格だけで再生します。姿勢だけで判定した場合と、直前の動きも使った場合の検出時刻を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "hat",
+    to: "focus.html?sample=bridge&at=9&slot=1",
+    tags: ["ppe", "people"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "bridge ROI hardhat helmet ppe zoom 미착용 작업자 보호구 拡大 未着用",
+    text: [
+      [
+        "Look closer at a hard hat",
+        "Select a bridge worker. Compare the full frame and a crop, then check when the model withholds a decision.",
+      ],
+      [
+        "다리 위 작업자의 안전모",
+        "한 사람을 골라 전체 화면과 확대 화면을 비교하고, 어떤 경우에 판정을 보류하는지 확인하세요.",
+      ],
+      [
+        "橋の作業員を拡大する",
+        "作業員を1人選び、全画面と切り出した画像を比べます。ヘルメットの判定が保留になった理由も確認できます。",
+      ],
+    ],
+  },
+  {
+    key: "truck",
+    to: "evidence.html?frame=112",
+    tags: ["vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "IoU threshold YOLO11n YOLO26n truck car 자동차 트럭 덤프트럭 상자 交差 重なり 車",
+    text: [
+      [
+        "Two boxes on the same truck",
+        "Both detectors found the truck. Move the overlap threshold to see why just one box counts at 0.50.",
+      ],
+      [
+        "같은 트럭에 그은 두 상자",
+        "두 모델 모두 트럭을 찾았습니다. 겹침 기준을 바꾸면 왜 0.50에서 한쪽만 정답으로 인정되는지 보입니다.",
+      ],
+      [
+        "同じトラックを囲む二つの枠",
+        "どちらのモデルもトラックを検出しました。重なりの基準を変えて、0.50では片方しか正解にならない理由を確かめましょう。",
+      ],
+    ],
+  },
+  {
+    key: "desk",
+    to: "dispatch.html?clip=inspect",
+    tags: ["channels", "fall", "ppe", "fire", "vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "4ch 4 CCTV event recording alarm 관제 4채널 이벤트 제출 カメラ 4画面",
+    text: [
+      [
+        "Return to the frame behind an event",
+        "Pick one of four events and step through nearby frames. The clips were recorded at different times.",
+      ],
+      [
+        "네 장면에서 사건의 단서 찾기",
+        "확인할 장면을 고르고 앞뒤 프레임을 살펴보세요. 네 영상은 서로 다른 시각에 촬영됐습니다.",
+      ],
+      [
+        "4画面から気になる場面を選ぶ",
+        "1つ選んで前後のフレームを確認します。4本の映像は別々の時刻に撮影したものです。",
+      ],
+    ],
+  },
+  {
+    key: "monitor",
+    to: "dispatch.html?clip=inspect&view=monitor",
+    tags: ["channels"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "4ch 4 CCTV multi camera event monitoring four 모니터링 관제 4채널 다중 카메라 실시간 이벤트 マルチカメラ 監視",
+    text: [
+      [
+        "Monitor four feeds",
+        "Start live inference, open an event and look back at the frame that triggered it. Use the four samples or bring your own.",
+      ],
+      [
+        "한 화면에서 네 채널 보기",
+        "실시간 분석을 시작하고 이벤트를 누르면 검출 당시의 화면을 볼 수 있습니다. 공개 영상이나 직접 고른 입력을 사용하세요.",
+      ],
+      [
+        "4つの映像をまとめて確認",
+        "推論を開始し、イベントを選んで検出時の画面を見直します。公開映像のほか、手元の映像も利用できます。",
+      ],
+    ],
+    own: [
+      [
+        "Set up four feeds",
+        "Choose an input for each channel before starting AI. Use a single webcam alongside sample videos to try the layout.",
+      ],
+      [
+        "여러 입력을 한 화면에",
+        "채널별로 입력을 정하고 AI를 시작하세요. 웹캠 한 대에 공개 영상을 섞어 관제 화면을 먼저 시험해 볼 수 있습니다.",
+      ],
+      [
+        "複数の入力を一画面に",
+        "チャンネルごとに入力を選んでから推論を開始します。カメラ1台と公開映像を組み合わせても試せます。",
+      ],
+    ],
+  },
+  {
+    key: "helmet",
+    to: "focus.html?sample=road&slot=4",
+    tags: ["ppe", "people"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "helmet hardhat nohat ppe zoom webcam 보호구 미착용 안전모 확대 로컬 未着用 道路",
+    text: [
+      [
+        "Check a hard hat on your device",
+        "Run the full image and a person crop through a helmet model. Try the road photo first.",
+      ],
+      [
+        "내 기기에서 안전모 분석",
+        "도로 공사 사진으로 먼저 실행하세요. 같은 모델이 전체 사진과 한 사람만 확대한 사진에서 무엇을 찾는지 확인합니다.",
+      ],
+      [
+        "手元の端末でヘルメットを検出",
+        "道路工事の写真から始めます。同じモデルに全体と1人分の切り出し画像を入力し、結果を比べます。",
+      ],
+    ],
+    own: [
+      [
+        "Look for hard hats in a crop",
+        "Open a photo or video, or connect a webcam. Compare a close-up of one person with the full view.",
+      ],
+      [
+        "안전모 확대 비교",
+        "사진·영상을 열거나 웹캠을 연결하세요. 한 사람을 확대한 결과와 전체 화면의 검출 결과를 비교합니다.",
+      ],
+      [
+        "ヘルメットを拡大して確認",
+        "写真や動画を開くか、カメラを接続します。1人分の切り出しと画面全体の検出結果を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "livefall",
+    to: "browser.html?model=fall&clip=backward",
+    tags: ["fall"],
+    kind: "run",
+    sources: "pcf",
+    aliases: "pose YOLO11n webcam onnx 낙상 쓰러짐 관절 자세 転倒 姿勢",
+    text: [
+      [
+        "Follow a change in posture",
+        "Run a pose model on a sample or your own video. Treat a fall signal as a prompt for review.",
+      ],
+      [
+        "내 영상으로 자세 변화 따라가기",
+        "예시나 내 영상에 포즈 모델을 실행합니다. 쓰러짐 신호가 뜬 구간은 사람이 다시 확인해야 합니다.",
+      ],
+      [
+        "姿勢の変化を追う",
+        "サンプルや手元の映像で姿勢推定を試します。転倒の候補が出た場面は人の目で確認してください。",
+      ],
+    ],
+  },
+  {
+    key: "cars",
+    to: "browser.html?model=newcar&clip=tipper",
+    tags: ["vehicle"],
+    kind: "run",
+    sources: "pcf",
+    aliases: "vehicle car YOLO26n 교통 주행 차 트럭 자동차 車両 自動車",
+    text: [
+      [
+        "Follow vehicles in motion",
+        "Run YOLO26n on moving vehicles. Pause to check which vehicles received boxes.",
+      ],
+      [
+        "이동 중인 차량 검출",
+        "YOLO26n으로 차량을 찾습니다. 잠시 멈춰 어떤 차량에 상자가 표시됐는지 확인하세요.",
+      ],
+      [
+        "走行中の車両を検出",
+        "YOLO26nで車両を検出します。一時停止し、検出枠が付いた車両を確認しましょう。",
+      ],
+    ],
+  },
+  {
+    key: "compare",
+    to: "./?clip=mdina&frame=20",
+    tags: ["people", "vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "slider split screen YOLO11n YOLO26n 마스크 경계선 공사장 건설 スライダー",
+    text: [
+      [
+        "Slide between two detectors",
+        "Drag the divider across the crew. Jump to the next frame where the two box counts differ.",
+      ],
+      [
+        "경계선을 밀어 비교하기",
+        "작업자 위로 경계선을 옮기고, 두 모델이 그린 상자 수가 다시 달라지는 지점으로 건너뜁니다.",
+      ],
+      [
+        "境界線を動かして比較",
+        "作業員の上で境界線を動かします。2つのモデルで枠の数が異なる次の場面にも移れます。",
+      ],
+    ],
+  },
+  {
+    key: "heads",
+    to: "ceiling.html?view=local&model=ppe&sample=bridge&at=4",
+    tags: ["ppe"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "pixels decoding PPE helmet hardhat RGB 안전모 미착용 픽셀 画素 未着用",
+    text: [
+      [
+        "Check the exact pixels",
+        "Compare a decoded frame with its lossless reference before running the hard hat model.",
+      ],
+      [
+        "모델에 들어간 픽셀 확인",
+        "안전모 모델을 실행하기 전에 브라우저가 읽은 프레임과 무손실 기준 이미지를 비교합니다.",
+      ],
+      [
+        "入力画素を確かめる",
+        "ヘルメットのモデルを実行する前に、ブラウザで復号した映像と無損失の参照画像を比べます。",
+      ],
+    ],
+    own: [
+      [
+        "Compare helmet signals with posture",
+        "Choose your input and a protective equipment model. Check how a change in posture affects the interpretation of a detection.",
+      ],
+      [
+        "자세와 안전모 신호 함께 보기",
+        "입력과 안전장비 모델을 선택하세요. 자세가 달라지면 같은 검출 신호의 해석이 어떻게 바뀌는지 비교합니다.",
+      ],
+      [
+        "姿勢とヘルメットを一緒に見る",
+        "入力と保護具の検出モデルを選びます。姿勢によって検出結果の解釈がどう変わるか比べます。",
+      ],
+    ],
+  },
+  {
+    key: "flame",
+    to: "plume.html?view=scene&clip=windsor&tick=15",
+    tags: ["fire", "vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "flames smoke score windsor fire 자동차 불꽃 연기 시간 주차장 駐車場 火事",
+    text: [
+      [
+        "Why did the smoke scores diverge?",
+        "Pause a car fire at three seconds. Change the cutoff or require more than one positive frame.",
+      ],
+      [
+        "3초 지점의 연기 점수",
+        "차량 화재 영상을 멈춰 점수를 대조하세요. 기준값이나 연속 검출 조건을 바꾸면 표시가 어떻게 달라지는지도 볼 수 있습니다.",
+      ],
+      [
+        "3秒時点の煙のスコア",
+        "車両火災の映像を止めて、しきい値や判定に必要なフレーム数を変えてみましょう。",
+      ],
+    ],
+  },
+  {
+    key: "labfire",
+    to: "plume.html?view=study&task=flame",
+    tags: ["fire"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "FIRESENSE firesense false positive frames data smoke 불꽃 연기 오탐 불 화재 火炎 誤検出",
+    text: [
+      [
+        "Which fires passed the rule?",
+        "Inspect the positive and control clips separately. Test how often a second observation filters out a false signal.",
+      ],
+      [
+        "불꽃 신호와 오탐 구별",
+        "불꽃이 있는 영상과 대조 영상을 나눠 봅니다. 두 번째 관측을 요구할 때 걸러지는 오탐을 확인하세요.",
+      ],
+      [
+        "炎の検出と誤検出を分けて見る",
+        "炎が映る動画と対照動画を分けて、もう一度検出する条件でどの誤検出が減るかを調べます。",
+      ],
+    ],
+  },
+  {
+    key: "drop",
+    to: "dropouts.html?clip=forward&tick=20",
+    tags: ["fall"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "GMDCSA occlusion missing FPS 프레임 누락 가림 앉기 줍기 フレーム 欠落 間引き",
+    text: [
+      [
+        "What if a frame goes missing?",
+        "Skip observations around a staged fall and see whether the first alert arrives later or disappears.",
+      ],
+      [
+        "프레임을 건너뛰면",
+        "연출한 낙상 전후의 관측을 빼고 첫 경보가 늦어지는지, 아예 사라지는지 확인하세요.",
+      ],
+      [
+        "フレームが抜けたら",
+        "演技による転倒の前後で観測を間引きます。最初の検出が遅れるか、検出されなくなるかを確かめます。",
+      ],
+    ],
+  },
+  {
+    key: "gap",
+    to: "clocks.html?view=read&sample=S04&step=4",
+    tags: ["channels", "people"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "fps PTS S04 IITU clock construction time industrial timestamp 감시 시간 공사장 시각 누락 타임스탬프 カメラ 時刻 工事現場",
+    text: [
+      [
+        "Three times for one frame",
+        "Read the clock in a construction video, then compare it with the file timestamp and the estimate from frame rate.",
+      ],
+      [
+        "한 프레임, 세 가지 시각",
+        "공사 현장 영상에 찍힌 시계, 파일에 기록된 시각, 프레임률로 계산한 시각을 대조합니다.",
+      ],
+      [
+        "同じフレームに三つの時刻",
+        "工事現場の映像に写った時計を読み、ファイルの再生時刻とフレームレートからの推定値を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "cameras",
+    to: "offsets.html?view=pair&at=36.0&clock=filename",
+    tags: ["vehicle", "channels"],
+    kind: "run",
+    sources: "p",
+    aliases:
+      "MEVA parking synchronization offset timestamp 주차장 동기화 차량 시각 駐車場 同期 時刻",
+    text: [
+      [
+        "Match a turn across two cameras",
+        "Switch between the file clocks, then run a vehicle model on both views of the parking lot.",
+      ],
+      [
+        "두 카메라에서 차가 도는 순간 찾기",
+        "주차장 카메라 두 대의 시간 기준을 바꾸고, 양쪽 화면에 차량 검출 모델을 실행해 보세요.",
+      ],
+      [
+        "2台のカメラで曲がる車を探す",
+        "駐車場の映像をどの時刻で合わせるか切り替えてから、両方で車両検出を実行します。",
+      ],
+    ],
+  },
+  {
+    key: "dual",
+    to: "offsets.html?view=local",
+    tags: ["vehicle", "channels"],
+    kind: "run",
+    sources: "f",
+    aliases:
+      "offset files vehicle local alignment 동기화 영상 파일 저속 두 개 動画 同期 ずれ",
+    text: [
+      [
+        "Line up your own two videos",
+        "Open two files and shift the second video. Inspect the same instant in both views with a vehicle detector.",
+      ],
+      [
+        "영상 파일 두 개 맞춰 보기",
+        "파일을 두 개 열고 두 번째 영상의 재생 시점을 조절하세요. 두 화면에서 차량 모델을 함께 실행할 수 있습니다.",
+      ],
+      [
+        "手元の動画2本を合わせる",
+        "2本目の再生位置を調整して、そろえた画面で車両検出を試します。",
+      ],
+    ],
+  },
+  {
+    key: "split",
+    to: "tiles.html?view=frame&cam=G424&box=4",
+    tags: ["people"],
+    kind: "saved",
+    sources: "p",
+    aliases: "MEVA SAHI tiling SCAHI cones 원거리 분할 타일 遠景 分割",
+    text: [
+      [
+        "Find the person beside the cones",
+        "Select a small person and compare the full view with overlapping tiles. Inspect the candidates before they merge.",
+      ],
+      [
+        "고깔 옆 사람 찾기",
+        "한 사람을 선택하고 전체 화면과 분할 화면을 비교하세요. 상자를 합치기 전의 후보도 볼 수 있습니다.",
+      ],
+      [
+        "コーンのそばにいる人を探す",
+        "1人を選んで、全体と分割した画像を比較します。統合前の検出枠も確認できます。",
+      ],
+    ],
+  },
+  {
+    key: "occlusion",
+    to: "bands.html?cam=24&rate=3&mask=1#paired",
+    tags: ["people", "tracking"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "ToCaDa tracking occlusion FPS mask gap 추적 가림 누락 트래킹 遮蔽 追跡",
+    text: [
+      [
+        "Hide part of the scene",
+        "Cover a strip of the image and thin out observations. Check whether the tracker returns to the right person.",
+      ],
+      [
+        "일부를 가리고 다시 추적하기",
+        "화면에 가림막을 놓고 관측 횟수를 줄입니다. 추적기가 같은 사람을 다시 찾는지 확인하세요.",
+      ],
+      [
+        "画面の一部を隠して追跡",
+        "帯状に映像を隠し、観測回数を減らします。追跡器が同じ人を再び捉えるか確認します。",
+      ],
+    ],
+  },
+  {
+    key: "motion",
+    to: "browser.html?model=multi",
+    tags: ["tracking", "people"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "YOLO26n pose tracker multi real time webcam 동시 여러 명 사람 동작 포즈 다중 추적 トラッキング 骨格",
+    text: [
+      [
+        "Track several people",
+        "Run pose estimation and switch motion prediction on or off. Watch where short tracks break.",
+      ],
+      [
+        "여러 사람의 움직임 추적",
+        "포즈 모델을 실행한 뒤 움직임 예측을 켜고 끄며 어디서 추적이 끊기는지 살펴보세요.",
+      ],
+      [
+        "複数人の動きを追う",
+        "姿勢推定を実行し、動きの予測を切り替えます。どこで追跡が途切れるかを見てみましょう。",
+      ],
+    ],
+  },
+  {
+    key: "trackers",
+    to: "tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180",
+    tags: ["people", "tracking"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "ToCaDa ByteTrack OC-SORT six initial motion 6종 첫 프레임 알고리즘 トラッカー 追跡",
+    text: [
+      [
+        "Compare six trackers",
+        "Keep the detections fixed. Repeat the first observation to see how each tracker starts a track.",
+      ],
+      [
+        "추적기 6종 비교",
+        "검출 결과를 고정하고 첫 관측을 두 번 입력했을 때 추적 시작이 달라지는지 확인하세요.",
+      ],
+      [
+        "6種類の追跡器を比較",
+        "検出結果は固定したまま、最初の観測を2回入力して追跡の始まり方を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "before",
+    to: "prefix.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0",
+    tags: ["tracking"],
+    kind: "saved",
+    sources: "p",
+    aliases: "ToCaDa ByteTrack context history 시간 이전 과거 直前の観測",
+    text: [
+      [
+        "Does an earlier frame help?",
+        "Compare a real earlier observation with a second copy of the starting frame.",
+      ],
+      [
+        "직전 프레임의 효과",
+        "시작 화면을 복제해 입력했을 때와 실제 이전 프레임을 입력했을 때를 비교합니다.",
+      ],
+      [
+        "直前のフレームは役立つか",
+        "開始フレームを複製した場合と、実際の直前のフレームを使った場合を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "after",
+    to: "continuity.html?view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180",
+    tags: ["tracking"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "gap loss dropout recovery tracking ToCaDa 누락 복구 1초 追跡 中断",
+    text: [
+      [
+        "Follow a track across a gap",
+        "Remove intermediate observations. Compare five ways of linking boxes when the person reappears.",
+      ],
+      [
+        "빈 구간을 지나 이어지는 추적",
+        "중간 관측을 빼고 사람이 다시 나타날 때 상자를 연결하는 다섯 가지 방법을 비교합니다.",
+      ],
+      [
+        "観測の途切れをまたいで追う",
+        "途中の観測を外し、人が再び現れたときに枠を結ぶ5通りの方法を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "pair",
+    to: "campus.html?model=scale&cut=0.35&subset=small&pair=full-squares&t=180",
+    tags: ["people", "tracking"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "ToCaDa camera pair campus far view CCTV 교정 두 카메라 캠퍼스 작은 사람 遠景 大学",
+    text: [
+      [
+        "One campus, two viewpoints",
+        "Inspect small people from two angles. Switch between full images and tiles over the same interval.",
+      ],
+      [
+        "캠퍼스 두 방향에서 보기",
+        "같은 구간을 찍은 두 카메라로 작은 사람을 살펴봅니다. 전체 화면과 분할 화면을 바꿔 보세요.",
+      ],
+      [
+        "同じキャンパスを別の角度から",
+        "2台のカメラで遠くの人を見比べます。同じ区間で全画面と分割表示を切り替えてください。",
+      ],
+    ],
+  },
+  {
+    key: "park",
+    to: "parking.html?model=vehicle&target=person&cut=0.35&view=squares&still=1",
+    tags: ["people", "vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "parking aerial drone overhead cars airport 드론 주차장 항공 사진 상공 駐車場 空撮",
+    text: [
+      [
+        "Look down on a parking lot",
+        "Change the grid and the confidence threshold. Check the tiny people between parked cars.",
+      ],
+      [
+        "위에서 내려다본 주차장",
+        "화면을 나누는 방식과 점수 기준을 바꾸며 주차된 차 사이의 작은 사람을 찾아보세요.",
+      ],
+      [
+        "上空から見た駐車場",
+        "画像の分け方とスコアのしきい値を変えて、駐車車両の間にいる人を探します。",
+      ],
+    ],
+  },
+  {
+    key: "site",
+    to: "worksite.html",
+    tags: ["ppe", "people"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "industry construction helmet PPE hardhats safety industrial distant 미착용 안전 장비 산업 현장 安全 作業現場",
+    text: [
+      [
+        "When is a helmet too small?",
+        "Review nine worksite scenes. Separate people the detector missed from helmet decisions it withheld.",
+      ],
+      [
+        "안전모가 너무 작을 때",
+        "산업현장 아홉 장면에서 사람 자체를 놓친 경우와 안전모 판정을 보류한 경우를 구분합니다.",
+      ],
+      [
+        "ヘルメットが小さすぎるとき",
+        "作業現場の9場面で、人物の見落としとヘルメット判定の保留を区別します。",
+      ],
+    ],
+  },
+  {
+    key: "stamp",
+    to: "annotation.html?clip=paver&tick=8#anWorkspace",
+    tags: ["ppe", "vehicle", "fire", "fall"],
+    kind: "tool",
+    sources: "p",
+    aliases:
+      "blind label review event annotation timing uncertainty 정답 라벨 검토 시작 끝 표시 사건 보류 アノテーション 記録",
+    text: [
+      [
+        "Mark an event before seeing the model",
+        "Choose a start and end. Flag uncertainty, then reveal the comparison.",
+      ],
+      [
+        "AI 결과를 보기 전에 직접 표시",
+        "사건의 시작과 끝을 고르고 불확실한 부분을 표시하세요. 그다음 비교 결과를 열어 봅니다.",
+      ],
+      [
+        "AIの結果を見る前に印を付ける",
+        "開始と終了を選び、判断が難しい箇所を記録してから比較結果を表示します。",
+      ],
+    ],
+  },
+  {
+    key: "score",
+    to: "tiles.html?view=audit",
+    tags: ["people"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "MEVA ToCaDa SCAHI SAHI NMS CSV threshold audit count 중복 점수 합치기 비교 검증 統合 閾値",
+    text: [
+      [
+        "Check which boxes survive merging",
+        "Compare score rules by camera. Export the counts and inspect where the change reverses.",
+      ],
+      [
+        "상자를 합친 뒤 남는 후보",
+        "점수 규칙의 영향을 카메라별로 비교합니다. 결과를 내려받아 차이가 반대로 나타나는 조건을 찾을 수 있습니다.",
+      ],
+      [
+        "統合後に残る検出枠",
+        "スコアの決め方をカメラ別に比べます。件数をダウンロードして、傾向が逆転する条件を確認できます。",
+      ],
+    ],
+  },
+  {
+    key: "field",
+    to: "field.html?clip=hall",
+    tags: ["tracking", "people"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "site station crossing corridor pedestrians construction parking hall crowd 통로 복도 주차장 보행자 군중 공사장 駅 通路 群衆",
+    text: [
+      [
+        "Follow pedestrians through a crossing",
+        "Step through a group scene and inspect how the tracks move when people cross paths.",
+      ],
+      [
+        "서로 스쳐 지나는 보행자",
+        "여러 사람이 지나가는 장면에서 경로가 겹칠 때 추적 결과가 어떻게 달라지는지 확인합니다.",
+      ],
+      [
+        "すれ違う人を追う",
+        "複数の歩行者が行き交う映像を進め、動線が重なるところで追跡結果を確認します。",
+      ],
+    ],
+  },
+  {
+    key: "wall",
+    to: "wall.html",
+    tags: ["channels"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "four quad screens 4 CCTV video playback 멀티 네 개 채널 관제 재생 複数 カメラ",
+    text: [
+      [
+        "Play four samples together",
+        "Start four independent clips together and toggle the overlays. Their recording times differ.",
+      ],
+      [
+        "공개 영상 네 편 동시 재생",
+        "따로 촬영한 영상을 시작점에 맞춰 재생하고 분석 표시를 켜고 끕니다. 각 영상의 촬영 시각은 다릅니다.",
+      ],
+      [
+        "公開映像を4画面で再生",
+        "別々に撮影した映像を冒頭でそろえて再生し、検出表示を切り替えます。撮影時刻は異なります。",
+      ],
+    ],
+  },
+  {
+    key: "review",
+    to: "review.html",
+    tags: ["channels", "fall", "ppe", "fire"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "event review journal label JSON 사건 검토 일지 내보내기 事象 日誌",
+    text: [
+      [
+        "Review a candidate event",
+        "Replay a signal, check its timing and export your review journal as JSON.",
+      ],
+      [
+        "이벤트를 확인하고 기록하기",
+        "후보가 표시된 영상을 다시 보고 시점을 확인한 뒤 검토 일지를 JSON으로 내려받습니다.",
+      ],
+      [
+        "検出候補を見直して記録",
+        "映像を再生して検出時刻を確認し、確認記録をJSONで保存します。",
+      ],
+    ],
+  },
+  {
+    key: "ops",
+    to: "operations.html",
+    tags: ["channels"],
+    kind: "tool",
+    sources: "s",
+    aliases:
+      "demo operator control console alerts 관제 운영 센터 설정 モニタリング 通知",
+    text: [
+      [
+        "Sort a sample alert queue",
+        "Filter the demo queue by channel or event type. Acknowledging a notice only marks it as seen.",
+      ],
+      [
+        "샘플 알림 분류",
+        "예시 목록을 채널이나 유형별로 좁혀 보세요. 수신 확인은 알림을 읽었다는 뜻입니다.",
+      ],
+      [
+        "通知のサンプルを絞り込む",
+        "チャンネルや種類で通知を選びます。既読にしても事象の判定は変わりません。",
+      ],
+    ],
+  },
+  {
+    key: "clock",
+    to: "timing.html?longRun=2&longMinute=1&longMeasure=shown#worker-minutes",
+    tags: ["channels"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "worker latency fps 4 performance speed 30 min overhead 시간 지연 벤치마크 속도 프레임 갱신 処理 遅延",
+    text: [
+      [
+        "Inspect a half-hour run",
+        "Step through each minute of the four-channel measurements and compare gaps on each feed.",
+      ],
+      [
+        "30분 동안 끊긴 구간 확인",
+        "4채널 연속 실행 기록을 1분씩 살펴보며 채널별 갱신 공백을 비교합니다.",
+      ],
+      [
+        "30分間の記録を確認",
+        "4チャンネルの実行記録を1分ずつ見て、各映像の更新が途切れた区間を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "signal",
+    to: "dispatch.html?clip=signal",
+    tags: ["channels"],
+    kind: "run",
+    sources: "s",
+    aliases:
+      "virtual camera test webcam recovery pause synthetic 가상 카메라 재연결 신호 복구 切断 復帰",
+    text: [
+      [
+        "Pause and recover a virtual feed",
+        "Run a real model on a synthetic signal. Pause the input and time the first new result after resuming.",
+      ],
+      [
+        "입력이 끊겼다가 돌아오면",
+        "합성 영상에 실제 모델을 실행합니다. 입력을 멈췄다가 다시 켜고 첫 결과가 나올 때까지의 시간을 확인합니다.",
+      ],
+      [
+        "映像が途切れてから復帰するまで",
+        "合成映像で実際のモデルを実行します。入力を止め、再開後の最初の結果が出るまでを測ります。",
+      ],
+    ],
+  },
+  {
+    key: "sets",
+    to: "catalog.html?set=distance",
+    tags: ["people", "vehicle", "fire", "fall", "ppe"],
+    kind: "tool",
+    sources: "p",
+    aliases:
+      "dataset library samples clips media credits CCTV footage source download hardware 라이선스 공개 샘플 영상 데이터셋 자료 출처 クリップ 素材 出典",
+    text: [
+      [
+        "Find a recording and its source",
+        "Filter the clip library by scene. Check the credit and choose a replay or a browser model.",
+      ],
+      [
+        "공개 영상과 출처 찾기",
+        "상황에 맞는 영상을 골라 출처를 읽고 재생 화면이나 브라우저 추론으로 이동하세요.",
+      ],
+      [
+        "公開映像と出典を探す",
+        "場面から映像を絞り込み、出典を確認してから再生画面やブラウザ推論を開けます。",
+      ],
+    ],
+  },
+  {
+    key: "distance",
+    to: "range.html?overview=1",
+    tags: ["people", "vehicle", "fire", "ppe"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "distant samples wide small objects model scale 원거리 영상 멀리 산업현장 遠景 遠距離",
+    text: [
+      [
+        "Compare distant scenes",
+        "Switch between wide shots to see which small details each model retains.",
+      ],
+      [
+        "먼 거리의 장면 비교",
+        "여러 원경을 바꿔 가며 어떤 작은 대상까지 모델이 찾는지 확인해 보세요.",
+      ],
+      [
+        "遠景でモデルを比較",
+        "遠くから撮った場面を切り替え、各モデルがどこまで小さな対象を捉えるか確認します。",
+      ],
+    ],
+  },
+  {
+    key: "side",
+    to: "compare.html",
+    tags: ["people", "vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "models algorithms comparison public benchmarks 성능 비교 모델별 정확도 アルゴリズム 比較",
+    text: [
+      [
+        "Compare detectors side by side",
+        "Review saved boxes from two models and change the scene to test a different setting.",
+      ],
+      [
+        "두 모델을 나란히 보기",
+        "저장된 두 모델의 검출 상자를 나란히 보고 다른 장면에서는 무엇이 달라지는지 살펴봅니다.",
+      ],
+      [
+        "検出結果を左右に並べる",
+        "2つのモデルの検出枠を並べ、場面によって違いがどう変わるか確認します。",
+      ],
+    ],
+  },
+  {
+    key: "quality",
+    to: "evidence.html?condition=jpeg#quality",
+    tags: ["people"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "COCO YOLO26s RT-DETRv4-S transformer JPEG ECCV ranking false positives compression 화질 압축 오탐 최신 화질 성능 모델 圧縮 画質",
+    text: [
+      [
+        "When JPEG changes the result",
+        "Compare the same two detectors on original photos and compressed copies at fixed cutoffs.",
+      ],
+      [
+        "압축하면 달라지는 검출 결과",
+        "두 모델의 기준값을 고정하고 원본 사진과 JPEG로 다시 압축한 사진의 결과를 비교합니다.",
+      ],
+      [
+        "JPEG圧縮でどう変わるか",
+        "モデルごとにしきい値を固定し、元の写真とJPEGで再圧縮した写真で検出結果を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "poseRules",
+    to: "pose.html",
+    tags: ["fall"],
+    kind: "tool",
+    sources: "sf",
+    aliases:
+      "JSON synthetic skeleton causal posture temporal FPS pose 좌표 규칙 시계열 앉기 무릎 줍기 뼈대 합성 骨格 時系列 しゃがむ",
+    text: [
+      [
+        "Change only the pose rule",
+        "Use synthetic coordinates or load pose JSON. Compare one frame with a history of the same joints.",
+      ],
+      [
+        "같은 관절 좌표로 두 규칙 비교",
+        "합성 좌표로 시작하거나 포즈 JSON을 엽니다. 한 프레임만 볼 때와 직전 움직임까지 볼 때의 차이를 확인하세요.",
+      ],
+      [
+        "同じ骨格で判定ルールを変える",
+        "合成座標で始めるか、姿勢データのJSONを開きます。1フレームでの判定と動きも使う判定を比べます。",
+      ],
+    ],
+  },
+  {
+    key: "input",
+    to: "inputs.html?view=actions",
+    tags: ["fall"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "CAUCAFall GMDCSA action pose sit kneel pickup 앉기 무릎 꿇기 줍기 동작 분류 動作 ひざまずく 拾う",
+    text: [
+      [
+        "Tell falls from everyday actions",
+        "Inspect which activities a model confuses. Keep participant splits and evaluation datasets separate.",
+      ],
+      [
+        "쓰러짐과 일상 동작 구분",
+        "어떤 동작을 서로 혼동했는지 살펴보고 참가자 분할과 별도 데이터셋 평가를 구분해 읽습니다.",
+      ],
+      [
+        "転倒と日常動作を見分ける",
+        "どの動作を取り違えたかを確認します。被験者別の分割と別データセットでの評価は分けて読みます。",
+      ],
+    ],
+  },
+  {
+    key: "fusion",
+    to: "fusion.html",
+    tags: ["fall"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "SigLIP TCN temporal pose models image motion embedding 융합 이미지 자세 시계열 결합 画像 特徴量",
+    text: [
+      [
+        "Compare motion and image cues",
+        "Inspect the signals from a temporal model and an image model during the same staged activity.",
+      ],
+      [
+        "동작과 영상이 주는 단서",
+        "같은 연출 동작에 대해 시계열 모델과 이미지 모델이 어떤 신호를 냈는지 확인합니다.",
+      ],
+      [
+        "動きと画像を手がかりにする",
+        "同じ動作を演じた映像で、時系列モデルと画像モデルの出力を見比べます。",
+      ],
+    ],
+  },
+  {
+    key: "extra",
+    to: "experiments.html",
+    tags: ["fall"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "validation daily activities everyday subjects labels 공개 검증 일상 활동 연구 추가 動作 行動 実験",
+    text: [
+      [
+        "Check another set of activities",
+        "Inspect the clip labels and results for additional falls and daily activities from the same test participants.",
+      ],
+      [
+        "같은 참가자의 다른 동작",
+        "같은 평가 참가자가 촬영한 추가 낙상과 일상 동작 영상에서 영상 단위로 기록한 결과를 봅니다.",
+      ],
+      [
+        "同じ被験者の別の動作",
+        "同じ評価対象者が演じた別の転倒と日常動作について、映像ごとのラベルと結果を確認します。",
+      ],
+    ],
+  },
+  {
+    key: "lab",
+    to: "lab.html",
+    tags: ["fall", "tracking", "channels"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "validation evidence research cross domain environment room reliability benchmark 연구 평가 성능 검증 환경 복구 検証 実験",
+    text: [
+      [
+        "Read the validation results",
+        "Inspect a change of environment, tracking results and tests of what happens after an interruption.",
+      ],
+      [
+        "환경을 바꾼 검증 결과",
+        "촬영 공간을 바꿨을 때의 결과와 추적 실험, 입력 중단 후 복구 시험을 살펴봅니다.",
+      ],
+      [
+        "環境を変えたときの検証結果",
+        "撮影場所を変えた場合の結果、追跡の実験、入力が途切れた後の復帰試験を読めます。",
+      ],
+    ],
+  },
+  {
+    key: "scene",
+    to: "replay.html",
+    tags: ["fall", "vehicle", "fire", "ppe"],
+    kind: "saved",
+    sources: "p",
+    aliases:
+      "video public clips playback demo seek analysis 사전 영상 재생 탐지 再生 動画 解析",
+    text: [
+      [
+        "Step through a public clip",
+        "Pause playback and inspect saved detections along the timeline.",
+      ],
+      [
+        "공개 영상을 한 장면씩 보기",
+        "영상을 멈추고 타임라인을 움직이며 미리 계산한 검출 결과를 확인합니다.",
+      ],
+      [
+        "公開映像を少しずつ再生",
+        "再生を止め、タイムラインを動かしながら計算済みの検出結果を確認します。",
+      ],
+    ],
+  },
+  {
+    key: "sim",
+    to: "simulation.html",
+    tags: ["channels"],
+    kind: "tool",
+    sources: "s",
+    aliases:
+      "3D synthetic scene logistics digital twin heatmap 물류 창고 시뮬레이션 히트맵 공간 物流 倉庫 合成 空間",
+    text: [
+      [
+        "Explore a simulated warehouse",
+        "Pause the synthetic scene and turn on the heat map to see where activity clusters.",
+      ],
+      [
+        "가상 물류센터 둘러보기",
+        "합성 장면을 일시정지하고 히트맵을 켜서 움직임이 집중된 곳을 살펴보세요.",
+      ],
+      [
+        "仮想の物流倉庫を歩く",
+        "合成シーンを一時停止してヒートマップを表示し、動きの多い場所を確認します。",
+      ],
+    ],
+  },
+  {
+    key: "kit",
+    to: "devices.html",
+    tags: ["channels"],
+    kind: "tool",
+    sources: "d",
+    aliases:
+      "installation setup hardware camera edge offline GPU WebGPU WASM CPU buy quickstart 미니PC 하드웨어 구매 설치 오프라인 엣지 장비 購入 機器 導入",
+    text: [
+      [
+        "Choose a device and get started",
+        "Check setup options for a first browser test or a local installation.",
+      ],
+      [
+        "장치를 고르고 시작하기",
+        "브라우저로 먼저 체험하거나 로컬 환경을 마련할 때 필요한 장치와 설치 절차를 확인합니다.",
+      ],
+      [
+        "機器を選んで始める",
+        "ブラウザで試す場合やローカル環境を用意する場合の機器と導入手順を確認できます。",
+      ],
+    ],
+  },
+];

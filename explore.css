@@ -1,0 +1,799 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  padding: 0 3% 72px;
+  background: #0a1523;
+  color: #f0f6ff;
+  --x-title: #f1f6ff;
+  --x-sheet: #112238;
+  --x-hint: #b4c7dd;
+  --x-accent: #72ead5;
+  --x-edge: #314760;
+  --x-tint: #1b3951;
+  --x-fresh: #143e3b;
+  --x-action: #007566;
+  --x-amber: #ffd78d;
+  --x-amber-bg: #493821;
+  --x-indigo: #bdccff;
+  --x-indigo-bg: #293966;
+  --x-ring: #75b9ff;
+  font:
+    15px/1.55 system-ui,
+    -apple-system,
+    sans-serif;
+}
+.day body {
+  --x-title: #10263d;
+  --x-sheet: #fff;
+  --x-hint: #47617a;
+  --x-accent: #006758;
+  --x-action: #006d62;
+  --x-edge: #cbd9e7;
+  --x-tint: #edf3fc;
+  --x-fresh: #d9f4eb;
+  --x-amber: #8b4a05;
+  --x-amber-bg: #fff0d4;
+  --x-indigo: #334b98;
+  --x-indigo-bg: #e8eeff;
+  --x-ring: #185db9;
+}
+#xDesk {
+  margin: auto;
+  max-width: 1450px;
+  color: var(--x-title);
+  overflow-wrap: anywhere;
+}
+#xDesk [hidden] {
+  display: none !important;
+}
+#xDesk :is(h1, h2, p, a, strong, small) {
+  color: inherit;
+  margin: 0;
+}
+#xDesk :is(a, button, input, select):focus-visible {
+  outline: 3px solid var(--x-ring);
+  outline-offset: 3px;
+}
+#xDesk a {
+  text-decoration: none;
+}
+#xDesk :is(button, select) {
+  cursor: pointer;
+  font: inherit;
+}
+#xDesk :is(input, select, button) {
+  min-width: 0;
+  min-height: 40px;
+  color: inherit !important;
+  background: var(--x-sheet) !important;
+  border: 1px solid var(--x-edge) !important;
+  border-radius: 10px;
+}
+#xDesk :is(button, select) {
+  font-size: 14px;
+  font-weight: 590;
+  padding: 8px 12px;
+}
+#xDesk :is(input, button, select):hover {
+  background: var(--x-tint) !important;
+  color: var(--x-title) !important;
+  border-color: var(--x-accent) !important;
+}
+#xDesk svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+#xDesk #xFallback a {
+  color: var(--x-accent);
+  text-decoration: underline;
+}
+.xHeader,
+.xToolbar,
+.xFilters,
+#xTopics,
+.xResults,
+.xLine,
+.xName,
+.xFoot div,
+#xUp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xHeader,
+.xToolbar {
+  justify-content: space-between;
+}
+.xHeader {
+  margin: 27px 0 22px;
+  gap: 17px;
+}
+.xIntro {
+  flex: 1 1 430px;
+}
+.xBrand {
+  color: var(--x-accent);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+}
+.xBrand i {
+  display: inline-block;
+  background: currentColor;
+  width: 18px;
+  height: 2px;
+}
+#xDesk h1 {
+  font-size: clamp(28px, 3vw, 43px);
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+  margin-top: 6px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+#xDesk h2 {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+}
+.xSearch {
+  position: relative;
+  flex: 0 1 387px;
+}
+#xDesk #xQuery {
+  display: block;
+  width: 100%;
+  padding: 12px 43px 12px 45px;
+  font: inherit;
+  font-size: 16px;
+  height: 50px;
+  border-radius: 14px;
+}
+#xQuery::placeholder {
+  color: var(--x-hint);
+  opacity: 1;
+}
+#xDesk .xGlass {
+  position: absolute;
+  z-index: 1;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--x-accent);
+}
+#xDesk kbd {
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+  color: var(--x-hint);
+  border: 1px solid var(--x-edge);
+  width: 22px;
+  border-radius: 5px;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#xQuery:not(:placeholder-shown) + kbd,
+#xQuery:focus + kbd {
+  display: none;
+}
+#xDesk #xQuery:focus,
+#xDesk #xQuery:not(:placeholder-shown) {
+  padding-right: 14px;
+}
+#xDesk .xChip {
+  border-radius: 99px;
+  color: var(--x-hint) !important;
+}
+#xDesk .xChip[aria-pressed="true"] {
+  background: var(--x-action) !important;
+  color: white !important;
+  border-color: var(--x-action) !important;
+}
+#xInput,
+#xKind {
+  max-width: 100%;
+}
+.xToolbar {
+  gap: 13px 10px;
+}
+.xResults {
+  margin: 16px 0 14px;
+  min-height: 26px;
+  gap: 4px 14px;
+}
+#xDesk #xSummary {
+  font-size: 14px;
+  font-weight: 730;
+  color: var(--x-title);
+}
+#xHint {
+  margin-left: auto;
+  color: var(--x-hint);
+  font-size: 13px;
+}
+#xDesk #xReset {
+  color: var(--x-accent) !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 2px;
+  font-size: 13px;
+  min-height: 26px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.xShowcase,
+.xList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#xDesk .xTile,
+#xDesk .xRow,
+#xDesk #xEmpty {
+  border: 1px solid var(--x-edge);
+  background: var(--x-sheet);
+  color: var(--x-title);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 3px #03152b05;
+}
+.xTile {
+  display: flex;
+  flex-direction: column;
+}
+.xArt {
+  background: #071524;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  aspect-ratio: 1.94;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+.xPic {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+.xPic img {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+.xPic-pose img {
+  width: 800%;
+  height: 1200%;
+  object-fit: fill;
+  transform: translate(-37.5%, -16.66666667%);
+}
+.xPic-crew img {
+  object-position: 50% 78%;
+}
+.xQuad {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+.xMissing {
+  display: grid;
+  place-items: center;
+  color: #dee6f8;
+}
+.xInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  min-width: 0;
+  flex: 1;
+}
+.xLine {
+  gap: 5px 10px;
+  font-size: 12px;
+  line-height: 1.38;
+  font-weight: 650;
+  color: var(--x-hint);
+}
+.xMark {
+  display: inline-flex;
+  gap: 6px;
+  border-radius: 7px;
+  align-items: center;
+  padding: 4px 8px;
+  background: var(--x-tint);
+  color: var(--x-hint);
+  font-weight: 720;
+}
+[data-kind="run"] .xMark {
+  background: var(--x-fresh);
+  color: var(--x-accent);
+}
+[data-kind="run"] .xMark::before {
+  content: "";
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--x-fresh);
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+}
+[data-kind="saved"] .xMark {
+  background: var(--x-indigo-bg);
+  color: var(--x-indigo);
+}
+[data-kind="saved"] .xMark::before {
+  content: "";
+  border-top: 5px solid transparent;
+  border-left: 7px solid currentColor;
+  border-bottom: 5px solid transparent;
+}
+[data-kind="study"] .xMark {
+  background: var(--x-amber-bg);
+  color: var(--x-amber);
+}
+.xName {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: clamp(19px, 1.47vw, 24px);
+  font-weight: 710;
+  line-height: 1.31;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.xName strong {
+  font-weight: inherit;
+  word-break: normal;
+}
+.xName svg {
+  margin-top: 3px;
+  color: var(--x-accent);
+}
+.xCaption {
+  color: var(--x-hint);
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+html:lang(ko) :is(.xCaption, .xName) {
+  word-break: keep-all;
+}
+#xDesk .xMore {
+  margin: 38px 0 18px;
+}
+.xList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#xDesk .xRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 19px;
+  border-radius: 14px;
+}
+.xRow .xInfo {
+  padding: 0;
+  gap: 6px;
+}
+.xRow .xName {
+  font-size: 18px;
+}
+.xRow .xName svg {
+  margin-top: 1px;
+}
+.xRow .xArt,
+.xSymbol {
+  width: 70px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+.xRow .xArt {
+  width: 94px;
+  aspect-ratio: 1.55;
+}
+.xSymbol {
+  display: grid;
+  width: 46px;
+  place-items: center;
+  background: var(--x-tint);
+  color: var(--x-hint);
+  flex: none;
+}
+#xDesk .xSymbol svg {
+  width: 25px;
+  height: 25px;
+}
+.xSymbol:is([data-subject="fire"], [data-subject="ppe"]) {
+  color: var(--x-amber);
+  background: var(--x-amber-bg);
+}
+.xSymbol:is([data-subject="people"], [data-subject="tracking"]) {
+  color: var(--x-accent);
+  background: var(--x-fresh);
+}
+.xSymbol:is([data-subject="fall"], [data-subject="vehicle"]) {
+  color: var(--x-indigo);
+  background: var(--x-indigo-bg);
+}
+#xDesk :is(.xTile, .xRow):is(:hover, :focus-visible) {
+  border-color: var(--x-accent);
+  box-shadow: 0 9px 24px #03152b16;
+}
+#xDesk :is(.xTile, .xRow):is(:hover, :focus-visible) .xName {
+  color: var(--x-accent);
+}
+#xDesk #xEmpty {
+  text-align: center;
+  padding: 46px 20px;
+}
+#xDesk #xEmpty p {
+  margin: 12px 0 20px;
+  color: var(--x-hint);
+}
+#xDesk #xRestart,
+#xDesk #xUp {
+  color: #fff !important;
+  background: var(--x-action) !important;
+  font-weight: 660;
+}
+.xFoot {
+  border-top: 1px solid var(--x-edge);
+  margin-top: 32px;
+  padding-top: 17px;
+  font-size: 14px;
+  color: var(--x-hint);
+}
+#xDesk #xSource {
+  font-size: 12px;
+  margin: 13px 0;
+}
+.xFoot div {
+  gap: 8px 20px;
+}
+#xDesk .xFoot a {
+  color: var(--x-accent);
+  font-weight: 630;
+}
+#xDesk .xFoot a:hover {
+  text-decoration: underline;
+}
+#xDesk #xUp {
+  position: fixed;
+  z-index: 10;
+  bottom: calc(17px + env(safe-area-inset-bottom));
+  right: 3%;
+  border-radius: 99px;
+  padding: 10px 18px;
+  box-shadow: 0 4px 19px #0002;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xTile,
+  .xRow,
+  .xName svg {
+    transition:
+      box-shadow 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
+  }
+  :is(.xTile, .xRow):hover .xName svg {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 1290px) {
+  #xDesk :is(button, select) {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  #xTopics {
+    gap: 6px;
+  }
+  .xShowcase {
+    gap: 13px;
+  }
+  .xInfo {
+    padding: 15px;
+  }
+  .xSearch {
+    flex-basis: 350px;
+  }
+  .xIntro {
+    flex-basis: 360px;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1210px), (max-width: 934px) {
+  .xShowcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .xRow .xArt {
+    width: 73px;
+  }
+}
+@media (max-width: 805px) {
+  .xIntro {
+    flex-basis: 100%;
+  }
+  .xSearch {
+    flex-basis: 100%;
+  }
+  .xHeader {
+    margin: 16px 0 13px;
+    gap: 14px;
+  }
+  #xDesk h1 {
+    margin-top: 3px;
+  }
+  .xList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xToolbar {
+    gap: 11px;
+  }
+}
+@media (max-width: 590px) {
+  .xShowcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xArt {
+    aspect-ratio: 1.89;
+  }
+  .xFilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  #xDesk .xChip {
+    padding: 8px 11px;
+  }
+  #xHint {
+    font-size: 12px;
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  #xDesk kbd {
+    display: none;
+  }
+  #xDesk #xQuery {
+    padding-right: 12px;
+    height: 46px;
+  }
+  .xResults {
+    margin: 12px 0;
+  }
+  .xInfo {
+    padding: 15px 16px 18px;
+    gap: 7px;
+  }
+  #xDesk .xRow {
+    gap: 11px;
+    padding: 14px;
+  }
+  .xRow .xArt {
+    width: 65px;
+    aspect-ratio: 1.45;
+  }
+  .xSymbol {
+    width: 36px;
+    border-radius: 9px;
+  }
+  #xDesk .xSymbol svg {
+    width: 21px;
+    height: 21px;
+  }
+  .xRow .xName {
+    font-size: 17px;
+    gap: 5px;
+  }
+  .xRow .xCaption {
+    font-size: 13px;
+  }
+}
+@media (max-width: 415px) {
+  #xDesk .xChip {
+    padding: 7px 10px;
+  }
+  .xRow .xSymbol,
+  .xRow .xArt {
+    display: none;
+  }
+  #xDesk .xRow {
+    padding: 16px;
+  }
+}
+@media (max-width: 350px) {
+  #xDesk .xChip {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  #xDesk select {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .xHeader {
+    margin-top: 11px;
+  }
+  #xDesk h1 {
+    font-size: 25px;
+  }
+}
+@media (forced-colors: active) {
+  #xDesk .xChip[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Preserve the system picker, with the whole height available to a touch. */
+#xDesk .xFilters select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--x-hint) 51%),
+    linear-gradient(135deg, var(--x-hint) 51%, transparent 50%) !important;
+  background-position:
+    calc(100% - 17px) 53%,
+    calc(100% - 12px) 53% !important;
+  background-size: 5px 5px !important;
+  background-repeat: no-repeat !important;
+  height: 42px;
+  padding-right: 29px;
+}
+@media (max-width: 460px) {
+  #xDesk .xFilters select {
+    height: 44px;
+    padding-right: 21px;
+    background-position:
+      calc(100% - 12px) 53%,
+      calc(100% - 7px) 53% !important;
+  }
+}
+@media (forced-colors: active) {
+  #xDesk .xFilters select {
+    appearance: auto;
+  }
+}
+#xDesk #xScale {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  min-height: 35px;
+  font-size: 13px;
+  color: var(--x-hint) !important;
+  background: none !important;
+  border-color: transparent !important;
+}
+#xDesk #xScale[aria-pressed="true"] {
+  color: var(--x-accent) !important;
+}
+#xDesk #xScale:hover {
+  background: var(--x-sheet) !important;
+}
+#xScale::before {
+  content: "";
+  width: 28px;
+  height: 17px;
+  border-radius: 22px;
+  background: radial-gradient(
+      circle at 8.5px center,
+      white 5px,
+      transparent 6px
+    )
+    var(--x-hint);
+}
+#xScale[aria-pressed="true"]::before {
+  background: radial-gradient(
+      circle at 19.5px center,
+      white 5px,
+      transparent 6px
+    )
+    var(--x-action);
+}
+.xResults {
+  margin-block: 12px;
+}
+.xPic-crew img {
+  transform-origin: 43% 27%;
+}
+.xPic-smoke img {
+  transform-origin: 30% 48%;
+}
+.xPic-hat img {
+  transform-origin: 37% 99%;
+}
+.xPic-truck img {
+  transform-origin: 45% 49%;
+}
+.zoom .xTile .xPic-crew img {
+  transform: scale(3);
+}
+.zoom .xTile .xPic-smoke img {
+  transform: scale(2.1);
+}
+.zoom .xTile .xPic-truck img {
+  transform: scale(1.45);
+}
+.zoom .xTile .xPic-hat img {
+  transform: scale(1.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xPic:not(.xPic-pose) img {
+    transition: transform 0.45s cubic-bezier(0.21, 0.72, 0.34, 1);
+  }
+}
+.xSequence {
+  display: none;
+}
+.zoom .xTile .xSequence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 100%;
+  background: #081522;
+}
+.zoom .xTile .xSequence + .xPic {
+  display: none;
+}
+.xMoment {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 16%;
+  background: #081522;
+}
+.xMoment + .xMoment {
+  border-left: 1px solid #16283b;
+}
+.xMoment .xPic-pose img {
+  width: auto;
+  max-width: none;
+  left: 50%;
+}
+.xSeconds {
+  color: #bcdfde;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.xMoment:nth-child(2) {
+  background: #102339;
+}
+.xMoment:nth-child(2) .xSeconds {
+  background: #194e50;
+  color: #d5fff6;
+}
+@media (max-width: 590px) {
+  #xDesk #xScale {
+    margin-left: auto;
+    padding-inline: 3px;
+    min-height: 40px;
+  }
+  .xResults {
+    margin: 6px 0 12px;
+  }
+}

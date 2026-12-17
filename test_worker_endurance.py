@@ -40,6 +40,18 @@ def tick(shown):
 
 
 class LongerTrials(TestCase):
+    def test_measurement_menu_is_pinned_to_this_revision_only(self):
+        metrics = study.metrics
+        name = "navigation.js"
+        data = study.read(study.TRACES)
+        pinned = metrics.measured_source(data, name)
+        self.assertEqual(pinned, metrics.ROOT / "research/worker-v1/navigation.js.txt")
+        self.assertEqual(metrics.sha(pinned), data["sourceSHA256"][name])
+        self.assertEqual(metrics.measured_source(dict(data, revision=None), name), metrics.ROOT/name)
+        data["sourceSHA256"][name] = "0" * 64
+        with self.assertRaises(ValueError):
+            metrics.measured_source(data, name)
+
     def test_schedule_and_minutes_are_fixed(self):
         study.design()
         self.assertEqual([n for b, f, n in study.CELLS], [1, 2, 2, 1])

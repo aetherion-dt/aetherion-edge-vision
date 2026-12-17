@@ -970,3 +970,36 @@ html.day #studyPair #incidentStudyLink { background: #e9f3ff; color: #154a78; bo
 #studyPair a small { text-wrap: pretty; }
 #studyPair a strong { text-wrap: balance; }
 #studyPair:lang(ko) a { word-break: keep-all; }
+
+#moreDemos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  max-width: 1450px;
+  margin: 24px auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+#moreDemos a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: 99px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--green);
+}
+#moreDemos a:first-child {
+  background: #006d63;
+  border-color: #006d63;
+  color: white;
+}
+#moreDemos a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

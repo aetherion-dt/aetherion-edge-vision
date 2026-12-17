@@ -146,7 +146,7 @@ globalThis.TileWords = Object.freeze({
   ],
   offline: [
     "Offline mode · {model} and the runtime come from this computer.",
-    "오프라인 모드 · 이 컴퓨터에서 {model}과 실행 환경을 불러옵니다.",
+    "오프라인 모드 · 이 컴퓨터에서 {model} 모델과 실행 환경을 불러옵니다.",
     "オフラインモード。この端末から {model} と実行環境を読み込みます。",
   ],
   manifest: [

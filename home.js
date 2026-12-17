@@ -835,6 +835,24 @@
   }
   function localMeta() {
     highlights();
+    const more = $("moreDemos");
+    if (more) {
+      more.setAttribute("aria-label", t("Other demos", "다른 데모 찾기", "ほかのデモ"));
+      const names = [
+        t("Explore all demos →", "모든 데모 찾기 →", "すべてのデモを見る →"),
+        t("People at a distance", "원거리 사람", "遠くの人物"),
+        t("Falls", "낙상", "転倒"),
+        t("Fire and smoke", "화재와 연기", "火災と煙"),
+        t("Hard hats", "안전모", "ヘルメット"),
+        t("Use a webcam", "웹캠으로 실행", "ウェブカメラで試す"),
+      ];
+      more.querySelectorAll("a").forEach((a, i) => {
+        const url = new URL(a.href);
+        url.searchParams.set("lang", document.documentElement.lang);
+        a.href = "explore.html" + url.search;
+        a.textContent = names[i];
+      });
+    }
     const brief = $("brief");
     brief.href = "findings" + t("", ".ko", ".ja") + ".html";
     brief.textContent = t("Research note", "연구 요약", "実験の概要");

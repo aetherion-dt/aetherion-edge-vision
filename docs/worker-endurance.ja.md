@@ -75,6 +75,8 @@ macOS · Apple silicon · Chrome 159.0.8154.59 · WASM
 
 [測定時のコミット](https://github.com/aetherion-dt/aetherion-edge-vision/tree/f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99) · [時刻の記録](../research/worker-endurance-runs.json) · [集計結果](../outputs/worker-endurance.json) · [検算コード](../research/verify_endurance.py)
 
+計測後にデモのメニューを変更しました。検証時にはこの計測に限って[当時のメニューのコード](../research/worker-v1/navigation.js.txt)を読み、記録したSHA-256と照合します。計測時刻と集計値は変わっていません。
+
 Python 3.10以降で、保存したブラウザー時刻から結果を再計算できます。映像やモデルは読み込みません。Gitの全履歴を取得した場合は `--git-sources` を付けると測定時のコミットのファイルも検証できます。時刻の記録には映像フレームは含まれません。
 
 ~~~sh
@@ -83,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - 時刻の記録 SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- 集計結果 SHA-256　`e0efa5e013c116374cac65ec0eb0650eeabb05aecaf51b601b1a41c81300a874`
+- 集計結果 SHA-256　`cc504734bfda088fd246b62ab48983b75002763f15f2f386b1500802a9e0e227`
 
 ## 測定前に決めた試験方法
 <!-- /half-hour-workers -->

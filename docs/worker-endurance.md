@@ -75,6 +75,8 @@ All four runs finished on the first attempt. We recorded 62,255 updates, 3,606 l
 
 [Measurement commit](https://github.com/aetherion-dt/aetherion-edge-vision/tree/f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99) · [Timestamps](../research/worker-endurance-runs.json) · [Report](../outputs/worker-endurance.json) · [Verifier](../research/verify_endurance.py)
 
+The demo menu has changed since the measurements. The verifier uses the [original navigation code](../research/worker-v1/navigation.js.txt) for this revision and checks its SHA-256 against the recorded file digest. The measured timestamps and numerical results are unchanged.
+
 The verifier needs Python 3.10 or later. It reads the saved browser timestamps and rebuilds the report without loading any video or model. A complete Git clone can also check the files at the measured commit with `--git-sources`. Timing logs do not contain video frames.
 
 ~~~sh
@@ -83,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - Timestamps SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- Report SHA-256　`e0efa5e013c116374cac65ec0eb0650eeabb05aecaf51b601b1a41c81300a874`
+- Report SHA-256　`cc504734bfda088fd246b62ab48983b75002763f15f2f386b1500802a9e0e227`
 
 ## Protocol fixed before measurement
 <!-- /half-hour-workers -->

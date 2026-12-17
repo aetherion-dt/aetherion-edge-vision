@@ -49,11 +49,14 @@ video.onseeked = () => {
   }
 };
 function saveClip() {
-  history.replaceState(
-    null,
-    "",
-    "?clip=" + $("clip").value + "&tile=" + Number(variant() === 2),
-  );
+  // This can run before the language script has read the incoming URL.
+  const lang = new URLSearchParams(location.search).get("lang");
+  const query = new URLSearchParams({
+    clip: $("clip").value,
+    tile: Number(variant() === 2),
+  });
+  if (["en", "ko", "ja"].includes(lang)) query.set("lang", lang);
+  history.replaceState(history.state, "", "?" + query);
 }
 async function load() {
   stop();

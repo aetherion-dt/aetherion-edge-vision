@@ -151,7 +151,11 @@ async function load() {
   choice.disabled = true;
   const k = choice.value,
     raw = db[k];
-  history.replaceState(null, "", "?clip=" + k);
+  // This can run before the language script has read the incoming URL.
+  const lang = new URLSearchParams(location.search).get("lang");
+  const query = new URLSearchParams({ clip: k });
+  if (["en", "ko", "ja"].includes(lang)) query.set("lang", lang);
+  history.replaceState(history.state, "", "?" + query);
   gear = !!raw[0].ppe;
   ui("gear").disabled = !gear;
   ui("gear").checked = gear;

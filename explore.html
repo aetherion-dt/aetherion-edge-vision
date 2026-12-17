@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore computer vision demos · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Explore browser AI, recorded model outputs and open research on distant people, hard hats, smoke, falls, traffic and multi-camera timing."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/explore.html"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="explore.css" />
+  </head>
+  <body>
+    <main id="xDesk" translate="no">
+      <div id="xFallback">
+        <h1>Explore the demos / 데모 찾기 / デモを探す</h1>
+        <p>
+          The interactive demos need JavaScript. / 실험을 실행하려면
+          자바스크립트가 필요합니다. / デモにはJavaScriptが必要です。
+        </p>
+        <ul>
+          <li>
+            <a href="tiles.html?view=local&amp;still=s09-3"
+              >People at a distance / 원거리 사람 검출 / 遠くの人物検出</a
+            >
+          </li>
+          <li>
+            <a href="fall-review.html?clip=backward&amp;frame=76&amp;mode=pose"
+              >Fall replay / 낙상 재생 / 転倒の再生</a
+            >
+          </li>
+          <li>
+            <a href="plume.html?view=local&amp;task=smoke">Smoke / 연기 / 煙</a>
+          </li>
+          <li>
+            <a href="focus.html?sample=bridge&amp;at=9&amp;slot=1"
+              >Hard hats / 안전모 / ヘルメット</a
+            >
+          </li>
+          <li>
+            <a href="dispatch.html?clip=inspect&amp;view=monitor"
+              >Four channels / 4채널 관제 / 4画面で監視</a
+            >
+          </li>
+        </ul>
+        <p>
+          <a href="findings.html">Research note</a> ·
+          <a href="findings.ko.html">연구 노트</a> ·
+          <a href="findings.ja.html">研究ノート</a>
+        </p>
+      </div>
+      <div id="xBrowse" hidden>
+        <div class="xHeader" id="xTop">
+          <div class="xIntro">
+            <div class="xBrand">AETHERION <i></i> EDGE VISION</div>
+            <h1 id="xTitle"></h1>
+          </div>
+          <div class="xSearch" role="search">
+            <label for="xQuery" class="xGlass">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"></circle>
+                <path d="m15 15 6 6"></path>
+              </svg>
+            </label>
+            <input
+              id="xQuery"
+              type="search"
+              spellcheck="false"
+              enterkeyhint="search"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              maxlength="80"
+              aria-keyshortcuts="/"
+              aria-controls="xGrid"
+            />
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+        </div>
+        <div id="xToolbar" class="xToolbar">
+          <div id="xTopics" role="group"></div>
+          <div class="xFilters">
+            <select id="xInput" aria-controls="xGrid"></select>
+            <select id="xKind" aria-controls="xGrid"></select>
+          </div>
+        </div>
+        <div class="xResults">
+          <output
+            id="xSummary"
+            for="xQuery xInput xKind"
+            aria-live="polite"
+            aria-atomic="true"
+          ></output>
+          <button type="button" id="xReset" hidden></button>
+          <button
+            type="button"
+            id="xScale"
+            aria-controls="xGrid"
+            aria-pressed="true"
+          ></button>
+          <div id="xHint"></div>
+        </div>
+        <div id="xGrid"></div>
+        <div id="xEmpty" hidden>
+          <h2 id="xMiss"></h2>
+          <p id="xSuggest"></p>
+          <button type="button" id="xRestart"></button>
+        </div>
+        <div class="xFoot">
+          <p id="xUse"></p>
+          <p id="xSource"></p>
+          <div><a id="xCredits"></a><a id="xGuide"></a><a id="xSetup"></a></div>
+        </div>
+        <a id="xUp" href="#xTop" hidden
+          ><span aria-hidden="true">↑</span><span></span
+        ></a>
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="explore-tasks.js"></script>
+    <script src="explore.js"></script>
+  </body>
+</html>

@@ -75,6 +75,8 @@ macOS · Apple silicon · Chrome 159.0.8154.59 · WASM
 
 [측정 커밋](https://github.com/aetherion-dt/aetherion-edge-vision/tree/f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99) · [시각 기록](../research/worker-endurance-runs.json) · [집계 결과](../outputs/worker-endurance.json) · [검산 코드](../research/verify_endurance.py)
 
+측정 후 데모 메뉴가 바뀌었습니다. 검증기는 이 측정에 한해 [당시 메뉴 코드](../research/worker-v1/navigation.js.txt)의 SHA-256을 기록과 대조합니다. 측정 시각과 계산 결과는 그대로입니다.
+
 Python 3.10 이상에서 저장된 브라우저 시각만으로 결과를 다시 계산합니다. 영상이나 모델을 불러올 필요가 없습니다. Git 전체 이력이 있으면 `--git-sources`를 붙여 측정 커밋의 파일까지 확인할 수 있습니다. 시각 기록에는 영상 프레임이 들어 있지 않습니다.
 
 ~~~sh
@@ -83,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - 시각 기록 SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- 집계 결과 SHA-256　`e0efa5e013c116374cac65ec0eb0650eeabb05aecaf51b601b1a41c81300a874`
+- 집계 결과 SHA-256　`cc504734bfda088fd246b62ab48983b75002763f15f2f386b1500802a9e0e227`
 
 ## 측정 전에 확정한 실험 방법
 <!-- /half-hour-workers -->

@@ -2,98 +2,236 @@
   if (document.documentElement.hasAttribute("data-edge")) return;
   const brand = "Aetherion",
     repo = "aetherion-dt/aetherion-edge-vision";
+  // Labels in English, Korean and Japanese. The first group stays visible.
   const pages = [
     [
-      "WORKSPACE",
+      ["Get started", "바로 시작", "まず試す"],
+      [
+        "explore",
+        ["Explore demos", "데모 찾기", "デモを探す"],
+        "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
+      ],
       [
         "index",
-        "개요",
+        ["Compare in a scene", "한 장면 비교", "同じ映像で比較"],
         "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
       ],
       [
-        "wall",
-        "4채널 관제",
-        "M3 4h18v13H3z M8 21h8 M12 17v4 M3 10h18 M12 4v13",
+        "browser",
+        ["Run on this device", "실시간 AI", "端末で推論"],
+        "M3 6h12v12H3z M15 10l6-4v12l-6-4z",
       ],
       [
-        "evidence",
-        "검출 근거",
-        "M3 4h18v16H3z M12 4v16 M6 8h3v6H6z M15 9h3v6h-3z",
+        "dispatch",
+        ["Live monitor", "실시간 통합 관제", "リアルタイム監視"],
+        "M3 4h18v16H3z M12 4v16 M3 12h18",
       ],
-      ["dispatch", "실시간 통합 관제", "M3 4h18v16H3z M12 4v16 M3 12h18"],
-      ["fall-review", "낙상 경보 비교", "M2 12h4l3-8 4 16 4-12 2 4h3"],
-      ["browser", "실시간 AI", "M3 6h12v12H3z M15 10l6-4v12l-6-4z"],
-      ["operations", "운영 센터", "M3 12h4l3-8 4 16 3-8h4"],
-      ["review", "이벤트 검토", "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7"],
-    ],
-    [
-      "RESEARCH",
-      ["fusion", "판정 근거", "M3 12h4l3-8 4 16 3-8h4"],
-      ["experiments", "추가 실험", "M4 19h16M5 16l4-6 4 3 6-9"],
       [
-        "range",
-        "원거리 비교",
-        "M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M8 8h8v8H8z",
-      ],
-      ["field", "다중 추적", "M4 17l4-6 5 3 6-9 M16 5h3v3 M4 20h16"],
-      ["compare", "모델 비교", "M3 5h18v14H3z M12 2v20 M6 9h3 M15 14h3"],
-      [
-        "inputs",
-        "영상 입력 실험",
-        "M4 3h4M16 3h4M3 4v4M3 16v4M21 4v4M21 16v4M4 21h4M16 21h4M7 7h10v10H7zM12 7v10M7 12h10",
-      ],
-      ["timing", "채널 갱신 비교", "M3 12h3l2-7 4 14 3-10 2 3h4 M3 3v18h18"],
-      ["lab", "연구 검증실", "M9 3h6 M10 3v7L4 20h16L14 10V3 M8 14h8"],
-      [
-        "pose",
-        "포즈 연구",
-        "M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M12 7v7 M5 9l7 2 7-2 M7 21l5-7 5 7",
-      ],
-    ],
-    [
-      "LIBRARY",
-      [
-        "parking",
-        "주차장 항공 촬영",
-        "M3 4h18v16H3z M12 4v16 M7 8h1m8 0h1 M7 16h1m8 0h1",
-      ],
-      ["catalog", "데이터셋", "M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"],
-      ["replay", "영상 리플레이", "M3 4h18v16H3z M10 9l5 3-5 3z"],
-      [
-        "simulation",
-        "공간 시뮬레이션",
-        "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
+        "catalog",
+        ["Sample library", "공개 영상", "映像一覧"],
+        "M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4",
       ],
       [
         "devices",
-        "장치 · 설치",
+        ["Setup & hardware", "설치와 장치", "導入と機器"],
         "M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3",
+      ],
+    ],
+    [
+      ["People at a distance", "원거리 사람", "遠くの人物"],
+      [
+        "tiles",
+        ["Small people", "원거리 사람 검출", "遠くの人物検出"],
+        "M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M9 17v-2a3 3 0 0 1 6 0v2M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+      ],
+      [
+        "range",
+        ["Long-range views", "원거리 비교", "遠景で比較"],
+        "M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M8 8h8v8H8z",
+      ],
+      [
+        "parking",
+        ["Parking from above", "주차장 항공 촬영", "上空から見た駐車場"],
+        "M3 4h18v16H3z M12 4v16 M7 8h1m8 0h1 M7 16h1m8 0h1",
+      ],
+      [
+        "campus",
+        ["Paired views", "두 카메라 비교", "2台のカメラを比較"],
+        "M2 5h20v14H2zM12 5v14M5 9h3M16 15h3",
+      ],
+    ],
+    [
+      ["Tracking", "다중 인원 추적", "複数人の追跡"],
+      [
+        "field",
+        ["Follow a group", "여러 사람 추적", "人の流れを追う"],
+        "M4 17l4-6 5 3 6-9 M16 5h3v3 M4 20h16",
+      ],
+      [
+        "bands",
+        ["Occlusion & gaps", "가림과 추적", "遮蔽と追跡"],
+        "M3 5h18v14H3z M7 9v6 M12 5v14 M17 9v6",
+      ],
+      [
+        "continuity",
+        ["One-second gaps", "1초 추적 비교", "1秒間の追跡"],
+        "M2 12h4m3 0h2m3 0h1m4 0h3M4 7v10M20 7v10",
+      ],
+      [
+        "tracker",
+        ["Six trackers", "추적기 6종", "追跡器6種"],
+        "M4 7h4m4 0h1m4 0h3M4 17h4m4 0h1m4 0h3M4 4v6M4 14v6M20 4v6M20 14v6",
+      ],
+      [
+        "prefix",
+        ["Earlier observations", "직전 관측 비교", "直前の観測を比較"],
+        "M20 12a8 8 0 1 1-2.2-5.5M18 2v5h-5M12 8v5l3 2",
+      ],
+    ],
+    [
+      ["Hard hats & fire", "안전모와 화재", "ヘルメットと火災"],
+      [
+        "focus",
+        ["Hard hat close-up", "안전모 확대 비교", "ヘルメットを拡大"],
+        "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
+      ],
+      [
+        "ceiling",
+        ["Posture & hard hats", "자세와 안전모", "姿勢とヘルメット"],
+        "M3 20h18M5 17v-3a7 7 0 0 1 14 0v3M4 17h16M9 10V5h6v5M8 3l8 0",
+      ],
+      [
+        "worksite",
+        ["Worksite signals", "산업현장 안전모", "作業現場の検出"],
+        "M2 17h20v3H2zM4 17v-3a8 8 0 0 1 5-7M20 17v-3a8 8 0 0 0-5-7M9 12V5h6v7",
+      ],
+      [
+        "plume",
+        ["Flames & smoke", "불꽃과 연기", "炎と煙"],
+        "M12 2c0 5-6 7-6 12a6 6 0 0 0 12 0c0-3-1-5-3-7 0 2-1 3-2 3 1-4 0-6-1-8z",
+      ],
+    ],
+    [
+      ["Falls & posture", "낙상과 자세", "転倒と姿勢"],
+      [
+        "fall-review",
+        ["Fall alert replay", "낙상 경보 비교", "転倒の検出時刻"],
+        "M2 12h4l3-8 4 16 4-12 2 4h3",
+      ],
+      [
+        "dropouts",
+        ["Missing frames", "프레임 누락과 낙상", "フレーム欠落と転倒"],
+        "M3 6h18M3 18h18M4 10v4m4-4v4m8-4v4m4-4v4",
+      ],
+      [
+        "pose",
+        ["Two pose rules", "자세 판정 규칙", "姿勢の判定ルール"],
+        "M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M12 7v7 M5 9l7 2 7-2 M7 21l5-7 5 7",
+      ],
+      [
+        "fusion",
+        ["Motion & images", "동작과 영상 결합", "動きと画像"],
+        "M3 12h4l3-8 4 16 3-8h4",
+      ],
+    ],
+    [
+      ["Review events", "사건 검토", "記録を見直す"],
+      [
+        "wall",
+        ["Four-channel replay", "4채널 재생", "4画面で再生"],
+        "M3 4h18v13H3z M8 21h8 M12 17v4 M3 10h18 M12 4v13",
+      ],
+      [
+        "operations",
+        ["Operations", "운영 센터", "監視パネル"],
+        "M3 12h4l3-8 4 16 3-8h4",
+      ],
+      [
+        "review",
+        ["Event journal", "이벤트 검토", "イベントの確認"],
+        "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7",
+      ],
+      [
+        "annotation",
+        ["Mark an event", "사건 구간 기록", "区間に印を付ける"],
+        "M3 3h18v12H3zM4 20h4m3 0h9M8 6v6m6-6v6",
+      ],
+      [
+        "replay",
+        ["Video playback", "공개 영상 재생", "公開映像を再生"],
+        "M3 4h18v16H3z M10 9l5 3-5 3z",
+      ],
+    ],
+    [
+      ["Clocks & inputs", "시각과 입력 조건", "時刻と入力条件"],
+      [
+        "clocks",
+        ["Three clocks", "세 가지 시각", "三つの時刻"],
+        "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2",
+      ],
+      [
+        "offsets",
+        ["Camera offsets", "카메라 시간차", "カメラの時間差"],
+        "M3 5v14M21 5v14M7 8h9l-2-2m3 10H8l2 2M12 4v16",
+      ],
+      [
+        "inputs",
+        ["Input conditions", "영상 입력 실험", "入力条件を変更"],
+        "M4 3h4M16 3h4M3 4v4M3 16v4M21 4v4M21 16v4M4 21h4M16 21h4M7 7h10v10H7zM12 7v10M7 12h10",
+      ],
+      [
+        "timing",
+        ["Channel timing", "채널 갱신 비교", "各映像の更新間隔"],
+        "M3 12h3l2-7 4 14 3-10 2 3h4 M3 3v18h18",
+      ],
+    ],
+    [
+      ["Methods & data", "실험과 연구 자료", "実験と研究資料"],
+      [
+        "evidence",
+        ["Box overlap", "검출 근거", "検出枠の重なり"],
+        "M3 4h18v16H3z M12 4v16 M6 8h3v6H6z M15 9h3v6h-3z",
+      ],
+      [
+        "compare",
+        ["Compare models", "모델 비교", "モデル比較"],
+        "M3 5h18v14H3z M12 2v20 M6 9h3 M15 14h3",
+      ],
+      [
+        "lab",
+        ["Validation studies", "연구 검증실", "検証結果"],
+        "M9 3h6 M10 3v7L4 20h16L14 10V3 M8 14h8",
+      ],
+      [
+        "experiments",
+        ["More experiments", "추가 실험", "その他の実験"],
+        "M4 19h16M5 16l4-6 4 3 6-9",
+      ],
+      [
+        "simulation",
+        ["Synthetic scenes", "공간 시뮬레이션", "合成シーン"],
+        "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
       ],
     ],
   ];
   const links = Object.fromEntries(
-    pages.flatMap((g) => g.slice(1)).map((item) => [item[0], item]),
-  );
-  pages.splice(
-    0,
-    pages.length,
-    ...[
-      ["바로 시작", "index", "evidence", "browser", "catalog", "devices"],
-      ["관제 센터", "dispatch", "fall-review", "wall", "operations", "review"],
-      ["AI 실험실", "compare", "range", "parking", "field", "replay", "pose"],
-      [
-        "연구 자료",
-        "timing",
-        "inputs",
-        "lab",
-        "experiments",
-        "fusion",
-        "simulation",
-      ],
-    ].map(([name, ...keys]) => [name, ...keys.map((key) => links[key])]),
+    pages.flatMap((group) => group.slice(1).map((item) => [item[0], item])),
   );
   const current = location.pathname.split("/").pop().split(".")[0] || "index",
     dir = new URL("./", location.href).href;
+  // Other scripts can paint a loading message before the dictionaries arrive.
+  // Use the same precedence as i18n.js, including a no-storage browser.
+  const requested = new URL(location.href).searchParams.get("lang");
+  let initial = navigator.language.split("-")[0];
+  try {
+    initial = localStorage.getItem(dir + "language") || initial;
+  } catch {}
+  const supported = ["ko", "en", "ja"];
+  document.documentElement.lang = supported.includes(requested)
+    ? requested
+    : supported.includes(initial)
+      ? initial
+      : "en";
   const all = pages.flatMap((g) => g.slice(1)),
     name = all.find((a) => a[0] === current)?.[1];
   const original = document.querySelector(
@@ -103,6 +241,7 @@
   const ref = document.referrer && new URL(document.referrer);
   const back =
     ref &&
+    history.length > 1 &&
     new URL("./", ref).href === dir &&
     ref.pathname !== location.pathname;
   const area = document.createElement("div");
@@ -125,33 +264,134 @@
  .top a:focus-visible,.top button:focus-visible,nav a:focus-visible{outline:3px solid #3586fa;outline-offset:1px}
  @media(max-width:430px){.top{gap:4px}.top button,.top a{padding:6px;font-size:12px}.top svg{width:16px;height:16px}}
  @media(max-width:355px){.top button,.top a{padding:5px}.top #locale{width:68px;font-size:12px;padding:4px}}
- #locale{background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;border-radius:8px;padding:6px;max-width:100px}@media(max-width:550px){.top b{display:none}#locale{margin-left:auto;max-width:82px}} </style><div class="top"><button id="more" aria-label="전체 메뉴" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button><button id="back">${back ? "← 이전" : "⌂ 홈"}</button><span>Edge Vision　/</span><b>${name}</b><select id="locale" aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="theme"></button></div><button id="veil" aria-label="메뉴 닫기"></button>
- <nav aria-label="데모 이동"><a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
- ${pages.map(([group, ...items]) => "<h3>" + group + "</h3>" + items.map(([file, title, d]) => `<a href="${file === "index" ? "./" : file + ".html"}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}${title}</a>`).join("")).join("")}
- <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a></nav>`;
+ #locale{background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;border-radius:8px;padding:6px;max-width:100px}@media(max-width:550px){.top b{display:none}#locale{margin-left:auto;max-width:82px}}
+  #locale{-webkit-appearance:none;appearance:none;background-color:var(--bg);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 51%),linear-gradient(135deg,var(--muted) 51%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+  .top #locale{width:91px;max-width:91px;padding-right:22px;height:37px}
+  @media(max-width:550px){.top #locale{padding-right:19px;width:83px;max-width:83px}}
+  @media(max-width:380px){.top #locale{width:71px;max-width:71px;padding-right:16px;background-position:calc(100% - 9px) 52%,calc(100% - 5px) 52%}}
+  nav{gap:3px;scrollbar-width:thin;overscroll-behavior:contain;padding:13px 11px calc(16px + env(safe-area-inset-bottom))}
+  nav a,nav summary{white-space:normal;overflow-wrap:anywhere;min-height:38px;flex-shrink:0}
+  nav a{padding:8px 10px;gap:9px}
+  nav .brand{padding:11px 9px 15px}
+  nav #explore-link{margin-bottom:6px;min-height:43px;border:1px solid var(--line);color:var(--brand);font-weight:680;background:var(--hover)}
+  nav #explore-link:hover,nav #explore-link[aria-current]{background:var(--sel);border-color:var(--brand)}
+  details{border-top:1px solid var(--line);margin-top:2px;padding-top:2px}
+  summary{padding:10px;list-style:none;display:flex;gap:6px;align-items:center;justify-content:space-between;cursor:pointer;font-size:13px;font-weight:640;border-radius:8px;color:var(--fg)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:6px;height:6px;border-bottom:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);margin:0 2px 3px;color:var(--muted);flex-shrink:0}
+  details[open] summary::after{transform:rotate(225deg);margin-top:6px}
+  summary:hover{background:var(--hover)}
+  summary:focus-visible,select:focus-visible{outline:3px solid #3586fa;outline-offset:1px}
+  .top .discover{color:var(--brand);border:1px solid var(--line);font-weight:650;gap:6px;padding:7px 10px}
+  .top #back,.top #more,.top #theme,.top .returnHome,.top .discover,.top select{min-height:36px;justify-content:center}
+  .top #more,.top .returnHome{min-width:36px}
+  .top .discover .short{display:block;color:inherit;font:inherit}
+  .top .discover .full{display:none}
+  .top a.discover:hover{background:var(--sel)}
+  @media(min-width:780px){.top .discover .short{display:none}.top .discover .full{display:block;color:inherit;font:inherit}}
+  @media(max-width:700px){.top b{display:none}#locale{margin-left:auto}}
+  @media(max-width:550px){.top .discover,.top button,.top a{padding:6px;font-size:12px}.top #locale{font-size:13px;padding-inline:4px;max-width:78px}.top .discover{gap:4px}.top #back{font-weight:580}}
+  @media(max-width:380px){.top .discover .short{display:none}.top .discover{min-width:34px}.top #locale{width:66px;font-size:12px;padding:3px}.top #more,.top .returnHome{min-width:33px}.top #theme{padding-inline:4px}}
+  @media(max-width:330px){.top{gap:3px}.top #back{padding-inline:3px}.top{flex-wrap:wrap}}
+  @media(max-width:1100px){nav{width:min(288px,87vw)}nav a,nav summary{min-height:43px}.top{flex-wrap:wrap}.top #locale,.top #theme,.top .discover,.top .returnHome,.top #more,.top #back{min-height:39px}}
+  </style><div class="top" translate="no">
+    <button id="more" type="button" aria-controls="demo-nav" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button>
+    <button type="button" id="back"></button>
+    ${back ? '<a class="returnHome" href="./">' + icon("M3 11l9-8 9 8v10h-6v-7H9v7H3z") + "</a>" : ""}
+    <span>Edge Vision　/</span><b></b>
+    ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon(links.explore[2]) + '<span class="short"></span><span class="full"></span></a>'}
+    <select id="locale" aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
+    <button type="button" id="theme"></button></div>
+    <button id="veil" type="button" tabindex="-1" translate="no"></button>
+    <nav id="demo-nav" translate="no">
+      <a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
+      ${pages
+        .map(([group, ...items], i) => {
+          const list = items
+            .map(
+              ([file, title, d]) =>
+                `<a id="${file}-link" href="${file === "index" ? "./" : file + ".html"}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}<span></span></a>`,
+            )
+            .join("");
+          return i
+            ? `<details ${items.some(([id]) => id === current) ? "open" : ""}><summary></summary>${list}</details>`
+            : list;
+        })
+        .join("")}
+      <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a>
+    </nav>`;
   document.body.prepend(area);
   const get = (id) => root.getElementById(id);
-  if (back) {
-    const home = document.createElement("a");
-    home.className = "returnHome";
-    home.href = "./";
-    home.setAttribute("aria-label", "홈");
-    home.title = "홈";
-    home.innerHTML = icon("M3 11l9-8 9 8v10h-6v-7H9v7H3z");
-    get("back").after(home);
+  const nav = get("demo-nav");
+  const language = () => ({ ko: 1, ja: 2 })[document.documentElement.lang] || 0;
+  const t = (en, ko, ja) => [en, ko, ja][language()];
+  function themeLabel(light) {
+    get("theme").textContent = light
+      ? t("☾ Dark", "☾ 다크", "☾ ダーク")
+      : t("☀ Light", "☀ 라이트", "☀ ライト");
+  }
+  function label() {
+    const locale = ["en", "ko", "ja"][language()];
+    const home = t("Home", "홈", "ホーム");
+    const route = links.explore[1][language()];
+    get("more").ariaLabel = t("All demos", "전체 메뉴", "メニューを開く");
+    get("veil").ariaLabel = t("Close menu", "메뉴 닫기", "メニューを閉じる");
+    nav.ariaLabel = t("Demo navigation", "데모 이동", "デモの移動");
+    get("locale").ariaLabel = t("Language", "언어", "言語");
+    get("back").textContent = back
+      ? t("← Back", "← 이전", "← 戻る")
+      : "⌂ " + home;
+    if (back) {
+      const link = root.querySelector(".returnHome");
+      link.ariaLabel = link.title = home;
+    }
+    root.querySelector(".top b").textContent = name?.[language()] || brand;
+    const search = root.querySelector(".top .discover");
+    if (search) {
+      search.ariaLabel = search.title = route;
+      search.querySelector(".short").textContent = t("Demos", "데모", "デモ");
+      search.querySelector(".full").textContent = route;
+    }
+    const groups = nav.querySelectorAll("summary");
+    pages.forEach(([group, ...items], i) => {
+      if (i) groups[i - 1].textContent = group[language()];
+      for (const [file, labels] of items)
+        get(file + "-link").lastElementChild.textContent = labels[language()];
+    });
+    for (const a of root.querySelectorAll("a:not(.git)")) {
+      const start = a.getAttribute("href").split("?")[0];
+      const target = start + "?lang=" + locale;
+      if (a.getAttribute("href") !== target) a.setAttribute("href", target);
+    }
+    themeLabel(area.hasAttribute("light"));
+  }
+  label();
+  addEventListener("visionlanguage", label);
+  const active = nav.querySelector("[aria-current]");
+  function reveal() {
+    const rect = active?.getBoundingClientRect();
+    if (rect?.height && (rect.top < 10 || rect.bottom > nav.clientHeight - 12))
+      nav.scrollTop += rect.top - nav.clientHeight * 0.4;
   }
   function menu(open) {
     area.toggleAttribute("open", open);
+    document.documentElement.classList.toggle("menuShown", open);
     get("more").setAttribute("aria-expanded", open);
-    if (open)
-      (
-        root.querySelector("[aria-current]") || root.querySelector("nav a")
-      ).focus();
-    else get("more").focus();
+    if (open) {
+      const group = active?.closest("details");
+      if (group) group.open = true;
+      (active || nav.querySelector("a")).focus({ preventScroll: true });
+      reveal();
+    } else get("more").focus({ preventScroll: true });
   }
   const small = matchMedia("(max-width:1100px)");
   small.addEventListener("change", () => {
     if (!small.matches && area.hasAttribute("open")) menu(false);
+    if (!small.matches) reveal();
+  });
+  addEventListener("pageshow", () => {
+    if (area.hasAttribute("open")) menu(false);
+    if (!small.matches) reveal();
   });
   get("more").onclick = () => menu(!area.hasAttribute("open"));
   get("veil").onclick = () => menu(false);
@@ -159,7 +399,9 @@
     if (!area.hasAttribute("open")) return;
     if (e.key === "Escape") menu(false);
     if (e.key === "Tab") {
-      const items = root.querySelectorAll("nav a");
+      const items = Array.from(nav.querySelectorAll("a,summary")).filter(
+        (x) => x.getClientRects().length,
+      );
       const first = items[0],
         last = items[items.length - 1];
       if (e.shiftKey && root.activeElement === first) {
@@ -180,7 +422,7 @@
   };
   const style = document.createElement("style");
   style.textContent = `
-body{min-width:0}#demo-menu{width:96%;margin:0 auto}
+html.menuShown{overflow:hidden;overscroll-behavior:none}body{min-width:0}#demo-menu{width:96%;margin:0 auto}
 @media(min-width:1101px){html{padding-left:216px;box-sizing:border-box}body{max-width:100%;box-sizing:border-box}}
 @media(min-width:1101px) and (max-width:1240px){main,.layout,.lab{min-width:0}main{max-width:100%}}
 
@@ -201,35 +443,29 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
   function theme(light) {
     area.toggleAttribute("light", light);
     document.documentElement.classList.toggle("day", light);
-    get("theme").textContent = light ? "☾ 다크" : "☀ 라이트";
+    themeLabel(light);
   }
+  // Use one default throughout a visit, including when storage is blocked.
+  // Moving to another experiment should not invert the entire interface.
+  const preference = matchMedia("(prefers-color-scheme: dark)");
+  let manual;
   function restore() {
     try {
-      theme(
-        (localStorage.getItem(dir + "theme") ??
-          ([
-            "index",
-            "evidence",
-            "inputs",
-            "catalog",
-            "lab",
-            "experiments",
-            "devices",
-          ].includes(current)
-            ? "day"
-            : "night")) === "day",
-      );
-    } catch {
-      theme(false);
-    }
+      const saved = localStorage.getItem(dir + "theme");
+      manual = ["day", "dark", "night"].includes(saved)
+        ? saved === "day"
+        : undefined;
+    } catch {}
+    theme(manual ?? !preference.matches);
   }
   restore();
+  preference.addEventListener("change", restore);
   addEventListener("pageshow", restore);
   get("theme").onclick = () => {
-    const day = !area.hasAttribute("light");
-    theme(day);
+    manual = !area.hasAttribute("light");
+    theme(manual);
     try {
-      localStorage.setItem(dir + "theme", day ? "day" : "dark");
+      localStorage.setItem(dir + "theme", manual ? "day" : "dark");
     } catch {}
   };
   function loadScript(src, done) {

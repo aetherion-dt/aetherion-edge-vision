@@ -116,6 +116,9 @@ docs/detector-trial.md
 docs/dropouts.ja.md
 docs/dropouts.ko.md
 docs/dropouts.md
+docs/explore.ja.md
+docs/explore.ko.md
+docs/explore.md
 docs/fall-review.ja.md
 docs/fall-review.ko.md
 docs/fall-review.md
@@ -243,6 +246,15 @@ docs/images/dropouts/replay.ko.jpg
 docs/images/dual.png
 docs/images/duel.png
 docs/images/experiments.png
+docs/images/explore/camera.ja.jpg
+docs/images/explore/camera.jpg
+docs/images/explore/camera.ko.jpg
+docs/images/explore/gallery.ja.jpg
+docs/images/explore/gallery.jpg
+docs/images/explore/gallery.ko.jpg
+docs/images/explore/phone.ja.jpg
+docs/images/explore/phone.jpg
+docs/images/explore/phone.ko.jpg
 docs/images/fall-review/analysis.ja.jpg
 docs/images/fall-review/analysis.jpg
 docs/images/fall-review/analysis.ko.jpg
@@ -594,6 +606,7 @@ research/campus_trial.py
 research/caption.py
 research/capture-bands.cjs
 research/capture-clocks.cjs
+research/capture-explore.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
 research/capture-incident.cjs
@@ -637,6 +650,7 @@ research/check-dropouts.cjs
 research/check-dual.cjs
 research/check-endurance.cjs
 research/check-evidence.cjs
+research/check-explore.cjs
 research/check-fall-brief.cjs
 research/check-fall-monitor.cjs
 research/check-fall-review.cjs
@@ -955,6 +969,7 @@ research/worker-plan.json
 research/worker-runs.json
 research/worker-v1/dispatch.js.txt
 research/worker-v1/measure-workers.cjs.txt
+research/worker-v1/navigation.js.txt
 research/world.cjs
 research/world.py
 test_action_study.py
