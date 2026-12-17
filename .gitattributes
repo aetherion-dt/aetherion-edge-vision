@@ -473,3 +473,5 @@ explore-tasks.js text eol=lf
 explore.css text eol=lf
 docs/images/guide/sha256.txt text eol=lf
 docs/images/guide/*-narrow*.svg text eol=lf
+research/elapsed-plan.json text eol=lf
+research/elapsed-macos-arm64.txt text eol=lf

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "base": "4f984a048c6356a523271a64e187766f7cd39efd",
+  "question": "At the same average sampling rate, how many one-second links change when a motion tracker receives the elapsed time between observations instead of their average interval?",
+  "scope": "Exploration on two views of one known scripted session. The strip-mask results and published baseline counts are already known. We inspected tracker source and smoke-tested anonymous synthetic boxes. The actual time intervention, irregular schedules and results from this additional tracker are still unobserved at this commit. No new site, incident detection, appearance features, cross-camera association, persistent identity or model ranking.",
+  "source": {
+    "name": "Toulouse Campus Surveillance Dataset (ToCaDa)",
+    "version": "2.0.0",
+    "doi": "10.5281/zenodo.3697806",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/3697806",
+    "scenario": 2,
+    "cameras": [
+      17,
+      24
+    ],
+    "reuse": "Use the exact selection, history, masks, annotations, detections and binding rules in research/bands-plan.json. Recreate the decoded BGR and detection list digests for each detector and view in research/bands-runs.json before scoring. No detector retraining or cutoff selection."
+  },
+  "pins": {
+    "research/bands-plan.json": "89b07e3942190b604789e561fbef56b2703cb8eb1442c12313cc7b0ab1731ac5",
+    "research/bands-runs.json": "0d70d0634126ce09771c79597218c85f3a9475958574ef5108eb89af90c1b0fb",
+    "research/bands_trial.py": "658ffb2a72e432ff3562b412bf08ee9631aa3c575d75d95700167bfab151e934",
+    "research/bands_inputs.py": "2dfcaaf49d5c8dff094a10a5bf6f7ba6c25a5c8257c082ac566212f2fc2714e8",
+    "research/bands_methods.py": "19577710f5a545eb20bedf7ded494d9cf7140fb377005fcd5cd916bef6b089ab",
+    "research/bands_score.py": "f6aab01e681df51f06028eb1166c385c7b84f9beea49e3de78bebecb4c68f146",
+    "research/bands-native.cjs": "c3212b06abb5559698c00e8f892c861edf724e538339715b3f3ca8cabaa9fe09",
+    "research/elapsed-macos-arm64.txt": "5f8f88006d81e5204c1ac4b0b6ce47ff8506512b77ab3bc511ef29e629e56e74",
+    "track.js": "ee5389ed0a7f4457dbd26cb223afcd1798671ed2cb738d2ad709bbdbadf00acd",
+    "outputs/bands-study.json": "07415d1643e66c55de2351322a258e37586410ba4303949ddb5bdada1819e0bc"
+  },
+  "selection": {
+    "tickSeconds": [
+      1,
+      6
+    ],
+    "windows": {
+      "17": 263,
+      "24": 192
+    },
+    "pairs": {
+      "17": 432,
+      "24": 279
+    },
+    "models": [
+      "scale",
+      "vehicle"
+    ],
+    "names": {
+      "scale": "YOLO26s",
+      "vehicle": "YOLO11n"
+    },
+    "endpointCut": 0.35,
+    "iou": 0.5,
+    "inputCut": 0.15
+  },
+  "schedules": {
+    "dense": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "even": [
+      -6,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      6
+    ],
+    "early": [
+      -6,
+      -4,
+      -2,
+      0,
+      1,
+      2,
+      6
+    ],
+    "late": [
+      -6,
+      -4,
+      -2,
+      0,
+      4,
+      5,
+      6
+    ],
+    "edges": [
+      -6,
+      -4,
+      -2,
+      0,
+      1,
+      5,
+      6
+    ],
+    "two": [
+      -6,
+      -3,
+      0,
+      3,
+      6
+    ],
+    "one": [
+      -6,
+      0,
+      6
+    ]
+  },
+  "conditions": "Tick 0 and tick 6 are the two clear endpoints. Always include the clear warm-up from tick -6. All schedules compare clear frames and a synthetic strip mask on intermediate frames strictly between 0 and 6. Omit the duplicate mask at 1 Hz. The measured video clock advances by 5000/30000 seconds per tick. Skip absent frames, passing no empty updates. An observed frame with zero detections remains an update. Irregular 3 Hz schedules have their longest gap at the end, start or middle respectively.",
+  "methods": [
+    "local",
+    "byte",
+    "oc",
+    "arc",
+    "mean",
+    "timed"
+  ],
+  "baseline": "Use the exact local, ByteTrack, OC-SORT and ARC-SORT adapters in research/bands_methods.py. Use the nominal update count per second for package frame-rate options. Preserve the actual timestamps for the local rule. Report all four for context and reproduce the old uniform-schedule outcome totals exactly. They have different initiation rules and cannot isolate the clock effect.",
+  "external": {
+    "name": "Ultralytics Tracker",
+    "paper": "https://arxiv.org/abs/2612.14102v1",
+    "release": "https://github.com/ultralytics/ultralytics/releases/tag/v8.4.244",
+    "version": "8.4.244",
+    "package": "https://pypi.org/project/ultralytics/8.4.244/",
+    "license": "AGPL-3.0",
+    "upstream": "https://github.com/ultralytics/ultralytics/tree/v8.4.244",
+    "execution": "Optional unmodified external package in a separate local process. Exchange anonymous box lists in memory and return only endpoint index correspondences. No image, detector features, track numbers, raw identities or embeddings returned. No model download or upstream source included.",
+    "files": {
+      "trackers/ultralytics_tracker.py": "24541f824b7a5a9c78c3e8e1b812444e1252cd69f0dc0e7b4d68478a54110521",
+      "cfg/trackers/ultralytics-tracker.yaml": "a5b3a555f187b7d920ab21a5e34a76d8c101fb9f7ab2b009a6faa9b855591b6e"
+    },
+    "settings": {
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.55,
+      "max_age": 10.0,
+      "with_reid": false,
+      "conf_thresh": 0.1
+    },
+    "inputs": "Detection boxes float32 xyxy, confidence, class 0, original 1080 by 1920. No image, features, optical flow or pre-NMS candidates. Use returned detection indices. Fresh instance for each sequence, no interpolation, post-hoc merging or state outside two seconds. The paper's end-to-end configuration is not evaluated.",
+    "clock": {
+      "mean": "Use 2/(number of observations minus 1) seconds for each step. This is a deliberately fixed clock control.",
+      "timed": "Pass the difference of consecutive scheduled ticks divided by six. Use the mean interval on the initial tick only. Pass actual inter-observation gaps, never wall time or a time since the last box."
+    }
+  },
+  "primary": {
+    "detector": "scale",
+    "schedule": "early",
+    "mask": true,
+    "before": "mean",
+    "after": "timed",
+    "metric": "Net change in correct one-second links per all eligible pairs by camera. The complete history, images and detector lists are identical within each pair. Show both directions of change, net count and percentage points. No pooling, p-values or independent-site claims. Keep a null or adverse result.",
+    "sensitivity": "Group by floor(start second / 30). Publish the range of count differences when each occupied block is removed in turn. Overlapping windows and cameras are dependent. This is not a confidence interval."
+  },
+  "secondary": "Show every schedule with and without the intermediate mask for both models and both views. For each condition retain all six outcome totals by method, a paired table of mean versus timed, and paired correct gains and losses against the timed variant. Compare each irregular schedule to the uniform three-per-second pattern for each method using paired gains and losses. Those schedule changes can change the actual frames, so they do not isolate timing. Include a common-start count when comparing methods.",
+  "outcomes": [
+    "miss",
+    "withheld",
+    "lost",
+    "other",
+    "unverified",
+    "same"
+  ],
+  "checks": "Two complete independent CPU passes must agree on all report bytes per camera and detector. Verify uniform interventions agree on each observed association, all methods have the same endpoint availability, pre-gap states cannot depend on future masks or schedules with identical history, and input hashes remain fixed. Check exact two-way accounting of every outcome, including other-person and unverified links. Publish counts and hashes only. Stop on divergence and document any protocol amendment before retry."
+}

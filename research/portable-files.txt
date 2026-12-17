@@ -764,6 +764,8 @@ research/distant.py
 research/drop_eval.py
 research/edge_precision.py
 research/edge_probe.py
+research/elapsed-macos-arm64.txt
+research/elapsed-plan.json
 research/expanded.py
 research/experiment-v02.ja.md
 research/experiment-v02.ko.md
