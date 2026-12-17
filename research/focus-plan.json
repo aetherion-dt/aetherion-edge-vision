@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "baseline": "40a053e8dc792856dca6bd34da9a69829dfecc81",
+  "question": "On the very same detected people, does re-running the helmet model on an automatic crop recover correctly localized signals, and how many does it lose? What is the compute and abstention cost?",
+  "exposure": "Exploratory. Previous full and tiled results on the nine frames, sensitivity labels, the six-frame gap and prior use of validation labels for a head-crop experiment were known. No results of this new crop test were used to set the following rules. No held-out site, worker identity, compliance or model ranking claims.",
+  "site": {
+    "source": "https://zenodo.org/records/14884208",
+    "terms": "CC BY-SA 4.0",
+    "inputs": "c303198351e31bb4a51689988ec41f47aa2d500e50acece4595f777fac5e861d",
+    "grouping": "5d408765b91f122520bc486383ae53edb29a5470690cfbfa6737f9d2c67a2a32",
+    "rule": "Use all nine fixed originals, then the six previously flagged for retention as a sensitivity analysis. Report small person matches, signals and abstentions only. Person labels, no individual helmet labels. No private pixels or coordinates in published counts."
+  },
+  "ppe": {
+    "source": "https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip",
+    "sha256": "e5817aa9c73f33e525d76ca6bc6af4e4eac9dcea9bcfef1cfd1a71c09fbc1232",
+    "terms": "Ultralytics team, November 2026, CC BY 4.0. Contains both collected and generated images. Match the exact archive, not a replacement at the same URL.",
+    "rule": "Use all 200 val images sorted by name. No filtering based on model responses. Include images with no gear references. Two runs per image: decoded native and a simulated small-target stress view, long edge exactly 480 px (linear resize, round half up), centered on a flat 1920 x 1080 canvas filled with 114. Transform labels identically. Padding is not real camera distance. No use of person or helmet labels for crop selection."
+  },
+  "models": {
+    "scale": [
+      "qtpose/yolo26s-detect-onnx/resolve/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5/yolo26s_detect.onnx",
+      "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80"
+    ],
+    "ppe": [
+      "haroonx02/construction-ppe-yolo11n/resolve/ca72a12b15efcbcac31b5f4664f7bd9771914459/onnx/yolo11n_ppe.onnx",
+      "86b1681ce1142e35c34ce9330a83d0ea17db7039b9b576ad2256c84737ad85e5"
+    ],
+    "newppe": [
+      "mpa-17/yolo26s-construction-ppe/resolve/c96a0853f101d74fee5f253b62922b0f38cf86d0/best-fp32.onnx",
+      "1bc1afe9aa97b08c64b400b828e917817d32ec0be558a598cddb2036af5e49d5"
+    ]
+  },
+  "rf": {
+    "source": "https://huggingface.co/infra-intelligence/ppe-rfdetr-small",
+    "commit": "9e01a6f2b8d434df6ca9c664711eb0d07e18c076",
+    "terms": "Apache-2.0 (upstream weights and NOTICE)",
+    "files": {
+      "ppe_head_cls_v1.onnx": "a741e51e698a02d1611cd86bf7cbc0badc1784e0ac607791f124c5d203048c38",
+      "ppe_rfdetr_small_v1.onnx": "bda7b9bc61290d315ad37fb272e50b0c97d37cd678b6083a77fa662f3ab45670"
+    },
+    "rule": "Additional arm, same slots. Use head output only at >=0.30 of the RF-DETR Small ONNX detector (raw RGB, linear stretch to 512). For eligible heads run the upstream DINOv2-small head ONNX classifier on a 1.30x square crop (raw RGB, black pad, PIL bicubic 224, class boundary 0.50). Use full original pixels for that classifier, no synthetic fallback heads. These are head boxes, not helmet boxes. Report separately. No across-family accuracy leaderboard."
+  },
+  "slots": {
+    "detector": "scale",
+    "view": "squares",
+    "minScore": 0.35,
+    "limit": 4,
+    "rule": "Exactly two overlapping windows from site_trial.partition. Sort restored person detections by descending score, stable ties. Keep at most four; report overflow and missed people. All methods share these boxes. No tracking between frames."
+  },
+  "views": [
+    "full",
+    "squares",
+    "wide",
+    "focus"
+  ],
+  "windows": "One full image, two overlapping vertical regions, or one square per retained person at two scales. Tight side = min(short image edge, max(96, ceil(1.25 * person height), ceil(1.5 * width))). Wide side = min(short edge, 2 * tight side). Center on person midpoint x and y = top + 0.34 * height. Round left/top half up, translate inside image. Both targeted arms use the same call count, even if their windows coincide.",
+  "assign": "YOLO PPE classes and NMS as in site_trial.py with inclusive 0.35 score. Keep evidence if its center is inside exactly one retained person's top 40% (left/top included, right/bottom excluded). For targeted crops the owner must be that person. Ignore ambiguous locations and count them. Strongest per class and slot wins, stable ties. Missing or conflicting evidence abstains. A missing person proposal is a separate failure. Never infer missing helmet from a lack of evidence.",
+  "metrics": "For each of helmet (0) and visible no-helmet (6) independently, greedily match non-abstained boxes of the same class, descending score, IoU >= 0.50, at most one per label. Count every reference including missed proposals and overflow. Report true matches, extra boxes against supplied labels, missed references, precision/recall and paired gained/lost references against full. Matching does not establish worker identity. Also compare focus with wide. On construction scenes, match retained people to person labels first, then count evidence for small matches. No correctness score for these helmet signals.",
+  "primary": "Native 200 validation images, YOLO26s PPE, focus versus full, visible no-helmet matches, extras and misses. Keep helmet and no-helmet separate. YOLO11n PPE, RF head signal, stress view, fixed split and wider crops are diagnostic. Do not optimize thresholds or ship a new default based on this pilot.",
+  "timing": "One CPU thread per model, two warmups, rotate view order per image. Report calls and per-image median and p95 of measured preprocessing, inference, coordinate restoration and assignment. Separate shared person pass. No decoding, annotation scoring, downloads, or model startup in times. Browser timings are measured separately. No expansion of the dataset into independent sites by counting crops or repeated views.",
+  "publication": "Code and aggregates only for these studies, no weights, video, private stills, names, or coordinates. Browser examples are separate permission-checked public samples. Private user inputs stay in memory."
+}
