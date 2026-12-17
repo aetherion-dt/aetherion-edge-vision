@@ -123,6 +123,7 @@
         "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES" +
         (index() ? "." + lang() : "") +
         ".md";
+      $("camTorso").href = "browser.html?study=torso&lang=" + lang();
       $("camStudy").href = "browser.html?study=crop&lang=" + lang();
       populate();
       form();

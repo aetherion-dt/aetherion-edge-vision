@@ -6,6 +6,8 @@
 
 > **研究用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
 
+**[何度ずらしても同じ位置に出る関節は、正しいのか](pose-check.ja.md)** · [3種類を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=ja) · [検証グラフ](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ja)
+
 **まずは駅の通路で試します。** 上の比較画面で2.80秒の場面を実行し、一人の上で境界線を動かします。**2画面** にすると、その人に対する二つの推定を同時に見られます。画面の幅が狭いときは上下に並びます。追跡番号はAとBで別々に振り、実行の終了時に破棄します。
 
 <picture>

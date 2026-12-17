@@ -6,6 +6,8 @@
 
 > **Research preview only. Never use these signals for safety decisions or emergency alerts.**
 
+**[Can a pose be stable and still be wrong?](pose-check.md)** · [Three models](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=en) · [See the counts](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=en)
+
 **Start at the station.** Open the comparison above and run the sample at 2.80 s. Slide the divider over one traveler. Choose **Two views** to see both predictions for that person at once. On a narrow screen the views stack. A and B have separate track numbers that last only for that run.
 
 <picture>

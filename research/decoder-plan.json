@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "question": "Does a canvas read hint change the number of eligible poses when the JPEG, browser and CPU inference pipeline are held fixed?",
+  "timing": "Frozen after the torso validation and before any browser decoding of these 296 study images in this experiment. This is an extension on a known cohort. An engineering check on a public station poster revealed differences in pixels between Chrome canvas paths and different RF counts between default browser and OpenCV RGB inputs. The poster is not part of the cohort.",
+  "scope": "Paired, descriptive reproducibility audit. One machine and two browser builds. A browser hint may be ignored. A change cannot be assigned to JPEG decoding alone, GPU hardware, ICC conversion or a specific library. A visual change need not affect a pose. No new accuracy, speed, temporal, or safety claim.",
+  "inputs": {
+    "preregistration": "research/torso-plan.json",
+    "planSHA256": "f19040b81b6d6f28a9cc7aa9346b42dbf6336e0ce7e29bc2c07486cf2b46fa9c",
+    "collectorSHA256": "09f7eb8c2c392ae83535aab929d6d3a5fad348a21a25a84e8c70ed44f64f90d9",
+    "comparisonSHA256": "73e9b0205c3961d7685ac4235cec4072376fe1d9fdca25c6989bb045827c7f82",
+    "cohort": "All 296 original val2017 JPEGs in the prior order, 469 complete labels, same license and access terms. Prior header scan found 144 with nonempty ICC data. No active EXIF orientation. No additional selection or tuning.",
+    "stack": "Same macOS arm64 host and native CPU inference as the torso study. System Chrome 159 and Playwright WebKit 26.4, headless. Log exact versions, dimensions and unexpected errors. Use fresh browser contexts in separate runs.",
+    "variants": [
+      "cv: OpenCV 4.12 color decode to 8-bit RGB, ignore orientation",
+      "cd: Chrome JPEG, default 2d context",
+      "ch: Chrome JPEG, 2d with willReadFrequently true",
+      "wd: WebKit JPEG, default 2d context",
+      "wh: WebKit JPEG, 2d with willReadFrequently true"
+    ],
+    "canvas": "Image.decode on an image with a blob URL in an isolated local page. New canvas and one draw per variant, drawImage to original integer width and height. Read once via getImageData at the full dimensions. Assert fully opaque. Return RGB to the local CPU process. Keep browser defaults including color handling. No resize, data upload, external page requests or browser ONNX in the cohort.",
+    "control": "Encode the OpenCV BGR array with cv2.imencode PNG (no metadata from the original). Decode the resulting lossless image via both canvas paths in both browsers. Record differences against cv. Do not infer on these controls. Report any mismatch and limit attribution accordingly.",
+    "outputs": "Call the same frozen CPU input, graph, decode, eligibility and matching functions at original scale, zero shift only. Use the same native model versions and thresholds as the torso study. Share computation only for identical RGB bytes within one photo. Count actual forward passes. Verify the cv branch against all per-photo eligible, ignored, matched and correct counts in the published records."
+  },
+  "analysis": {
+    "primary": "For each model, count photos with different eligible pose totals between cd and ch, over all 296 photos, before annotation-based ignores. Report increases, decreases and ties. Keep all models separate. No pooled ranking.",
+    "secondary": "Use all ten distinct pairs in variant order. Report photos with changed pixels, changed channel bytes, absolute channel differences, peak difference, and counts of photos with a different set of correct targets (10% torso RMS after one-to-one matching). Include changes in target sets despite equal eligible counts. Report per-variant eligible, ignored, matched and correct totals and paired gains and losses in correct targets. Stratify by ICC presence, without causal interpretation.",
+    "repeat": "Two complete runs in distinct processes with fresh browsers. Compare per-photo records and pooled RGB and inference digests. If runs differ, publish both summaries and report that difference. No choosing a preferred run.",
+    "release": "No photos, coordinates, pixel fragments, ICC contents, raw scores, target IDs or identities. Publish counts by ordinal and dataset-level digests. A public, separately credited poster can illustrate the mechanism without republishing study images."
+  }
+}

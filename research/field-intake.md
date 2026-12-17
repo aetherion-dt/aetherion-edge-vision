@@ -3,9 +3,9 @@
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
 <!-- clocks -->
-**We have accepted 0 independent field recordings and verified 0 event-free hours.** The initial discovery reports retain their original 348 full-file fingerprints. The active intake check now excludes **1,676 distinct SHA-256 fingerprints**, 36 legacy SHA-1 values and three byte prefixes. Files include photographs, excerpts and originals. Counting hashes does not count independent recordings.
+**We have accepted 0 independent field recordings and verified 0 event-free hours.** The initial discovery reports retain their original 348 full-file fingerprints. The active intake check now excludes **1,972 distinct SHA-256 fingerprints**, 36 legacy SHA-1 values and three byte prefixes. Files include photographs, excerpts and originals. Counting hashes does not count independent recordings.
 
-[Receipt of added exclusions](field-exposure.json) · [Local checks](field_exposure.py) · [Construction camera clock audit](../docs/clocks.md). The additional checks cover 1,328 new whole-file hashes after deduplication, including 49 FIRESENSE videos, the MEVA and campus recordings, eleven IITU members, still-image studies and published crops. The two additional prefixes cover old screening files whose full extent we cannot certify.
+[Receipt of added exclusions](field-exposure.json) · [Local checks](field_exposure.py) · [Construction camera clock audit](../docs/clocks.md). The additional checks cover 1,624 new whole-file hashes after deduplication, including 49 FIRESENSE videos, the MEVA and campus recordings, eleven IITU members, still-image studies and published crops. The two additional prefixes cover old screening files whose full extent we cannot certify. The [296 additional COCO images](torso-exclusions.json) in the [pose check](torso-plan.json) are also excluded. Only the fingerprints are published.
 
 [The S09 video crop and its JPEG](../outputs/site-excerpt.json) add two file hashes from an already reviewed camera. Both derivatives and their source stay outside the independent test set.
 

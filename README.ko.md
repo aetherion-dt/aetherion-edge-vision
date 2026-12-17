@@ -25,6 +25,9 @@
 
 설치 없이 바로 열 수 있습니다. [내 파일](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=file&mode=run)이나 [웹캠](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=camera&mode=run)으로 가능한 실험을 찾은 뒤 입력을 고르고 모델을 실행하세요. 처음에는 가중치와 추론 엔진을 내려받을 수 있습니다. 화면과 검색은 한국어·영어·일본어를 지원합니다.
 
+**[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ko)** · 자세 모델 3종<br>
+비교선을 뒤쪽 승객 위로 옮겨 RF-DETR Keypoint Preview와 YOLO 두 모델을 비교하세요. 296장으로 확인해 보니 같은 수의 자세를 고를 때 다섯 번 실행하는 방법이 점수순으로 고르는 방법보다 낫다는 뚜렷한 근거는 없었습니다. [검증 차트](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ko) · [실행 방법과 판정 기준](docs/pose-check.ko.md) · [결과 파일](outputs/torso-check.json)
+
 **[역에서 같은 사람의 자세 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ko)** · 브라우저 추론<br>
 YOLO11n과 YOLO26n을 함께 실행하세요. 비교선을 옮기거나 **두 화면**을 선택하세요. 내 영상의 원본을 감추려면 **뼈대만**을 선택하세요.
 
@@ -46,14 +49,14 @@ YOLO11n과 YOLO26n을 함께 실행하세요. 비교선을 옮기거나 **두 �
 **[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=ko)** · 브라우저 추론<br>
 AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사례 네 편 재생](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko&clip=inspect)은 가중치가 필요 없습니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&amp;clip=hall&amp;at=2.8&amp;pair=1&amp;line=59&amp;lang=ko">
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&amp;detail=1&amp;lang=ko">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/camera-lab/phone.ko.jpg">
-    <img src="docs/images/camera-lab/pair.ko.jpg" alt="Chrome에서 같은 시각의 역 통로 영상을 두 모델로 분석한 화면. 휴대폰 화면은 원본을 가리고 뼈대만 표시합니다." width="100%">
+    <source media="(max-width: 640px)" srcset="docs/images/pose-check/phone.ko.jpg">
+    <img src="docs/images/pose-check/live.ko.jpg" alt="Chrome에서 역 통로를 확대했습니다. 넓은 화면은 직접 실행한 결과이며 휴대폰 화면은 저장된 뼈대입니다." width="100%">
   </picture>
 </a>
 
-<sub>Chrome · WASM · Slleong · Kwasa Damansara Station 2 · CC0 · [무음 발췌·결과 표시](media/SOURCES.ko.md) · [화면 사용법](docs/explore.ko.md)</sub>
+<sub>Chrome · 넓은 화면은 WebGPU + WASM 직접 실행 · 좁은 화면은 WASM 저장 결과 · Slleong · Kwasa Damansara Station 2 · CC0 · [무음 발췌·결과 표시](media/SOURCES.ko.md) · [화면 사용법](docs/explore.ko.md)</sub>
 
 ## 브라우저가 두 모델을 비교하는 과정
 

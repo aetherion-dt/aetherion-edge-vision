@@ -168,6 +168,66 @@ window.demoTasks = [
     ],
   },
   {
+    key: "triopose",
+    to: "browser.html?study=torso",
+    tags: ["people", "tracking"],
+    kind: "run",
+    sources: "pcf",
+    aliases:
+      "RF-DETR Keypoint Preview YOLO11n YOLO26n pose repeatability torso joints pixels camera webcam 자세 뼈대 세 모델 가림 웹캠 姿勢推定 骨格 比較 ウェブカメラ",
+    text: [
+      [
+        "Three models, one frame",
+        "Slide between two sets of joints, then run all three on one image. See what survives four tiny shifts.",
+      ],
+      [
+        "한 장면, 세 가지 자세 모델",
+        "비교선을 움직여 관절 위치를 맞대 보세요. 같은 장면을 4픽셀씩 옮겨도 자세가 유지되는지 직접 확인할 수 있습니다.",
+      ],
+      [
+        "同じ場面で3つの姿勢推定モデルを比較",
+        "境界線を動かして関節の位置を見比べ、映像を上下左右に4画素ずつずらしても同じ姿勢が残るか試せます。",
+      ],
+    ],
+    own: [
+      [
+        "Test three models on your device",
+        "Choose a video or webcam and check the same frame with RF-DETR and the two lighter models.",
+      ],
+      [
+        "내 영상으로 자세 모델 3종 비교",
+        "동영상이나 웹캠에서 같은 프레임을 골라 RF-DETR과 두 경량 모델로 분석합니다.",
+      ],
+      [
+        "手元の映像で3モデルを実行",
+        "動画やウェブカメラの同じコマを、RF-DETRと2つの軽量モデルで解析します。",
+      ],
+    ],
+  },
+  {
+    key: "torsoaudit",
+    to: "browser.html?study=torso&panel=labels",
+    tags: ["people"],
+    kind: "study",
+    sources: "p",
+    aliases:
+      "landmark calibration COCO visibility pose abstention labels score 정답 주석 가림 관절 정확도 검증 위치 誤差 遮蔽 検証",
+    text: [
+      [
+        "Can a repeatable pose be wrong?",
+        "Compare the shoulder and hip estimates with human annotations. Hold the number of accepted poses constant.",
+      ],
+      [
+        "같은 자세가 반복되면 정확할까?",
+        "같은 수의 자세를 골랐을 때 어느 방법이 사람이 표시한 어깨와 골반 위치에 더 가까운지 확인합니다.",
+      ],
+      [
+        "同じ姿勢が何度も出れば正確？",
+        "採用する件数をそろえ、人が付けた肩と腰の位置に近い推定がどれだけ残るか比べます。",
+      ],
+    ],
+  },
+  {
     key: "pairpose",
     to: "browser.html?model=multi&clip=hall&at=2.8&pair=1",
     tags: ["tracking", "people", "fall"],

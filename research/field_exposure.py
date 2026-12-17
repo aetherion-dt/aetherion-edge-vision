@@ -21,6 +21,7 @@ ROOT = media.ROOT
 PIN = "d5271e31cb33257f8585decc2457955b4dd8f16cf0b316128f37b420d9e819eb"
 EXCERPT = "44b4f87c420d9f65c226853699b9c43d7165502bd1db3965ec5256f1ae3ff771"
 RECEIPT = "research/field-exposure.json"
+TORSO = "5f9f591863c4aae2c7bbf09669e3c90bc2337580cf61dd204c20f28c40251d9c"
 COUNTS = dict(coco=900, warehouse=72, construction=200, flame=27, smoke=22, screened=8)
 check = media.require
 
@@ -40,6 +41,11 @@ def inventory(receipt):
         check(groups[k] == sorted(set(groups[k])) and len(groups[k]) == expected,
               "Repeated or missing archive entry")
     groups = {k: set(v) for k, v in groups.items()}
+    check(media.digest("research/torso-exclusions.json") == TORSO, "Changed keypoint study inputs")
+    rows = media.read("research/torso-exclusions.json")
+    check(len(rows) == 296 and rows == sorted(set(rows)) and not set(rows) & groups["coco"],
+          "Duplicate or missing comparison photos")
+    groups["torsoValidation"] = set(rows)
     assets = receipt["assets"]
     for path, expected in assets.items():
         check(media.digest(path) == expected, "Reviewed public file changed")
@@ -81,6 +87,7 @@ def supplement(prior):
                    fullSHA256=len(all_files), prefixSHA256=len(prefixes + extra),
                    groupSizesBeforeUnion={k: len(groups[k]) for k in sorted(groups)},
                    movingExcerptSHA256=EXCERPT, exposureReceiptSHA256=PIN,
+                   poseComparisonSHA256=TORSO,
                    exposureCodeSHA256=media.digest("research/field_exposure.py"))
     return details, all_files, set(legacy), prefixes + extra
 

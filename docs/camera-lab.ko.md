@@ -6,6 +6,8 @@
 
 > **연구 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
+**[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](pose-check.ko.md)** · [세 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=ko) · [검증 차트](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ko)
+
 **먼저 역 통로로 가 보세요.** 위의 자세 모델 비교를 열고 2.80초에서 실행하세요. 비교선을 한 사람 위로 움직이다가 **두 화면**을 누르면 같은 사람에 대한 두 결과를 동시에 볼 수 있습니다. 좁은 화면에서는 위아래로 나옵니다. 추적 번호는 A와 B가 따로 매기며 실행을 끝내면 사라집니다.
 
 <picture>

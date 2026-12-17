@@ -1,5 +1,6 @@
 // English, Korean and Japanese. All numbers come from the current run.
 window.cameraWords = {
+  torso: ["Three pose models", "자세 모델 3종", "姿勢推定を3モデルで比較"],
   title: [
     "Run vision models in this browser",
     "브라우저에서 영상 분석하기",

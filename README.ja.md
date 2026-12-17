@@ -25,6 +25,9 @@
 
 公開デモはインストール不要です。[手元のファイル](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=file&mode=run)や[ウェブカメラ](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=camera&mode=run)で使えるデモを探し、入力を選んで実行します。初回はモデルの重みと実行環境の取得が必要な場合があります。画面表示と検索は日本語・英語・韓国語に対応しています。
 
+**[何度ずらしても同じ位置に出る関節は、正しいのか](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ja)** · 3種類の姿勢推定モデル<br>
+境界線を奥の乗客に重ね、RF-DETR Keypoint Previewと2種類のYOLOを見比べます。写真296枚で採用件数をそろえると、5回推論する方法がスコア順の選び方を上回るという明確な結果は得られませんでした。 [検証グラフ](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ja) · [操作方法と判定基準](docs/pose-check.ja.md) · [集計結果](outputs/torso-check.json)
+
 **[駅の同じ人物で姿勢推定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ja)** · ブラウザ推論<br>
 同じコマをYOLO11nとYOLO26nで解析し、境界線を動かすか **2画面** に切り替えます。手元の映像を隠すには **骨格のみ** を選びます。
 
@@ -46,14 +49,14 @@
 **[4画面の監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=ja)** · ブラウザ推論<br>
 推論を開始し、イベントを選んで該当フレームを確認します。[4つの事例の再生](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ja&clip=inspect)にモデルの取得は不要です。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&amp;clip=hall&amp;at=2.8&amp;pair=1&amp;line=59&amp;lang=ja">
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&amp;detail=1&amp;lang=ja">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/camera-lab/phone.ja.jpg">
-    <img src="docs/images/camera-lab/pair.ja.jpg" alt="駅の通路の同じコマをChromeで2つのモデルにかけた結果。スマートフォンでは骨格だけを表示。" width="100%">
+    <source media="(max-width: 640px)" srcset="docs/images/pose-check/phone.ja.jpg">
+    <img src="docs/images/pose-check/live.ja.jpg" alt="Chromeで駅の奥を拡大。大画面はその場で実行した結果、スマートフォン表示は保存した骨格です。" width="100%">
   </picture>
 </a>
 
-<sub>Chrome · WASM · Slleong · Kwasa Damansara Station 2 · CC0 · [音声なしの抜粋・推定結果を表示](media/SOURCES.ja.md) · [画面の使い方](docs/explore.ja.md)</sub>
+<sub>Chrome · 大画面はWebGPU + WASMで実行 · スマートフォン表示はWASMの保存結果 · Slleong · Kwasa Damansara Station 2 · CC0 · [音声なしの抜粋・推定結果を表示](media/SOURCES.ja.md) · [画面の使い方](docs/explore.ja.md)</sub>
 
 ## ブラウザで2つのモデルを比べる仕組み
 

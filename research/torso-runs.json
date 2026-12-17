@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "preregistration": "04c083b8d4cc64371e1f0cbb5704acc58b1b9eed",
+  "inputsVerified": true,
+  "stack": [
+    "3.12.11",
+    "Darwin",
+    "arm64",
+    "2.2.6",
+    "4.12.0",
+    "1.32.0"
+  ],
+  "independentProcesses": 2,
+  "callsEach": 8880,
+  "rawOutputStreamsEach": {
+    "fall": "483ea1dd5ac99e2f02941e267214c301b3321833cec9d0b024c4eab36a3c5a23",
+    "multi": "0358d9b6d4e2f1b98ca29c43d4bb09fc2cd8a3a04584b63b6340c7255ae1cbb6",
+    "rf": "52f5c51f59991a3d265e82c9293955aab17b889cda88ee49c1259d2e31a87310"
+  },
+  "recordsSHA256": [
+    "73e9b0205c3961d7685ac4235cec4072376fe1d9fdca25c6989bb045827c7f82",
+    "73e9b0205c3961d7685ac4235cec4072376fe1d9fdca25c6989bb045827c7f82"
+  ],
+  "byteIdentical": true,
+  "summarySHA256": "02131b79441f96f22000878084bb5b5226369a840522d51a76e4095531b26865",
+  "collectorSHA256": "09f7eb8c2c392ae83535aab929d6d3a5fad348a21a25a84e8c70ed44f64f90d9",
+  "scoreSHA256": "99d59b0c47b8e685e3a70c47f2181e7edd1ae7adf31c75d98e1064a375cdebc4",
+  "referenceChecks": {
+    "script": "research/torso_parity.py",
+    "purpose": "RF-DETR preview, two separate engineering checks on credited public posters outside the validation set. Compare the matching queries after official clipping. The network comparison uses official postprocessing of PyTorch and ONNX outputs and a 0.25 person score filter before the torso gate.",
+    "columns": [
+      "maximum absolute score difference",
+      "maximum box coordinate difference in px",
+      "maximum keypoint component difference (xy in px, score unitless)"
+    ],
+    "emptyCase": "No detections after the person score filter. Network maxima do not apply.",
+    "cases": [
+      {
+        "file": "media/hall.jpg",
+        "queries": 100,
+        "postprocess": [
+          5.178823447860026e-08,
+          5.173683166503906e-05,
+          3.0517578125e-05
+        ],
+        "aboveOrEqualBoth": 11,
+        "network": [
+          4.26173210144043e-06,
+          0.0001220703125,
+          0.0003662109375
+        ]
+      },
+      {
+        "file": "media/field/slab.jpg",
+        "queries": 100,
+        "postprocess": [
+          5.565613223762478e-09,
+          5.263090133666992e-05,
+          3.0517578125e-05
+        ],
+        "aboveOrEqualBoth": 0,
+        "network": null
+      }
+    ]
+  },
+  "runtimeChecks": {
+    "Chrome WASM": {
+      "build": "159.0.8154.60",
+      "gpu": false,
+      "virtualCamera": true,
+      "frames": 12,
+      "offOrigin": 0,
+      "errors": 0
+    },
+    "Chrome WebGPU with WASM": {
+      "build": "159.0.8154.60",
+      "gpu": true,
+      "virtualCamera": true,
+      "frames": 13,
+      "offOrigin": 0,
+      "errors": 0
+    },
+    "Playwright WebKit WASM": {
+      "build": "26.4",
+      "gpu": false,
+      "virtualCamera": true,
+      "frames": 12,
+      "offOrigin": 0,
+      "errors": 0
+    }
+  }
+}

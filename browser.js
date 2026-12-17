@@ -11,6 +11,19 @@
   const p = new URL(location.href).searchParams;
   const local = runtime.origin === location.origin;
   $("camLab").dataset.local = String(local);
+  if (p.get("study") === "torso") {
+    import("./torso-view.js")
+      .then((api) => api.open(local))
+      .catch(() => {
+        $("camSplash").hidden = false;
+        $("camSplash").textContent = word("noSample") + " ";
+        const a = document.createElement("a");
+        a.href = "browser.html?model=multi&lang=" + lang();
+        a.textContent = word("title");
+        $("camSplash").append(a);
+      });
+    return;
+  }
   let onStudy = p.get("study") === "crop";
   window.addEventListener("popstate", () => {
     if (

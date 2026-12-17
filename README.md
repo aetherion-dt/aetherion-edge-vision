@@ -25,6 +25,9 @@ Choose **Analyze this frame**. One model processes the whole image and four over
 
 The hosted demos need no installation. [Filter by local file](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=file&mode=run) or [camera](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=camera&mode=run). Open a task, select the input and start the model. First use may download model weights and the runtime. The language menu and search work in English, Korean and Japanese.
 
+**[Can a pose be stable and still be wrong?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=en)** · Three pose models<br>
+Slide the divider across the travelers in the background. Compare RF-DETR Keypoint Preview with two YOLO models. On 296 labeled and control photos, five passes gave no clear advantage over ranking by score at the same count. [See the counts](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=en) · [Try it and check the method](docs/pose-check.md) · [Results](outputs/torso-check.json)
+
 **[Compare two pose models at the station](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=en)** · Browser inference<br>
 Run YOLO11n and YOLO26n together. Drag the divider or switch to **Two views**. On your own video, select **Skeleton only** to hide the original.
 
@@ -46,14 +49,14 @@ Align two views of a parking lot and run vehicle detection on both.
 **[Four channels](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=en)** · Browser inference<br>
 Start AI, open an event and review the frame. [Replay four examples](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=en&clip=inspect) without downloading weights.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&amp;clip=hall&amp;at=2.8&amp;pair=1&amp;line=59&amp;lang=en">
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&amp;detail=1&amp;lang=en">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/camera-lab/phone.jpg">
-    <img src="docs/images/camera-lab/pair.jpg" alt="Chrome running two pose models at the same station timestamp. The phone view hides source pixels." width="100%">
+    <source media="(max-width: 640px)" srcset="docs/images/pose-check/phone.jpg">
+    <img src="docs/images/pose-check/live.jpg" alt="Station close-up in Chrome. The wide screen shows live results on the same still. The phone layout shows saved skeletons." width="100%">
   </picture>
 </a>
 
-<sub>Chrome · WASM · Slleong · Kwasa Damansara Station 2 · CC0 · [Silent excerpt and overlays](media/SOURCES.md) · [How to navigate](docs/explore.md)</sub>
+<sub>Chrome · Desktop capture from WebGPU + WASM · Narrow view from saved WASM results · Slleong · Kwasa Damansara Station 2 · CC0 · [Silent excerpt and overlays](media/SOURCES.md) · [How to navigate](docs/explore.md)</sub>
 
 ## How the live comparison works
 

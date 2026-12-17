@@ -1,0 +1,1387 @@
+/* The video field keeps its original contrast across the two site themes. */
+#poseLab,
+#poseLab * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#poseLab {
+  --bg: var(--cam-page);
+  --paper: var(--cam-card);
+  --well: var(--cam-well);
+  --fill: var(--cam-fill);
+  --ink: var(--cam-ink);
+  --dim: var(--cam-sub);
+  --ln: var(--cam-line);
+  --rail: var(--cam-rail);
+  --mint: var(--cam-mint);
+  --cta: var(--cam-action);
+  --contrast: var(--cam-contrast);
+  --soft: var(--cam-soft);
+  --cool: var(--cam-sky);
+  --ice: var(--cam-bluebg);
+  --warn: var(--cam-warm);
+  --green: #53dfbc;
+  --amber: #ffbf65;
+  --slate: #91a6be;
+  container: lab / inline-size;
+  width: 95%;
+  max-width: 1470px;
+  margin: 0 auto;
+  padding: 18px 0 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.007em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+html.day #poseLab {
+  --green: #00896e;
+  --amber: #d27924;
+  --slate: #8599b2;
+}
+#poseLab[hidden],
+#poseLab [hidden] {
+  display: none !important;
+}
+#poseLab :is(p, h1, h2, h3, summary, small, label, strong, output) {
+  margin: 0;
+  color: inherit;
+}
+#poseLab :is(div, p, span, b, button, label, a, small, strong) {
+  overflow-wrap: anywhere;
+}
+#poseLab p,
+#poseLab small {
+  color: var(--dim);
+  word-break: keep-all;
+}
+#poseLab:lang(ja) :is(p, span, small, button, b) {
+  word-break: normal;
+  line-break: strict;
+}
+#poseLab svg {
+  width: 18px;
+  height: 18px;
+  min-width: 16px;
+  flex: none;
+}
+#poseLab a {
+  color: var(--mint);
+  font-weight: 650;
+  text-decoration: none;
+}
+#poseLab a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#poseLab :is(button, summary, select, input) {
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  accent-color: var(--cta);
+}
+#poseLab :is(button, select) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  color: var(--ink) !important;
+  background: var(--fill) !important;
+  border: 1px solid var(--ln) !important;
+  border-radius: 9px;
+  min-height: 39px;
+  font-size: 13px;
+  font-weight: 640;
+  line-height: 1.4;
+}
+#poseLab :is(button, select):not(:disabled):hover {
+  background: var(--well) !important;
+  color: var(--ink) !important;
+  border-color: var(--rail) !important;
+}
+#poseLab button[aria-pressed="true"]:not(:disabled) {
+  background: var(--soft) !important;
+  color: var(--mint) !important;
+  border-color: var(--mint) !important;
+}
+#poseLab :is(select, input, button):disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+#poseLab :is(input, button, select, a, summary):focus-visible {
+  outline: 3px solid var(--cool);
+  outline-offset: 3px;
+  z-index: 1;
+}
+#poseLab .ptHeading,
+#poseLab .ptPanelTop,
+#poseLab #ptDisplay,
+#poseLab .ptSub,
+#poseLab #ptFooter,
+#poseLab .ptPair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#poseLab .ptHeading {
+  gap: 16px;
+  margin: 0 0 16px;
+}
+#poseLab .ptHeading > div:first-child {
+  flex: 1 1 460px;
+}
+#poseLab h1 {
+  font-size: clamp(23px, 2.4cqw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.036em;
+  font-weight: 740;
+}
+#poseLab h2 {
+  font-size: 18px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+#poseLab .ptHeading p {
+  margin-top: 7px;
+  font-size: 15px;
+}
+#poseLab .ptPages,
+#poseLab .ptSegments,
+#ptStills,
+#ptSides,
+#ptLegend,
+#ptPlayback,
+#poseLab .ptSignals,
+#ptActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#poseLab .ptPages {
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid var(--ln);
+  background: var(--paper);
+  border-radius: 12px;
+}
+#poseLab .ptPages a {
+  padding: 9px 13px;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 9px;
+}
+#poseLab .ptPages a[aria-current] {
+  color: var(--contrast);
+  background: var(--cta);
+  text-decoration: none;
+}
+#poseLab .ptSource {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+#poseLab .ptSegments {
+  gap: 3px;
+  padding: 3px;
+  background: var(--well);
+  border-radius: 11px;
+}
+#poseLab .ptSegments button {
+  background: transparent !important;
+  border-color: transparent !important;
+  min-height: 36px;
+  padding: 7px 10px;
+  color: var(--dim) !important;
+}
+#poseLab .ptSegments button[aria-pressed="true"]:not(:disabled) {
+  color: var(--mint) !important;
+  background: var(--paper) !important;
+  border-color: var(--ln) !important;
+  box-shadow: var(--cam-shadow);
+}
+#poseLab .ptSegments button:hover:not(:disabled) {
+  border-color: var(--rail) !important;
+  color: var(--ink) !important;
+}
+#poseLab #ptStills {
+  justify-content: flex-end;
+  gap: 6px;
+}
+#poseLab #ptStills button {
+  background: var(--paper) !important;
+  font-size: 12.5px;
+  gap: 7px;
+  padding: 5px 10px 5px 5px;
+}
+#poseLab #ptStills button[aria-pressed="true"] {
+  background: var(--soft) !important;
+}
+#ptStills img {
+  object-fit: cover;
+  border-radius: 5px;
+  flex: none;
+}
+#poseLab #ptClipsPick {
+  max-width: 100%;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+#poseLab #ptFile {
+  width: 100%;
+  border: 1px dashed var(--rail) !important;
+  border-radius: 10px;
+  padding: 6px 8px;
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+}
+#poseLab #ptFile::file-selector-button {
+  border: 0;
+  background: var(--soft);
+  color: var(--mint);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 7px 11px;
+  border-radius: 7px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+#poseLab #ptProblem {
+  border-left: 4px solid var(--warn);
+  color: var(--warn);
+  background: var(--paper);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  padding: 12px 15px;
+}
+#ptDesk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(304px, 29cqw, 355px);
+  gap: 16px;
+  align-items: start;
+}
+#poseLab .ptCard {
+  border: 1px solid var(--ln);
+  background: var(--paper);
+  border-radius: 17px;
+  box-shadow: var(--cam-shadow);
+}
+#poseLab .ptPanelTop {
+  padding: 10px 14px;
+  min-height: 58px;
+}
+#poseLab .ptSignals {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--dim);
+  gap: 5px;
+}
+#ptStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 6px 9px;
+  line-height: 1.3;
+  background: var(--well);
+  color: var(--dim);
+  font-weight: 700;
+}
+#ptStatus:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#ptStatus[data-tone="saved"] {
+  background: var(--ice);
+  color: var(--cool);
+}
+#ptStatus[data-tone="live"] {
+  background: var(--soft);
+  color: var(--mint);
+}
+#ptFrame {
+  position: relative;
+  background: #081525;
+  isolation: isolate;
+  --cut: 34%;
+}
+#ptCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#ptCurtain {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 13px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#ptCurtain b {
+  background: #061629da;
+  backdrop-filter: blur(7px);
+  color: #f5fcff;
+  padding: 5px 11px;
+  border-radius: 7px;
+  letter-spacing: 0.01em;
+  font-size: 13px;
+  line-height: 1.38;
+  border: 1px solid #8ca6c450;
+}
+#ptRail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 2px;
+  transform: translateX(-1px);
+  box-shadow: 0 0 5px #0009;
+  background: white;
+  pointer-events: none;
+}
+#ptRail span {
+  position: absolute;
+  top: 73%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #13384b;
+  box-shadow: 0 3px 12px #02102a60;
+}
+#poseLab #ptRail svg {
+  width: 20px;
+  height: 20px;
+}
+#poseLab #ptDivider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  padding: 0;
+  touch-action: pan-y;
+}
+#poseLab #ptFrame:has(#ptDivider:focus-visible) #ptRail span {
+  outline: 4px solid #39efbe;
+  outline-offset: 3px;
+}
+#ptStandby,
+#ptLoading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #d7e8ff;
+  font-weight: 640;
+  text-align: center;
+  width: min(90%, 390px);
+}
+#ptLoading {
+  padding: 18px 22px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px #0003;
+  background: rgba(7, 22, 39, 0.94);
+  border: 1px solid #728fa950;
+}
+#ptLoading progress {
+  height: 9px;
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: #52e3b4;
+}
+#ptLoading progress::-webkit-progress-value {
+  background: #52e3b4;
+}
+#ptLoading progress::-webkit-progress-bar {
+  background: #23384e;
+  border-radius: 4px;
+}
+#ptPlayback {
+  padding: 9px 15px;
+  background: var(--fill);
+  gap: 12px;
+}
+#ptPosition {
+  flex: 1;
+  width: 100%;
+  height: 30px;
+}
+#ptTime {
+  font-weight: 650;
+  letter-spacing: 0;
+}
+#ptLegend {
+  justify-content: center;
+  gap: 7px 19px;
+  color: #deebfe;
+  background: #102132;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+#ptLegend > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+#ptLegend i {
+  width: 13px;
+  height: 3px;
+  border-radius: 2px;
+  background: #55fdcf;
+  flex: none;
+}
+#ptLegend span:nth-child(2) i {
+  background: repeating-linear-gradient(
+    90deg,
+    #ffbf58 0 5px,
+    transparent 5px 8px
+  );
+}
+#ptDisplay {
+  margin: 13px 15px;
+}
+#poseLab #ptSides select {
+  font-size: 12.5px;
+  padding-inline: 8px;
+}
+#poseLab #ptSwap {
+  background: none !important;
+  padding-inline: 7px;
+}
+#poseLab .ptContext {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 11px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--ln);
+  padding: 12px 15px;
+  font-size: 13px;
+}
+#poseLab .ptContext small {
+  font-size: 12px;
+}
+#poseLab .ptRight {
+  display: grid;
+  gap: 14px;
+}
+#poseLab .ptCounts,
+#poseLab .ptRun {
+  padding: 17px;
+}
+#poseLab .ptSub > span {
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 670;
+}
+#ptTally {
+  margin: 3px 0 9px;
+  font-size: 13px;
+  color: var(--dim);
+}
+#ptRows {
+  display: grid;
+  gap: 7px;
+}
+#poseLab #ptRows button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  padding: 10px 11px;
+  gap: 7px;
+  justify-content: stretch;
+  color: var(--ink) !important;
+  border-color: var(--ln) !important;
+  border-radius: 10px;
+}
+#poseLab #ptRows button[aria-pressed="true"],
+#poseLab #ptRows button:hover:not(:disabled) {
+  border-color: var(--mint) !important;
+}
+#ptRows .ptTag,
+#ptRows .ptLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+#ptRows .ptTag b {
+  font-size: 13.5px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+#ptRows .ptNum {
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#ptRows .ptLine {
+  font-weight: 500;
+  font-size: 11.8px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+#ptRows .ptMs {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#ptRows .ptBar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ln);
+  overflow: hidden;
+  display: flex;
+}
+#ptRows .ptBar i {
+  background: var(--green);
+}
+#ptRows .ptBar i + i {
+  background: var(--amber);
+}
+#poseLab #ptLimit,
+#poseLab #ptDownload,
+#poseLab .ptRun p {
+  font-size: 13px;
+  line-height: 1.53;
+  margin: 10px 0;
+}
+#ptDataLink {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+#ptActions {
+  flex-direction: column;
+  align-items: stretch;
+}
+#poseLab #ptActions button {
+  font-size: 15px;
+  padding-block: 11px;
+  border-radius: 10px;
+}
+#poseLab #ptActions button.ptMain {
+  background: var(--cta) !important;
+  color: var(--contrast) !important;
+  border-color: var(--cta) !important;
+}
+#poseLab #ptActions button.ptMain:not(:disabled):hover {
+  filter: brightness(1.09);
+}
+#poseLab summary {
+  font-weight: 675;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  list-style: none;
+  min-height: 36px;
+}
+#poseLab summary::-webkit-details-marker {
+  display: none;
+}
+#poseLab summary:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-inline: auto 5px;
+}
+#poseLab details[open] > summary:after {
+  transform: rotate(-135deg);
+}
+#ptSettings {
+  margin: 11px 0 -6px;
+}
+#ptChoices {
+  border: 0;
+  padding: 0;
+  margin: 8px 0 0;
+}
+#ptChoices legend {
+  color: var(--dim);
+  font-weight: 650;
+  font-size: 13px;
+}
+#ptChoices label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+#ptChoices label small {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#ptChoices input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#poseLab .ptPair {
+  margin-block: 8px;
+  font-size: 13px;
+  gap: 8px;
+}
+#poseLab .ptNotes {
+  border-top: 1px solid var(--ln);
+  margin-top: 19px;
+  padding-top: 10px;
+}
+#poseLab .ptExplanations {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 11px 0;
+}
+#poseLab #ptFooter {
+  border-top: 1px solid var(--ln);
+  padding-top: 16px;
+  margin-top: 15px;
+}
+#ptFooter div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+}
+#poseLab #ptFooter small {
+  font-size: 12.5px;
+}
+
+@container lab (max-width:1180px) {
+  #poseLab .ptSource {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  #poseLab #ptStills {
+    justify-content: flex-start;
+  }
+  #poseLab #ptSource button {
+    flex: 1;
+  }
+  #poseLab #ptStills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #poseLab .ptPages {
+    flex-shrink: 0;
+  }
+}
+@container lab (max-width:940px) {
+  #poseLab #ptDesk {
+    grid-template-columns: 1fr;
+  }
+  #poseLab .ptRight {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  #poseLab .ptHeading {
+    gap: 13px;
+  }
+  #poseLab .ptExplanations {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@container lab (max-width:715px) {
+  #poseLab #ptStills {
+    grid-template-columns: 1fr 1fr;
+  }
+  #poseLab #ptStills button {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  #ptScene .ptSignals {
+    width: 100%;
+  }
+  #poseLab .ptPanelTop {
+    gap: 7px;
+    padding: 10px;
+  }
+  #poseLab #ptMode,
+  #poseLab #ptLayers {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #poseLab #ptMode button,
+  #poseLab #ptLayers button {
+    padding-inline: 4px;
+  }
+  #ptDisplay {
+    margin: 10px;
+  }
+  #poseLab #ptSides {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  #poseLab #ptSides select {
+    flex: 1;
+  }
+  #poseLab .ptRight {
+    grid-template-columns: 1fr;
+  }
+  #poseLab .ptPages {
+    display: grid;
+    grid-template-columns: auto auto;
+    width: 100%;
+  }
+  #poseLab .ptPages a {
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1.35;
+    min-height: 42px;
+    text-align: center;
+    padding-inline: 6px;
+  }
+  #ptFooter div {
+    gap: 9px 14px;
+  }
+}
+@container lab (max-width:520px) {
+  #poseLab .ptHeading p {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  #poseLab #ptSource {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #poseLab #ptSource button {
+    padding: 7px 5px;
+    min-height: 38px;
+  }
+  #poseLab #ptStills img {
+    width: 36px;
+    height: 29px;
+  }
+  #poseLab #ptStills button {
+    padding: 4px 5px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  #poseLab #ptMode button,
+  #poseLab #ptLayers button {
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 1.28;
+    min-height: 39px;
+  }
+  #poseLab #ptMode svg {
+    width: 16px;
+  }
+  #poseLab .ptSignals {
+    justify-content: space-between;
+  }
+  #ptStatus {
+    font-size: 11.5px;
+    padding: 5px 7px;
+  }
+  #ptLegend {
+    justify-content: flex-start;
+    gap: 4px 13px;
+    padding: 7px 11px;
+    font-size: 11.6px;
+  }
+  #ptCurtain {
+    top: 6px;
+    left: 7px;
+    right: 7px;
+  }
+  #ptCurtain b {
+    font-size: 10.6px;
+    padding: 3px 7px;
+  }
+  #ptRail span {
+    height: 29px;
+    width: 29px;
+    top: 78%;
+  }
+  #poseLab #ptRail svg {
+    width: 17px;
+    height: 17px;
+  }
+  #poseLab .ptCounts,
+  #poseLab .ptRun {
+    padding: 13px;
+  }
+  #poseLab .ptContext {
+    padding: 10px 12px;
+  }
+  #ptDesk {
+    gap: 12px;
+  }
+  #poseLab .ptRight {
+    gap: 12px;
+  }
+}
+@container lab (max-width:415px) {
+  #poseLab #ptMode svg {
+    display: none;
+  }
+  #poseLab #ptLayers button,
+  #poseLab #ptMode button {
+    font-size: 12px;
+  }
+}
+@container lab (max-width:329px) {
+  #poseLab .ptPages svg {
+    display: none;
+  }
+  #poseLab .ptSegments {
+    gap: 1px;
+  }
+  #poseLab #ptStills img {
+    width: 28px;
+  }
+  #poseLab #ptRows .ptTag b {
+    font-size: 13px;
+  }
+}
+
+/* Results stay readable as counts without color or hover. */
+#ptAudit {
+  --marker: #82bafb;
+  --hall: #5a7898;
+}
+html.day #ptAudit {
+  --marker: #386aba;
+  --hall: #778da8;
+}
+#ptAudit .ptAuditTop {
+  display: flex;
+  gap: 11px 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+#ptAudit .ptControl {
+  display: grid;
+  gap: 5px;
+}
+#ptAudit .ptControl > span {
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 650;
+}
+#ptAudit .ptControl:last-child {
+  flex: 1 0 auto;
+  max-width: 100%;
+}
+#ptAudit .ptControl select {
+  background: var(--paper) !important;
+  height: 42px;
+}
+#ptAudit .ptSegments {
+  flex-wrap: nowrap;
+}
+#ptAudit .ptSegments button {
+  flex: auto;
+  min-height: 36px;
+}
+#ptAudit .ptAuditLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font-size: 13px;
+  margin: 11px 0 12px;
+}
+#ptAudit .ptAuditLine button {
+  color: var(--mint) !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 2px;
+  min-height: 32px;
+}
+#ptAudit .ptAuditMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 16px;
+}
+#ptAudit .ptCard {
+  padding: clamp(16px, 1.8cqw, 24px);
+}
+#ptAudit h2 {
+  font-size: clamp(17px, 1.65cqw, 22px);
+  letter-spacing: -0.025em;
+}
+#ptAudit p {
+  margin-top: 8px;
+  line-height: 1.58;
+}
+#ptAudit .ptHist {
+  padding-block: 14px 13px;
+  border-bottom: 1px solid var(--ln);
+}
+#ptAudit .ptHist > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--ink);
+}
+#ptAudit .ptHist > div:first-child b {
+  font-size: 15px;
+}
+#ptAudit .ptHist > div:first-child span {
+  flex-shrink: 0;
+  color: var(--dim);
+  font-size: 13px;
+}
+#ptAudit .ptScale,
+#ptAudit .ptMini {
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 15px;
+  margin: 7px 0;
+  background: var(--well);
+}
+#ptAudit [data-type="good"] {
+  background: var(--green);
+}
+#ptAudit [data-type="source"] {
+  background: var(--marker);
+}
+#ptAudit [data-type="bad"] {
+  background: var(--amber);
+}
+#ptAudit [data-type="extra"] {
+  background: repeating-linear-gradient(
+    120deg,
+    var(--hall) 0 4px,
+    var(--slate) 4px 7px
+  );
+}
+#ptAudit .ptList {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.35;
+}
+#ptAudit .ptList span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#ptAudit .ptList i {
+  height: 9px;
+  width: 9px;
+  border-radius: 2px;
+}
+#ptAudit .ptList b {
+  color: var(--ink);
+}
+#ptAudit .ptChart > p:last-child,
+#ptAudit .ptEffect > p:last-child {
+  font-size: 13px;
+  margin-top: 13px;
+}
+#ptAudit .ptEffectMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin: 14px 0 21px;
+}
+#ptAudit .ptEffectMain b {
+  flex-shrink: 0;
+  font-size: clamp(52px, 6cqw, 80px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--mint);
+  white-space: nowrap;
+}
+#ptAudit .ptEffectMain strong {
+  max-width: 58%;
+  font-size: 16px;
+  line-height: 1.38;
+}
+#ptAudit .ptCi {
+  height: 97px;
+  position: relative;
+  font-weight: 700;
+  margin: 5px 10px 9px;
+  font-size: 14px;
+}
+#ptAudit .ptAxis {
+  position: absolute;
+  inset: 49% 0 auto;
+  height: 2px;
+  background: var(--ln);
+}
+#ptAudit .ptNull {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  height: 56%;
+  border-left: 1px dashed var(--dim);
+}
+#ptAudit .ptExtent {
+  position: absolute;
+  top: calc(49% - 2px);
+  height: 6px;
+  background: var(--green);
+}
+#ptAudit .ptExtent:before,
+#ptAudit .ptExtent:after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 20px;
+  background: var(--green);
+}
+#ptAudit .ptExtent:after {
+  right: 0;
+}
+#ptAudit .ptValue {
+  position: absolute;
+  top: calc(49% - 8px);
+  margin-left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+#ptAudit .ptCi span,
+#ptAudit .ptCi b {
+  position: absolute;
+  transform: translateX(-50%);
+  top: 5%;
+  color: var(--mint);
+  white-space: nowrap;
+}
+#ptAudit .ptCi b {
+  left: 50%;
+  top: auto;
+  bottom: 0;
+  color: var(--dim);
+}
+#ptAudit p.ptKey {
+  padding: 12px 14px;
+  color: var(--ink);
+  line-height: 1.56;
+  background: var(--well);
+  border-radius: 10px;
+  font-weight: 610;
+}
+#ptAudit .ptCoverage {
+  margin: 16px 0;
+}
+#ptAudit .ptCoverage > p {
+  margin-top: 5px;
+}
+#ptAudit .ptFractions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 15px;
+  gap: 10px;
+}
+#ptAudit .ptFractions > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 6px 11px;
+  border-left: 2px solid var(--rail);
+  padding-left: 15px;
+}
+#ptAudit .ptFractions > div:first-child {
+  border-color: var(--green);
+}
+#ptAudit .ptFractions > div:nth-child(2) {
+  border-color: var(--marker);
+}
+#ptAudit .ptFractions > div:nth-child(3) {
+  border-color: var(--amber);
+}
+#ptAudit .ptFractions span {
+  grid-column: 1/-1;
+  font-size: 13px;
+}
+#ptAudit .ptFractions b {
+  font-size: clamp(21px, 2.3cqw, 31px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+#ptAudit .ptFractions small {
+  font-size: 13px;
+}
+#ptAudit .ptGroups {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 13px 23px;
+  align-items: center;
+  margin: 19px 0;
+}
+#ptAudit .ptGroups b,
+#ptAudit .ptGroups small {
+  display: block;
+  font-size: 13px;
+}
+#ptAudit .ptGroups strong {
+  color: var(--dim);
+  font-size: 13px;
+}
+#ptAudit .ptMini {
+  margin: 4px 0;
+  height: 7px;
+  background: var(--ln);
+}
+#ptAudit .ptBins {
+  display: grid;
+  gap: 14px;
+  margin-top: 15px;
+}
+#ptAudit .ptBins > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32px auto 80px;
+  gap: 12px;
+  color: var(--dim);
+}
+#ptAudit .ptBins small {
+  font-size: 14px;
+  text-align: right;
+  color: var(--ink);
+}
+#ptAudit .ptFootnote {
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 18px;
+}
+#ptAudit .ptFootnote > div {
+  display: flex;
+  gap: 6px 21px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+@container lab (max-width:1000px) {
+  #ptAudit .ptFractions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+  #ptAudit .ptControl:first-child {
+    width: 100%;
+  }
+}
+@container lab (max-width:805px) {
+  #ptAudit .ptAuditMain {
+    grid-template-columns: 1fr;
+  }
+  #ptAudit .ptEffectMain {
+    margin: 12px 0;
+  }
+  #ptAudit .ptEffectMain strong {
+    max-width: 75%;
+  }
+}
+@container lab (max-width:590px) {
+  #ptAudit .ptAuditTop {
+    display: grid;
+    grid-template-columns: 1fr minmax(104px, auto);
+    align-items: stretch;
+    gap: 7px;
+  }
+  #ptAudit .ptControl {
+    grid-template-rows: auto 1fr;
+  }
+  #ptAudit .ptControl:first-child,
+  #ptAudit .ptControl:last-child {
+    grid-column: 1/-1;
+  }
+  #ptAudit .ptSegments button {
+    height: 100%;
+    font-size: 12.5px;
+    line-height: 1.3;
+    padding: 7px 6px;
+  }
+  #ptAudit .ptControl:first-child .ptSegments {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+  }
+  #ptAudit .ptList {
+    font-size: 12px;
+    gap: 5px 12px;
+  }
+  #ptAudit .ptGroups {
+    gap: 12px 10px;
+  }
+  #ptAudit .ptFractions > div {
+    padding-left: 10px;
+    gap: 6px;
+  }
+  #ptAudit .ptFractions small {
+    grid-column: 1/-1;
+  }
+  #ptAudit .ptCoverage,
+  #ptAudit .ptAuditMain {
+    gap: 11px;
+  }
+  #ptAudit .ptAuditLine {
+    margin: 8px 0 10px;
+    gap: 5px 9px;
+    font-size: 12px;
+  }
+  #ptAudit .ptAuditLine button {
+    font-size: 12px;
+  }
+}
+
+#poseLab #ptLegend > span i {
+  background: #55fdcf;
+}
+#poseLab #ptLegend > span:last-child i {
+  background: repeating-linear-gradient(
+    90deg,
+    #ffbf58 0 5px,
+    transparent 5px 8px
+  );
+}
+#poseLab #ptLegend.ptBare > span {
+  display: none;
+}
+#poseLab #ptLegend {
+  padding: 6px 9px;
+  gap: 6px 15px;
+  min-height: 46px;
+}
+#poseLab #ptLens {
+  background: #203953 !important;
+  color: #e2f1ff !important;
+  border-color: #486379 !important;
+  font-size: 12px;
+  padding: 5px 8px;
+  min-height: 33px;
+  gap: 5px;
+  white-space: normal;
+}
+#poseLab #ptLens svg {
+  width: 15px;
+  height: 15px;
+}
+#poseLab #ptLens[aria-pressed="true"] {
+  background: #93f3da !important;
+  color: #09372f !important;
+  border-color: #93f3da !important;
+}
+#poseLab #ptJump {
+  display: none;
+}
+#ptDesk[data-state="before"] #ptScene,
+#ptDesk[data-state="before"] .ptCounts {
+  display: none;
+}
+#ptDesk[data-state="before"] {
+  display: block;
+}
+#ptDesk[data-state="before"] .ptRight {
+  display: block;
+  max-width: 760px;
+  margin: 23px auto 0;
+}
+#ptDesk[data-state="before"] #ptRun {
+  padding: clamp(18px, 2.2cqw, 34px);
+}
+#ptDesk[data-state="before"] #ptDownload {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 13px 0;
+}
+#ptDesk[data-state="before"] #ptSettings {
+  margin-top: 14px;
+}
+#poseLab #ptScene {
+  scroll-margin-top: 7px;
+}
+@container lab (max-width:940px) {
+  #poseLab #ptJump {
+    display: inline-flex;
+    padding: 5px 9px;
+    min-height: 32px;
+    color: var(--mint) !important;
+    font-size: 12px;
+  }
+  #poseLab #ptDesk[data-state="active"] .ptRun {
+    order: -1;
+  }
+}
+@container lab (max-width:520px) {
+  #poseLab #ptSource {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #poseLab #ptSource button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 1px;
+    font-size: 12px;
+    line-height: 1.2;
+    height: 100%;
+  }
+  #poseLab #ptSource svg {
+    height: 15px;
+    width: 15px;
+  }
+  #poseLab #ptLegend {
+    gap: 6px 10px;
+    justify-content: center;
+    padding: 6px 8px;
+  }
+  #poseLab #ptLens {
+    min-height: 34px;
+  }
+  #ptAudit .ptGroups {
+    grid-template-columns: 1.17fr 1fr 1fr;
+  }
+  #ptAudit .ptGroups :is(b, small) {
+    font-size: 12px;
+  }
+}
+
+#poseLab #ptMatch:not([hidden]) {
+  font-size: 12px;
+  color: var(--mint);
+  background: var(--soft);
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+#poseLab #ptMatch[data-same="false"] {
+  color: var(--warn);
+  background: var(--well);
+}
+
+#ptAudit .ptEffectMain strong {
+  flex: 1 1 135px;
+}

@@ -391,6 +391,8 @@ async function test() {
             "monitor",
             "pairpose",
             "posecrop",
+            "triopose",
+            "torsoaudit",
           ].includes(key)
         )
           continue;
@@ -442,6 +444,23 @@ async function test() {
         if (page === "browser" && at.searchParams.get("study") === "crop") {
           await q.waitForSelector("#cropStudy[data-frame='101']");
           assert(await q.isHidden("#camReady"));
+        } else if (
+          page === "browser" &&
+          at.searchParams.get("study") === "torso"
+        ) {
+          if (key === "torsoaudit") {
+            await q.waitForSelector("#ptAudit .ptEffectMain");
+            assert.equal(await q.locator("#ptAudit .ptHist").count(), 3);
+            assert(await q.isHidden("#ptCompare"));
+          } else {
+            await q.waitForSelector("#ptStatus[data-tone=saved]");
+            assert.deepEqual(
+              await q.locator("#ptRows .ptNum").allTextContents(),
+              ["3 / 4", "2 / 2", "7 / 9"],
+            );
+          }
+          assert(await q.isHidden("#camReady"));
+          assert(!(await q.evaluate(() => window.unexpectedMedia)));
         } else if (page === "browser") {
           if (at.searchParams.get("pair") === "1")
             assert(await q.isChecked("#pair"));

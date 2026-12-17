@@ -38,6 +38,8 @@ def public_path(url):
         or (file.name.startswith("alert-pose-") and file.suffix == ".png")
     ):
         return file
+    if file.parent == ROOT / "outputs" / "pose-layers" and file.suffix == ".png":
+        return file
     if file.parent == ROOT / "outputs" and file.suffix == ".json":
         return file
     return None
