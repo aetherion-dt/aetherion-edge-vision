@@ -101,6 +101,9 @@ docs/channel-cadence.md
 docs/detector-trial.ja.md
 docs/detector-trial.ko.md
 docs/detector-trial.md
+docs/dropouts.ja.md
+docs/dropouts.ko.md
+docs/dropouts.md
 docs/fall-review.ja.md
 docs/fall-review.ko.md
 docs/fall-review.md
@@ -177,6 +180,15 @@ docs/images/continuity/phone.jpg
 docs/images/continuity/phone.ko.jpg
 docs/images/device-bench.png
 docs/images/dispatch.png
+docs/images/dropouts/phase.ja.jpg
+docs/images/dropouts/phase.jpg
+docs/images/dropouts/phase.ko.jpg
+docs/images/dropouts/phone.ja.jpg
+docs/images/dropouts/phone.jpg
+docs/images/dropouts/phone.ko.jpg
+docs/images/dropouts/replay.ja.jpg
+docs/images/dropouts/replay.jpg
+docs/images/dropouts/replay.ko.jpg
 docs/images/dual.png
 docs/images/duel.png
 docs/images/experiments.png
@@ -486,6 +498,7 @@ research/check-continuity.cjs
 research/check-device.cjs
 research/check-dispatch.cjs
 research/check-distance.cjs
+research/check-dropouts.cjs
 research/check-dual.cjs
 research/check-endurance.cjs
 research/check-evidence.cjs
@@ -606,6 +619,9 @@ research/jetson.py
 research/lab-requirements.txt
 research/locked.py
 research/loss-plan.json
+research/loss_examples.py
+research/loss_protocol.py
+research/loss_trials.py
 research/measure-focus-camera.cjs
 research/measure-frame-clock.cjs
 research/measure-slots.cjs
@@ -731,6 +747,7 @@ research/verify_campus.py
 research/verify_endurance.py
 research/verify_focus_camera.py
 research/verify_frame_clock.py
+research/verify_loss.py
 research/verify_prefix.py
 research/verify_seconds.py
 research/verify_site_trial.py
@@ -783,6 +800,7 @@ test_industrial.py
 test_journal.py
 test_lab.py
 test_local_playback.py
+test_loss.py
 test_media_audit.py
 test_offline.py
 test_operations.py

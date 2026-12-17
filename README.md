@@ -6,6 +6,8 @@
 
 [**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[Sample library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](docs/hardware.md)　/　[Experiment notebook](docs/notebook.md)　/　[Explore the four processing orders](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#reserve)
 
+**Missing frames**　[One fall at 4.00 s](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&clip=forward&tick=20)　·　[126 recordings, eight offsets](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en#study)　·　[Check the calculations](docs/dropouts.md)
+
 **Fall alert replay**　[Start at 3.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76)　·　[View the skeleton without loading video](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose)　·　[Change the alarm duration](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
 
 [**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en) · [Timing data v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
@@ -112,6 +114,19 @@ In a separate test on one Mac, four public clips played at 1× for 35 minutes. T
 The browser generates the test video and **runs YOLO11n on your device**. No camera permission is needed. Select **Start AI → Pause input → Resume input**. Watch for a gap on both rows. Time to the next result includes scheduling and inference. Hardware reliability and detection accuracy need separate tests.
 
 [**Run the check**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en) · [Connect a camera or file](docs/camera-check.md)
+
+## Why did two fall signals yield only one match?
+
+[Replay in the browser](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&tick=20)　·　[Two at a time](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&run=2#study)　·　[Four actions](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en#actions)　·　[Study notes](docs/dropouts.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/dropouts/phone.jpg">
+  <img src="docs/images/dropouts/replay.jpg" alt="The same 21 inputs by count, with 70.0% versus 22.9% interval overlap in the browser" width="100%">
+</picture>
+
+At **4.00 s**, both timelines flag the same staged fall. Both kept 21 of 33 observations. Skipping every other pose gave one interval with **70.0%** overlap. Skipping four at a time split it in two. Even the best possible interval at those input times reached only **22.9%** against a 30% threshold.
+
+With pose history and no mask, the mean number of matches across eight offsets fell from **32 to 5.5 out of 61**. Of these 61 falls, 47.375 on average could never meet the score with those missing inputs and the fixed merge rule. These are precomputed decisions with simulated gaps. [Skeleton diagram from Alam et al. · GMDCSA-24 · CC BY 4.0](media/SOURCES.md#fall-review-examples)
 
 ## When did each method first raise an alert?
 

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing frames and fall alerts · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Follow a staged fall through two patterns of missing poses. Compare the first alert, the maximum attainable overlap, and the measured result on 126 recordings."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja"
+    />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="dropouts.css" />
+  </head>
+  <body>
+    <main id="dropLab" translate="no">
+      <div class="dl-links">
+        <a href="fall-review.html" id="dlBack"
+          >← <span data-copy="review"></span
+        ></a>
+        <a href="#study" data-copy="timed"></a>
+        <a href="#actions" data-copy="motion"></a>
+        <a href="#notes" data-copy="method"></a>
+        <button type="button" id="dlShare">
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            stroke="currentColor"
+            stroke-width="1.8"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path d="M15 5V3H3v13h2" /></svg
+          ><span data-copy="share"></span>
+        </button>
+        <span role="status" id="dlToast"></span>
+      </div>
+      <div class="dl-lead">
+        <div>
+          <h1 data-copy="title"></h1>
+          <p data-copy="subtitle"></p>
+        </div>
+        <div class="dl-note">
+          <strong data-copy="computed"></strong><span data-copy="staged"></span>
+        </div>
+      </div>
+      <div id="dlBusy" role="status">
+        <span data-copy="loading">Loading the verified timelines…</span
+        ><button type="button" id="dlRetry" data-copy="retry" hidden></button>
+      </div>
+      <noscript
+        >Enable JavaScript or read
+        <a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/dropouts.md"
+          >the experiment notes</a
+        >.</noscript
+      >
+      <div id="dlContents" hidden>
+        <div id="controls">
+          <button
+            type="button"
+            id="dlCustomize"
+            aria-expanded="false"
+            aria-controls="dlTools"
+          >
+            <span data-copy="settings"></span><span id="dlPreset"></span>
+          </button>
+          <div class="dl-tools" id="dlTools">
+            <label
+              ><span data-copy="example"></span
+              ><select id="dlExample"></select
+            ></label>
+            <div>
+              <span id="dlRuleLabel" data-copy="rule"></span>
+              <div class="dl-seg" role="group" aria-labelledby="dlRuleLabel">
+                <button
+                  type="button"
+                  data-rule="instant"
+                  data-copy="instant"
+                ></button>
+                <button
+                  type="button"
+                  data-rule="trend"
+                  data-copy="trend"
+                ></button>
+              </div>
+            </div>
+            <label
+              ><span data-copy="comparison"></span
+              ><select id="dlRun">
+                <option value="4" data-copy="run4"></option>
+                <option value="2" data-copy="run2"></option>
+                <option value="0" data-copy="run0"></option></select
+            ></label>
+            <label
+              ><span data-copy="phase"></span
+              ><select id="dlPhase"></select
+            ></label>
+            <label
+              ><span data-copy="criterion"></span
+              ><select id="dlLimit">
+                <option value="1">10%</option>
+                <option value="3">30%</option>
+                <option value="5">50%</option>
+              </select></label
+            >
+            <button type="button" id="dlReset" data-copy="reset"></button>
+          </div>
+        </div>
+        <section id="example" class="dl-hero" aria-labelledby="dlScene">
+          <div class="dl-view dl-box">
+            <div class="dl-head">
+              <h2 id="dlScene"></h2>
+              <div class="dl-seg" role="group" id="dlViews">
+                <button type="button" data-mode="pose" data-copy="pose"></button
+                ><button
+                  type="button"
+                  data-mode="video"
+                  data-copy="video"
+                ></button
+                ><button
+                  type="button"
+                  data-mode="both"
+                  data-copy="both"
+                ></button>
+              </div>
+            </div>
+            <div class="dl-monitor" id="dlMonitor">
+              <canvas width="960" height="540" id="dlImage" role="img"></canvas>
+              <output id="dlStamp" aria-live="off"></output
+              ><span id="dlStage"></span>
+              <div class="dl-shield" id="dlCover" hidden></div>
+              <div class="dl-loading" id="dlNoFrame" hidden>
+                <span></span
+                ><button
+                  type="button"
+                  id="dlMediaRetry"
+                  data-copy="retry"
+                ></button>
+              </div>
+            </div>
+            <div class="dl-scrub">
+              <button type="button" id="dlPlay"></button>
+              <button type="button" id="dlPrev"></button>
+              <input
+                type="range"
+                min="0"
+                max="44"
+                step="1"
+                value="0"
+                id="dlTime"
+              />
+              <button type="button" id="dlNext"></button
+              ><span id="dlSpeed">0.5×</span>
+            </div>
+            <div id="dlMini"></div>
+            <div class="dl-modalities">
+              <button type="button" id="dlTrail" aria-pressed="true">
+                <i aria-hidden="true"></i><span data-copy="trail"></span>
+              </button>
+              <button type="button" id="dlMask" aria-pressed="false">
+                <i aria-hidden="true"></i><span data-copy="mask"></span></button
+              ><button type="button" id="dlStart" data-copy="onset"></button>
+            </div>
+            <p id="dlExplanation"></p>
+            <div class="dl-credit">
+              <a
+                href="https://zenodo.org/records/12921216"
+                rel="noreferrer"
+                data-copy="attribution"
+              ></a>
+              ·
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >
+            </div>
+          </div>
+          <div class="dl-tracks dl-box">
+            <div class="dl-head">
+              <h2 data-copy="one"></h2>
+              <span id="dlBudget"></span>
+            </div>
+            <div id="dlTruth" class="dl-truth"></div>
+            <div id="dlRails"></div>
+            <div class="dl-key"></div>
+            <p id="dlWhy"></p>
+            <a class="dl-up" href="#study"><span data-copy="jump"></span> ↓</a>
+          </div>
+        </section>
+        <section id="study" class="dl-section" aria-labelledby="dlStudyHeading">
+          <div class="dl-lead">
+            <div>
+              <h2 id="dlStudyHeading" data-copy="study"></h2>
+              <p data-copy="nStudy"></p>
+            </div>
+            <a href="#controls" class="dl-up"
+              ><span data-copy="edit"></span> ↑</a
+            >
+          </div>
+          <div class="dl-focus">
+            <p id="dlConditions"></p>
+            <div class="dl-seg" role="group" id="dlAgg">
+              <button type="button" data-scope="mean" data-copy="means"></button
+              ><button
+                type="button"
+                data-scope="phase"
+                data-copy="just"
+              ></button>
+            </div>
+          </div>
+          <div id="dlStats"></div>
+          <div class="dl-charts">
+            <div class="dl-box">
+              <h3 data-copy="eight"></h3>
+              <p data-copy="eightGuide"></p>
+              <div id="dlShifts"></div>
+              <div class="dl-pairLegend"></div>
+              <p id="dlCross"></p>
+            </div>
+            <div class="dl-box">
+              <h3 data-copy="where"></h3>
+              <p data-copy="whereGuide"></p>
+              <div id="dlStages"></div>
+              <p id="dlHolds"></p>
+            </div>
+          </div>
+          <details class="dl-box" id="dlTable">
+            <summary data-copy="details"></summary>
+            <div id="dlMetrics"></div>
+            <p data-copy="limits"></p>
+          </details>
+        </section>
+        <section
+          id="actions"
+          class="dl-section"
+          aria-labelledby="dlActionHeading"
+        >
+          <div class="dl-lead">
+            <div>
+              <h2 id="dlActionHeading" data-copy="actionTitle"></h2>
+              <p data-copy="ca"></p>
+            </div>
+            <a href="#controls" class="dl-up"
+              ><span data-copy="edit"></span> ↑</a
+            >
+          </div>
+          <div class="dl-box">
+            <div class="dl-focus">
+              <p id="dlScopeLabel"></p>
+              <div class="dl-pairLegend"></div>
+            </div>
+            <div id="dlClass"></div>
+            <p data-copy="classNote"></p>
+          </div>
+        </section>
+        <section id="notes" class="dl-section dl-box" aria-labelledby="dlHow">
+          <h2 data-copy="how" id="dlHow"></h2>
+          <div class="dl-columns">
+            <p data-copy="ruleNote"></p>
+            <p data-copy="metricNote"></p>
+            <p data-copy="limitNote"></p>
+          </div>
+          <p class="dl-warning" data-copy="warning"></p>
+          <div class="dl-links">
+            <a href="#dropLab">↑ <span data-copy="top"></span></a>
+            <a href="outputs/loss-study.json" download data-copy="json"></a>
+            <a
+              href="outputs/loss-examples.json"
+              download
+              data-copy="replays"
+            ></a>
+            <a
+              href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/dropouts.md"
+              id="dlGuide"
+              data-copy="more"
+            ></a>
+            <a
+              href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/eeed3a12307e274cd61af4b1cb6f2591135f467f/research/loss-plan.json"
+              data-copy="plan"
+            ></a>
+            <a href="bands.html" data-copy="next"></a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="dropouts-copy.js"></script>
+    <script src="dropouts.js"></script>
+  </body>
+</html>

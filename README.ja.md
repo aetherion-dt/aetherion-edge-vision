@@ -6,6 +6,8 @@
 
 [**ウェブデモを開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ja)　/　[サンプル一覧](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)　/　[4チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ja)　/　[機材とセットアップ](docs/hardware.ja.md)　/　[実験ノート](docs/notebook.ja.md)　/　[4通りの処理順を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#reserve)
 
+**フレームの欠落**　[同じ転倒を4.00秒で比較](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&clip=forward&tick=20)　·　[126本、8通りの開始位置](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja#study)　·　[計算の検証](docs/dropouts.ja.md)
+
 **転倒アラートの比較**　[後方への転倒を3.80秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)　·　[映像を読み込まずに骨格だけを見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)　·　[警報の長さを変える](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)
 
 [**3つの実験を見る**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja#researchNow)　[直前の動きで転倒を見分けやすくなるか](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [2ページのPDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf) · [転倒アラートを比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [4映像の計測結果](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja) · [計測データ v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
@@ -112,6 +114,19 @@ YOLO26sで毎秒3枚を処理し、中間の映像を一部隠したときに正
 合成したテスト映像を使い、**端末上でYOLO11nを実行します。** カメラへのアクセス許可は不要です。**AIを開始 → 入力を一時停止 → 入力を再開**の順に押し、上下の段で更新が止まる様子を確認してください。再開から最初の結果までの時間には、処理待ちと推論が含まれます。 実機の信頼性や検出精度は別途検証が必要です。
 
 [**動作を確認する**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja) · [カメラや動画を接続する](docs/camera-check.ja.md)
+
+## 両方で転倒の信号が出たのに、なぜ一致したのは片方だけか
+
+[再生して比較する](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&tick=20)　·　[2コマずつ抜く](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&run=2#study)　·　[4つの動作](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja#actions)　·　[実験ノート](docs/dropouts.ja.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/dropouts/phone.ja.jpg">
+  <img src="docs/images/dropouts/replay.ja.jpg" alt="入力はどちらも21コマで、区間の重なりが70.0%と22.9%になった実際の比較画面" width="100%">
+</picture>
+
+**4.00秒**の時点で、どちらにも転倒の信号が出ています。使った姿勢はどちらも33コマ中21コマです。1コマおきに抜くと信号がつながり、正解区間と **70.0%** 重なります。4コマずつ抜くと二つに分かれ、届いた時刻から作れる区間の重なりは最大でも **22.9%** です。基準の30%には届きません。
+
+3人による転倒61本を遮蔽なしの時系列判定で比べると、8通りの開始位置で一致した転倒は平均 **32件から5.5件** に減りました。4コマずつ抜いた場合、入力時刻と結合ルールだけで平均47.375件が基準に届きませんでした。欠落を模擬し、あらかじめ計算した結果です。 [Alamほかの映像から抽出した骨格 · GMDCSA-24 · CC BY 4.0](media/SOURCES.ja.md#fall-review-examples)
 
 ## 最初に警報が出た時刻を比べる
 

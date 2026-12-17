@@ -6,6 +6,8 @@
 
 [**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 자료실](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](docs/hardware.ko.md)　/　[실험 기록](docs/notebook.ko.md)　/　[네 처리 순서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#reserve)
 
+**프레임 누락**　[같은 낙상을 4.00초에서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&clip=forward&tick=20)　·　[126편과 여덟 시작 위치](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko#study)　·　[계산 검증](docs/dropouts.ko.md)
+
 **낙상 경보 비교**　[뒤로 넘어지는 3.80초 열기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)　·　[영상 없이 스켈레톤만](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)　·　[경보 종료 시점 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
 
 [**세 실험 한눈에 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko) · [원시 측정 데이터 v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
@@ -112,6 +114,19 @@ YOLO26s로 초당 3장을 관측하고 중간 화면을 가렸을 때 올바르�
 이 화면에서는 **영상은 합성이고 AI는 실제로 동작합니다.** 웹캠 권한이 필요 없습니다. **AI 시작 → 입력 일시 중단 → 입력 재개**를 눌러 두 줄이 함께 멈추는지 확인하세요. 재개 후 첫 결과까지 걸린 시간에는 처리 대기와 추론이 포함됩니다. 실물 장치와 탐지 정확도는 별도 시험이 필요합니다.
 
 [**합성 입력으로 점검하기**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko) · [실물 카메라와 파일 연결 방법](docs/camera-check.ko.md)
+
+## 두 시간축에서 낙상 신호가 나왔는데 왜 한쪽만 맞았을까요?
+
+[직접 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&tick=20)　·　[두 개씩 누락](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&run=2#study)　·　[네 가지 동작](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko#actions)　·　[실험 노트](docs/dropouts.ko.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/dropouts/phone.ko.jpg">
+  <img src="docs/images/dropouts/replay.ko.jpg" alt="입력은 각각 21개이고 겹침률은 70.0%와 22.9%인 두 시간축의 실제 화면" width="100%">
+</picture>
+
+**4.00초**에 두 시간축 모두 같은 연출 낙상에 신호를 냈습니다. 양쪽 모두 33개 중 21개를 썼습니다. 번갈아 빠지면 한 구간으로 이어져 주석과 **70.0%** 겹칩니다. 네 개씩 빠지면 두 구간으로 갈라지고, 입력 시각만으로 만들 수 있는 최대 겹침률도 **22.9%**에 그쳐 기준 30%에 미달합니다.
+
+세 명의 낙상 61편을 가림 없이 시계열로 비교했습니다. 여덟 시작 위치에서 일치한 낙상은 평균 **32건에서 5.5건**으로 줄었습니다. 네 개씩 빠지면 입력 시각과 연결 규칙만으로 평균 47.375건이 기준을 넘을 수 없었습니다. 누락을 모의하고 미리 계산한 결과입니다. [Alam 외의 영상에서 추출한 스켈레톤 · GMDCSA-24 · CC BY 4.0](media/SOURCES.ko.md#fall-review-examples)
 
 ## 낙상 경보가 처음 울린 순간 비교하기
 

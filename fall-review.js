@@ -67,11 +67,23 @@
     const newCondition = view.mask !== state.mask || view.rate !== state.rate;
     view = state;
     if (newCondition && study) analysis();
+    if (el("frMissing")) el("frMissing").href = missingLink();
     if (el("frMonitor")) el("frMonitor").href = monitorLink();
     // Avoid exceeding browser history update limits when scrubbing.
     clearTimeout(historyTimer);
     historyTimer = setTimeout(sync, 85);
     if (el("frAddress")) el("frAddress").hidden = true;
+  }
+  function missingLink() {
+    return "dropouts.html?" + new URLSearchParams({
+      lang: language(),
+      clip: view.key,
+      tick: Math.floor(view.frame / 4),
+      method: compare.method,
+      threshold: compare.iou.slice(-1),
+      mask: view.mask ? "lower" : "clear",
+      mode: "pose",
+    });
   }
   function monitorLink() {
     const url = new URL("dispatch.html", location.href);
@@ -85,6 +97,7 @@
     el("frHeader").innerHTML = `<div class="fr-heading">
       <div><h1>${t("title")}</h1><p>${t("intro")}</p></div>
       <div class="fr-actions">
+        <a id="frMissing" href="${missingLink()}">${({ en: "Missing frames", ko: "누락 비교", ja: "欠落を比較" })[language()]}</a>
         <a id="frMonitor" href="${monitorLink()}">${icon("view")}${t("monitor")}</a>
         <button type="button" id="frShare">${icon("link")}<span role="status">${t("share")}</span></button>
         <a class="fr-highlight" href="#analysis">${t("analysis")}${icon("jump")}</a>
@@ -202,6 +215,7 @@
   }
 
   function analysis() {
+    if (el("frMissing")) el("frMissing").href = missingLink();
     if (!study) return;
     const focus = document.activeElement;
     const current = el("analysis").contains(focus)

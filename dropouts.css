@@ -1,0 +1,1170 @@
+#dropLab {
+  --a: #66daba;
+  --b: #b1afff;
+  --good: #70edc3;
+  --no: #ffb479;
+  --bg: #0b1421;
+  --pane: #152437;
+  --muted: #8296b0;
+  --tick: #629aca;
+  --hot: #ff946f;
+  --hold: #efc552;
+  --x: #a291ca;
+  --hair: color-mix(in srgb, var(--ink) 12%, transparent);
+  margin: 0 auto;
+  max-width: 1480px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+html.day #dropLab {
+  --a: #066958;
+  --b: #5843ae;
+  --good: #02634b;
+  --no: #933718;
+  --bg: #f8fbff;
+  --pane: #ecf2f9;
+  --muted: #66778d;
+  --tick: #2969a8;
+  --hot: #ba4024;
+  --hold: #946508;
+  --x: #8158a2;
+}
+#dropLab [hidden] {
+  display: none !important;
+}
+#dropLab * {
+  min-width: 0;
+}
+#dropLab :is(section, div)[id] {
+  scroll-margin-top: 18px;
+}
+#dropLab section:not(.dl-box) {
+  background: transparent !important;
+}
+#dropLab :is(h1, h2, h3, strong) {
+  color: var(--ink);
+}
+#dropLab :is(h1, h2, h3) {
+  text-wrap: balance;
+  line-height: 1.32;
+}
+#dropLab p {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+:lang(ko) #dropLab :is(h1, h2, h3, p, span, a) {
+  word-break: keep-all;
+}
+#dropLab a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+#dropLab a:hover {
+  text-decoration: underline;
+}
+#dropLab :is(a, button, select, input, summary):focus-visible {
+  outline: 3px solid var(--gold) !important;
+  outline-offset: 3px;
+}
+#dropLab :is(button, select) {
+  font-size: 14px;
+  min-height: 39px;
+  padding: 7px 12px;
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+#dropLab :is(button, select):disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#dropLab button:not(:disabled):hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: var(--chip) !important;
+}
+#dropLab button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+#dropLab .dl-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: 16px;
+}
+#dropLab .dl-links a {
+  padding: 6px 0;
+}
+#dropLab .dl-links button {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#dropLab #dlToast:empty {
+  display: none;
+}
+#dropLab #dlToast input {
+  width: min(230px, 70vw);
+  font: inherit;
+  padding: 6px;
+}
+#dropLab .dl-lead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+}
+#dropLab .dl-lead p {
+  margin-top: 6px;
+}
+#dropLab .dl-lead .dl-note {
+  flex-shrink: 0;
+  border-left: 2px solid var(--accent);
+  padding-left: 13px;
+}
+#dropLab .dl-note strong {
+  color: var(--accent);
+  font-size: 14px;
+}
+#dropLab .dl-note span {
+  display: block;
+  font-size: 13px;
+  color: var(--dim);
+}
+#dropLab .dl-box,
+#dropLab .dl-tools,
+#dlBusy {
+  padding: clamp(14px, 1.4vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+#dlBusy button {
+  margin-left: 12px;
+}
+#dropLab .dl-tools {
+  display: grid;
+  grid-template-columns:
+    1.2fr max-content 1.35fr minmax(89px, 0.75fr) minmax(115px, 0.85fr)
+    max-content;
+  gap: 10px 15px;
+  align-items: end;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+#dropLab .dl-tools select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+#dropLab .dl-tools > :is(label, div) > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+#dropLab .dl-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 3px;
+}
+#dropLab .dl-seg button {
+  flex: auto;
+  background: transparent !important;
+  color: var(--dim) !important;
+  border-color: transparent !important;
+  padding: 6px 10px;
+  min-height: 32px;
+  font-size: 13px;
+}
+#dropLab .dl-seg button:is(:hover, [aria-pressed="true"]) {
+  background: var(--chip) !important;
+  color: var(--accent) !important;
+}
+#dropLab .dl-seg button[aria-pressed="true"] {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent) !important;
+}
+#dropLab .dl-hero {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: start;
+  gap: 16px;
+}
+#dropLab .dl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+#dropLab .dl-monitor {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #091827;
+  color: #f5f8fe;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+}
+#dropLab .dl-monitor canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#dropLab .dl-seeking {
+  opacity: 0;
+}
+#dropLab :is(#dlStamp, #dlStage) {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  background: #051326ef;
+  border: 1px solid #6c81988c;
+  border-radius: 8px;
+}
+#dropLab #dlStamp {
+  left: 12px;
+}
+#dropLab #dlStage {
+  right: 12px;
+  max-width: 60%;
+  color: #76edce;
+}
+#dropLab #dlStage[data-issue="true"] {
+  color: #ffce97;
+}
+#dropLab .dl-shield {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  border-top: 2px dashed #ffbf7c;
+  color: #ffce98;
+  background: repeating-linear-gradient(
+    -45deg,
+    #19212efa 0 7px,
+    #252d3bf8 7px 9px
+  );
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+  font-size: 13px;
+}
+#dropLab .dl-loading {
+  position: absolute;
+  inset: 0;
+  background: #091827ee;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+#dropLab .dl-scrub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0;
+}
+#dropLab .dl-scrub button {
+  width: 41px;
+  min-height: 41px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+#dropLab button#dlPlay {
+  color: var(--bg) !important;
+  background: var(--accent) !important;
+}
+#dropLab .dl-scrub input {
+  flex: auto;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 38px;
+  padding: 0;
+  background: transparent !important;
+}
+#dlSpeed {
+  white-space: nowrap;
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dim);
+}
+#dropLab .dl-modalities {
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#dropLab .dl-modalities button {
+  font-size: 13px;
+}
+#dropLab :is(#dlMask, #dlTrail) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+#dropLab :is(#dlMask, #dlTrail) i {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  background: var(--muted);
+  border-radius: 20px;
+  width: 32px;
+  height: 18px;
+  padding: 3px;
+}
+#dropLab :is(#dlMask, #dlTrail) i:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: var(--bg);
+}
+#dropLab :is(#dlMask, #dlTrail)[aria-pressed="true"] i {
+  justify-content: flex-end;
+  background: var(--accent);
+}
+#dropLab :is(#dlMask, #dlTrail)[aria-pressed="true"] {
+  color: var(--accent) !important;
+  background: var(--chip) !important;
+}
+#dropLab #dlExplanation {
+  margin: 12px 0 5px;
+  font-size: 13px;
+}
+#dropLab .dl-credit {
+  font-size: 12px;
+  color: var(--dim);
+}
+#dropLab #dlBudget {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--dim);
+}
+#dropLab .dl-truth {
+  font-size: 12px;
+  color: var(--dim);
+}
+#dropLab .dl-truth > div:not(.dl-rail),
+#dropLab .dl-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#dropLab .dl-truth b {
+  color: var(--ink);
+  font-size: 13px;
+}
+#dropLab .dl-rail {
+  position: relative;
+  border-radius: 4px;
+  cursor: crosshair;
+  height: 29px;
+  margin: 7px 0 8px;
+  touch-action: pan-y;
+}
+#dropLab .dl-rail i {
+  position: absolute;
+  display: block;
+  height: 100%;
+  top: 0;
+  border: 1px solid var(--surface);
+  border-radius: 4px;
+}
+#dropLab .dl-rail.dl-ref {
+  height: 11px;
+  margin: 5px 0;
+  background: var(--pane);
+}
+#dropLab .dl-ref i {
+  background: var(--accent);
+  border: 0;
+}
+#dropLab .dl-caret {
+  position: absolute;
+  display: block;
+  z-index: 1;
+  height: calc(100% + 10px);
+  top: -5px;
+  left: var(--cursor);
+  width: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--surface);
+  transform: translateX(-1px);
+}
+#dropLab .dl-caret:before {
+  content: "";
+  position: absolute;
+  border: 4px solid transparent;
+  border-top: 5px solid var(--ink);
+  left: -3px;
+  top: -1px;
+}
+#dropLab .dl-A {
+  --series: var(--a);
+}
+#dropLab .dl-B {
+  --series: var(--b);
+}
+#dropLab .dl-track {
+  margin-top: 14px;
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+#dropLab .dl-trackTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#dropLab .dl-trackTitle h3 {
+  font-size: 15px;
+}
+#dropLab :is(.dl-trackTitle, .dl-pairLegend span, .dl-summary span) > b {
+  color: var(--series);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  font-size: 14px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--series) 12%, var(--surface));
+}
+#dropLab .dl-verdict {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dim);
+  text-align: right;
+}
+#dropLab .dl-verdict:is([data-result="yes"], [data-result="quiet"]) {
+  color: var(--good);
+}
+#dropLab
+  .dl-verdict:is(
+    [data-result="no"],
+    [data-result="false"],
+    [data-result="impossible"]
+  ) {
+  color: var(--no);
+}
+#dropLab .dl-caption {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--dim);
+  margin: 4px 0 10px;
+}
+#dropLab [data-mark="F"] {
+  background: var(--hot);
+}
+#dropLab [data-mark="D"] {
+  background: var(--tick);
+}
+#dropLab [data-mark="X"] {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--x) 0 3px,
+    var(--pane) 3px 6px
+  );
+}
+#dropLab [data-mark="U"] {
+  background: var(--hold);
+}
+#dropLab [data-mark="-"] {
+  background: var(--pane);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+#dropLab .dl-cellbox > span {
+  position: absolute;
+  display: block;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+#dropLab .dl-cellbox > span i {
+  border: 0;
+  background: var(--hot);
+}
+#dropLab .dl-track dl {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--dim);
+}
+#dropLab .dl-track dl > div {
+  flex: 1 1 70px;
+}
+#dropLab .dl-track dd {
+  font-weight: 720;
+  margin: 1px 0 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+#dropLab .dl-key {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px 13px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--dim);
+}
+#dropLab .dl-key span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#dropLab .dl-key i,
+#dropLab th i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex: none;
+}
+#dropLab #dlWhy {
+  margin: 10px 0 5px;
+  font-size: 13px;
+}
+#dropLab .dl-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 680;
+  padding: 5px 0;
+}
+#dropLab .dl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+#dropLab .dl-section {
+  margin-top: 32px;
+}
+#dropLab .dl-section h2 {
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.4px;
+}
+#dropLab .dl-focus,
+#dropLab .dl-pairLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#dropLab .dl-focus p {
+  font-weight: 650;
+  color: var(--ink);
+}
+#dropLab .dl-pairLegend {
+  justify-content: flex-start;
+}
+#dropLab .dl-pairLegend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 650;
+}
+#dropLab #dlStats {
+  margin: 12px 0 16px;
+}
+#dropLab .dl-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0;
+}
+#dropLab .dl-summary > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px 18px;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+#dropLab .dl-summary h3 span {
+  color: var(--dim);
+  font-size: 13px;
+}
+#dropLab .dl-summary > div > div {
+  display: flex;
+  align-items: center;
+  gap: 3px 18px;
+  flex-wrap: wrap;
+}
+#dropLab .dl-summary > div > div span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#dropLab .dl-summary strong {
+  font-size: clamp(22px, 2vw, 30px);
+  color: var(--series);
+  line-height: 1.35;
+}
+#dropLab .dl-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#dropLab .dl-charts h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+#dropLab .dl-charts p,
+#dropLab #dlStats p,
+#dropLab details p,
+#dropLab [data-copy="classNote"] {
+  font-size: 13px;
+}
+#dropLab #dlShifts {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+#dropLab #dlShifts button {
+  display: grid;
+  grid-template-columns: 24px 1fr 62px;
+  align-items: center;
+  text-align: left;
+  padding: 6px 10px;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-size: 13px;
+  border-color: transparent !important;
+  min-height: 38px;
+}
+#dropLab #dlShifts button:is(:hover, [aria-pressed="true"]) {
+  background: var(--chip) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+#dropLab #dlShifts button span:last-child {
+  text-align: right;
+}
+#dropLab .dl-double {
+  display: grid;
+  gap: 3px;
+  background: linear-gradient(
+    to right,
+    transparent 49.8%,
+    var(--line) 49.8% 50.2%,
+    transparent 50.2%
+  );
+  border-inline: 1px solid var(--line);
+}
+#dropLab .dl-double i,
+#dropLab .dl-classRow i {
+  display: block;
+  height: 7px;
+  background: var(--series);
+  border-radius: 2px;
+}
+#dropLab :is(#dlCross, #dlHolds) {
+  margin-top: 12px;
+}
+#dropLab .dl-stack {
+  display: grid;
+  gap: 9px;
+  margin: 21px 0 12px;
+}
+#dropLab .dl-stack > div {
+  display: grid;
+  grid-template-columns: 25px 1fr;
+  align-items: center;
+}
+#dropLab .dl-stack > div > div {
+  display: flex;
+  overflow: hidden;
+  height: 23px;
+  border-radius: 6px;
+}
+#dropLab [data-gate="clock"] {
+  background: var(--muted);
+}
+#dropLab [data-gate="delivery"] {
+  background: var(--hot);
+}
+#dropLab [data-gate="pose"] {
+  background: var(--x);
+}
+#dropLab [data-gate="decision"] {
+  background: var(--hold);
+}
+#dropLab [data-gate="response"] {
+  background: var(--tick);
+}
+#dropLab [data-gate="matched"] {
+  background: var(--a);
+}
+#dropLab table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 1.43;
+}
+#dropLab :is(th, td) {
+  text-align: right;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink);
+}
+#dropLab th[scope="row"],
+#dropLab th:first-child {
+  text-align: left;
+  width: 54%;
+  font-weight: 570;
+}
+#dropLab th i {
+  margin-right: 8px;
+}
+#dropLab thead th {
+  font-size: 13px;
+  color: var(--dim);
+}
+#dropLab summary {
+  cursor: pointer;
+  font-weight: 660;
+  color: var(--accent);
+}
+#dropLab details {
+  margin-top: 16px;
+}
+#dropLab details p,
+#dropLab #dlMetrics {
+  margin-top: 12px;
+}
+#dropLab #dlClass {
+  margin: 15px 0 6px;
+}
+#dropLab .dl-classRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 24px;
+  align-items: center;
+  padding: 13px 8px;
+  border-top: 1px solid var(--hair);
+}
+#dropLab .dl-classRow:first-child {
+  background: var(--pane);
+  border-radius: 8px;
+  border-top: 0;
+}
+#dropLab .dl-classRow h3 {
+  font-size: 14px;
+}
+#dropLab .dl-classRow > div {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 15px 1fr 54px;
+  align-items: center;
+  color: var(--series);
+  font-size: 13px;
+}
+#dropLab .dl-classRow > div span {
+  background: var(--hair);
+  border-radius: 3px;
+}
+#dropLab .dl-classRow > div strong {
+  text-align: right;
+}
+#dropLab .dl-classRow i {
+  height: 10px;
+}
+#dropLab .dl-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 24px;
+  margin: 16px 0;
+}
+#dropLab .dl-warning {
+  padding: 9px 14px;
+  color: var(--no);
+  border-left: 3px solid var(--gold);
+  font-weight: 620;
+}
+@media (max-width: 1260px) and (min-width: 1101px), (max-width: 1010px) {
+  #dropLab .dl-tools {
+    grid-template-columns: 1.1fr 1.3fr 1.2fr;
+  }
+  #dropLab .dl-summary {
+    gap: 9px;
+  }
+  #dropLab .dl-summary > div {
+    padding: 13px;
+  }
+  #dropLab .dl-summary > div > div {
+    gap: 3px 11px;
+  }
+  #dropLab .dl-summary strong {
+    font-size: 20px;
+  }
+  #dropLab .dl-track dl > div {
+    flex: 1 1 60px;
+  }
+}
+@media (max-width: 845px) {
+  #dropLab {
+    max-width: 700px;
+  }
+  #dropLab .dl-hero,
+  #dropLab .dl-charts,
+  #dropLab .dl-columns {
+    grid-template-columns: 1fr;
+  }
+  #dropLab .dl-lead {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #dropLab .dl-lead .dl-note {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1px 10px;
+    border: 0;
+    padding: 0;
+  }
+  #dropLab .dl-classRow {
+    grid-template-columns: 1fr 1fr;
+  }
+  #dropLab .dl-classRow h3 {
+    grid-column: 1/-1;
+  }
+  #dropLab .dl-summary > div > div {
+    display: grid;
+  }
+  #dropLab .dl-links {
+    gap: 3px 13px;
+  }
+}
+@media (max-width: 670px) {
+  #dropLab .dl-tools {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 10px;
+  }
+  #dropLab .dl-tools :is(button, select) {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  #dropLab .dl-tools .dl-seg button {
+    padding-inline: 3px;
+  }
+  #dropLab .dl-tools select {
+    padding-right: 0;
+  }
+  #dropLab .dl-summary {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #dropLab .dl-summary > div {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    align-items: center;
+    gap: 6px;
+  }
+  #dropLab .dl-summary > div > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #dropLab .dl-summary h3 {
+    font-size: 13px;
+  }
+  #dropLab .dl-summary strong {
+    font-size: 17px;
+  }
+  #dropLab .dl-summary > div > div span {
+    gap: 4px;
+  }
+  #dropLab .dl-summary > div > div span b {
+    height: 22px;
+    width: 20px;
+    font-size: 12px;
+  }
+  #dropLab .dl-classRow {
+    grid-template-columns: 1fr;
+  }
+  #dropLab .dl-seg {
+    max-width: 100%;
+  }
+  #dropLab #dlViews button {
+    padding-inline: 8px;
+  }
+  #dropLab .dl-links {
+    margin-top: 12px;
+  }
+  #dropLab .dl-scrub button {
+    width: 36px;
+  }
+  #dropLab .dl-head {
+    gap: 8px;
+  }
+  #dropLab table {
+    font-size: 13px;
+  }
+  #dropLab :is(th, td) {
+    padding: 8px 3px;
+  }
+  #dropLab #dlMetrics th:first-child {
+    width: 46%;
+  }
+  #dropLab .dl-section {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 480px) {
+  #dropLab .dl-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dropLab .dl-tools label:nth-child(3) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #dropLab #dlReset {
+    grid-column: 1/-1;
+    min-height: 32px;
+  }
+  #dropLab :is(#dlStage, #dlStamp) {
+    font-size: 11px;
+    padding: 3px 6px;
+    top: 8px;
+  }
+  #dropLab #dlStamp {
+    left: 8px;
+  }
+  #dropLab #dlStage {
+    right: 8px;
+  }
+  #dropLab .dl-shield {
+    font-size: 12px;
+  }
+  #dropLab .dl-track dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #dropLab .dl-track dl > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  #dropLab .dl-track dd {
+    font-size: 14px;
+  }
+  #dropLab .dl-verdict {
+    max-width: 34%;
+  }
+}
+@media (max-width: 395px) {
+  #dropLab .dl-tools {
+    grid-template-columns: 1fr;
+  }
+  #dropLab .dl-tools label:nth-child(3) {
+    grid-row: auto;
+  }
+  #dropLab .dl-summary > div {
+    grid-template-columns: 1fr;
+  }
+  #dropLab .dl-summary > div > div {
+    display: flex;
+    gap: 18px;
+  }
+  #dropLab .dl-track dl > div {
+    display: block;
+  }
+  #dropLab .dl-seg button {
+    padding: 5px;
+  }
+  #dropLab .dl-box {
+    padding: 12px;
+  }
+  #dropLab .dl-head h2 {
+    font-size: 16px;
+  }
+}
+#dropLab :is(#dlCustomize, #dlMini) {
+  display: none;
+}
+#dropLab .dl-modalities {
+  justify-content: flex-start;
+}
+#dropLab #dlStart {
+  margin-left: auto;
+}
+#dropLab .dl-modalities button {
+  min-height: 36px;
+  padding: 6px 9px;
+}
+#dropLab :is(#dlMask, #dlTrail) i {
+  width: 28px;
+  height: 16px;
+}
+#dropLab :is(#dlMask, #dlTrail) i:before {
+  height: 10px;
+  width: 10px;
+}
+@media (max-width: 845px) {
+  #dropLab #dlCustomize {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #dropLab #dlCustomize::after {
+    content: "⌄";
+    font-size: 17px;
+    color: var(--accent);
+    line-height: 1;
+    transform: translateY(-2px);
+  }
+  #dropLab #dlCustomize[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+  }
+  #dropLab #dlCustomize[aria-expanded="false"] + #dlTools {
+    display: none;
+  }
+  #dropLab #dlPreset {
+    flex: 1;
+    font-weight: 550;
+    text-align: right;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  #dropLab #dlMini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  #dropLab #dlMini > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--bg);
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+  #dropLab #dlMini span {
+    color: var(--series);
+    font-size: 12px;
+  }
+  #dropLab #dlMini b {
+    margin-right: 7px;
+  }
+  #dropLab #dlMini strong {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  #dropLab #dlMini small {
+    font-size: 12px;
+    color: var(--dim);
+  }
+  #dropLab .dl-lead {
+    margin: 10px 0;
+  }
+  #dropLab .dl-note {
+    font-size: 13px;
+  }
+  #dropLab .dl-head {
+    margin-bottom: 9px;
+  }
+}
+@media (max-width: 540px) {
+  #dropLab .dl-links:first-child {
+    gap: 3px 10px;
+    margin-top: 8px;
+  }
+  #dropLab
+    .dl-links:first-child
+    a:is([data-copy="motion"], [data-copy="method"]) {
+    display: none;
+  }
+  #dropLab #dlShare {
+    padding: 5px 9px;
+    min-height: 34px;
+  }
+  #dropLab .dl-links:first-child span[data-copy="share"] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #dropLab .dl-head:has(#dlViews) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  #dropLab #dlViews {
+    max-width: 60vw;
+    padding: 2px;
+    gap: 0;
+  }
+  #dropLab #dlViews button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #dropLab #dlScene {
+    font-size: 16px;
+  }
+  #dropLab :is(#dlMask, #dlTrail) {
+    font-size: 12px;
+  }
+  #dropLab #dlStart {
+    margin-left: 0;
+  }
+  #dropLab #dlStart,
+  #dropLab #dlMask {
+    flex-grow: 1;
+    justify-content: center;
+  }
+  #dropLab .dl-lead p {
+    font-size: 13px;
+  }
+}
