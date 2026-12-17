@@ -44,6 +44,18 @@ YOLO26s에서 SCAHI F2는 NMS가 놓친 주석 **171개를 새로 찾고, NMS가
 
 </details>
 
+## 원본 세 장에서 어떤 상자가 남았을까?
+
+실험을 마친 뒤 차이가 잘 보이는 장면을 **카메라마다 한 장씩** 골랐습니다. 평균 성능을 대표하는 표본은 아닙니다. G424의 주황색 고깔 옆, 높이 52픽셀인 주석 상자는 NMS와 F2 중 F2에서만 연결됐습니다. G340 주차장과 G423 통로에서 고른 주석은 NMS에서만 연결됐습니다. 화면 속 번호는 해당 장면에만 쓰입니다.
+
+같은 후보를 넣어 CPU 연구 코드와 웹 코드를 대조했습니다. 모델과 시점 1,800가지 조합, 다섯 방식의 출력 120,919개를 비교했습니다. 모서리 좌표에는 0.000001픽셀, 점수에는 0.000000001의 오차를 허용했습니다. 출력 상한과 IoU를 바꾼 아홉 조건에서 주석 연결이 모두 일치했습니다.
+
+그다음 PNG 세 장을 브라우저에서 읽어 두 모델을 각각 두 번 실행했습니다. Chrome의 WASM, WebGPU와 WASM을 함께 허용한 Chrome, WebKit의 WASM 모두 입력 텐서 15개의 해시가 CPU와 같았습니다. Apple M4 Pro 한 대에서 총 180회 추론했습니다. CPU 결과와 같은 순위의 상자를 비교하니 좌표 차이는 0.001픽셀 미만이었고, 주석에 대응한 상자와 그 순위는 같았습니다. 점수 차이는 최대 약 0.00674였습니다. WebGPU를 켜도 일부 연산은 CPU에서 실행될 수 있습니다.
+
+**점수가 1을 넘는 이유**　G424의 113초 장면에서 F3의 첫 상자 점수는 128.86이었습니다. 해당 크기 구간에서는 가중치가 0이지만 이웃 후보들이 0.00012886만큼 기여했습니다. 0으로 나누지 않으려고 더한 0.000001이 그대로 분모가 되면서 값이 커졌습니다. 이 숫자는 순서를 정하는 데만 쓰며 확률로 읽을 수 없습니다. 원래 수치를 남겨 두고, 이런 경우가 얼마나 잦은지와 분모만 바꾸면 어떤 상자가 남는지 추가로 조사합니다.
+
+[정지 화면 출처](../media/SOURCES.ko.md#tiles-credits) · [비교 기록](../outputs/tiles-parity.json) · [점수 검증 계획](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
+
 ## 1초 뒤에도 같은 주석으로 이어졌을까?
 
 625개 구간에 걸친 주석 3,132쌍을 비교했습니다. 초당 1회 처리할 때 움직임만 쓰는 ARC-SORT가 OC-SORT보다 같은 주석으로 97쌍 더 연결했지만, 다른 주석으로 연결한 수도 6쌍에서 23쌍으로 늘었습니다. 2,285쌍에서는 시작이나 끝 중 한 곳 이상에서 기준을 통과한 검출이 없었습니다. 서로 다른 주석도 같은 사람을 가리킬 수 있습니다. 미확인은 연결한 상자에 대응하는 주석을 찾지 못한 경우입니다.
@@ -117,3 +129,37 @@ python research/tiles_report.py --compare
 `scale`은 YOLO26s, `vehicle`은 YOLO11n입니다. 두 번째 실행에서는 각 카메라별로 픽셀, 후보 상자, 최종 정렬 결과의 해시와 전체 집계를 대조합니다. 시간은 별도로 기록합니다. 중간에 실패하면 원인을 확인한 뒤 아직 없는 실행만 다시 시작하세요. 원본과 개별 궤적은 공개하지 않습니다.
 
 내려받을 파일 없이 공개 집계를 확인하려면 `python -S research/tiles_report.py`와 `python -S -m unittest test_tiles_report`를 실행하세요. 위의 전체 재현 명령은 시간 측정값을 제외하고 로컬 결과 두 번과 공개 결과를 대조합니다.
+
+## 브라우저 직접 추론 검증
+
+위의 CPU 실험 환경과 Node.js로 순위 계산을 비교하세요. 브라우저 추론은 Playwright와 앞에서 준비한 로컬 모델 두 개로 따로 확인합니다. 다른 터미널에서 로컬 서버를 먼저 실행하세요. 브라우저마다 새 페이지에서 공개 이미지 세 장만 읽습니다.
+
+Chrome과 Playwright용 WebKit이 설치된 환경이 필요합니다. 아래 예시는 두 실행 환경을 한 컴퓨터에 준비하는 경우입니다. 이 검증에서는 Chrome 159와 WebKit 26.4를 사용했습니다. 기기와 런타임에 따라 수치가 달라질 수 있습니다. GPU 세션을 만들 수 없을 때 검사는 차이를 보고합니다.
+
+```sh
+python offline.py serve --profile offsets --port 8849
+```
+
+```sh
+python -S research/tiles_frames.py
+python -S research/tiles_parity.py
+node research/check-tiles-device.cjs
+python research/tiles_frames.py --replay
+mkdir -p work/tiles/qa
+for model in scale vehicle; do
+  for camera in G340 G424 G423; do
+    python research/tiles_crosscheck.py "$camera" "$model" \
+      > "work/tiles/qa/port-$model-$camera.json" || exit 1
+  done
+done
+export NODE_PATH="$PWD/work/tiles/qa/node_modules"
+npm install --prefix work/tiles/qa playwright-core@1.66.0
+base=http://127.0.0.1:8849/
+testfile=research/check-tiles-device.cjs
+node "$testfile" "$base" > work/tiles/qa/tl-browser-chrome.json
+GPU=1 node "$testfile" "$base" > work/tiles/qa/tl-browser-gpu.json
+npm install --prefix work/tiles/qa/wk playwright-core@1.59.1
+node work/tiles/qa/wk/node_modules/playwright-core/cli.js install webkit
+NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit node "$testfile" "$base" > work/tiles/qa/tl-browser-webkit.json
+python research/tiles_parity.py --from-dir work/tiles/qa
+```

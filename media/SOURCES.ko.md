@@ -319,3 +319,17 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 [브라우저 캡처](../research/capture-offsets.cjs)는 이 편집본을 사용했습니다. `turn`은 재생과 화소 변화, `phone`은 모바일 폭, `direct`는 Chrome에서 두 모델을 직접 실행한 뒤 YOLO26s를 선택한 화면, `study`는 동작 기록을 집계한 화면입니다. 촬영 시각 표기와 차트, 검출 상자를 덧붙였습니다.
 
 [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)
+
+<a id="tiles-credits"></a>
+
+## MEVA · 원본과 주석
+
+Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA) · [KF1 1.0](https://mevadata.org/resources/README-meva-kf1-data.html) · [drops-123-r13](https://mevadata.org/transcoding-faq.html) · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt) · [KPF](https://gitlab.kitware.com/meva/meva-data-repo/-/tree/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware)
+
+CPU 실험에 사용한 공개 영상 세 편에서 한 프레임씩 추출했습니다. 영상의 해당 프레임을 음성과 메타데이터 없이 무손실 PNG로 저장했습니다. 화면을 벗어난 주석을 자르고 중복 상자를 합친 뒤 원래 추적 번호를 제거했습니다. 데모는 주석과 검출 상자를 그리고 선택한 영역을 확대합니다. 차이를 설명하려고 실험 후에 고른 사례입니다.
+
+- [G424 · 113 s · 3390](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [PNG](tiles/g424.png)
+- [G340 · 10 s · 300](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [PNG](tiles/g340.png)
+- [G423 · 207 s · 6210](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [PNG](tiles/g423.png)
+
+[SHA-256 · KPF · ONNX](../research/tiles-plan.json) · [PNG · RGBA](../outputs/tiles-frames.json) · [SCAHI · Apache-2.0](../research/scahi-NOTICE.txt) · [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) · [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime-web/v/1.31.1) · MIT · [Apache-2.0](../LICENSE)

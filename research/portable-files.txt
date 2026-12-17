@@ -635,6 +635,7 @@ research/check-slots.cjs
 research/check-source-clock.cjs
 research/check-source-local.cjs
 research/check-streams.cjs
+research/check-tiles-device.cjs
 research/check-timing.cjs
 research/check-tracker.cjs
 research/check-transformer.cjs
@@ -792,6 +793,7 @@ research/review_moments.py
 research/run_session_controls.py
 research/runtime-results.json
 research/safety_train.py
+research/scahi-NOTICE.txt
 research/scale-strata-plan.json
 research/scale_strata.py
 research/scale_trial.py
@@ -837,6 +839,8 @@ research/stress-plan.json
 research/strip_eval.py
 research/summarize_cadence.py
 research/summarize_endurance.py
+research/support-plan.json
+research/support_campus.py
 research/synthetic80.json
 research/temporal-trial.cjs
 research/test-expanded.cjs
@@ -846,8 +850,12 @@ research/test_duel.py
 research/tile_check.py
 research/tiles-macos-arm64.txt
 research/tiles-plan.json
+research/tiles_bridge.cjs
+research/tiles_crosscheck.py
 research/tiles_detector.py
+research/tiles_frames.py
 research/tiles_inputs.py
+research/tiles_parity.py
 research/tiles_report.py
 research/tiles_score.py
 research/tiles_trial.py
@@ -957,6 +965,7 @@ test_slots.py
 test_source_clock.py
 test_stream_report.py
 test_tiles.py
+test_tiles_device.py
 test_tiles_report.py
 test_trials.py
 test_video_input_report.py

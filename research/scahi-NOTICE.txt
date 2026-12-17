@@ -1,0 +1,23 @@
+Aetherion Edge Vision
+Changes for tiles-fusion.js (2026)
+JavaScript port of the CPU equations for a single class, two levels and
+five views. Uses sparse maps and per-bin arrays in a browser worker.
+No learned parameters or source files from the wider project are bundled.
+
+Upstream source
+https://github.com/beckerio/scahi/blob/e30796121b7b0fc8ee736c7c6632a2427c8ee098/scahi/fusion/scalespace.py
+The Apache License, Version 2.0, is in the root LICENSE of this distribution.
+The paths and references to “this repository” below refer to upstream.
+
+Upstream NOTICE
+SCAHI core
+Copyright (c) 2026 Fraunhofer IOSB
+
+The files scahi/fusion/scalespace.py and scahi/fusion/scalespace_torch.py (SCAHI - Slicing with Coverage-Aware Hyper
+Inference: CPU reference and GPU implementation) are licensed under the Apache License, Version 2.0
+(LICENSES/Apache-2.0.txt). All other files of this repository are licensed under the GNU Affero General Public License
+v3.0 or later (LICENSE), unless stated otherwise in THIRD_PARTY_NOTICES.md.
+
+If you use SCAHI, please cite:
+  S. Becker, J. Bayer, D. Münch, W. Hübner. When Does Sliced Inference Pay Off? Resolution, Tiling and Dense Fusion
+  for Small Object Detection. arXiv:2611.12657, 2026.

@@ -44,6 +44,18 @@ Column headers are start times. Each cell is F2 minus NMS at 12 boxes and 0.50 I
 
 </details>
 
+## Which boxes survive in three real frames?
+
+We chose **one frame per camera after seeing the results**. These stills show how a match changes. They should not be used to estimate average performance. The 52-pixel label near the cones in G424 matched only with F2 in the NMS vs F2 comparison. The selected labels in the G340 parking lot and G423 passage matched only with NMS. The boxes in a single frame have no persistent identifiers.
+
+The JS implementation and the CPU reference gave the same label assignments at all nine limit and IoU settings on 1,800 model and frame combinations. We compared 120,919 ranked outputs across the five methods. The comparison allowed 0.000001 pixels for a corner and 0.000000001 for a score. It tests the ranking step on identical input candidates.
+
+Then we loaded the three PNGs and ran both ONNX models twice per browser configuration. The 15 unique input tensors matched the CPU digests in Chrome with WASM, Chrome with WebGPU and WASM available, and WebKit with WASM. All 180 forward calls ran on one Apple M4 Pro. At the same rank, corner coordinates differed by less than 0.001 pixels from the CPU run. Label matches and the ranks of their boxes stayed the same. Raw scores differed by up to 0.00674. A GPU-enabled session may still run some operators on the CPU.
+
+**A score above one.** In G424 at 113 s the first F3 output scored 128.86. For this peak, the scale window gave zero coverage, while nearby predictions still contributed 0.00012886. Dividing by the numerical safeguard of 0.000001 amplified that contribution. We show the original ranking score. It has no probability interpretation. We will check how often this happens and whether changing only the denominator affects which boxes survive.
+
+[Licensed examples](../media/SOURCES.md#tiles-credits) · [Measured comparisons](../outputs/tiles-parity.json) · [Score experiment](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
+
 ## Could the tracker keep the same link for one second?
 
 Each row covers 3,132 pairs across 625 overlapping windows. At 1 Hz the motion-only ARC-SORT variant kept 97 more links than OC-SORT, but links to other labeled destinations rose from 6 to 23. In 2,285 pairs at least one endpoint lacked a qualifying detection. A different annotation can still refer to the same person. Unverified means the linked box was outside the labeled matches.
@@ -117,3 +129,37 @@ python research/tiles_report.py --compare
 `scale` means YOLO26s and `vehicle` means YOLO11n. The second run checks the pixel, proposal and ranked-list digests and the full counts for each camera. Timings are recorded separately. After diagnosing a failure, rerun just the missing invocation. Keep originals private. The trial does not export individual tracks.
 
 To verify the published counts without any downloads, run `python -S research/tiles_report.py` and `python -S -m unittest test_tiles_report`. The full comparison checks the two local reruns against the release, excluding times.
+
+## Check browser inference
+
+Run the ranking cross-check with Node.js and the CPU environment above. Test browser inference separately with Playwright and the two locally prepared detectors. Start the loopback server in a second terminal. Each test uses a fresh page and only the three licensed pictures.
+
+Use a machine with Chrome and the WebKit build for Playwright installed. We used Chrome 159 and WebKit 26.4. Results can vary with hardware and runtime. A machine unable to start the requested GPU session will fail the comparison.
+
+```sh
+python offline.py serve --profile offsets --port 8849
+```
+
+```sh
+python -S research/tiles_frames.py
+python -S research/tiles_parity.py
+node research/check-tiles-device.cjs
+python research/tiles_frames.py --replay
+mkdir -p work/tiles/qa
+for model in scale vehicle; do
+  for camera in G340 G424 G423; do
+    python research/tiles_crosscheck.py "$camera" "$model" \
+      > "work/tiles/qa/port-$model-$camera.json" || exit 1
+  done
+done
+export NODE_PATH="$PWD/work/tiles/qa/node_modules"
+npm install --prefix work/tiles/qa playwright-core@1.66.0
+base=http://127.0.0.1:8849/
+testfile=research/check-tiles-device.cjs
+node "$testfile" "$base" > work/tiles/qa/tl-browser-chrome.json
+GPU=1 node "$testfile" "$base" > work/tiles/qa/tl-browser-gpu.json
+npm install --prefix work/tiles/qa/wk playwright-core@1.59.1
+node work/tiles/qa/wk/node_modules/playwright-core/cli.js install webkit
+NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit node "$testfile" "$base" > work/tiles/qa/tl-browser-webkit.json
+python research/tiles_parity.py --from-dir work/tiles/qa
+```

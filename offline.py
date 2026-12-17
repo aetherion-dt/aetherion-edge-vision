@@ -140,13 +140,13 @@ class Offline(Handler):
             content=file.read_text(encoding='utf-8').replace(CDN,base+'/runtime/')
             if file.name == 'plume-worker.js':
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/plume-weights/')
-            if file.name in ('ceiling-worker.js','offsets-worker.js'):
+            if file.name in ('ceiling-worker.js','offsets-worker.js','tiles-worker.js'):
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/weights/')
             if file.name in ('onnx-common.js','focus-worker.js'):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')
-                if file.name in ('plume.html','ceiling.html','offsets.html'):
+                if file.name in ('plume.html','ceiling.html','offsets.html','tiles.html'):
                     content=content.replace('<head>', '<head><meta name="edge-local" content="on">', 1)
                 if STUDY_ROUTE in self.server.assets:
                     content=content.replace('<head>', '<head><meta name="edge-study" content="rtv4">', 1)

@@ -44,6 +44,18 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 
 </details>
 
+## 実際の3枚で残った枠を比べる
+
+測定を終えてから、違いが分かる場面を**カメラごとに1枚ずつ**選びました。平均的な性能を示すための標本ではありません。G424 のカラーコーン脇にある高さ52ピクセルの注釈は、NMS と F2 のうち F2 だけが捉えました。駐車場の G340 と通路の G423 で選んだ注釈は、逆に NMS だけが捉えました。番号は各画像の中だけで使います。
+
+同じ候補を入力し、CPU 版とウェブ版の計算を比べました。モデルと時点の組み合わせは1,800通りで、5方式の出力は計120,919枠です。許容差は座標で0.000001ピクセル、得点で0.000000001としました。枠数の上限と IoU を組み合わせた9通りの条件で、注釈との対応がすべて一致しました。
+
+次にブラウザで PNG 3枚を読み、条件ごとに2モデルを各2回実行しました。Chrome の WASM、WebGPU と WASM を併用できる Chrome、WebKit の WASM で、15通りの入力テンソルのハッシュは CPU 版と一致しました。Apple M4 Pro 1台で計180回の推論です。CPU 版の同じ順位の枠と比べると、座標の差は0.001ピクセル未満で、注釈と対応する枠もその順位も変わりませんでした。得点の差は最大約0.00674でした。WebGPU を有効にしても、一部の演算は CPU で行われることがあります。
+
+**得点が1を超えた理由**　G424 の113秒の場面で、F3 の第1候補の得点は128.86でした。ピークの位置では大きさに応じた重みが0でも、近くの候補から0.00012886の寄与がありました。ゼロ除算を避けるために加えた0.000001がそのまま分母となり、値が大きくなりました。これは順位を決める値です。確率としては解釈できません。元の数値を残したまま、どの程度起こるか、また分母だけを変えるとどの枠が残るかを調べます。
+
+[静止画の出典](../media/SOURCES.ja.md#tiles-credits) · [照合記録](../outputs/tiles-parity.json) · [得点の検証計画](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
+
 ## 1秒後も同じ注釈につながったか
 
 625区間にまたがる3,132組を比較しました。毎秒1回の処理で、動きだけを用いる ARC-SORT は OC-SORT よりも同じ注釈への対応を97組多く保ちました。一方で、別の注釈につながった数も6組から23組に増えました。2,285組では始点か終点の少なくとも一方で検出が基準に届きませんでした。別の注釈が同じ人を表すこともあります。未確認は、接続先の枠に対応する注釈が見つからなかった場合です。
@@ -117,3 +129,37 @@ python research/tiles_report.py --compare
 `scale` は YOLO26s、`vehicle` は YOLO11n を表します。2回目はカメラごとに、画素・候補・並べ替えた結果のハッシュと集計値を照合します。処理時間は別に記録します。途中で失敗した場合は原因を確認してから、未完了の処理だけをやり直してください。元映像を公開せず、個別の軌跡も出力しません。
 
 追加のダウンロードをせずに集計を確かめるには `python -S research/tiles_report.py` と `python -S -m unittest test_tiles_report` を実行してください。上の手順では時間の測定値を除き、手元での2回の結果を公開値と照合します。
+
+## ブラウザ推論を検証する
+
+上記の CPU 実験環境と Node.js で順位を照合します。ブラウザでの推論は Playwright と準備した2モデルで別に検証します。別のターミナルでローカルサーバーを先に起動してください。ブラウザごとに新しいページで公開画像3枚だけを読み込みます。
+
+Chrome と Playwright 用の WebKit をインストールした環境を使います。今回の検証には Chrome 159 と WebKit 26.4 を使いました。機器やランタイムによって値が変わることがあります。GPU セッションを開始できない場合は照合時に相違が報告されます。
+
+```sh
+python offline.py serve --profile offsets --port 8849
+```
+
+```sh
+python -S research/tiles_frames.py
+python -S research/tiles_parity.py
+node research/check-tiles-device.cjs
+python research/tiles_frames.py --replay
+mkdir -p work/tiles/qa
+for model in scale vehicle; do
+  for camera in G340 G424 G423; do
+    python research/tiles_crosscheck.py "$camera" "$model" \
+      > "work/tiles/qa/port-$model-$camera.json" || exit 1
+  done
+done
+export NODE_PATH="$PWD/work/tiles/qa/node_modules"
+npm install --prefix work/tiles/qa playwright-core@1.66.0
+base=http://127.0.0.1:8849/
+testfile=research/check-tiles-device.cjs
+node "$testfile" "$base" > work/tiles/qa/tl-browser-chrome.json
+GPU=1 node "$testfile" "$base" > work/tiles/qa/tl-browser-gpu.json
+npm install --prefix work/tiles/qa/wk playwright-core@1.59.1
+node work/tiles/qa/wk/node_modules/playwright-core/cli.js install webkit
+NODE_PATH="$PWD/work/tiles/qa/wk/node_modules" ENGINE=webkit node "$testfile" "$base" > work/tiles/qa/tl-browser-webkit.json
+python research/tiles_parity.py --from-dir work/tiles/qa
+```

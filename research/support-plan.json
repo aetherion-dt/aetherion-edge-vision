@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "prior": "e96c6afba28dd0f879e6435ec3418b2c94054b3b",
+  "question": "How often does the scale-aware fusion score exceed one? If we bound the score using the same cluster evidence, which annotation matches change at a fixed output limit?",
+  "status": "Follow-up prompted by inspecting CPU rankings and browser parity on G424 at 113 s, G340 at 10 s and G423 at 207 s. The original tile experiment, its camera results and two campus development videos were known. First scenario aggregate labels, exceptions and archive index were inspected before fixing the selection. No F1 video was used to choose settings. This plan comes before executing aggregate score diagnostics or new rankings. Exploratory, no claim of field validation.",
+  "trigger": {
+    "camera": "G424",
+    "second": 113,
+    "model": "scale",
+    "method": "F3",
+    "rank": 1,
+    "peakCoverage": 0,
+    "sigmaPx": 9.849155306759329,
+    "numerator": 0.00012886074783586277,
+    "support": 0.014429809745225564,
+    "maxInputScore": 0.008930176496505737,
+    "rankScore": 128.86074783586278,
+    "label": "Not matched at IoU 0.50. The annotations are not exhaustive."
+  },
+  "inputs": {
+    "tilePlan": "35b134fd3d92298324353d4e892aeadc57e352676e9e3794bf27955448f6b10c",
+    "tileResults": "a0c811c9cc850d5cb7a828c4fd34d4cd7480fcd7c196f2522559e5dff77e6fbc",
+    "examples": "079192db288e99be32a3cb15b050e62304ba16982c4d64a7ae611268c66c2997",
+    "instrumentedJS": "7e89de8e39a88486b3bd3ff21be00d3775d60464a9e63c596bfaaa5f979b7ce8",
+    "trackingPlan": "5f12814de66f47a99d8eafa403ac0acf58694418617be53525097f471ef9b149",
+    "campusTwo": "fed0bf652361f8631a3231b56866ab121775245d26ab0558c47d23cee4993838",
+    "sources": [
+      {
+        "id": "meva",
+        "views": [
+          "G340",
+          "G424",
+          "G423"
+        ],
+        "role": "Post hoc diagnostic. Same data, frame numbers and rectangles as the published comparison, 0..299 s. Keep all three original teaching frames in the diagnostic and report the single trigger separately."
+      },
+      {
+        "id": "campus2",
+        "views": [
+          "F2C17",
+          "F2C24"
+        ],
+        "role": "Cross-dataset check on familiar parking clips previously used for detection and tracking. The campus scenes have different annotations, camera geometry and recording conditions from MEVA."
+      },
+      {
+        "id": "campus1",
+        "views": [
+          "F1C1",
+          "F1C2",
+          "F1C12"
+        ],
+        "role": "Further check on a separate scripted scenario in this same campus dataset. Camera settings or people may overlap with scenario 2. Not an independent field site."
+      }
+    ],
+    "campus": {
+      "title": "Toulouse Campus Surveillance Dataset: scenarios, soundtracks, synchronized videos with overlapping and disjoint views",
+      "citation": "T. Malon et al. (2018), ToCaDa, Zenodo 2.0.0",
+      "id": "3697806",
+      "doi": "10.5281/zenodo.3697806",
+      "source": "https://zenodo.org/records/3697806",
+      "version": "2.0.0",
+      "license": "CC BY 4.0",
+      "archive1": {
+        "name": "Scenario1FullRes.zip",
+        "bytes": 8676474348,
+        "listingOnly": "md5:c3277d42024713a2a67265fdc6e46ce3",
+        "tailBytes": 16384,
+        "tailSHA256": "d82dafbb2a7c15717ee9a72756dcf2d90a7cd7425d7e0768621a370c394afffb",
+        "format": [
+          "ZIP member local offset",
+          "compressed bytes",
+          "decoded bytes",
+          "CRC32"
+        ],
+        "members": {
+          "F1C1.mp4": [
+            0,
+            371235416,
+            377311780,
+            4082780997
+          ],
+          "F1C2.mp4": [
+            371235502,
+            370228404,
+            372849258,
+            1463759036
+          ],
+          "F1C12.mp4": [
+            3461728351,
+            368852707,
+            370905356,
+            3359477741
+          ]
+        }
+      },
+      "labels1": {
+        "name": "Scenario1VideoAnnotations.zip",
+        "bytes": 123402,
+        "sha256": "dfa92b1c0a465ce24eb24c55c873de94ffa9a69a2875dd19300f6ed65010d80c"
+      },
+      "selection": "For scenario 1 exclude all source exceptions (padding or low capture dimensions). Rank cameras by number of positive-area fully_visible=1 rows in categories person or human (strip and casefold) at exact integer seconds 0 to 299. Keep three largest, breaking any ties by lower camera number. Counts before deduplication or checking video duration: F1C2 46, F1C12 35, F1C1 33. Never replace an unavailable view. Check filenames, CRC32 and length, release per-member SHA-256. Do not claim either entire video ZIP was verified.",
+      "presentation": "For both scenarios sample integer seconds 0 through 299 if present. Use decoded PTS relative to the first displayed picture. Nearest frame with ties earlier and error at most 50 ms. Require a single 1920x1080 video track, strictly increasing times and at least 240 valid seconds. Skip times beyond a shorter recording's last frame plus half a frame. Check alignment visually in private before inference. Stop on mismatch. Keep all sampled seconds including those without labels.",
+      "reference": "Use only the exact integer, fully visible typed person/human rows defined above. Multiply the 960x540 coordinates by two, clip to the frame, require positive area. Remove identical rectangles in each frame, then sort by coordinates. Count before and after. Do not count extra outputs as false positives. No reference keys, trajectories or cross-camera identity matching."
+    }
+  },
+  "methods": {
+    "common": "Same pinned CPU YOLO26s and YOLO11n, five views, dense candidate filter, tile sizes, F2 and F3 parameters, coordinates and duplicate handling as tiles-plan.json. Compare the JS port with CPU output up to 24 for every selected frame. Stop if scores differ by more than 1e-9 or coordinates by more than 1e-6 px or the coverage of a label changes. Record any departures before interpreting.",
+    "evidence": "Keep all returned F3 clusters, at most 500 before truncation to a given display limit. No changes to the scale space, peak search, member selection or box geometry. Tie breaks keep incoming cluster rank. For cluster i, C is analytic coverage at the peak. Within each pass t, take maxima over its contributing members j. Empty maxima are zero. Set A = sum_t max_j(weight_j * class_score_j), U = sum_t max_j(weight_j). e = 0.000001. M is the largest input score of any member. Treat all values as ranking scores, not calibrated probabilities.",
+    "baseline": "Original F3 score A/(C+e). Also count F2 values above one as a control. Do not alter the published results.",
+    "aligned": "A/(max(C,U)+e). Primary alternate ranking. Bounded by M because A <= M U. Zero-coverage peaks remain eligible.",
+    "floor": "A/(max(1,C,U)+e). Sensitivity to shrinking contributions with little scale support.",
+    "omit": "Drop peaks with C=0, otherwise keep original F3 scores. This is a diagnostic and not necessarily bounded.",
+    "sanity": "Assert finite inputs and scores and that aligned and floor do not exceed M by more than 1e-12. Test same-score ties, no boxes, internal edges, image corners and the lower and upper scale boundaries on synthetic proposals only."
+  },
+  "outcomes": {
+    "primary": "Per dataset and detector count sampled frames with any F3 score >1, and counts of top-12 boxes >1 and C=0. At most 12 outputs per frame, IoU >=0.50, compare aligned to F3 by exclusive matches, gains and losses as in tiles-plan.json. Show all cameras. Never pool sites as independent replications.",
+    "secondary": "Per camera and detector report maximum and counts above 1 or above M+1e-12, C=0, the overlap of C=0 with >1, actual outputs, frame count, changes in leader and top-K membership, labels, new and lost matches. Compare each rescoring against F3 at caps 4,12,24 and IoU 0.30,0.50,0.70. Repeat the 12 / 0.50 comparison on labels under 64 px high and the remaining labels. Report 30 s blocks and the trigger frame separately at that setting.",
+    "limits": "The maximum score is not a probability. A smaller score need not improve detection. No statistical independence, calibration, accuracy, tracking or safety claims. Keep all five published methods as they are. No default change."
+  },
+  "repeat": "Two separate decodes and forward runs. Keep only aggregate tables, environment, input, output and code digests. Exclude timings from equality. No user media, campus photos, weights or raw candidate lists in this release."
+}
