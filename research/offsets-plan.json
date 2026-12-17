@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "prior": "d673a420ff9f5e0e9ce47f59be0e33f4436db396",
+  "question": "How often do annotated action starts coincide under the written offset equation, the start times in the filenames, or equal elapsed time?",
+  "source": {
+    "dataset": "Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA)",
+    "edition": "KF1 1.0, ground camera table and Kitware evaluation annotations. The two parking examples use drops-123-r13, not the original r0 or the challenge-only drop.",
+    "portal": "https://mevadata.org/",
+    "license": "CC BY 4.0",
+    "terms": "https://mevadata.org/resources/MEVA-data-license.txt",
+    "revision": "421841a75577b697c314e952e585aecbb1b99e17",
+    "files": {
+      "terms": {
+        "path": "LICENSE",
+        "bytes": 19055,
+        "sha256": "bdeedfb765049c87f92a2450369ad70882fca3371190b2a6b7e560e103c922e8"
+      },
+      "method": {
+        "path": "metadata/clip-table-readme.md",
+        "bytes": 2827,
+        "sha256": "078a89f039932908e4dd5093c96f164ac3e2e9eec4cf11b0d6ff5977beab24f9"
+      },
+      "clock": {
+        "path": "metadata/meva-clip-camera-and-time-table.txt",
+        "bytes": 513625,
+        "sha256": "9359f6290d11cd1bd5e8982e89d788157b45de8ebcdf84dfb420c03395448823"
+      },
+      "classes": {
+        "path": "documents/activity-names.txt",
+        "bytes": 848,
+        "sha256": "ab062f1feee2a44fdb7e2f20021149211aed727443286ba314dd966d25309233"
+      },
+      "release": {
+        "path": "annotation/DIVA-phase-2/MEVA/kitware/README.md",
+        "bytes": 679,
+        "sha256": "7ac9a31fa08b9f68dfecdcafd488ccd66f222783781960a55780b7d9ecf6c86d"
+      },
+      "clips": {
+        "path": "annotation/DIVA-phase-2/MEVA/kitware/list-of-annotated-meva-clips.txt",
+        "bytes": 31260,
+        "sha256": "fab8acfc249bebfef8597bea04573b68fe76836ca07a0327a108bc2e17e3b968"
+      }
+    },
+    "root": "https://gitlab.kitware.com/meva/meva-data-repo",
+    "labelFolder": "annotation/DIVA-phase-2/MEVA/kitware/"
+  },
+  "known": {
+    "statement": "We checked all filename starts, signed offsets and annotation availability. We saw the status summary, inspected 5 of 16 G340/G424 activity pairs and viewed frames from one pair. We also checked separate single-view G423 labels and one hallway example. These informed the question. No per-event labels of the other ordered pairs were inspected.",
+    "inspectedParkingFiles": [
+      "2018-03-05.13-15-00.13-20-00.bus.G340",
+      "2018-03-05.13-15-00.13-20-00.school.G424",
+      "2018-03-07.16-55-00.17-00-00.bus.G340",
+      "2018-03-07.16-55-06.17-00-06.school.G424",
+      "2018-03-11.16-15-02.16-20-02.school.G424",
+      "2018-03-11.16-15-08.16-20-08.bus.G340",
+      "2018-03-11.16-35-02.16-40-02.school.G424",
+      "2018-03-11.16-35-08.16-40-08.bus.G340",
+      "2018-03-12.11-00-00.11-05-00.bus.G340",
+      "2018-03-12.11-00-04.11-05-04.school.G424"
+    ],
+    "metadata": "At 30 fps the signed column equals the start time of B minus that of A in every row that names a reference clip, including one target with no separate entry. Compare this with the published example B = A + offset. This is arithmetic on file labels only. The actual camera time is unknown.",
+    "counts": {
+      "rows": 4220,
+      "self": 2275,
+      "none": 721,
+      "named": 1224,
+      "orphan": 1,
+      "namedZero": 484,
+      "namedNonzero": 740,
+      "bothListedNonzero": 739,
+      "labelSet": 769,
+      "labelSetInTable": 738,
+      "paired": 155,
+      "pairedInputs": 299,
+      "nonzero": 93,
+      "discovery": 16,
+      "comparison": 80,
+      "zero": 59,
+      "primarySlots": 40
+    }
+  },
+  "cohorts": {
+    "unit": "An ordered pair of clip records in the same reference slot. A is the row naming B. Both names must occur in the evaluation-level annotation list and table. A reference shared by two cameras can recur. Keep rows with no actions.",
+    "discovery": "All 16 pairs of G340 with G424, including three zero offsets. Keep apart from all other pairs.",
+    "comparison": "All 80 remaining nonzero pairs. Do not filter by observed event type, density, camera overlap, or the more successful direction. No other pairs contribute to the primary comparison.",
+    "zero": "The 59 remaining zero-offset pairs must give identical counts under all three candidate clocks, regardless of the labels."
+  },
+  "format": {
+    "files": "Only the pinned repository revision and the three allowed cohorts. Read .activities.yml in the release tree. Try the end-hour directory then the start-hour on 404, then use a unique matching path from the listed day. Never substitute training labels. If resolution or validation fails, report it and stop before scoring.",
+    "events": "Read each act entry with a single action class from the 37-class list. Use the earliest tsr0 start in the activity timespan in source frames. Ignore actor spans, actor fields and status. Do not combine meanings, infer identities or associate people across views. Collapse identical starts of the same class within a camera. Record duplicate totals.",
+    "inputs": "Do not request videos or geometry for this calculation. For each distinct input retain its digest and a reduced list of class indices and frame numbers under ignored work/. Do not publish labels, frame-level coordinates or identifiers of subjects."
+  },
+  "fps": 30,
+  "exposure": {
+    "a": [
+      450,
+      8550
+    ],
+    "b": [
+      1,
+      9000
+    ],
+    "note": "Half-open ranges. Compare the same interior A onsets for every direction. Keep B away from a clipped zero start. For all listed pairs |offset| <= 240 frames. Every search window fits inside the fixed B index range even at tolerance 60. The range is a nominal five-minute clock, not a claim about decoded duration."
+  },
+  "rules": {
+    "written": 1,
+    "filename": -1,
+    "elapsed": 0
+  },
+  "comparison": "For every A onset a, predict B onset a + rule * offset. Pair only equal action classes within the inclusive tolerance. For each class scan both sorted lists. Pair the earliest compatible starts, advancing the earlier side if they are too far apart. Count each start once per comparison. This maximizes count on a line. There is no offset optimization.",
+  "primary": {
+    "cohort": "comparison",
+    "tolerance": 30,
+    "contrast": [
+      "filename",
+      "written"
+    ],
+    "measure": "Sum of matched starts under the first clock minus those under the second on fixed A onsets. Also report elapsed, wins/ties/losses per clip pair, slot and day, pairs without any matches, leave-one-day-out range and counts by ordered camera pair."
+  },
+  "checks": {
+    "tolerances": [
+      15,
+      30,
+      60
+    ],
+    "shifts": [
+      0,
+      2250,
+      4500,
+      6750
+    ],
+    "placebo": "Shift eligible B starts by a fixed quarter, half or three quarters of a nominal 9000-frame clip modulo 9000. Keep a rotated zero. Run the same comparison without reselecting eligible A or B. These negative controls do not estimate a false positive rate.",
+    "audit": "Repeat aggregation from the reduced records in reverse pair order, independently check greedy totals by maximum-cardinality dynamic programming, and report source and calculation digests. Require equality on the zero-offset group."
+  },
+  "limits": "Coincident labels can refer to different actions, or different people. Nearby camera views may not overlap. Labels can be incomplete and start conventions can differ. Clips share scenes, dates and reference views. Do not interpret coincidence as measured clock accuracy, evidence of identity, independent sites, detection performance or a reason to overwrite source timestamps. No default in the operational viewer changes."
+}

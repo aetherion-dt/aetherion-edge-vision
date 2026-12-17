@@ -402,3 +402,5 @@ outputs/ceiling-scenes.json text eol=lf
 outputs/ceiling-agreement.json text eol=lf
 outputs/ceiling-reference.json text eol=lf
 outputs/ceiling.json text eol=lf
+research/offsets-plan.json text eol=lf
+docs/offsets*.md text eol=lf

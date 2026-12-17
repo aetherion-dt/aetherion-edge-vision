@@ -433,6 +433,9 @@ docs/input-resolution.md
 docs/notebook.ja.md
 docs/notebook.ko.md
 docs/notebook.md
+docs/offsets.ja.md
+docs/offsets.ko.md
+docs/offsets.md
 docs/one-second.ja.md
 docs/one-second.ko.md
 docs/one-second.md
@@ -712,6 +715,7 @@ research/model_duel.py
 research/models.py
 research/moments.py
 research/monitor.cjs
+research/offsets-plan.json
 research/one-second-plan.json
 research/one-second-runs.json
 research/opportunity-plan.json
