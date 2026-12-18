@@ -28,6 +28,27 @@
 
 </details>
 
+**확대 위치를 학습하면 어떨까요?** 합성 화면에서 한 구역씩 더 봤습니다. YOLO26s가 두 화면에서 모두 찾은 작은 상자는 움직임을 따라가면 **0개**, 다른 장면에서 학습한 모델로 고르면 **2,872개 중 11개(0.38%)**였습니다. RF-DETR Seg Nano는 4개를 새로 찾고 4개를 놓쳐 합계는 **5개**로 같았습니다. YOLO26s는 48~95픽셀에서 30개를 더 찾고 96픽셀 이상에서 27개를 덜 찾았습니다.
+
+[**학습 모델로 구역 선택**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko) · [RF-DETR이 놓친 예](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1) · [실험 방법과 계수](docs/selector.ko.md)
+
+<details>
+
+<summary>고른 위치와 놓친 상자 살펴보기</summary>
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.ko.jpg">
+    <img src="docs/images/selector/compare.ko.jpg" alt="합성 창고에서 학습 모델과 움직임 규칙으로 찾거나 놓친 작은 정답 상자" width="100%">
+  </picture>
+</a>
+
+YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과 상자 수만 학습하면 **8개**가 양쪽에서 일치했습니다. 전체 단서를 쓴 모델은 **2,280장 중 2,066장**에서 움직임 규칙과 다른 구역을 골랐습니다. A와 B에서 같은 구역을 고른 경우는 **1,140쌍 중 769쌍**이었습니다. 비슷한 카메라 구도가 반복되면 한 곳만 골라도 유리할 수 있습니다. 움직임의 효과를 판단할 때는 각 장면의 결과도 살펴보세요.
+
+[결과와 계수](outputs/zoom-selector.json)
+
+</details>
+
 > **연구·교육용 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
 <details>
@@ -201,6 +222,6 @@ python3 quickstart.py --no-open --port 8787
 
 - **자체 코드와 도표**에는 [Apache-2.0](LICENSE)을 적용합니다.
 - **영상과 주석**의 이용 조건은 자료마다 다릅니다. 재사용 전 [출처와 편집 내역](media/SOURCES.ko.md), [데이터 매니페스트](research/data-manifest.ko.md)를 확인하세요. 연출·합성·편집으로 만든 예시는 따로 표시합니다.
-- **외부 모델**은 각 배포처의 라이선스를 따릅니다. 이 저장소에는 가중치가 없습니다. [브라우저 모델 출처와 해시](browser-models.json), [불꽃·연기 모델 목록](outputs/plume-assets.json)을 참고해 사용과 재배포 조건을 원본에서 확인하세요.
+- **외부 모델**은 각 배포처의 라이선스를 따릅니다. 외부 모델의 가중치는 포함하지 않습니다. 자체 학습한 [구역 선택 계수](outputs/zoom-weights.json)는 Apache-2.0으로 함께 공개합니다. [브라우저 모델 출처와 해시](browser-models.json), [불꽃·연기 모델 목록](outputs/plume-assets.json)을 참고해 사용과 재배포 조건을 원본에서 확인하세요.
 
 **Aetherion Co., Ltd.**　[홈페이지](https://atrn.ai/)　·　[YouTube](https://www.youtube.com/@aetherion-dt)

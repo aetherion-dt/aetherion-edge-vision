@@ -1161,3 +1161,68 @@ html.day #zoom {
     gap: 5px 10px;
   }
 }
+
+#zCompare {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 670;
+}
+#zScores {
+  display: grid;
+  grid-template-columns: minmax(122px, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0;
+}
+#zScores b,
+#zScores span {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#zScores b {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+#zScores span {
+  color: var(--sub);
+}
+#zRank {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #091927;
+  gap: 3px;
+  padding: 5px;
+  border-radius: 8px;
+}
+#zRank i {
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 720;
+  color: #eff8ff;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  background: color-mix(in srgb, #52e6d8 var(--tone), #11243b);
+  border-radius: 3px;
+  line-height: 21px;
+}
+#zRank i.dark {
+  color: #071c30;
+}
+#zRank i.chosen {
+  outline: 2px solid white;
+  outline-offset: 0;
+  color: #001c26;
+  background: #76f6d6;
+}
+@media (max-width: 520px) {
+  #zScores {
+    gap: 8px;
+    grid-template-columns: 1fr;
+  }
+  #zRank i {
+    line-height: 24px;
+  }
+}

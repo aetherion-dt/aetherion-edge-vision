@@ -51,7 +51,7 @@ class StartGuide(TestCase):
                         path = (page.parent / unquote(u.path)).resolve() if u.path else page
                         self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), ref)
                 if name == "README":
-                    mobile = {"zoom/phone.jpg", "clocks/worker-phone.jpg", "warehouse/phone.jpg",
+                    mobile = {"selector/mobile.jpg", "zoom/phone.jpg", "clocks/worker-phone.jpg", "warehouse/phone.jpg",
                               "pose-check/phone.jpg", "guide/pipeline-narrow.svg",
                               "guide/frames-narrow.svg", "guide/compression-narrow.svg"}
                     self.assertEqual(source.count("<picture>"), len(mobile))
@@ -60,6 +60,8 @@ class StartGuide(TestCase):
                     self.assertEqual({without_locale(f) for f in files}, mobile)
                     self.assertIn(f"docs/images/zoom/scene{suffix}.jpg", links)
                     self.assertIn(f"docs/zoom{suffix}.md", links)
+                    self.assertIn(f"docs/selector{suffix}.md", links)
+                    self.assertIn(f"docs/images/selector/compare{suffix}.jpg", links)
                     self.assertIn(f"docs/images/warehouse/pair{suffix}.jpg", links)
                     self.assertIn(f"docs/warehouse{suffix}.md", links)
                     for key in CHAPTERS:

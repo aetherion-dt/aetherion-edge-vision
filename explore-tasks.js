@@ -229,6 +229,29 @@ window.demoTasks = [
     ],
   },
   {
+    key: "selector",
+    to: "selector.html",
+    tags: ["people"],
+    kind: "study",
+    sources: "s",
+    aliases:
+      "warehouse synthetic person small crops budget scoring position movement selector regression YOLO26s RF-DETR 선택 학습 창고 작은 사람 시점 합성 확대 合成 倉庫 小さな人物 拡大 位置 学習",
+    text: [
+      [
+        "Can a camera learn where to zoom?",
+        "A motion rule and a learned model each get one extra look. Try your choice on a diagram of a synthetic scene.",
+      ],
+      [
+        "어디를 확대할지 학습할 수 있을까요?",
+        "움직임을 따라간 경우와 학습으로 고른 경우를 비교합니다. 합성 장면의 위치도에서 직접 한 곳을 선택해 보세요.",
+      ],
+      [
+        "拡大する場所は学習できる？",
+        "動きで選ぶ場合と学習モデルで選ぶ場合を比較します。合成場面の配置図で、自分でも1区画選んでみましょう。",
+      ],
+    ],
+  },
+  {
     key: "transfer",
     to: "fall-transfer.html",
     tags: ["fall"],

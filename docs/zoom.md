@@ -182,6 +182,8 @@ python3 research/zoom_score.py --check outputs
 
 A separate learned-selector experiment was specified during data collection, before inspecting predictions. It leaves this primary comparison unchanged. [Follow-up plan](https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json)
 
+**Can a model learn where to zoom?** With one extra crop and YOLO26s, the motion rule matched **0** small boxes in both synthetic views. Learning from the other scenes raised that to **11 of 2,872 (0.38%)**. For RF-DETR Seg Nano the count stayed at **5**. Four gains canceled out four losses. [Results and weights](selector.md) · [RF-DETR misses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Try learned selection](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1)
+
 ## Reproduce the checks
 
 You can use the web demo without installing anything. To serve the same demo offline, run these commands from the repository root using Python 3.12. The first command downloads about 205 MB of runtime and model files. The server listens on the loopback address.
@@ -238,7 +240,7 @@ python3 research/zoom_score.py --check work/zoom/recount
 
 [NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · Warehouse_020 / 021 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The project code is Apache-2.0. We sampled, cropped and resized the synthetic images, computed block brightness and overlaid model outputs. The data and reference annotations use CC BY 4.0. The model files are fetched separately. The RF-DETR Seg Nano checkpoint and ONNX mirror are marked Apache-2.0, YOLO26s AGPL-3.0. No weights are bundled.
+The project code is Apache-2.0. We sampled, cropped and resized the synthetic images, computed block brightness and overlaid model outputs. The data and reference annotations use CC BY 4.0. The model files are fetched separately. The RF-DETR Seg Nano checkpoint and ONNX mirror are marked Apache-2.0, YOLO26s AGPL-3.0. The detector weights are separate. The optional [selector coefficients](../outputs/zoom-weights.json) are included under Apache-2.0.
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [Source notes](../media/SOURCES.md) · [Engineering notes](warehouse.md) · [Repository](../README.md)
 

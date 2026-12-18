@@ -530,6 +530,18 @@ docs/images/road.png
 docs/images/scenes.ja.png
 docs/images/scenes.ko.png
 docs/images/scenes.png
+docs/images/selector/compare.ja.jpg
+docs/images/selector/compare.jpg
+docs/images/selector/compare.ko.jpg
+docs/images/selector/folds.ja.jpg
+docs/images/selector/folds.jpg
+docs/images/selector/folds.ko.jpg
+docs/images/selector/mobile.ja.jpg
+docs/images/selector/mobile.jpg
+docs/images/selector/mobile.ko.jpg
+docs/images/selector/run.ja.jpg
+docs/images/selector/run.jpg
+docs/images/selector/run.ko.jpg
 docs/images/source-clock/airport.ja.jpg
 docs/images/source-clock/airport.jpg
 docs/images/source-clock/airport.ko.jpg
@@ -661,6 +673,9 @@ docs/prior-history.md
 docs/reserved-turns.ja.md
 docs/reserved-turns.ko.md
 docs/reserved-turns.md
+docs/selector.ja.md
+docs/selector.ko.md
+docs/selector.md
 docs/site-trial.ja.md
 docs/site-trial.ko.md
 docs/site-trial.md
@@ -728,6 +743,7 @@ outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
 outputs/slot-windows.json
 outputs/viewport-study.json
+outputs/zoom-choice-devices.json
 outputs/zoom-conversion.json
 outputs/zoom-devices.json
 public-files.json
@@ -794,6 +810,7 @@ research/capture-indoor.cjs
 research/capture-offsets.cjs
 research/capture-origins.cjs
 research/capture-pixels.cjs
+research/capture-selector.cjs
 research/capture-studies.cjs
 research/capture-tiles.cjs
 research/capture-torso.cjs
@@ -880,6 +897,7 @@ research/check-scale.cjs
 research/check-scene-coverage.cjs
 research/check-scene.cjs
 research/check-second-links.cjs
+research/check-selector.cjs
 research/check-signal.cjs
 research/check-site-scale.cjs
 research/check-slot-order.cjs
@@ -1236,12 +1254,14 @@ research/zoom-measure-requirements.txt
 research/zoom-plan.json
 research/zoom-selector-plan.json
 research/zoom_alignment.py
+research/zoom_choice_devices.py
 research/zoom_devices.py
 research/zoom_examples.py
 research/zoom_export_check.py
 research/zoom_measure.py
 research/zoom_rules.py
 research/zoom_score.py
+research/zoom_selector.py
 research/zoom_source.py
 test_action_study.py
 test_aerial.py
@@ -1327,4 +1347,5 @@ test_warehouse.py
 test_worker_endurance.py
 test_workers.py
 test_zoom.py
+test_zoom_selector.py
 test_zoom_study.py

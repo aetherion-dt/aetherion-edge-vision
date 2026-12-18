@@ -28,6 +28,27 @@ On camera 03 at 2.50 s, the full image yields **3 matches out of 19**. Another l
 
 </details>
 
+**Can a model learn where to zoom?** With one extra crop and YOLO26s, the motion rule matched **0** small boxes in both synthetic views. Learning from the other scenes raised that to **11 of 2,872 (0.38%)**. For RF-DETR Seg Nano the count stayed at **5**. Four gains canceled out four losses. YOLO26s added 30 paired matches at 48–95 px and lost 27 at 96 px and above.
+
+[**Learned selection**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en) · [RF-DETR losses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Run on device](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1) · [Method and weights](docs/selector.md)
+
+<details>
+
+<summary>See the choices, including missed boxes</summary>
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.jpg">
+    <img src="docs/images/selector/compare.jpg" alt="How the learned choice and motion rule change which small boxes are matched in synthetic warehouse images" width="100%">
+  </picture>
+</a>
+
+Location alone matched **2** of the small references with YOLO26s. Using only motion and box counts matched **8**. The full selector changed the motion rule’s choice on **2,066 of 2,280 images**. It chose the same region in A and B for **769 of 1,140 pairs**. A fixed location may work when camera layouts repeat. Check the individual pairs before drawing conclusions about motion.
+
+[Data and coefficients](outputs/zoom-selector.json)
+
+</details>
+
 > **Research and teaching only. Do not use these signals for safety decisions or emergency alerts.**
 
 <details>
@@ -201,6 +222,6 @@ Open [the local demo finder](http://127.0.0.1:8787/explore.html?lang=en). To wor
 
 - **Original code and charts** use [Apache-2.0](LICENSE).
 - **Media and annotations** have individual terms. Consult the [credits and edits](media/SOURCES.md) and [dataset manifest](research/data-manifest.md) before reuse. Staged, synthetic and composite examples are labeled separately.
-- **Third-party models** retain their own licenses. Weights are excluded from the checkout. Check the [browser model sources and hashes](browser-models.json) and [flame and smoke assets](outputs/plume-assets.json) against the upstream terms before use or redistribution.
+- **Third-party models** retain their own licenses. We omit third-party weights. Our [selector coefficients](outputs/zoom-weights.json) are included under Apache-2.0. Check the [browser model sources and hashes](browser-models.json) and [flame and smoke assets](outputs/plume-assets.json) against the upstream terms before use or redistribution.
 
 **Aetherion Co., Ltd.**　[Website](https://atrn.ai/)　·　[YouTube](https://www.youtube.com/@aetherion-dt)

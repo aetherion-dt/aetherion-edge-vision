@@ -182,6 +182,8 @@ python3 research/zoom_score.py --check outputs
 
 測定中、予測結果を見る前に別の学習実験の計画を固定しました。ここでの主な比較基準は変えていません。 [追加実験の計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json)
 
+**拡大する位置を学習させたら？** 合成映像で1区画だけ追加しました。YOLO26sが両方の画像で検出した小さな正解枠は、動きで選ぶと **0個**、別の場面で学習したモデルに選ばせると **2,872個中11個（0.38%）** でした。RF-DETR Seg Nanoは新たに4個を検出し、4個を見逃したため、合計は **5個** のままでした。 [結果と係数](selector.ja.md) · [RF-DETRの見逃し](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [学習モデルで拡大](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1)
+
 ## 検証を再現する
 
 Web デモはインストール不要です。オフラインで使う場合は、リポジトリのルートで Python 3.12 を使って次のコマンドを実行します。最初のコマンドで実行ファイルとモデルを合計約205 MB取得します。サーバーにはこの端末からのみ接続できます。
@@ -238,7 +240,7 @@ python3 research/zoom_score.py --check work/zoom/recount
 
 [NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · Warehouse_020 / 021 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-プロジェクトのコードは Apache-2.0 です。合成映像から抽出した場面を切り出し、拡大・縮小してブロックごとの輝度を計算し、モデルの出力を重ねました。映像と正解枠は CC BY 4.0 です。重みは別途取得します。RF-DETR Seg Nano とその ONNX 変換版は Apache-2.0、YOLO26s は AGPL-3.0 です。重みは同梱していません。
+プロジェクトのコードは Apache-2.0 です。合成映像から抽出した場面を切り出し、拡大・縮小してブロックごとの輝度を計算し、モデルの出力を重ねました。映像と正解枠は CC BY 4.0 です。重みは別途取得します。RF-DETR Seg Nano とその ONNX 変換版は Apache-2.0、YOLO26s は AGPL-3.0 です。検出器の重みは別途取得します。独自に学習した[区画選択の係数](../outputs/zoom-weights.json)はApache-2.0で同梱します。
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [出典と編集内容](../media/SOURCES.ja.md) · [技術ノート](warehouse.ja.md) · [リポジトリ](../README.ja.md)
 

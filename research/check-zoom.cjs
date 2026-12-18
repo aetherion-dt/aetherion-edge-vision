@@ -6,6 +6,8 @@ const path = require("node:path");
 const fs = require("node:fs");
 const pw = require("playwright-core");
 const Z = require("../zoom-core.js");
+const R = require("../zoom-route.js");
+const coefficients = R.checkRefit(require("../outputs/zoom-weights.json"));
 const root = new URL(process.argv[2] || "http://127.0.0.1:8787/"),
   remote =
     root.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
@@ -224,7 +226,7 @@ async function permutations(p) {
     for (const m of [0, 1]) {
       await p.selectOption("#zModel", String(m));
       const d = e.methods[m];
-      for (const policy of ["center", "motion", "residual", "all"]) {
+      for (const policy of ["center", "motion", "residual", "all", "learned"]) {
         await p.click(control("policy", policy));
         const j =
           policy === "center"
@@ -233,7 +235,20 @@ async function permutations(p) {
               ? e.choice
               : policy === "residual"
                 ? d.choice
-                : 15;
+                : policy === "learned"
+                  ? R.route(
+                      e.motion,
+                      d.sums,
+                      d.views[0].boxes,
+                      m,
+                      coefficients[m],
+                    ).choice
+                  : 15;
+        if (policy === "learned") {
+          assert.equal(+(await p.innerText("#zRank .chosen")), j + 1);
+          assert.equal(await p.locator("#zRank i").count(), 15);
+          assert(await p.isVisible("#zScores"));
+        }
         const result = Z.run(e.references, d.views, j, m);
         assert.deepEqual(await current(), [
           result.before,
@@ -293,6 +308,25 @@ async function runModels(p) {
     assert.deepEqual(samples.at(-1).slice(0, 2), m ? ["3", "7"] : ["3", "6"]);
     await p.click("#zReset");
     assert.equal(await p.innerText("#zStatus"), "Precomputed");
+    await p.click(control("policy", "learned"));
+    const field = async () =>
+      p.evaluate(() =>
+        ["#zRank .chosen", "#zNext", "#zChoice"].map(
+          (q) => document.querySelector(q).textContent,
+        ),
+      );
+    const preview = await field();
+    await p.click("#zRun");
+    await ok();
+    assert.deepEqual(await field(), preview);
+    await p.click("#zReset");
+    await p.selectOption("#zRegion", "3");
+    if (
+      (await p.getAttribute(control("policy", "manual"), "aria-pressed")) !==
+      "true"
+    )
+      await p.click(control("policy", "manual"));
+    assert(await p.isHidden("#zScores"));
   }
   await p.click("#zRun");
   await p.click(control("scene", "0-1"));
@@ -307,6 +341,7 @@ async function runModels(p) {
     () => document.querySelector("#zRun")?.disabled === false,
   );
   assert(await p.isDisabled(control("policy", "motion")));
+  assert(await p.isDisabled(control("policy", "learned")));
   await p.click("#zRun");
   await ok();
   assert.equal(await p.innerText("#zNext"), "6");
@@ -319,9 +354,11 @@ async function runModels(p) {
   await p.waitForFunction(
     () => !document.querySelector('[data-policy="motion"]').disabled,
   );
-  await p.click(control("policy", "motion"));
+  await p.click(control("policy", "learned"));
   await p.click("#zRun");
   await ok();
+  assert(await p.isVisible("#zScores"));
+  assert.equal(await p.locator("#zRank .chosen").count(), 1);
   const video = await p.innerText("#zRuntime");
   await p.waitForFunction(() =>
     /Gap/.test(document.querySelector("#zRuntime").textContent),
@@ -379,6 +416,14 @@ async function runModels(p) {
     assert.equal(await p.innerText("#zMessage"), "");
     await p.click("#zRun");
     await ok();
+    await p.click("#zRun");
+    await p.waitForFunction(
+      () => !document.querySelector('[data-policy="learned"]').disabled,
+    );
+    await p.click(control("policy", "learned"));
+    await p.click("#zRun");
+    await ok();
+    assert(await p.isVisible("#zScores"));
     camera = await p.innerText("#zRuntime");
     await p.evaluate(() =>
       window.testStream.getVideoTracks()[0].dispatchEvent(new Event("ended")),
@@ -518,6 +563,46 @@ async function main() {
     assert(![...assets].some((r) => /\.(wasm|onnx)$/.test(r)));
     assert.equal(await p.evaluate(() => window.testRequests), undefined);
     const direct = ai ? await runModels(p) : null;
+    if (!remote) {
+      // A link to the learner never opens input files or starts a camera.
+      const local = new URL(
+        "zoom.html?lang=en&view=local&input=file&start=learned&model=0",
+        root,
+      );
+      const trained = control("policy", "learned");
+      await p.goto(local.href);
+      await p.waitForSelector("#zFile", { state: "attached" });
+      assert(await p.isDisabled(trained));
+      assert.equal(await p.evaluate(() => window.testRequests), undefined);
+      await p.setInputFiles("#zFile", path.join(media, "c16.mp4"));
+      await p.waitForFunction(() => !document.querySelector("#zPlay").hidden);
+      await p.click("#zPlay");
+      await p.waitForFunction(
+        () =>
+          document
+            .querySelector('[data-policy="learned"]')
+            .getAttribute("aria-pressed") === "true",
+      );
+      assert(await p.isHidden("#zScores"));
+      assert(!(await p.isDisabled("#zRun")));
+      await p.click(control("policy", "center"));
+      assert.equal(await p.getAttribute(trained, "aria-pressed"), "false");
+      const broken = "**/outputs/zoom-weights.json*";
+      await p.route(broken, (r) =>
+        r.fulfill({ status: 200, body: "{}", contentType: "application/json" }),
+      );
+      await p.goto(entry.href + "&policy=learned");
+      await p.waitForFunction(() =>
+        document
+          .querySelector("#zWhy")
+          .textContent.includes("Could not verify"),
+      );
+      assert(await p.isDisabled("#zRun"));
+      assert.equal(await p.innerText("#zNext"), "—");
+      await p.click(control("policy", "center"));
+      await wait(p);
+      await p.unroute(broken);
+    }
     for (const source of ["camera", "file"]) {
       const u = new URL(entry);
       u.searchParams.set("view", "local");

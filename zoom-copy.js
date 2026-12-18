@@ -105,6 +105,33 @@
     center: ["Center", "중앙", "中央"],
     motion: ["Most motion", "움직임 최대", "動きが最大"],
     residual: ["Outside boxes", "상자 밖 움직임", "枠の外の動き"],
+    learned: ["Learned region", "학습으로 선택", "学習モデルで選ぶ"],
+    whyLearned: [
+      "A small model trained on four synthetic scene pairs ranks the 15 regions using location, motion and full-frame detections. It sees no crop predictions before choosing.",
+      "합성 장면 네 쌍으로 학습한 모델이 구역 위치와 움직임, 전체 화면에서 찾은 사람을 단서로 15곳의 순위를 매깁니다. 확대 결과를 미리 보지 않습니다.",
+      "4組の合成シーンで学習したモデルが、位置、動き、全体で検出した人物を手掛かりに15区画を順位付けします。拡大後の検出結果は使いません。",
+    ],
+    rankNote: [
+      "Brighter cells rank higher. The order does not indicate a probability.",
+      "밝을수록 순위가 높습니다. 사람일 확률을 뜻하지 않습니다.",
+      "明るいほど上位です。人物がいる確率を示すものではありません。",
+    ],
+    warmup: [
+      "Play a video or connect a camera. The learned rule becomes available when two frames can be compared.",
+      "영상을 재생하거나 카메라를 연결해 주세요. 두 프레임을 비교할 수 있을 때 학습한 방법을 적용합니다.",
+      "動画を再生するかカメラを接続してください。2フレームを比較できると学習モデルに切り替わります。",
+    ],
+    ranked: ["Region {0} selected", "{0}번 구역 선택", "選んだ区画は{0}番"],
+    compareLearn: [
+      "Can the selector handle a different scene? →",
+      "처음 보는 장면에서도 잘 고를까요? →",
+      "初めての場面でも選べる？ →",
+    ],
+    failedLearn: [
+      "Could not verify the selector. Reload or choose another rule.",
+      "학습 계수를 검증하지 못했습니다. 다시 불러오거나 다른 방법을 고르세요.",
+      "係数を検証できませんでした。再読み込みするか、別の選び方をお試しください。",
+    ],
     all: ["All 15", "15곳 전체", "全15か所"],
     fromFull: ["Full pass", "전체 검출", "全体で検出"],
     fromCrop: ["Added on crop", "확대 후 추가", "拡大で追加"],

@@ -1,10 +1,11 @@
-// The only network inputs are immutable models and verified ONNX Runtime files.
+// Network inputs are hash-checked detectors, local selector coefficients and ONNX Runtime.
 // Keep the model between frames, never a user's pixels or identity.
 "use strict";
 importScripts(
   "plume-core.js",
   "warehouse-core.js",
   "zoom-core.js",
+  "zoom-route.js",
   "worker-runtime.js",
 );
 const C = PlumeCore,
@@ -30,7 +31,8 @@ let stage = "",
   active = false,
   net = null,
   weights = null,
-  urls = [];
+  urls = [],
+  refit = null;
 function update(name, n = 0) {
   stage = name;
   postMessage({ stage, n });
@@ -85,11 +87,22 @@ async function one(rgb, t, expected) {
 async function evaluate({ rgb, expected, policy, tile, prior }) {
   const start = performance.now();
   check(rgb instanceof Uint8Array && rgb.length === 1920 * 1080 * 3);
-  check(["manual", "center", "motion", "residual", "all"].includes(policy));
+  check(
+    ["manual", "center", "motion", "residual", "learned", "all"].includes(
+      policy,
+    ),
+  );
   check(
     prior === null ||
       (prior instanceof Uint8Array && prior.length === 320 * 180),
   );
+  if (policy === "learned") {
+    check(prior);
+    if (!refit)
+      refit = ZoomRoute.checkRefit(
+        await C.json("outputs/zoom-weights.json", ZoomRoute.weightsHash),
+      );
+  }
   const views = Array(16).fill(null);
   update("full");
   views[0] = await one(rgb, Z.FULL, expected);
@@ -98,8 +111,13 @@ async function evaluate({ rgb, expected, policy, tile, prior }) {
   const residual = activity
     ? Z.totals(Z.remaining(activity, views[0].boxes, Z.limits[model]))
     : null;
-  const chosen =
-    policy === "motion"
+  const ranking =
+    policy === "learned"
+      ? ZoomRoute.route(motion, residual, views[0].boxes, model, refit[model])
+      : null;
+  const chosen = ranking
+    ? ranking.choice
+    : policy === "motion"
       ? Z.choose(motion)
       : policy === "residual"
         ? Z.choose(residual)
@@ -120,6 +138,7 @@ async function evaluate({ rgb, expected, policy, tile, prior }) {
     chosen,
     motion,
     residual,
+    ranking,
     wall: performance.now() - start,
     engine: gpu ? "WebGPU + WASM" : "WASM",
   };

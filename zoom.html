@@ -240,9 +240,17 @@
               <button data-policy="residual" data-z="residual">
                 Uncovered motion
               </button>
+              <button data-policy="learned" data-z="learned">
+                Learned region
+              </button>
               <button data-policy="all" data-z="all">All 15</button>
             </div>
             <p id="zWhy"></p>
+            <div id="zScores" hidden>
+              <div id="zRank" aria-hidden="true"></div>
+              <div><b id="zChoice"></b><span data-z="rankNote"></span></div>
+            </div>
+            <a id="zCompare" href="selector.html" data-z="compareLearn"></a>
             <div class="z-legend">
               <span
                 ><i class="z-mark"></i
@@ -336,6 +344,7 @@
     <script src="plume-core.js"></script>
     <script src="warehouse-core.js"></script>
     <script src="zoom-core.js"></script>
+    <script src="zoom-route.js"></script>
     <script src="zoom-copy.js"></script>
     <script src="zoom-view.js"></script>
     <script src="zoom-input.js"></script>

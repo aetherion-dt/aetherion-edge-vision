@@ -182,6 +182,8 @@ python3 research/zoom_score.py --check outputs
 
 측정 도중 예측값을 확인하기 전에 별도 학습 실험 계획을 고정했습니다. 이 문서의 주요 비교 기준은 그대로입니다. [후속 실험 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json)
 
+**확대 위치를 학습하면 어떨까요?** 합성 화면에서 한 구역씩 더 봤습니다. YOLO26s가 두 화면에서 모두 찾은 작은 상자는 움직임을 따라가면 **0개**, 다른 장면에서 학습한 모델로 고르면 **2,872개 중 11개(0.38%)**였습니다. RF-DETR Seg Nano는 4개를 새로 찾고 4개를 놓쳐 합계는 **5개**로 같았습니다. [결과와 계수](selector.ko.md) · [RF-DETR이 놓친 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [학습한 모델로 확대](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1)
+
 ## 직접 재현하기
 
 웹 데모는 설치 없이 열립니다. 오프라인으로 쓰려면 저장소 최상위에서 Python 3.12로 다음 명령을 실행하세요. 첫 명령이 실행 파일과 모델 약 205MB를 내려받습니다. 서버는 내 기기에서만 접속할 수 있는 주소를 사용합니다.
@@ -238,7 +240,7 @@ python3 research/zoom_score.py --check work/zoom/recount
 
 [NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · Warehouse_020 / 021 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-프로젝트 코드는 Apache-2.0입니다. 합성 영상에서 장면을 골라 확대·축소하고 블록별 밝기를 구한 뒤 모델 출력을 표시했습니다. 원본과 정답 상자는 CC BY 4.0입니다. 가중치는 별도로 받습니다. RF-DETR Seg Nano와 ONNX 변환본은 Apache-2.0, YOLO26s는 AGPL-3.0입니다. 저장소에 가중치를 포함하지 않습니다.
+프로젝트 코드는 Apache-2.0입니다. 합성 영상에서 장면을 골라 확대·축소하고 블록별 밝기를 구한 뒤 모델 출력을 표시했습니다. 원본과 정답 상자는 CC BY 4.0입니다. 가중치는 별도로 받습니다. RF-DETR Seg Nano와 ONNX 변환본은 Apache-2.0, YOLO26s는 AGPL-3.0입니다. 검출기 가중치는 별도입니다. 선택 기능에 사용하는 [자체 학습 계수](../outputs/zoom-weights.json)는 Apache-2.0으로 함께 제공합니다.
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [출처와 편집 내역](../media/SOURCES.ko.md) · [기술 노트](warehouse.ko.md) · [저장소](../README.ko.md)
 

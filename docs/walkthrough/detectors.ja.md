@@ -6,6 +6,14 @@
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
+## 拡大する場所は学習できる？
+
+[**2つの方法を比較**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja) · [新たに一致した例](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&filter=gain#slStudy) · [RF-DETRの見逃し](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [別の検出器](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf) · [画像で試す](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1)
+
+RF-DETR Seg Nanoで新たな見逃しと一致を1例ずつ選び、配置図で区画とA・Bを切り替えてください。次に別の画像でAIを実行します。比較画面では保存済みの予測を再集計します。実行例では操作したときだけ端末で検出器を動かします。
+
+[検証方法](../selector.ja.md)
+
 ## 別の4組で試す追加の拡大
 
 [**比較を開く**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy) · [区画の選択分布](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=maps#zStudy) · [CPUの処理時間](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=times#zStudy) · [ブラウザで再集計](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=verify#zStudy)

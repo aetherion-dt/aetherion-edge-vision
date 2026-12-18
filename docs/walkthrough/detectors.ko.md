@@ -6,6 +6,14 @@
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
+## 어디를 확대할지 학습할 수 있을까요?
+
+[**두 방법 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko) · [새로 찾은 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&filter=gain#slStudy) · [RF-DETR이 놓친 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [검출기 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf) · [장면에 적용](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1)
+
+RF-DETR Seg Nano를 선택하고 새로 놓친 경우와 찾은 경우를 하나씩 고르세요. 위치도에서 구역을 바꾸고 A와 B를 전환해 보세요. 그런 다음 다른 장면에서 AI를 직접 실행하세요. 비교 화면은 저장한 예측으로 재집계하고, 실행 예시에서는 요청할 때 기기에서 검출기를 돌립니다.
+
+[방법](../selector.ko.md)
+
 ## 다른 장면 네 쌍에서 한 구역 더 보기
 
 [**비교 화면 열기**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy) · [구역 선택 분포](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=maps#zStudy) · [CPU 소요 시간](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=times#zStudy) · [브라우저에서 검산](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy)

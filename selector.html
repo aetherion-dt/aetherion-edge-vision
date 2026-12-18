@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Can a camera learn where to zoom? · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Explore how a learned crop and a motion rule change small person matches. Inspect paired predictions from 76 synthetic warehouse camera views and check every choice locally."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja"
+    />
+    <meta
+      property="og:image"
+      content="https://aetherion-dt.github.io/aetherion-edge-vision/docs/images/selector/compare.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Two crop choices plotted over synthetic person references. Adapted from NVIDIA Physical AI Smart Spaces, CC BY 4.0."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="selector.css" />
+  </head>
+  <body>
+    <main id="selector" translate="no">
+      <header class="sl-head" id="slTop">
+        <div class="sl-intro">
+          <div class="sl-over">
+            <b data-l="over">Synthetic warehouse · one extra crop</b
+            ><span data-l="warn"
+              >Research only. Never use for safety decisions.</span
+            >
+          </div>
+          <h1 data-l="title">Where should the camera look twice?</h1>
+          <p data-l="lead"></p>
+        </div>
+        <nav class="sl-links">
+          <a
+            id="slGuide"
+            data-l="guide"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/selector.md"
+            >Method ↗</a
+          >
+          <a
+            class="sl-primary"
+            id="slDemo"
+            data-l="demo"
+            href="zoom.html?policy=learned"
+            >Try the model</a
+          >
+          <button id="slLink" type="button" data-l="link" disabled>
+            Copy this view
+          </button>
+        </nav>
+      </header>
+      <div id="slLoading" role="status">Reading the study…</div>
+      <div id="slContent" hidden>
+        <section id="slLead"></section>
+        <section id="slStudy">
+          <div class="sl-row">
+            <h2 data-l="lab"></h2>
+            <span id="slCheck" role="status"></span>
+          </div>
+          <div id="slMatch"></div>
+          <div id="slExample" aria-busy="true"></div>
+        </section>
+        <section id="slFootprint"></section>
+        <section class="sl-card" id="slBench"></section>
+        <aside class="sl-card" id="slTry">
+          <div>
+            <h2 data-l="demo"></h2>
+            <p data-l="trialNote"></p>
+          </div>
+          <a
+            data-l="deploy"
+            id="slLocal"
+            href="zoom.html?view=local&amp;input=file"
+            class="sl-primary"
+          ></a>
+        </aside>
+      </div>
+      <footer id="slFoot">
+        <p data-l="limits"></p>
+        <p>
+          <strong data-l="source"></strong> ·
+          <a
+            href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/train"
+            >NVIDIA Physical AI Smart Spaces</a
+          >
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+        <p data-l="credits"></p>
+        <nav class="sl-links">
+          <a href="explore.html" data-l="back" id="slBack"></a>
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json"
+            data-l="protocol"
+          ></a>
+          <a
+            href="outputs/zoom-selector.json"
+            data-l="raw"
+            download="zoom-selector.json"
+          ></a>
+          <a href="#slTop" data-l="jump"></a>
+        </nav>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="warehouse-core.js"></script>
+    <script src="zoom-core.js"></script>
+    <script src="zoom-route.js"></script>
+    <script src="selector-copy.js"></script>
+    <script src="selector.js"></script>
+  </body>
+</html>

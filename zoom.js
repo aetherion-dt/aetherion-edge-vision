@@ -30,7 +30,70 @@
   };
   const pNum = (key, opts, defaultValue) =>
     Number(allow(key, opts.map(String), String(defaultValue)));
-  const policies = ["manual", "center", "motion", "residual", "all"];
+  const policies = ["manual", "center", "motion", "residual", "learned", "all"];
+  const motionRules = ["motion", "residual", "learned"];
+  let refit = null,
+    selectionFailed = false;
+  let waitingForMotion =
+    params.get("view") === "local" && params.get("start") === "learned";
+  function useRequestedRule(frame) {
+    if (
+      !waitingForMotion ||
+      !refit ||
+      !frame?.prior ||
+      active() ||
+      computed ||
+      isSample()
+    )
+      return;
+    policy = "learned";
+    waitingForMotion = false;
+  }
+  async function initSelector() {
+    try {
+      const values = await C.json(
+        "outputs/zoom-weights.json",
+        ZoomRoute.weightsHash,
+      );
+      refit = ZoomRoute.checkRefit(values);
+      useRequestedRule(current);
+    } catch {
+      selectionFailed = true;
+    }
+    render();
+  }
+  function sampledRoute() {
+    if (policy !== "learned" || !refit || !current?.prior) return null;
+    if (computed) return computed.ranking;
+    if (!isSample() || !method) return null;
+    return ZoomRoute.route(
+      current.sums,
+      method.sums,
+      method.views[0].boxes,
+      m,
+      refit[m],
+    );
+  }
+  function drawRoute() {
+    const r = sampledRoute();
+    $("Scores").hidden = !r;
+    if (!r) return;
+    const { scores, choice } = r;
+    $("Choice").textContent = t("ranked", code(choice + 1));
+    if (!$("Rank").children.length)
+      for (const j of Z.ids) {
+        const node = document.createElement("i");
+        node.textContent = code(j + 1);
+        $("Rank").append(node);
+      }
+    for (const j of Z.ids) {
+      const el = $("Rank").children[j];
+      const k = scores.filter((v) => v < scores[j]).length;
+      el.style.setProperty("--tone", Math.round(4 + k * 5.1) + "%");
+      el.classList.toggle("dark", k >= 9);
+      el.classList.toggle("chosen", choice === j);
+    }
+  }
   const blank = () => ({ kept: [], full: [], extra: 0 });
   const localFiles = !!document.querySelector("meta[name=edge-local]");
   const setPressed = (el, on) => el.setAttribute("aria-pressed", String(!!on));
@@ -163,6 +226,7 @@
   }
   const active = () => pending || streaming;
   function available() {
+    if (policy === "learned" && !refit) return null;
     return computed || method;
   }
   function sumInfo() {
@@ -176,6 +240,7 @@
     if (policy === "motion" && current.prior)
       return example?.choice ?? Z.choose(current.sums);
     if (policy === "residual" && isSample()) return method.choice;
+    if (policy === "learned") return sampledRoute()?.choice ?? tile;
     return tile;
   }
   function resultInfo() {
@@ -282,6 +347,8 @@
       (lang() === "en" ? "" : "." + lang()) +
       ".md";
     $("Back").href = "explore.html?lang=" + lang();
+    $("Compare").href =
+      "selector.html?lang=" + lang() + "&detector=" + (m ? "rf" : "yolo");
     document.title = t("title") + " · Aetherion Edge Vision";
     $("LocalRule").textContent = t("localRule");
     $("More").textContent = t("timeNote");
@@ -316,8 +383,7 @@
       ready = !!current,
       has = !!available(),
       live = !!computed;
-    const needsMotion =
-      ["motion", "residual"].includes(policy) && !allowPrior();
+    const needsMotion = motionRules.includes(policy) && !allowPrior();
     $("Samples").hidden =
       $("Refs").hidden =
       $("UnmatchedLegend").hidden =
@@ -379,6 +445,15 @@
         : "why" + policy[0].toUpperCase() + policy.slice(1),
     );
     if (needsMotion) $("Why").textContent = t("missing");
+    if (!sample && waitingForMotion && !computed)
+      $("Why").textContent = t(selectionFailed ? "failedLearn" : "warmup");
+    if (policy === "learned" && !refit) {
+      $("Why").textContent = t(selectionFailed ? "failedLearn" : "loading");
+      $("Run").disabled = true;
+    }
+    $("Compare").href =
+      "selector.html?lang=" + lang() + "&detector=" + (m ? "rf" : "yolo");
+    drawRoute();
     if (
       allowPrior() &&
       ((policy === "motion" && current.sums.every((x) => !x)) ||
@@ -395,7 +470,8 @@
       setPressed(el, el.dataset.policy === policy);
       el.disabled =
         !ready ||
-        (!allowPrior() && ["motion", "residual"].includes(el.dataset.policy));
+        (el.dataset.policy === "learned" && !refit) ||
+        (!allowPrior() && motionRules.includes(el.dataset.policy));
     }
     for (const el of all("[data-view]")) {
       setPressed(el, (el.dataset.view === "after") === after);
@@ -551,7 +627,7 @@
   function analyze(frameInfo) {
     const data = frameInfo || current;
     if (!data || pending) return;
-    if (["motion", "residual"].includes(policy) && !data.prior) {
+    if (motionRules.includes(policy) && !data.prior) {
       if (!streaming) message("missing", true);
       return;
     }
@@ -620,6 +696,7 @@
     render();
   }
   function pick(j, manual = true) {
+    waitingForMotion = false;
     if (!current || !Z.ids.includes(j)) return;
     if (policy === "all" && !manual) {
       tile = j;
@@ -635,6 +712,7 @@
   }
   async function mode(value) {
     if (source === value) return;
+    if (value === "sample") waitingForMotion = false;
     generation++;
     abort?.abort();
     stop();
@@ -662,7 +740,7 @@
       clear(name) {
         current = null;
         highlight = -1;
-        if (policy === "motion" || policy === "residual") policy = "manual";
+        if (motionRules.includes(policy)) policy = "manual";
         abortRun(name, ["mediaError", "disconnected"].includes(name));
       },
       ready() {
@@ -680,6 +758,7 @@
         }
         current = snapshot;
         computed = null;
+        useRequestedRule(snapshot);
         if (notice === "loading" || notice === "askCam" || notice === "open")
           message("");
         render();
@@ -699,6 +778,7 @@
     for (const el of all("[data-policy]"))
       el.onclick = () => {
         const next = el.dataset.policy;
+        waitingForMotion = false;
         if (next !== policy)
           change(() => {
             policy = next;
@@ -786,6 +866,7 @@
       if ($("Data").open) render();
     };
     $("Run").onclick = () => {
+      waitingForMotion = false;
       if (active()) return abortRun();
       if (!current) return;
       streaming = !isSample() && input.isMoving();
@@ -848,6 +929,7 @@
     }
   }
   connections();
+  initSelector();
   $("App").hidden = false;
   labels();
   render();

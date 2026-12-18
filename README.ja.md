@@ -28,6 +28,27 @@
 
 </details>
 
+**拡大する位置を学習させたら？** 合成映像で1区画だけ追加しました。YOLO26sが両方の画像で検出した小さな正解枠は、動きで選ぶと **0個**、別の場面で学習したモデルに選ばせると **2,872個中11個（0.38%）** でした。RF-DETR Seg Nanoは新たに4個を検出し、4個を見逃したため、合計は **5個** のままでした。 YOLO26sの一致数は48〜95ピクセルで30個増え、96ピクセル以上で27個減りました。
+
+[**学習モデルで区画を選択**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja) · [RF-DETRの見逃し](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [端末で実行](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1) · [方法と係数](docs/selector.ja.md)
+
+<details>
+
+<summary>選んだ位置と見逃した枠を見る</summary>
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.ja.jpg">
+    <img src="docs/images/selector/compare.ja.jpg" alt="合成倉庫で学習モデルと動きの規則が一致または見逃した小さな正解枠" width="100%">
+  </picture>
+</a>
+
+YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動きと枠数だけで学習すると **8個** が両方で一致しました。すべての手掛かりを使うモデルは **2,280枚中2,066枚** で動きの規則と違う区画を選びました。AとBで同じ場所を選んだのは **1,140組中769組** です。画角が似ていると、固定の区画を選ぶだけでも有利になる場合があります。動きの効果を考える際は各組の結果も確認してください。
+
+[データと係数](outputs/zoom-selector.json)
+
+</details>
+
 > **研究・教育用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
 
 <details>
@@ -201,6 +222,6 @@ python3 quickstart.py --no-open --port 8787
 
 - **独自のコードと図表** には [Apache-2.0](LICENSE) を適用しています。
 - **映像とアノテーション** の利用条件は資料ごとに異なります。再利用の前に[出典と編集内容](media/SOURCES.ja.md)と[データ一覧](research/data-manifest.ja.md)をご確認ください。演技、合成、複数の映像を組み合わせた例にはその旨を示しています。
-- **外部モデル** にはそれぞれのライセンスが適用されます。重みはリポジトリに含めていません。[ブラウザ用モデルの出典とハッシュ](browser-models.json)、[炎・煙モデルの一覧](outputs/plume-assets.json)から、配布元の利用条件と再配布条件をご確認ください。
+- **外部モデル** にはそれぞれのライセンスが適用されます。外部モデルの重みは含めていません。独自に学習した[区画選択の係数](outputs/zoom-weights.json)はApache-2.0で同梱します。[ブラウザ用モデルの出典とハッシュ](browser-models.json)、[炎・煙モデルの一覧](outputs/plume-assets.json)から、配布元の利用条件と再配布条件をご確認ください。
 
 **Aetherion Co., Ltd.**　[公式サイト](https://atrn.ai/)　·　[YouTube](https://www.youtube.com/@aetherion-dt)

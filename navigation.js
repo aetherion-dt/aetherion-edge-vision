@@ -45,6 +45,11 @@
         "M16 16l5 5M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0M6 10h8M10 6v8",
       ],
       [
+        "selector",
+        ["Learning where to zoom", "확대 위치 학습", "拡大位置の学習"],
+        "M3 4h18v16H3zM3 12h18M9 4v16M15 4v16M10.5 7.5h3M12 6v3",
+      ],
+      [
         "warehouse",
         ["Synthetic warehouse", "합성 창고 비교", "合成倉庫で比較"],
         "M2 20V8l10-5 10 5v12H2zM12 4v15M5 17v-4h4v4zM15 12V9h4v3z",

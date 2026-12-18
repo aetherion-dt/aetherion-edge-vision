@@ -6,6 +6,14 @@
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
+## Can a camera learn where to zoom?
+
+[**Compare the two rules**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en) · [Gained matches](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&filter=gain#slStudy) · [RF-DETR losses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Test another detector](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf) · [Try it on an image](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1)
+
+Select RF-DETR Seg Nano. Inspect one lost match, then a new match. Move one crop on the diagram and switch renders. Now run the browser model on a different scene. The comparison reuses saved detections. The example runs a detector on your device when requested.
+
+[Method](../selector.md)
+
 ## One more crop on four other pairs
 
 [**Open the study**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy) · [Region choices](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=maps#zStudy) · [CPU timings](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=times#zStudy) · [Recount in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy)
