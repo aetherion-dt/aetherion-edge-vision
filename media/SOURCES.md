@@ -327,6 +327,8 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 
 The three views are drawn from the same licensed material as the CPU comparison. Each is one decoded frame saved as lossless PNG, with no audio or image metadata. Boxes were clipped, exact duplicates merged, and annotation keys removed. The interactive interface adds labels, inference boxes and a zoom view. The examples were chosen to illustrate differences after the measurements.
 
+The region selection study reuses the same three stills. The screenshots include cropped and enlarged views, estimated regions, predictions, label overlays and counts. Earlier frames contribute only block brightness summaries. The study adds no source video or individual tracks. [Camera study](../docs/transfer.md) · [Example data](../outputs/zoom-transfer-examples.json) · [Parking view](../docs/images/transfer/camera.jpg) · [Passage view](../docs/images/transfer/run.jpg)
+
 - [G424 · 113 s · 3390](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [PNG](tiles/g424.png)
 - [G340 · 10 s · 300](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [PNG](tiles/g340.png)
 - [G423 · 207 s · 6210](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [PNG](tiles/g423.png)

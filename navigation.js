@@ -40,6 +40,11 @@
     [
       ["People at a distance", "원거리 사람", "遠くの人物"],
       [
+        "transfer",
+        ["Parking and passage", "주차장·통로에서 확대", "駐車場と通路で拡大"],
+        "M3 5h18v14H3zM15 5v14M7 9h4v6H7zM18 8v8",
+      ],
+      [
         "zoom",
         ["Choose where to zoom", "한 곳 더 확대", "拡大する場所を選ぶ"],
         "M16 16l5 5M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0M6 10h8M10 6v8",

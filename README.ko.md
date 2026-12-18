@@ -2,7 +2,33 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
-**팔레트 너머 작업자 네 명이 보이시나요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 합성 창고에서 한 구역을 골라 전체 화면과 확대 화면에 같은 모델을 실행해 보세요.
+**이 주차장에서 한 곳만 확대한다면 어디를 고르시겠어요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 15개 구역 중 하나를 골라 검출기가 놓친 곳을 확인하고, 같은 구역에 두 모델을 직접 실행해 보세요.
+
+[**구역 선택하기 ↗**](https://vision.atrn.ai/transfer.html?lang=ko&camera=G340&choice=tap&region=01)　·　[두 모델 비교](https://vision.atrn.ai/transfer.html?lang=ko&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897장 결과 살펴보기](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)　·　[데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)
+
+<a href="https://vision.atrn.ai/transfer.html?lang=ko&amp;camera=G340&amp;choice=tap&amp;region=01">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/transfer/phone.ko.jpg">
+    <img src="docs/images/transfer/camera.ko.jpg" alt="G340의 10초 장면입니다. YOLO26s가 전체 화면에서 놓친 정답 8개 중 01번 구역을 확대해 5개를 찾았습니다. 오른쪽은 확대 화면입니다." width="100%">
+  </picture>
+</a>
+
+**01번 구역을 골라 보세요.** 이 사진에서 YOLO26s는 전체 화면의 정답 8개를 모두 놓치지만 한 번 더 확대하면 **8개 중 5개**를 찾습니다. 합성 창고에서 확대할 위치를 배운 모델은 04번을 골라 하나도 찾지 못했습니다. 처음에는 저장된 CPU 결과가 보이고, **AI 직접 실행**을 누르면 브라우저에서 새로 계산합니다.
+
+**다른 장면에서는 어땠을까요?** 카메라 세 대로 찍은 897장에서는 작은 정답 1,074개 중 움직임 규칙이 **151개**, 학습 모델이 **80개**를 찾았습니다. 같은 검출기에서 학습 모델로 바꾸자 17개를 더 찾고 88개를 놓쳤습니다. 연출된 장면에서 같은 사람을 여러 번 셀 수 있고, 정답 표시가 없는 사람도 있습니다. [실험 방법과 한계](docs/transfer.ko.md) · [집계표](outputs/zoom-transfer.json)
+
+<sub>연구용입니다. 실제 안전 판정에 쓰지 마세요. · MEVA KF1 1.0 · Kitware Inc. / IARPA · CC BY 4.0 · [출처와 변경 사항](media/SOURCES.ko.md)</sub>
+
+<details>
+<summary>두 방법이 고른 구역 비교</summary>
+
+[![작은 정답 1,074개 중 움직임 규칙은 151개, 학습 모델은 80개가 일치했습니다. 두 격자는 897장에서 구역을 고른 횟수입니다.](docs/images/transfer/card.ko.jpg)](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)
+
+</details>
+
+## 합성 창고에서도 실험하기
+
+**팔레트 너머 작업자 네 명이 보이시나요?** 합성 창고에서 한 구역을 골라 전체 화면과 확대 화면에 같은 모델을 실행해 보세요.
 
 [**이 장면 살펴보기 ↗**](https://vision.atrn.ai/zoom.html?lang=ko)　·　[내 파일로 실행](https://vision.atrn.ai/zoom.html?lang=ko&view=local&input=file)　·　[데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)
 

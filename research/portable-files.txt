@@ -588,6 +588,24 @@ docs/images/tracker-start/compare.ko.jpg
 docs/images/tracker-start/phone.ja.jpg
 docs/images/tracker-start/phone.jpg
 docs/images/tracker-start/phone.ko.jpg
+docs/images/transfer/camera.ja.jpg
+docs/images/transfer/camera.jpg
+docs/images/transfer/camera.ko.jpg
+docs/images/transfer/card.ja.jpg
+docs/images/transfer/card.jpg
+docs/images/transfer/card.ko.jpg
+docs/images/transfer/detail.ja.jpg
+docs/images/transfer/detail.jpg
+docs/images/transfer/detail.ko.jpg
+docs/images/transfer/phone.ja.jpg
+docs/images/transfer/phone.jpg
+docs/images/transfer/phone.ko.jpg
+docs/images/transfer/run.ja.jpg
+docs/images/transfer/run.jpg
+docs/images/transfer/run.ko.jpg
+docs/images/transfer/study.ja.jpg
+docs/images/transfer/study.jpg
+docs/images/transfer/study.ko.jpg
 docs/images/validation.png
 docs/images/visual.png
 docs/images/wall.png
@@ -691,6 +709,9 @@ docs/tiles.md
 docs/tracker-start.ja.md
 docs/tracker-start.ko.md
 docs/tracker-start.md
+docs/transfer.ja.md
+docs/transfer.ko.md
+docs/transfer.md
 docs/two-views.ja.md
 docs/two-views.ko.md
 docs/two-views.md
@@ -746,6 +767,8 @@ outputs/viewport-study.json
 outputs/zoom-choice-devices.json
 outputs/zoom-conversion.json
 outputs/zoom-devices.json
+outputs/zoom-transfer-alignment.json
+outputs/zoom-transfer-browsers.json
 public-files.json
 quickstart.py
 research/action-plan.json
@@ -814,6 +837,7 @@ research/capture-selector.cjs
 research/capture-studies.cjs
 research/capture-tiles.cjs
 research/capture-torso.cjs
+research/capture-transfer.cjs
 research/capture-warehouse.cjs
 research/capture-zoom-study.cjs
 research/capture-zoom.cjs
@@ -912,6 +936,8 @@ research/check-torso-core.cjs
 research/check-torso-live.cjs
 research/check-torso.cjs
 research/check-tracker.cjs
+research/check-transfer-worker.cjs
+research/check-transfer.cjs
 research/check-transformer.cjs
 research/check-trials.cjs
 research/check-video-inputs.cjs
@@ -1094,6 +1120,7 @@ research/range_eval.py
 research/reconnect_check.py
 research/recovery.cjs
 research/recovery.json
+research/render-transfer-card.cjs
 research/render_fall_brief.py
 research/render_findings.py
 research/render_guide.py
@@ -1265,6 +1292,11 @@ research/zoom_rules.py
 research/zoom_score.py
 research/zoom_selector.py
 research/zoom_source.py
+research/zoom_transfer.py
+research/zoom_transfer_alignment.py
+research/zoom_transfer_browsers.py
+research/zoom_transfer_examples.py
+research/zoom_transfer_measure.py
 test_action_study.py
 test_aerial.py
 test_alert_review.py
@@ -1351,3 +1383,4 @@ test_workers.py
 test_zoom.py
 test_zoom_selector.py
 test_zoom_study.py
+test_zoom_transfer.py

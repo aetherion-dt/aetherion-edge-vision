@@ -229,6 +229,29 @@ window.demoTasks = [
     ],
   },
   {
+    key: "cameraZoom",
+    to: "transfer.html",
+    tags: ["people"],
+    kind: "run",
+    sources: "p",
+    aliases:
+      "small person parking cameras corridor MEVA staged field distant learned motion location zoom RF-DETR YOLO26s crop WebGPU WASM 주차장 통로 복도 원거리 작은 사람 구역 확대 학습 駐車場 遠景 人物 通路 拡大 学習",
+    text: [
+      [
+        "From warehouses to a parking lot",
+        "Choose one area in a staged camera photo. Run two passes in your browser or compare results across 897 frames.",
+      ],
+      [
+        "창고에서 배운 AI가 주차장에서도 통할까요?",
+        "연출 장면을 촬영한 실제 사진에서 한 곳을 확대해 보세요. 브라우저에서 AI를 실행하거나 897장의 결과를 비교할 수 있습니다.",
+      ],
+      [
+        "倉庫で学んだAIは駐車場でも役立つ？",
+        "実際のカメラで撮影した演出場面から、1か所を拡大します。ブラウザでAIを動かすか、897枚の結果を比較できます。",
+      ],
+    ],
+  },
+  {
     key: "selector",
     to: "selector.html",
     tags: ["people"],

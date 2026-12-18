@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>
+      Will a warehouse model work in a parking lot? · Aetherion Edge Vision
+    </title>
+    <meta
+      name="description"
+      content="Choose one part of a parking lot or passage to enlarge. Try YOLO26s and RF-DETR Seg Nano in your browser. Compare two ways of choosing a crop on 897 staged frames."
+    />
+    <link rel="canonical" href="https://vision.atrn.ai/transfer.html" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://vision.atrn.ai/transfer.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://vision.atrn.ai/transfer.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://vision.atrn.ai/transfer.html?lang=ja"
+    />
+    <meta property="og:site_name" content="Aetherion Edge Vision" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Where should the camera zoom in?" />
+    <meta
+      property="og:description"
+      content="Try the same person detector on two crops. On 897 staged frames, following motion matched 151 small boxes and a model trained in simulation matched 80."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://vision.atrn.ai/transfer.html" />
+    <meta
+      property="og:image"
+      content="https://vision.atrn.ai/docs/images/transfer/card.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="YOLO26s on 1,074 small labels. Motion matched 151 and learned selection matched 80. Each grid counts 897 crop choices. MEVA KF1 1.0, Kitware Inc. / IARPA, CC BY 4.0."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="transfer.css" />
+    <noscript>
+      <style>
+        #transfer {
+          display: none;
+        }
+        .tf-static {
+          max-width: 48rem;
+          margin: 3rem auto;
+          padding: 0 1rem;
+          line-height: 1.6;
+          overflow-wrap: anywhere;
+        }
+        .tf-static a {
+          color: var(--accent);
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+        .tf-static p {
+          margin: 0.75rem 0;
+        }
+        .tf-static h1,
+        .tf-static h2 {
+          margin: 0.75rem 0;
+          text-wrap: balance;
+        }
+        .tf-static section {
+          border-top: 1px solid var(--line);
+          margin-top: 1.5rem;
+          padding-top: 0.15rem;
+        }
+        .tf-static small {
+          color: var(--dim);
+        }
+        .tf-static :lang(ko) {
+          word-break: keep-all;
+        }
+        .tf-static h1 {
+          font-size: clamp(1.65rem, 5vw, 2.6rem);
+          line-height: 1.2;
+        }
+        .tf-static h2 {
+          font-size: 1.25rem;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <noscript>
+      <article class="tf-static">
+        <small
+          >Aetherion Edge Vision &nbsp; · &nbsp; YOLO26s &nbsp; · &nbsp; 1–47 px
+          &nbsp; · &nbsp; IoU ≥ 0.50</small
+        >
+        <h1>Where should the camera zoom in?</h1>
+        <p>
+          We tested one extra crop on 897 staged frames. Following motion
+          outside existing detections matched 151 of 1,074 small reference
+          boxes. A selector trained in simulation matched 80. A person can be
+          counted in more than one frame. Enable JavaScript to try the
+          interactive demo.
+        </p>
+        <p>
+          Research only. Do not use for safety decisions.
+          <a
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/transfer.md"
+            >Read the study in English</a
+          >
+        </p>
+        <section lang="ko">
+          <h2>어디를 확대해야 더 잘 보일까요?</h2>
+          <p>
+            연출 영상 897장에서 매번 한 곳을 더 확대했습니다. 작은 정답 상자
+            1,074개 중 검출 영역 밖의 움직임을 따라가면 151개, 가상 창고에서
+            학습한 모델로 고르면 80개가 일치했습니다. 같은 사람이 여러 번 집계될
+            수 있습니다. 직접 실험하려면 자바스크립트를 켜세요.
+          </p>
+          <p>
+            연구용입니다. 실제 안전 판정에 쓰지 마세요.
+            <a
+              href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/transfer.ko.md"
+              >한국어 실험 안내</a
+            >
+          </p>
+        </section>
+        <section lang="ja">
+          <h2>どこを拡大すれば人が見つかる？</h2>
+          <p>
+            演出した場面の897枚で、1枚につき1区画を追加で調べました。小さな正解枠1,074個のうち、検出範囲外の動きで選ぶと151個、仮想倉庫で学んだモデルで選ぶと80個が一致しました。同じ人を繰り返し数える場合があります。デモを試すにはJavaScriptを有効にしてください。
+          </p>
+          <p>
+            研究用です。実際の安全判断には使わないでください。<a
+              href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/transfer.ja.md"
+              >日本語の実験ガイド</a
+            >
+          </p>
+        </section>
+        <p>
+          <a href="outputs/zoom-transfer.json">JSON</a> ·
+          <a href="index.html">Aetherion Edge Vision</a>
+        </p>
+        <small
+          >Aggregated from MEVA KF1 1.0 · Kitware Inc. / IARPA ·
+          <a href="https://mevadata.org/resources/MEVA-data-license.txt"
+            >CC BY 4.0</a
+          ></small
+        >
+      </article>
+    </noscript>
+    <main id="transfer" translate="no">
+      <header class="tf-intro" id="tfTop">
+        <div>
+          <div class="tf-kicker">
+            <b data-tf="sourceTag">Field of view · Staged recording</b
+            ><span data-tf="limit"
+              >Research only. Do not use for safety decisions.</span
+            >
+          </div>
+          <h1 data-tf="title">Will a warehouse model work in a parking lot?</h1>
+          <p id="tfDeck" data-tf="deck"></p>
+        </div>
+        <nav class="tf-actions">
+          <a id="tfHere" class="tf-accent" href="#tfStudy" data-tf="open"></a>
+          <button id="tfLink" disabled data-tf="copy"></button>
+          <a
+            id="tfHow"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/transfer.md"
+            data-tf="how"
+          ></a>
+        </nav>
+      </header>
+      <div role="status" id="tfStatus">Loading verified results…</div>
+      <div id="tfWorkspace" hidden>
+        <section id="tfStage" class="tf-panel">
+          <div class="tf-row tf-stage-controls">
+            <div
+              id="tfCams"
+              class="tf-choices"
+              role="group"
+              data-tf-label="which"
+            ></div>
+            <div class="tf-row tf-tools">
+              <select id="tfModel" data-tf-label="model">
+                <option value="0">YOLO26s</option>
+                <option value="1">RF-DETR Seg Nano</option>
+              </select>
+              <select id="tfDevice" data-tf-label="device">
+                <option value="auto" data-tf="auto"></option>
+                <option value="wasm">WASM</option>
+              </select>
+              <button
+                class="tf-accent"
+                id="tfRun"
+                disabled
+                data-tf="run"
+              ></button>
+            </div>
+          </div>
+          <div class="tf-frame-info">
+            <strong id="tfOrigin"></strong><span id="tfClock"></span
+            ><span id="tfBackend" role="status"></span
+            ><button id="tfReset" hidden data-tf="reset"></button>
+          </div>
+          <div id="tfPhoto" class="tf-split" aria-busy="true">
+            <figure class="tf-wide">
+              <canvas
+                id="tfFull"
+                width="1920"
+                height="1080"
+                role="img"
+              ></canvas>
+              <figcaption id="tfWideLabel"></figcaption>
+            </figure>
+            <figure class="tf-close">
+              <canvas id="tfTile" width="960" height="960" role="img"></canvas>
+              <figcaption>
+                <span id="tfCloseLabel"></span>
+                <button
+                  id="tfInspect"
+                  data-tf="enlarge"
+                  aria-haspopup="dialog"
+                  disabled
+                ></button>
+              </figcaption>
+            </figure>
+            <div id="tfLoading" role="status" data-tf="waiting"></div>
+          </div>
+          <div class="tf-row tf-overlays">
+            <div class="tf-legend" id="tfLegend"></div>
+            <button
+              id="tfOpenPair"
+              type="button"
+              disabled
+              aria-controls="tfPair"
+              aria-expanded="false"
+              data-tf="compare"
+            ></button>
+            <div class="tf-row tf-tools">
+              <button
+                id="tfPlain"
+                aria-pressed="false"
+                data-tf="plain"
+              ></button>
+              <button
+                id="tfRefs"
+                aria-pressed="true"
+                data-tf="missing"
+              ></button>
+              <button
+                id="tfHeat"
+                aria-pressed="false"
+                data-tf="motionMap"
+              ></button>
+            </div>
+          </div>
+          <p class="tf-see" data-tf="matchedNote"></p>
+          <dialog id="tfLens" aria-labelledby="tfLensTitle">
+            <div class="tf-row tf-band">
+              <h2 id="tfLensTitle"></h2>
+              <button id="tfDismiss" data-tf="dismiss" autofocus></button>
+            </div>
+            <div class="tf-column">
+              <canvas id="tfLarge" width="960" height="960" role="img"></canvas>
+              <div class="tf-lens-details">
+                <strong id="tfZoomOrigin"></strong>
+                <p id="tfZoomCount"></p>
+                <div class="tf-row tf-lens-step">
+                  <button id="tfLeft" data-tf-label="prevTile">←</button>
+                  <button
+                    id="tfRaw"
+                    data-tf="plain"
+                    aria-pressed="false"
+                  ></button>
+                  <button id="tfRight" data-tf-label="nextTile">→</button>
+                </div>
+                <div id="tfTiles" role="group" data-tf-label="manual"></div>
+                <p data-tf="matchedNote"></p>
+                <p data-tf="limit"></p>
+              </div>
+            </div>
+          </dialog>
+          <div class="tf-bottom">
+            <div class="tf-region">
+              <div class="tf-row tf-band">
+                <h2 data-tf="pick"></h2>
+                <span id="tfPos"></span>
+              </div>
+              <div id="tfGrid" role="group" data-tf-label="manual"></div>
+              <p data-tf="brightness"></p>
+              <button
+                type="button"
+                data-tf="enlarge"
+                id="tfInspectBelow"
+                aria-haspopup="dialog"
+                disabled
+              ></button>
+            </div>
+            <div class="tf-mode">
+              <div id="tfMethods" role="group" data-tf-label="selection"></div>
+              <div
+                class="tf-stats"
+                aria-live="polite"
+                aria-atomic="true"
+                id="tfCounts"
+              ></div>
+              <p id="tfRule"></p>
+            </div>
+          </div>
+          <p class="tf-stage-note" data-tf="stageNote"></p>
+          <section id="tfPair" hidden aria-labelledby="tfPairTitle">
+            <div class="tf-row tf-band">
+              <div>
+                <div class="tf-kicker">
+                  <b data-tf="sameCrop"></b><span data-tf="limit"></span>
+                </div>
+                <h2 id="tfPairTitle"></h2>
+              </div>
+              <button
+                type="button"
+                id="tfClosePair"
+                data-tf="closePair"
+              ></button>
+            </div>
+            <div class="tf-row tf-pair-control">
+              <button
+                type="button"
+                class="tf-accent"
+                id="tfRunPair"
+                disabled
+                data-tf="runPair"
+              ></button>
+              <button type="button" id="tfPairPrev" data-tf-label="prevTile">
+                ←
+              </button>
+              <button type="button" id="tfPairNext" data-tf-label="nextTile">
+                →
+              </button>
+              <button
+                type="button"
+                id="tfPairPlain"
+                aria-pressed="false"
+                data-tf="plain"
+              ></button>
+              <button type="button" id="tfLinkPair" data-tf="copyPair"></button>
+            </div>
+            <p data-tf="networkNote"></p>
+            <div class="tf-frame-info">
+              <strong id="tfPairOrigin"></strong>
+              <span id="tfPairStatus" role="status" aria-live="polite"></span>
+              <button
+                type="button"
+                id="tfPairReset"
+                data-tf="reset"
+                hidden
+              ></button>
+            </div>
+            <div class="tf-views">
+              <figure>
+                <figcaption>
+                  <b>YOLO26s</b> · ≥ 0.35 <span id="tfExec0"></span>
+                </figcaption>
+                <canvas
+                  id="tfPair0"
+                  width="960"
+                  height="960"
+                  role="img"
+                ></canvas>
+                <p id="tfPairStats0"></p>
+              </figure>
+              <figure>
+                <figcaption>
+                  <b>RF-DETR Seg Nano</b> · ≥ 0.50 <span id="tfExec1"></span>
+                </figcaption>
+                <canvas
+                  id="tfPair1"
+                  width="960"
+                  height="960"
+                  role="img"
+                ></canvas>
+                <p id="tfPairStats1"></p>
+              </figure>
+            </div>
+            <div class="tf-legend" id="tfPairLegend"></div>
+            <h3 data-tf="sameLabels"></h3>
+            <div
+              class="tf-stats"
+              id="tfPairCounts"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <p class="tf-stage-note" data-tf="pairNote"></p>
+          </section>
+        </section>
+        <div class="tf-attrib">
+          <span data-tf="edit"></span> ·
+          <a href="https://mevadata.org/resources/README-meva-kf1-data.html"
+            >MEVA KF1 1.0</a
+          >
+          · Kitware Inc. / IARPA ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </div>
+        <section id="tfStudy" class="tf-section">
+          <div class="tf-row tf-band">
+            <div>
+              <div class="tf-kicker"><b data-tf="replay"></b></div>
+              <h2 data-tf="study"></h2>
+            </div>
+            <div class="tf-row">
+              <button
+                type="button"
+                id="tfLinkStudy"
+                data-tf="copyStudy"
+              ></button>
+              <a class="tf-go" href="#tfTop" id="tfReturn" data-tf="photo"></a>
+            </div>
+          </div>
+          <p data-tf="studyIntro"></p>
+          <div id="tfFilters" class="tf-row"></div>
+          <div id="tfScorecard"></div>
+          <div id="tfCameras"></div>
+          <section id="tfLine" class="tf-panel"></section>
+          <div class="tf-row tf-link-time">
+            <button id="tfLinkTime" data-tf="copyTime" type="button"></button>
+            <a class="tf-go" href="#tfStudy" data-tf="filters"></a>
+          </div>
+          <section id="tfMaps" class="tf-panel"></section>
+          <div id="tfBench" class="tf-panel"></div>
+          <p class="tf-note" data-tf="context"></p>
+        </section>
+      </div>
+      <footer id="tfFooter">
+        <p data-tf="disclaimer"></p>
+        <nav class="tf-actions">
+          <a
+            id="tfStandalone"
+            href="transfer.html?study=1#tfStudy"
+            data-tf="openTable"
+          ></a
+          ><a id="tfFinder" href="explore.html" data-tf="back"></a
+          ><a id="tfSelector" href="selector.html" data-tf="training"></a
+          ><a
+            id="tfLocal"
+            href="zoom.html?view=local&amp;input=file&amp;start=learned"
+            data-tf="myFile"
+          ></a
+          ><a
+            href="outputs/zoom-transfer.json"
+            download="zoom-transfer.json"
+            data-tf="json"
+          ></a
+          ><a
+            href="outputs/zoom-transfer-seconds.json"
+            download="zoom-transfer-seconds.json"
+            data-tf="seconds"
+          ></a
+          ><a href="#tfTop" data-tf="top"></a>
+        </nav>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="warehouse-core.js"></script>
+    <script src="zoom-core.js"></script>
+    <script src="zoom-route.js"></script>
+    <script src="camera-transfer-core.js"></script>
+    <script src="transfer-copy.js"></script>
+    <script src="transfer-study.js"></script>
+    <script src="transfer-examples.js"></script>
+    <script src="transfer.js"></script>
+  </body>
+</html>

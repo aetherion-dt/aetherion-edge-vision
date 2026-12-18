@@ -6,6 +6,16 @@
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
+## 이 주차장에서 한 곳만 확대한다면 어디를 고르시겠어요?
+
+[**구역 선택하기**](https://vision.atrn.ai/transfer.html?lang=ko&camera=G340&choice=tap&region=01) · [두 모델 비교](https://vision.atrn.ai/transfer.html?lang=ko&camera=G423&choice=tap&region=08&pair=1#tfPair) · [897장 결과 살펴보기](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)
+
+**01번 구역을 골라 보세요.** 이 사진에서 YOLO26s는 전체 화면의 정답 8개를 모두 놓치지만 한 번 더 확대하면 **8개 중 5개**를 찾습니다. 합성 창고에서 확대할 위치를 배운 모델은 04번을 골라 하나도 찾지 못했습니다. 처음에는 저장된 CPU 결과가 보이고, **AI 직접 실행**을 누르면 브라우저에서 새로 계산합니다.
+
+**다른 장면에서는 어땠을까요?** 카메라 세 대로 찍은 897장에서는 작은 정답 1,074개 중 움직임 규칙이 **151개**, 학습 모델이 **80개**를 찾았습니다. 같은 검출기에서 학습 모델로 바꾸자 17개를 더 찾고 88개를 놓쳤습니다. 연출된 장면에서 같은 사람을 여러 번 셀 수 있고, 정답 표시가 없는 사람도 있습니다.
+
+[방법과 데이터](../transfer.ko.md)
+
 ## 어디를 확대할지 학습할 수 있을까요?
 
 [**두 방법 비교**](https://vision.atrn.ai/selector.html?lang=ko) · [새로 찾은 경우](https://vision.atrn.ai/selector.html?lang=ko&filter=gain#slStudy) · [RF-DETR이 놓친 경우](https://vision.atrn.ai/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [검출기 바꾸기](https://vision.atrn.ai/selector.html?lang=ko&detector=rf) · [장면에 적용](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1)

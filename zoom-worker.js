@@ -84,7 +84,23 @@ async function one(rgb, t, expected) {
     for (const val of Object.values(outputs || {})) val.dispose();
   }
 }
-async function evaluate({ rgb, expected, policy, tile, prior }) {
+// Only the three published MEVA stills have a precomputed activity input.
+// A file or camera always uses freshly computed local luminance differences.
+const approvedSamples = [
+  [
+    "f25c78f7c78c834df16695c7a421394686de5f63db25dd8fb1985ae8eb0bdb49",
+    "970d6fd31d03f54afe4677c6fb5866a26a3bb2de052ecf34b2634b4971443e48",
+  ],
+  [
+    "6f326794d93bd73b3289713824768139efaa8e2a01354936a229c73aa5adc8cd",
+    "e1b909e274fb9cd8eedccf46c3ff1089d986c8d4ca8c27f730c495a9b1065d7a",
+  ],
+  [
+    "38f8cf67f109ded25e9969a5ab273b4f933c5b45a9b499487c7642dd35dc620d",
+    "b52ea3ead9cd8cbeb7e1d0f40990a46acca5391180ceba14472c8b6a442b57e5",
+  ],
+];
+async function evaluate({ rgb, expected, policy, tile, prior, activityGrid }) {
   const start = performance.now();
   check(rgb instanceof Uint8Array && rgb.length === 1920 * 1080 * 3);
   check(
@@ -96,8 +112,17 @@ async function evaluate({ rgb, expected, policy, tile, prior }) {
     prior === null ||
       (prior instanceof Uint8Array && prior.length === 320 * 180),
   );
+  if (activityGrid != null) {
+    check(prior === null && Array.isArray(expected) && expected.length === 16);
+    check(
+      activityGrid instanceof Uint8Array && activityGrid.length === 320 * 180,
+    );
+    const digest = await C.sha(rgb);
+    const sample = approvedSamples.find((pair) => pair[0] === digest);
+    check(sample && sample[1] === (await C.sha(activityGrid)));
+  }
   if (policy === "learned") {
-    check(prior);
+    check(prior || activityGrid);
     if (!refit)
       refit = ZoomRoute.checkRefit(
         await C.json("outputs/zoom-weights.json", ZoomRoute.weightsHash),
@@ -106,7 +131,8 @@ async function evaluate({ rgb, expected, policy, tile, prior }) {
   const views = Array(16).fill(null);
   update("full");
   views[0] = await one(rgb, Z.FULL, expected);
-  const activity = prior ? Z.motion(prior, Z.luma(rgb)) : null;
+  const activity =
+    activityGrid ?? (prior ? Z.motion(prior, Z.luma(rgb)) : null);
   const motion = activity ? Z.totals(activity) : null;
   const residual = activity
     ? Z.totals(Z.remaining(activity, views[0].boxes, Z.limits[model]))

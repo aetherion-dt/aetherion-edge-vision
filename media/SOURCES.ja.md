@@ -328,6 +328,8 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 
 CPU 実験と同じ公開動画3本から1フレームずつ取り出し、音声や画像メタデータのない可逆圧縮の PNG で保存しました。注釈枠は画面内に収め、座標の重複をまとめて元の追跡番号を除きました。デモでは注釈と検出枠を重ね、選んだ領域を拡大します。いずれも違いを説明するために、測定後に選んだ場面です。
 
+拡大位置の実験にも同じ3枚を使いました。画面には切り抜いて拡大した画像、選択区画、予測、正解枠、集計を重ねています。過去のフレームからは区画ごとの明るさの要約だけを使います。元の映像や人物ごとの軌跡は追加していません。 [カメラでの実験](../docs/transfer.ja.md) · [例のデータ](../outputs/zoom-transfer-examples.json) · [駐車場の画面](../docs/images/transfer/camera.ja.jpg) · [通路の画面](../docs/images/transfer/run.ja.jpg)
+
 - [G424 · 113 s · 3390](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [PNG](tiles/g424.png)
 - [G340 · 10 s · 300](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [PNG](tiles/g340.png)
 - [G423 · 207 s · 6210](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [PNG](tiles/g423.png)

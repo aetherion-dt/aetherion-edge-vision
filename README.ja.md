@@ -2,7 +2,33 @@
 
 [English](README.md)　·　[한국어](README.ko.md)　·　**日本語**
 
-**パレットの向こうにいる4人が見えますか？** Aetherion Edge Vision は、ブラウザやエッジ機器で映像 AI を試せるオープンソースの研究プロジェクトです。合成した倉庫の映像から1区画を選び、画面全体と拡大した部分に同じ人物検出モデルをかけてみてください。
+**この駐車場で1か所だけ拡大するなら、どこを選びますか？** Aetherion Edge Vision は、ブラウザやエッジ機器で映像AIを試せるオープンソースの研究プロジェクトです。15区画から一つ選んで見逃した場所を確かめ、同じ区画で二つの検出器を動かしてみましょう。
+
+[**区画を選ぶ ↗**](https://vision.atrn.ai/transfer.html?lang=ja&camera=G340&choice=tap&region=01)　·　[2モデルを比較](https://vision.atrn.ai/transfer.html?lang=ja&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897枚の結果を見る](https://vision.atrn.ai/transfer.html?lang=ja&study=1#tfStudy)　·　[デモ一覧](https://vision.atrn.ai/explore.html?lang=ja)
+
+<a href="https://vision.atrn.ai/transfer.html?lang=ja&amp;camera=G340&amp;choice=tap&amp;region=01">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/transfer/phone.ja.jpg">
+    <img src="docs/images/transfer/camera.ja.jpg" alt="G340の10秒の画像。YOLO26sが全体で見逃した正解枠8個のうち、区画01を拡大して5個が一致しました。右側は拡大した画像です。" width="100%">
+  </picture>
+</a>
+
+**区画01を選んでみてください。** この画像でYOLO26sは全体では正解枠8個をすべて見逃しますが、もう一度拡大して調べると**8個中5個**が一致します。合成した倉庫で拡大位置を学んだモデルが選んだのは区画04で、一致は0個でした。初めは保存したCPUの結果が表示されます。**AIを実行**でブラウザ上で再計算できます。
+
+**ほかの画像ではどうでしょうか。** カメラ3台で撮影した897枚では、小さな正解枠1,074個のうち動きで選ぶと **151個**、学習モデルでは **80個**が一致しました。同じ検出器で学習モデルに切り替えると、17個を新たに捉え、88個を見逃しました。演出した場面で同じ人を繰り返し数えることがあり、正解枠のない人もいます。 [方法と限界](docs/transfer.ja.md) · [集計表](outputs/zoom-transfer.json)
+
+<sub>研究用です。実際の安全判断には使わないでください。 · MEVA KF1 1.0 · Kitware Inc. / IARPA · CC BY 4.0 · [出典と加工内容](media/SOURCES.ja.md)</sub>
+
+<details>
+<summary>二つの方法が選んだ区画を比べる</summary>
+
+[![小さな正解枠1,074個のうち動きで選ぶと151個、学習モデルでは80個が一致しました。格子は897枚で各区画を選んだ回数です。](docs/images/transfer/card.ja.jpg)](https://vision.atrn.ai/transfer.html?lang=ja&study=1#tfStudy)
+
+</details>
+
+## 合成した倉庫でも試す
+
+**パレットの向こうにいる4人が見えますか？** 合成した倉庫の映像から1区画を選び、画面全体と拡大した部分に同じ人物検出モデルをかけてみてください。
 
 [**この場面で試す ↗**](https://vision.atrn.ai/zoom.html?lang=ja)　·　[手元のファイルを使う](https://vision.atrn.ai/zoom.html?lang=ja&view=local&input=file)　·　[デモ一覧](https://vision.atrn.ai/explore.html?lang=ja)
 

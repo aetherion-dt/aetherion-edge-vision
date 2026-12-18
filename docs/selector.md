@@ -10,6 +10,8 @@
 
 [![New and lost matches, with a schematic of the same camera at one instant](images/selector/compare.jpg)](https://vision.atrn.ai/selector.html?lang=en)
 
+**Follow-up.** What happens when the same selector sees a parking lot or a passage? [Test on three physical cameras](transfer.md) · [Explore 897 frames](https://vision.atrn.ai/transfer.html?lang=en&study=1#tfStudy)
+
 **The effect changes with height.** YOLO26s gained 11 paired matches at 1–47 px and 30 at 48–95 px, but lost 27 at 96 px and above. That leaves **14 more matches across 7,260 boxes**. For RF-DETR Seg Nano the three net changes were 0, +67 and −36. We set the small-box test in advance. The other bands show what the choice can cost.
 
 Start with a new match for YOLO26s or a lost match for RF-DETR. Choose a camera and time, then click a small reference. The diagram uses measured coordinates. Switch A and B, move the crop and see which other boxes change. The study replays saved CPU predictions, recomputes the selections and checks the counts in this tab. It downloads no footage or detector weights. You can copy a link to the selected moment or save the table as CSV.

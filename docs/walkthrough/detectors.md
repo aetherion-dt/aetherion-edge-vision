@@ -6,6 +6,16 @@
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
+## Which part of this parking lot would you enlarge?
+
+[**Choose a region**](https://vision.atrn.ai/transfer.html?lang=en&camera=G340&choice=tap&region=01) · [Compare two models](https://vision.atrn.ai/transfer.html?lang=en&camera=G423&choice=tap&region=08&pair=1#tfPair) · [Explore 897 frames](https://vision.atrn.ai/transfer.html?lang=en&study=1#tfStudy)
+
+**Try region 01.** In this photo, YOLO26s matches **0 of 8** labels in the full image and **5 of 8** with a second pass. A model trained to pick regions in synthetic warehouses chooses region 04 and finds none. Start with saved CPU predictions or choose **Run AI** to compute your own.
+
+**What happens beyond this photo?** Across 897 images from three cameras, the motion rule matched **151** of 1,074 small labels. The learned choice matched **80** with the same detector. It gained 17 and lost 88. These are repeated observations of staged activity. Some people are unlabeled.
+
+[Method and data](../transfer.md)
+
 ## Can a camera learn where to zoom?
 
 [**Compare the two rules**](https://vision.atrn.ai/selector.html?lang=en) · [Gained matches](https://vision.atrn.ai/selector.html?lang=en&filter=gain#slStudy) · [RF-DETR losses](https://vision.atrn.ai/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Test another detector](https://vision.atrn.ai/selector.html?lang=en&detector=rf) · [Try it on an image](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1)

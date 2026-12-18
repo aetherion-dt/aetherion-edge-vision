@@ -2,7 +2,33 @@
 
 **English**　·　[한국어](README.ko.md)　·　[日本語](README.ja.md)
 
-**Can you find the four workers behind the pallets?** Aetherion Edge Vision is an open-source video AI lab for browsers and edge devices. Choose one region in this synthetic warehouse, then run the same person detector twice, once on the full image and once on your crop.
+**Which part of this parking lot would you enlarge?** Aetherion Edge Vision is an open-source lab for video AI in browsers and on edge devices. Pick one of 15 regions. See what the detector missed, then run two models on the same crop in your browser.
+
+[**Choose a region ↗**](https://vision.atrn.ai/transfer.html?lang=en&camera=G340&choice=tap&region=01)　·　[Compare two models](https://vision.atrn.ai/transfer.html?lang=en&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[Explore 897 frames](https://vision.atrn.ai/transfer.html?lang=en&study=1#tfStudy)　·　[All demos](https://vision.atrn.ai/explore.html?lang=en)
+
+<a href="https://vision.atrn.ai/transfer.html?lang=en&amp;camera=G340&amp;choice=tap&amp;region=01">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/transfer/phone.jpg">
+    <img src="docs/images/transfer/camera.jpg" alt="G340 at 10 seconds. YOLO26s matches none of eight labels in the full image and five after region 01 is added. The right panel shows the selected crop." width="100%">
+  </picture>
+</a>
+
+**Try region 01.** In this photo, YOLO26s matches **0 of 8** labels in the full image and **5 of 8** with a second pass. A model trained to pick regions in synthetic warehouses chooses region 04 and finds none. Start with saved CPU predictions or choose **Run AI** to compute your own.
+
+**What happens beyond this photo?** Across 897 images from three cameras, the motion rule matched **151** of 1,074 small labels. The learned choice matched **80** with the same detector. It gained 17 and lost 88. These are repeated observations of staged activity. Some people are unlabeled. [Methods and limitations](docs/transfer.md) · [Counts](outputs/zoom-transfer.json)
+
+<sub>Research only. Do not use for safety decisions. · MEVA KF1 1.0 · Kitware Inc. / IARPA · CC BY 4.0 · [Source and edits](media/SOURCES.md)</sub>
+
+<details>
+<summary>See where each method looked</summary>
+
+[![YOLO26s matches 151 versus 80 of 1,074 small labels. The grids count how often each region was chosen across 897 frames.](docs/images/transfer/card.jpg)](https://vision.atrn.ai/transfer.html?lang=en&study=1#tfStudy)
+
+</details>
+
+## Try the synthetic warehouse
+
+**Can you find the four workers behind the pallets?** Choose one region in this synthetic warehouse, then run the same person detector twice, once on the full image and once on your crop.
 
 [**Explore this scene ↗**](https://vision.atrn.ai/zoom.html?lang=en)　·　[Try a local file](https://vision.atrn.ai/zoom.html?lang=en&view=local&input=file)　·　[All demos](https://vision.atrn.ai/explore.html?lang=en)
 

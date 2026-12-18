@@ -328,6 +328,8 @@ Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligen
 
 CPU 실험에 사용한 공개 영상 세 편에서 한 프레임씩 추출했습니다. 영상의 해당 프레임을 음성과 메타데이터 없이 무손실 PNG로 저장했습니다. 화면을 벗어난 주석을 자르고 중복 상자를 합친 뒤 원래 추적 번호를 제거했습니다. 데모는 주석과 검출 상자를 그리고 선택한 영역을 확대합니다. 차이를 설명하려고 실험 후에 고른 사례입니다.
 
+확대 위치 실험에서도 같은 사진 세 장을 썼습니다. 캡처에는 잘라서 확대한 화면과 선택 구역, 예측, 정답 표시, 집계가 들어 있습니다. 이전 프레임에서는 구역별 밝기 요약만 사용합니다. 원본 영상이나 개인별 동선은 추가로 공개하지 않습니다. [카메라 실험](../docs/transfer.ko.md) · [예시 데이터](../outputs/zoom-transfer-examples.json) · [주차장 화면](../docs/images/transfer/camera.ko.jpg) · [통로 화면](../docs/images/transfer/run.ko.jpg)
+
 - [G424 · 113 s · 3390](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [PNG](tiles/g424.png)
 - [G340 · 10 s · 300](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [PNG](tiles/g340.png)
 - [G423 · 207 s · 6210](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [PNG](tiles/g423.png)

@@ -6,6 +6,16 @@
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
+## この駐車場で1か所だけ拡大するなら、どこを選びますか？
+
+[**区画を選ぶ**](https://vision.atrn.ai/transfer.html?lang=ja&camera=G340&choice=tap&region=01) · [2モデルを比較](https://vision.atrn.ai/transfer.html?lang=ja&camera=G423&choice=tap&region=08&pair=1#tfPair) · [897枚の結果を見る](https://vision.atrn.ai/transfer.html?lang=ja&study=1#tfStudy)
+
+**区画01を選んでみてください。** この画像でYOLO26sは全体では正解枠8個をすべて見逃しますが、もう一度拡大して調べると**8個中5個**が一致します。合成した倉庫で拡大位置を学んだモデルが選んだのは区画04で、一致は0個でした。初めは保存したCPUの結果が表示されます。**AIを実行**でブラウザ上で再計算できます。
+
+**ほかの画像ではどうでしょうか。** カメラ3台で撮影した897枚では、小さな正解枠1,074個のうち動きで選ぶと **151個**、学習モデルでは **80個**が一致しました。同じ検出器で学習モデルに切り替えると、17個を新たに捉え、88個を見逃しました。演出した場面で同じ人を繰り返し数えることがあり、正解枠のない人もいます。
+
+[方法とデータ](../transfer.ja.md)
+
 ## 拡大する場所は学習できる？
 
 [**2つの方法を比較**](https://vision.atrn.ai/selector.html?lang=ja) · [新たに一致した例](https://vision.atrn.ai/selector.html?lang=ja&filter=gain#slStudy) · [RF-DETRの見逃し](https://vision.atrn.ai/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [別の検出器](https://vision.atrn.ai/selector.html?lang=ja&detector=rf) · [画像で試す](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=1&refs=1)

@@ -438,6 +438,7 @@ async function test() {
             "pixelread",
             "indoor",
             "zoom",
+            "cameraZoom",
             "selector",
             "warehouse",
           ].includes(key)
