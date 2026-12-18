@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from html import escape
+from html.parser import HTMLParser
 import json
 
 from render_guide import ROOT, load, compression
@@ -444,19 +445,55 @@ def render(lang):
 '''
 
 
+
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical = []
+        self.excluded = False
+
+    def handle_starttag(self, tag, attrs):
+        item = dict(attrs)
+        if tag == "link" and "canonical" in (item.get("rel") or "").lower().split():
+            self.canonical.append(item.get("href"))
+        if tag == "meta" and (item.get("name") or "").lower() in ("robots", "googlebot"):
+            self.excluded |= "noindex" in (item.get("content") or "").lower()
+
+
+def sitemap(site):
+    """List the existing entry routes and all self-canonical public pages exactly once."""
+    routes = {"dispatch.html": "dispatch.html?clip=inspect", "index.html": "",
+              "evidence.html": "evidence.html"}
+    public = json.loads((ROOT / "public-files.json").read_bytes())
+    if not set(routes).issubset(public):
+        raise ValueError("Missing public entry route")
+    urls = set()
+    for filename in public:
+        if not filename.endswith(".html"):
+            continue
+        meta = PageMetadata()
+        meta.feed(site[filename] if filename in site else (ROOT / filename).read_text(encoding="utf-8"))
+        meta.close()
+        if meta.excluded:
+            continue
+        if filename in routes:
+            urls.add(routes[filename])
+        elif meta.canonical == [HOST + filename]:
+            urls.add(filename)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f'  <url><loc>{escape(HOST + p)}</loc></url>\n' for p in sorted(urls))
+        + '</urlset>\n'
+    )
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     site = {("findings" + suffix + ".html"): render(lang) for lang, suffix in LOCALES.items()}
-    urls = ["", "evidence.html", "timing.html", "inputs.html", *site,
-            *("fall-study" + suffix + ".html" for suffix in LOCALES.values())]
-    site["sitemap.xml"] = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f'  <url><loc>{HOST}{p}</loc></url>\n' for p in urls)
-        + '</urlset>\n'
-    )
+    site["sitemap.xml"] = sitemap(site)
     for name, page in site.items():
         path = ROOT / name
         if args.check:

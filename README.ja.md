@@ -153,6 +153,9 @@ FIRESENSEで炎のある **11本すべて** にFlame 640とFire Viewer YOLO26s 9
 **[演技による転倒](docs/fall-review.ja.md)**<br>
 同じ骨格を使った後方転倒の例では、時系列のルールが **3.80秒**、単一フレームのルールが **4.20秒** で初めて反応しました。 演技による1例の動画内時刻です。検出の遅れを測るには転倒の開始時刻を定義する必要があります。
 
+**[誤検出は減り、転倒の見逃しは増えました](docs/fall-transfer.ja.md)**<br>
+室内映像87本からYOLO11n-poseで毎秒5回抽出した同じ姿勢データを使いました。直前の動きも考慮すると、日常動作69本の誤検出は**40本から11本**に、演じた転倒18本の検出は**13本から5本**に減りました。保留は1本から6本に増えました。映像単位で比較した小規模な外部評価です。 [判定の変化をたどる](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja)
+
 **実験結果のファイル**　[JPEG](outputs/detector-stress.json)　·　[PPE](outputs/focus-study.json)　·　[FIRESENSE](outputs/plume.json)　·　[姿勢の信号](outputs/alert-playback.json)
 
 [研究ノート](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[転倒の研究](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf)

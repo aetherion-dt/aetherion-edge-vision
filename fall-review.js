@@ -97,6 +97,7 @@
     el("frHeader").innerHTML = `<div class="fr-heading">
       <div><h1>${t("title")}</h1><p>${t("intro")}</p></div>
       <div class="fr-actions">
+        <a id="frTransfer" href="fall-transfer.html?lang=${language()}">${({ en: "87-clip study", ko: "87편 판정 비교", ja: "87本の判定を比較" })[language()]}</a>
         <a id="frMissing" href="${missingLink()}">${({ en: "Missing frames", ko: "누락 비교", ja: "欠落を比較" })[language()]}</a>
         <a id="frMonitor" href="${monitorLink()}">${icon("view")}${t("monitor")}</a>
         <button type="button" id="frShare">${icon("link")}<span role="status">${t("share")}</span></button>

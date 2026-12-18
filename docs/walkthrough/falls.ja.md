@@ -6,6 +6,12 @@
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
+## 別の室内映像でも転倒の判定は同じか
+
+[87本の判定の変化をたどる](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja)　·　[手法と集計表](../fall-transfer.ja.md)
+
+同じ姿勢データを二つの方式に入力し、日常動作と演技による転倒の判定が二通りの隠し方でどう変わるかを比較できます。HAREには転倒の開始時刻がないため、下の時刻の比較とは分け、映像単位で評価しました。
+
 ## 両方で転倒の信号が出たのに、なぜ一致したのは片方だけか
 
 [再生して比較する](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&tick=20)　·　[2コマずつ抜く](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&run=2#study)　·　[4つの動作](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja#actions)　·　[実験ノート](../dropouts.ja.md)

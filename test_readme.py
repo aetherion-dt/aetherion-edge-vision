@@ -130,3 +130,28 @@ class StartGuide(TestCase):
         self.assertEqual(matches["original"], [284, 259])
         self.assertEqual(matches["jpeg"], [145, 170])
         self.check_numbers(284, 259, 145, 170, "0.35", "0.51")
+
+
+class SearchEntries(TestCase):
+    def test_brief_regeneration_keeps_demo_urls(self):
+        import json
+        import subprocess
+        import sys
+        from xml.etree import ElementTree as ET
+        subprocess.run([sys.executable, "research/render_findings.py", "--check"],
+                       cwd=ROOT, check=True)
+        entries = ET.parse(ROOT / "sitemap.xml").getroot()
+        base = "https://aetherion-dt.github.io/aetherion-edge-vision/"
+        urls = [e[0].text for e in entries]
+        self.assertEqual(len(urls), len(set(urls)))
+        routes = {"", "dispatch.html?clip=inspect", "evidence.html"}
+        for file in json.loads((ROOT / "public-files.json").read_bytes()):
+            if not file.endswith(".html"):
+                continue
+            markup = (ROOT / file).read_text(encoding="utf-8")
+            if (re.search(r'<link\s+rel="canonical"\s+href="' + re.escape(base+file) + '"',
+                          markup) and not re.search(r'<meta\b[^>]+noindex', markup, re.I)):
+                routes.add(file)
+        self.assertLessEqual({"zoom.html", "fall-transfer.html", "explore.html",
+                              "warehouse.html", "fall-review.html"}, routes)
+        self.assertEqual(set(urls), {base + f for f in routes})

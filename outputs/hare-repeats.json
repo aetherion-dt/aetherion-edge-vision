@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "planCommit": "f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10",
+  "equal": true,
+  "cpuRuns": [
+    {
+      "aggregateSHA256": "6d20d8da82ec7818d7a1fd80d4fb6bced99c266a4fd65c26ad963bdb11e77740",
+      "streamSHA256": "324d1c40b041b3c87eba7fbdefa3c24b94b086d4c1beac2f1871484d6aa105c2",
+      "bytes": 42270,
+      "forwards": 13160
+    },
+    {
+      "aggregateSHA256": "6d20d8da82ec7818d7a1fd80d4fb6bced99c266a4fd65c26ad963bdb11e77740",
+      "streamSHA256": "324d1c40b041b3c87eba7fbdefa3c24b94b086d4c1beac2f1871484d6aa105c2",
+      "bytes": 42270,
+      "forwards": 13160
+    }
+  ]
+}

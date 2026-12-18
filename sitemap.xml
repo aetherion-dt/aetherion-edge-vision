@@ -1,33 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect</loc></url>
   <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/timing.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/parking.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/findings.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/campus.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/focus.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/bands.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html</loc></url>
   <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/plume.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/bands.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/campus.html</loc></url>
   <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html</loc></url>
   <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html</loc></url>
   <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/explore.html</loc></url>
-  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/findings.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/focus.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/parking.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/plume.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/timing.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html</loc></url>
   <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html</loc></url>
+  <url><loc>https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html</loc></url>
 </urlset>

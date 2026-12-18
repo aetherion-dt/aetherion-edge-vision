@@ -229,6 +229,28 @@ window.demoTasks = [
     ],
   },
   {
+    key: "transfer",
+    to: "fall-transfer.html",
+    tags: ["fall"],
+    kind: "study",
+    sources: "p",
+    aliases: "HARE 87 abstention motion low light posture indoor transfer lighting hold blackout censor 가림 저조도 판정 보류 자세 실내 오탐 低照度 遮蔽 誤検出 保留",
+    text: [
+      [
+        "When does the fall decision change?",
+        "Trace same-clip decisions on 87 indoor recordings. See which flags disappear and which turn into abstentions.",
+      ],
+      [
+        "같은 영상에서 달라진 낙상 판정",
+        "실내 영상 87편의 집계표에서 순간 자세와 시계열을 비교하세요. 낙상 후보가 사라진 경우와 판정이 보류된 경우를 구분합니다.",
+      ],
+      [
+        "動きも見ると転倒の判定はどう変わる？",
+        "室内映像87本の集計から、姿勢のみで転倒の候補になった映像が、動きも考慮すると候補から外れるのか、判定保留になるのかをたどります。",
+      ],
+    ],
+  },
+  {
     key: "indoor",
     to: "plume.html?view=indoor",
     tags: ["fire"],

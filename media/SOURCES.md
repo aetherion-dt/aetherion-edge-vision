@@ -374,3 +374,9 @@ The [browser demo](../docs/zoom.md) reuses the 12 lossless 020/021 images credit
 Apache-2.0 covers the project code. The separately downloaded RF-DETR Seg Nano model and ONNX mirror are marked Apache-2.0. YOLO26s is a separate AGPL-3.0 download. No model weights are redistributed.
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)
+
+## HARE · Aggregate research results only
+
+R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [HARE](https://doi.org/10.5281/zenodo.24432867) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Sample selection and exclusions](../research/hare-plan.json)
+
+The authors request research use, attribution and no attempt to identify participants. We used 87 CSV-listed clips, changed the sampling and visibility of some observations, ran two pose models locally and compared three decision rules. No HARE video, still, pose array, participant label or individual prediction is shipped. The screenshots show our own aggregate charts. [Methods and counts](../docs/fall-transfer.md)

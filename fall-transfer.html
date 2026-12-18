@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>What changed the fall decision? · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Trace paired decisions across 87 staged indoor recordings. Explore fall candidates, everyday activities and abstentions under two kinds of occlusion. Aggregate research results only."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="hare.css" />
+  </head>
+  <body>
+    <main id="ht" translate="no">
+      <header class="hh">
+        <div>
+          <div class="hk"><span>HARE</span><b data-h="saved"></b></div>
+          <h1 data-h="title">Same clip. Did the decision change?</h1>
+          <p data-h="lede"></p>
+        </div>
+        <div class="ha">
+          <a id="hToReview" href="fall-review.html" data-h="replays"
+            >Fall replays</a
+          >
+          <button type="button" id="hCopy" data-h="share" hidden></button>
+        </div>
+      </header>
+      <p id="hAlert" role="status"></p>
+      <noscript
+        >Enable JavaScript to inspect the count tables or
+        <a
+          href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/fall-transfer.md"
+          >read the study</a
+        >.</noscript
+      >
+      <div id="hLoaded" hidden>
+        <button
+          id="hToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="hFields"
+        >
+          <b id="hFilterText"></b><span id="hSettings"></span>
+        </button>
+        <div class="hkits" id="hFields">
+          <label
+            ><span data-h="cohort"></span
+            ><select id="hGroup"></select
+          ></label>
+          <label
+            ><span data-h="model"></span
+            ><select id="hModel"></select
+          ></label>
+          <label
+            ><span data-h="input"></span
+            ><select id="hInput"></select
+          ></label>
+          <label
+            ><span data-h="cadence"></span
+            ><select id="hStep"></select
+          ></label>
+          <button type="button" id="hReset" data-h="reset"></button>
+        </div>
+        <div id="hQuick" aria-live="polite" aria-atomic="true"></div>
+        <div class="hBody">
+          <section class="hPanel hLead" id="hTransitions">
+            <header class="hPitch">
+              <div>
+                <div class="hNo" data-h="point"></div>
+                <h2 data-h="transition"></h2>
+              </div>
+              <label
+                ><span class="hSr" data-h="activity"></span
+                ><select id="hActivity"></select
+              ></label>
+            </header>
+            <div id="hFlow" aria-hidden="true"></div>
+            <div
+              class="hAfter"
+              id="hSentence"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <p class="hSub" id="hHow"></p>
+          </section>
+          <section class="hPanel">
+            <div class="hNo" data-h="pairs"></div>
+            <h2 id="hN"></h2>
+            <p data-h="pick" class="hSub"></p>
+            <div id="hGrid"></div>
+            <p id="hLegend" class="hSub"></p>
+          </section>
+        </div>
+        <section id="hRecord" class="hPanel">
+          <header class="hPitch">
+            <div>
+              <div class="hNo" data-h="allActions"></div>
+              <h2 data-h="compare"></h2>
+            </div>
+            <strong id="hSize"></strong>
+          </header>
+          <div id="hMethods"></div>
+          <p class="hSub" id="hDefinition"></p>
+        </section>
+        <section id="hLayers" class="hPanel">
+          <div class="hNo" data-h="stress"></div>
+          <h2 data-h="layerTitle"></h2>
+          <p data-h="layerNote"></p>
+          <div id="hCoverage"></div>
+          <p id="hMissing" class="hSub"></p>
+        </section>
+        <section id="hControls" class="hPanel">
+          <div class="hNo" data-h="bound"></div>
+          <h2 data-h="caution"></h2>
+          <p data-h="protocol"></p>
+          <div id="hBound"></div>
+          <p data-h="limits"></p>
+          <details id="hFine">
+            <summary data-h="source"></summary>
+            <div id="hCite"></div>
+          </details>
+          <nav class="ha">
+            <a id="hRead" data-h="article"></a>
+            <a
+              data-h="plan"
+              href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json"
+            ></a>
+            <a id="hDownload" download="HARE-paired.csv" data-h="download"></a>
+            <a data-h="json" href="outputs/hare-results.json"></a>
+          </nav>
+        </section>
+        <footer class="ha">
+          <strong data-h="safety"></strong>
+          <a id="hExplore" href="explore.html" data-h="explore"></a>
+        </footer>
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="hare-core.js"></script>
+    <script src="hare-copy.js"></script>
+    <script src="hare.js"></script>
+  </body>
+</html>

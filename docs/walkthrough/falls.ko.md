@@ -6,6 +6,12 @@
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
+## 다른 실내 영상에서도 낙상 판정이 같을까요?
+
+[87편의 판정 변화 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko)　·　[방법과 결과표](../fall-transfer.ko.md)
+
+같은 자세 데이터를 두 방식에 넣고, 일상 동작과 연출한 낙상이 두 가지 가림 조건에서 어떻게 달라지는지 살펴봅니다. HARE에는 낙상 시작 시각이 없어서 아래의 시점 비교와 분리해 영상 단위로 평가했습니다.
+
 ## 두 시간축에서 낙상 신호가 나왔는데 왜 한쪽만 맞았을까요?
 
 [직접 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&tick=20)　·　[두 개씩 누락](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&run=2#study)　·　[네 가지 동작](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko#actions)　·　[실험 노트](../dropouts.ko.md)

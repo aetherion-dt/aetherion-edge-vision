@@ -129,6 +129,11 @@
         "M2 12h4l3-8 4 16 4-12 2 4h3",
       ],
       [
+        "fall-transfer",
+        ["Paired fall decisions", "낙상 판정의 변화", "転倒の判定の違い"],
+        "M3 6h4c4 0 6 12 10 12h4M3 12h18M3 18h4c4 0 6-12 10-12h4",
+      ],
+      [
         "dropouts",
         ["Missing frames", "프레임 누락과 낙상", "フレーム欠落と転倒"],
         "M3 6h18M3 18h18M4 10v4m4-4v4m8-4v4m4-4v4",

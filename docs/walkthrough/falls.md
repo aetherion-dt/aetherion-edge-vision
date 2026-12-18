@@ -6,6 +6,12 @@
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
+## Which decisions change on a new indoor dataset?
+
+[Follow the decisions across 87 clips](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en)　·　[Methods and counts](../fall-transfer.md)
+
+The two rules share the same pose observations. A separate clip-level study compares daily activities with staged falls under two kinds of occlusion. The HARE recordings have no onset times, so we keep the timing study below separate.
+
 ## Why did two fall signals yield only one match?
 
 [Replay in the browser](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&tick=20)　·　[Two at a time](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&run=2#study)　·　[Four actions](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en#actions)　·　[Study notes](../dropouts.md)

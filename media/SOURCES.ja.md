@@ -375,3 +375,9 @@ AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d
 プロジェクトのコードは Apache-2.0 です。別途取得する RF-DETR Seg Nano とその ONNX 変換版には Apache-2.0、YOLO26s には AGPL-3.0 が明記されています。重みは同梱していません。
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)
+
+## HARE · 研究用の集計結果のみ
+
+R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [HARE](https://doi.org/10.5281/zenodo.24432867) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [抽出と除外の基準](../research/hare-plan.json)
+
+研究目的で使用し、出典を示し、参加者の身元を調べないという提供者の要請に従っています。元の分割表に載っている映像87本について、観測間隔や情報の隠し方を変え、二つのモデルで姿勢を推定し、三つの方式で判定しました。HAREの動画、静止画、骨格座標、参加者の識別子や個別の判定結果は配布しません。掲載画像は独自に制作した集計グラフの画面です。 [手法と集計表](../docs/fall-transfer.ja.md)

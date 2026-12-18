@@ -375,3 +375,9 @@ AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d
 프로젝트 코드는 Apache-2.0입니다. 별도로 받는 RF-DETR Seg Nano와 ONNX 변환본에는 Apache-2.0, YOLO26s에는 AGPL-3.0이 명시돼 있습니다. 모델 가중치는 배포본에 넣지 않습니다.
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)
+
+## HARE · 연구용 집계만 공개
+
+R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [HARE](https://doi.org/10.5281/zenodo.24432867) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [표본과 제외 기준](../research/hare-plan.json)
+
+제공자는 연구 목적 사용, 출처 표기, 참여자 신원 확인 금지를 요청했습니다. 원본 분할표에 있는 영상 87편에서 관측 주기와 가림 조건을 바꿔 두 모델로 자세를 추정하고 세 가지 규칙으로 판정했습니다. 원본 영상, 화면, 관절 좌표, 참여자 표기, 개별 판정은 배포하지 않습니다. 문서의 캡처는 직접 만든 집계 그래프입니다. [방법과 결과표](../docs/fall-transfer.ko.md)

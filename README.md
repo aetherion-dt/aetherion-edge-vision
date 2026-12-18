@@ -153,6 +153,9 @@ For the first 175 seconds, replacing camera scores below 0.25 with zero made all
 **[A staged fall](docs/fall-review.md)**<br>
 The temporal rule first flagged one backward fall at **3.80 s**. The single-frame rule first flagged it at **4.20 s** using the same joints. One staged backward fall. These are positions in the video. A delay measurement needs a defined onset.
 
+**[Fewer false flags, more missed falls](docs/fall-transfer.md)**<br>
+On 87 staged indoor clips, adding motion cut false flags on daily activities from **40 to 11 of 69**. Falls flagged also fell from **13 to 5 of 18**. Undecided clips rose from 1 to 6. Both rules used the same YOLO11n-pose observations at 5 Hz. This small external study reports clip counts only. [Trace the paired decisions](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en)
+
 **Result files**　[JPEG](outputs/detector-stress.json)　·　[PPE](outputs/focus-study.json)　·　[FIRESENSE](outputs/plume.json)　·　[Pose signals](outputs/alert-playback.json)
 
 [Read the research note](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Study of falls](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf)

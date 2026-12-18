@@ -153,6 +153,9 @@ FIRESENSE에서 Flame 640과 Fire Viewer YOLO26s 928 모두 불꽃이 있는 **1
 **[연출한 낙상](docs/fall-review.ko.md)**<br>
 같은 관절 좌표를 쓴 두 규칙 중 시계열 규칙은 **3.80초**, 순간 자세 규칙은 **4.20초**에 처음 반응했습니다. 뒤로 넘어지는 연출 한 사례입니다. 두 숫자는 영상 속 시각입니다. 지연을 재려면 낙상 시작점부터 정해야 합니다.
 
+**[오탐은 줄고, 놓친 낙상은 늘었습니다](docs/fall-transfer.ko.md)**<br>
+실내 영상 87편에서 같은 YOLO11n-pose 자세를 초당 5번씩 사용했습니다. 순간 자세에서 시계열로 바꾸자 일상 동작 69편 중 오탐은 **40편에서 11편**으로, 연출한 낙상 18편 중 검출은 **13편에서 5편**으로 줄었습니다. 보류는 1편에서 6편으로 늘었습니다. 영상 단위로 비교한 소규모 외부 평가입니다. [같은 영상의 판정 변화 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko)
+
 **실험 결과 파일**　[JPEG](outputs/detector-stress.json)　·　[PPE](outputs/focus-study.json)　·　[FIRESENSE](outputs/plume.json)　·　[자세 신호](outputs/alert-playback.json)
 
 [연구 노트](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[낙상 연구](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf)
