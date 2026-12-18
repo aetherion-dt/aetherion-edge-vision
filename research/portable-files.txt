@@ -411,6 +411,18 @@ docs/images/incident/fire.ko.jpg
 docs/images/incident/phone.ja.jpg
 docs/images/incident/phone.jpg
 docs/images/incident/phone.ko.jpg
+docs/images/indoor/gap.ja.jpg
+docs/images/indoor/gap.jpg
+docs/images/indoor/gap.ko.jpg
+docs/images/indoor/pairs.ja.jpg
+docs/images/indoor/pairs.jpg
+docs/images/indoor/pairs.ko.jpg
+docs/images/indoor/phone.ja.jpg
+docs/images/indoor/phone.jpg
+docs/images/indoor/phone.ko.jpg
+docs/images/indoor/replay.ja.jpg
+docs/images/indoor/replay.jpg
+docs/images/indoor/replay.ko.jpg
 docs/images/journal.png
 docs/images/local-pair.png
 docs/images/mixed.png
@@ -550,6 +562,9 @@ docs/images/web-demo.jpg
 docs/incident.ja.md
 docs/incident.ko.md
 docs/incident.md
+docs/indoor.ja.md
+docs/indoor.ko.md
+docs/indoor.md
 docs/input-resolution.ja.md
 docs/input-resolution.ko.md
 docs/input-resolution.md
@@ -702,6 +717,7 @@ research/capture-explore.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
 research/capture-incident.cjs
+research/capture-indoor.cjs
 research/capture-offsets.cjs
 research/capture-origins.cjs
 research/capture-pixels.cjs
@@ -763,6 +779,7 @@ research/check-frame-clock-unit.cjs
 research/check-frame-clock.cjs
 research/check-health.cjs
 research/check-incident.cjs
+research/check-indoor.cjs
 research/check-interruptions.cjs
 research/check-intervals.cjs
 research/check-language-links.cjs
@@ -893,8 +910,12 @@ research/gap_results.json
 research/home_compare.py
 research/indoor-grid.json
 research/indoor-plan.json
+research/indoor-runs.json
 research/indoor-sources.json
 research/indoor_clock.py
+research/indoor_collect.py
+research/indoor_media.py
+research/indoor_score.py
 research/industrial-scores.json
 research/industrial-truth.json
 research/industrial_eval.py
@@ -1142,6 +1163,8 @@ test_focus_camera.py
 test_frame_clock.py
 test_home.py
 test_indoor_clock.py
+test_indoor_release.py
+test_indoor_score.py
 test_industrial.py
 test_journal.py
 test_lab.py

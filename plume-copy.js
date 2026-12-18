@@ -17,6 +17,7 @@ window.PlumeWords = {
   chooseMode: ["Choose a view", "비교 화면 선택", "表示を選択"],
   scene: ["8 scenes", "예시 8편", "映像例 8 件"],
   study: ["49-clip study", "49편 검증", "49 件の検証"],
+  indoor: ["Camera + sensors", "영상과 센서", "映像とセンサー"],
   local: ["Run in browser", "브라우저 추론", "ブラウザーで実行"],
   sceneIntro: [
     "One frame, two detectors. Which details change the signal?",

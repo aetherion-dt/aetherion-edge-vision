@@ -433,6 +433,7 @@ async function test() {
             "triopose",
             "torsoaudit",
             "pixelread",
+            "indoor",
           ].includes(key)
         )
           continue;
@@ -476,6 +477,13 @@ async function test() {
             (lang === "ko" || !data.wrong),
           key + " " + JSON.stringify(data),
         );
+        if (key === "indoor") {
+          await q.waitForSelector("#inLab:not([hidden])");
+          await q.waitForSelector("#inPlay:enabled");
+          assert.equal(await q.locator("#inChoices button").count(), 33);
+          assert.equal(await q.locator("#inTable button").count(), 30);
+          assert(await q.isHidden("#inResults"));
+        }
         if (key === "smoke") {
           await q.waitForFunction(
             () => document.querySelector("#plLocalClip")?.value === "windsor",

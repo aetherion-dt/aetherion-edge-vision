@@ -34,6 +34,9 @@
 **[역에서 같은 사람의 자세 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ko)** · 브라우저 추론<br>
 YOLO11n과 YOLO26n을 함께 실행하세요. 비교선을 옮기거나 **두 화면**을 선택하세요. 내 영상의 원본을 감추려면 **뼈대만**을 선택하세요.
 
+**[드라이아이스도 연기로 보일까요?](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R15&models=1)** · 브라우저 추론과 센서 기록<br>
+**AI 비교**를 누르고 1×와 2×를 바꾸며 같은 프레임을 확인하세요. [불꽃이 보이는데 센서 기록이 끊긴 장면](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R22&frame=275)도 있습니다. [실험 33회의 결과와 한계](docs/indoor.ko.md)
+
 **[주차장 차량 화재](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ko)** · 브라우저 추론<br>
 연기 모델 두 개를 실행해 같은 프레임에서 점수를 비교합니다.
 

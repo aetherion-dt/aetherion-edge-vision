@@ -23,6 +23,7 @@ EXCERPT = "44b4f87c420d9f65c226853699b9c43d7165502bd1db3965ec5256f1ae3ff771"
 RECEIPT = "research/field-exposure.json"
 TORSO = "5f9f591863c4aae2c7bbf09669e3c90bc2337580cf61dd204c20f28c40251d9c"
 INDOOR = "65f741d5d577f7a41593672a78e5e1c15ea98d31f9dbfafb79e334b4c5068022"
+INDOOR_CUTS = "e54a6335db92e1d9d93f7878413dfb0d29e961cb979707bf59b075dbe38ba2e1"
 COUNTS = dict(coco=900, warehouse=72, construction=200, flame=27, smoke=22, screened=8)
 check = media.require
 
@@ -73,6 +74,14 @@ def inventory(receipt):
     indoor = media.read("research/indoor-sources.json")["members"]
     groups["indoor"] = {v["sha256"] for k, v in indoor.items() if k.endswith(".mp4")}
     check(len(groups["indoor"]) == 28, "Incomplete indoor camera inventory")
+    check(media.digest("outputs/indoor-media.json") == INDOOR_CUTS, "Changed lab clips")
+    images = set()
+    for row in media.read("outputs/indoor-media.json")["clips"]:
+        for asset, pin in (("path", "sha256"), ("poster", "posterSHA256")):
+            check(media.digest(row[asset]) == row[pin], "Changed indoor excerpt")
+            images.add(row[pin])
+    check(len(images) == 12, "Incomplete set of lab excerpts and stills")
+    groups["indoorExcerpts"] = images
     check(all(re.fullmatch("[a-f0-9]{64}", k) for v in groups.values() for k in v),
           "Malformed additional fingerprint")
     return groups

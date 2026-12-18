@@ -31,6 +31,9 @@ def public_path(url):
     if name in ("media/offsets/a.mp4", "media/offsets/b.mp4",
                 "media/field/slab.mp4", "media/field/slab.jpg"):
         return file
+    if (file.parent == ROOT / "media" / "indoor" and file.suffix in (".mp4", ".jpg")
+            and file.stem in {"r03", "r15", "r22", "r23", "r28", "r33"}):
+        return file
     if file.parent == ROOT / "media" / "focus" and file.suffix in (".mp4", ".jpg"):
         return file
     if file.parent == ROOT / "media" and (

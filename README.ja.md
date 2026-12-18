@@ -34,6 +34,9 @@
 **[駅の同じ人物で姿勢推定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ja)** · ブラウザ推論<br>
 同じコマをYOLO11nとYOLO26nで解析し、境界線を動かすか **2画面** に切り替えます。手元の映像を隠すには **骨格のみ** を選びます。
 
+**[ドライアイスの霧を煙と見分けられる？](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R15&models=1)** · ブラウザー推論とセンサー記録<br>
+**AIで比較**を押し、同じフレームで1倍と2倍を切り替えてください。[センサー記録が途切れても炎が見えている場面](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R22&frame=275)もあります。[実験33回の結果と限界](docs/indoor.ja.md)
+
 **[駐車場の車両火災](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ja)** · ブラウザ推論<br>
 煙を検出する2つのモデルを実行し、同じフレームのスコアを比べます。
 

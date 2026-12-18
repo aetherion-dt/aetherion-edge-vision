@@ -3,9 +3,9 @@
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
 <!-- clocks -->
-**We have accepted 0 independent field recordings and verified 0 event-free hours.** The initial discovery reports retain their original 348 full-file fingerprints. The active intake check now excludes **2,000 distinct SHA-256 fingerprints**, 36 legacy SHA-1 values and three byte prefixes. Files include photographs, excerpts and originals. Counting hashes does not count independent recordings.
+**We have accepted 0 independent field recordings and verified 0 event-free hours.** The initial discovery reports retain their original 348 full-file fingerprints. The active intake check now excludes **2,012 distinct SHA-256 fingerprints**, 36 legacy SHA-1 values and three byte prefixes. Files include photographs, excerpts and originals. Counting hashes does not count independent recordings.
 
-[Receipt of added exclusions](field-exposure.json) · [Local checks](field_exposure.py) · [Construction camera clock audit](../docs/clocks.md). The additional checks cover 1,652 new whole-file hashes after deduplication, including 49 FIRESENSE videos, the MEVA and campus recordings, eleven IITU members, still-image studies and published crops. The two additional prefixes cover old screening files whose full extent we cannot certify. The [296 additional COCO images](torso-exclusions.json) in the [pose check](torso-plan.json) are also excluded. Only the fingerprints are published.
+[Receipt of added exclusions](field-exposure.json) · [Local checks](field_exposure.py) · [Construction camera clock audit](../docs/clocks.md). The additional checks cover 1,664 new whole-file hashes after deduplication, including 49 FIRESENSE videos, the MEVA and campus recordings, eleven IITU members, still-image studies and published crops. The two additional prefixes cover old screening files whose full extent we cannot certify. The [296 additional COCO images](torso-exclusions.json) in the [pose check](torso-plan.json) are also excluded. Only the fingerprints are published.
 
 [The S09 video crop and its JPEG](../outputs/site-excerpt.json) add two file hashes from an already reviewed camera. Both derivatives and their source stay outside the independent test set.
 
@@ -24,7 +24,7 @@ We added [28 long camera files](indoor-sources.json) from [MmodalFire v1](https:
 
 [Study plan](indoor-plan.json) · [Time grid](indoor-grid.json) · [Clock checks](indoor_clock.py)
 
-The grid includes 4,584 five-second blocks. In 19 of them there are too few sensor readings to use in the joint analysis. We preserve the gap and use the other 4,565 blocks for paired comparisons. We reserve an entire recording day for each evaluation fold. Only two dates contain both material and control sessions. We specify the analysis here before running the models. No field footage has been certified through this exercise.
+The grid includes 4,584 five-second blocks. In 19 of them there are too few sensor readings to use in the joint analysis. We preserve the gap and use the other 4,565 blocks for paired comparisons. We reserve an entire recording day for each evaluation fold. Only two dates contain both material and control sessions. We specify the analysis here before running the models. No field footage has been certified through this exercise. The [six excerpts and six stills](../outputs/indoor-media.json) also count as previously seen. [Results and limitations](../docs/indoor.md).
 
 ## How can a file appear in both folders?
 

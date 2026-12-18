@@ -34,6 +34,9 @@ Slide across a station photo to reveal tiny changes in color. Run RF-DETR on bot
 **[Compare two pose models at the station](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=en)** · Browser inference<br>
 Run YOLO11n and YOLO26n together. Drag the divider or switch to **Two views**. On your own video, select **Skeleton only** to hide the original.
 
+**[Can a smoke detector mistake dry ice for smoke?](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R15&models=1)** · Browser inference and sensor logs<br>
+Select **Run AI** and switch between 1× and 2× on the same frame. Then [watch a flame during a gap in the sensor log](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R22&frame=275). [Results and limits across 33 lab sessions](docs/indoor.md)
+
 **[Smoke over a parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=en)** · Browser inference<br>
 Run two smoke models, pause and compare the same frame.
 

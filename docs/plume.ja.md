@@ -4,6 +4,8 @@
 
 [事前に決めた比較方法と入力資料](../research/plume-plan.json) · [重みの読み取り](../research/plume_parameters.py) · [必要に応じて使う変換ツール](../research/plume_export.py) · [公開映像で練習](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=warehouse&reveal=1)
 
+**[実験室の映像6本とセンサー記録を見る](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja)** · [収録日を分けて評価した別の実験](indoor.ja.md)。以下のFIRESENSEの49本とは別に集計しました。
+
 ## 49 件の映像で何が変わったか
 
 [**炎の検出結果を並べて見る ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame) · [煙](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=smoke) · [入力サイズだけを変える](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame&a=viewer640&b=viewer) · [判定条件だけを変える](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame&a=viewer&b=viewer&rule=pair)

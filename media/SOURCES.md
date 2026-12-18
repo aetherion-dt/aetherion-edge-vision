@@ -348,3 +348,11 @@ Eight JPEGs and the related page captures use two public videos. From S04 and S0
 
 [Member hashes](../research/site-clock-inputs.json) · [JPEG hashes](../outputs/site-stills.json) · [Clock analysis](../docs/clocks.md) · [Recreate the views](../research/capture-clocks.cjs)
 <!-- /clocks -->
+
+## Indoor recordings with physical readings
+
+Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [MmodalFire v1](https://doi.org/10.6084/m9.figshare.28804448.v1), Figshare, 2026-03-28. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The six clips in `indoor/` show R03 (cotton rope), R15 (dry ice), R22 (polyurethane), R23 (wood), R28 (humidifier) and R33 (polyurethane with the camera obstructed). We cropped out the text along the edges, resized and re-encoded each silent excerpt as 301 H.264 frames at 25 fps and 1280 × 720. Each poster comes from the second sampled frame in its clip. Camera scores, block medians, plots and screenshots also derive from this source.
+
+[Original files and grouping](../research/indoor-sources.json) · [Source timestamps and edits](../outputs/indoor-media.json) · [Models and evaluation scope](../docs/indoor.md). Full recordings, individual sensor CSVs and model weights are excluded. The Apache-2.0 license for the code does not cover the footage or models.

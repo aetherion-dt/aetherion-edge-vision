@@ -168,6 +168,29 @@ window.demoTasks = [
     ],
   },
   {
+    key: "indoor",
+    to: "plume.html?view=indoor",
+    tags: ["fire"],
+    kind: "run",
+    sources: "p",
+    aliases:
+      "MmodalFire fire steam smoke mist sensor detector fusion day room 물안개 수증기 연기 화재 센서 가습기 드라이아이스 센서 융합 霧 煙 加湿器 ドライアイス 火災 センサー",
+    text: [
+      [
+        "Smoke or mist?",
+        "Compare two models at 1× and 2×. Follow six sensor readings as mist spreads across the room.",
+      ],
+      [
+        "연기일까요, 물안개일까요?",
+        "두 모델에 전체 화면과 2배 확대 영역을 넣어 보세요. 안개가 퍼질 때 센서 여섯 채널의 변화를 비교합니다.",
+      ],
+      [
+        "煙か、それとも霧か",
+        "2つのモデルで全体と2倍拡大した部分を比べます。霧が広がるときの6つのセンサー値を追ってみましょう。",
+      ],
+    ],
+  },
+  {
     key: "triopose",
     to: "browser.html?study=torso",
     tags: ["people", "tracking"],

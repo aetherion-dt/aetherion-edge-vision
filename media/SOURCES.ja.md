@@ -349,3 +349,11 @@ Arman Keresh · [IITU Multi-Temporal Building Floor-Count Dataset, v1](https://d
 
 [各ファイルのハッシュ](../research/site-clock-inputs.json) · [静止画のハッシュ](../outputs/site-stills.json) · [時刻の調査](../docs/clocks.ja.md) · [画面を再現](../research/capture-clocks.cjs)
 <!-- /clocks -->
+
+## 映像と物理センサーを同時に記録した室内実験
+
+Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [MmodalFire v1](https://doi.org/10.6084/m9.figshare.28804448.v1), Figshare, 2026-03-28. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+`indoor/` に収録した6本は、R03（綿ロープ）、R15（ドライアイス）、R22（ポリウレタン）、R23（木材）、R28（加湿器）、R33（カメラの視界を遮ったポリウレタンの実験）です。画面端の文字を切り落とし、縮小して音声なしのH.264で再エンコードしました。各301フレーム、毎秒25フレーム、1280 × 720です。プレビューには各映像の2番目の標本フレームを使いました。映像のスコア、区間ごとのセンサー中央値、グラフ、画面キャプチャーも同じ資料から作成しました。
+
+[元ファイルと実験の区分](../research/indoor-sources.json) · [元映像の時刻と編集内容](../outputs/indoor-media.json) · [モデルと検証範囲](../docs/indoor.ja.md)。収録映像の全編、個別のセンサーCSV、モデルの重みは含みません。コードのApache-2.0ライセンスは映像やモデルには適用されません。

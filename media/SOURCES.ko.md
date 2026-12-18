@@ -349,3 +349,11 @@ Arman Keresh · [IITU Multi-Temporal Building Floor-Count Dataset, v1](https://d
 
 [파일별 해시](../research/site-clock-inputs.json) · [사진 해시](../outputs/site-stills.json) · [시각 분석](../docs/clocks.ko.md) · [화면 캡처 재현](../research/capture-clocks.cjs)
 <!-- /clocks -->
+
+## 영상과 물리 센서를 함께 기록한 실내 실험
+
+Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [MmodalFire v1](https://doi.org/10.6084/m9.figshare.28804448.v1), Figshare, 2026-03-28. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+`indoor/` 아래의 R03(면 로프), R15(드라이아이스), R22(폴리우레탄), R23(목재), R28(가습기), R33(시야가 가려진 폴리우레탄 실험)은 공개 자료에서 발췌했습니다. 각각 301프레임, 25 fps, 1280 × 720 크기의 무음 H.264 영상입니다. 가장자리 글자를 잘라내고 크기를 줄여 다시 인코딩했습니다. 미리보기는 각 영상의 두 번째 표본 프레임을 사용합니다. 카메라 관측값, 센서 구간별 중앙값, 그래프와 화면 캡처에도 같은 자료를 사용했습니다.
+
+[원본 파일과 실험 구분](../research/indoor-sources.json) · [영상별 원본 시각과 변경 내역](../outputs/indoor-media.json) · [모델과 검증 범위](../docs/indoor.ko.md). 원본 전체와 개별 센서 CSV, 가중치는 포함하지 않습니다. 코드의 Apache-2.0 라이선스는 영상이나 모델에 적용되지 않습니다.

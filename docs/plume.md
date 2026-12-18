@@ -4,6 +4,8 @@
 
 [Study plan and fixed inputs](../research/plume-plan.json) · [Local parameter reader](../research/plume_parameters.py) · [Optional conversion](../research/plume_export.py) · [Practice on public scenes](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=warehouse&reveal=1)
 
+**[Explore six lab clips with physical readings](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en)** · [A separate study across recording dates](indoor.md). The indoor sessions are reported separately from the 49 FIRESENSE clips below.
+
 ## What changed on the 49 recordings?
 
 [**Compare the two flame detectors ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame) · [Smoke](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke) · [Hold the weights fixed](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame&a=viewer640&b=viewer) · [Change only the rule](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame&a=viewer&b=viewer&rule=pair)

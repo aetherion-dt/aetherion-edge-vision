@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "protocolRevision": "3ecab2eb480c64bab5e94fd6a3e41fce27120ac5",
+  "plan": "b3934ca965b776443addbf8972936a9e91f7975be8e3c991367c73cde36f4c96",
+  "scope": "Two independent extractions of the same archive on the same CPU. One data set. Each complete pass starts fresh. Only one copy of identical traces is shipped.",
+  "source": {
+    "archiveSHA256": "e65d162d03005584ac6b765efc7a14dca3de3a94df9a3c6b9a27d79de3242fb1",
+    "gridSHA256": "5b731dbf017ce265252766da41675f0e4923275dc6076c22e87e17e7bfbf7c77",
+    "license": "CC BY 4.0",
+    "doi": "10.6084/m9.figshare.28804448.v1"
+  },
+  "versionOrder": [
+    "OS",
+    "architecture",
+    "Python",
+    "NumPy",
+    "OpenCV",
+    "ONNX Runtime",
+    "FFmpeg"
+  ],
+  "reference": [
+    "Darwin",
+    "arm64",
+    "3.12.11",
+    "2.2.6",
+    "4.12.0",
+    "1.32.0",
+    "8.1.1"
+  ],
+  "engine": {
+    "provider": "CPUExecutionProvider",
+    "intra": 4,
+    "inter": 1,
+    "opencv": 1
+  },
+  "files": {
+    "research/indoor_collect.py": "410cec82a15b639b839c7043e561698dedad1135fe541e8a6f0c0c3e2b31511d",
+    "research/indoor_media.py": "643d0eae596d60a3a9e9a2f4043b548e5685811a367a26adb4ef6a6eca47ba3e",
+    "research/indoor_score.py": "b1c18f3e27edea6e695d2fce8178bebd34ee1c5c2a71e4e6b232f3aa99e61de2",
+    "outputs/indoor-traces.json": "c689e3ad3656ba863af8e4160666f5d050fdd68990b835bae6255eec2e6c432c",
+    "outputs/indoor-study.json": "864eaba7a8963d2058d94a7f0e1c9486893e743d8aa72dc19703154110d53b14",
+    "outputs/indoor-media.json": "e54a6335db92e1d9d93f7878413dfb0d29e961cb979707bf59b075dbe38ba2e1"
+  },
+  "incompleteAttempt": {
+    "completeForwards": 1068,
+    "traceSaved": false,
+    "outcome": "Stopped during selection of stream 9 when a long FFmpeg expression failed. No partial scores were retained. Split selection into a balanced expression, enforced the existing stream 26 cutoff at the demuxer and checked every PTS. No change to eligibility, inputs or analysis."
+  },
+  "complete": [
+    {
+      "extraction": 1,
+      "gridSHA256": "5b731dbf017ce265252766da41675f0e4923275dc6076c22e87e17e7bfbf7c77",
+      "traceSHA256": "c689e3ad3656ba863af8e4160666f5d050fdd68990b835bae6255eec2e6c432c",
+      "pooled": {
+        "dual": "6bc20ec029b6b65f49318f0d9da1429c53a1a5546c078147d0eb735bb6eaee8f",
+        "fire": "1831181b4b353021019f929f09a926a48163ef93330143207843a1276819172e",
+        "input": "dcb89a120bf649ef3321c3bdeee11a6ba5a5711391a54cf665bc1bbffa0ee5cb",
+        "lookout": "8d2740e8ebbe6b30a549f821e1c77a9b927c7decd52e05bb3bb69c27e1a0d02f",
+        "smoke": "352d4b0eff518b2ace6b1a51638b71d8711a6644c1d07b48329e06ea338bb371",
+        "viewer": "d9fd8ceda84e16dc59c5c7d46a6eee2fd702a83ba8a1a8187b773c5aa0aca219",
+        "viewer640": "7938e4a94b762c8c2a1877a1fb89a0ef4c3deb7bd37b715a25c0b7ce63efce22"
+      },
+      "forwards": 27504,
+      "excerptsSHA256": "e54a6335db92e1d9d93f7878413dfb0d29e961cb979707bf59b075dbe38ba2e1"
+    },
+    {
+      "extraction": 2,
+      "gridSHA256": "5b731dbf017ce265252766da41675f0e4923275dc6076c22e87e17e7bfbf7c77",
+      "traceSHA256": "c689e3ad3656ba863af8e4160666f5d050fdd68990b835bae6255eec2e6c432c",
+      "pooled": {
+        "dual": "6bc20ec029b6b65f49318f0d9da1429c53a1a5546c078147d0eb735bb6eaee8f",
+        "fire": "1831181b4b353021019f929f09a926a48163ef93330143207843a1276819172e",
+        "input": "dcb89a120bf649ef3321c3bdeee11a6ba5a5711391a54cf665bc1bbffa0ee5cb",
+        "lookout": "8d2740e8ebbe6b30a549f821e1c77a9b927c7decd52e05bb3bb69c27e1a0d02f",
+        "smoke": "352d4b0eff518b2ace6b1a51638b71d8711a6644c1d07b48329e06ea338bb371",
+        "viewer": "d9fd8ceda84e16dc59c5c7d46a6eee2fd702a83ba8a1a8187b773c5aa0aca219",
+        "viewer640": "7938e4a94b762c8c2a1877a1fb89a0ef4c3deb7bd37b715a25c0b7ce63efce22"
+      },
+      "forwards": 27504,
+      "excerptsSHA256": "e54a6335db92e1d9d93f7878413dfb0d29e961cb979707bf59b075dbe38ba2e1"
+    }
+  ],
+  "comparisons": "Byte-identical traces, frame digests, raw output digests and tables. The pooled digests are collector order, sorted by input stream and then by increasing PTS.",
+  "illustrations": "Chosen after the first complete pass. These six examples and their manually chosen detail windows illustrate different outcomes. They do not define an independent sample. Checked one frame per second, first and last frame and a change map over all 301 frames of each public excerpt. A candidate with a participant at the edge was rejected.",
+  "bounds": "Weak session targets only. No event onset or individual frame labels. The same-day analysis has two mixed dates. Calibration checks address the displayed clock, not physical synchronization. This is a lab study, never an alarm."
+}

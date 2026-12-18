@@ -1,4 +1,4 @@
-// Three distinct data flows. Visiting a link can never start a model, file reader or camera.
+// Four distinct data flows. Visiting a link can never start a model, file reader or camera.
 (() => {
   "use strict";
   const C = PlumeCore,
@@ -901,6 +901,57 @@
       window.addEventListener("visionlanguage", failed);
     }
   }
+  if (new URL(location.href).searchParams.get("view") === "indoor") {
+    $("IndoorOpen").setAttribute("aria-current", "page");
+    pressed($("IndoorOpen"), true);
+    root.dataset.view = "indoor";
+    for (const el of all("[data-tab]")) {
+      pressed(el, false);
+      el.onclick = () => {
+        location.assign(
+          "plume.html?lang=" + lang() + "&view=" + el.dataset.tab,
+        );
+      };
+    }
+    const base = () => {
+      for (const el of all("[data-t]")) el.textContent = t(el.dataset.t);
+      $("Tabs").setAttribute("aria-label", t("chooseMode"));
+      $("Return").href = "./?lang=" + lang();
+      $("Guide").href =
+        repo.replace(/plume$/, "indoor") +
+        (lang() === "en" ? "" : "." + lang()) +
+        ".md";
+      document.title = t("indoor") + " · Aetherion Edge Vision";
+    };
+    base();
+    window.addEventListener("visionlanguage", base);
+    set("Boot", t("loading"));
+    const css = Object.assign(document.createElement("link"), {
+      rel: "stylesheet",
+      href: "indoor.css",
+    });
+    const styled = new Promise((ok, fail) => {
+      css.onload = ok;
+      css.onerror = fail;
+    });
+    document.head.append(css);
+    Promise.all([import("./indoor-view.js"), styled])
+      .then(([mod]) => mod.open({ root, lang, label: t }))
+      .catch(() => {
+        function fail() {
+          const retry = document.createElement("button");
+          retry.textContent = t("retry");
+          retry.onclick = () => location.reload();
+          $("Boot").hidden = false;
+          $("Boot").replaceChildren(t("fileError") + " ", retry);
+        }
+        fail();
+        window.addEventListener("visionlanguage", fail);
+      });
+    return;
+  }
+  $("IndoorOpen").onclick = () =>
+    location.assign("plume.html?view=indoor&lang=" + lang());
   window.addEventListener("visionlanguage", () => {
     language();
     remember();

@@ -4,6 +4,8 @@
 
 [사전에 정한 비교 방법과 입력 자료](../research/plume-plan.json) · [로컬 가중치 판독기](../research/plume_parameters.py) · [선택 사항인 변환 도구](../research/plume_export.py) · [공개 영상으로 연습](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=warehouse&reveal=1)
 
+**[실내 실험 영상 6편과 센서 기록 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko)** · [날짜를 나눠 평가한 별도 연구](indoor.ko.md). 아래 FIRESENSE 검증 49편과는 별도로 집계했습니다.
+
 ## 49편에서 무엇이 달라졌을까요?
 
 [**불꽃 감지 결과 나란히 보기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame) · [연기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=smoke) · [입력 크기만 변경](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame&a=viewer640&b=viewer) · [판정 규칙만 변경](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame&a=viewer&b=viewer&rule=pair)
