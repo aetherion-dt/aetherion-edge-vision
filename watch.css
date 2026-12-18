@@ -481,3 +481,53 @@ button:disabled {
     max-height: 176px;
   }
 }
+#results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+#results [hidden] {
+  display: none;
+}
+.barGroup,
+.deviceBars {
+  display: grid;
+  gap: 10px;
+}
+.barGroup a {
+  background: transparent;
+  justify-self: start;
+  color: var(--a);
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.bar div {
+  grid-column: 1/-1;
+  background: var(--fill);
+  border-radius: 9px;
+  overflow: hidden;
+  height: 9px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+}
+.deviceBars strong {
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 10px;
+}
+@media (max-width: 960px) {
+  #results {
+    grid-template-columns: 1fr;
+  }
+}

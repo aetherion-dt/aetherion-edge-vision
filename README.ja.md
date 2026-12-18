@@ -10,6 +10,8 @@
 
 **[1フレーム抜けると何が変わる？](docs/watch.ja.md)** 毎秒1回ずつ追跡データを抜き、エリアを動かして1秒の滞在を探せます。SigLIP 2 で4本の映像を検索したり、3種類の動作で姿勢データを隠したりできます。
 
+[手元の端末と比較する ↗](https://vision.atrn.ai/watch.html?lang=ja#results)　[WASM の測定結果を JSON に保存し、Apple M4 Pro の測定値と端末内で比較できます。](docs/hardware.ja.md)
+
 **この駐車場で1か所だけ拡大するなら、どこを選びますか？** Aetherion Edge Vision は、ブラウザやエッジ機器で映像AIを試せるオープンソースの研究プロジェクトです。15区画から一つ選んで見逃した場所を確かめ、同じ区画で二つの検出器を動かしてみましょう。
 
 [**区画を選ぶ ↗**](https://vision.atrn.ai/transfer.html?lang=ja&camera=G340&choice=tap&region=01)　·　[2モデルを比較](https://vision.atrn.ai/transfer.html?lang=ja&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897枚の結果を見る](https://vision.atrn.ai/transfer.html?lang=ja&study=1#tfStudy)　·　[デモ一覧](https://vision.atrn.ai/explore.html?lang=ja)

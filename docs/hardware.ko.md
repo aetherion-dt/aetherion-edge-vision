@@ -4,6 +4,21 @@
 
 장비를 사기 전에 [브라우저에서 합성 영상으로 입력을 중단하고 재개](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko)해 보세요. 카메라 없이 모델 다운로드와 복구 동작을 확인할 수 있습니다. [실물 연결과 점검 방법](camera-check.ko.md)
 
+## [내 기기와 비교하기](https://vision.atrn.ai/watch.html?lang=ko#results)
+
+장치 페이지에서 측정 후 JSON을 저장하세요. 현장 영상 분석 하단에서 내 JSON 열기를 누르면 브라우저가 12개 측정값으로 두 백분위수를 다시 계산해 검증합니다. P50은 중간 수준을, 이 작은 표본의 P95는 가장 느린 응답을 보여줍니다. 파일은 외부로 전송하지 않습니다.
+
+| Apple M4 Pro · WASM | YOLO26n P50 / P95 | YOLO26s P50 / P95 |
+|---|---:|---:|
+| Chrome 159 | 133.5 / 143.1 ms | 441.5 / 445.5 ms |
+| WebKit 26.4 | 139 / 142 ms | 450 / 461 ms |
+
+Apple M4 Pro 한 대에서 두 브라우저를 화면 없이 순서대로 실행했습니다. 공개 사진 세 장과 WASM을 사용했고 모델마다 한 번 예열했습니다. 이미지 전달을 포함한 시간의 6번째와 12번째 값을 표시합니다. 검출 일치 수 차트와는 입력과 모델 구성이 다릅니다. 구매 전에는 연속 부하도 별도로 확인하세요.
+
+[![내 기기와 비교하기](images/watch-bench.ko.jpg)](https://vision.atrn.ai/watch.html?lang=ko#results)
+
+[2026-12-19 · JSON](../outputs/watch-device.json) · [WASM ↗](https://vision.atrn.ai/devices.html?lang=ko)
+
 ## [내 기기 속도 측정과 오프라인 실행](https://vision.atrn.ai/devices.html)
 
 장치 페이지에서 **측정 시작**을 누르세요. 온라인 측정에는 설치나 카메라가 필요 없습니다. 공개 이미지 3장을 정해진 순서로 사용해 모델별로 한 번 예열한 뒤 12회 측정합니다. 개별 측정값은 JSON으로 받을 수 있습니다. P50과 P95는 작업 스레드로 전송하는 시간을 포함한 브라우저 단일 스트림 결과입니다.

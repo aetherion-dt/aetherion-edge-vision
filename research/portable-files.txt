@@ -624,6 +624,9 @@ docs/images/warehouse/pair.ko.jpg
 docs/images/warehouse/phone.ja.jpg
 docs/images/warehouse/phone.jpg
 docs/images/warehouse/phone.ko.jpg
+docs/images/watch-bench.ja.jpg
+docs/images/watch-bench.jpg
+docs/images/watch-bench.ko.jpg
 docs/images/watch-study.ja.jpg
 docs/images/watch-study.jpg
 docs/images/watch-study.ko.jpg
@@ -1391,6 +1394,7 @@ test_trials.py
 test_video_input_report.py
 test_viewport.py
 test_warehouse.py
+test_watch.py
 test_worker_endurance.py
 test_workers.py
 test_zoom.py

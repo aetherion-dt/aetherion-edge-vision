@@ -4,6 +4,21 @@
 
 Before buying a camera, [pause and resume a synthetic input](https://vision.atrn.ai/dispatch.html?clip=signal&lang=en) to try the model download and recovery on your device. [Camera setup and verification](camera-check.md)
 
+## [Compare your device](https://vision.atrn.ai/watch.html?lang=en#results)
+
+On the device page, run the test and save JSON. Open Field desk, scroll to the device panel and select the file. The browser checks the 12 samples and recomputes both percentiles for validation. Select P50 for a typical response or P95 for the slowest sample in this small run. No files leave the tab.
+
+| Apple M4 Pro · WASM | YOLO26n P50 / P95 | YOLO26s P50 / P95 |
+|---|---:|---:|
+| Chrome 159 | 133.5 / 143.1 ms | 441.5 / 445.5 ms |
+| WebKit 26.4 | 139 / 142 ms | 450 / 461 ms |
+
+One Apple M4 Pro, two headless browsers, sequential WASM runs, three public images. Each model had one warm-up. Elapsed time includes image transfer. Nearest ranks 6 and 12. The detector match chart uses other inputs and models. Check sustained load separately before buying hardware.
+
+[![Compare your device](images/watch-bench.jpg)](https://vision.atrn.ai/watch.html?lang=en#results)
+
+[2026-12-19 · JSON](../outputs/watch-device.json) · [WASM ↗](https://vision.atrn.ai/devices.html?lang=en)
+
 ## [Benchmark your device and run offline](https://vision.atrn.ai/devices.html)
 
 Try **Run benchmark** on the device page. No camera or installation is needed for the online test. Each model processes three public images in a fixed order, one warm-up and 12 timed passes. Export the individual durations as JSON. P50 and P95 include transfer to the worker. They describe one stream in the browser.
