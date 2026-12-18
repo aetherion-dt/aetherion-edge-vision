@@ -2,6 +2,12 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
+**[네 현장 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko)**　주차장 영상 6초 지점에서 YOLO26s는 2개, RT-DETRv4-S는 4개의 사람 후보를 표시합니다. A와 B를 번갈아 본 뒤 검출 수가 다른 다음 장면으로 이동해 보세요. 기존에 연구한 원본 네 편에서 10초씩 새로 잘랐습니다.
+
+[![주차장 영상 6초 지점에서 두 모델이 사람 후보를 각각 2개와 4개 검출했습니다.](docs/images/watch.ko.jpg)](https://vision.atrn.ai/watch.html?lang=ko)
+
+<sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.ko.md) · [JSON](outputs/watch.json)</sub>
+
 **이 주차장에서 한 곳만 확대한다면 어디를 고르시겠어요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 15개 구역 중 하나를 골라 검출기가 놓친 곳을 확인하고, 같은 구역에 두 모델을 직접 실행해 보세요.
 
 [**구역 선택하기 ↗**](https://vision.atrn.ai/transfer.html?lang=ko&camera=G340&choice=tap&region=01)　·　[두 모델 비교](https://vision.atrn.ai/transfer.html?lang=ko&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897장 결과 살펴보기](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)　·　[데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)

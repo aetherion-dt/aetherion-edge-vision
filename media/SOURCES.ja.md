@@ -397,3 +397,17 @@ R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [H
 表と配置図は000〜007の注釈と座標を再利用しました。ブラウザの実行画面は上記の別の020・021の画像です。どちらの検出器も変更せず、合成映像の動きの要約、枠数と区画別の目標値で区画選択モデルを学習しました。独自に学習した評価用とデモ用の係数にはApache-2.0を適用します。
 
 [実験と編集内容](../docs/selector.ja.md) · [組ごとの学習](../outputs/zoom-selector.json) · [デモ用の学習](../outputs/zoom-weights.json) · [配置図](../docs/images/selector/compare.ja.jpg) · [ブラウザでの実行](../docs/images/selector/run.ja.jpg)
+
+## 現場映像の分析
+
+音声を除き、1280 × 720、15 fps の H.264 に変換しました。表紙は6秒時点です。G423 は下に黒帯を8行加えてから縮小しました。図には検出結果を重ねています。いずれも既に使用した素材です。
+
+MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)
+
+- [G424](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [93–103 s](watch/G424.mp4)
+- [G423](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [160–170 s](watch/G423.mp4)
+- [G340](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [270–280 s](watch/G340.mp4)
+
+[Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [32–42 s](watch/bridge.mp4)
+
+[SHA-256](../outputs/watch.json)

@@ -624,6 +624,9 @@ docs/images/warehouse/pair.ko.jpg
 docs/images/warehouse/phone.ja.jpg
 docs/images/warehouse/phone.jpg
 docs/images/warehouse/phone.ko.jpg
+docs/images/watch.ja.jpg
+docs/images/watch.jpg
+docs/images/watch.ko.jpg
 docs/images/web-demo.jpg
 docs/images/zoom/live.ja.jpg
 docs/images/zoom/live.jpg
@@ -1267,6 +1270,7 @@ research/warehouse_measure.py
 research/warehouse_media.py
 research/warehouse_score.py
 research/warehouse_source.py
+research/watch.py
 research/worker-endurance-plan.json
 research/worker-endurance-runs.json
 research/worker-plan.json

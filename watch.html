@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field desk · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Review four video excerpts. Compare person detections from YOLO26s and RT-DETRv4-S on the same frame."
+    />
+    <link rel="canonical" href="https://vision.atrn.ai/watch.html" />
+    <meta property="og:url" content="https://vision.atrn.ai/watch.html" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://vision.atrn.ai/watch.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://vision.atrn.ai/watch.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://vision.atrn.ai/watch.html?lang=ja"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="watch.css" />
+  </head>
+  <body data-page="watch">
+    <main translate="no">
+      <div class="head">
+        <div>
+          <small>EDGE VISION　 /　 01 — 04</small>
+          <h1 id="title">Field desk</h1>
+        </div>
+        <a class="accent" id="live" href="dispatch.html"></a>
+      </div>
+      <div id="cams"></div>
+      <div class="desk">
+        <section class="card">
+          <div class="row">
+            <b id="label"></b>
+            <div class="switch" id="layers"></div>
+          </div>
+          <div id="stage">
+            <video muted playsinline preload="metadata" id="video"></video
+            ><canvas width="1280" height="720" id="map"></canvas
+            ><span id="status" role="status"></span>
+          </div>
+          <div class="row">
+            <button class="accent" id="play"></button
+            ><input
+              type="range"
+              id="time"
+              min="0"
+              max="49"
+              step="1"
+              value="30"
+            /><output id="stamp"></output><button id="zoom">2×</button>
+          </div>
+        </section>
+        <aside class="card">
+          <small id="replay"></small>
+          <h2 id="compare"></h2>
+          <div id="readout"></div>
+          <p id="explain"></p>
+          <button id="jump"></button>
+          <div id="extra"></div>
+        </aside>
+      </div>
+      <div id="tools"></div>
+      <div id="routes"></div>
+      <footer>
+        <p id="credit"></p>
+        <p id="warning"></p>
+        <a id="sources"></a>　<a href="outputs/watch.json">JSON ↗</a>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="watch.js"></script>
+  </body>
+</html>

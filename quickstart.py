@@ -26,6 +26,9 @@ def public_path(url):
         file.suffix in (".html", ".css", ".js") or file.name in ("visual-prompts.json", "browser-models.json", "expanded-head.json", "expanded-report.json", "gap-head.json", "gap-summary.json")
     ):
         return file
+    if (file.parent == ROOT / "media" / "watch" and file.suffix in (".mp4", ".jpg")
+            and file.stem in {"G340", "G424", "G423", "bridge"}):
+        return file
     if name in ("media/tiles/g340.png", "media/tiles/g424.png", "media/tiles/g423.png"):
         return file
     if name in ("media/offsets/a.mp4", "media/offsets/b.mp4",

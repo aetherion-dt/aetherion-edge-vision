@@ -12,6 +12,11 @@
         "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
       ],
       [
+        "watch",
+        ["Field desk", "현장 영상 분석", "現場映像の分析"],
+        "M3 4h18v12H3z M8 20h8 M12 16v4 M7 8h3 M7 8v3 M17 12h-3 M17 12V9",
+      ],
+      [
         "index",
         ["Compare in a scene", "한 장면 비교", "同じ映像で比較"],
         "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",

@@ -2,6 +2,12 @@
 
 [English](README.md)　·　[한국어](README.ko.md)　·　**日本語**
 
+**[4つの現場を比較する ↗](https://vision.atrn.ai/watch.html?lang=ja)**　駐車場の映像の6秒時点で、YOLO26s は人物の候補を2件、RT-DETRv4-S は4件検出しました。A と B を切り替え、次に検出数が異なる場面へ進んでみましょう。過去に調べた4本の映像から、新たに10秒ずつ切り出しました。
+
+[![駐車場の映像の6秒時点で、各モデルが人物の候補を2件と4件検出しました。](docs/images/watch.ja.jpg)](https://vision.atrn.ai/watch.html?lang=ja)
+
+<sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.ja.md) · [JSON](outputs/watch.json)</sub>
+
 **この駐車場で1か所だけ拡大するなら、どこを選びますか？** Aetherion Edge Vision は、ブラウザやエッジ機器で映像AIを試せるオープンソースの研究プロジェクトです。15区画から一つ選んで見逃した場所を確かめ、同じ区画で二つの検出器を動かしてみましょう。
 
 [**区画を選ぶ ↗**](https://vision.atrn.ai/transfer.html?lang=ja&camera=G340&choice=tap&region=01)　·　[2モデルを比較](https://vision.atrn.ai/transfer.html?lang=ja&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897枚の結果を見る](https://vision.atrn.ai/transfer.html?lang=ja&study=1#tfStudy)　·　[デモ一覧](https://vision.atrn.ai/explore.html?lang=ja)

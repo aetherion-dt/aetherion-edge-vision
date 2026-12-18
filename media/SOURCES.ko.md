@@ -397,3 +397,17 @@ R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [H
 표와 위치도에는 000~007에서 얻은 주석과 좌표를 다시 사용했습니다. 브라우저 실행 캡처는 위의 별도 020·021 예시를 사용합니다. 두 검출기를 그대로 두고 합성 영상의 움직임 요약, 상자 수, 구역별 목표값으로 구역 선택 모델을 학습했습니다. 자체 학습한 평가용과 데모용 계수에는 Apache-2.0을 적용합니다.
 
 [실험과 편집 내역](../docs/selector.ko.md) · [장면별 학습](../outputs/zoom-selector.json) · [데모용 학습](../outputs/zoom-weights.json) · [위치도](../docs/images/selector/compare.ko.jpg) · [브라우저 실행](../docs/images/selector/run.ko.jpg)
+
+## 현장 영상 분석
+
+15fps 무음 H.264 영상으로 1280 × 720으로 줄였습니다. 6초 지점을 표지로 쓰고 G423은 아래 8행을 검게 채운 뒤 축소했습니다. 그림에는 검출 결과를 덧그렸습니다. 모두 기존 연구에 사용한 원본입니다.
+
+MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)
+
+- [G424](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [93–103 s](watch/G424.mp4)
+- [G423](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [160–170 s](watch/G423.mp4)
+- [G340](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [270–280 s](watch/G340.mp4)
+
+[Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [32–42 s](watch/bridge.mp4)
+
+[SHA-256](../outputs/watch.json)

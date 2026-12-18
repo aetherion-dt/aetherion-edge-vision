@@ -396,3 +396,17 @@ The authors request research use, attribution and no attempt to identify partici
 The tables and region diagrams reuse labels and coordinates from 000–007. The browser capture uses the separate 020/021 gallery credited above. We fitted the selector on synthetic motion summaries, box counts and per-region labels, without modifying either detector. Both sets of original selector coefficients use Apache-2.0.
 
 [Study and edits](../docs/selector.md) · [Fit by scene](../outputs/zoom-selector.json) · [Demo fit](../outputs/zoom-weights.json) · [Schematic](../docs/images/selector/compare.jpg) · [Browser run](../docs/images/selector/run.jpg)
+
+## Field desk
+
+Silent 1280 × 720 H.264 excerpts at 15 fps. Posters at 6 s. G423 adds eight black rows before resizing. Figures add detection overlays. All sources have been seen before.
+
+MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resources/MEVA-data-license.txt)
+
+- [G424](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G424.r13.avi) · [93–103 s](watch/G424.mp4)
+- [G423](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-09/10/2018-03-09.10-10-00.10-15-00.school.G423.r13.avi) · [160–170 s](watch/G423.mp4)
+- [G340](https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.bus.G340.r13.avi) · [270–280 s](watch/G340.mp4)
+
+[Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [32–42 s](watch/bridge.mp4)
+
+[SHA-256](../outputs/watch.json)

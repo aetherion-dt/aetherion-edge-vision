@@ -2,6 +2,12 @@
 
 **English**　·　[한국어](README.ko.md)　·　[日本語](README.ja.md)
 
+**[Compare four scenes ↗](https://vision.atrn.ai/watch.html?lang=en)**　At six seconds YOLO26s marks two people and RT-DETRv4-S marks four. Toggle A and B, then jump to the next disagreement. The counts are predictions. These four 10-second excerpts come from previously studied recordings.
+
+[![At 6 seconds, the two models return two and four person boxes.](docs/images/watch.jpg)](https://vision.atrn.ai/watch.html?lang=en)
+
+<sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.md) · [JSON](outputs/watch.json)</sub>
+
 **Which part of this parking lot would you enlarge?** Aetherion Edge Vision is an open-source lab for video AI in browsers and on edge devices. Pick one of 15 regions. See what the detector missed, then run two models on the same crop in your browser.
 
 [**Choose a region ↗**](https://vision.atrn.ai/transfer.html?lang=en&camera=G340&choice=tap&region=01)　·　[Compare two models](https://vision.atrn.ai/transfer.html?lang=en&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[Explore 897 frames](https://vision.atrn.ai/transfer.html?lang=en&study=1#tfStudy)　·　[All demos](https://vision.atrn.ai/explore.html?lang=en)

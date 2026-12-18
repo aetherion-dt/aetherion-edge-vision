@@ -1003,3 +1003,12 @@ html.day #studyPair #incidentStudyLink { background: #e9f3ff; color: #154a78; bo
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+#fieldDesk{display:flex;gap:16px;align-items:center;background:linear-gradient(112deg,#122b3e,#133b40);color:#f4ffff;border:1px solid #34575c;border-radius:15px;margin:18px auto 12px;padding:10px 20px 10px 10px;text-decoration:none}
+#fieldDesk img{object-fit:cover;border-radius:9px}
+#fieldDesk small{display:block;color:#85ecd7;letter-spacing:.1em;font:600 11px/1.7 monospace}
+#fieldDesk i{margin-left:auto;font:normal 22px system-ui;color:#85ecd7}
+#fieldDesk:hover{border-color:#77eacf}
+.day #fieldDesk{background:#d9f5f1;border-color:#95cec6;color:#103947}
+.day #fieldDesk :is(i,small){color:#006055}
+@media(max-width:560px){#fieldDesk{gap:10px;padding:8px 12px 8px 8px;font-size:13px}#fieldDesk img{width:76px;height:58px}}

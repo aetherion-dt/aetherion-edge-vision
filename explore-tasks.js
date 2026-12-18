@@ -2,6 +2,19 @@
 // Text is in English, Korean and Japanese. Use only fixed local demo routes.
 window.demoTasks = [
   {
+    key: "watch",
+    to: "watch.html",
+    tags: ["people"],
+    kind: "saved",
+    sources: "s",
+    aliases: "field desk parking hallway bridge YOLO26s RT-DETRv4-S 주차장 복도 교량 駐車場 廊下 橋",
+    text: [
+      ["Field desk", "Jump to a frame where two models count different numbers of people."],
+      ["현장 영상 분석", "두 모델이 사람 수를 다르게 센 장면으로 바로 이동합니다."],
+      ["現場映像の分析", "2つのモデルで人物の検出数が異なる場面へ移動します。"],
+    ],
+  },
+  {
     key: "zoom",
     to: "zoom.html",
     tags: ["people"],
