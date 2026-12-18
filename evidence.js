@@ -393,7 +393,11 @@
   }
 
   function drawStudy() {
-    if (!test || !dev) return;
+    // The static summary describes the default thresholds in Korean. Wait for
+    // both sets before showing a result in the selected language and policy.
+    const ready = Boolean(test && dev && !studyFailed);
+    $("interpret").hidden = !ready;
+    if (!ready) return;
     const [people, small] = test.truth;
     $("shared").setAttribute("aria-pressed", String(!calibrated));
     $("calibrated").setAttribute("aria-pressed", String(calibrated));
@@ -703,10 +707,20 @@
     );
     $("inputDoc").textContent = t("Reproduce the run", "재현 방법", "再現手順");
     $("inputDoc").href = $("trialDoc").href;
-    $("clipStudy").textContent = t("Inspect boxes on six clips", "영상 6편의 검출 상자 비교", "映像6本で検出枠を比較");
-    $("scaleStudy").textContent = t("How small is a helmet?", "안전모는 몇 픽셀일까요?", "ヘルメットは何ピクセル？");
-    $("clipStudy").href = "inputs.html?view=video&lang=" + document.documentElement.lang;
-    $("scaleStudy").href = "inputs.html?view=scale&lang=" + document.documentElement.lang;
+    $("clipStudy").textContent = t(
+      "Inspect boxes on six clips",
+      "영상 6편의 검출 상자 비교",
+      "映像6本で検出枠を比較",
+    );
+    $("scaleStudy").textContent = t(
+      "How small is a helmet?",
+      "안전모는 몇 픽셀일까요?",
+      "ヘルメットは何ピクセル？",
+    );
+    $("clipStudy").href =
+      "inputs.html?view=video&lang=" + document.documentElement.lang;
+    $("scaleStudy").href =
+      "inputs.html?view=scale&lang=" + document.documentElement.lang;
     for (const [id, plan] of [
       ["inputPreview", "transformer"],
       ["sourcePreview", "source"],

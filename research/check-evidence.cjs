@@ -2,27 +2,31 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
 const base = process.argv[2] || "http://127.0.0.1:8787/";
-// The quality link can finish loading before the separate truck data arrives.
-// Hold that one request to test the copy the user sees in the meantime.
+// The quality link can open before the truck and holdout data arrive.
+// Keep both pending while the user changes language.
 async function checkPendingExplanation(p) {
-  const pattern = "**/outputs/truck-reference.json";
+  const files = ["truck-reference", "detector-holdout"];
   let release;
   const hold = new Promise((done) => {
     release = done;
   });
-  await p.route(
-    pattern,
-    async (route) => {
-      await hold;
-      await route.continue();
-    },
-    { times: 1 },
-  );
-  const requested = p.waitForRequest(pattern);
+  const requests = [];
+  for (const file of files) {
+    const pattern = "**/outputs/" + file + ".json";
+    await p.route(
+      pattern,
+      async (route) => {
+        await hold;
+        await route.continue();
+      },
+      { times: 1 },
+    );
+    requests.push(p.waitForRequest(pattern));
+  }
   await p.goto(base + "evidence.html?condition=jpeg&lang=en#quality", {
     waitUntil: "domcontentloaded",
   });
-  await requested;
+  await Promise.all(requests);
   try {
     for (const [lang, marker] of [
       ["en", /frame 112/i],
@@ -34,6 +38,7 @@ async function checkPendingExplanation(p) {
         await p.selectOption("#locale", lang);
       assert.equal(await p.locator("html").getAttribute("lang"), lang);
       assert.equal(await p.locator("#modelStats .score").count(), 0);
+      assert(await p.isHidden("#interpret"));
       const message = await p.innerText("#explanation");
       assert.match(message, marker);
       assert.match(message, /0\.4998/);
@@ -45,6 +50,8 @@ async function checkPendingExplanation(p) {
     release();
   }
   await p.waitForSelector("#paint rect", { state: "attached" });
+  await p.waitForSelector("#interpret:visible");
+  assert.match(await p.innerText("#interpret"), /RT-DETRv4-S/);
   assert.equal(await p.locator(".score output").last().innerText(), "0.4998");
   assert.doesNotMatch(await p.innerText("body"), /[가-힣]/);
 }
