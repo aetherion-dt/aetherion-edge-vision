@@ -2,6 +2,52 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
 const base = process.argv[2] || "http://127.0.0.1:8787/";
+// The quality link can finish loading before the separate truck data arrives.
+// Hold that one request to test the copy the user sees in the meantime.
+async function checkPendingExplanation(p) {
+  const pattern = "**/outputs/truck-reference.json";
+  let release;
+  const hold = new Promise((done) => {
+    release = done;
+  });
+  await p.route(
+    pattern,
+    async (route) => {
+      await hold;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const requested = p.waitForRequest(pattern);
+  await p.goto(base + "evidence.html?condition=jpeg&lang=en#quality", {
+    waitUntil: "domcontentloaded",
+  });
+  await requested;
+  try {
+    for (const [lang, marker] of [
+      ["en", /frame 112/i],
+      ["ja", /フレーム112/],
+      ["ko", /112번 프레임/],
+      ["en", /frame 112/i],
+    ]) {
+      if ((await p.locator("html").getAttribute("lang")) !== lang)
+        await p.selectOption("#locale", lang);
+      assert.equal(await p.locator("html").getAttribute("lang"), lang);
+      assert.equal(await p.locator("#modelStats .score").count(), 0);
+      const message = await p.innerText("#explanation");
+      assert.match(message, marker);
+      assert.match(message, /0\.4998/);
+      assert.match(message, /0\.49\b/);
+      if (lang !== "ko")
+        assert.doesNotMatch(await p.innerText("body"), /[가-힣]/);
+    }
+  } finally {
+    release();
+  }
+  await p.waitForSelector("#paint rect", { state: "attached" });
+  assert.equal(await p.locator(".score output").last().innerText(), "0.4998");
+  assert.doesNotMatch(await p.innerText("body"), /[가-힣]/);
+}
 (async () => {
   const b = await chromium.launch({ channel: "chrome" });
   const fail = [];
@@ -20,6 +66,7 @@ const base = process.argv[2] || "http://127.0.0.1:8787/";
       )
         fail.push(r.url().slice(0, 100));
     });
+    await checkPendingExplanation(p);
     await p.goto(base + "evidence.html?frame=112");
     await p.waitForSelector("#paint rect", { state: "attached" });
     assert.equal(await p.locator("#paint rect").count(), 3);

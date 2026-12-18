@@ -76,6 +76,10 @@
     sampleLink: ["Back to samples", "サンプルに戻る"],
     truck: ["One truck · 10 frames", "1台のトラック、10フレーム"],
     frameTitle: ["Why didn’t it count?", "検出したのに不正解？"],
+    initial: [
+      "In frame 112, the YOLO26n box has an IoU of 0.4998. What changes if you lower the threshold to 0.49?",
+      "フレーム112では、YOLO26nが検出した枠のIoUは0.4998です。しきい値を0.49に下げると、判定はどう変わるでしょうか。",
+    ],
     reset: ["Reset", "初期化"],
     jumpDiff: ["Next disagreement →", "判定が分かれた次のコマへ →"],
     overlap: ["Overlap threshold · IoU", "重なりのしきい値 · IoU"],
