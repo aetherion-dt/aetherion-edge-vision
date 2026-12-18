@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "title": "Can a tiny learned selector spend one extra pass better than a motion rule on a different scene pair?",
+  "base": "1547bffa174833cec6c68bc906492215bbfe3c7b",
+  "parent": {
+    "frozen": "20f345ea474883307eafb94b1c9dc2b92aaf33e5",
+    "protocol": "zoom-plan.json",
+    "sha256": "15ae54835db71772b9b219771d0508a1d7dea1385e5e9d36d68c49d7a84d16ec"
+  },
+  "scope": "Supplementary analysis specified while the original detector passes were running. Input sizes, source labels and totals by height are known. No predictions or outcomes from the study pairs have been inspected for this design. Keep the original primary comparison intact and separate.",
+  "context": [
+    "https://arxiv.org/abs/2604.25300",
+    "https://arxiv.org/abs/2608.23923",
+    "https://arxiv.org/abs/2611.12657"
+  ],
+  "approach": "This is an independent, interpretable linear ranking experiment. It does not reproduce those systems or compare with published scores.",
+  "sample": {
+    "source": "Reuse pass A of the frozen one-crop study as recorded, including all empty views. Use the native model cutoffs and the same merge, matching, and window order. No new detector fit, inputs or exclusions.",
+    "pairs": 1140,
+    "images": 2280,
+    "small": 2872,
+    "scenes": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "split": "For each detector, hold out each of the four synthetic pairs in turn. All cameras, all times, both renders and the earlier motion inputs of the held-out pair remain out of training. Pool only held-out predictions. Treat neither a render nor a camera as an independent test site.",
+    "unit": "One person reference of visible height 1 to 47 pixels matched by both renders. Repeated appearances count again. This is a match at IoU 0.50, not identity or tracking."
+  },
+  "routing": {
+    "budget": "Use only one render at a time. Available before an extra call are the full-field person proposals and the 15 raw and residual motion sums. Neither labels, the paired render, future frames nor crop detections may enter selection. One full pass and one crop per image, even when the view is empty.",
+    "training": "For each training pair and each of 15 common windows, count both-render small matches from full plus that window minus both-render small matches from full alone. Give this target to each of the two individual render inputs. Do not optimize test outcomes or subtract unmatched boxes from the target. The model learns the marginal value of a shared crop. At evaluation its two choices are independent and may differ.",
+    "layout": "Row-major, zero-based windows. Every feature is an integer from 0 through 256. Use floor for ratios.",
+    "features": {
+      "position": "15 indicators, 256 at the position and 0 elsewhere.",
+      "motion": "For each of raw, residual, then raw minus residual, use three values for window j. Let v be this sum and m the maximum across 15. Use floor(256*v/max(m,1)), floor(256*number of sums strictly below v/14) and min(256,16*bit_length(v)). The bit length of zero is zero.",
+      "boxes": "Process full-field person proposals at or above the native score using stored thousandths of a pixel. Select those whose centers are within the 432 by 432 interior of the window (exclude the 24-pixel rim, half-open edges). For each of four disjoint height ranges in pixels, [0,48), [48,96), [96,192), [192,infinity), use 64*min(4,count).",
+      "interactions": "Multiply each of the 13 motion and box values by each of three row indicators (0 or 1, top to bottom), row-major. Only the full model includes these 39 values.",
+      "full": "Concatenate position (15), motion (9), boxes (4) and interactions (39) in that order."
+    },
+    "fit": "Within each render, center each feature and target over its 15 windows. For integer arithmetic use X=15*x-sum(x) and Y=15*y-sum(y). N is the number of training rows across renders and windows. Solve (X^T X + lambda I) w = X^T Y with lambda = N*15*15*256*256/1024. Use exact arithmetic. Store round-to-even(1e9*w) as signed integers. No intercept, search, normalization on the held-out pair or early stopping.",
+    "decision": "Rank using the integer dot product of uncentered features and rounded coefficients. Centering subtracts the same amount for each window in an image. Break ties by the distance to the frame center, then by index as in the parent plan. Never present a score as a probability."
+  },
+  "controls": {
+    "residual": "Use the original residual motion selector as the comparator.",
+    "position": "Fit only the 15 location indicators to measure the value of a fixed spatial prior.",
+    "content": "Fit only the 13 motion and full-field box features. No position terms or row interactions.",
+    "shifted": "Use all features, but for each training window j give it the training target of (j+7) modulo 15 in that same frame. Keep test features, labels and matching unchanged. A diagnostic, not a permutation test.",
+    "uniform": "Show the original analytic uniform reference and the full-frame result for context."
+  },
+  "report": {
+    "primary": "YOLO26s at 0.35, full learned selector minus residual motion in both-render 1–47 px matches per 100 such references, alongside gross gains and losses and the change in unmatched boxes across all sizes per 100 input images.",
+    "secondary": "Report all four held-out pairs and the pooled result for both YOLO26s and RF-DETR Seg Nano (0.50). Include each control, agreement in window choice across renders, all three height bands and unmatched boxes on empty images. Include the misses when no single shared crop can recover a given reference, distinguishing cases where separate choices could help. Do not sum these per-reference possibilities into a deployable score.",
+    "integrity": "Check all held-out predictions against a second browser-compatible implementation. Verify fixed fold membership, training-only fitting, ties, future and label exclusion at selection, exact integer scores and the retained full-field matches. Publish the fold weights, hash the files used, and provide a retraining command.",
+    "deployment": "After the held-out evaluation, fit each full selector on all four training pairs for the separate, previously seen 020/021 gallery and optional local use only. Label these as experimental. Do not use that fit in any study numbers and do not change the default.",
+    "limits": "Descriptive, synthetic, using a shared warehouse domain with only four pairs. No statistical significance, real-world transfer, end-to-end speed, accuracy ranking or safety claims. A call count is not latency. Report unfavorable results."
+  }
+}

@@ -1220,6 +1220,7 @@ research/zoom-check-requirements.txt
 research/zoom-inputs.json
 research/zoom-measure-requirements.txt
 research/zoom-plan.json
+research/zoom-selector-plan.json
 research/zoom_devices.py
 research/zoom_examples.py
 research/zoom_export_check.py

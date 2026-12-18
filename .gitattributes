@@ -592,3 +592,4 @@ research/hare_verify.py text eol=lf
 research/capture-hare.cjs text eol=lf
 outputs/hare-results.json text eol=lf
 outputs/hare-repeats.json text eol=lf
+research/zoom-selector-plan.json text eol=lf
