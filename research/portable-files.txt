@@ -1174,6 +1174,8 @@ research/worker-v1/measure-workers.cjs.txt
 research/worker-v1/navigation.js.txt
 research/world.cjs
 research/world.py
+research/zoom-inputs.json
+research/zoom-plan.json
 test_action_study.py
 test_aerial.py
 test_alert_review.py

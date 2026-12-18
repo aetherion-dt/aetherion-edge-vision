@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "base": "f1083213a3c7884043a439fdf2dc8a3c38857498",
+  "title": "A single extra crop for a fixed camera. Does motion outside existing detections recover more small people?",
+  "fixedBefore": "Read file names, sizes, hashes and dataset documentation only for 000 through 007. No images, annotations or detector outputs from these scenes inspected at this point. No refitting, site selection or threshold tuning on them.",
+  "prior": "The low 1–47 px result on the already seen 020/021 scene motivated this study. We used its 12 published stills for model conversion checks. Do not pool that scene with this evaluation.",
+  "inputSHA256": "939b346caeb6ee715aed8fa5a9e3f6e8d8f1bb15ade05e87fc68a7bca7a6c897",
+  "authorship": "Independent selection and matching experiment. Inspired by work on selective slicing and resolution. No reproduction of their checkpoints or results.",
+  "context": [
+    "https://arxiv.org/abs/2610.02580",
+    "https://arxiv.org/abs/2608.23923",
+    "https://arxiv.org/abs/2611.12657"
+  ],
+  "split": {
+    "subset": "All four pairs of augmented synthetic scenes in the 2026 training split. Held aside here, not the dataset's test split. No assumption of independent sites, unique people or independent camera views.",
+    "scenes": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "cameras": 76,
+    "frames": [
+      300,
+      900,
+      1500,
+      2100,
+      2700,
+      3300,
+      3900,
+      4500,
+      5100,
+      5700,
+      6300,
+      6900,
+      7500,
+      8100,
+      8700
+    ],
+    "priorFrames": 15,
+    "geometry": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "pairedViews": 1140,
+    "images": 2280,
+    "sample": "For each camera take the full frame at 10, 30, …, 290 s and 0.5 s earlier. Retain all views, including empty ones. Never select on visibility, motion or detections.",
+    "labels": "Visible Person rectangles only, inclusive endpoints converted to half-open pixel edges. Sorted by x0, y0, x1, y1. Discard identities and other classes. Each paired rectangle is one observation, including narrow slivers. Count 1–47, 48–95 and 96+ px by visible height, not physical distance.",
+    "validity": "Validate all hashes, sequence and frame times, dimensions, camera sets and within-pair equality of calibration and ground truth. Stop on disagreement instead of silently changing samples. Record video pixel format and color metadata."
+  },
+  "models": [
+    {
+      "key": "scale",
+      "name": "YOLO26s",
+      "sha256": "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80",
+      "defaultInput": "pad",
+      "layout": "selected",
+      "score": 0.35,
+      "source": "https://huggingface.co/qtpose/yolo26s-detect-onnx/resolve/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5/yolo26s_detect.onnx",
+      "rights": "AGPL-3.0 model, fetch separately",
+      "size": 38264385,
+      "input": 640
+    },
+    {
+      "key": "segment",
+      "name": "RF-DETR Seg Nano",
+      "input": 312,
+      "score": 0.5,
+      "source": "https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/resolve/df998cd462307c9c7f70440db272896e7a845703/model.onnx",
+      "size": 122833543,
+      "sha256": "c03620923d319de71fc756c8585e2585a5ecc6e3d4398cf298c8d2991ceb37c6",
+      "rights": "Apache-2.0. Roboflow model, AnnotateIt conversion mirrored by Imaging for Good. Fetch separately.",
+      "check": {
+        "weights": {
+          "source": "https://huggingface.co/Roboflow/rf-detr-seg-nano/resolve/472badbc863609789ce1f69311244c670bdfd2b9/model.safetensors",
+          "size": 134376252,
+          "sha256": "769bf8c0d180f3a4d0dc7fedfbfe561023d1b00754e669b6aac16d713b8c4050"
+        },
+        "config": {
+          "source": "https://huggingface.co/Roboflow/rf-detr-seg-nano/resolve/472badbc863609789ce1f69311244c670bdfd2b9/config.json",
+          "size": 5778,
+          "sha256": "b35addc90a2c9e919c2f381d777024315e3ba203df8f11ec76bcab4e70aa85ce"
+        },
+        "licenseURL": "https://rfdetr.roboflow.com/latest/",
+        "exportCard": "https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/blob/df998cd462307c9c7f70440db272896e7a845703/README.md",
+        "claim": "Different implementations. Compare retained person outputs on the prior validation examples as a diagnostic only."
+      }
+    }
+  ],
+  "windows": {
+    "width": 480,
+    "x": [
+      0,
+      360,
+      720,
+      1080,
+      1440
+    ],
+    "y": [
+      0,
+      300,
+      600
+    ],
+    "order": "row major, zero based",
+    "inputs": "Full field plus all 15 windows per current frame. Identical decoded bytes for every policy. Simulate paying for one additional pass by selecting the stored output of just that crop, not by picking detections using the labels.",
+    "scale": "YOLO26s 640×640 as in the warehouse study, 114 padding on the full field, no padding on a crop. Use selected class-0 rows. Preserve internal confidence filter and NMS.",
+    "segment": "RF-DETR Seg Nano 312×312 stretch, RGB/255 then ImageNet normalization. Person slot 1 of 91. Take the 100 largest query × class logits, ties by flattened index, retain people. Sigmoid score, center boxes to corners. Show query masks for selected examples only. There are no evaluated segmentation labels.",
+    "pixels": "OpenCV CPU INTER_LINEAR on uint8 without antialiasing. Clip to the input field and translate to source coordinates. Round half to even to thousandths of a pixel and millionths of a score before filtering. Store nonempty boxes at scores >=0.25 where available.",
+    "additional": "Freeze the full-view list. Process above-cutoff crop boxes by descending score and then window and emission order. Reject boxes touching an internal crop edge (within 2 source pixels, inclusive). Drop IoU >0.50 against any retained box. Keep whole-image boxes first so that existing assignments cannot be stolen by a crop."
+  },
+  "selector": {
+    "pre": "Use no labels, camera calibration, persistent state, future frames or detections on the earlier image. For each 6×6 block compute floor((sum(77R+150G+29B)+4608)/9216) in each frame. Activity is min(63,max(0,absolute difference minus 14)).",
+    "motion": "Sum activity of blocks with centers inside each 480×480 window after removing a 24 px rim on all sides.",
+    "residual": "For the same sums, zero each block whose center lies in a retained full-field person box expanded 6 px on all sides. Use a half-open test. Apply the same fixed native full-box cutoffs when studying other scoring thresholds.",
+    "tie": "Higher sum, then smaller squared distance from the window center to frame center, then smaller window index. In particular the center window wins an all-zero tie.",
+    "independent": "Select separately in each render at deployment. Report equal-window frequency and activate the swapped choices as a diagnostic. No paired rendering required by the main policies."
+  },
+  "comparison": {
+    "baseline": "Whole field only.",
+    "center": "Add window 7 in both renders.",
+    "uniform": "Analytic expectation. Give each of 15 fixed positions weight 1/15, using the same position in both renders. No Monte Carlo.",
+    "motion": "Add one window chosen by the raw activity sums.",
+    "residual": "Add one window chosen after masking covered activity.",
+    "swapped": "Apply each residual choice to the other render. Diagnostic only.",
+    "hindsight": "Choose ONE shared position using labels for this pair. Maximize both-render 1–47 px matches, then both-render 48–95 px matches, then all both-render matches, then minimize unmatched predictions across both, then choose the earliest index. Not deployable or an upper bound for independently selected positions.",
+    "all": "Try all 15 windows in addition to the whole field. Separate cost reference, not an oracle."
+  },
+  "scoring": {
+    "match": "For each render, keep whole-view matches first. For each retained box choose the unused reference with greatest IoU at or above 0.50. Use reference order on ties. A both-render hit must match the same reference in A and B.",
+    "primary": "YOLO26s at 0.35. Difference in paired 1–47 px hits between residual and uniform, per 100 such references. Report signed difference, rescues, regressions and change in unmatched boxes per 100 images side by side. Uniform uses expected counts.",
+    "interpretation": "Descriptive only. Report all four scene pairs and leave-one-pair-out deltas, even if pooled numbers improve. No default change, no independent-frame tests of significance and no claims of better safety or fewer false alarms.",
+    "secondary": "Include all policies and both models. Report A/B hits, both, one side and neither by height. Count unmatched boxes including on empty images. Report all-size precision and recall per render. Compare motion against residual. Never equate a detection box with an event.",
+    "diagnostics": "Retain original selection and rerun the comparisons one factor at a time. IoU 0.30 and 0.70, shared score 0.35 or 0.50 on both full and added candidates, and restrict denominators within the low band to interior references at least 12 px high and 3 px wide with assignments unchanged.",
+    "mask": "Qualitative instance masks only. Do not score their accuracy using box labels or imply face anonymization."
+  },
+  "runs": {
+    "backend": "ONNX Runtime CPUExecutionProvider, float32, batch 1, 4 intra-op threads and 1 inter-op thread; 5 warmup passes per model. Two complete passes with separate decodes. Record and compare decoded hashes, motion summaries and proposals. If differences occur report them.",
+    "forwardsPerRun": 72960,
+    "timing": "Time per-call image formatting, model and box extraction on CPU. Report selection overhead separately including motion map calculation. Report median and nearest-rank p95 for the sum of selected calls, excluding I/O, video decode, mask drawing and cross-window merging. These are offline cost estimates, not camera FPS or guaranteed latency.",
+    "public": "Aggregate counts and identity-free per-frame data for independent recounts. Do not publish source videos or model weights. Demonstrate interactively on the already released 020/021 synthetic example frames; identify post hoc examples as such."
+  }
+}

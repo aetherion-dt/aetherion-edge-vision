@@ -1,0 +1,956 @@
+{
+  "schema": 1,
+  "name": "NVIDIA Physical AI Smart Spaces",
+  "license": "CC BY 4.0",
+  "rights": "https://creativecommons.org/licenses/by/4.0/",
+  "card": "https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/blob/d38193be60906679124732a4be9a6516821e2bed/README.md",
+  "note": "Synthetic scenes only. Isaac Sim and Cosmos Transfer 2.5 renders share calibration and ground truth within each pair. Use the visible Person rectangles without identity fields. Changes: sample frames, compare adjacent times, rescale, crop and translate coordinates. No test scenes or depth maps.",
+  "revision": "d38193be60906679124732a4be9a6516821e2bed",
+  "source": "https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/resolve/d38193be60906679124732a4be9a6516821e2bed/",
+  "prefix": "MTMC_Tracking_2026/train/",
+  "sets": [
+    {
+      "base": "Warehouse_000",
+      "transfer": "Warehouse_001",
+      "cameras": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19
+      ]
+    },
+    {
+      "base": "Warehouse_002",
+      "transfer": "Warehouse_003",
+      "cameras": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "base": "Warehouse_004",
+      "transfer": "Warehouse_005",
+      "cameras": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "base": "Warehouse_006",
+      "transfer": "Warehouse_007",
+      "cameras": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "Warehouse_000/calibration.json",
+      "size": 44111,
+      "sha256": "93091b6e4a47600075a8331135982d23e1f44d5a9abb5fb2959cbe44216257c5"
+    },
+    {
+      "path": "Warehouse_000/ground_truth.json",
+      "size": 281636586,
+      "sha256": "0c160199a14f04bcb95e2ece7c9c3be37f1ffa29a4b1fd1a390c607d21c28109"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0000.mp4",
+      "size": 121150346,
+      "sha256": "5634dc4558360047de82642c458505f344d188b47cccd9afcbe0d81c7be51ff2"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0001.mp4",
+      "size": 242275945,
+      "sha256": "aebf51f04434f0cccfb27d9e0385a5bde5d91a15307a91aa17f112088c6e7256"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0002.mp4",
+      "size": 123143889,
+      "sha256": "465f33311e7ebff3d7dc95a8eff2ea27e2f66665e3bf9e0034a7c1a9ff091726"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0003.mp4",
+      "size": 221996855,
+      "sha256": "7668fc49c5903174626894ceb7cc2fd30a69c362a9a2734d7e75a3f2b4eb15db"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0004.mp4",
+      "size": 125484705,
+      "sha256": "65dd4601f980d10bd17d7dc8f544625871a3fad10256df0836e13f7849456f72"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0005.mp4",
+      "size": 188989348,
+      "sha256": "85e359566e0bd4bdd0db6eaf28ac171b21e4af80f64bc461e703c7935b65e45b"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0006.mp4",
+      "size": 101428877,
+      "sha256": "de80f2f63518b343f95021dfe6b5f85c646e3b60333403606378ee6d21faa02a"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0007.mp4",
+      "size": 192987707,
+      "sha256": "d5418174419af9bdb056337ee050a3ac178875b06aa7b5a57775776a61c82a1c"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0008.mp4",
+      "size": 248029642,
+      "sha256": "64a2d86fa51f76d655cd8bd00b777748a2aa2f994e9dcfad82e3fd42de0caea6"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0009.mp4",
+      "size": 196862752,
+      "sha256": "d146d154ae7593326badf9f9e9801f3bf98dbf9798639778fbff50e7e3fa37d6"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0010.mp4",
+      "size": 203391174,
+      "sha256": "04498813724b15ec133e14122d01cbe8159e80ad22db92c1e85b086c99f19557"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0011.mp4",
+      "size": 198796012,
+      "sha256": "d714b13d5b3b904204e42a09cdb128e6743ea506e5b3ad066da2154fad2bd2fd"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0012.mp4",
+      "size": 111356357,
+      "sha256": "b0d1a23c270bae6d4718ebbe9f4941278f5b91bc65865e46bc16eef6b715831d"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0013.mp4",
+      "size": 187041769,
+      "sha256": "9b911a676d6f9109f4c05d6288364125a0028d1a9aa283aa89df3e26685502ca"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0014.mp4",
+      "size": 156202328,
+      "sha256": "08f1073d9198d8e70dd2aa9b9e7c8b0e166a6fbc2227d14318bb56adc632ba92"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0015.mp4",
+      "size": 212738760,
+      "sha256": "0092b24cfc01e716784f9e302ad5b08f9dd9509a8a60414e67f2d9d7fcb2d2ed"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0016.mp4",
+      "size": 115729767,
+      "sha256": "fb9f453dd516822420554196bab8c3d26b471327a8e293bc0f39e729c1a4ee84"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0017.mp4",
+      "size": 150352684,
+      "sha256": "65dd78c8f311efb4579134c6f38026375b6f76f5c231e0869ec3edecabfc22a4"
+    },
+    {
+      "path": "Warehouse_000/videos/Camera_0019.mp4",
+      "size": 151685258,
+      "sha256": "0c21e448d83bd1777165d654ce6619ab5ffabf8c903041f0bad69c2b2808db88"
+    },
+    {
+      "path": "Warehouse_001/calibration.json",
+      "size": 44111,
+      "sha256": "93091b6e4a47600075a8331135982d23e1f44d5a9abb5fb2959cbe44216257c5"
+    },
+    {
+      "path": "Warehouse_001/ground_truth.json",
+      "size": 281636586,
+      "sha256": "0c160199a14f04bcb95e2ece7c9c3be37f1ffa29a4b1fd1a390c607d21c28109"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0000.mp4",
+      "size": 67701098,
+      "sha256": "1407b3f5578b1c55cef3a542f962942cdf92c88633374092efa65085db196831"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0001.mp4",
+      "size": 100158473,
+      "sha256": "515e5508256e9df25977990513352221f6420b4535f7fc24549515539763d4bc"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0002.mp4",
+      "size": 64825561,
+      "sha256": "6fedad05d3a1c817eac9b689e283749fab56f92d35779411b5c7c22d0e74511f"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0003.mp4",
+      "size": 90980366,
+      "sha256": "84bdb7c9f122096c949e25f6ecaf35dccb78c4a031cb56bd443de899dcc941b0"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0004.mp4",
+      "size": 66010761,
+      "sha256": "a0e1ea70f38f2de02708e750d1c37a1c602d7482c4af190ce9b36b15d5ae89d0"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0005.mp4",
+      "size": 85270116,
+      "sha256": "121af7aaf028b00eb93506173555c39f854e5ee27f1bc1c6f83417303fe602a9"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0006.mp4",
+      "size": 59861079,
+      "sha256": "ccc36d3ce5524600fbed6015b4be69b852a3a4651a9c632f7e4b0c56eed5f330"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0007.mp4",
+      "size": 83779542,
+      "sha256": "d3889bdbd9cdbb40c4b6f0be3ae642228500fb175ef730337c737c8f44005245"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0008.mp4",
+      "size": 103428330,
+      "sha256": "1e6e1c93d83e899c88ad55c5e1c5b9e0bb37a08c002047af44452b1208b232f3"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0009.mp4",
+      "size": 78404973,
+      "sha256": "3777e135a143bfc76d4c7ca77a9c0c0aea4684ea64d8ac11220109bb3e07a5ca"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0010.mp4",
+      "size": 86296755,
+      "sha256": "187c6b745a6fe972cd599221c12f220f1ab3d06e07a582c43d727591857b5086"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0011.mp4",
+      "size": 81725161,
+      "sha256": "7d21230f00f4cce42adb8cbdfe2642a856090ae6b3c251393c74f6a78ad952ad"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0012.mp4",
+      "size": 69104630,
+      "sha256": "382479b37cf593f05e9898821171ec81b628cd27273db9e8ac252ff2f8db9400"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0013.mp4",
+      "size": 84384672,
+      "sha256": "d85c3173be00fb71de1c9985232a01b9a5d0c05c25e10b85cfe593d4d55eaa5c"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0014.mp4",
+      "size": 75066206,
+      "sha256": "2450680ef043cc9f3e791532dfd33ea41d77f19b9dfa8a574f539b63f6b94abc"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0015.mp4",
+      "size": 88263341,
+      "sha256": "3e62fdd110e7374a980a90b4ff75db28b03a3dad347e971af1e032a22df46b46"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0016.mp4",
+      "size": 71034530,
+      "sha256": "a9fff0956e3e8852e1a750105d9b212751638c410409f61d9cc29afc30c332a2"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0017.mp4",
+      "size": 74249251,
+      "sha256": "749f5e48e45fc98d9b24377c8ce8e22d384d2435b7bb8c9cb7af1b891094e6a3"
+    },
+    {
+      "path": "Warehouse_001/videos/Camera_0019.mp4",
+      "size": 72678342,
+      "sha256": "d48050900da43f2078ce168345ae004e97c3c0a18396a16f64c8b70ed7aad08d"
+    },
+    {
+      "path": "Warehouse_002/calibration.json",
+      "size": 46497,
+      "sha256": "989fddbe2ac2feabe4ae9a6a7f52af3d630409ab9285d905088bcaa628dba44a"
+    },
+    {
+      "path": "Warehouse_002/ground_truth.json",
+      "size": 258266117,
+      "sha256": "7e06ee49f24c328c37e4db91ff56e0421a4f5bdeee968b11594d102cce104085"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0000.mp4",
+      "size": 145355200,
+      "sha256": "8ed4f6868111f08ea5889acaffe2e1d1c67dbf44ea1d35abfba1efe2c5f63d3b"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0001.mp4",
+      "size": 198591757,
+      "sha256": "7956158a2f4624b04696e31ba6bac2c1c75860d6d542b7ba305508e76495c1de"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0002.mp4",
+      "size": 194991399,
+      "sha256": "f5b907ee731fb67b3f5792f0e430eb518351d2ace467add3fe8d9f7dc8da0da0"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0003.mp4",
+      "size": 151783313,
+      "sha256": "0734427099e400b4d57b67f4d8d980e1d199bd39ccbf95c6b82ed595ef1d511b"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0004.mp4",
+      "size": 149960068,
+      "sha256": "580ca044dd3f69f387c8462bae5d3b38d89e38615068818b0edafcbf50846635"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0005.mp4",
+      "size": 98588470,
+      "sha256": "9c7b375054f2569a6bbacfed9c6d2530edce386e108e6f3e3c08ef46efc35476"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0006.mp4",
+      "size": 141197600,
+      "sha256": "1ac7a0cffa97f3f76695973a1cfdf0411bb7208c37349106fa47990b876b7dca"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0007.mp4",
+      "size": 126725731,
+      "sha256": "ec6a4ce1895242516f295cc7d16261b7fd0d1a739f1ed42b6edc83601097b62f"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0008.mp4",
+      "size": 93931185,
+      "sha256": "4fb63fb21ab6b031830cca056243799a2f47da42ea46ff9de3ae43a24faa0857"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0009.mp4",
+      "size": 213960746,
+      "sha256": "7b32a2a004aaaeb76a2e182110d58a8da0f1494028eefa12a6b11366d3069a02"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0010.mp4",
+      "size": 144845818,
+      "sha256": "a06fb8c4d99d23d692d65c8e32ebbb309bdbf953ab42bdea86197790299bd519"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0011.mp4",
+      "size": 201149724,
+      "sha256": "34d17d3570ed83205d5dc2761f2dffe3b23629ba6cc5d2c807c5cfdb1cc5c72d"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0012.mp4",
+      "size": 147281710,
+      "sha256": "04b6ea09e18178379235f7da6aa5bb94e170d0a540aea756eaff7990e213b6f4"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0013.mp4",
+      "size": 158845381,
+      "sha256": "db8c09d6e73887640980365fe5e583f9c77a1ff47f5bea2ce3c086e142282dba"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0014.mp4",
+      "size": 244910264,
+      "sha256": "2d96604ace1243e7d461fa59c16a5c817ea103fc964770c33383a60989535572"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0015.mp4",
+      "size": 162961595,
+      "sha256": "c73e235ac9c8401dac1bef0189229fb5e5e5de1e15e34de506ac510c0c7af897"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0016.mp4",
+      "size": 164587795,
+      "sha256": "3f4527a92b55e05a3646b0a061fe906ad5aadd1b5fab54f52c98995e29119aa5"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0017.mp4",
+      "size": 175976503,
+      "sha256": "3ead33dac559a24a2dcb843b78a74ea0dc5ea71631f005f1037c59695ab420a7"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0018.mp4",
+      "size": 55110175,
+      "sha256": "58ec3302db10935e741bfb73ae42e294028dff302cdf3a12e8d775c56301bdc1"
+    },
+    {
+      "path": "Warehouse_002/videos/Camera_0019.mp4",
+      "size": 113450072,
+      "sha256": "6c77a612e22e0fd4a7744e33ac9e6625139ea68dbb4608ded236dd7e7247b429"
+    },
+    {
+      "path": "Warehouse_003/calibration.json",
+      "size": 46497,
+      "sha256": "989fddbe2ac2feabe4ae9a6a7f52af3d630409ab9285d905088bcaa628dba44a"
+    },
+    {
+      "path": "Warehouse_003/ground_truth.json",
+      "size": 258266117,
+      "sha256": "7e06ee49f24c328c37e4db91ff56e0421a4f5bdeee968b11594d102cce104085"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0000.mp4",
+      "size": 68178950,
+      "sha256": "f7f9e71f15e76037709ce4cda8b841679155b6869b002d344a8669519783719e"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0001.mp4",
+      "size": 82178784,
+      "sha256": "479938d385167535285c71e06548e6f6bc1b667725eba844c63e1239045f41bf"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0002.mp4",
+      "size": 86371081,
+      "sha256": "6b50262d108b25150cbfe9cc4444576238432e661f0a34124afcb232a1d54582"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0003.mp4",
+      "size": 72875011,
+      "sha256": "b83c6936323fab9ed6270b03f32e1ce6266831bc178b6a13c2127096c05365b4"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0004.mp4",
+      "size": 76074122,
+      "sha256": "cfa9978617aabd40b8daf9bbad0c06c9966f3bb43fd6433160b351255f802369"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0005.mp4",
+      "size": 62170919,
+      "sha256": "1c6dae1ae50eae9f212017ab49d9beff3be7baedb7dcfaf41d8dc671e427ae53"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0006.mp4",
+      "size": 73825348,
+      "sha256": "0e249b73982e71b98431cf298f6065ad229580705e108b5e774f0d401cd3bf72"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0007.mp4",
+      "size": 69954256,
+      "sha256": "0a5b5448d1d3b2c06d482d5b17ff78442e798a4f03c4779f87e8329db3bc4332"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0008.mp4",
+      "size": 66499728,
+      "sha256": "0d0186051b37b667f183b5ded3329e31ae46058911a4dcb5222353de8398529e"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0009.mp4",
+      "size": 117516288,
+      "sha256": "65d2d1651f1380b8b69b8903c2be29c423827138c5f85a68e09109f6dd6aeff8"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0010.mp4",
+      "size": 70906728,
+      "sha256": "767b4a3b2eeacdb47a4c3240925465c742ec7769e7672e9fcdd32d35bda63752"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0011.mp4",
+      "size": 90754267,
+      "sha256": "0b469cd0a9f61bdffd69739a9f3dd168311c5cd5fce3725c5631fff2b30da527"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0012.mp4",
+      "size": 72795986,
+      "sha256": "be01c71e9813b0629772bc2d65ffd9a82150d60879a1b3a94c9421118ea53f66"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0013.mp4",
+      "size": 71615647,
+      "sha256": "4c2d681d9b49467832c2e02dfd1cccd438a80661362d12378851063562ddfa14"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0014.mp4",
+      "size": 105236104,
+      "sha256": "ae94bd1646915852c9a9fb0d580e856ed2e62b1108d00315f0dca05ccde1539d"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0015.mp4",
+      "size": 73111259,
+      "sha256": "03902707864852893cd715a202d0ab597c157d4d5157f492018563e6b591fbca"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0016.mp4",
+      "size": 85568776,
+      "sha256": "ead2f9fc7b702880dd1f92cbea9c8cac4c1cf95abc24de87555c9224eedf082d"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0017.mp4",
+      "size": 77758977,
+      "sha256": "99f22a8bd65dd3e57f9fabb86c318a91449d4feacfc8bd174436af9e8ab53477"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0018.mp4",
+      "size": 55340973,
+      "sha256": "0a8adf1c760767d71560094fd24819bad64072cbf5cec1d0ece0eb73d6fc3af3"
+    },
+    {
+      "path": "Warehouse_003/videos/Camera_0019.mp4",
+      "size": 73902297,
+      "sha256": "910ed0e305e4c6128e99a8f9a4a13c31b0d9d52a03ff145497a382f35d361eb6"
+    },
+    {
+      "path": "Warehouse_004/calibration.json",
+      "size": 44121,
+      "sha256": "4e20811a80b1776ff67d2c4e132e6ad947e2d96652d6e66a248b6c5eeb57ac66"
+    },
+    {
+      "path": "Warehouse_004/ground_truth.json",
+      "size": 257050140,
+      "sha256": "f49e810f614715e8f31ae363cf988db08a636b42ae1326dfffaf3c9195d2576c"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0000.mp4",
+      "size": 178768936,
+      "sha256": "7f1cd716ed2c0eb829bc521c99433dd5b63252926bf31342a03cc44df81d8957"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0001.mp4",
+      "size": 157515996,
+      "sha256": "060ee69466137d33a9172624d75be078fb4ffa6ef070e27ca7f94c07294afce8"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0002.mp4",
+      "size": 241514711,
+      "sha256": "72aba557ff922e95d3d03fae951237fec589ba7b7d159bba7adcb412056727a1"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0003.mp4",
+      "size": 108034821,
+      "sha256": "ba6f6c5855566560d2289fb783e3073fbc5f97f146d6ee920ee5fa7623bcb423"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0004.mp4",
+      "size": 145220726,
+      "sha256": "47a616e04dc21782a33da7d6214c05a48e85145bdbc64186a0e045d135b98024"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0005.mp4",
+      "size": 123055690,
+      "sha256": "5a9d94fea78af738159206f04559155f87ed2387cc6034e2c251e594616f1733"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0007.mp4",
+      "size": 142056851,
+      "sha256": "ff9e6cb23aef66870edfc16cd8912b5d2edcf1a968fffd8cf049e8ec40404091"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0008.mp4",
+      "size": 232450693,
+      "sha256": "da33f34202e92345abdde7fe3c517d447d6cc061254fcc6425689e332b1b0cf8"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0009.mp4",
+      "size": 205919306,
+      "sha256": "37d07d45bfc50a7ce269929e6b0fc78a7197ea0d1fbf4008db42c09e3e3f1af2"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0010.mp4",
+      "size": 186112687,
+      "sha256": "868b10547c51ea6fc3aefb01ce80aaf02c8d427a8caf993ad9bf710a7ca7c1d0"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0011.mp4",
+      "size": 233685382,
+      "sha256": "50cc3bd4b876595c4da9b6eca7a55c8e5702812ebc0095459eb61abf0cf6d883"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0012.mp4",
+      "size": 145528757,
+      "sha256": "d41c8110abc776fc13eb75fd9089ffa9109be17518e155544704e37e58501abc"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0013.mp4",
+      "size": 262886045,
+      "sha256": "545640c4f10015c735732c87ed11d4a24afc182cb99c9dcc8a73bfb1a9531104"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0014.mp4",
+      "size": 219502930,
+      "sha256": "3bf92e551266f0e1b1f953ef67de9704af40070a6caba42511288c259b7e36f5"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0015.mp4",
+      "size": 278708736,
+      "sha256": "1abaafb31e196be85730da76399ae4a93eb8ef1f2f3bfae0975801d1853217f0"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0016.mp4",
+      "size": 166803868,
+      "sha256": "10293eb549e76a45f55b967dd24d1943e306e4c60a795537a982768c5b82b7d8"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0017.mp4",
+      "size": 189673516,
+      "sha256": "a5c3cbbb72f51a0a76f980f34e6c46b6d731b22ddf2bd8a1bb552dcc0c4d6203"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0018.mp4",
+      "size": 124189238,
+      "sha256": "c2fe1d853bccb9a3d5362af7dabce8bb21222c956b7580e919bc91af6d1cf30e"
+    },
+    {
+      "path": "Warehouse_004/videos/Camera_0019.mp4",
+      "size": 184043837,
+      "sha256": "f3d980622dcef36b864a27f9fe49fcd663177c3d41ba2ea5458c765043dfeece"
+    },
+    {
+      "path": "Warehouse_005/calibration.json",
+      "size": 44121,
+      "sha256": "4e20811a80b1776ff67d2c4e132e6ad947e2d96652d6e66a248b6c5eeb57ac66"
+    },
+    {
+      "path": "Warehouse_005/ground_truth.json",
+      "size": 257050140,
+      "sha256": "f49e810f614715e8f31ae363cf988db08a636b42ae1326dfffaf3c9195d2576c"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0000.mp4",
+      "size": 81834043,
+      "sha256": "092dedcac8aed15eef573b0c6fd95394050f150e03b017f6958b16504eef1e4b"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0001.mp4",
+      "size": 77113182,
+      "sha256": "7881ba6cd3f6e4759d0b84e40a5fcd5a00d7cd07ded900b535266ef20f3d9934"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0002.mp4",
+      "size": 97930866,
+      "sha256": "0b6bd1e1ebb4afcf89a1974701940d53d9dd278fe9956006a67ecebb1b51874e"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0003.mp4",
+      "size": 73560729,
+      "sha256": "2f2a99c242df5275c60adbbcf5d9065faf54f31512738760387f09b0e7c16e02"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0004.mp4",
+      "size": 68212661,
+      "sha256": "de2e49b45eaac077652abb09e9f94c23fad86110af9b66a74ab290a23c119a06"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0005.mp4",
+      "size": 64055556,
+      "sha256": "ae7782ec972d4953ccc28a11c9246adb75ac004b061a3e619dbbaf60f0d9010e"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0007.mp4",
+      "size": 69107336,
+      "sha256": "3bd4ab25e703617636c8088d5f8ab8f77a3a2c0dcf459f62f7079adf21c08cbb"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0008.mp4",
+      "size": 100638871,
+      "sha256": "b6392be32a6a6a3cb88985981e75be65324350d61a02066874a9193a0fe49094"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0009.mp4",
+      "size": 79004928,
+      "sha256": "7935c59d98d3ffeb88f8d4ce004bff211a57521c67ccd02d63de31c27c13c124"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0010.mp4",
+      "size": 80148269,
+      "sha256": "2d67f565bb4684dd92f895b23f908c4f60f1b2b34a125ce29713ebf14e314330"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0011.mp4",
+      "size": 94481595,
+      "sha256": "a559c1712639d07711afc2c7404af41576717f3c2b9bf2bacbc76b075c7ecf9b"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0012.mp4",
+      "size": 71246583,
+      "sha256": "3ff7f9569593127897ad3008892b5bde829c18bbc8bbc51ff1bc8f75ebf786b2"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0013.mp4",
+      "size": 104236790,
+      "sha256": "7f80a2c75ff7d0a8dc908e49819b738bb07e3689615e8477229b31d1b9b4a999"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0014.mp4",
+      "size": 87860408,
+      "sha256": "a9c7095c036534f3c6c05be34d5dbcc82d2177442eb2264ac2c489a9f64743e3"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0015.mp4",
+      "size": 102125797,
+      "sha256": "da5784e422b27d80c91aa181f26052bfcaf3595a1adb01be155c765970dd5853"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0016.mp4",
+      "size": 73356269,
+      "sha256": "407e6f2722920c6c0e79df05aaf0f8b77dab19ff5a6544f5113db98b4f8e3da9"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0017.mp4",
+      "size": 81122081,
+      "sha256": "018e56f9942c97d588d8d7f8271e7837b61afa48c3044332de467cbe46b8a1ec"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0018.mp4",
+      "size": 65663013,
+      "sha256": "4a9b4f9ab3923a1871283c250a3ec3b253fb47058a860628a9c1f7a7c17a7f63"
+    },
+    {
+      "path": "Warehouse_005/videos/Camera_0019.mp4",
+      "size": 76437700,
+      "sha256": "e4662b5566c8779dd597d89dcb35dfd44a37ed14577e57d0767d45285d1b42d6"
+    },
+    {
+      "path": "Warehouse_006/calibration.json",
+      "size": 41823,
+      "sha256": "ea29258c9fa7068ccbadce0c00a79e7529492453697fc663c21a5d48f147058c"
+    },
+    {
+      "path": "Warehouse_006/ground_truth.json",
+      "size": 168504319,
+      "sha256": "9023ec629e5e803ac447e2963ed82197725218a9cc9a126865aabd74b389c9b9"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0000.mp4",
+      "size": 152523761,
+      "sha256": "009f5d1ba02f609e4655a999c946f4bfe6350d29a1e8848cf951e63d9b3ba301"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0001.mp4",
+      "size": 198584904,
+      "sha256": "30f01b87f154af3544abc74aba0f710a448cd303d01ae52c2baa0211ef512ba5"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0002.mp4",
+      "size": 122558568,
+      "sha256": "afba8bb5088b7aef228b7b7545388eaa19539bbb54640526861df88a739bc917"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0003.mp4",
+      "size": 132861296,
+      "sha256": "3c090e0ce6c3cf3d40c41ada0fffcf233ec77bdc172e68581724ab629a4a5e1a"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0004.mp4",
+      "size": 114899366,
+      "sha256": "24e876b854111633f765cf4e660783e67a1971dbef407ecddef75f1ac680300d"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0005.mp4",
+      "size": 182260322,
+      "sha256": "2e7ef81e534c7b79fe5e2d1ace1149c532d10552441b5cd4eaf3d4566fb8f052"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0006.mp4",
+      "size": 214591828,
+      "sha256": "56c91443955e4bd9cb5f35c67a64d910686bf645205e10510ed5e27e2ce3e4a6"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0007.mp4",
+      "size": 134302476,
+      "sha256": "fc53f6983e727de39320ec0bf5e044ddc023b8b5cdff52b6db60a412a843b358"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0009.mp4",
+      "size": 155438017,
+      "sha256": "c7ba9eecbc087af958d5a0f365b168cbb40e86ef1befab3191b035a3d3ac093d"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0010.mp4",
+      "size": 147469986,
+      "sha256": "5a90898e7ce11b85a37dbd4e7b932acae96f112e26eeadea7544cb3f671d8a04"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0012.mp4",
+      "size": 146319410,
+      "sha256": "4ac067f355ceb79192d7f3243e957fc562b3d8b7fc4043065c2fc8f69bc9270c"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0013.mp4",
+      "size": 183934878,
+      "sha256": "4c8fc7ffad36daa54c0f117553501477c8a836b7a95bd61cdb42be5ca7ef8002"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0014.mp4",
+      "size": 76973809,
+      "sha256": "98520867b6bc43d5446abe9bdab4e4cd7535822b0c0908f88344094768f76a76"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0015.mp4",
+      "size": 183430442,
+      "sha256": "bdcf00b3a88593f8417b97976dac18b19170c8e39b93db788a72eceff011f63c"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0016.mp4",
+      "size": 178076405,
+      "sha256": "3afb1b4e593e76edb2efb5f8c3653c329fbe4b302037867f37aebe19da33c9b3"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0017.mp4",
+      "size": 215433961,
+      "sha256": "44c206aa8a487aa3643f129592d20c2511b8842177f6b9a390c7a8e6b9ca567f"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0018.mp4",
+      "size": 142253960,
+      "sha256": "981350feece756f4b43807f5cddf043b036b69b56049e00d7807590b4e9617d5"
+    },
+    {
+      "path": "Warehouse_006/videos/Camera_0019.mp4",
+      "size": 146702868,
+      "sha256": "430a4b073058412e16f1c021ebd32ff5fba8b244c51e057aeeedc76aa8278a76"
+    },
+    {
+      "path": "Warehouse_007/calibration.json",
+      "size": 41823,
+      "sha256": "ea29258c9fa7068ccbadce0c00a79e7529492453697fc663c21a5d48f147058c"
+    },
+    {
+      "path": "Warehouse_007/ground_truth.json",
+      "size": 168504319,
+      "sha256": "9023ec629e5e803ac447e2963ed82197725218a9cc9a126865aabd74b389c9b9"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0000.mp4",
+      "size": 73726080,
+      "sha256": "c9e4aa34853bc9762e0d0a0b71522daca55384e432dacb66494a59ee5300819a"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0001.mp4",
+      "size": 83636006,
+      "sha256": "1cf9a9bb1d845481565c547461057dfb0d1f917fbc8b3a2e73d6d9a9ab1fb990"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0002.mp4",
+      "size": 71444386,
+      "sha256": "617e0466b42daef14b2afa93c6568dcf124ad52f56c226bf0da0e3aa93b3a0aa"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0003.mp4",
+      "size": 83138976,
+      "sha256": "890824a2de6cc38e843e8824d02d521f76d448cbb11221bdf18b3b08c53ae0d2"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0004.mp4",
+      "size": 73317560,
+      "sha256": "648431d73a70863f3ca357f2a37e9b71ce6cfb125cdb051138b4898237f44749"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0005.mp4",
+      "size": 75476231,
+      "sha256": "3cdec39470f2ac9a1f71217954b4d4a44e0140c256af7d2553f6e03951f64234"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0006.mp4",
+      "size": 87963923,
+      "sha256": "11399e38fa550cbeeb4b21e2d3845d5d98dc6240972e8b203f4a38c664cc8de3"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0007.mp4",
+      "size": 81226429,
+      "sha256": "65d9c146d780ceef0aabb09ba7620ff9ea0a849f4245f8deb7d0890d5c2c3471"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0009.mp4",
+      "size": 74764079,
+      "sha256": "3cc42d5121606bc0cbf0cbe138d92b02d6e7e518ed6efed7d6317a94ff878bd8"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0010.mp4",
+      "size": 65354236,
+      "sha256": "62c4bd46b14bcd3e57a0eba449fe64902c8dd476e19be18de568516a1b97f32a"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0012.mp4",
+      "size": 70222215,
+      "sha256": "1d59e0af7bd7dd4fe7774db750ec23d738e77193af619cfb98c9ed3ab8b876b9"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0013.mp4",
+      "size": 78357037,
+      "sha256": "cc98c7d92041735dcc6f3c839d8e94d614437b09ba6780739087162fc7dd527a"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0014.mp4",
+      "size": 62053312,
+      "sha256": "c9290166a887af0226627fc5d12d91ac183a4aacd6d8f58efded9f3f676005e8"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0015.mp4",
+      "size": 96033088,
+      "sha256": "d7d799bced339574b43b78512469a811f0fe524301c3bb0d366ff12abdd7cc0a"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0016.mp4",
+      "size": 77638082,
+      "sha256": "a3666093b1fa13461fd84c7f126c771c7318f8bb645675e2cced59555bbc5020"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0017.mp4",
+      "size": 78700095,
+      "sha256": "9ce85c3f4cf86c328c0b92c2a6fe6465b72c6685acaf6f7710e0ae10d7a3c802"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0018.mp4",
+      "size": 62396313,
+      "sha256": "372f28576b84881f62733cfd71de60d5f032ba73f62e927e73f6ed545f022f88"
+    },
+    {
+      "path": "Warehouse_007/videos/Camera_0019.mp4",
+      "size": 81118120,
+      "sha256": "e4bbba89d2e566cb80df0f36fe4d43c8d405fce3d28a7442a3843890d8d135f9"
+    }
+  ],
+  "bytes": 20599966625
+}

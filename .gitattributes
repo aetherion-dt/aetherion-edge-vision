@@ -553,3 +553,5 @@ warehouse.js text eol=lf
 warehouse.html text eol=lf
 warehouse.css text eol=lf
 warehouse-copy.js text eol=lf
+research/zoom-inputs.json text eol=lf
+research/zoom-plan.json text eol=lf
