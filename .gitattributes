@@ -574,3 +574,6 @@ research/zoom_rules.py text eol=lf
 research/zoom_devices.py text eol=lf
 research/zoom_examples.py text eol=lf
 research/zoom_export_check.py text eol=lf
+research/hare-plan.json text eol=lf
+research/hare_sample.py text eol=lf
+test_hare.py text eol=lf

@@ -962,6 +962,8 @@ research/fusion.py
 research/gap_check.py
 research/gap_eval.cjs
 research/gap_results.json
+research/hare-plan.json
+research/hare_sample.py
 research/home_compare.py
 research/indoor-grid.json
 research/indoor-plan.json
@@ -1235,6 +1237,7 @@ test_field_intake.py
 test_focus.py
 test_focus_camera.py
 test_frame_clock.py
+test_hare.py
 test_home.py
 test_indoor_clock.py
 test_indoor_release.py

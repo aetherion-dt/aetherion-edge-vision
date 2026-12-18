@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "base": "a0edb4fd9a82fe1f776dec7960f0797ba25c84cd",
+  "question": "On unseen, staged indoor recordings, does a causal pose sequence rule flag fewer daily activities than a single-pose rule? At what cost in missed falls and abstentions?",
+  "status": "Frozen before requesting clip bytes, decoding clips or running inference. Read the original description, split tables, checksums and ZIP directories only. No model selection or threshold changes on this sample.",
+  "source": {
+    "title": "An indoor surveillance video dataset for fall detection under bright and low-light conditions",
+    "date": "2026-11-22",
+    "doi": "https://doi.org/10.5281/zenodo.24432867",
+    "record": 24432867,
+    "revision": 7,
+    "updated": "2026-12-08T05:18:44.872116+00:00",
+    "credit": "R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed and A. N. Zereen (2026). HARE: An Indoor CCTV Video Dataset for Fall Detection under Bright and Dark Lighting Sessions.",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "restriction": "The authors ask for research use only, citation and no attempts to identify participants. Respect these requests. Use CSV-listed clips only. Do not publish clips, stills, keypoints, per-clip outputs or participant labels. This study publishes aggregate counts and code.",
+    "clips": "A single person per clip. Four fixed corner cameras, with no camera identifiers. Supervised simulated falls onto a mattress. Lighting, recording mode and participants vary by session. No event onset annotations.",
+    "files": {
+      "HARE_DAY.zip": {
+        "size": 9869139018,
+        "md5": "0cb1fbab3f7d1c292dd8cd3de803ae55"
+      },
+      "HARE_NIGHT.zip": {
+        "size": 2681619079,
+        "md5": "b236e79a8c025a03823b74e9a3546f3c"
+      },
+      "README.md": {
+        "size": 3320,
+        "md5": "72f9b15138b508422ec4225346192260",
+        "sha256": "dd174d31a3e29283742dce694ccf801b477c3e97e79613256c2b88e17f4daeb7"
+      },
+      "SHA256SUMS_DAY.txt": {
+        "size": 438382,
+        "md5": "997c096866a73df28adee5d1dee665a7",
+        "sha256": "4cddb557c84881a4eaf35adf3ec6dbc5dc43e65f6a19089e6f8d16c70ba78cd4"
+      },
+      "SHA256SUMS_NIGHT.txt": {
+        "size": 145988,
+        "md5": "9e8fda13090528e4ee9ef8cf2a0f9829",
+        "sha256": "045db72a6621b8598b0ad8f79c0853f8b1a2f0c0e80f35dc1ce30e71ce629f5b"
+      },
+      "hare_day_split.csv": {
+        "size": 313704,
+        "md5": "8cf915fd667d59fcf7c21bba80a89f9a",
+        "sha256": "be3cd574d444a1277c9fc3656720c756d63e33ebe56a5834397faa92659070d6"
+      },
+      "hare_night_split.csv": {
+        "size": 100646,
+        "md5": "82897888ebcf6a991da0d4bf49c42f49",
+        "sha256": "930ab40dd131bbf9564f38c67c3e5b74fa2f1d4527e04413dc00d4a4138ad765"
+      }
+    }
+  },
+  "design": {
+    "classes": [
+      "Fall",
+      "NGD",
+      "NGU",
+      "SIT",
+      "WALK"
+    ],
+    "task": "Binary clip screening. Fall is positive. Getting down, getting up, sitting and walking are negatives. Never relabel NGD as kneeling or picking up an object.",
+    "unit": "A CSV-listed clip, potentially correlated within participant, scene, recording or viewpoint. No assumption of independent events. Use rel_path, never basename.",
+    "selection": "Only test rows with a known participant. Exclude every participant present in both sessions, including overlaps with validation. Exclude duplicate byte content across the two CSVs and matches in the published 160 GMDCSA-24 or 100 CAUCAFall hashes. Require at least three clips in each category, allowing SIT to be absent. Within each eligible participant and activity take the first three paths ordered by the SHA-256 of the UTF-8 string AEV-HARE-1, a zero byte, and the unmodified UTF-8 relative path. Tie-break by relative path. Stop on any mismatch. No replacements.",
+    "cohortDigest": "SHA-256 of the sorted selected clip SHA-256 hex strings, each followed by LF. No individual video hashes in the results.",
+    "DAY": {
+      "csv": 4299,
+      "archives": 4299,
+      "test": 864,
+      "knownDisjoint": 782,
+      "eligible": 3,
+      "complete": 3,
+      "n": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "bytes": 83563762,
+      "sha256": "9a6af1a7f9061f3389239f9061f434fd24afa2b31bd7856579639d211bdc5ec2"
+    },
+    "NIGHT": {
+      "csv": 1439,
+      "archives": 1440,
+      "test": 1439,
+      "knownDisjoint": 646,
+      "eligible": 3,
+      "complete": 2,
+      "n": [
+        9,
+        9,
+        9,
+        6,
+        9
+      ],
+      "bytes": 92469839,
+      "sha256": "45438d0d6afab08b2ccb03d6c98aa3bd1e7b523c9d5841a8e7b3fb26c3cfa560"
+    },
+    "exclusions": "Two participant labels in the low-light test table also occur in the bright train or validation tables. An additional NIGHT archive entry is absent from the CSV and repeats a listed digest. Never use it. 133 NIGHT basenames repeat. Two repeated DAY contents are outside test.",
+    "scope": "Separate external transfer pilot. Not the authors' benchmark. No participant re-identification or presumed cross-dataset identity checks. This deliberately balanced subset does not estimate prevalence or operational precision."
+  },
+  "models": {
+    "fall": {
+      "name": "YOLO11n-pose",
+      "path": "mobilint/YOLO11n-pose/resolve/b7515e6c4ff0d30d5b3893dd668df2b2570fb581/yolo11n-pose.onnx",
+      "sha256": "03d1f811198048b80f65b6ceeb6eb06f53fbcb818609c39539c9cae2f852966b",
+      "terms": "AGPL-3.0; obtain separately and review model terms"
+    },
+    "multi": {
+      "name": "YOLO26n-pose",
+      "path": "Younicorn/yolo26n-pose-ONNX/resolve/d4b466c1ba3b73dec92d004343a57fa5a915f2b1/onnx/model.onnx",
+      "sha256": "1ae2d703adde222642da15936666b990ce91505cc57845c66dbcefc2e72f96e9",
+      "terms": "AGPL-3.0; obtain separately and review model terms"
+    }
+  },
+  "files": {
+    "research/field.py": "0c768797fccbeafbd4087399245c4d99782eb303266a14a4ab5428523cc9c447",
+    "research/temporal-trial.cjs": "616afaccb926c4d272e50fc19a3c4a73ca59eab40d205ca28da6d19e988c73fe",
+    "research/trajectory.py": "2967f6405a31a1b17d03a9882f74db37893e06c52f0355e136f33684e5f2561a",
+    "research/expanded.py": "a5dfe61ae88f0e7bf0e564a7117b5b6656aae7c3b8eb10b0e665672ac86cbb5e",
+    "gap.js": "0c7fa91af29ff8dab219f79446897a89b0bfcd799ba2dcb3bff1ba462e8244dd",
+    "expanded-head.json": "30ffc333383e25e2e685f6173e8c66d8dd57f0b7c3c892f0b9ae1f4b1e3cc1c0",
+    "outputs/temporal-trial.json": "de6556671647df7dba5e4afd36f567f3037f6ca1002965fda46b2d5ca7aeb778",
+    "research/cauca5.json": "832049aee153af511cdc9a29ba0d1089cf42b13e5feff5d4216270fd52d88c1f"
+  },
+  "method": {
+    "decode": "OpenCV CPU, all decodable frames in presentation order. Verify frame count, positive rate, constant geometry and no time discontinuities. Use the first frame and nearest frames to each 0.2 s tick below duration using the measured constant frame rate, ties toward later frames. Report rates and deviations from 30 Hz. Stop on unsupported inputs.",
+    "pose": "Fit inside 960 x 540 without stretching, centre on RGB 10. Use research/field.py poses, CPU FP32, one thread. Accept exactly one box at rounded score >= 0.25 after NMS. None or several gives a missing observation. Divide rounded x,y by 960,540. Discard facial points and keep the remaining 12 body joints in memory only. Do not track people across clips.",
+    "conditions": "At 5 Hz and 2.5 Hz (even ticks only), compare intact, blackout of the bottom 35% of the 540-row canvas before inference (rows 351 onward), and censoring joints with y >= 0.65 after inference on the intact canvas. Never combine these interventions. These artificial stress tests do not simulate naturally occurring occlusion or live frame drops.",
+    "rules": "Same pose array for all rules within a detector and condition. Use score from the pinned temporal-trial.cjs. An eligible observation needs both shoulders and hips at confidence >= 0.3, y below cutoff. Instant needs any eligible observation, with a flag on any sufficiently horizontal torso. Causal TCN needs three consecutive eligible observations and flags on any such logit >= 0. Reset state per clip. Return hold on insufficient evidence. Also score the pinned trajectory.py whole-clip linear model separately, using published parameters and its own feature eligibility. Both learned heads fit on 48 GMDCSA-24 v2.0 clips from participants 1–3 only.",
+    "primary": "YOLO11n-pose, 5 Hz, intact. Report raw paired differences temporal minus instant in false flags per negative, flags per positive and holds per clip. Include undecided clips in all three denominators. Use all 87, then show DAY and NIGHT separately. No single winner criterion.",
+    "secondary": "Both detectors, all six conditions, all three rules. Give positive/negative/hold counts, precision (TP / all flags), recall (TP / all falls), false flags / all negatives and hold / all clips. Leave zero denominators undefined. Include paired 3 x 3 transitions for instant vs temporal on falls and daily activities. Break down daily activities, repeat on the five complete participants, and give the range of primary deltas leaving one participant out in turn. No statistical independence or lighting-effect claims.",
+    "repeat": "Two fresh CPU processes. Check all 87 SHA-256 values per run and compare aggregate output bytes and a single digest over ordered inputs and decisions. Report differences, never remove difficult clips. Do not infer precision per operating hour, measured detection delay, or safety from clip labels."
+  }
+}
