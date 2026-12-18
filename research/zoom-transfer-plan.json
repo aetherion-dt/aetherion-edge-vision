@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "revision": "e56aa93d41ac24de300a2876895c7ca6b42369ae",
+  "question": "Does a selector trained on four synthetic warehouse scene pairs help choose one extra crop on three previously studied real-camera recordings, beyond a motion rule or location alone?",
+  "scope": "A new test of synthetic-to-camera transfer. The source pair counts, earlier detector studies and three real examples are known. The original synthetic study remains unchanged. No one-crop predictions from this new real-video experiment, synthetic selector choices on those videos or scores from this comparison have been inspected. No tuning on these recordings. These are staged scenes filmed with physical cameras, not new field evidence.",
+  "inputs": {
+    "dataset": "Multiview Extended Video with Activities (MEVA), Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA)",
+    "edition": "KF1 1.0, drops-123-r13 and DIVA-phase-2/MEVA/kitware KPF types and geometry",
+    "source": "https://mevadata.org/",
+    "license": "CC BY 4.0",
+    "terms": "https://mevadata.org/resources/MEVA-data-license.txt",
+    "annotations": "421841a75577b697c314e952e585aecbb1b99e17",
+    "records": "Use all three streams, license file, hashes, KPF types and geometry exactly as in tiles-plan.json. Use those files only. No other views. G340 and G424 overlap in the same parking lot. G423 is a passage. No cross-view identity or time alignment.",
+    "cameras": {
+      "G340": {
+        "role": "parking A",
+        "images": 299,
+        "unlabeled": 109,
+        "references": 869,
+        "keyframes": 137,
+        "bands": [
+          494,
+          366,
+          9
+        ]
+      },
+      "G424": {
+        "role": "parking B",
+        "images": 299,
+        "unlabeled": 0,
+        "references": 2318,
+        "keyframes": 126,
+        "bands": [
+          551,
+          1597,
+          170
+        ]
+      },
+      "G423": {
+        "role": "passage",
+        "images": 299,
+        "unlabeled": 112,
+        "references": 424,
+        "keyframes": 76,
+        "bands": [
+          29,
+          271,
+          124
+        ]
+      }
+    },
+    "grid": "Decode all frames in display order with PyAV 19.1.0 as BGR24, one thread. Require 30 Hz and original dimensions. At integer s=1..299 for each camera take frame 30*s and frame 30*s-15. Exclude second zero for lack of a preceding half-second. Process all 897 frames even when no person is labeled. For G423 (1920 by 1072) replicate the last row eight times at the bottom in both frames. Keep labels in source coordinates. No resize for the other two views.",
+    "labels": "Use previously audited tiles_inputs.references. Clip KPF person rectangles to image bounds, merge identical rectangles at one instant and preserve their fixed order. Count one reference per time and camera even if repeated. The annotations cover selected activities. Lack of a label cannot establish absence. A prediction without a match is not necessarily wrong. No person keys leave the annotation reader.",
+    "pins": {
+      "outputs/zoom-proposals.json": "5b868ba4dcc1f41521a2726821090ab8588e72ff41d82c6a353345bea01ad392",
+      "outputs/zoom-results.json": "7d04dd2ea3fd742181965c072d008cf118b778d1b29276862a3814fc9f9d303a",
+      "outputs/zoom-selector.json": "efcd08330f17996458999d78a1afd53ccddb5f8e473f693cc886a35e8524b40e",
+      "outputs/zoom-weights.json": "ec5f370807039aad0c8d89037b36c821d9aff8a021841f9130edaef86035c037",
+      "research/tiles-plan.json": "35b134fd3d92298324353d4e892aeadc57e352676e9e3794bf27955448f6b10c",
+      "research/tiles_inputs.py": "6748b34000f56704ba40e84bdf5037b02378076ec93ed1402b97e243490a196b",
+      "research/zoom-plan.json": "15ae54835db71772b9b219771d0508a1d7dea1385e5e9d36d68c49d7a84d16ec",
+      "research/zoom-selector-plan.json": "37d1cf7efeaa61f5da65de4a46a2b39bbb82854bd8f67b2e0ea70b97d2da467a",
+      "research/zoom_selector.py": "6e49d6c4b3315424638a6e6e94122d883e84c52e5a0d6c6b86ccc06c4c1e868d",
+      "research/zoom_measure.py": "f36c9b7c4b9fab73f0d35013dffa1fee6780a15ff94bf1aba2eb1054ddeb2d02",
+      "research/zoom_rules.py": "4c5435c272460ebed6c8d92eca2cb1477f46dac4e734943f02645af1b603e48b",
+      "research/zoom_score.py": "564de79fdd8bbd5025c44d9166d65af345b0d604c55c6774afbffcc117eca127",
+      "research/warehouse_score.py": "399b5c9da4c8f6c122179d13b8adc289f196b026c6d7763093635bb223922fba",
+      "research/warehouse_measure.py": "e6b3f6cd1730f16353beb577204f62f719746439a5e4d317dd558dff5c17c14f"
+    }
+  },
+  "fit": {
+    "design": "Refit the same selectors from scratch on synthetic pairs 000/001, 002/003, 004/005, 006/007 from pass A using zoom_selector.py. For each detector fit position, content, shifted and full with the exact original features, target, ridge penalty, rounding and ties. No real frames, timing, labels or camera IDs in any fit. Rebuild and check the all-feature vector against the published demo refit. Keep this use of all four training pairs strictly outside the earlier held-out tables.",
+    "inputs": "Choose each region from current full-frame proposals and motion summaries only. The previous image supplies brightness changes. Exclude all labels, crop outputs, future frames and other views at decision time. Fixed location selection cannot see content. Shifted targets are a diagnostic only.",
+    "detectors": "Use the same two CPU models, pre-processing, crop geometry, person classes, candidate floor, thresholds, exclusion masks and merge as zoom-plan.json. Each comparison gets the full image plus one of 15 overlapping 480-pixel crops. The full image alone is an additional reference. A full grid is measured once per repeat to reconstruct alternatives.",
+    "choices": [
+      "baseline",
+      "center",
+      "uniform",
+      "motion",
+      "residual",
+      "position",
+      "content",
+      "shifted",
+      "full",
+      "hindsight",
+      "all"
+    ],
+    "definitions": "Apply each deterministic policy as specified. Uniform is the analytic mean over all 15 crops for each input. Hindsight chooses one crop by the most 1–47 px matches, then 48–95 px matches, then total matches, then fewer unmatched predictions, then the lowest index. It uses labels. All uses 16 outputs and is a different budget. Do not choose a policy after seeing the outcome."
+  },
+  "evaluation": {
+    "main": "YOLO26s at 0.35, IoU at least 0.50. Report learned selection minus motion outside full-frame boxes, matched single-view 1–47 px references per 100 of 1,074. Include gross gains, losses, net change, and the change in unmatched predictions of any size per 100 of 897 images. A reference is one clipped KPF box. The paired-render endpoint is not defined for these videos. Do not pool with any synthetic counts.",
+    "control": "Same contrasts for full learned selection versus position alone. Also describe the analytic uniform reference, raw motion, center, content alone, shifted training target, full field, hindsight and all locations. Use the other detector RF-DETR Seg Nano at 0.50 as a separate secondary check. No threshold search or detector ranking.",
+    "match": "Use zoom_rules.hits with the original one-to-one assignment at each IoU. Preserve full-frame matches. Use original image height bands in pixels (1–47, 48–95, 96+). Report keyframe-only small matches as a subset of matched references after normal matching. Do not reassign. Repeat the counts at IoU 0.30 and 0.70 with frozen detector thresholds and decisions. Recompute only the label-based hindsight policy for each IoU.",
+    "dependence": "Report all three cameras, leave-one-camera-out changes and changes within consecutive clock blocks 0..59, 60..119, 120..179, 180..239 and 240..299 seconds. Show denominators and no rate when zero. Count agreement between motion and learned selection, the location histogram, and changes between consecutive selected regions per camera. Show count of unlabeled frames and proposals without reference match on them separately. No IID intervals, significance, accuracy, precision, safety or deployment claims.",
+    "repeat": "Two independent decodes and CPU runs in fixed order with 5 blank warmups per detector. Each has 28,704 measured detector calls. First run is primary. Compare pixel digests, complete candidate records excluding timing and the resulting counts. Report any divergence without dropping images or swapping runs."
+  },
+  "release": "Publish the plan, code, aggregate counts, camera and 60-second summaries, anonymous counts for each second, checksums and browser audit. No source AVIs, raw annotation files, names, actor keys, tracks or recording-wide candidate boxes. The existing three teaching stills and their individual outputs can be reused in a marked demo under CC BY 4.0. Include only motion differences or brightness summaries for those stills. Do not change the default or present them as fresh validation."
+}

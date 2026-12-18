@@ -1253,6 +1253,7 @@ research/zoom-inputs.json
 research/zoom-measure-requirements.txt
 research/zoom-plan.json
 research/zoom-selector-plan.json
+research/zoom-transfer-plan.json
 research/zoom_alignment.py
 research/zoom_choice_devices.py
 research/zoom_devices.py
