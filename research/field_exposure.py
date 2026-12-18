@@ -22,6 +22,7 @@ PIN = "d5271e31cb33257f8585decc2457955b4dd8f16cf0b316128f37b420d9e819eb"
 EXCERPT = "44b4f87c420d9f65c226853699b9c43d7165502bd1db3965ec5256f1ae3ff771"
 RECEIPT = "research/field-exposure.json"
 TORSO = "5f9f591863c4aae2c7bbf09669e3c90bc2337580cf61dd204c20f28c40251d9c"
+INDOOR = "65f741d5d577f7a41593672a78e5e1c15ea98d31f9dbfafb79e334b4c5068022"
 COUNTS = dict(coco=900, warehouse=72, construction=200, flame=27, smoke=22, screened=8)
 check = media.require
 
@@ -68,6 +69,10 @@ def inventory(receipt):
     groups["fixedViewExcerpt"] = {v["sha256"] for v in clip["assets"].values()}
     groups["constructionSite"] = {r["sha256"] for r in media.read("research/site-trial-inputs.json")["images"]}
     groups["aerial"] = {r["sha256"] for r in media.read("outputs/aerial-inputs.json")["frames"]}
+    check(media.digest("research/indoor-sources.json") == INDOOR, "Check indoor study exclusions")
+    indoor = media.read("research/indoor-sources.json")["members"]
+    groups["indoor"] = {v["sha256"] for k, v in indoor.items() if k.endswith(".mp4")}
+    check(len(groups["indoor"]) == 28, "Incomplete indoor camera inventory")
     check(all(re.fullmatch("[a-f0-9]{64}", k) for v in groups.values() for k in v),
           "Malformed additional fingerprint")
     return groups

@@ -891,6 +891,10 @@ research/gap_check.py
 research/gap_eval.cjs
 research/gap_results.json
 research/home_compare.py
+research/indoor-grid.json
+research/indoor-plan.json
+research/indoor-sources.json
+research/indoor_clock.py
 research/industrial-scores.json
 research/industrial-truth.json
 research/industrial_eval.py
@@ -1137,6 +1141,7 @@ test_focus.py
 test_focus_camera.py
 test_frame_clock.py
 test_home.py
+test_indoor_clock.py
 test_industrial.py
 test_journal.py
 test_lab.py

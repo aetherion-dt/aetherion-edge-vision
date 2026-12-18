@@ -109,9 +109,10 @@ class AdditionalExclusions(TestCase):
         active = exposure.supplement(original)
         self.assertEqual((len(original[1]), len(original[2]), len(original[3])), (348, 36, 1))
         self.assertTrue(original[1] < active[1])
-        self.assertEqual((len(active[1]), len(active[2]), len(active[3])), (1972, 36, 3))
+        self.assertEqual((len(active[1]), len(active[2]), len(active[3])), (2000, 36, 3))
         self.assertEqual(register.run("history")["previouslyUsed"], active[0])
-        self.assertEqual(active[0]["additionalFullSHA256"], 1624)
+        self.assertEqual(active[0]["additionalFullSHA256"], 1652)
+        self.assertEqual(active[0]["groupSizesBeforeUnion"]["indoor"], 28)
         self.assertEqual(active[0]["groupSizesBeforeUnion"]["torsoValidation"], 296)
         self.assertEqual(active[0]["reusableAsUnseen"], 0)
         for group in exposure.inventory(exposure.snapshot()).values():

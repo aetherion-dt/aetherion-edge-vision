@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "design": "MmodalFire recording-day study, iteration one",
+  "base": "2d20661270fc58568db5022dcfa8b12ddf40ca8e",
+  "question": "Does adding within-recording variation in six physical channels to two visual scores improve separation of fire-material sessions from the dry ice, humidifier and blank controls on held-out recording days?",
+  "timing": "This protocol precedes all model inference, reading signal amplitudes for features, fitting and scoring on MmodalFire. We saw the archive structure and headers, a few example raw rows, time stamps, workbook, frame edges for redaction, packet metadata and completeness. These informed eligibility and alignment. The graphs and thresholds are from the preceding FIRESENSE study. No new choices based on model outcomes.",
+  "source": "Qixing Zhang et al., MmodalFire v1, 10.6084/m9.figshare.28804448.v1, CC BY 4.0. See indoor-sources.json for all creators, hashes and derived groups. Separate from the paper's edited clips, test splits, tasks and metrics.",
+  "pins": {
+    "indoor-sources.json": "65f741d5d577f7a41593672a78e5e1c15ea98d31f9dbfafb79e334b4c5068022",
+    "indoor_clock.py": "bc76d5bd95f9447ca813a80ee4e9b3222cac20244d3a494af1c49e09799d53a8",
+    "indoor-grid.json": "5b731dbf017ce265252766da41675f0e4923275dc6076c22e87e17e7bfbf7c77",
+    "plume-plan.json": "e4522a17c78b5d607be3bafb98abf69a81a6b4428ba096cbfef5a6665690c730",
+    "plume_collect.py": "f0ccd2ba3cbc60af33bcfffb37b63100be9e3d0295a8c28a05aead6457d4add4",
+    "plume_score.py": "0361b6e88ad1fa093ceaccf399f0170efbc73aed3fa47f28c52a952600189d47"
+  },
+  "coverage": {
+    "packets": 2974228,
+    "scannedKeys": 59226,
+    "unreadable": 4,
+    "sessions": 33,
+    "sensorRows": 1571780,
+    "total": 4584,
+    "paired": 4565,
+    "cameraMissing": 0,
+    "sensorMissing": 19
+  },
+  "cohort": {
+    "unit": "One continuous paired sensor session. Use all 33 intersections in the manifest. Do not divide the four heptane and one blank files by sub-trial. The post-experiment and mismatched test files are out.",
+    "target": "Workbook material session (24, including both obstructed recordings) versus control (9). This is a weak session label. A fire-material session can have long intervals without visible flame or smoke. No onset or per-frame truth. The blank session is retained as a separate stratum.",
+    "split": "Hold out one whole calendar day at a time. Each eligible session is scored once from other dates. Never use the source name, date, recording length, condition, light, clip, camera number or time as predictive features. A duration-only diagnostic is explicitly separate.",
+    "calendar": [
+      2,
+      3,
+      4,
+      8,
+      10
+    ],
+    "mixed": [
+      4,
+      10
+    ],
+    "localMonth": "2022-08",
+    "nuisance": "Shared room and device, changing light, acquisition schedules and class-dependent experiments can confound results. The day split does not establish generalization to another room or site. No test of pretraining overlap."
+  },
+  "time": {
+    "grid": "Use the intersection of the sensor's second timestamp column and the workbook interval, inclusive start and exclusive end. Restrict to complete five-second blocks at local multiples of five. A log file spanning adjacent workbook rows keeps their union. No interpolation or clock correction.",
+    "camera": "FFmpeg 8.1.1 software HEVC on the original 1920 by 1080 images. Use the decoded keyframes only. Require strictly increasing PTS, packets and decoded frames in correspondence except a possible flagged final packet, and a legible day and HHMMSS readout. Fit the character masks on 28 first samples, check against 83 later transcriptions. No model sees these calibration inputs in a separate tuning pass. Reject every non-exact character. Max allowed within-file spread of displayed seconds minus PTS is two seconds. Skip the final part of stream 26 after second 5000 because of a decoder error near its end, well outside the retained recording.",
+    "choice": "For a block beginning at t, choose an exact displayed second t+2, else t+1, else t+3. Ties use lexicographic source name and then smaller source PTS. A source frame may enter at most one block. This is nominal second-level pairing. No claim the independent clocks agree physically.",
+    "signal": "A valid block needs at least 40 time rows in each of the five seconds. Use the lower median of each of the six raw channels over the full block. No unit conversion, padding or imputation. Do not use a row from the next interval. Preserve missing blocks in their original positions.",
+    "paired": "Paired features require the same common grid for camera, sensor and both. Withhold a session with fewer than 12 paired blocks or under 70% paired coverage. Keep such sessions in the coverage report. Visual-only presence diagnostics retain all camera observations including the sensor gap."
+  },
+  "visual": {
+    "graphs": {
+      "fire": [
+        640,
+        [
+          "flame"
+        ]
+      ],
+      "smoke": [
+        320,
+        [
+          "flame",
+          "smoke"
+        ]
+      ],
+      "dual": [
+        640,
+        [
+          "smoke",
+          "flame"
+        ]
+      ],
+      "lookout": [
+        1280,
+        [
+          "smoke"
+        ]
+      ],
+      "viewer": [
+        928,
+        [
+          "flame",
+          "smoke"
+        ]
+      ],
+      "viewer640": [
+        640,
+        [
+          "flame",
+          "smoke"
+        ]
+      ]
+    },
+    "mask": "On each full BGR24 frame, replace two fixed text rectangles with 114 in all channels before resize, x in [0,832) and y in [0,72), plus x in [1632,1920) and y in [984,1080). Keep all other pixels and the full frame dimensions. No face analysis, tracking, synthetic data, hidden crops or tuning.",
+    "engine": "Use the frozen plume_collect session, fit and reduce_output functions. One CPU forward pass per model per camera block. Within a block reuse the fitted tensor only at equal graph sizes. Score integers are floor(10000 * peak probability) after class competition and geometry checks. No scores for missing frames. No NMS or threshold for the primary continuous features.",
+    "comparators": {
+      "baseline": [
+        "fire",
+        "smoke"
+      ],
+      "dual": [
+        "dual",
+        "dual"
+      ],
+      "viewer640": [
+        "viewer640",
+        "viewer640"
+      ],
+      "viewer": [
+        "viewer",
+        "viewer"
+      ]
+    },
+    "standalone": "Use flame from the first model and smoke from the second model in each pair. Also report the dedicated Lookout smoke head by itself. No best-model selection. No comparison of separately named classes to frame truth."
+  },
+  "features": {
+    "camera": "C is two empirical nearest-rank 95th percentiles of the 928-pixel viewer scores, one per class. Use integer units. Nearest rank q uses sorted index ceil(n*q)-1.",
+    "sensors": "S is the six channel-wise differences P95 minus P05 of the raw block medians, using the same nearest-rank rule. No time order, learned threshold or per-record normalization. C+S concatenates the two feature blocks. The primary fusion is at the session level and cannot establish temporal synchronization.",
+    "duration": "The nuisance check is a separate one-column fit with the total count of scheduled five-second blocks. It has no visual or signal values and is never used to train or select the other models."
+  },
+  "fit": {
+    "models": [
+      "C",
+      "S",
+      "C+S",
+      "duration"
+    ],
+    "ridge": 0.25,
+    "clamp": 5,
+    "procedure": "Hold out each of the five dates. In the training fold give the two classes equal total weight, 1/(2*n_class) per session, using targets -1 for control and +1 for material. Compute each feature's weighted training mean and population standard deviation. Drop training-constant columns. Center and scale both train and test with training statistics. Clip standardized values to [-5,5]. Fit a weighted ridge linear score with an unpenalized intercept by minimizing weighted mean squared error plus 0.25 times the sum of squared slopes. Solve in float64. Round the final score to the nearest millionth, ties to even. Finite signed scores only, no probability interpretation.",
+    "failure": "No training fold may lose a class. No eligible test result, missing mixed day or missing class on a mixed day makes the primary effect unavailable. No fallback fit."
+  },
+  "primary": {
+    "estimand": "Mean across mixed dates of (C+S AUC minus C AUC) on those dates. Each mixed day counts equally. For each score compare every held-out material recording with every held-out control recording from the same date. A higher material score wins, an equal score earns half. Report integer wins, ties, losses, denominators and date-specific differences. No cross-date pairs.",
+    "interpretation": "The primary comparison has two dates containing both classes. At full coverage, Aug 4 contributes one material session against four dry-ice sessions, Aug 10 six against five controls. Report the two effects side by side. Do not claim a gain for a population, interval estimate, p-value or model ranking."
+  },
+  "secondary": {
+    "heldOut": "For all four fits, report exact same-day counts and out-of-day session confusion counts at score >=0, including dates with only one label. Separate material and control rows. Repeat the same-day comparison excluding the single blank at scoring time without refitting. Report all individual sessions.",
+    "visualPresence": "For each camera pair and the standalone smoke head, count a mark if either available class reaches 2500. Summarize by condition and session for one mark anywhere and two adjacent marked slots. Require distinct five-second slots, break on missing camera data. A session lacking enough observations for the chosen rule is withheld. Also report 1000 and 5000. No truth labels for the two classes separately.",
+    "timing": "Within each recording and for each physical channel, compare the maximum of the two viewer scores at block i with absolute change in the median at j versus j-2. Use j=i-6, i, i+6 (minus 30, zero, plus 30 seconds). Only positions with complete paired values for i and every required j and j-2 enter all three correlations. Require at least 12 positions. Average ranks for ties, compute Spearman correlation and round to millionths. Omit a session for this channel at all offsets if any series is constant. Report medians over identical sessions per channel and their coverage. This exploratory shift check cannot estimate physical response delay or prove alignment."
+  },
+  "replication": "Two complete collections in new processes using the two verified extractions. Require identical pose-free per-block traces, pooled masked input and raw output digests and deterministic scores to call the runs identical. Publish one copy if identical. Otherwise publish both and label instability. Do not replace a run by a more favorable run.",
+  "release": "Publish reproducible code, provenance, grid, scalar aggregates and scores. Allow only short, separately credited, reviewed excerpts without visible participants for demonstration after analysis. No raw full video or individual CSV rehosting. Model weights follow their own terms. This experiment is for research, never for alarms or safety decisions."
+}

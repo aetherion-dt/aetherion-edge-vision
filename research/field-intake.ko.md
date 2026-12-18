@@ -3,9 +3,9 @@
 [English](field-intake.md) · [한국어](field-intake.ko.md) · [日本語](field-intake.ja.md)
 
 <!-- clocks -->
-**독립 평가에 등록한 현장 영상은 0편이고 검토를 마친 무사건 구간은 0시간입니다.** 최초 후보 조사 당시 파일 전체의 SHA-256은 348개였습니다. 현재 등록 도구는 **파일 전체 SHA-256 1,972개**, 이전 SHA-1 값 36개와 파일 앞부분 해시 3개를 대조합니다. 사진과 발췌본, 같은 장면의 원본이 함께 들어가 있어 독립 영상 수와는 다릅니다.
+**독립 평가에 등록한 현장 영상은 0편이고 검토를 마친 무사건 구간은 0시간입니다.** 최초 후보 조사 당시 파일 전체의 SHA-256은 348개였습니다. 현재 등록 도구는 **파일 전체 SHA-256 2,000개**, 이전 SHA-1 값 36개와 파일 앞부분 해시 3개를 대조합니다. 사진과 발췌본, 같은 장면의 원본이 함께 들어가 있어 독립 영상 수와는 다릅니다.
 
-[추가 제외 목록](field-exposure.json) · [검사 코드](field_exposure.py) · [공사 현장 시각 점검](../docs/clocks.ko.md). 중복을 빼고 전체 해시 1,624개를 추가했습니다. FIRESENSE 영상 49편, MEVA와 캠퍼스 원본, IITU 11편, 사진 실험과 공개 발췌본 등이 포함됩니다. 과거 조사 파일 두 개는 원본 전체인지 확정할 수 없어 앞부분 해시만 추가했습니다. [자세 검증](torso-plan.json)에 사용한 [COCO 사진 296장](torso-exclusions.json)도 제외했습니다. 원본 사진은 배포하지 않고 해시만 공개합니다.
+[추가 제외 목록](field-exposure.json) · [검사 코드](field_exposure.py) · [공사 현장 시각 점검](../docs/clocks.ko.md). 중복을 빼고 전체 해시 1,652개를 추가했습니다. FIRESENSE 영상 49편, MEVA와 캠퍼스 원본, IITU 11편, 사진 실험과 공개 발췌본 등이 포함됩니다. 과거 조사 파일 두 개는 원본 전체인지 확정할 수 없어 앞부분 해시만 추가했습니다. [자세 검증](torso-plan.json)에 사용한 [COCO 사진 296장](torso-exclusions.json)도 제외했습니다. 원본 사진은 배포하지 않고 해시만 공개합니다.
 
 [S09 발췌 영상과 미리보기](../outputs/site-excerpt.json)에서 파일 해시 두 개를 추가했습니다. 이미 살펴본 카메라라 원본과 두 발췌 파일 모두 독립 평가에서 제외합니다.
 
@@ -17,6 +17,14 @@
 [![한국어 데이터 목록을 Chrome에서 캡처한 화면. 고유 해시 544개와 123개 중 공통 9개를 빼면 658개가 됩니다.](../docs/images/field-intake/candidates.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check)
 
 [직접 집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [집계 결과](../outputs/field-candidates.json) · [기존 자료의 사용 이력](data-manifest.ko.md) · [수집 계획](field-intake-plan.json)
+
+## 실험실 기록과 현장 평가는 구분합니다
+
+[MmodalFire v1](https://doi.org/10.6084/m9.figshare.28804448.v1)의 [카메라 파일 28개](indoor-sources.json)를 독립 평가 제외 목록에 등록했습니다. 원본은 긴 녹화 파일과 실험표, 물리 센서 여섯 채널로 구성됩니다. 센서 기록 기준으로 묶으면 **실험 33회**입니다. 한 실험이 두 영상 파일에 나뉘기도 하고, 연소 실험 중에도 불꽃이나 연기가 보이지 않는 시간이 있습니다. 따라서 영상 파일 수나 후보가 표시된 프레임 수로 실제 사건 수를 계산할 수 없습니다.
+
+[검증 계획](indoor-plan.json) · [시간 구간표](indoor-grid.json) · [시각 대조 코드](indoor_clock.py)
+
+5초씩 나눈 4,584구간 중 19구간은 센서 기록이 부족했습니다. 공백을 남겨 두고 나머지 4,565구간에서 두 입력을 비교합니다. 한 번에 하루치 전체를 평가용으로 떼어 둡니다. 연소 실험과 대조 실험이 모두 있는 날은 이틀입니다. 이 계획은 모델을 실행하기 전에 정했습니다. 실험실 자료는 현장 실증 집계에 포함하지 않습니다.
 
 ## 같은 영상이 두 폴더에 있으면 어떻게 셀까요?
 

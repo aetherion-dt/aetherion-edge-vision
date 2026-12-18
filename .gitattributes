@@ -509,3 +509,7 @@ research/decode-canvas.cjs text eol=lf
 research/decoder-records.json text eol=lf
 research/decoder-runs.json text eol=lf
 outputs/decoder-check.json text eol=lf
+research/indoor_clock.py text eol=lf
+research/indoor-grid.json text eol=lf
+research/indoor-sources.json text eol=lf
+research/indoor-plan.json text eol=lf

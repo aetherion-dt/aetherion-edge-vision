@@ -1,0 +1,1506 @@
+{
+  "schema": 1,
+  "title": "MmodalFire: A Multimodal Dataset Comprising Video and Physical Sensing Data for Detecting Indoor Fires",
+  "creators": [
+    "Qixing Zhang",
+    "Yang Jia",
+    "Yihan Guo",
+    "Yetang Chen",
+    "Xinmeng Zhang",
+    "Gang Wang"
+  ],
+  "date": "2026-03-28",
+  "version": 1,
+  "doi": "10.6084/m9.figshare.28804448.v1",
+  "url": "https://springernature.figshare.com/articles/dataset/MmodalFire_A_Multimodal_Dataset_Comprising_Video_and_Physical_Sensing_Data_for_Detecting_Indoor_Fires/28804448/1",
+  "descriptionPaper": "https://doi.org/10.1038/s41597-026-06810-6",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "terms": "CC BY 4.0. Derived inventory, time ranges and session groups. Attribute the original creators, source, version, license and edits. Do not assume rights over identifiable participants.",
+  "archive": {
+    "file": "MmodalFire.rar",
+    "id": 53696243,
+    "bytes": 4929210010,
+    "md5": "88287408a7a36a25999cf6276fa902a9",
+    "sha256": "e65d162d03005584ac6b765efc7a14dca3de3a94df9a3c6b9a27d79de3242fb1"
+  },
+  "note": "The versioned download contains long surveillance streams. The unit here is a physical sensor recording intersected with the workbook, independently of the video segments used by the paper. Table rows index the first worksheet starting at one. Interval endpoints are whole seconds from local midnight in August 2022. Clock is the two-column file. Its second column is the displayed local time counterpart. Files paired by unique data row count and reconciled by condition and time. The timestamps do not establish subsecond sync.",
+  "excludes": {
+    "test": "Unequal lengths of 745 and 629. No assigned scenario.",
+    "after": "Short post-experiment record, outside workbook."
+  },
+  "signals": [
+    "smoke",
+    "temperature",
+    "IR5.0",
+    "IR4.4",
+    "IR3.8",
+    "UV"
+  ],
+  "records": [
+    {
+      "id": "R01",
+      "day": 2,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        2
+      ],
+      "interval": [
+        59160,
+        59640
+      ],
+      "clock": "Cotton rope3-1.csv",
+      "signals": "Cotton rope3-2.csv",
+      "rows": 25697
+    },
+    {
+      "id": "R02",
+      "day": 2,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        3
+      ],
+      "interval": [
+        62460,
+        63060
+      ],
+      "clock": "Cotton rope4-1.csv",
+      "signals": "Cotton rope4-2.csv",
+      "rows": 38821
+    },
+    {
+      "id": "R03",
+      "day": 2,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        4
+      ],
+      "interval": [
+        67140,
+        67800
+      ],
+      "clock": "Cotton rope5-1.csv",
+      "signals": "Cotton rope5-2.csv",
+      "rows": 40723
+    },
+    {
+      "id": "R04",
+      "day": 2,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        5
+      ],
+      "interval": [
+        69900,
+        70500
+      ],
+      "clock": "Cotton rope6-1.csv",
+      "signals": "Cotton rope6-2.csv",
+      "rows": 28366
+    },
+    {
+      "id": "R05",
+      "day": 3,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        6
+      ],
+      "interval": [
+        36420,
+        37080
+      ],
+      "clock": "Cotton rope7-1.csv",
+      "signals": "Cotton rope7-2.csv",
+      "rows": 30909
+    },
+    {
+      "id": "R06",
+      "day": 3,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        7
+      ],
+      "interval": [
+        39720,
+        40140
+      ],
+      "clock": "Cotton rope8-1.csv",
+      "signals": "Cotton rope8-2.csv",
+      "rows": 38534
+    },
+    {
+      "id": "R07",
+      "day": 3,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        8
+      ],
+      "interval": [
+        41820,
+        42660
+      ],
+      "clock": "Cotton rope9-1.csv",
+      "signals": "Cotton rope9-2.csv",
+      "rows": 49617
+    },
+    {
+      "id": "R08",
+      "day": 3,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        9
+      ],
+      "interval": [
+        52380,
+        53280
+      ],
+      "clock": "Cotton rope10-1.csv",
+      "signals": "Cotton rope10-2.csv",
+      "rows": 38748
+    },
+    {
+      "id": "R09",
+      "day": 3,
+      "condition": "cotton",
+      "material": true,
+      "tableRows": [
+        10
+      ],
+      "interval": [
+        55260,
+        55800
+      ],
+      "clock": "Cotton rope11-1.csv",
+      "signals": "Cotton rope11-2.csv",
+      "rows": 46558
+    },
+    {
+      "id": "R10",
+      "day": 3,
+      "condition": "heptane",
+      "material": true,
+      "tableRows": [
+        11,
+        12
+      ],
+      "interval": [
+        57780,
+        58860
+      ],
+      "clock": "N-Heptane1-1 2-1.csv",
+      "signals": "N-Heptane2-1 2-2.csv",
+      "rows": 70749
+    },
+    {
+      "id": "R11",
+      "day": 3,
+      "condition": "heptane",
+      "material": true,
+      "tableRows": [
+        13,
+        14
+      ],
+      "interval": [
+        59940,
+        60660
+      ],
+      "clock": "N-Heptane3-1 4-1.csv",
+      "signals": "N-Heptane3-2 4-2.csv",
+      "rows": 71286
+    },
+    {
+      "id": "R12",
+      "day": 3,
+      "condition": "heptane",
+      "material": true,
+      "tableRows": [
+        15,
+        16
+      ],
+      "interval": [
+        62160,
+        62700
+      ],
+      "clock": "N-Heptane5-1 6-1.csv",
+      "signals": "N-Heptane5-2 6-2.csv",
+      "rows": 33070
+    },
+    {
+      "id": "R13",
+      "day": 4,
+      "condition": "heptane",
+      "material": true,
+      "tableRows": [
+        17,
+        18
+      ],
+      "interval": [
+        42480,
+        43800
+      ],
+      "clock": "N-Heptane7-1 8-1.csv",
+      "signals": "N-Heptane7-2 8-2.csv",
+      "rows": 85891
+    },
+    {
+      "id": "R14",
+      "day": 4,
+      "condition": "dryIce",
+      "material": false,
+      "tableRows": [
+        28
+      ],
+      "interval": [
+        54720,
+        55200
+      ],
+      "clock": "Dry Ice1-1.csv",
+      "signals": "Dry Ice1-2.csv",
+      "rows": 30318
+    },
+    {
+      "id": "R15",
+      "day": 4,
+      "condition": "dryIce",
+      "material": false,
+      "tableRows": [
+        29
+      ],
+      "interval": [
+        55380,
+        55800
+      ],
+      "clock": "Dry Ice2-1.csv",
+      "signals": "Dry Ice2-2.csv",
+      "rows": 18975
+    },
+    {
+      "id": "R16",
+      "day": 4,
+      "condition": "dryIce",
+      "material": false,
+      "tableRows": [
+        30
+      ],
+      "interval": [
+        56460,
+        57060
+      ],
+      "clock": "Dry Ice3-1.csv",
+      "signals": "Dry Ice3-2.csv",
+      "rows": 35929
+    },
+    {
+      "id": "R17",
+      "day": 4,
+      "condition": "dryIce",
+      "material": false,
+      "tableRows": [
+        31
+      ],
+      "interval": [
+        57360,
+        57780
+      ],
+      "clock": "Dry Ice4-1.csv",
+      "signals": "Dry Ice4-2.csv",
+      "rows": 24599
+    },
+    {
+      "id": "R18",
+      "day": 8,
+      "condition": "polyurethane",
+      "material": true,
+      "tableRows": [
+        19
+      ],
+      "interval": [
+        36060,
+        36300
+      ],
+      "clock": "Polyurethane1-1.csv",
+      "signals": "Polyurethane1-2.csv",
+      "rows": 19604
+    },
+    {
+      "id": "R19",
+      "day": 8,
+      "condition": "polyurethane",
+      "material": true,
+      "tableRows": [
+        20
+      ],
+      "interval": [
+        56220,
+        56760
+      ],
+      "clock": "Polyurethane2-1.csv",
+      "signals": "Polyurethane2-2.csv",
+      "rows": 26577
+    },
+    {
+      "id": "R20",
+      "day": 8,
+      "condition": "polyurethane",
+      "material": true,
+      "tableRows": [
+        21
+      ],
+      "interval": [
+        59100,
+        59580
+      ],
+      "clock": "Polyurethane3-1.csv",
+      "signals": "Polyurethane3-2.csv",
+      "rows": 28955
+    },
+    {
+      "id": "R21",
+      "day": 8,
+      "condition": "polyurethane",
+      "material": true,
+      "tableRows": [
+        22
+      ],
+      "interval": [
+        62400,
+        62880
+      ],
+      "clock": "Polyurethane4-1.csv",
+      "signals": "Polyurethane4-2.csv",
+      "rows": 34894
+    },
+    {
+      "id": "R22",
+      "day": 8,
+      "condition": "polyurethane",
+      "material": true,
+      "tableRows": [
+        23
+      ],
+      "interval": [
+        66120,
+        66600
+      ],
+      "clock": "Polyurethane5-1.csv",
+      "signals": "Polyurethane5-2.csv",
+      "rows": 15780
+    },
+    {
+      "id": "R23",
+      "day": 10,
+      "condition": "wood",
+      "material": true,
+      "tableRows": [
+        24
+      ],
+      "interval": [
+        35400,
+        38220
+      ],
+      "clock": "Wood1-1.csv",
+      "signals": "Wood1-2.csv",
+      "rows": 177114
+    },
+    {
+      "id": "R24",
+      "day": 10,
+      "condition": "wood",
+      "material": true,
+      "tableRows": [
+        25
+      ],
+      "interval": [
+        40080,
+        41760
+      ],
+      "clock": "Wood2-1.csv",
+      "signals": "Wood2-2.csv",
+      "rows": 106077
+    },
+    {
+      "id": "R25",
+      "day": 10,
+      "condition": "wood",
+      "material": true,
+      "tableRows": [
+        26
+      ],
+      "interval": [
+        50520,
+        52560
+      ],
+      "clock": "Wood3-1.csv",
+      "signals": "Wood3-2.csv",
+      "rows": 142727
+    },
+    {
+      "id": "R26",
+      "day": 10,
+      "condition": "wood",
+      "material": true,
+      "tableRows": [
+        27
+      ],
+      "interval": [
+        54240,
+        55800
+      ],
+      "clock": "Wood4-1.csv",
+      "signals": "Wood4-2.csv",
+      "rows": 99949
+    },
+    {
+      "id": "R27",
+      "day": 10,
+      "condition": "mist",
+      "material": false,
+      "tableRows": [
+        32
+      ],
+      "interval": [
+        57660,
+        58140
+      ],
+      "clock": "Humidifier1-1.csv",
+      "signals": "Humidifier1-2.csv",
+      "rows": 32183
+    },
+    {
+      "id": "R28",
+      "day": 10,
+      "condition": "mist",
+      "material": false,
+      "tableRows": [
+        33
+      ],
+      "interval": [
+        58320,
+        58800
+      ],
+      "clock": "Humidifier2-1.csv",
+      "signals": "Humidifier2-2.csv",
+      "rows": 31860
+    },
+    {
+      "id": "R29",
+      "day": 10,
+      "condition": "mist",
+      "material": false,
+      "tableRows": [
+        34
+      ],
+      "interval": [
+        58920,
+        59340
+      ],
+      "clock": "Humidifier3-1.csv",
+      "signals": "Humidifier3-2.csv",
+      "rows": 27285
+    },
+    {
+      "id": "R30",
+      "day": 10,
+      "condition": "mist",
+      "material": false,
+      "tableRows": [
+        35
+      ],
+      "interval": [
+        59460,
+        59820
+      ],
+      "clock": "Humidifier4-1.csv",
+      "signals": "Humidifier4-2.csv",
+      "rows": 22815
+    },
+    {
+      "id": "R31",
+      "day": 10,
+      "condition": "blank",
+      "material": false,
+      "tableRows": [
+        36,
+        37
+      ],
+      "interval": [
+        59880,
+        60120
+      ],
+      "clock": "Control Group1-2.csv",
+      "signals": "Control Group1-1.csv",
+      "rows": 11761
+    },
+    {
+      "id": "R32",
+      "day": 10,
+      "condition": "hiddenHeptane",
+      "material": true,
+      "tableRows": [
+        38
+      ],
+      "interval": [
+        60480,
+        61320
+      ],
+      "clock": "Occlusion--N-Heptane-1.csv",
+      "signals": "Occlusion--N-Heptane-2.csv",
+      "rows": 54371
+    },
+    {
+      "id": "R33",
+      "day": 10,
+      "condition": "hiddenPolyurethane",
+      "material": true,
+      "tableRows": [
+        39
+      ],
+      "interval": [
+        61500,
+        61980
+      ],
+      "clock": "Occlusion--Polyurethane-1.csv",
+      "signals": "Occlusion--Polyurethane-2.csv",
+      "rows": 31038
+    }
+  ],
+  "members": {
+    "Control Group1-1.csv": {
+      "bytes": 317608,
+      "sha256": "af92f08376e25941277790f4abbde9e68afe8d3b0663809aee38b2b709afb895"
+    },
+    "Control Group1-2.csv": {
+      "bytes": 646870,
+      "sha256": "3f7537268b1997531a3cd71e4ecad0e74828e9399a508b93d33e55d0a2352df8"
+    },
+    "Cotton rope10-1.csv": {
+      "bytes": 2131141,
+      "sha256": "5a7134f91be096afb0c2cdf023b6d3fd1b7a6bcc0006c0585ac8f57ce3cac639"
+    },
+    "Cotton rope10-2.csv": {
+      "bytes": 1112607,
+      "sha256": "d93496c08e529c9bd2b40d0c34becaa90a582f8dc7d1877c07b3ff89a76663ab"
+    },
+    "Cotton rope11-1.csv": {
+      "bytes": 2560705,
+      "sha256": "f394dbf978e582c44704932385d817b47239309509ddab2a78d52e56032a42d9"
+    },
+    "Cotton rope11-2.csv": {
+      "bytes": 1335593,
+      "sha256": "81bf936aaec1eb23e00ab2645d39638755ca14274e59f81751671100bdccb92f"
+    },
+    "Cotton rope3-1.csv": {
+      "bytes": 1413350,
+      "sha256": "93f470b73f43ab852c8414a43d58a69b3459d023ed593df5640abd12e04aa15a"
+    },
+    "Cotton rope3-2.csv": {
+      "bytes": 738722,
+      "sha256": "b50165d1ea2efc5d4c39286fde557ebd3b0b52e1c91ebafe8084a0b2780c715b"
+    },
+    "Cotton rope4-1.csv": {
+      "bytes": 2135170,
+      "sha256": "d40de3fde96aaf194114eedb713208eaa6aab56061341b8f977f2611ef9a225c"
+    },
+    "Cotton rope4-2.csv": {
+      "bytes": 1114270,
+      "sha256": "e5399e8d684468500be2ed92892669f0c3b0c21fc9995391b943bd6b11907ae6"
+    },
+    "Cotton rope5-1.csv": {
+      "bytes": 2239780,
+      "sha256": "3858e46e01135a339a9b7317392536d97bed11d54b550066f97425a83b4e2b81"
+    },
+    "Cotton rope5-2.csv": {
+      "bytes": 1168283,
+      "sha256": "f849a8c196834c80a926e153ea4f4b5c9353234956a1528845ab3b256740b1c4"
+    },
+    "Cotton rope6-1.csv": {
+      "bytes": 1560145,
+      "sha256": "7d7de2b37c51affd10fedc5e234034c23ac672f619061038ab51c90e673b4854"
+    },
+    "Cotton rope6-2.csv": {
+      "bytes": 811155,
+      "sha256": "c507649aa840d643afe8e4af092529afd326e1eff78fa58801fa90ad46d9b2e6"
+    },
+    "Cotton rope7-1.csv": {
+      "bytes": 1700010,
+      "sha256": "01e9a6fc5abab7a97aab855803c04a652725bdfdc6c7bfa60a68f9d9f8e7b3cc"
+    },
+    "Cotton rope7-2.csv": {
+      "bytes": 885481,
+      "sha256": "4b1541bc48cb1f0724e022ae28d9d89bf1f927889f2db449f64ae5e9233d8d38"
+    },
+    "Cotton rope8-1.csv": {
+      "bytes": 2119385,
+      "sha256": "662803a21fcda9e2937878cf9e383184095aa2596ed0061a0f4282d650933b10"
+    },
+    "Cotton rope8-2.csv": {
+      "bytes": 1118346,
+      "sha256": "998d053ca760c78b4187f3eba6e0daa13d4d04b5a72c3c78d900a617df4dccdc"
+    },
+    "Cotton rope9-1.csv": {
+      "bytes": 2728950,
+      "sha256": "a9cf5ba87ca4592afcbbb4976f9e47b34dd73ed67f7e9b4f641e70819718e08d"
+    },
+    "Cotton rope9-2.csv": {
+      "bytes": 1421655,
+      "sha256": "f1b364c8a75805e5c0b6f4e18d333d81f749f4a3a2f78f9b8aa00b501a13a838"
+    },
+    "Downtest_ch01_00000000001000100.mp4": {
+      "bytes": 227859015,
+      "sha256": "94212ef2498af67e5017e5aa7d009a7f52330a00de512a50bfc295e90ec66482",
+      "day": 1,
+      "checks": [
+        [
+          1,
+          "155947"
+        ],
+        [
+          1462,
+          "162408"
+        ],
+        [
+          2929,
+          "164835"
+        ],
+        [
+          4390,
+          "171256"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000002000000.mp4": {
+      "bytes": 12163839,
+      "sha256": "83700b12e4d3e7488785d4ed81b046a60db5465b5e791457a71d573eedf69bb5",
+      "day": 1,
+      "checks": [
+        [
+          1,
+          "171259"
+        ],
+        [
+          71,
+          "171409"
+        ],
+        [
+          142,
+          "171520"
+        ],
+        [
+          211,
+          "171629"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000002000100.mp4": {
+      "bytes": 127781960,
+      "sha256": "c12729b97b29a66cc95bd0745c37c5bec2eaae79518d74056f7537d23ecacae4",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "084015"
+        ],
+        [
+          798,
+          "085332"
+        ],
+        [
+          1600,
+          "090654"
+        ],
+        [
+          2397,
+          "092012"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000002000300.mp4": {
+      "bytes": 2207566,
+      "sha256": "3f862452f3675fc85448b77ee238014f400e6aa1683d28645200c3b285b5721c",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "093327"
+        ],
+        [
+          14,
+          "093340"
+        ],
+        [
+          28,
+          "093354"
+        ],
+        [
+          40,
+          "093406"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000003000000.mp4": {
+      "bytes": 232904263,
+      "sha256": "9cd231caee28cfb4da899947baaa19141d6fa2adc4ecf9f84d4204b4f84c3138",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "095525"
+        ],
+        [
+          2032,
+          "102916"
+        ],
+        [
+          4070,
+          "110314"
+        ],
+        [
+          6100,
+          "113703"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000004000200.mp4": {
+      "bytes": 74006908,
+      "sha256": "9da6f4819980993bf87983fc3f20ee755751737eb18484c5e77dbe86579adcda",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "141012"
+        ],
+        [
+          764,
+          "142255"
+        ],
+        [
+          1531,
+          "143542"
+        ],
+        [
+          2294,
+          "144825"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000005000000.mp4": {
+      "bytes": 164259704,
+      "sha256": "9cb7c40d4378d6247695ea6bf229ac50d5cd526d7095cf8eb52a0438132b1754",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "153946"
+        ],
+        [
+          1237,
+          "160022"
+        ],
+        [
+          2477,
+          "162102"
+        ],
+        [
+          3712,
+          "164137"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000005000100.mp4": {
+      "bytes": 64464379,
+      "sha256": "7cd27f97074cbd3552140106db7035109c8dcf86a87b1fe3b62e864c1f7ee51b",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "171157"
+        ],
+        [
+          461,
+          "171937"
+        ],
+        [
+          923,
+          "172719"
+        ],
+        [
+          1382,
+          "173458"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000006000000.mp4": {
+      "bytes": 253090124,
+      "sha256": "17cbc52442b9ee209f6110a3293b72eb906f7fdf47c5841369925c38fc05e9ee",
+      "day": 2,
+      "checks": [
+        [
+          1,
+          "174748"
+        ],
+        [
+          2185,
+          "182412"
+        ],
+        [
+          4378,
+          "190045"
+        ],
+        [
+          6561,
+          "193708"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000007000100.mp4": {
+      "bytes": 254865460,
+      "sha256": "6001ac16505f5ccf25d339a019229ad580ef3b3315bab35dd177a1e6ac100841",
+      "day": 3,
+      "checks": [
+        [
+          1,
+          "095827"
+        ],
+        [
+          2071,
+          "103257"
+        ],
+        [
+          4148,
+          "110734"
+        ],
+        [
+          6218,
+          "114204"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000008000000.mp4": {
+      "bytes": 256674439,
+      "sha256": "cc8c42b0af43241bb7437346b2214646dee049cc6639c27726ad77f52f4c41b4",
+      "day": 3,
+      "checks": [
+        [
+          1,
+          "114207"
+        ],
+        [
+          2326,
+          "122052"
+        ],
+        [
+          4659,
+          "125945"
+        ],
+        [
+          6983,
+          "133829"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000009000000.mp4": {
+      "bytes": 256902567,
+      "sha256": "0c124dc5aed099a4d1156011b2fd56b0c0519ce4350b706a025605729e426ac9",
+      "day": 3,
+      "checks": [
+        [
+          1,
+          "133833"
+        ],
+        [
+          2196,
+          "141508"
+        ],
+        [
+          4399,
+          "145151"
+        ],
+        [
+          6593,
+          "152825"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000010000000.mp4": {
+      "bytes": 257246581,
+      "sha256": "31c39a3532d7c64108b334cde082734d158327740c01793e2c9133ebca3b008a",
+      "day": 3,
+      "checks": [
+        [
+          1,
+          "152829"
+        ],
+        [
+          1815,
+          "155842"
+        ],
+        [
+          3636,
+          "162903"
+        ],
+        [
+          5450,
+          "165917"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000011000000.mp4": {
+      "bytes": 74934243,
+      "sha256": "80c04e07d6ceca3abb1780ff2fac02ff02e0a4b85517c485c094e3f9c872b3f6",
+      "day": 3,
+      "checks": [
+        [
+          1,
+          "165921"
+        ],
+        [
+          567,
+          "170847"
+        ],
+        [
+          1136,
+          "171816"
+        ],
+        [
+          1701,
+          "172740"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000011000100.mp4": {
+      "bytes": 175055609,
+      "sha256": "81d805558ce7f2d74c639e2acaf486b70a2c7192a0a8a7f216a8c5030c5f744b",
+      "day": 4,
+      "checks": [
+        [
+          1,
+          "105404"
+        ],
+        [
+          1261,
+          "111504"
+        ],
+        [
+          2526,
+          "113609"
+        ],
+        [
+          3786,
+          "115709"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000012000000.mp4": {
+      "bytes": 256231889,
+      "sha256": "dbb3a360fe9dee12ca043c3a9468730ed8cb616501a9a29b3e7604a370140e9f",
+      "day": 4,
+      "checks": [
+        [
+          1,
+          "115712"
+        ],
+        [
+          2378,
+          "123649"
+        ],
+        [
+          4764,
+          "131635"
+        ],
+        [
+          7141,
+          "135612"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000013000000.mp4": {
+      "bytes": 256909429,
+      "sha256": "acd80d6e62b5f35a3ecab1184038664abd90d0348e0a17e572d0f3c4b4b6d267",
+      "day": 4,
+      "checks": [
+        [
+          1,
+          "135616"
+        ],
+        [
+          2209,
+          "143304"
+        ],
+        [
+          4424,
+          "150959"
+        ],
+        [
+          6631,
+          "154645"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000014000000.mp4": {
+      "bytes": 76747321,
+      "sha256": "ca9b37c23bf4a0678d4a7baefd1e69df58a70436d311230884228a3c919719ac",
+      "day": 4,
+      "checks": [
+        [
+          1,
+          "154649"
+        ],
+        [
+          579,
+          "155627"
+        ],
+        [
+          1160,
+          "160608"
+        ],
+        [
+          1737,
+          "161545"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000014000100.mp4": {
+      "bytes": 73031415,
+      "sha256": "de5217f098613d72575eb4ac2681181ce85586efb44c2cb6db3834c8aeb26ba9",
+      "day": 8,
+      "checks": [
+        [
+          1,
+          "095145"
+        ],
+        [
+          847,
+          "100551"
+        ],
+        [
+          1698,
+          "102002"
+        ],
+        [
+          2543,
+          "103407"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000016000000.mp4": {
+      "bytes": 257391894,
+      "sha256": "44b58c6d04ca600b7b6960056e6290ac4dce373289e89d2635d1deacbd0256fa",
+      "day": 8,
+      "checks": [
+        [
+          1,
+          "140809"
+        ],
+        [
+          1853,
+          "143901"
+        ],
+        [
+          3711,
+          "150959"
+        ],
+        [
+          5562,
+          "154050"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000017000000.mp4": {
+      "bytes": 256791816,
+      "sha256": "48ffc1251d2b31a0447fc8aec27d199cd2e2fcc690286e4b06f27f20a315aef0",
+      "day": 8,
+      "checks": [
+        [
+          1,
+          "154054"
+        ],
+        [
+          2022,
+          "161435"
+        ],
+        [
+          4051,
+          "164824"
+        ],
+        [
+          6072,
+          "172204"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000018000000.mp4": {
+      "bytes": 220350735,
+      "sha256": "0452dc7ff7cc43610adcc308bc990777d1e1266dce1004cd6d302dc13f82e118",
+      "day": 8,
+      "checks": [
+        [
+          1,
+          "172207"
+        ],
+        [
+          1568,
+          "174814"
+        ],
+        [
+          3142,
+          "181428"
+        ],
+        [
+          4708,
+          "184034"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000019000200.mp4": {
+      "bytes": 49189402,
+      "sha256": "f99dbd15a4000c1a4a4324b175d239e52340c13aa2e34076ff0a450cad357faa",
+      "day": 10,
+      "checks": [
+        [
+          1,
+          "095010"
+        ],
+        [
+          267,
+          "095436"
+        ],
+        [
+          536,
+          "095905"
+        ],
+        [
+          802,
+          "100331"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000020000000.mp4": {
+      "bytes": 256831173,
+      "sha256": "fe7ce668a0f693adddc15cdb34152daf7837565da69b2f3d95c64eb843367b15",
+      "day": 10,
+      "checks": [
+        [
+          1,
+          "100335"
+        ],
+        [
+          2280,
+          "104133"
+        ],
+        [
+          4568,
+          "111941"
+        ],
+        [
+          6847,
+          "115740"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000021000000.mp4": {
+      "bytes": 257735675,
+      "sha256": "5f443a2c09b365ca8afffe992495927c0b1fce010efae9aa920b1ed93fa16a38",
+      "day": 10,
+      "checks": [
+        [
+          1,
+          "115744"
+        ],
+        [
+          1665,
+          "122528"
+        ],
+        [
+          3336,
+          "125319"
+        ],
+        [
+          5000,
+          "132103"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000022000000.mp4": {
+      "bytes": 257182571,
+      "sha256": "abd9173fdec7048fad656ba770567f6e41f00e081fb223b253a598e0ae80936b",
+      "day": 10,
+      "checks": [
+        [
+          1,
+          "132106"
+        ],
+        [
+          1844,
+          "135149"
+        ],
+        [
+          3695,
+          "142240"
+        ]
+      ],
+      "limit": 5000
+    },
+    "Downtest_ch01_00000000023000000.mp4": {
+      "bytes": 257212134,
+      "sha256": "863e64bc418ca603ac3c310f53bb9c7fe67e8ccf12929032c16445d521399374",
+      "day": 10,
+      "checks": [
+        [
+          1,
+          "145326"
+        ],
+        [
+          1854,
+          "152419"
+        ],
+        [
+          3715,
+          "155520"
+        ],
+        [
+          5568,
+          "162613"
+        ]
+      ]
+    },
+    "Downtest_ch01_00000000024000000.mp4": {
+      "bytes": 96029549,
+      "sha256": "94bcacd9f00d06f080a86d8ad6f99123d1154f221d1dba52343c577b0681ff80",
+      "day": 10,
+      "checks": [
+        [
+          1,
+          "162617"
+        ],
+        [
+          964,
+          "164220"
+        ],
+        [
+          1932,
+          "165827"
+        ],
+        [
+          2894,
+          "171429"
+        ]
+      ]
+    },
+    "Dry Ice1-1.csv": {
+      "bytes": 1667491,
+      "sha256": "edd638d1014dd0619a2de94420a0459a2bf71572d6760b88b506afed6f74b276"
+    },
+    "Dry Ice1-2.csv": {
+      "bytes": 848965,
+      "sha256": "e73436d57b881a3a14feff273b26e4582aadf7028bddd7d1b08ef1d26798d489"
+    },
+    "Dry Ice2-1.csv": {
+      "bytes": 1043640,
+      "sha256": "24e61c7c7ae7b15c4ddc98c4f92086b82684dcc2b016bf309204fa488464a761"
+    },
+    "Dry Ice2-2.csv": {
+      "bytes": 531361,
+      "sha256": "a262ee70268a4c461bc0aa584b4095765c00efc9e7740a23083493b6a500538e"
+    },
+    "Dry Ice3-1.csv": {
+      "bytes": 1976110,
+      "sha256": "e67d3c6c5639e09ed7924a65f0af462a2d0cad274b06a21e63b1d1e7b9d4c135"
+    },
+    "Dry Ice3-2.csv": {
+      "bytes": 1006073,
+      "sha256": "6e9e4c36c8d3d8d39ca9f5520e7a084e55779d228985968f0e4fc0b9e735586a"
+    },
+    "Dry Ice4-1.csv": {
+      "bytes": 1352960,
+      "sha256": "dbadb799f36d6e1977b78cbdef5794ca523dba2f6bc3d5d2eee4734220163ea0"
+    },
+    "Dry Ice4-2.csv": {
+      "bytes": 688833,
+      "sha256": "9a672d729bda0aeb59295b98018bca1f9fe7653aed44fc0af57f7df26df0c24f"
+    },
+    "Humidifier1-1.csv": {
+      "bytes": 1770080,
+      "sha256": "92b97a01c8da02515a485614a776ea2771a6de344461cf0dea22aea75f58675c"
+    },
+    "Humidifier1-2.csv": {
+      "bytes": 869002,
+      "sha256": "d18885c6a833ce79606076ecf88e9f1f2ccab83d565893448af21d66b2924a07"
+    },
+    "Humidifier2-1.csv": {
+      "bytes": 1752315,
+      "sha256": "a3d789d0420f5cd1bc05a843f5906fde1400b977a4a9e0f36dbdc6a5554f1fcc"
+    },
+    "Humidifier2-2.csv": {
+      "bytes": 860281,
+      "sha256": "ee1ef98cb7240bef31f01a47e001bd5857665ff5d42a8503aaada23cfd3b5591"
+    },
+    "Humidifier3-1.csv": {
+      "bytes": 1500690,
+      "sha256": "a9a41982f76a7e6657f1f9a3bc97d859adfe3157d90918ce531d49840a5d14f6"
+    },
+    "Humidifier3-2.csv": {
+      "bytes": 736756,
+      "sha256": "819094890c90e4705852f8c277486b5accc61bd8a6bed9228d49ab362d9c11c0"
+    },
+    "Humidifier4-1.csv": {
+      "bytes": 1254840,
+      "sha256": "3b8cf615faaf2a704d55a4abcba5b182c39608e73741672cbc67c942ca89918a"
+    },
+    "Humidifier4-2.csv": {
+      "bytes": 616066,
+      "sha256": "b17bc1323a50ef4a9844b05f217a811cd720bb03edd07928d7697d61844e13ed"
+    },
+    "N-Heptane (after burnning)1.csv": {
+      "bytes": 111500,
+      "sha256": "2eb3974110d78c79f22a68910a1e6c9b4b4658c05a3c9ee5c7ee7e4df4c9f584"
+    },
+    "N-Heptane (after burnning)2.csv": {
+      "bytes": 56817,
+      "sha256": "ef3a80b6d37db1d366f222dd718ef5d338584bd7205d866cb064061f3ee97402"
+    },
+    "N-Heptane1-1 2-1.csv": {
+      "bytes": 3891210,
+      "sha256": "10e91bea02ae6e32c5840bfa1a41de7ddb934eb0afcc01f51d7af84c0b728a0a"
+    },
+    "N-Heptane2-1 2-2.csv": {
+      "bytes": 2022142,
+      "sha256": "38a14298cc95a894b1d330a236bbe0fad0db88e8b5c1f09efe68bfcb52735fcb"
+    },
+    "N-Heptane3-1 4-1.csv": {
+      "bytes": 3920745,
+      "sha256": "c6b0c32f7def3e3dd1818d0483f05160ded61ebee037c8106358d0411443d26b"
+    },
+    "N-Heptane3-2 4-2.csv": {
+      "bytes": 2051768,
+      "sha256": "7ba533cf6ffa3747dd7502db1cd7e7efc6d04d33e064632f5c9d37c864540ad5"
+    },
+    "N-Heptane5-1 6-1.csv": {
+      "bytes": 1818865,
+      "sha256": "fc8513a2f26919429df51b153da86aa2042286f3ffaa481e785566e3244652b2"
+    },
+    "N-Heptane5-2 6-2.csv": {
+      "bytes": 928194,
+      "sha256": "0d0143f46486fc85ef133096af62674f595256a39f3af5418c3217c91e8ae42f"
+    },
+    "N-Heptane7-1 8-1.csv": {
+      "bytes": 4724020,
+      "sha256": "2d430b8623a28dfd33b3a764870ad5213ca7cad608a32737d31261b884d706df"
+    },
+    "N-Heptane7-2 8-2.csv": {
+      "bytes": 2480892,
+      "sha256": "0dc9dae907f5b3bc581a203ac53d1e763a5b721622c87c0ae1b4789ff24af638"
+    },
+    "Occlusion--N-Heptane-1.csv": {
+      "bytes": 2990420,
+      "sha256": "ceaad310680a10b10b24dea09f9375a177a0125a4781cd44c1e68d2a11e5ef1a"
+    },
+    "Occlusion--N-Heptane-2.csv": {
+      "bytes": 1538514,
+      "sha256": "cd881e1fabf0fcb493acd22097b7a853e3f9fa6621fecadd27cc8e12cbc991cf"
+    },
+    "Occlusion--Polyurethane-1.csv": {
+      "bytes": 1707105,
+      "sha256": "124a266daa3792bfe3ed2466eaae484784417f6df76ef70abd5d9db45ea701a7"
+    },
+    "Occlusion--Polyurethane-2.csv": {
+      "bytes": 899547,
+      "sha256": "9eb9ca7c9bc7aa0736b50cd4dc88bec355a00b0200a141d6b34ef7f581b05358"
+    },
+    "Polyurethane1-1.csv": {
+      "bytes": 1078235,
+      "sha256": "4dc60da7e3976bf5529672d385873ceb2813a679c37271b5f7da8113a7dbf9b2"
+    },
+    "Polyurethane1-2.csv": {
+      "bytes": 554713,
+      "sha256": "23deb121a0f6c2d52914bc3a94048b2d89f79e2e029ed9ce8b7c93eab03cb698"
+    },
+    "Polyurethane2-1.csv": {
+      "bytes": 1461750,
+      "sha256": "fd85ae7ea0c9a901ceb3701f6c48a11216b31151afaeb19cb6329e5433cb8374"
+    },
+    "Polyurethane2-2.csv": {
+      "bytes": 754362,
+      "sha256": "35116b34a45a671bfd6aa77be942f315eeecb8f4d266a6bb31e4ae46f2198c59"
+    },
+    "Polyurethane3-1.csv": {
+      "bytes": 1592540,
+      "sha256": "f9f0b371c020a80dd09acc902ac9ac83759ace12751f5452b7ac85cf687aa0d4"
+    },
+    "Polyurethane3-2.csv": {
+      "bytes": 835739,
+      "sha256": "5cd8d75c738a61979baf0212fd9bcc64a474ee4bc502b7cb1eb6addcbd79086d"
+    },
+    "Polyurethane4-1.csv": {
+      "bytes": 1919185,
+      "sha256": "230133428821f785a2eb8f4477b68ac82d5f23f4f3c9d54ba30f5f0debf08bca"
+    },
+    "Polyurethane4-2.csv": {
+      "bytes": 1003896,
+      "sha256": "fbf062dc07f0322a6fc444acefa31fba2ff4b3c1478abd7ee788fb3f547598eb"
+    },
+    "Polyurethane5-1.csv": {
+      "bytes": 867915,
+      "sha256": "9d31b0d92a056b0f3b6fd87ebc197195ab7ce734a758dcdbc96a39b2e49ecbcf"
+    },
+    "Polyurethane5-2.csv": {
+      "bytes": 453819,
+      "sha256": "97db1146c47b40fcc305afd47aba169273982d36531bfe142104656d0f0c5921"
+    },
+    "Readme.txt": {
+      "bytes": 440,
+      "sha256": "54bdece4848652271b36c36ef597215d4adbdc95b6478ad4a5bef53eafd61789"
+    },
+    "SETTINGS OF THE COMBUSTION EXPERIMENT FOR DATA COLLECTION.xlsx": {
+      "bytes": 13282,
+      "sha256": "87583397541a3e8daafec65c14739197dca9ddfa8ec439694c916b2a0ad370ce"
+    },
+    "Wood1-1.csv": {
+      "bytes": 9741271,
+      "sha256": "26506346772b54197c0f40f8c9af5ff932932faed26a79ff7f1a0a895fc6ea75"
+    },
+    "Wood1-2.csv": {
+      "bytes": 4957961,
+      "sha256": "562f646e1667e82b203369917375cd41808e3b0081c294395c518da728e55645"
+    },
+    "Wood2-1.csv": {
+      "bytes": 5834250,
+      "sha256": "6b7952693340e383889dd3ab98744680c541ad38b2fa0814a7fb6d7c2038d34c"
+    },
+    "Wood2-2.csv": {
+      "bytes": 2952658,
+      "sha256": "d63cd55ede93440744aa28c94443a37511abebb8340985e72ffcca37e2b7986a"
+    },
+    "Wood3-1.csv": {
+      "bytes": 7850000,
+      "sha256": "b3dde37c457842b9137082af5c2e2456c27df02fc038293debc1074ab67b9bef"
+    },
+    "Wood3-2.csv": {
+      "bytes": 3953653,
+      "sha256": "09af5fdf8dd5629ccb9a0a0e0e36cb194aaad09ca3f6028085811f98e5c8753c"
+    },
+    "Wood4-1.csv": {
+      "bytes": 5497210,
+      "sha256": "37bfcc0bcf867b8991e85e65262356d88dc81eaacdf4e14d3a7c50bc4eee2e5c"
+    },
+    "Wood4-2.csv": {
+      "bytes": 2779908,
+      "sha256": "70e7b3b8e015e56fec5c4701d7c1594c91866cc0e4a6e04b3823be7581ef0273"
+    },
+    "test1.csv": {
+      "bytes": 40990,
+      "sha256": "6ecd16d9d0448607824b16c736f8971293425c8e91022e8e7d3be73ff675d2c4"
+    },
+    "test2.csv": {
+      "bytes": 16415,
+      "sha256": "3abb6074c35c785eee57a00b1ecc84635592f938176ac0cefa32dfd9502c60e1"
+    }
+  },
+  "clockCheck": "Local day of month, then PTS seconds and transcribed HHMMSS. First reading per stream for character masks. Later readings are engineering checks. The final nine minutes of stream 26, including a decoder error near the end, are outside every included interval."
+}
