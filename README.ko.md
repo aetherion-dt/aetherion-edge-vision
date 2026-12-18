@@ -17,6 +17,17 @@
 
 <sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [실험 방법·출처·모델 검증](docs/zoom.ko.md) · [움직임으로 구역 고르기](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&cam=16&frame=225&policy=residual&motion=1)</sub>
 
+**76개 시점에서 한 곳씩 더 보기.** 위 예시와 다른 합성 장면 네 쌍을 평가했습니다. YOLO26s가 이미 찾은 사람 상자 밖의 움직임을 따라갔을 때, 작은 정답 상자 2,872개 중 두 화면에서 모두 찾은 수는 **0개**였습니다. 무작위로 고르자 평균 **1.73개**였습니다. 움직임을 따라가면 양쪽에서 찾은 비율이 **0.06%p** 낮았고, 모든 크기에서 정답과 짝이 없는 예측은 이미지 100장당 **2.09개** 더 많았습니다. [**여덟 가지 방식 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy) · [80가지 조건 검산](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy) · [원본 집계표](outputs/zoom-results.json)
+
+<details>
+<summary>장면별 결과와 실행 시간 살펴보기</summary>
+
+[![두 화면에서 모두 찾은 상자 수와 자동 선택으로 새로 찾거나 놓친 위치](docs/images/zoom/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy)
+
+[CPU 2회 측정과 실험 방법](docs/zoom.ko.md)
+
+</details>
+
 > **연구·교육용 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
 <details>

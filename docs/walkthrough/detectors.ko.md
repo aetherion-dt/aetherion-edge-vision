@@ -6,6 +6,14 @@
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
+## 다른 장면 네 쌍에서 한 구역 더 보기
+
+[**비교 화면 열기**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy) · [구역 선택 분포](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=maps#zStudy) · [CPU 소요 시간](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=times#zStudy) · [브라우저에서 검산](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy)
+
+장면 한 쌍을 고르고 높이 구간을 바꿔 보세요. 자동으로 고른 결과와 15곳의 평균을 비교하세요. 두 번째 모델에서도 짝을 찾지 못한 예측이 같은 방향으로 변하는지 확인하세요. 재집계 단추를 누르면 시각별로 어떤 상자가 일치했는지 볼 수 있습니다.
+
+[실험 안내](../zoom.ko.md)
+
 ## 새 모델은 작게 찍힌 사람을 더 잘 찾을까요?
 
 [ECCV 2026 RT-DETRv4-S](https://arxiv.org/abs/2510.25257)와 YOLO26s를 같은 COCO val2017 사진에서 실행했습니다. 300장으로 점수 기준을 정한 뒤 ID와 파일 해시가 겹치지 않는 다른 300장으로 평가했습니다. 정답 상자의 면적이 1,024px² 미만일 때 작게 찍힌 사람으로 분류했습니다.

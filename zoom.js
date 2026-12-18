@@ -7,6 +7,23 @@
   const $ = (id) => document.getElementById("z" + id),
     all = (s) => Array.from(document.querySelectorAll("#zoom " + s));
   const params = new URL(location.href).searchParams;
+  // Open a study link independently. Do not initialize the demo, media,
+  // detector or local inputs for a reader inspecting published measurements.
+  if (
+    params.get("study") === "1" &&
+    !params.has("view") &&
+    !params.has("input")
+  ) {
+    const root = document.getElementById("zoom");
+    const app = $("App");
+    for (const el of root.children) el.hidden = el !== app;
+    for (const el of app.children) el.hidden = el !== $("Study");
+    root.dataset.study = "only";
+    root
+      .querySelector('[data-input="sample"]')
+      .setAttribute("aria-pressed", "true");
+    return;
+  }
   const allow = (key, opts, defaultValue) => {
     const x = params.get(key);
     return opts.includes(x) ? x : defaultValue;
@@ -124,9 +141,10 @@
         try {
           // Another panel may have changed the URL in the meantime.
           const dest = link(false);
-          history.replaceState(history.state, "", dest);
+          if (dest.href !== location.href)
+            history.replaceState(history.state, "", dest);
         } catch {}
-      }, 175);
+      }, 700);
     }
     return u;
   }
@@ -776,7 +794,27 @@
     $("Reset").onclick = () => abortRun();
     $("Link").onclick = async () => {
       if (!isSample()) return;
-      const url = link(false).href;
+      // Share the example alone. A separate link points into the paired study.
+      const liveUrl = link(false);
+      const target = new URL(liveUrl.pathname, liveUrl.origin);
+      for (const key of [
+        "lang",
+        "cam",
+        "frame",
+        "render",
+        "model",
+        "region",
+        "policy",
+        "show",
+        "motion",
+        "refs",
+        "mask",
+        "fit",
+      ]) {
+        if (liveUrl.searchParams.has(key))
+          target.searchParams.set(key, liveUrl.searchParams.get(key));
+      }
+      const url = target.href;
       try {
         await navigator.clipboard.writeText(url);
         $("Link").textContent = t("copied");
@@ -805,6 +843,8 @@
         message("unavailable", true);
         render();
       }
+    } finally {
+      dispatchEvent(new Event("zoomready"));
     }
   }
   connections();

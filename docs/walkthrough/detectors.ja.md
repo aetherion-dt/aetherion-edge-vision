@@ -6,6 +6,14 @@
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
+## 別の4組で試す追加の拡大
+
+[**比較を開く**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy) · [区画の選択分布](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=maps#zStudy) · [CPUの処理時間](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=times#zStudy) · [ブラウザで再集計](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=verify#zStudy)
+
+1組選んで高さの区分を変え、区画を自動で選んだ結果と15区画の平均を比べてください。もう一方のモデルで、不一致の予測が同じ方向に変化するかを調べます。再集計すると時刻ごとの枠の対応を確認できます。
+
+[実験ガイド](../zoom.ja.md)
+
 ## 新しいモデルは小さく写った人物をより多く検出できるか
 
 [ECCV 2026のRT-DETRv4-S](https://arxiv.org/abs/2510.25257)とYOLO26sを、同じCOCO val2017の画像で実行しました。300枚でしきい値を決め、画像IDもファイルのハッシュも重複しない別の300枚で評価しました。正解枠の面積が1,024平方ピクセル未満の人物を「小さく写った人物」としています。

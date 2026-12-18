@@ -376,6 +376,14 @@ AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)
 
+## 合成倉庫の区画選択実験
+
+NVIDIA · [評価用4組と正解枠](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/train) · Warehouse_000–007 · MTMC_Tracking_2026 · CC BY 4.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+学習用の合成場面4組について全カメラから15時点を抽出しました。識別子や他のクラスを除き、画面内で見える人物の枠の端点を変換しました。動きの集計と検出結果を使って配置図を描き直し、画面を撮影しました。元の映像、実行ごとの内部時間ログ、検出器の重みは配布しません。JSONと配置図の元となる正解枠にはCC BY 4.0の帰属表示を維持します。プロジェクトのコードはApache-2.0で、検出器には上記の利用条件がそれぞれ適用されます。
+
+[枠の記録](../outputs/zoom-proposals.json) · [入力一覧](../research/zoom-inputs.json) · [配置図](../docs/images/zoom/recount.ja.jpg)
+
 ## HARE · 研究用の集計結果のみ
 
 R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [HARE](https://doi.org/10.5281/zenodo.24432867) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [抽出と除外の基準](../research/hare-plan.json)

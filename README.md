@@ -17,6 +17,17 @@ On camera 03 at 2.50 s, the full image yields **3 matches out of 19**. Another l
 
 <sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [Method, credits and model checks](docs/zoom.md) · [Explore the motion map](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&cam=16&frame=225&policy=residual&motion=1)</sub>
 
+**One extra crop across 76 camera views.** In four other synthetic scene pairs, YOLO26s followed motion outside boxes it had already found. It matched **0 of 2,872** small boxes in both renders. A random region averaged **1.73** matches. Following motion lowered paired recall by **0.06 percentage points** and added **2.09 unmatched predictions per 100 images** across all sizes. [**Compare all 8 choices**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy) · [Recount 80 settings](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy) · [Raw counts](outputs/zoom-results.json)
+
+<details>
+<summary>Inspect the paired results and timing</summary>
+
+[![Measured matches from both renders, gains and losses for the prespecified rule](docs/images/zoom/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy)
+
+[Two CPU runs and the method](docs/zoom.md)
+
+</details>
+
 > **Research and teaching only. Do not use these signals for safety decisions or emergency alerts.**
 
 <details>

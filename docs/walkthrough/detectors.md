@@ -6,6 +6,14 @@
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
+## One more crop on four other pairs
+
+[**Open the study**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy) · [Region choices](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=maps#zStudy) · [CPU timings](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=times#zStudy) · [Recount in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy)
+
+Try a pair, then change the height band. Compare automatic selection with the average of 15 choices. Switch to the second detector and check whether the change in unmatched boxes goes the same way. Click the recount button to inspect one paired moment.
+
+[Study guide](../zoom.md)
+
 ## Can a newer detector find more people when they occupy very few pixels?
 
 We ran [RT-DETRv4-S, ECCV 2026](https://arxiv.org/abs/2510.25257) and YOLO26s on the same COCO val2017 photographs. We used 300 images to select score cutoffs, then evaluated on 300 other images with distinct IDs and file hashes. We counted a person in the small-object group when the reference box covered less than 1,024 square pixels.

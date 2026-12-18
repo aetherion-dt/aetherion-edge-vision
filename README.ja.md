@@ -17,6 +17,17 @@
 
 <sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [手順・出典・モデルの検証](docs/zoom.ja.md) · [動きから区画を選ぶ](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&cam=16&frame=225&policy=residual&motion=1)</sub>
 
+**76の視点で1区画ずつ拡大。** 上の例とは別の合成映像4組を調べました。YOLO26sで検出済みの枠の外にある動きを追うと、小さな正解枠2,872個のうち両方の画像で検出できたのは **0個** でした。区画を無作為に選ぶと平均 **1.73個** です。動きを追った場合は両方で検出した割合が **0.06ポイント** 低く、正解枠と一致しない予測は全サイズで画像100枚当たり **2.09個** 多くなりました。 [**8方式を比較**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy) · [80条件を再集計](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=verify#zStudy) · [集計データ](outputs/zoom-results.json)
+
+<details>
+<summary>組ごとの結果と処理時間を確認</summary>
+
+[![両方で一致した枠の数と、区画を変えて新たに検出または見逃した数](docs/images/zoom/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy)
+
+[CPUでの2回の測定と方法](docs/zoom.ja.md)
+
+</details>
+
 > **研究・教育用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
 
 <details>

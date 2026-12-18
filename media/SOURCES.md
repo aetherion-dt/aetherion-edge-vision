@@ -375,6 +375,14 @@ Apache-2.0 covers the project code. The separately downloaded RF-DETR Seg Nano m
 
 [RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)
 
+## Synthetic warehouse, selection study
+
+NVIDIA · [Four evaluation pairs and annotations](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/train) · Warehouse_000–007 · MTMC_Tracking_2026 · CC BY 4.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Sampled 15 instants from every camera in four synthetic training pairs. Dropped identity fields and all classes except visible person boxes. Converted the box endpoints, derived motion summaries and detector proposals, then redrew spatial diagrams and captured the interface. The source video, private timing logs and detection weights are not redistributed. The upstream reference boxes in the JSON and diagrams retain CC BY 4.0 attribution. The project code is Apache-2.0. The two detectors keep their separate terms above.
+
+[Records](../outputs/zoom-proposals.json) · [Inputs](../research/zoom-inputs.json) · [Diagram](../docs/images/zoom/recount.jpg)
+
 ## HARE · Aggregate research results only
 
 R. Rabbi, F. M. Siraj, U. M. Chaman, A. Noor, Z. Ahmed & A. N. Zereen (2026). [HARE](https://doi.org/10.5281/zenodo.24432867) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Sample selection and exclusions](../research/hare-plan.json)

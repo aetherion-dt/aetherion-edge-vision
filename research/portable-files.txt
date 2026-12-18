@@ -601,12 +601,24 @@ docs/images/zoom/live.ko.jpg
 docs/images/zoom/motion.ja.jpg
 docs/images/zoom/motion.jpg
 docs/images/zoom/motion.ko.jpg
+docs/images/zoom/narrow.ja.jpg
+docs/images/zoom/narrow.jpg
+docs/images/zoom/narrow.ko.jpg
 docs/images/zoom/phone.ja.jpg
 docs/images/zoom/phone.jpg
 docs/images/zoom/phone.ko.jpg
+docs/images/zoom/recount.ja.jpg
+docs/images/zoom/recount.jpg
+docs/images/zoom/recount.ko.jpg
 docs/images/zoom/scene.ja.jpg
 docs/images/zoom/scene.jpg
 docs/images/zoom/scene.ko.jpg
+docs/images/zoom/study.ja.jpg
+docs/images/zoom/study.jpg
+docs/images/zoom/study.ko.jpg
+docs/images/zoom/tiles.ja.jpg
+docs/images/zoom/tiles.jpg
+docs/images/zoom/tiles.ko.jpg
 docs/incident.ja.md
 docs/incident.ko.md
 docs/incident.md
@@ -786,6 +798,7 @@ research/capture-studies.cjs
 research/capture-tiles.cjs
 research/capture-torso.cjs
 research/capture-warehouse.cjs
+research/capture-zoom-study.cjs
 research/capture-zoom.cjs
 research/catalogue.py
 research/cauca5.json
@@ -891,6 +904,7 @@ research/check-window-demo.cjs
 research/check-worker-minutes.cjs
 research/check-worker-results.cjs
 research/check-workers.cjs
+research/check-zoom-study.cjs
 research/check-zoom-worker.cjs
 research/check-zoom.cjs
 research/check_edge_pages.py
@@ -1221,6 +1235,7 @@ research/zoom-inputs.json
 research/zoom-measure-requirements.txt
 research/zoom-plan.json
 research/zoom-selector-plan.json
+research/zoom_alignment.py
 research/zoom_devices.py
 research/zoom_examples.py
 research/zoom_export_check.py
@@ -1312,3 +1327,4 @@ test_warehouse.py
 test_worker_endurance.py
 test_workers.py
 test_zoom.py
+test_zoom_study.py
