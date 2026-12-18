@@ -44,7 +44,7 @@
     u.searchParams.set("f", index);
     history.replaceState(null, "", u);
   };
-  const ext = { button, t, L, $, link, keys, names, seek, choose, video };
+  const ext = { button, t, L, $, link, keys, names, seek, choose, video, draw };
   function draw() {
     if (!rows) return;
     index = Math.min(49, Math.floor(video.currentTime * 5 + 0.0001));
@@ -199,9 +199,9 @@
       $("readout").append(article);
     }
     $("explain").textContent = t(
-      "Bars show detections every 0.2 s. Matches count repeated partial labels over 10 s at IoU ≥ 0.5.",
-      "막대는 0.2초마다 검출한 수입니다. 일치 수는 10초간 일부 사람에게 반복된 표기와 겹침이 50% 이상인 상자 수입니다.",
-      "棒は0.2秒ごとの検出数です。一致数は10秒間の延べ件数で、一部の人物に付いた正解ラベルとIoU 0.5以上で照合しました。",
+      "Bars show detections every 0.2 s. Matches count distinct boxes per frame with partial labels over 10 s at IoU ≥ 0.5.",
+      "막대는 0.2초마다 검출한 수입니다. 일치 수는 10초간 일부 인물의 표기와 IoU 0.5 이상으로 겹친 횟수입니다. 프레임별 중복 표기는 제외합니다.",
+      "棒は0.2秒ごとの検出数です。一致数は10秒間の延べ件数で、一部の人物に付いた正解ラベルとIoU 0.5以上で照合しました。同じフレーム内の重複は除外しました。",
     );
     $("jump").textContent =
       t(

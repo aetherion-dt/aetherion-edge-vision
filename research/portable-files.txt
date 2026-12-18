@@ -624,6 +624,9 @@ docs/images/warehouse/pair.ko.jpg
 docs/images/warehouse/phone.ja.jpg
 docs/images/warehouse/phone.jpg
 docs/images/warehouse/phone.ko.jpg
+docs/images/watch-study.ja.jpg
+docs/images/watch-study.jpg
+docs/images/watch-study.ko.jpg
 docs/images/watch.ja.jpg
 docs/images/watch.jpg
 docs/images/watch.ko.jpg
@@ -742,6 +745,9 @@ docs/walkthrough/views.md
 docs/warehouse.ja.md
 docs/warehouse.ko.md
 docs/warehouse.md
+docs/watch.ja.md
+docs/watch.ko.md
+docs/watch.md
 docs/worker-endurance.ja.md
 docs/worker-endurance.ko.md
 docs/worker-endurance.md
@@ -767,6 +773,7 @@ outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
 outputs/slot-windows.json
 outputs/viewport-study.json
+outputs/watch-review.json
 outputs/zoom-choice-devices.json
 outputs/zoom-conversion.json
 outputs/zoom-devices.json
@@ -1270,7 +1277,9 @@ research/warehouse_measure.py
 research/warehouse_media.py
 research/warehouse_score.py
 research/warehouse_source.py
+research/watch-review.cjs
 research/watch.py
+research/watch_search.py
 research/worker-endurance-plan.json
 research/worker-endurance-runs.json
 research/worker-plan.json

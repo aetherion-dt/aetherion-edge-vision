@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "scenes": {
+    "G424": {
+      "labels": 400,
+      "matches": [
+        5,
+        26
+      ],
+      "paths": [
+        {
+          "drop": false,
+          "consecutive": 17,
+          "motion": 16
+        },
+        {
+          "drop": true,
+          "consecutive": 38,
+          "motion": 15
+        }
+      ]
+    },
+    "bridge": {
+      "labels": null,
+      "matches": null,
+      "paths": [
+        {
+          "drop": false,
+          "consecutive": 6,
+          "motion": 5
+        },
+        {
+          "drop": true,
+          "consecutive": 7,
+          "motion": 5
+        }
+      ]
+    },
+    "G423": {
+      "labels": 210,
+      "matches": [
+        113,
+        110
+      ],
+      "paths": [
+        {
+          "drop": false,
+          "consecutive": 8,
+          "motion": 5
+        },
+        {
+          "drop": true,
+          "consecutive": 29,
+          "motion": 6
+        }
+      ]
+    },
+    "G340": {
+      "labels": 394,
+      "matches": [
+        59,
+        73
+      ],
+      "paths": [
+        {
+          "drop": false,
+          "consecutive": 4,
+          "motion": 4
+        },
+        {
+          "drop": true,
+          "consecutive": 24,
+          "motion": 4
+        }
+      ]
+    }
+  },
+  "pose": [
+    {
+      "name": "fall",
+      "hz": 20,
+      "mask": false,
+      "n": 117,
+      "instant": 2.3,
+      "temporal": 2.65,
+      "instantHold": 0,
+      "temporalHold": 8
+    },
+    {
+      "name": "fall",
+      "hz": 20,
+      "mask": true,
+      "n": 117,
+      "instant": 2.9,
+      "temporal": 3.25,
+      "instantHold": 20,
+      "temporalHold": 36
+    },
+    {
+      "name": "fall",
+      "hz": 5,
+      "mask": false,
+      "n": 30,
+      "instant": 2.4,
+      "temporal": 3.4,
+      "instantHold": 0,
+      "temporalHold": 2
+    },
+    {
+      "name": "fall",
+      "hz": 5,
+      "mask": true,
+      "n": 30,
+      "instant": 3,
+      "temporal": null,
+      "instantHold": 5,
+      "temporalHold": 9
+    },
+    {
+      "name": "sit",
+      "hz": 20,
+      "mask": false,
+      "n": 126,
+      "instant": 3.15,
+      "temporal": null,
+      "instantHold": 0,
+      "temporalHold": 8
+    },
+    {
+      "name": "sit",
+      "hz": 20,
+      "mask": true,
+      "n": 126,
+      "instant": 3.15,
+      "temporal": null,
+      "instantHold": 20,
+      "temporalHold": 36
+    },
+    {
+      "name": "sit",
+      "hz": 5,
+      "mask": false,
+      "n": 32,
+      "instant": 3.2,
+      "temporal": null,
+      "instantHold": 0,
+      "temporalHold": 2
+    },
+    {
+      "name": "sit",
+      "hz": 5,
+      "mask": true,
+      "n": 32,
+      "instant": 3.2,
+      "temporal": null,
+      "instantHold": 5,
+      "temporalHold": 9
+    },
+    {
+      "name": "pickup",
+      "hz": 20,
+      "mask": false,
+      "n": 143,
+      "instant": 1.7,
+      "temporal": null,
+      "instantHold": 0,
+      "temporalHold": 8
+    },
+    {
+      "name": "pickup",
+      "hz": 20,
+      "mask": true,
+      "n": 143,
+      "instant": 1.7,
+      "temporal": null,
+      "instantHold": 20,
+      "temporalHold": 36
+    },
+    {
+      "name": "pickup",
+      "hz": 5,
+      "mask": false,
+      "n": 36,
+      "instant": 1.8,
+      "temporal": null,
+      "instantHold": 0,
+      "temporalHold": 2
+    },
+    {
+      "name": "pickup",
+      "hz": 5,
+      "mask": true,
+      "n": 36,
+      "instant": null,
+      "temporal": null,
+      "instantHold": 5,
+      "temporalHold": 9
+    }
+  ],
+  "queries": [
+    {
+      "query": "an excavator at a construction site",
+      "top": "bridge",
+      "second": 4
+    },
+    {
+      "query": "공사 현장의 굴착기",
+      "top": "bridge",
+      "second": 8
+    },
+    {
+      "query": "工事現場のショベルカー",
+      "top": "bridge",
+      "second": 8
+    },
+    {
+      "query": "people walking down a hallway",
+      "top": "G423",
+      "second": 6
+    },
+    {
+      "query": "복도를 걸어가는 사람들",
+      "top": "G423",
+      "second": 3
+    },
+    {
+      "query": "廊下を歩く人たち",
+      "top": "G423",
+      "second": 0
+    },
+    {
+      "query": "a white van in a parking lot",
+      "top": "G424",
+      "second": 3
+    },
+    {
+      "query": "주차장의 흰색 승합차",
+      "top": "G424",
+      "second": 0
+    },
+    {
+      "query": "駐車場の白いワゴン車",
+      "top": "G424",
+      "second": 1
+    },
+    {
+      "query": "a grassy strip next to a road",
+      "top": "G340",
+      "second": 9
+    },
+    {
+      "query": "도로 옆의 잔디밭",
+      "top": "G340",
+      "second": 9
+    },
+    {
+      "query": "道路脇の芝生",
+      "top": "G340",
+      "second": 4
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.md) · [JSON](outputs/watch.json)</sub>
 
+**[What can a missing frame change?](docs/watch.md)** Try a missing observation every second, move the zone and review a one-second stay. Search four clips with SigLIP 2 or hide pose samples in three staged actions.
+
 **Which part of this parking lot would you enlarge?** Aetherion Edge Vision is an open-source lab for video AI in browsers and on edge devices. Pick one of 15 regions. See what the detector missed, then run two models on the same crop in your browser.
 
 [**Choose a region ↗**](https://vision.atrn.ai/transfer.html?lang=en&camera=G340&choice=tap&region=01)　·　[Compare two models](https://vision.atrn.ai/transfer.html?lang=en&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[Explore 897 frames](https://vision.atrn.ai/transfer.html?lang=en&study=1#tfStudy)　·　[All demos](https://vision.atrn.ai/explore.html?lang=en)

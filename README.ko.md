@@ -8,6 +8,8 @@
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.ko.md) · [JSON](outputs/watch.json)</sub>
 
+**[한 프레임이 빠지면 무엇이 달라질까요?](docs/watch.ko.md)** 매초 한 번씩 추적 표본을 빼고 구역을 옮겨 1초 체류 장면을 찾아보세요. SigLIP 2로 영상 네 편을 검색하거나 세 동작의 자세 표본을 가려 볼 수 있습니다.
+
 **이 주차장에서 한 곳만 확대한다면 어디를 고르시겠어요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 15개 구역 중 하나를 골라 검출기가 놓친 곳을 확인하고, 같은 구역에 두 모델을 직접 실행해 보세요.
 
 [**구역 선택하기 ↗**](https://vision.atrn.ai/transfer.html?lang=ko&camera=G340&choice=tap&region=01)　·　[두 모델 비교](https://vision.atrn.ai/transfer.html?lang=ko&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897장 결과 살펴보기](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)　·　[데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)
