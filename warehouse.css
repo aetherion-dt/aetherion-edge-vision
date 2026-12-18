@@ -1,0 +1,1172 @@
+/* The viewer keeps image colors independent of the selected shell theme. */
+html {
+  scroll-padding-top: 16px;
+}
+#warehouse {
+  --wa: #ffc26b;
+  --wb: #68c8ff;
+  --wBoth: #5cf0c4;
+  --wOff: #a3b4c9;
+  --tA: #ffc26b;
+  --tB: #68c8ff;
+  --tBoth: #5cf0c4;
+  --quiet: #18283b;
+  --flat: color-mix(in srgb, var(--surface), var(--line) 27%);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent), transparent 78%);
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 16px 0 0;
+  font-feature-settings: "tnum";
+  color: var(--ink);
+  line-height: 1.5;
+  word-break: normal;
+}
+html.day #warehouse {
+  --tA: #8a4d00;
+  --tB: #005aa2;
+  --tBoth: #007453;
+  --quiet: #ecf3fb;
+}
+#warehouse:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#warehouse [hidden] {
+  display: none !important;
+}
+#warehouse :is(button, input, select, a):focus-visible {
+  outline: 3px solid #4099f6;
+  outline-offset: 3px;
+}
+#warehouse :is(button, select) {
+  padding: 8px 11px;
+  min-height: 38px;
+  border-radius: 9px;
+  font-size: 13px;
+  transition:
+    background 0.16s,
+    border 0.16s;
+}
+#warehouse :is(button, select):disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+#warehouse button[aria-pressed="true"],
+#warehouse button:hover:not(:disabled) {
+  background: var(--chip) !important;
+  color: var(--accent) !important;
+  border-color: color-mix(in srgb, var(--accent), transparent 34%) !important;
+}
+#warehouse a {
+  font-weight: 640;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+#warehouse a:hover {
+  text-decoration: underline;
+}
+#warehouse :is(h1, h2, h3) {
+  color: var(--ink);
+}
+#warehouse p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--dim);
+  max-width: 95ch;
+}
+#warehouse .wh-flex {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#warehouse .wh-intro {
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+#warehouse .wh-kicker {
+  font-size: 12px;
+  color: var(--dim);
+  gap: 7px 12px;
+}
+#warehouse .wh-kicker b {
+  font-weight: 750;
+  background: var(--chip);
+  color: var(--accent);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+#warehouse h1 {
+  text-wrap: balance;
+  font-size: clamp(24px, 2.5vw, 38px);
+  letter-spacing: -0.042em;
+  margin-top: 7px;
+}
+#warehouse .wh-links {
+  gap: 9px 19px;
+  font-size: 13px;
+}
+#warehouse #whMessage:not(:empty) {
+  margin: 16px 0;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#warehouse .wh-controls {
+  margin: 17px 0 13px;
+  justify-content: space-between;
+  align-items: center;
+}
+#warehouse .wh-scenes {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+#warehouse .wh-scenes button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  min-width: 0;
+  padding: 5px 15px 5px 5px;
+  line-height: 1.35;
+}
+#warehouse .wh-scenes button img {
+  object-fit: cover;
+  flex-shrink: 0;
+  width: 78px;
+  height: 44px;
+  border-radius: 6px;
+}
+#warehouse .wh-scenes button span {
+  display: grid;
+  gap: 2px;
+}
+#warehouse .wh-scenes button small {
+  font-size: 11px;
+  color: inherit;
+  letter-spacing: 0.06em;
+  opacity: 0.83;
+}
+#warehouse .wh-scenes button b {
+  font-size: 13px;
+}
+#warehouse .wh-method label {
+  font-size: 13px;
+  color: var(--dim);
+}
+#warehouse .wh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 5px 10px;
+  background: var(--flat);
+  font-weight: 650;
+}
+#warehouse .wh-chip:before {
+  content: "";
+  display: block;
+  background: var(--dim);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+#warehouse .wh-chip.is-run {
+  color: var(--accent);
+  background: var(--chip);
+}
+#warehouse .wh-chip.is-run:before {
+  background: var(--accent);
+}
+#warehouse .wh-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.98fr) minmax(310px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+#warehouse .wh-pane {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #00153404;
+}
+#warehouse .wh-screen {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  isolation: isolate;
+  background: #091626;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+#warehouse canvas {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  border: none;
+}
+#warehouse #whStage {
+  background: #081120;
+}
+#warehouse .wh-screen :is(.wh-stamp, .wh-time, .wh-brand) {
+  position: absolute;
+  pointer-events: none;
+  background: #071120d9;
+  color: white;
+  border-radius: 6px;
+  font-size: clamp(11px, 1vw, 13px);
+  padding: 4px 7px;
+  font-weight: 650;
+}
+#warehouse .wh-stamp {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  top: 12px;
+}
+#warehouse .wh-stamp i,
+#warehouse .wh-crops span {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: var(--wa);
+  color: #101928;
+  font-weight: 850;
+  border-radius: 4px;
+  width: 21px;
+  height: 21px;
+}
+#warehouse .wh-a {
+  left: 12px;
+}
+#warehouse .wh-b {
+  right: 12px;
+}
+#warehouse .wh-b i,
+#warehouse .wh-crops > div + div span {
+  background: var(--wb);
+}
+#warehouse .wh-time {
+  right: 12px;
+  bottom: 11px;
+}
+#warehouse .wh-brand {
+  bottom: 11px;
+  left: 12px;
+}
+#warehouse #whWipe {
+  position: absolute;
+  left: var(--split, 48%);
+  width: 2px;
+  top: 0;
+  bottom: 0;
+  background: #f7ffff;
+  box-shadow: 0 0 5px #061226b0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+#whWipe i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 700 20px/1 system-ui;
+  white-space: pre;
+  letter-spacing: 1px;
+  background: #f7fcff;
+  color: #101d2e;
+  border: 1px solid #0917273d;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  box-shadow: 0 3px 12px #02152755;
+}
+#warehouse #whSlider {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  background: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  pointer-events: none;
+}
+#whSlider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  cursor: ew-resize;
+}
+#whSlider::-moz-range-thumb {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+#whScreen:has(#whSlider:focus-visible) #whWipe i {
+  box-shadow: 0 0 0 4px #3184dc;
+}
+#warehouse #whCover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  color: #edf8ff;
+  background: #0a192dee;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: auto;
+}
+#warehouse .wh-toolbar {
+  justify-content: space-between;
+  padding: 13px 15px 9px;
+  gap: 10px;
+}
+#warehouse .wh-segment {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+#warehouse .wh-segment button {
+  border: 0;
+  border-radius: 0;
+  padding: 7px 10px;
+  min-height: 36px;
+}
+#warehouse .wh-segment button + button {
+  border-left: 1px solid var(--line);
+}
+#warehouse .wh-segment:focus-within {
+  box-shadow: var(--ring);
+}
+#warehouse .wh-segment button:focus-visible {
+  outline-offset: -3px;
+}
+#warehouse #whTip {
+  padding: 0 15px 13px;
+  font-size: 12.5px;
+}
+#warehouse .wh-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px;
+}
+#warehouse .wh-section {
+  justify-content: space-between;
+}
+#warehouse h2 {
+  font-size: clamp(16px, 1.3vw, 20px);
+  letter-spacing: -0.025em;
+}
+#warehouse .wh-jog {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+#warehouse .wh-jog select {
+  padding: 5px;
+  min-height: 34px;
+  width: auto;
+  max-width: 130px;
+}
+#warehouse .wh-jog button {
+  min-height: 34px;
+  width: 34px;
+  line-height: 1;
+  padding: 1px 5px 4px;
+  font-size: 22px;
+}
+#warehouse .wh-crops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#warehouse .wh-crops > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #0c1727;
+}
+#warehouse .wh-crops span {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  font-size: 12px;
+}
+#warehouse .wh-crops strong {
+  display: block;
+  background: #0c1727;
+  color: #f4f7fb;
+  padding: 6px 7px;
+  font-size: 12px;
+  text-align: center;
+}
+#warehouse .wh-crops strong.yes {
+  color: var(--wBoth);
+}
+#warehouse .wh-meta {
+  font-size: 12px;
+  color: var(--dim);
+  justify-content: space-between;
+}
+#warehouse [data-state="0"] {
+  color: var(--tBoth);
+}
+#warehouse [data-state="1"] {
+  color: var(--tA);
+}
+#warehouse [data-state="2"] {
+  color: var(--tB);
+}
+#warehouse [data-state="3"] {
+  color: var(--dim);
+}
+#warehouse .wh-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 10px;
+  background: var(--flat);
+  padding: 11px 3px;
+}
+#warehouse .wh-counts div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  justify-items: center;
+  font-size: 11.5px;
+  font-weight: 630;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#warehouse .wh-counts div + div {
+  border-left: 1px solid var(--line);
+}
+#warehouse .wh-counts b {
+  font-size: 22px;
+  line-height: 1.15;
+}
+#warehouse .wh-switch {
+  margin-top: auto;
+}
+#warehouse #whExplain {
+  color: var(--ink);
+}
+#warehouse .wh-run {
+  padding: 16px 18px;
+  margin: 14px 0 0;
+}
+#warehouse .wh-run-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+#warehouse .wh-run-head > div:first-child {
+  flex: 1 0 min(100%, 320px);
+}
+#warehouse .wh-run-head p {
+  margin-top: 3px;
+}
+#warehouse #whProgress,
+#warehouse #whDetails {
+  margin-top: 12px;
+  padding: 10px 13px;
+  font-size: 13px;
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--flat);
+}
+#warehouse #whDetails {
+  display: grid;
+  gap: 6px;
+}
+#warehouse #whDetails b {
+  color: var(--accent);
+}
+#warehouse #whStudy {
+  margin-top: 24px;
+}
+#warehouse .wh-foot {
+  margin: 26px 0 7px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+#warehouse .wh-foot p {
+  max-width: none;
+  font-size: 12px;
+}
+@media (min-width: 1330px) {
+  #warehouse .wh-inspector {
+    padding: 18px;
+    gap: 13px;
+  }
+}
+@media (max-width: 1200px) {
+  #warehouse .wh-scenes button img {
+    width: 60px;
+    height: 38px;
+  }
+}
+@media (min-width: 816px) and (max-width: 1040px),
+  (min-width: 1101px) and (max-width: 1265px) {
+  #warehouse .wh-scenes button {
+    gap: 6px;
+    padding-right: 8px;
+  }
+  #warehouse .wh-scenes button img {
+    width: 53px;
+    height: 39px;
+  }
+  #warehouse .wh-method label {
+    display: none;
+  }
+  #warehouse .wh-main {
+    gap: 11px;
+  }
+  #warehouse .wh-inspector {
+    padding: 12px;
+  }
+  #warehouse .wh-toolbar {
+    padding: 11px;
+  }
+  #warehouse .wh-toolbar button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #warehouse .wh-kicker {
+    gap: 7px;
+  }
+}
+@media (max-width: 815px) {
+  #warehouse .wh-main {
+    grid-template-columns: 1fr;
+  }
+  #warehouse .wh-scenes {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #warehouse .wh-scenes button {
+    gap: 7px;
+    padding-right: 7px;
+  }
+  #warehouse .wh-method {
+    margin-top: 3px;
+  }
+  #warehouse .wh-inspector {
+    gap: 10px;
+  }
+  #warehouse .wh-crops {
+    width: min(540px, 100%);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 575px) {
+  #warehouse {
+    padding-top: 10px;
+  }
+  #warehouse .wh-intro {
+    gap: 7px;
+  }
+  #warehouse h1 {
+    margin-top: 5px;
+  }
+  #warehouse .wh-links {
+    font-size: 12px;
+    gap: 7px 14px;
+  }
+  #warehouse .wh-kicker {
+    font-size: 11px;
+    gap: 5px;
+  }
+  #warehouse .wh-links button {
+    padding: 5px 8px;
+    min-height: 33px;
+    font-size: 12px;
+  }
+  #warehouse .wh-controls {
+    margin: 10px 0;
+  }
+  #warehouse .wh-scenes {
+    gap: 5px;
+  }
+  #warehouse .wh-scenes button {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 4px;
+  }
+  #warehouse .wh-scenes button img {
+    width: 100%;
+    height: 42px;
+  }
+  #warehouse .wh-scenes button span {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    justify-content: center;
+  }
+  #warehouse .wh-scenes button small {
+    font-size: 10px;
+  }
+  #warehouse .wh-scenes button b {
+    font-size: 11px;
+  }
+  #warehouse .wh-method {
+    margin-top: 0;
+    gap: 6px;
+  }
+  #warehouse .wh-method select {
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  #warehouse .wh-method label {
+    font-size: 12px;
+  }
+  #warehouse .wh-chip {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  #warehouse .wh-pane {
+    border-radius: 13px;
+  }
+  #warehouse .wh-screen :is(.wh-stamp, .wh-time, .wh-brand) {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+  #warehouse .wh-stamp {
+    top: 7px;
+    gap: 4px;
+  }
+  #warehouse .wh-stamp i {
+    width: 16px;
+    height: 16px;
+  }
+  #warehouse .wh-a {
+    left: 7px;
+  }
+  #warehouse .wh-b {
+    right: 7px;
+  }
+  #warehouse .wh-time {
+    bottom: 7px;
+    right: 7px;
+  }
+  #warehouse .wh-brand {
+    bottom: 7px;
+    left: 7px;
+  }
+  #warehouse .wh-toolbar {
+    padding: 10px 11px 7px;
+    gap: 7px;
+  }
+  #warehouse .wh-toolbar > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #warehouse .wh-toolbar .wh-segment:not([data-label="anchor"]) button {
+    flex: auto;
+    padding-inline: 4px;
+  }
+  #warehouse .wh-toolbar button {
+    font-size: 12px;
+    min-height: 37px;
+  }
+  #warehouse #whTip {
+    font-size: 12px;
+    padding: 0 11px 10px;
+  }
+  #warehouse .wh-inspector {
+    padding: 12px;
+  }
+  #warehouse .wh-counts {
+    padding: 9px 1px;
+  }
+  #warehouse .wh-counts div {
+    font-size: 11px;
+  }
+  #warehouse .wh-run {
+    padding: 13px;
+  }
+  #warehouse .wh-run-actions {
+    gap: 6px;
+  }
+  #warehouse .wh-run-actions > * {
+    flex: auto;
+  }
+}
+@media (max-width: 365px) {
+  #warehouse .wh-scenes button small,
+  #warehouse .wh-method label {
+    display: none;
+  }
+  #warehouse .wh-counts div {
+    font-size: 10px;
+  }
+  #warehouse .wh-section h2 {
+    font-size: 15px;
+  }
+  #warehouse .wh-jog select {
+    max-width: 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #warehouse * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Paired-reference breakdown, one color for each of the four outcomes. */
+#warehouse .ws-top {
+  justify-content: space-between;
+}
+#warehouse #wsTitle {
+  font-size: clamp(20px, 2vw, 27px);
+}
+#warehouse #wsLead {
+  margin: 6px 0 15px;
+  max-width: none;
+}
+#warehouse .ws-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.57fr) minmax(305px, 1fr);
+  gap: 14px;
+}
+#warehouse #whStudy .wh-pane {
+  padding: clamp(13px, 1.4vw, 23px);
+}
+#warehouse .ws-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.86fr;
+  gap: 10px;
+}
+@media (min-width: 816px) and (max-width: 1159px) {
+  #warehouse .ws-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  #warehouse .ws-controls label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 630px) {
+  #warehouse .ws-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  #warehouse .ws-controls label:first-child {
+    grid-column: 1/-1;
+  }
+}
+#warehouse .ws-controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  min-width: 0;
+  color: var(--dim);
+}
+#warehouse .ws-controls select {
+  min-width: 0;
+  width: 100%;
+}
+#warehouse #wsTags {
+  gap: 8px 15px;
+  margin: 18px 0 11px;
+}
+#warehouse #wsTags span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#warehouse #wsTags span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: currentColor;
+}
+#warehouse .ws-caption {
+  justify-content: space-between;
+  color: var(--dim);
+  border-top: 1px solid var(--line);
+  padding: 12px 0 7px;
+  font-size: 12px;
+}
+#warehouse .ws-caption b {
+  font-size: 14px;
+  color: var(--ink);
+}
+#warehouse #wsLines {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 11px;
+}
+#warehouse .ws-line {
+  text-align: left;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 10px 13px;
+}
+#warehouse .ws-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 58px;
+  gap: 12px;
+  align-items: center;
+}
+#warehouse .ws-inline span,
+#warehouse .ws-inline b + b {
+  font-weight: 500;
+}
+#warehouse .ws-inline b:last-child {
+  text-align: right;
+  font-size: 16px;
+}
+#warehouse .ws-bar {
+  height: 10px;
+  border-radius: 4px;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  background: var(--line);
+}
+#warehouse .ws-bar [data-part="0"] {
+  background: #25c59d;
+}
+#warehouse .ws-bar [data-part="1"] {
+  background: #ffb046;
+}
+#warehouse .ws-bar [data-part="2"] {
+  background: #449ffe;
+}
+#warehouse .ws-bar [data-part="3"] {
+  background: #465c73;
+}
+html.day #warehouse .ws-bar [data-part="3"] {
+  background: #cbd7e4;
+}
+html.day #warehouse .ws-bar [data-part="0"] {
+  background: #119879;
+}
+#warehouse #wsName {
+  font-size: 15px;
+}
+#warehouse #wsBreakdown {
+  margin: 14px 0;
+}
+#warehouse .ws-stat {
+  display: grid;
+  grid-template-columns: 1fr minmax(46px, auto) minmax(60px, auto);
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 610;
+}
+#warehouse .ws-stat b {
+  font-size: 20px;
+  line-height: 1.25;
+}
+#warehouse .ws-stat *:not(:first-child) {
+  text-align: right;
+}
+#warehouse .ws-pair {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 9px;
+  font-size: 13px;
+  margin: 7px 0;
+  flex-wrap: wrap;
+}
+#warehouse #wsAB {
+  background: var(--flat);
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+#warehouse #wsAB b {
+  margin-left: auto;
+}
+#warehouse .ws-grid {
+  margin: 14px 0;
+}
+#warehouse .ws-grid > .wh-flex {
+  justify-content: space-between;
+}
+#warehouse #wsCells {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+#warehouse #wsHeatText {
+  margin: 6px 0 14px;
+  max-width: none;
+}
+#warehouse .ws-cell {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  padding: 9px;
+}
+#warehouse .ws-cell b {
+  font-size: 17px;
+}
+#warehouse .ws-cell span:last-child {
+  font-weight: 530;
+}
+#warehouse .ws-cell .ws-bar {
+  height: 6px;
+}
+#warehouse .ws-extra {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+#warehouse .ws-extra p:empty {
+  display: none;
+}
+#warehouse #whStudy h3 {
+  font-size: 16px;
+}
+#warehouse .ws-extra a {
+  font-size: 13px;
+  justify-self: start;
+}
+#warehouse #wsEqual {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+}
+#warehouse #wsDefaults {
+  margin-top: 12px;
+  max-width: none;
+}
+#warehouse #wsStatus {
+  color: var(--accent);
+  font-weight: 620;
+}
+@media (max-width: 915px), (min-width: 1101px) and (max-width: 1230px) {
+  #warehouse #wsCells {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 815px) {
+  #warehouse .ws-wrap {
+    grid-template-columns: 1fr;
+  }
+  #warehouse .ws-line {
+    padding: 10px;
+  }
+  #warehouse .ws-controls select {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+@media (max-width: 500px) {
+  #warehouse .ws-line {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+  #warehouse .ws-inline {
+    gap: 6px;
+    grid-template-columns: 1fr auto 47px;
+  }
+  #warehouse .ws-inline b:last-child {
+    font-size: 14px;
+  }
+  #warehouse .ws-inline span {
+    font-size: 11px;
+  }
+  #warehouse #wsCells {
+    gap: 5px;
+  }
+  #warehouse .ws-cell {
+    padding: 7px 5px;
+    font-size: 10px;
+  }
+  #warehouse .ws-cell b {
+    font-size: 14px;
+  }
+  #warehouse .ws-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  #warehouse #wsTags {
+    gap: 8px;
+  }
+  #warehouse #wsTags span {
+    font-size: 11px;
+    gap: 3px;
+  }
+  #warehouse #whStudy h3 {
+    font-size: 14px;
+  }
+  #warehouse .ws-extra {
+    gap: 9px;
+  }
+  #warehouse #wsEqual {
+    font-size: 15px;
+  }
+}
+@media (max-width: 350px) {
+  #warehouse #wsCells {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #warehouse .ws-inline {
+    grid-template-columns: 1fr auto;
+  }
+  #warehouse .ws-inline span {
+    display: none;
+  }
+}
+
+#warehouse .wh-crops strong {
+  padding: 5px 3px 1px;
+}
+#warehouse .wh-crops small {
+  display: block;
+  font-size: 11px;
+  text-align: center;
+  background: #0c1727;
+  color: #d4e3f4;
+  padding: 0 3px 6px;
+  min-height: 22px;
+}
+#warehouse #whFrame {
+  margin-top: 14px;
+  padding: 16px 18px;
+}
+#warehouse .wh-matrix {
+  width: 100%;
+  display: grid;
+  grid-template-columns:
+    minmax(120px, 1.7fr) repeat(2, minmax(20px, 0.72fr))
+    minmax(60px, 1fr) minmax(80px, 1.15fr);
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+#warehouse .wh-matrix > span:first-child {
+  display: flex;
+  gap: 5px 9px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  text-align: left;
+}
+#warehouse .wh-matrix small {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--dim);
+}
+#warehouse .wh-field-head {
+  color: var(--dim);
+  padding: 10px 11px 5px;
+  font-size: 12px;
+}
+#warehouse #whRows {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+#warehouse #whFrame p {
+  max-width: 102ch;
+}
+#warehouse #whLimit {
+  color: var(--tA);
+}
+#warehouse .wh-method select {
+  padding-inline: 7px;
+}
+@media (max-width: 1230px) {
+  #warehouse .wh-method {
+    gap: 5px;
+  }
+  #warehouse .wh-method select {
+    font-size: 12px;
+  }
+  #warehouse .wh-method label {
+    display: none;
+  }
+}
+@media (max-width: 576px) {
+  #warehouse #whFrame {
+    padding: 12px;
+  }
+  #warehouse .wh-matrix {
+    grid-template-columns:
+      minmax(77px, 1.8fr) repeat(2, minmax(14px, 0.6fr))
+      minmax(42px, 1fr) minmax(55px, 1.4fr);
+    font-size: 11px;
+    padding: 6px;
+    gap: 2px;
+  }
+  #warehouse .wh-matrix > span:first-child {
+    display: grid;
+    gap: 3px;
+    overflow-wrap: anywhere;
+  }
+  #warehouse .wh-matrix small {
+    font-size: 10px;
+  }
+  #warehouse .wh-crops small {
+    font-size: 10.5px;
+  }
+  #warehouse .wh-method {
+    width: 100%;
+  }
+  #warehouse .wh-method select {
+    padding-inline: 5px;
+    flex: auto;
+    min-width: 0;
+  }
+  #warehouse .wh-chip {
+    white-space: normal;
+  }
+}
+@media (max-width: 376px) {
+  #warehouse #whModel {
+    max-width: 110px;
+  }
+  #warehouse #whCut {
+    max-width: 96px;
+  }
+  #warehouse .wh-method .wh-chip {
+    font-size: 10px;
+    max-width: 82px;
+  }
+  #warehouse .wh-crops small {
+    font-size: 9.5px;
+  }
+}

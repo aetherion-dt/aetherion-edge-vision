@@ -434,6 +434,7 @@ async function test() {
             "torsoaudit",
             "pixelread",
             "indoor",
+            "warehouse",
           ].includes(key)
         )
           continue;

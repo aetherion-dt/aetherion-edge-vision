@@ -21,6 +21,23 @@
 
 **4画素ずらしても同じ姿勢が得られるか。** 工事現場を遠くから撮影した250コマで、一つの姿勢が3方向以上で一致したコマを数えました。全景の対象範囲では両モデルとも0コマ。中央を3倍に拡大すると **YOLO11nで39コマ、YOLO26nで8コマ** でした。一致していても推定が誤っている可能性はあります。[保存結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja) · [拡大して実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ja) · [手順と集計](docs/camera-lab.ja.md)
 
+## どちらも3件。場所も同じ？
+
+合成倉庫の同じ時点を二通りに描画しました。YOLO11nは両方で3件ずつ検出しましたが、**同じ正解枠に対応したのは2件**です。棚の横の作業員を拡大し、しきい値を0.35から0.15に下げて違いを確かめてください。
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/warehouse/phone.ja.jpg">
+    <img src="docs/images/warehouse/pair.ja.jpg" alt="合成倉庫のカメラ16。同じ場所のスコアは一方で0.206、もう一方で0.500です。" width="100%">
+  </picture>
+</a>
+
+[**ブラウザで比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)　·　[全16視点の結果](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&chart=scale#whStudy)　·　[手順と限界](docs/warehouse.ja.md)
+
+合成倉庫は1か所です。正解枠7,754個には同じ作業員が繰り返し登場します。計算済みの結果を見たり、YOLOの3モデルを端末で実行したりできます。RT-DETRv4-Sの実行には別途変換したモデルが必要です。
+
+<sub>Chrome · NVIDIA Physical AI Smart Spaces · MTMC_Tracking_2026 · CC BY 4.0 · [020 / 021](media/SOURCES.ja.md)</sub>
+
 ## 公開映像や手元の動画で試す
 
 公開デモはインストール不要です。[手元のファイル](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=file&mode=run)や[ウェブカメラ](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=camera&mode=run)で使えるデモを探し、入力を選んで実行します。初回はモデルの重みと実行環境の取得が必要な場合があります。画面表示と検索は日本語・英語・韓国語に対応しています。

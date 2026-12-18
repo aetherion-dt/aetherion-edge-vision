@@ -34,6 +34,13 @@ def public_path(url):
     if (file.parent == ROOT / "media" / "indoor" and file.suffix in (".mp4", ".jpg")
             and file.stem in {"r03", "r15", "r22", "r23", "r28", "r33"}):
         return file
+    if file.parent == ROOT / "media" / "warehouse":
+        cameras = ("c00", "c03", "c16")
+        if ((file.suffix in (".mp4", ".jpg") and file.stem in cameras)
+                or (file.suffix == ".webp" and file.stem in {
+                    f"{c}-{f}-{v}" for c in cameras for f in (75, 225) for v in (0, 1)
+                })):
+            return file
     if file.parent == ROOT / "media" / "focus" and file.suffix in (".mp4", ".jpg"):
         return file
     if file.parent == ROOT / "media" and (

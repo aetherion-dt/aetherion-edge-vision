@@ -21,6 +21,23 @@
 
 **화면을 4픽셀 옮겨도 같은 자세가 나올까요?** 멀리서 찍은 공사 현장 한 장면에서 한 자세가 세 방향 이상 일치한 프레임을 셌습니다. 250프레임 중 전체 화면의 평가 구역에서는 두 모델 모두 0개, 중앙을 3배로 확대하면 **YOLO11n은 39개, YOLO26n은 8개**였습니다. 여러 번 일치한 자세도 틀릴 수 있습니다. [저장된 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko) · [확대해 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ko) · [방법과 집계](docs/camera-lab.ko.md)
 
+## 양쪽 모두 3개, 같은 위치일까요?
+
+합성 창고의 같은 시각을 두 가지로 렌더링했습니다. YOLO11n이 양쪽에서 세 개씩 찾았지만 **같은 정답 위치에 겹친 상자는 두 개**입니다. 선반 옆 작업자를 확대하고 점수 기준을 0.35에서 0.15로 낮춰 보세요. 같은 위치에서 결과가 달라지는 이유를 확인할 수 있습니다.
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/warehouse/phone.ko.jpg">
+    <img src="docs/images/warehouse/pair.ko.jpg" alt="합성 창고 16번 카메라. 선택한 위치의 점수가 한쪽은 0.206, 다른 쪽은 0.500입니다." width="100%">
+  </picture>
+</a>
+
+[**브라우저에서 비교 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)　·　[카메라 16대 결과](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&chart=scale#whStudy)　·　[방법과 한계](docs/warehouse.ko.md)
+
+합성 창고 한 곳에서 얻은 정답 상자 7,754개에는 같은 작업자가 여러 번 나옵니다. 사전 계산 결과를 보거나 YOLO 세 모델을 직접 실행할 수 있습니다. RT-DETRv4-S를 실행하려면 로컬에서 별도로 변환해야 합니다.
+
+<sub>Chrome · NVIDIA Physical AI Smart Spaces · MTMC_Tracking_2026 · CC BY 4.0 · [020 / 021](media/SOURCES.ko.md)</sub>
+
 ## 공개 장면과 내 영상으로 실험하기
 
 설치 없이 바로 열 수 있습니다. [내 파일](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=file&mode=run)이나 [웹캠](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=camera&mode=run)으로 가능한 실험을 찾은 뒤 입력을 고르고 모델을 실행하세요. 처음에는 가중치와 추론 엔진을 내려받을 수 있습니다. 화면과 검색은 한국어·영어·일본어를 지원합니다.

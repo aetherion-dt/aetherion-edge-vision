@@ -51,8 +51,15 @@ class StartGuide(TestCase):
                         path = (page.parent / unquote(u.path)).resolve() if u.path else page
                         self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), ref)
                 if name == "README":
-                    self.assertEqual(source.count("<picture>"), 5)
-                    self.assertEqual(source.count('media="(max-width: 640px)"'), 5)
+                    mobile = {"clocks/worker-phone.jpg", "warehouse/phone.jpg",
+                              "pose-check/phone.jpg", "guide/pipeline-narrow.svg",
+                              "guide/frames-narrow.svg", "guide/compression-narrow.svg"}
+                    self.assertEqual(source.count("<picture>"), len(mobile))
+                    self.assertEqual(source.count('media="(max-width: 640px)"'), len(mobile))
+                    files = re.findall(r'<source media="\(max-width: 640px\)" srcset="docs/images/([^"]+)"', source)
+                    self.assertEqual({without_locale(f) for f in files}, mobile)
+                    self.assertIn(f"docs/images/warehouse/pair{suffix}.jpg", links)
+                    self.assertIn(f"docs/warehouse{suffix}.md", links)
                     for key in CHAPTERS:
                         self.assertIn(f"docs/walkthrough/{key}{suffix}.md", links)
                     for key in ("truck-reference", "detector-stress", "alert-playback",

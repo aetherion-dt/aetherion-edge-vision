@@ -40,6 +40,11 @@
     [
       ["People at a distance", "원거리 사람", "遠くの人物"],
       [
+        "warehouse",
+        ["Synthetic warehouse", "합성 창고 비교", "合成倉庫で比較"],
+        "M2 20V8l10-5 10 5v12H2zM12 4v15M5 17v-4h4v4zM15 12V9h4v3z",
+      ],
+      [
         "tiles",
         ["Small people", "원거리 사람 검출", "遠くの人物検出"],
         "M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M9 17v-2a3 3 0 0 1 6 0v2M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0",

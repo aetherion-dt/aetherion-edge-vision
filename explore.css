@@ -797,3 +797,25 @@ html:lang(ko) :is(.xCaption, .xName) {
     margin: 6px 0 12px;
   }
 }
+
+/* A paired, synthetic sample. Wide layout keeps the six existing cards together. */
+.xPic-warehouse::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 2px solid #f5ffff;
+  box-shadow: 0 0 6px #08182c55;
+}
+@media (min-width: 660px) {
+  .xShowcase .xTile[data-key="warehouse"] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(200px, 31%) minmax(0, 1fr);
+    align-items: center;
+  }
+  .xTile[data-key="warehouse"] .xArt {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 150px;
+  }
+}

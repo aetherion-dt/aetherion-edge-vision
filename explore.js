@@ -50,6 +50,11 @@
     tool: "tutorial guide guidebook hands-on 도구 안내 도구 사용 手順 ガイド",
   };
   const illustrations = {
+    warehouse: [
+      "warehouse/c16.jpg",
+      "C16",
+      "NVIDIA · Physical AI Smart Spaces 2026 · CC BY 4.0",
+    ],
     crew: ["clock-s09-3.jpg", "S09", "Arman Keresh · IITU v1 · CC BY 4.0"],
     smoke: ["windsor.jpg", "Windsor", "Marius Nilsen · CC BY 3.0"],
     pose: [

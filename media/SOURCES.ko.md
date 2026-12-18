@@ -357,3 +357,11 @@ Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [Mmoda
 `indoor/` 아래의 R03(면 로프), R15(드라이아이스), R22(폴리우레탄), R23(목재), R28(가습기), R33(시야가 가려진 폴리우레탄 실험)은 공개 자료에서 발췌했습니다. 각각 301프레임, 25 fps, 1280 × 720 크기의 무음 H.264 영상입니다. 가장자리 글자를 잘라내고 크기를 줄여 다시 인코딩했습니다. 미리보기는 각 영상의 두 번째 표본 프레임을 사용합니다. 카메라 관측값, 센서 구간별 중앙값, 그래프와 화면 캡처에도 같은 자료를 사용했습니다.
 
 [원본 파일과 실험 구분](../research/indoor-sources.json) · [영상별 원본 시각과 변경 내역](../outputs/indoor-media.json) · [모델과 검증 범위](../docs/indoor.ko.md). 원본 전체와 개별 센서 CSV, 가중치는 포함하지 않습니다. 코드의 Apache-2.0 라이선스는 영상이나 모델에 적용되지 않습니다.
+
+## 같은 창고의 합성 영상 두 버전
+
+[NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · Warehouse_020 / Warehouse_021 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [원본 파일과 편집 내역](../research/warehouse-sources.json) · [실험 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/73d96a513b5acfdf4f388449f9c14e7c87165822/research/warehouse-plan.json)
+
+`media/warehouse/`에는 020과 021의 같은 카메라를 좌우로 합친 8초 무음 MP4 세 편이 있습니다. 해상도는 1920 × 540, 초당 10프레임입니다. JPG는 나눠 보기용 미리보기입니다. 00·03·16번 카메라의 75·225번 프레임은 무손실 WebP 12장으로 저장했습니다. 확대와 상자 표시는 앱에서 처리합니다. 수치 자료에는 식별자를 뺀 2D 정답 상자를 사용했습니다. 두 버전은 같은 시간축을 공유하며 실사 시험 영상은 포함하지 않습니다.
+
+AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26n](https://huggingface.co/Younicorn/yolo26n-ONNX/tree/739a09c8295ae9bcfc52aba35b9452178de317d3) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4-S](../docs/detector-trial.ko.md) · [방법과 한계](../docs/warehouse.ko.md)

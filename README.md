@@ -21,6 +21,23 @@ Choose **Analyze this frame**. One model processes the whole image and four over
 
 **Does a four-pixel shift matter?** In one distant construction clip, we looked for a single pose that matched in at least three directions. Out of 250 frames, the marked area in the full view yielded 0 for both models. A 3× crop yielded **39 for YOLO11n and 8 for YOLO26n**. A repeatable pose can still be wrong. [Explore the saved frames](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en) · [Run on the crop](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=en) · [Method and counts](docs/camera-lab.md)
 
+## Three boxes on each side. Which ones match?
+
+YOLO11n finds three boxes on each side of this synthetic warehouse scene. **Two line up with the same references.** Select the worker next to the shelving and lower the cutoff from 0.35 to 0.15. The score changes between renders even though the reference coordinates are identical.
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/warehouse/phone.jpg">
+    <img src="docs/images/warehouse/pair.jpg" alt="Synthetic warehouse, camera 16. At the selected location the score is 0.206 in one render and 0.500 in the other." width="100%">
+  </picture>
+</a>
+
+[**Compare in your browser ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)　·　[Results from 16 cameras](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&chart=scale#whStudy)　·　[Methods and limitations](docs/warehouse.md)
+
+This is one synthetic site. The 7,754 boxes include repeated observations. Switch between saved results and on-device inference for three YOLO models. RT-DETRv4-S runs with a separate local export.
+
+<sub>Chrome · NVIDIA Physical AI Smart Spaces · MTMC_Tracking_2026 · CC BY 4.0 · [020 / 021](media/SOURCES.md)</sub>
+
 ## Choose a scene or bring a video
 
 The hosted demos need no installation. [Filter by local file](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=file&mode=run) or [camera](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=camera&mode=run). Open a task, select the input and start the model. First use may download model weights and the runtime. The language menu and search work in English, Korean and Japanese.

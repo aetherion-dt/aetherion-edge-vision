@@ -567,6 +567,21 @@ docs/images/tracker-start/phone.ko.jpg
 docs/images/validation.png
 docs/images/visual.png
 docs/images/wall.png
+docs/images/warehouse/blue.ja.jpg
+docs/images/warehouse/blue.jpg
+docs/images/warehouse/blue.ko.jpg
+docs/images/warehouse/grid.ja.jpg
+docs/images/warehouse/grid.jpg
+docs/images/warehouse/grid.ko.jpg
+docs/images/warehouse/local.ja.jpg
+docs/images/warehouse/local.jpg
+docs/images/warehouse/local.ko.jpg
+docs/images/warehouse/pair.ja.jpg
+docs/images/warehouse/pair.jpg
+docs/images/warehouse/pair.ko.jpg
+docs/images/warehouse/phone.ja.jpg
+docs/images/warehouse/phone.jpg
+docs/images/warehouse/phone.ko.jpg
 docs/images/web-demo.jpg
 docs/incident.ja.md
 docs/incident.ko.md
@@ -649,6 +664,9 @@ docs/walkthrough/tracking.md
 docs/walkthrough/views.ja.md
 docs/walkthrough/views.ko.md
 docs/walkthrough/views.md
+docs/warehouse.ja.md
+docs/warehouse.ko.md
+docs/warehouse.md
 docs/worker-endurance.ja.md
 docs/worker-endurance.ko.md
 docs/worker-endurance.md
@@ -737,6 +755,7 @@ research/capture-pixels.cjs
 research/capture-studies.cjs
 research/capture-tiles.cjs
 research/capture-torso.cjs
+research/capture-warehouse.cjs
 research/catalogue.py
 research/cauca5.json
 research/causal-results.json
@@ -834,6 +853,7 @@ research/check-transformer.cjs
 research/check-trials.cjs
 research/check-video-inputs.cjs
 research/check-visual.cjs
+research/check-warehouse.cjs
 research/check-window-counts.cjs
 research/check-window-demo.cjs
 research/check-worker-minutes.cjs
@@ -1141,6 +1161,10 @@ research/visual_prompts.py
 research/wall_check.py
 research/warehouse-plan.json
 research/warehouse-sources.json
+research/warehouse_measure.py
+research/warehouse_media.py
+research/warehouse_score.py
+research/warehouse_source.py
 research/worker-endurance-plan.json
 research/worker-endurance-runs.json
 research/worker-plan.json
@@ -1229,5 +1253,6 @@ test_torso.py
 test_trials.py
 test_video_input_report.py
 test_viewport.py
+test_warehouse.py
 test_worker_endurance.py
 test_workers.py

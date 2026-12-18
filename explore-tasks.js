@@ -2,6 +2,29 @@
 // Text is in English, Korean and Japanese. Use only fixed local demo routes.
 window.demoTasks = [
   {
+    key: "warehouse",
+    to: "warehouse.html?cam=16&frame=225&model=vehicle",
+    tags: ["people"],
+    kind: "saved",
+    sources: "s",
+    aliases:
+      "warehouse factory industry synthetic simulation rendering Cosmos Transfer 2.5 WebGPU WASM YOLO11n YOLO26n YOLO26s RT-DETRv4-S AI 16 views 창고 공장 물류 합성 조명 倉庫 物流 合成 照明",
+    text: [
+      [
+        "Three boxes in each view. Do they match?",
+        "Slide between two renders of one warehouse. Zoom in on a person, run a detector here or explore all 16 camera views.",
+      ],
+      [
+        "양쪽 모두 3개, 같은 위치일까요?",
+        "같은 창고의 두 합성 장면을 밀어 보세요. 한 사람을 확대해 직접 추론하거나 16개 시점의 결과를 살펴볼 수 있습니다.",
+      ],
+      [
+        "どちらも3件。同じ位置で見つかったのは？",
+        "合成倉庫の映像をスライドして人物を拡大。手元のブラウザで推論したり、全16視点の結果を比較したりできます。",
+      ],
+    ],
+  },
+  {
     key: "crew",
     to: "tiles.html?view=local&still=s09-3",
     tags: ["people"],

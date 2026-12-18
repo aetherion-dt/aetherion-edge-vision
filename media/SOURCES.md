@@ -356,3 +356,11 @@ Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [Mmoda
 The six clips in `indoor/` show R03 (cotton rope), R15 (dry ice), R22 (polyurethane), R23 (wood), R28 (humidifier) and R33 (polyurethane with the camera obstructed). We cropped out the text along the edges, resized and re-encoded each silent excerpt as 301 H.264 frames at 25 fps and 1280 × 720. Each poster comes from the second sampled frame in its clip. Camera scores, block medians, plots and screenshots also derive from this source.
 
 [Original files and grouping](../research/indoor-sources.json) · [Source timestamps and edits](../outputs/indoor-media.json) · [Models and evaluation scope](../docs/indoor.md). Full recordings, individual sensor CSVs and model weights are excluded. The Apache-2.0 license for the code does not cover the footage or models.
+
+## Paired synthetic warehouse views
+
+[NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · Warehouse_020 / Warehouse_021 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Source files and edits](../research/warehouse-sources.json) · [Study plan](https://github.com/aetherion-dt/aetherion-edge-vision/blob/73d96a513b5acfdf4f388449f9c14e7c87165822/research/warehouse-plan.json)
+
+The three silent MP4s in `media/warehouse/` are 8-second, 10 fps side-by-side composites (1920 × 540). Each uses one view from 020 and the same view from 021. The JPGs are split previews. The 12 WebP stills preserve the decoded pixels at frames 75 and 225, on cameras 00, 03 and 16. The app adds crops and overlays. The numerical records use selected visible 2D boxes with identities removed. The renders share one recording timeline. No real-world test footage is included.
+
+AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26n](https://huggingface.co/Younicorn/yolo26n-ONNX/tree/739a09c8295ae9bcfc52aba35b9452178de317d3) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4-S](../docs/detector-trial.md) · [Methods and limitations](../docs/warehouse.md)

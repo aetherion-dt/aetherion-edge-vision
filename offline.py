@@ -20,6 +20,8 @@ MODELS = json.loads((ROOT/'browser-models.json').read_bytes())
 RUNTIME = json.loads((ROOT/'research/ort-web.json').read_bytes())
 PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS), 'study': tuple(MODELS),
             'focus': ('scale','ppe','newppe'), 'plume': (), 'offsets': ('vehicle', 'scale'),
+            'warehouse': ('vehicle','newcar','scale'),
+            'warehouse-rt': ('vehicle','newcar','scale'),
             'ceiling': ('scale','multi','ppe','newppe')}
 # The experimental graph is generated locally. It is never fetched by this server.
 STUDY_ROUTE = '/weights/rtv4-s.onnx'
@@ -44,10 +46,10 @@ def plume_assets():
 def assets(profile):
     if profile == 'plume':
         return plume_assets()
-    if profile == 'offsets':
+    if profile in ('offsets', 'warehouse', 'warehouse-rt'):
         if hashlib.sha256((ROOT/'browser-models.json').read_bytes()).hexdigest() != (
                 '6e0f72db2a038ad8548ac7d9d863bcf95d4d03d38d8cde0d3bd51c4facb4e636'):
-            raise ValueError("Check the parking model manifest")
+            raise ValueError("Check the browser model manifest")
         paths = {k:v for k,v in plume_assets().items() if k.startswith('/plume-runtime/')}
         for key in PROFILES[profile]:
             path,digest = MODELS[key]
@@ -110,7 +112,7 @@ def prepare(profile,fetch=False):
                     raise ValueError('SHA-256 mismatch for '+name)
                 os.replace(tmp,target)
         paths[route]=target
-    if profile == 'study':
+    if profile in ('study', 'warehouse-rt'):
         digest=json.loads((ROOT/'outputs/detector-trial.json').read_bytes())['weights'][1]
         if STUDY_FILE.resolve()!=STUDY_FILE or not verified(STUDY_FILE,digest):
             raise ValueError('Generate the pinned local graph first. See docs/detector-trial.md')
@@ -140,13 +142,13 @@ class Offline(Handler):
             content=file.read_text(encoding='utf-8').replace(CDN,base+'/runtime/')
             if file.name == 'plume-worker.js':
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/plume-weights/')
-            if file.name in ('ceiling-worker.js','offsets-worker.js','tiles-worker.js'):
+            if file.name in ('ceiling-worker.js','offsets-worker.js','tiles-worker.js','warehouse-worker.js'):
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/weights/')
             if file.name in ('onnx-common.js','focus-worker.js','camera-worker.js'):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')
-                if file.name in ('plume.html','ceiling.html','offsets.html','tiles.html'):
+                if file.name in ('plume.html','ceiling.html','offsets.html','tiles.html','warehouse.html'):
                     content=content.replace('<head>', '<head><meta name="edge-local" content="on">', 1)
                 if STUDY_ROUTE in self.server.assets:
                     content=content.replace('<head>', '<head><meta name="edge-study" content="rtv4">', 1)

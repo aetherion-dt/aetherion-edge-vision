@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Same count, same boxes? · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Slide between two renders of a synthetic warehouse. Inspect person detections at the same coordinates, then run a model in your browser and compare 16 camera views. Research only."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja"
+    />
+    <meta
+      property="og:title"
+      content="Same count, same boxes? · Aetherion Edge Vision"
+    />
+    <meta
+      property="og:image"
+      content="https://aetherion-dt.github.io/aetherion-edge-vision/media/warehouse/c16.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Synthetic warehouse in two renders. NVIDIA Physical AI Smart Spaces, MTMC_Tracking_2026, CC BY 4.0. Cropped comparison."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="warehouse.css" />
+  </head>
+  <body>
+    <main id="warehouse" translate="no">
+      <div class="wh-flex wh-intro">
+        <div>
+          <div class="wh-flex wh-kicker">
+            <b data-i="lab">Synthetic warehouse</b
+            ><span data-i="warning"
+              >Research only. Never use for safety decisions.</span
+            >
+          </div>
+          <h1 id="whTitle">Same count, same boxes?</h1>
+        </div>
+        <div class="wh-flex wh-links">
+          <a href="#whStudy" data-i="results">16 views ↓</a>
+          <a
+            id="whMethods"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/warehouse.md"
+            data-i="methods"
+            >Methods ↗</a
+          >
+          <button id="whCopy" data-i="copy">Copy link</button>
+        </div>
+      </div>
+      <div id="whMessage" role="status"></div>
+      <div id="whBody" hidden>
+        <div class="wh-flex wh-controls">
+          <div class="wh-scenes" role="group" data-label="cameras">
+            <button data-cam="16">
+              <img
+                src="media/warehouse/c16.jpg"
+                width="84"
+                height="48"
+                alt=""
+              /><span><small>C16</small><b data-i="red"></b></span>
+            </button>
+            <button data-cam="3">
+              <img
+                src="media/warehouse/c03.jpg"
+                width="84"
+                height="48"
+                alt=""
+              /><span><small>C03</small><b data-i="blue"></b></span>
+            </button>
+            <button data-cam="0">
+              <img
+                src="media/warehouse/c00.jpg"
+                width="84"
+                height="48"
+                alt=""
+              /><span><small>C00</small><b data-i="aisle"></b></span>
+            </button>
+          </div>
+          <div class="wh-flex wh-method">
+            <label for="whModel" data-i="detector"></label>
+            <select id="whModel"></select>
+            <select id="whCut" data-label="thresholds">
+              <option value="0" data-i="standard"></option>
+              <option value="15">≥ 0.15</option>
+              <option value="25">≥ 0.25</option>
+              <option value="35">≥ 0.35</option>
+              <option value="51">≥ 0.51</option>
+              <option value="65">≥ 0.65</option>
+            </select>
+            <span id="whSource" class="wh-chip"></span>
+          </div>
+        </div>
+        <div class="wh-main">
+          <div class="wh-pane">
+            <div id="whScreen" class="wh-screen">
+              <video
+                id="whFilm"
+                preload="none"
+                muted
+                playsinline
+                hidden
+              ></video>
+              <canvas
+                id="whStage"
+                width="1920"
+                height="1080"
+                role="img"
+              ></canvas>
+              <span class="wh-stamp wh-a"
+                ><i>A</i><span data-i="a"></span
+              ></span>
+              <span class="wh-stamp wh-b"
+                ><i>B</i><span data-i="b"></span
+              ></span>
+              <span id="whWipe"><i aria-hidden="true">‹ ›</i></span>
+              <input
+                id="whSlider"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="48"
+                data-label="wipe"
+              />
+              <span class="wh-brand"
+                ><b data-i="synthetic"></b> · NVIDIA · CC BY 4.0</span
+              >
+              <span id="whTime" class="wh-time"></span>
+              <div id="whCover" role="status" hidden></div>
+            </div>
+            <div class="wh-flex wh-toolbar">
+              <div class="wh-flex">
+                <button id="whPlay">
+                  <span aria-hidden="true">▷</span>
+                  <span id="whPlayLabel"></span>
+                </button>
+                <div
+                  class="wh-flex wh-segment"
+                  role="group"
+                  data-label="anchor"
+                >
+                  <button data-frame="75">2.50 s</button
+                  ><button data-frame="225">7.50 s</button>
+                </div>
+              </div>
+              <div class="wh-flex wh-segment" role="group" data-label="layers">
+                <button data-layer="hits" data-i="boxes"></button>
+                <button data-layer="change" data-i="changes"></button>
+                <button data-layer="ref" data-i="references"></button>
+                <button data-layer="clean" data-i="clear"></button>
+              </div>
+            </div>
+            <p id="whTip"></p>
+          </div>
+          <div class="wh-pane wh-inspector">
+            <div class="wh-flex wh-section">
+              <h2 data-i="inspect"></h2>
+              <div class="wh-flex wh-jog">
+                <button id="whPrev" data-label="prev">‹</button>
+                <select id="whTarget" data-label="pick"></select>
+                <button id="whNext" data-label="next">›</button>
+              </div>
+            </div>
+            <div class="wh-crops">
+              <div>
+                <canvas width="440" height="380" id="whLeft" role="img"></canvas
+                ><span>A</span><strong id="whStatus0"></strong
+                ><small id="whProb0"></small>
+              </div>
+              <div>
+                <canvas
+                  width="440"
+                  height="380"
+                  id="whRight"
+                  role="img"
+                ></canvas
+                ><span>B</span><strong id="whStatus1"></strong
+                ><small id="whProb1"></small>
+              </div>
+            </div>
+            <div class="wh-flex wh-meta">
+              <span id="whSize"></span><b id="whOutcome"></b>
+            </div>
+            <div id="whCounts" class="wh-counts"></div>
+            <p id="whExplain" aria-live="polite"></p>
+            <button
+              id="whChanged"
+              class="wh-switch"
+              data-i="nextChange"
+            ></button>
+          </div>
+        </div>
+        <div class="wh-pane wh-run">
+          <div class="wh-run-head">
+            <div>
+              <h2 data-i="browser"></h2>
+              <p id="whFetch"></p>
+            </div>
+            <div class="wh-flex wh-run-actions">
+              <select id="whDevice" data-label="engine">
+                <option value="gpu" data-i="gpu"></option>
+                <option value="cpu">WASM</option>
+              </select>
+              <button id="whRun" class="primary" data-i="run"></button>
+              <button id="whReset" hidden data-i="reset"></button>
+            </div>
+          </div>
+          <div id="whProgress" role="status" hidden></div>
+          <div id="whDetails" hidden></div>
+        </div>
+        <div id="whFrame" class="wh-pane">
+          <div class="wh-flex wh-section">
+            <h2 data-i="byFrame"></h2>
+            <span class="wh-chip" data-i="saved"></span>
+          </div>
+          <div class="wh-matrix wh-field-head">
+            <span data-i="detector"></span><span>A</span><span>B</span
+            ><span data-i="state0"></span><span data-i="spot"></span>
+          </div>
+          <div id="whRows"></div>
+          <p data-i="tableCaption"></p>
+          <p data-i="candidateNote"></p>
+          <p id="whLimit" data-i="outputFloor" hidden></p>
+        </div>
+        <div id="whStudy"></div>
+      </div>
+      <footer class="wh-foot">
+        <p>
+          <span data-i="credit"></span>
+          <a
+            id="whData"
+            href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val"
+            >NVIDIA Physical AI Smart Spaces</a
+          >
+          · MTMC_Tracking_2026 · Warehouse_020 / 021 ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+        <p data-i="derived"></p>
+        <div class="wh-flex wh-links">
+          <a href="explore.html" data-i="more"></a>
+          <a href="tiles.html" data-i="tiles"></a>
+          <a href="https://github.com/aetherion-dt/aetherion-edge-vision"
+            >GitHub ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="warehouse-core.js"></script>
+    <script src="warehouse-copy.js"></script>
+    <script src="warehouse-study.js"></script>
+    <script src="warehouse.js"></script>
+  </body>
+</html>

@@ -357,3 +357,11 @@ Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [Mmoda
 `indoor/` に収録した6本は、R03（綿ロープ）、R15（ドライアイス）、R22（ポリウレタン）、R23（木材）、R28（加湿器）、R33（カメラの視界を遮ったポリウレタンの実験）です。画面端の文字を切り落とし、縮小して音声なしのH.264で再エンコードしました。各301フレーム、毎秒25フレーム、1280 × 720です。プレビューには各映像の2番目の標本フレームを使いました。映像のスコア、区間ごとのセンサー中央値、グラフ、画面キャプチャーも同じ資料から作成しました。
 
 [元ファイルと実験の区分](../research/indoor-sources.json) · [元映像の時刻と編集内容](../outputs/indoor-media.json) · [モデルと検証範囲](../docs/indoor.ja.md)。収録映像の全編、個別のセンサーCSV、モデルの重みは含みません。コードのApache-2.0ライセンスは映像やモデルには適用されません。
+
+## 同じ倉庫を二通りに描画した合成映像
+
+[NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · Warehouse_020 / Warehouse_021 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [原本と編集内容](../research/warehouse-sources.json) · [実験計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/73d96a513b5acfdf4f388449f9c14e7c87165822/research/warehouse-plan.json)
+
+`media/warehouse/`の3本は、020と021の同じカメラを左右に並べた8秒の無音MP4です（1920 × 540、毎秒10フレーム）。JPGは左右を分けたプレビューです。カメラ00、03、16のフレーム75と225を可逆圧縮のWebPで計12枚保存しました。拡大と枠の表示はアプリ側で行います。集計には識別子を除いた2D正解枠を使用しています。二つの映像の時間軸は共通で、実写テスト映像は含みません。
+
+AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26n](https://huggingface.co/Younicorn/yolo26n-ONNX/tree/739a09c8295ae9bcfc52aba35b9452178de317d3) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4-S](../docs/detector-trial.ja.md) · [手順と限界](../docs/warehouse.ja.md)
