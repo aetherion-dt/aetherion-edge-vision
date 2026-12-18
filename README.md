@@ -110,6 +110,9 @@ On 200 images, YOLO26s PPE matched **30 of 179** visible bare-head labels on ful
 **[Flame signals](docs/plume.md)**<br>
 On FIRESENSE, Flame 640 and Fire Viewer YOLO26s 928 both signalled on **11/11** positive clips. On negative clips the counts were **15/16 and 2/16**. One count per clip at 5 Hz, threshold 0.25 and two hits in up to three sampling positions. The labels cannot establish detection delay.
 
+**[Why a score rose when every pair tied](docs/indoor-windows.md)**<br>
+For the first 175 seconds, replacing camera scores below 0.25 with zero made all 30 pairs on 10 August tie. The two-day ranking rose from **68.3% to 75.0%**. A tie earns half a point. [Try the change](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart)
+
 **[A staged fall](docs/fall-review.md)**<br>
 The temporal rule first flagged one backward fall at **3.80 s**. The single-frame rule first flagged it at **4.20 s** using the same joints. One staged backward fall. These are positions in the video. A delay measurement needs a defined onset.
 

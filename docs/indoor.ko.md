@@ -4,6 +4,8 @@
 
 [영상에서 직접 확인하기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R22&frame=275) · [드라이아이스로 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R15&models=1) · [날짜별 결과 비교](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&sensors=0&mat=R32&ctrl=R27#inCompare)
 
+**[30쌍이 모두 동점인데 평균이 오른 이유](indoor-windows.ko.md)** · [직접 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart)
+
 > 연구와 교육을 위한 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.
 
 영상 11초 지점에는 불꽃이 여전히 보입니다. 그런데 오른쪽 그래프 여섯 개가 동시에 끊어집니다. **‘—’는 센서 기록이 부족한 구간입니다.** 영상 점수는 그대로 보여 주고, 영상과 센서를 함께 비교할 때만 이 5초 구간을 제외했습니다.

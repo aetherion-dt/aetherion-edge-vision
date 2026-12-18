@@ -10,6 +10,9 @@ const pins = {
 };
 const C = PlumeCore;
 const anchors = [
+  "inWindow",
+  "iwChart",
+  "iwControls",
   "inExplore",
   "inCompare",
   "inReplay",
@@ -26,11 +29,13 @@ function outline() {
     <a href="#inReplay">${glyph("M3 5h18v14H3zM10 9l5 3-5 3z")}<span data-in="films"></span></a>
     <a href="#inExplore">${glyph("M3 3v17h18M6 14l4-5 4 3 6-7")}<span data-in="records"></span></a>
     <a href="#inCompare">${glyph("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z")}<span data-in="score"></span></a>
+    <a href="#inWindow">${glyph("M3 5h18v14H3zM8 5v14M16 5v14M10 12h4")}<span data-in="windows"></span></a>
     <span data-in="corpus"></span>
    </div>
    <section id="inReplay"></section>
    <section id="inExplore"></section>
    <section id="inCompare"></section>
+   <section id="inWindow" aria-labelledby="iwHeading"></section>
    <footer class="inCard" id="inCredits">
     <div class="inAround"><h3 data-in="openSource"></h3><a href="#inReplay" data-in="top"></a></div>
     <p>Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang &amp; Gang Wang ·
@@ -128,6 +133,21 @@ export async function open({ root, label }) {
   }
   const compare = compareDays(report, samples, input, save, showLog);
   const clip = film(report, samples, media, assets, input, save, showLog);
+  let windowSection;
+  const comparison = import("./indoor-window-view.js")
+    .then((mod) =>
+      mod.windows(report, samples, pins.study, input, save, showLog),
+    )
+    .then((paint) => {
+      windowSection = paint;
+    })
+    .catch(() => {
+      windowSection = () => {
+        $("Window").textContent = label("fileError");
+      };
+      windowSection();
+      $("Window").dataset.ready = "false";
+    });
   function translate(initial = false) {
     document.title = t("title") + " · Aetherion Edge Vision";
     root.querySelector("h1").textContent = t("title");
@@ -137,6 +157,7 @@ export async function open({ root, label }) {
     localize(host);
     explorer.translate();
     compare();
+    windowSection?.();
     if (!initial) clip.translate();
   }
   const btn = document.getElementById("plShare");
@@ -187,6 +208,8 @@ export async function open({ root, label }) {
     if (link && link.hash !== "#inReplay") clip.pause();
   });
   await start;
+  if (["inWindow", "iwChart", "iwControls", "inCredits"].includes(section))
+    await comparison;
   if (fresh && !touched && location.hash === u.hash) go(section);
   cancel.abort();
 }

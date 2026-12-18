@@ -411,6 +411,15 @@ docs/images/incident/fire.ko.jpg
 docs/images/incident/phone.ja.jpg
 docs/images/incident/phone.jpg
 docs/images/incident/phone.ko.jpg
+docs/images/indoor-windows/duration.ja.jpg
+docs/images/indoor-windows/duration.jpg
+docs/images/indoor-windows/duration.ko.jpg
+docs/images/indoor-windows/phone.ja.jpg
+docs/images/indoor-windows/phone.jpg
+docs/images/indoor-windows/phone.ko.jpg
+docs/images/indoor-windows/shuffle.ja.jpg
+docs/images/indoor-windows/shuffle.jpg
+docs/images/indoor-windows/shuffle.ko.jpg
 docs/images/indoor/gap.ja.jpg
 docs/images/indoor/gap.jpg
 docs/images/indoor/gap.ko.jpg
@@ -562,6 +571,9 @@ docs/images/web-demo.jpg
 docs/incident.ja.md
 docs/incident.ko.md
 docs/incident.md
+docs/indoor-windows.ja.md
+docs/indoor-windows.ko.md
+docs/indoor-windows.md
 docs/indoor.ja.md
 docs/indoor.ko.md
 docs/indoor.md
@@ -717,6 +729,7 @@ research/capture-explore.cjs
 research/capture-fall-review.cjs
 research/capture-guide.cjs
 research/capture-incident.cjs
+research/capture-indoor-windows.cjs
 research/capture-indoor.cjs
 research/capture-offsets.cjs
 research/capture-origins.cjs
@@ -779,6 +792,7 @@ research/check-frame-clock-unit.cjs
 research/check-frame-clock.cjs
 research/check-health.cjs
 research/check-incident.cjs
+research/check-indoor-windows.cjs
 research/check-indoor.cjs
 research/check-interruptions.cjs
 research/check-intervals.cjs
@@ -821,6 +835,7 @@ research/check-trials.cjs
 research/check-video-inputs.cjs
 research/check-visual.cjs
 research/check-window-counts.cjs
+research/check-window-demo.cjs
 research/check-worker-minutes.cjs
 research/check-worker-results.cjs
 research/check-workers.cjs
@@ -917,6 +932,7 @@ research/indoor_clock.py
 research/indoor_collect.py
 research/indoor_media.py
 research/indoor_score.py
+research/indoor_windows.py
 research/industrial-scores.json
 research/industrial-truth.json
 research/industrial_eval.py
@@ -1166,6 +1182,7 @@ test_home.py
 test_indoor_clock.py
 test_indoor_release.py
 test_indoor_score.py
+test_indoor_windows.py
 test_industrial.py
 test_journal.py
 test_lab.py

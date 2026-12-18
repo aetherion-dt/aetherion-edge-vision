@@ -4,6 +4,8 @@
 
 [Open the experiment](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R22&frame=275) · [Try the dry ice scene](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R15&models=1) · [Compare days](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&sensors=0&mat=R32&ctrl=R27#inCompare)
 
+**[Why a score rose when every pair tied](indoor-windows.md)** · [Try the change](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart)
+
 > Research and teaching only. Never use these scores for safety decisions or emergency alerts.
 
 At 11 seconds the flame is still visible. The six plots on the right stop together. **The dashes mark insufficient data.** The camera score stays visible, and the joint analysis leaves this five-second block out.

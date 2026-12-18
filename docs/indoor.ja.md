@@ -4,6 +4,8 @@
 
 [映像で確かめる](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R22&frame=275) · [ドライアイスの霧を試す](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R15&models=1) · [日別の結果を比べる](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&sensors=0&mat=R32&ctrl=R27#inCompare)
 
+**[30組すべて同点でも平均が上がる理由](indoor-windows.ja.md)** · [画面で試す](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart)
+
 > 研究・教育用の公開版です。実際の安全判断や緊急時の警報には使用しないでください。
 
 映像の11秒の地点では、まだ炎が見えています。ところが、右側の6本のグラフは一斉に途切れます。**「—」はセンサーの記録が不足している印です。** この5秒間も映像のスコアは残し、映像とセンサーを組み合わせた分析からは除外しました。

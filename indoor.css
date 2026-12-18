@@ -1751,3 +1751,707 @@ html.day #plume[data-view="indoor"] {
     font-size: 13px;
   }
 }
+
+/* Compare equal observation times after the full recording-day analysis. */
+#iwMain,
+.iwFold {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.32fr);
+  gap: var(--gap);
+  align-items: stretch;
+}
+#iwMain > section,
+#iwControls {
+  min-width: 0;
+}
+#iwMain :is(h3, .iwSectionLabel),
+#iwControls h3 {
+  color: var(--ink);
+}
+#iwTime,
+#iwChart {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+#iwMain .iwSectionLabel,
+.iwSelect > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 12px;
+}
+#iwMain .inSteps,
+#iwControls .inSteps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 6px 0 0;
+}
+#inLab #inWindow .inSteps button {
+  padding: 6px 4px;
+  min-height: 39px;
+  line-height: 1.35;
+}
+#inLab .iwSelect {
+  display: block;
+  min-width: 0;
+}
+#inLab .iwSelect select {
+  margin-top: 6px;
+  padding-right: 28px;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.iwThin {
+  border-top: 1px solid var(--line);
+  margin: 16px 0 0;
+}
+#iwTimeLine {
+  margin-top: 16px;
+}
+.iwBounds {
+  font-size: 13px;
+  color: var(--dim);
+}
+.iwBounds b {
+  color: var(--pa);
+  font-size: 14px;
+}
+.iwGraph {
+  margin-top: 8px;
+  padding: 10px 10px 6px;
+  background: var(--lab-bg);
+  border-radius: 10px;
+}
+.iwGraph svg {
+  display: block;
+  width: 100%;
+  height: clamp(86px, 8.3cqi, 124px);
+  border-radius: 4px;
+}
+.iwGraph div,
+.iwScale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+.iwStroke {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  fill: color-mix(in srgb, var(--p-stroke) 18%, transparent);
+  stroke: var(--p-stroke);
+  stroke-width: 1.5px;
+}
+.iwFocus {
+  stroke: var(--pa);
+  fill: color-mix(in srgb, var(--pa) 24%, transparent);
+}
+.iwBand {
+  fill: color-mix(in srgb, var(--pa) 10%, transparent);
+}
+.iwBandKey,
+.iwKey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+  gap: 5px 16px;
+  color: var(--p-text);
+}
+.iwBandKey {
+  margin: 9px 0 8px;
+}
+:is(.iwBandKey, .iwKey) span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.iwBandKey span::before {
+  content: "";
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--pab);
+  border: 1px solid var(--pa);
+}
+.iwBandKey span + span::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 2px,
+    var(--dim) 2px,
+    var(--dim) 3px
+  );
+  border-color: var(--dim);
+}
+#inLab #iwSource {
+  margin: 8px 0 4px;
+  min-height: 39px;
+  text-align: left;
+}
+#inLab #iwSource::after {
+  content: " ↑";
+  font-weight: 700;
+}
+#iwChart > .inAround {
+  min-height: 32px;
+}
+.iwStamp {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--dim);
+}
+.iwImpact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 12px 15px;
+  border-radius: 11px;
+  background: var(--pab);
+  color: var(--pa);
+  margin: 9px 0 13px;
+}
+.iwImpact > b {
+  font-size: 14px;
+}
+#iwDelta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-size: 16px;
+}
+#iwDelta strong {
+  font-size: clamp(20px, 1.9cqi, 28px);
+  letter-spacing: -0.035em;
+}
+#iwDelta span:nth-child(2) {
+  font-weight: 400;
+}
+.iwKey {
+  margin: 0 0 6px;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+.iwKey span::before,
+.iwTrack u,
+.iwTrack em {
+  display: block;
+  box-sizing: border-box;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+.iwKey span::before {
+  content: "";
+  flex-shrink: 0;
+}
+.iwKey span:first-child::before,
+.iwTrack u {
+  border: 2px solid var(--cool);
+  background: var(--surface);
+}
+.iwKey span:last-child::before,
+.iwTrack em {
+  background: var(--pa);
+  width: 10px;
+  height: 10px;
+}
+#iwPlot {
+  display: grid;
+  gap: 3px;
+}
+#inLab button.iwLine {
+  display: grid;
+  grid-template-columns: minmax(98px, 1fr) minmax(60px, 2fr) 123px;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  text-align: left;
+  line-height: 1.25;
+  white-space: normal;
+  font-size: 14px;
+}
+#inLab button.iwLine:hover {
+  background: var(--p-flat);
+  border-color: var(--line);
+}
+#inLab button.iwLine[aria-pressed="true"] {
+  background: var(--lab-bg);
+  border-color: var(--pa);
+}
+.iwLine b {
+  font-weight: 620;
+}
+.iwTrack {
+  --rail: calc(100% - 18px);
+  position: relative;
+  display: block;
+  height: 18px;
+  background: linear-gradient(var(--p-rule), var(--p-rule)) center / var(--rail)
+    5px no-repeat;
+}
+.iwTrack::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 18px;
+  border-left: 1px dashed var(--p-stroke);
+}
+.iwTrack i {
+  position: absolute;
+  top: 50%;
+  height: 5px;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--pa) 56%, var(--cool));
+}
+.iwTrack u,
+.iwTrack em {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.iwTrack u {
+  width: 16px;
+  height: 16px;
+}
+.iwNumbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  gap: 7px;
+  color: var(--cool);
+}
+.iwNumbers strong {
+  color: var(--pa);
+}
+#inLab #inWindow .iwCaption {
+  padding: 9px 1px 12px;
+}
+.iwPairs {
+  background: var(--lab-bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.iwPairs > b {
+  font-size: 14px;
+}
+#iwPairTable {
+  margin: 7px 0 10px;
+  display: grid;
+  gap: 6px;
+}
+.iwPairRow {
+  display: grid;
+  grid-template-columns: minmax(64px, 0.8fr) repeat(3, 1fr);
+  font-size: 14px;
+  font-weight: 665;
+  gap: 3px 4px;
+  align-items: center;
+  text-align: center;
+}
+.iwPairRow > *:first-child {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+.iwKeys {
+  font-size: 12px;
+  font-weight: 570;
+}
+.iwPairRow span:nth-child(2) {
+  color: var(--pa);
+}
+.iwPairRow span:nth-child(3) {
+  color: var(--p-text);
+}
+.iwPairRow span:nth-child(4) {
+  color: var(--warm);
+}
+.iwProportion {
+  display: flex;
+  grid-column: 2/-1;
+  border-radius: 3px;
+  overflow: hidden;
+  height: 6px;
+}
+.iwProportion i:nth-child(1) {
+  background: var(--pa);
+}
+.iwProportion i:nth-child(2) {
+  background: var(--dim);
+}
+.iwProportion i:nth-child(3) {
+  background: var(--warm);
+}
+#iwBlank {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 -6px;
+  min-height: 38px;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+#iwHold {
+  padding-top: 9px;
+}
+#inLab .iwFoot {
+  margin: 12px 0 16px;
+}
+#inLab .iwLinks {
+  justify-content: flex-start;
+  margin: 14px 0 4px;
+  gap: 2px 18px;
+  font-size: 14px;
+}
+.iwLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+}
+.iwFold {
+  margin-top: 16px;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.2fr);
+}
+.iwSidebar p {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+#inLab #iwRun {
+  width: 100%;
+  min-height: 43px;
+  margin: 14px 0 6px;
+  font-weight: 650;
+  white-space: normal;
+}
+#inLab #iwState {
+  min-height: 1.5em;
+  margin-bottom: 0;
+  color: var(--p-text);
+}
+#iwDist {
+  background: var(--lab-bg);
+  padding: clamp(14px, 1.45cqi, 23px);
+  border-radius: 12px;
+}
+#iwObserved {
+  font-size: 14px;
+  font-weight: 650;
+}
+.iwBuckets {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(41, 1fr);
+  gap: 2px;
+  align-items: end;
+  height: clamp(106px, 11cqi, 156px);
+  margin: 22px 0 7px;
+  border-bottom: 1px solid var(--p-stroke);
+}
+.iwBuckets i {
+  background: var(--cool);
+  opacity: 0.66;
+  border-radius: 3px 3px 0 0;
+}
+.iwBuckets .nonzero {
+  min-height: 2px;
+}
+.iwBuckets i.chosen {
+  background: var(--pa);
+  opacity: 1;
+}
+.iwBuckets span {
+  position: absolute;
+  transform: translateX(-50%);
+  bottom: 0;
+  height: calc(100% + 9px);
+  border-left: 2px dashed var(--pa);
+}
+.iwBuckets span:after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pa);
+  top: -1px;
+  left: -5px;
+}
+#iwTail {
+  display: block;
+  font-size: clamp(19px, 1.7cqi, 24px);
+  color: var(--pa);
+  margin: 15px 0 5px;
+}
+#iwWithin {
+  font-size: 14px;
+}
+#inLab #iwWarning {
+  margin: 13px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+@container plume (max-width:1000px) {
+  #iwMain {
+    grid-template-columns: minmax(245px, 0.78fr) minmax(0, 1.2fr);
+  }
+  #inLab button.iwLine {
+    grid-template-columns: minmax(87px, 1fr) minmax(46px, 1.3fr) 116px;
+    gap: 13px;
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+@container plume (max-width:780px) {
+  #iwMain,
+  .iwFold {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #iwMain .iwGraph svg {
+    height: 93px;
+  }
+  #inLab .inNav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    margin: 0 0 11px;
+  }
+  #inLab .inNav a {
+    justify-content: center;
+    border: 1px solid var(--line);
+    padding: 4px 2px;
+    font-size: 13px;
+    min-height: 37px;
+    background: var(--surface);
+  }
+  #inLab .inNav a:first-child {
+    margin-left: 0;
+  }
+  #inLab .inNav > span {
+    display: none;
+  }
+}
+@container plume (max-width:450px) {
+  #inLab button.iwLine {
+    grid-template-columns: minmax(0, 1fr) 119px;
+    gap: 9px;
+    padding: 9px 10px;
+  }
+  #inLab .iwTrack {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+  }
+  #inLab #inWindow .inSteps button {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  #iwControls summary {
+    font-size: 15px;
+  }
+  .iwImpact,
+  #iwDist,
+  .iwPairs {
+    padding: 12px;
+  }
+  .iwGraph svg {
+    height: 83px;
+  }
+  .iwPairRow {
+    font-size: 13px;
+    gap: 4px 2px;
+  }
+  .iwPairRow > *:first-child,
+  .iwKeys {
+    font-size: 12px;
+  }
+  .iwKey {
+    font-size: 12px;
+    gap: 4px 10px;
+    justify-content: space-between;
+  }
+  .iwScale {
+    font-size: 11px;
+  }
+  .iwBuckets {
+    gap: 1px;
+  }
+}
+
+#inLab #iwReset:after {
+  content: " ↺";
+}
+#inLab #iwWhy {
+  margin: 0 0 12px;
+}
+#inLab .iwChoose {
+  padding: 0 0 9px;
+  color: var(--pa);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 620;
+}
+#inLab .iwChoose:before {
+  content: "↑ ";
+  font-family: inherit;
+  font-size: 15px;
+}
+#inLab #iwQuick,
+#inLab #iwReturn {
+  display: none;
+}
+#inLab #iwChart {
+  scroll-margin-top: 85px;
+}
+#iwBlank input {
+  flex-shrink: 0;
+}
+#iwPlot .iwLine:focus-visible {
+  outline-offset: 0;
+}
+#inLab #iwControls summary {
+  min-height: 42px;
+  line-height: 1.4;
+}
+#inLab #iwControls {
+  padding-block: 12px;
+}
+#inLab #iwControls .iwSidebar p {
+  padding-bottom: 10px;
+}
+#inLab #iwSource::after {
+  content: " ↑";
+}
+#inLab #iwControls #iwRun {
+  background: var(--pa);
+  color: var(--surface);
+  border-color: var(--pa);
+  min-height: 44px;
+  line-height: 1.35;
+}
+#inLab #iwControls #iwRun:disabled {
+  opacity: 0.5;
+}
+#inLab #iwControls #iwRun:hover {
+  filter: brightness(1.08);
+}
+#inLab #iwWhy,
+#inLab #iwHit,
+#inLab .iwCaption {
+  text-wrap: pretty;
+}
+#inLab #iwPlot button {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #iwPlot :is(em, i) {
+    transition:
+      width 0.18s ease,
+      left 0.18s ease;
+  }
+}
+@container plume (max-width:780px) {
+  #inLab #iwQuick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 12px;
+    background: var(--pab);
+    padding: 12px;
+    margin-top: 15px;
+    color: var(--pa);
+    line-height: 1.35;
+  }
+  #iwQuick span {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #iwQuick b {
+    font-weight: 620;
+  }
+  #iwQuick strong {
+    font-size: 22px;
+  }
+  #iwQuick span:last-child {
+    grid-column: 1/-1;
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #iwQuick span:last-child:after {
+    content: " ↓";
+  }
+  #inLab #iwReturn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    font-size: 14px;
+    margin-top: 4px;
+    align-self: flex-start;
+  }
+  #iwReturn:after {
+    content: " ↑";
+  }
+}
+
+#inLab .iwFeatures {
+  padding: 7px 10px;
+  background: var(--lab-bg);
+  margin: 6px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--p-text);
+  border-radius: 9px;
+}
+.iwFeatures > span:first-child {
+  margin-right: auto;
+}
+.iwFeatures b {
+  font-size: 13px;
+  color: var(--ink);
+}
+#inLab #iwWeak {
+  align-self: stretch;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 11px;
+  min-height: 41px;
+  border-color: var(--p-rule);
+  color: var(--cool);
+  background: var(--cool-soft);
+  gap: 7px;
+}
+#inLab #iwWeak::before {
+  content: "⇄";
+  font-size: 16px;
+}
+#inLab #iwWeak:hover {
+  border-color: var(--cool);
+}

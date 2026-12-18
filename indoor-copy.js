@@ -12,6 +12,7 @@ const messages = {
   ],
   films: ["Watch the clips", "실험 영상", "実験映像"],
   records: ["33 recordings", "실험 33회", "全33回の記録"],
+  windows: ["Equal time", "시간 맞추기", "時間をそろえる"],
   score: ["Compare days", "날짜별 비교", "日別の比較"],
   top: ["Back to clips", "영상으로 돌아가기", "映像に戻る"],
   studyNote: [
