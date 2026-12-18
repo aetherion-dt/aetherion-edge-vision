@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "base": "56d8f1048ccf701f545639805888ea39b1d03b56",
+  "design": "MmodalFire v1, sensitivity to observation time, camera score resolution and experiment schedules",
+  "status": "Exploratory. The complete-session comparisons, labels, durations, gaps and scores were already public and inspected. The present choices were fixed before calculating these follow-up contrasts. No fresh validation set, event truth, deployment claim or choice of default.",
+  "source": "Qixing Zhang et al., MmodalFire v1, 10.6084/m9.figshare.28804448.v1, CC BY 4.0. Derived scalar traces in the base revision. No new clips or person identifiers.",
+  "question": "Does adding six physical channels to two camera scores still improve within-day ranking if every session contributes exactly its first 175 seconds?",
+  "pins": {
+    "research/indoor-plan.json": "b3934ca965b776443addbf8972936a9e91f7975be8e3c991367c73cde36f4c96",
+    "research/indoor_score.py": "b1c18f3e27edea6e695d2fce8178bebd34ee1c5c2a71e4e6b232f3aa99e61de2",
+    "research/indoor-sources.json": "65f741d5d577f7a41593672a78e5e1c15ea98d31f9dbfafb79e334b4c5068022",
+    "research/indoor-grid.json": "5b731dbf017ce265252766da41675f0e4923275dc6076c22e87e17e7bfbf7c77",
+    "outputs/indoor-study.json": "864eaba7a8963d2058d94a7f0e1c9486893e743d8aa72dc19703154110d53b14",
+    "outputs/indoor-traces.json": "c689e3ad3656ba863af8e4160666f5d050fdd68990b835bae6255eec2e6c432c"
+  },
+  "data": {
+    "observations": 33,
+    "slots": 4584,
+    "paired": 4565,
+    "timeStepSeconds": 5,
+    "calendar": [
+      2,
+      3,
+      4,
+      8,
+      10
+    ],
+    "mixed": [
+      4,
+      10
+    ],
+    "eligibility": "Use the original five dates and all sessions in source order. Check that paired observations form a single uninterrupted prefix of at least 35 blocks in each session. Only R22 lacks its last 19 sensor blocks. Reject any other missingness. No shifting, compression across gaps, replacement or outcome-dependent exclusions.",
+    "visual": [
+      "viewer.flame",
+      "viewer.smoke"
+    ],
+    "physical": [
+      "smoke",
+      "temperature",
+      "IR5.0",
+      "IR4.4",
+      "IR3.8",
+      "UV"
+    ]
+  },
+  "windows": {
+    "reference": "whole",
+    "primary": "first35",
+    "widths": [
+      12,
+      24,
+      35
+    ],
+    "anchors": [
+      "first",
+      "middle",
+      "last"
+    ],
+    "definition": "whole reproduces the original timeline, including scheduled duration and its pairing mask. For width n and paired prefix length L, select n consecutive blocks starting at 0, floor((L-n)/2) or L-n. Last denotes the last paired time, not the end of combustion or of the scheduled recording. These windows can fall entirely before or after visible smoke. Times refer to sensor records and sampled camera frames, never to event onset.",
+    "duration": "Whole uses the original number of scheduled blocks including any gaps. Equal windows use the selected number of blocks. This feature must be constant and all its within-day pairs must tie. Keep the original duration-only result visible as a separate schedule diagnostic."
+  },
+  "camera": {
+    "reference": "exact",
+    "versions": [
+      "exact",
+      "hundredth",
+      "cut"
+    ],
+    "definition": "Before quantiles, independently transform both YOLO26s 928 stream scores stored as integers in 0..10000. Exact leaves them alone. Hundredth rounds to the nearest multiple of 100, halves upward. Cut replaces scores below 2500 by zero without rounding the survivors. Never change sensor values, time alignment, labels or folds. This stress test is not a comparison of ONNX precisions."
+  },
+  "analysis": {
+    "conditions": 30,
+    "folds": 5,
+    "modes": [
+      "C",
+      "S",
+      "C+S",
+      "duration"
+    ],
+    "features": "Repeat the frozen indoor-plan.json definitions and indoor_score.py code within each window. Camera feature = nearest-rank 95th percentile per class. Sensor feature = nearest-rank 95th minus 5th percentile per channel. Refit the weighted ridge model in every date-held-out fold for each condition. Drop training-constant columns. Use the same regularization, scaling, clipping, millionth rounding and score threshold including equality as before.",
+    "principal": "On dates containing both labels, give one point for each higher held-out material score, half for a tie, zero for a lower score. Equal weight per date. Use numerator 15*(2*wins4+ties4) + 2*(2*wins10+ties10), denominator 240. Report C+S minus C in first35/exact. Contrast that difference with whole/exact. Do not treat the 34 comparisons as independent.",
+    "secondary": "Report the entire factorial grid without selecting a winner. Include signed held-out scores for all sessions, each day's wins, ties and losses, thresholds crossed on material and control sessions at zero, and changes of pair order against the base. Show zero-score duration ties as a no-information result. Report the blank control separately in score details and a second ranking without the blank, excluding it from evaluation only.",
+    "caveats": "Within-day ordering and decisions at zero are different questions. Equal observation length removes one shortcut but cannot remove day, experimental order, shared setting, source or activity timing. No adjustment for multiple comparisons. No confidence limits or inference across sites."
+  },
+  "labelDiagnostic": {
+    "windows": [
+      "whole",
+      "first35"
+    ],
+    "camera": "exact",
+    "total": 2310,
+    "procedure": "Keep dates and positive counts fixed. Enumerate one material out of five on Aug 4 and six of eleven on Aug 10, including the original assignment. Leave the other three all-material dates unchanged. For each assignment, refit each of the four modes on the other dates and evaluate on each mixed date. Reuse exactly identical training problems. Report integer histograms of the 240-unit ranking for each mode and of the signed C+S minus C difference. Count assignments scoring at least as high as the observed result, including ties and the observed assignment. Confirm original scores are reproduced.",
+    "limits": "This is a deterministic diagnostic of label arrangements given a schedule. Session labels were not randomized and need not be exchangeable. The counts are not p-values, detection probabilities, confidence intervals, independent trials or forecasts. A strong duration-only result is itself a warning."
+  },
+  "checks": [
+    "Validate source pins and reproduce all 132 original signed scores, per-date rankings and zero-cut decisions from the immutable traces.",
+    "Each of 30 conditions must retain every record, refit on other days only, and expose all 132 scores. Verify exact agreement with an independent browser implementation for each condition.",
+    "Check row order, contiguous coverage, selected start and stop, sensor and duration invariance under camera changes, degenerate columns, ties, and integer histograms. Class changes may affect training on the other mixed date only.",
+    "Publish the full table, including negative findings, and test English, Korean and Japanese. Never add these experiments to the clinical, field or event denominators."
+  ]
+}

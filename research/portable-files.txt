@@ -912,6 +912,7 @@ research/indoor-grid.json
 research/indoor-plan.json
 research/indoor-runs.json
 research/indoor-sources.json
+research/indoor-window-plan.json
 research/indoor_clock.py
 research/indoor_collect.py
 research/indoor_media.py
