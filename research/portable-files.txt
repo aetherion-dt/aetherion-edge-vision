@@ -1139,6 +1139,8 @@ research/viewport-runs.json
 research/visual24.json
 research/visual_prompts.py
 research/wall_check.py
+research/warehouse-plan.json
+research/warehouse-sources.json
 research/worker-endurance-plan.json
 research/worker-endurance-runs.json
 research/worker-plan.json

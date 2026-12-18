@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "base": "c9d59d90611fd85869b963a16bf201a74c96ce2e",
+  "title": "Does a person box still match when a synthetic warehouse is rendered again?",
+  "status": "Exploratory validation study. Fixed after inspecting source metadata, clocks, reference counts and the first sampled frame in cameras 00, 03 and 16. No warehouse predictions were viewed or computed. Thresholds from earlier experiments, no tuning here. All cameras and times belong to one shared synthetic scene. Never count these as field recordings.",
+  "manifestSHA256": "3601a9b613c385b3bb487d020c064056df9bd11113a051e70abd68697ccf87a5",
+  "cohort": {
+    "startFrame": 75,
+    "step": 150,
+    "samplesPerCamera": 60,
+    "cameras": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pairs": 960,
+    "images": 1920,
+    "referenceBoxes": 7754,
+    "emptyViews": 47,
+    "maxBoxesPerView": 32,
+    "heightBands": [
+      "1–47",
+      "48–95",
+      "96+"
+    ],
+    "bandCounts": [
+      2757,
+      2519,
+      2478
+    ],
+    "edge": 345,
+    "onePixelExtent": 193
+  },
+  "checks": "Verify all input bytes, equal label and calibration files, 9,000 integer presentation timestamps per video, enumerated camera IDs and actual decoded frame indices. Keep all views even if empty. Treat integer visible Person endpoints as inclusive and convert the right and bottom edges to exclusive by adding one. Check the exclusive alternative without zero-area boxes separately. No size filtering in the primary analysis. Height means visible pixels, not distance.",
+  "models": [
+    {
+      "key": "vehicle",
+      "name": "YOLO11n",
+      "sha256": "7d8fd1717d9d5bbab6986cd134afb620649c7a394303d55b1e09fc00804cc5c1",
+      "defaultInput": "pad",
+      "layout": "dense",
+      "score": 0.35,
+      "source": "https://huggingface.co/webnn/yolo11n/resolve/9c5acfdd74aaff2d0f47c51b878506361039a51f/onnx/yolo11n.onnx",
+      "rights": "AGPL-3.0 model, fetch separately"
+    },
+    {
+      "key": "newcar",
+      "name": "YOLO26n",
+      "sha256": "56d8629813f01a1c0bd52ae0cb5a4118d07c9f6a8c12fb16c7dda59bb3b3d56f",
+      "defaultInput": "pad",
+      "layout": "dense",
+      "score": 0.35,
+      "source": "https://huggingface.co/Younicorn/yolo26n-ONNX/resolve/739a09c8295ae9bcfc52aba35b9452178de317d3/onnx/model.onnx",
+      "rights": "AGPL-3.0 model, fetch separately"
+    },
+    {
+      "key": "scale",
+      "name": "YOLO26s",
+      "sha256": "f13b5ed01c2db50b6cd0009422ad3ae672b45f51f5536bb9c4f910b154f3ce80",
+      "defaultInput": "pad",
+      "layout": "selected",
+      "score": 0.35,
+      "source": "https://huggingface.co/qtpose/yolo26s-detect-onnx/resolve/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5/yolo26s_detect.onnx",
+      "rights": "AGPL-3.0 model, fetch separately"
+    },
+    {
+      "key": "rtv4",
+      "name": "RT-DETRv4-S",
+      "sha256": "377e66aff187f6b6b69d51932eebd7dc0303e914f470f05759eca929a8cd8360",
+      "defaultInput": "stretch",
+      "layout": "normalized",
+      "score": 0.51,
+      "source": "docs/detector-trial.md",
+      "rights": "Apache-2.0 upstream code. Export separately after reviewing checkpoint terms."
+    }
+  ],
+  "runtime": "OpenCV 4.12.0 FFmpeg software decoding, no automatic rotation, uint8 BGR. ONNX Runtime 1.32.0 CPU, 4 intra-op threads, one inter-op, FP32 RGB 1/255 640x640 OpenCV linear. Pad keeps aspect ratio with 114 above and below. Stretch resizes directly. Native is pad for the three YOLO graphs and stretch for RT-DETRv4-S. Differences include rendering, compression, color range and decoding. Do not attribute an effect solely to lighting or a model architecture.",
+  "passes": [
+    "native",
+    "gray",
+    "swap"
+  ],
+  "operations": "Native RGB. Gray uses cvtColor BGR2GRAY replicated to three channels before native preprocessing. Swap uses RGB with the opposite geometry. Never combine gray with swap. Four models on each of the same 1,920 images for all three passes. Run twice for within-machine agreement. Log model-input and postprocessing time separately from decoding, skip five warmup calls per model. Do not treat timing as a throughput or device guarantee.",
+  "decode": "Keep person class winners from dense xywh heads, suppress same-class overlaps above 0.50 in descending score order after clipping. Use the graph output for selected xyxy in 640 units and normalized xyxy. No additional suppression for those two. Remove zero area predictions. Use stable source order on a score tie. Round pixel coordinates to 0.001 and scores to 0.000001 before applying any cutoff. Store candidates at 0.15 or above.",
+  "match": "For each model, render, view and time separately, greedily take the available reference with greatest IoU >= 0.50 in descending score order. Break reference ties by increasing left, top, right, bottom, then annotation order. Pair using the same reference row within that one frame. Do not use persistent IDs. Count unmatched predictions even on empty views. A score at a cutoff passes.",
+  "primary": "Native input and the listed cutoffs. Report counts matching both renders, only 020, only 021 or neither for all references, per camera and in each height band. Report both/all, switch/all, 021 minus 020 in percentage points, per-render matches/references and matches/predictions, including denominators. No independent people or camera assumption, p-values, deployment claims or selection of a winner. Unmatched boxes need not be mistakes. Augmentation may move or erase content despite the shared annotation.",
+  "sensitivity": "One change from the primary at a time. Use an IoU floor of 0.30 or 0.70, score cutoffs of 0.15, 0.25, 0.35, 0.51 or 0.65, gray input, swap input, exclusive endpoint interpretation dropping zero-area references, or report non-edge references after all-box matching. Also show the range of leave-one-camera-out paired deltas. Do not optimize for any setting.",
+  "examples": "Display cameras 00, 03 and 16 at frame 75 irrespective of detector outcome. Excerpts for orientation may use their surrounding times, clearly separated from study frames. Other examples must identify their selection. Credit NVIDIA and label every display synthetic. No tracking of real people or claims about helmets, fires, injuries or incidents from these annotations."
+}
