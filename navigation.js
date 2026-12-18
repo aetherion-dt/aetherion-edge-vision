@@ -40,6 +40,11 @@
     [
       ["People at a distance", "원거리 사람", "遠くの人物"],
       [
+        "zoom",
+        ["Choose where to zoom", "한 곳 더 확대", "拡大する場所を選ぶ"],
+        "M16 16l5 5M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0M6 10h8M10 6v8",
+      ],
+      [
         "warehouse",
         ["Synthetic warehouse", "합성 창고 비교", "合成倉庫で比較"],
         "M2 20V8l10-5 10 5v12H2zM12 4v15M5 17v-4h4v4zM15 12V9h4v3z",
@@ -433,6 +438,9 @@ html.menuShown{overflow:hidden;overscroll-behavior:none}body{min-width:0}#demo-m
 
 html.day{background:#edf3fa;color-scheme:light}
 html.day body{background:#edf3fa!important;color:#152840!important}
+`;
+  // Pages with complete theme variables own the colors of their controls and media.
+  if (!document.documentElement.hasAttribute("data-own-colors")) style.textContent += `
 html.day :is(main,article,section,aside,fieldset,footer,.panel,.card,.top,.toolbar,.row,.line,.grid,.controls,.wrap,.head,.box,.summary,.metric,.tile,.tabs,.rail,.bar,.stats,.sidebar){color:#172a43;background-color:transparent}
 html.day :is(section,article,aside,.card,.panel,.box,.metric,.tile,.stats){border-color:#cbd7e5!important;background:#fff!important}
 html.day :is(button,select,input,textarea){color:#17314d!important;background:#f7faff!important;border-color:#adbfd3!important}

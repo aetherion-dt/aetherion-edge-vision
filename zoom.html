@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>One more look · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Choose one part of a distant scene to inspect. See who comes into view with RF-DETR masks and YOLO26s boxes. Run in your browser on a sample, a local video or camera."
+    />
+    <link
+      rel="canonical"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja"
+    />
+    <meta
+      property="og:image"
+      content="https://aetherion-dt.github.io/aetherion-edge-vision/docs/images/zoom/scene.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Paired views from synthetic footage, NVIDIA Physical AI Smart Spaces, CC BY 4.0. Cropped and annotated."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="zoom.css" />
+  </head>
+  <body>
+    <main id="zoom" translate="no">
+      <header class="z-intro">
+        <div>
+          <div class="z-over">
+            <b data-z="lab">Extra crop</b
+            ><span data-z="warning"
+              >Research only. Never use for safety decisions.</span
+            >
+          </div>
+          <h1 data-z="title">Where would you look next?</h1>
+        </div>
+        <div class="z-links">
+          <a id="zResults" hidden href="#zStudy" data-z="results">76 views ↓</a>
+          <a
+            id="zGuide"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/zoom.md"
+            data-z="guide"
+            >How it works ↗</a
+          >
+          <button id="zLink" data-z="share">Copy link</button>
+        </div>
+      </header>
+      <div id="zMessage" role="status"></div>
+      <div id="zApp" hidden>
+        <div class="z-head">
+          <div class="z-seg z-sources" data-aria="source" role="group">
+            <button data-input="sample" data-z="sample">
+              Synthetic samples
+            </button>
+            <button data-input="file" data-z="file">Local file</button>
+            <button data-input="camera" data-z="camera">Camera</button>
+          </div>
+          <div class="z-controls">
+            <select id="zModel" data-aria="model">
+              <option value="1">RF-DETR Seg Nano</option>
+              <option value="0">YOLO26s</option>
+            </select>
+            <select id="zDevice" data-aria="backend">
+              <option value="auto" data-z="auto">WebGPU first</option>
+              <option value="wasm">WASM</option>
+            </select>
+            <button id="zRun" class="primary" data-z="run">Run AI</button>
+          </div>
+        </div>
+        <section id="zLocal" class="z-card" hidden>
+          <div class="z-connection">
+            <button id="zBrowse" data-z="browse">
+              Choose a video or image
+            </button>
+            <input
+              type="file"
+              accept="video/*,image/jpeg,image/png,image/webp"
+              id="zFile"
+              hidden
+            />
+            <button id="zConnect" data-z="connect" hidden>
+              Connect camera
+            </button>
+            <button id="zHalt" hidden data-z="halt">Close input</button>
+            <button id="zPlay" hidden data-z="play">Play</button>
+            <input
+              id="zSeek"
+              hidden
+              type="range"
+              min="0"
+              max="1000"
+              step="1"
+              value="0"
+              data-aria="seek"
+            />
+            <output id="zTime" hidden></output>
+          </div>
+          <p data-z="localHint">
+            Processing stays in this tab. No video or camera frames are
+            uploaded.
+          </p>
+          <video
+            id="zVideo"
+            muted
+            playsinline
+            preload="metadata"
+            hidden
+          ></video>
+        </section>
+        <div id="zStage">
+          <div class="z-sides">
+            <section id="zOverview" data-aria="wide">
+              <div class="z-titlebar">
+                <span
+                  ><i class="z-pin"></i><b data-z="wide">Full frame</b></span
+                >
+                <span id="zCaption"></span>
+              </div>
+              <div id="zWideWrap">
+                <canvas
+                  id="zWide"
+                  width="1920"
+                  height="1080"
+                  role="img"
+                  data-aria="wide"
+                ></canvas>
+                <div id="zPicker" role="group" data-aria="tilePicker"></div>
+                <div id="zLock" hidden></div>
+                <span id="zCredit">NVIDIA · CC BY 4.0</span>
+                <span id="zFlag" hidden></span>
+              </div>
+              <div class="z-footbar">
+                <span id="zTap" data-z="tap">Pick a region in the image.</span>
+                <div class="z-tools">
+                  <button id="zHeat" aria-pressed="false" data-z="activity">
+                    Motion
+                  </button>
+                  <button id="zRefs" aria-pressed="false" data-z="ref">
+                    References
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section id="zDetail" data-aria="detail">
+              <div class="z-titlebar">
+                <span
+                  ><i class="z-pin z-green"></i><b id="zTileLabel"></b
+                ></span>
+                <span id="zAdded"></span>
+              </div>
+              <div id="zFocusWrap">
+                <canvas
+                  id="zDetailView"
+                  width="1000"
+                  height="650"
+                  role="img"
+                  data-aria="detail"
+                ></canvas>
+                <button id="zExtent" data-aria="extent" data-z="extent">
+                  Fit crop
+                </button>
+              </div>
+              <div class="z-footbar">
+                <div class="z-seg z-two" data-aria="compare" role="group">
+                  <button data-view="before" data-z="before">Before</button>
+                  <button data-view="after" data-z="after">After</button>
+                </div>
+                <button id="zMasks" aria-pressed="true" data-z="masks">
+                  Masks
+                </button>
+              </div>
+            </section>
+          </div>
+          <div class="z-line">
+            <div class="z-score">
+              <div class="z-count">
+                <small id="zLeftKey"></small><strong id="zBase"></strong>
+              </div>
+              <svg
+                viewBox="0 0 28 16"
+                width="26"
+                height="16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 8H26M19 1L26 8 19 15"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                />
+              </svg>
+              <div class="z-count">
+                <small id="zRightKey"></small><strong id="zNext"></strong>
+              </div>
+              <span id="zOutcome"></span>
+            </div>
+            <div class="z-badges">
+              <span id="zStatus"></span><span id="zLoads"></span
+              ><span id="zSourceChoice"></span
+              ><button id="zReset" data-z="reset" hidden>Saved results</button>
+            </div>
+          </div>
+          <div class="z-meter" hidden id="zProgress"><div></div></div>
+        </div>
+        <div id="zRuntime" role="status" hidden></div>
+        <div class="z-select">
+          <section class="z-card" id="zSelection">
+            <div class="z-section-h">
+              <h2 data-z="picker">Where to zoom</h2>
+              <span id="zPick"></span>
+            </div>
+            <div class="z-choices" role="group" data-aria="picker">
+              <button data-policy="manual" data-z="manual">
+                Pick a region
+              </button>
+              <button data-policy="center" data-z="center">Center</button>
+              <button data-policy="motion" data-z="motion">Most motion</button>
+              <button data-policy="residual" data-z="residual">
+                Uncovered motion
+              </button>
+              <button data-policy="all" data-z="all">All 15</button>
+            </div>
+            <p id="zWhy"></p>
+            <div class="z-legend">
+              <span
+                ><i class="z-mark"></i
+                ><span data-z="fromFull">Full frame</span></span
+              >
+              <span
+                ><i class="z-mark z-new"></i
+                ><span data-z="fromCrop">Added on crop</span></span
+              >
+              <span id="zUnmatchedLegend"
+                ><i class="z-mark z-extra"></i
+                ><span data-z="extra">Unmatched</span></span
+              >
+              <span id="zRefLegend" hidden
+                ><i class="z-mark z-ref"></i
+                ><span data-z="ref">Reference</span></span
+              >
+            </div>
+            <div class="z-region">
+              <button id="zPrevious" data-aria="prev">←</button>
+              <label class="z-pager"
+                ><span data-z="region">Region</span
+                ><select id="zRegion"></select
+              ></label>
+              <button id="zNextTile" data-aria="next">→</button>
+              <span id="zSize"></span>
+            </div>
+          </section>
+          <section class="z-card" id="zSamples">
+            <div class="z-section-h">
+              <h2 data-z="scenes">Choose a scene</h2>
+              <div class="z-seg" role="group" data-aria="time">
+                <button data-sec="75">2.50 s</button
+                ><button data-sec="225">7.50 s</button>
+              </div>
+            </div>
+            <div class="z-filmstrip" role="group" data-aria="scene"></div>
+            <p data-z="sampleHint">
+              Three views, two renders. The examples are separate from the
+              evaluation.
+            </p>
+          </section>
+          <section id="zLiveInfo" class="z-card" hidden>
+            <h2 data-z="private">Your input stays local</h2>
+            <p data-z="detailsLocal"></p>
+            <p id="zLocalRule"></p>
+          </section>
+        </div>
+        <details class="z-card" id="zData">
+          <summary data-z="details">Inspect detections and inputs</summary>
+          <p id="zMethod"></p>
+          <div id="zBoxTable"></div>
+          <p data-z="caution"></p>
+          <p id="zMore"></p>
+        </details>
+        <section class="z-card" id="zStudy" hidden></section>
+        <footer id="zEnd">
+          <p>
+            <strong data-z="credits">Synthetic footage and annotations</strong>
+            ·
+            <a
+              href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val"
+              >NVIDIA Physical AI Smart Spaces</a
+            >
+            · MTMC_Tracking_2026 · Warehouse_020 / 021 ·
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </p>
+          <p data-z="changes"></p>
+          <p>
+            <span data-z="models"></span> ·
+            <a
+              href="https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703"
+              >RF-DETR Seg Nano · Apache-2.0</a
+            >
+            ·
+            <a
+              href="https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5"
+              >YOLO26s · AGPL-3.0</a
+            >
+          </p>
+          <div class="z-links">
+            <a id="zBack" href="explore.html" data-z="back">← Demos</a>
+            <a id="zWarehouse" href="warehouse.html" data-z="pair"
+              >Compare both renders →</a
+            >
+          </div>
+        </footer>
+      </div>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="plume-core.js"></script>
+    <script src="warehouse-core.js"></script>
+    <script src="zoom-core.js"></script>
+    <script src="zoom-copy.js"></script>
+    <script src="zoom-view.js"></script>
+    <script src="zoom-input.js"></script>
+    <script src="zoom.js"></script>
+  </body>
+</html>

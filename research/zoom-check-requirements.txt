@@ -1,0 +1,8 @@
+# Isolated CPU check of the public RF-DETR export. CPython 3.12.
+-r zoom-measure-requirements.txt
+torch==2.8.0
+torchvision==0.23.0
+transformers==5.22.1
+safetensors==0.8.0
+scipy==1.16.1
+pillow==13.0.0

@@ -2,6 +2,44 @@
 // Text is in English, Korean and Japanese. Use only fixed local demo routes.
 window.demoTasks = [
   {
+    key: "zoom",
+    to: "zoom.html",
+    tags: ["people"],
+    kind: "run",
+    sources: "scf",
+    aliases:
+      "zoom warehouse synthetic people onnx local browser segmentation mask RF-DETR Seg Nano YOLO26s crop motion tiling 15 regions WebGPU WASM 사람 탐지 멀리 창고 합성 마스크 영역 움직임 확대 원거리 분할 遠景 人物 倉庫 合成 マスク 拡大 動き 領域 分割",
+    text: [
+      [
+        "Where would you zoom in?",
+        "Pick one of 15 regions in a synthetic warehouse. See which people the model missed at first and inspect their outlines.",
+      ],
+      [
+        "한 곳만 확대한다면 어디를 볼까요?",
+        "합성 창고에서 15개 구역 중 하나를 골라 보세요. 전체 화면에서 놓친 사람을 확대해 윤곽까지 확인할 수 있습니다.",
+      ],
+      [
+        "1か所だけ拡大するなら？",
+        "合成した倉庫の映像から15区画のうち1つを選びます。全体では見逃していた人物を、輪郭まで確かめてみましょう。",
+      ],
+    ],
+    own: [
+      [
+        "Give a distant person a closer look",
+        "Choose a video, image or camera. Run the model in this tab on the full frame and one area you pick.",
+      ],
+      [
+        "멀리 있는 사람을 한 번 더 찾아보세요",
+        "영상이나 사진을 열거나 카메라를 연결하세요. 이 탭에서 전체 화면과 선택한 구역에 같은 모델을 실행합니다.",
+      ],
+      [
+        "遠くの人物をもう一度探す",
+        "動画・画像・カメラから入力を選びます。このタブで画面全体と選んだ1区画を同じモデルで解析します。",
+      ],
+    ],
+    ownPath: "zoom.html?view=local",
+  },
+  {
     key: "warehouse",
     to: "warehouse.html?cam=16&frame=225&model=vehicle",
     tags: ["people"],

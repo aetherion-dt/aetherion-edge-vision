@@ -364,3 +364,13 @@ The six clips in `indoor/` show R03 (cotton rope), R15 (dry ice), R22 (polyureth
 The three silent MP4s in `media/warehouse/` are 8-second, 10 fps side-by-side composites (1920 × 540). Each uses one view from 020 and the same view from 021. The JPGs are split previews. The 12 WebP stills preserve the decoded pixels at frames 75 and 225, on cameras 00, 03 and 16. The app adds crops and overlays. The numerical records use selected visible 2D boxes with identities removed. The renders share one recording timeline. No real-world test footage is included.
 
 AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26n](https://huggingface.co/Younicorn/yolo26n-ONNX/tree/739a09c8295ae9bcfc52aba35b9452178de317d3) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4-S](../docs/detector-trial.md) · [Methods and limitations](../docs/warehouse.md)
+
+## A second look at one region
+
+[NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The [browser demo](../docs/zoom.md) reuses the 12 lossless 020/021 images credited above. The [card](zoom-preview.jpg) and [screenshots](../docs/images/zoom/scene.jpg) show resized crops with predicted outlines, boxes, selection and score overlays. [Example records](../outputs/zoom-examples.json) include 6 × 6 block brightness from 0.5 s earlier and model outputs. No additional video is included.
+
+Apache-2.0 covers the project code. The separately downloaded RF-DETR Seg Nano model and ONNX mirror are marked Apache-2.0. YOLO26s is a separate AGPL-3.0 download. No model weights are redistributed.
+
+[RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)

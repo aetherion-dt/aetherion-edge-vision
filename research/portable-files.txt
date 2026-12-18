@@ -583,6 +583,18 @@ docs/images/warehouse/phone.ja.jpg
 docs/images/warehouse/phone.jpg
 docs/images/warehouse/phone.ko.jpg
 docs/images/web-demo.jpg
+docs/images/zoom/live.ja.jpg
+docs/images/zoom/live.jpg
+docs/images/zoom/live.ko.jpg
+docs/images/zoom/motion.ja.jpg
+docs/images/zoom/motion.jpg
+docs/images/zoom/motion.ko.jpg
+docs/images/zoom/phone.ja.jpg
+docs/images/zoom/phone.jpg
+docs/images/zoom/phone.ko.jpg
+docs/images/zoom/scene.ja.jpg
+docs/images/zoom/scene.jpg
+docs/images/zoom/scene.ko.jpg
 docs/incident.ja.md
 docs/incident.ko.md
 docs/incident.md
@@ -670,6 +682,9 @@ docs/warehouse.md
 docs/worker-endurance.ja.md
 docs/worker-endurance.ko.md
 docs/worker-endurance.md
+docs/zoom.ja.md
+docs/zoom.ko.md
+docs/zoom.md
 edge.py
 journal.html
 journal.py
@@ -689,6 +704,8 @@ outputs/frame-clock.json
 outputs/gmdcsa24-pilot-results.jsonl
 outputs/slot-windows.json
 outputs/viewport-study.json
+outputs/zoom-conversion.json
+outputs/zoom-devices.json
 public-files.json
 quickstart.py
 research/action-plan.json
@@ -756,6 +773,7 @@ research/capture-studies.cjs
 research/capture-tiles.cjs
 research/capture-torso.cjs
 research/capture-warehouse.cjs
+research/capture-zoom.cjs
 research/catalogue.py
 research/cauca5.json
 research/causal-results.json
@@ -859,6 +877,8 @@ research/check-window-demo.cjs
 research/check-worker-minutes.cjs
 research/check-worker-results.cjs
 research/check-workers.cjs
+research/check-zoom-worker.cjs
+research/check-zoom.cjs
 research/check_edge_pages.py
 research/clock-v1/dispatch.html.txt
 research/clock-v1/dispatch.js.txt
@@ -1174,8 +1194,17 @@ research/worker-v1/measure-workers.cjs.txt
 research/worker-v1/navigation.js.txt
 research/world.cjs
 research/world.py
+research/zoom-check-requirements.txt
 research/zoom-inputs.json
+research/zoom-measure-requirements.txt
 research/zoom-plan.json
+research/zoom_devices.py
+research/zoom_examples.py
+research/zoom_export_check.py
+research/zoom_measure.py
+research/zoom_rules.py
+research/zoom_score.py
+research/zoom_source.py
 test_action_study.py
 test_aerial.py
 test_alert_review.py
@@ -1258,3 +1287,4 @@ test_viewport.py
 test_warehouse.py
 test_worker_endurance.py
 test_workers.py
+test_zoom.py

@@ -50,6 +50,11 @@
     tool: "tutorial guide guidebook hands-on 도구 안내 도구 사용 手順 ガイド",
   };
   const illustrations = {
+    zoom: [
+      "zoom-preview.jpg",
+      "C03",
+      "NVIDIA · Physical AI Smart Spaces 2026 · CC BY 4.0",
+    ],
     warehouse: [
       "warehouse/c16.jpg",
       "C16",
@@ -181,6 +186,7 @@
     link.dataset.key = row.key;
     link.dataset.kind = row.kind;
     const dest = new URL(path, document.baseURI);
+    if (personal && row.key === "zoom") dest.searchParams.set("input", input);
     dest.searchParams.set("lang", document.documentElement.lang);
     link.href = path.split(/[?#]/)[0] + dest.search + dest.hash;
     const tag = el("span", "xMark", tr(...kinds[row.kind]));

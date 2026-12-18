@@ -20,6 +20,7 @@ MODELS = json.loads((ROOT/'browser-models.json').read_bytes())
 RUNTIME = json.loads((ROOT/'research/ort-web.json').read_bytes())
 PROFILES = {'pair': ('vehicle','newcar','scale'), 'all': tuple(MODELS), 'study': tuple(MODELS),
             'focus': ('scale','ppe','newppe'), 'plume': (), 'offsets': ('vehicle', 'scale'),
+            'zoom': ('scale','segment'),
             'warehouse': ('vehicle','newcar','scale'),
             'warehouse-rt': ('vehicle','newcar','scale'),
             'ceiling': ('scale','multi','ppe','newppe')}
@@ -44,6 +45,18 @@ def plume_assets():
 
 
 def assets(profile):
+    if profile == 'zoom':
+        plan = (ROOT/'research/zoom-plan.json').read_bytes()
+        if hashlib.sha256(plan).hexdigest() != (
+                '15ae54835db71772b9b219771d0508a1d7dea1385e5e9d36d68c49d7a84d16ec'):
+            raise ValueError("Changed one-crop protocol")
+        paths = {k:v for k,v in plume_assets().items() if k.startswith('/plume-runtime/')}
+        for network in json.loads(plan)['models']:
+            key, source = network['key'], network['source']
+            if not source.startswith(HF):
+                raise ValueError("Expected a Hugging Face model")
+            paths['/weights/'+source[len(HF):]] = (key+'.onnx', source, network['sha256'])
+        return paths
     if profile == 'plume':
         return plume_assets()
     if profile in ('offsets', 'warehouse', 'warehouse-rt'):
@@ -142,13 +155,13 @@ class Offline(Handler):
             content=file.read_text(encoding='utf-8').replace(CDN,base+'/runtime/')
             if file.name == 'plume-worker.js':
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/plume-weights/')
-            if file.name in ('ceiling-worker.js','offsets-worker.js','tiles-worker.js','warehouse-worker.js'):
+            if file.name in ('ceiling-worker.js','offsets-worker.js','tiles-worker.js','warehouse-worker.js','zoom-worker.js'):
                 content=content.replace(PLUME_CDN,base+'/plume-runtime/').replace(HF,base+'/weights/')
             if file.name in ('onnx-common.js','focus-worker.js','camera-worker.js'):
                 content=content.replace(HF,base+'/weights/')
             if file.suffix=='.html':
                 content=content.replace('<title>','<title>[Offline] ')
-                if file.name in ('plume.html','ceiling.html','offsets.html','tiles.html','warehouse.html'):
+                if file.name in ('plume.html','ceiling.html','offsets.html','tiles.html','warehouse.html','zoom.html'):
                     content=content.replace('<head>', '<head><meta name="edge-local" content="on">', 1)
                 if STUDY_ROUTE in self.server.assets:
                     content=content.replace('<head>', '<head><meta name="edge-study" content="rtv4">', 1)

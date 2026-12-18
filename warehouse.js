@@ -571,6 +571,13 @@
     }
   }
   function render() {
+    $("ZoomLink").href =
+      "zoom.html?lang=" +
+      document.documentElement.lang +
+      "&cam=" +
+      camera +
+      "&frame=" +
+      frame;
     if (!report) return;
     const playing = waiting || moving;
     $("Model").value = String(model);

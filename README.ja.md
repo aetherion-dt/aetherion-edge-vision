@@ -2,6 +2,26 @@
 
 [English](README.md)　·　[한국어](README.ko.md)　·　**日本語**
 
+**パレットの向こうにいる4人が見えますか？** Aetherion Edge Vision は、ブラウザやエッジ機器で映像 AI を試せるオープンソースの研究プロジェクトです。合成した倉庫の映像から1区画を選び、画面全体と拡大した部分に同じ人物検出モデルをかけてみてください。
+
+[**この場面で試す ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja)　·　[手元のファイルを使う](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&view=local&input=file)　·　[デモ一覧](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.ja.jpg">
+    <img src="docs/images/zoom/scene.ja.jpg" alt="合成した倉庫で RF-DETR Seg Nano の検出が正解枠と一致したのは全体で3件。区画04を拡大すると7件に増え、新たに見つかった4人に輪郭が付きます。" width="100%">
+  </picture>
+</a>
+
+カメラ03の2.50秒地点で、正解枠19件のうち**全体で一致したのは3件、区画04を拡大すると7件**でした。結果を見て選んだ一例です。別の区画を選んだり、見逃した位置を表示したりできます。**AIを実行**を押すと、保存済みの結果に代わって、このブラウザでの推論結果が表示されます。
+
+<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [手順・出典・モデルの検証](docs/zoom.ja.md) · [動きから区画を選ぶ](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&cam=16&frame=225&policy=residual&motion=1)</sub>
+
+> **研究・教育用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
+
+<details>
+<summary>実際の工事現場の写真でも試す</summary>
+
 **赤い服の作業員を見つけられますか。** 工事現場の写真で人物を検出し、同じ作業員を拡大して、検出枠のまとめ方による違いを確かめます。Aetherion Edge Vision はブラウザとエッジ端末で映像AIを試せるオープンソースの研究プロジェクトです。
 
 [**この場面で試す ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&still=s09-3&lang=ja)　·　[デモを探す](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)
@@ -17,7 +37,7 @@
 
 <sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [抜粋・拡大・検出枠を追加](docs/clocks.ja.md) · [時刻の比較](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?view=read&sample=S09&step=4&lang=ja)</sub>
 
-> **研究・教育用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
+</details>
 
 **4画素ずらしても同じ姿勢が得られるか。** 工事現場を遠くから撮影した250コマで、一つの姿勢が3方向以上で一致したコマを数えました。全景の対象範囲では両モデルとも0コマ。中央を3倍に拡大すると **YOLO11nで39コマ、YOLO26nで8コマ** でした。一致していても推定が誤っている可能性はあります。[保存結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja) · [拡大して実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ja) · [手順と集計](docs/camera-lab.ja.md)
 

@@ -365,3 +365,13 @@ Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [Mmoda
 `media/warehouse/`の3本は、020と021の同じカメラを左右に並べた8秒の無音MP4です（1920 × 540、毎秒10フレーム）。JPGは左右を分けたプレビューです。カメラ00、03、16のフレーム75と225を可逆圧縮のWebPで計12枚保存しました。拡大と枠の表示はアプリ側で行います。集計には識別子を除いた2D正解枠を使用しています。二つの映像の時間軸は共通で、実写テスト映像は含みません。
 
 AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26n](https://huggingface.co/Younicorn/yolo26n-ONNX/tree/739a09c8295ae9bcfc52aba35b9452178de317d3) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4-S](../docs/detector-trial.ja.md) · [手順と限界](../docs/warehouse.ja.md)
+
+## 1区画を選んでもう一度検出
+
+[NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[ブラウザ実験](../docs/zoom.ja.md)では、上記の020・021の可逆圧縮画像12枚を再利用しています。[一覧の画像](zoom-preview.jpg)と[画面例](../docs/images/zoom/scene.ja.jpg)は、一部を切り出して拡大・縮小し、予測した輪郭と枠、選択範囲、スコアを重ねたものです。[サンプルの記録](../outputs/zoom-examples.json)には0.5秒前の画像を6 × 6ピクセルごとにまとめた輝度とモデルの出力が含まれます。動画の追加配布はありません。
+
+プロジェクトのコードは Apache-2.0 です。別途取得する RF-DETR Seg Nano とその ONNX 変換版には Apache-2.0、YOLO26s には AGPL-3.0 が明記されています。重みは同梱していません。
+
+[RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)

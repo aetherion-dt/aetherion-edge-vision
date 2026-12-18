@@ -2,6 +2,26 @@
 
 **English**　·　[한국어](README.ko.md)　·　[日本語](README.ja.md)
 
+**Can you find the four workers behind the pallets?** Aetherion Edge Vision is an open-source video AI lab for browsers and edge devices. Choose one region in this synthetic warehouse, then run the same person detector twice, once on the full image and once on your crop.
+
+[**Explore this scene ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en)　·　[Try a local file](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&view=local&input=file)　·　[All demos](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.jpg">
+    <img src="docs/images/zoom/scene.jpg" alt="In a synthetic warehouse, RF-DETR Seg Nano matches three reference boxes in the full frame and seven after looking at region 04. Four new outlines are highlighted." width="100%">
+  </picture>
+</a>
+
+On camera 03 at 2.50 s, the full image yields **3 matches out of 19**. Another look at region 04 raises that to **7**. We picked this example after seeing the scores. Try another region, show the missed locations, or choose **Run AI** to replace the saved results with your own browser run.
+
+<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [Method, credits and model checks](docs/zoom.md) · [Explore the motion map](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&cam=16&frame=225&policy=residual&motion=1)</sub>
+
+> **Research and teaching only. Do not use these signals for safety decisions or emergency alerts.**
+
+<details>
+<summary>Try the same idea on a real construction photo</summary>
+
 **Can you spot the worker in red?** Run a detector on this construction photo, zoom in on the same worker and compare how two methods combine the boxes. Aetherion Edge Vision is an open-source computer vision lab for browsers and edge devices.
 
 [**Run on this scene ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&still=s09-3&lang=en)　·　[Explore all demos](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)
@@ -17,7 +37,7 @@ Choose **Analyze this frame**. One model processes the whole image and four over
 
 <sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [Excerpt, crop and overlays](docs/clocks.md) · [Inspect the timestamps](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?view=read&sample=S09&step=4&lang=en)</sub>
 
-> **Research and teaching only. Do not use these signals for safety decisions or emergency alerts.**
+</details>
 
 **Does a four-pixel shift matter?** In one distant construction clip, we looked for a single pose that matched in at least three directions. Out of 250 frames, the marked area in the full view yielded 0 for both models. A 3× crop yielded **39 for YOLO11n and 8 for YOLO26n**. A repeatable pose can still be wrong. [Explore the saved frames](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en) · [Run on the crop](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=en) · [Method and counts](docs/camera-lab.md)
 

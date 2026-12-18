@@ -52,25 +52,28 @@ def movie(camera, version):
     return f"{SCENES[version]}/videos/Camera_{camera:04d}.mp4"
 
 
-def local(root, name):
-    check(name in INPUTS, "File outside the synthetic validation manifest")
+def local(root, name, allow=INPUTS):
+    check(name in allow, "File outside the requested synthetic manifest")
     path = root / name
     check(path.resolve() == path, "Use a direct, absolute path")
     return path
 
 
 def fetch(root, name):
-    info = INPUTS[name]
-    path = local(root, name)
+    url = (SOURCE["repository"] + "/resolve/" + SOURCE["revision"]
+           + "/" + SOURCE["prefix"] + name)
+    fetch_checked(local(root, name), url, INPUTS[name])
+
+
+def fetch_checked(path, url, info):
     if not path.exists():
-        url = (SOURCE["repository"] + "/resolve/" + SOURCE["revision"]
-               + "/" + SOURCE["prefix"] + name)
         path.parent.mkdir(parents=True, exist_ok=True)
         try:
             with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
                 pending = Path(tmp.name)
                 with urlopen(url, timeout=120) as r:
-                    check(r.status == 200, "Expected a complete file")
+                    check(r.status == 200 and r.geturl().startswith("https://"),
+                          "Expected a complete file over HTTPS")
                     for buf in iter(lambda: r.read(1 << 20), b""):
                         check(tmp.tell() + len(buf) <= info["size"], "File too large")
                         tmp.write(buf)
@@ -78,7 +81,7 @@ def fetch(root, name):
             check(not path.exists(), "Destination changed during download")
             pending.replace(path)
         except (OSError, HTTPException):
-            raise ValueError(f"Download incomplete, retry {name}") from None
+            raise ValueError(f"Download incomplete, retry {info['path']}") from None
         finally:
             if "pending" in locals():
                 pending.unlink(missing_ok=True)
@@ -90,7 +93,7 @@ def verify_file(path, info):
           and digest(path) == info["sha256"], f"Changed input {info['path']}")
 
 
-def check_clock(path, view):
+def check_clock(path, view=None):
     cmd = ["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-format_whitelist", "mov",
            "-show_entries", "stream=codec_type,codec_name,time_base,start_pts,width,height,"
            "pix_fmt,color_range,color_space:packet=stream_index,pts,duration",
@@ -101,12 +104,15 @@ def check_clock(path, view):
     check(len(raw["streams"]) == 1, "Expected only one video stream")
     s = raw["streams"][0]
     check((s["codec_type"], s["codec_name"], s["width"], s["height"], s["time_base"],
-           s["start_pts"], s["pix_fmt"], s.get("color_range", "unspecified"),
-           s.get("color_space", "unspecified")) ==
-          ("video", "h264", WIDTH, HEIGHT, "1/15360", 0,
-           view["pixelFormat"], view["range"], view["matrix"]), "Changed stream metadata")
+           s["start_pts"]) == ("video", "h264", WIDTH, HEIGHT, "1/15360", 0),
+          "Changed stream metadata")
+    color = dict(pixelFormat=s["pix_fmt"], range=s.get("color_range", "unspecified"),
+                 matrix=s.get("color_space", "unspecified"))
+    if view is not None:
+        check(all(view[k] == v for k, v in color.items()), "Changed color metadata")
     clock = sorted((p["stream_index"], p["pts"], p["duration"]) for p in raw["packets"])
     check(clock == [(0, i*512, 512) for i in range(9000)], "Unexpected frame timestamps")
+    return color
 
 
 def verify(root):
@@ -135,9 +141,9 @@ def edge(box):
     return box[0] == 0 or box[1] == 0 or box[2] == WIDTH or box[3] == HEIGHT
 
 
-def frame_boxes(rows):
+def frame_boxes(rows, cameras=CAMERAS):
     # Deliberately discard identities and all cross-view associations.
-    out = {f"Camera_{c:04d}": [] for c in CAMERAS}
+    out = {f"Camera_{c:04d}": [] for c in cameras}
     for item in rows:
         if item["object type"] != "Person":
             continue
@@ -147,7 +153,7 @@ def frame_boxes(rows):
                   and 0 <= x <= r < WIDTH and 0 <= y <= b < HEIGHT,
                   "Invalid visible reference")
             out[key].append([x, y, r+1, b+1])
-    return {c: sorted(out[f"Camera_{c:04d}"]) for c in CAMERAS}
+    return {c: sorted(out[f"Camera_{c:04d}"]) for c in cameras}
 
 
 def references(root):

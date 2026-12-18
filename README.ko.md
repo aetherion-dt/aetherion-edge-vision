@@ -2,6 +2,26 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
+**팔레트 너머 작업자 네 명이 보이시나요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 합성 창고에서 한 구역을 골라 전체 화면과 확대 화면에 같은 모델을 실행해 보세요.
+
+[**이 장면 살펴보기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko)　·　[내 파일로 실행](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&view=local&input=file)　·　[데모 전체 보기](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
+
+<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.ko.jpg">
+    <img src="docs/images/zoom/scene.ko.jpg" alt="합성 창고에서 RF-DETR Seg Nano가 정답 상자 3개를 찾고 04번 구역을 확대한 뒤 7개를 찾았습니다. 새로 찾은 네 명의 윤곽을 표시한 화면입니다." width="100%">
+  </picture>
+</a>
+
+03번 카메라의 2.50초 장면에서 정답 상자 19개 중 **전체 화면에서는 3개, 04번 구역을 한 번 더 보면 7개**가 일치합니다. 결과를 보고 고른 예시입니다. 다른 구역을 고르거나 놓친 위치를 표시해 보세요. **AI 직접 실행**을 누르면 저장된 결과 대신 지금 브라우저에서 계산한 결과가 표시됩니다.
+
+<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [실험 방법·출처·모델 검증](docs/zoom.ko.md) · [움직임으로 구역 고르기](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&cam=16&frame=225&policy=residual&motion=1)</sub>
+
+> **연구·교육용 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
+
+<details>
+<summary>실제 공사 현장 사진에서도 확대해 보기</summary>
+
 **빨간 옷을 입은 작업자가 보이시나요?** 공사 현장 사진에 검출 모델을 실행하고 같은 작업자를 확대해, 상자를 합치는 두 방식의 차이를 살펴보세요. 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다.
 
 [**이 장면으로 직접 실행 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&still=s09-3&lang=ko)　·　[데모 찾기](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
@@ -17,7 +37,7 @@
 
 <sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [발췌·확대·표시 추가](docs/clocks.ko.md) · [촬영 화면의 시각 비교](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?view=read&sample=S09&step=4&lang=ko)</sub>
 
-> **연구·교육용 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
+</details>
 
 **화면을 4픽셀 옮겨도 같은 자세가 나올까요?** 멀리서 찍은 공사 현장 한 장면에서 한 자세가 세 방향 이상 일치한 프레임을 셌습니다. 250프레임 중 전체 화면의 평가 구역에서는 두 모델 모두 0개, 중앙을 3배로 확대하면 **YOLO11n은 39개, YOLO26n은 8개**였습니다. 여러 번 일치한 자세도 틀릴 수 있습니다. [저장된 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko) · [확대해 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ko) · [방법과 집계](docs/camera-lab.ko.md)
 

@@ -1,7 +1,7 @@
 // Explicit one-pair run. The only network requests are GETs for pinned dependencies.
 // No image, pixel data or result is sent outside this worker and its parent page.
 "use strict";
-importScripts("plume-core.js", "warehouse-core.js");
+importScripts("plume-core.js", "warehouse-core.js", "worker-runtime.js");
 const C = PlumeCore,
   H = WarehouseCore;
 const cdn = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
@@ -15,37 +15,6 @@ const stage = (code) => {
   postMessage({ step });
 };
 
-async function runtime(gpu) {
-  const manifest = await C.assets();
-  const stem = gpu
-    ? "ort-wasm-simd-threaded.asyncify"
-    : "ort-wasm-simd-threaded";
-  const libs = await Promise.all(
-    [
-      gpu ? "ort.webgpu.min.js" : "ort.wasm.min.js",
-      stem + ".mjs",
-      stem + ".wasm",
-    ].map((name) => {
-      const [n, h] = manifest.runtime[name];
-      return C.fetchBytes(cdn + name, h, n);
-    }),
-  );
-  const urls = libs.map((b, i) =>
-    URL.createObjectURL(
-      new Blob([b], { type: i === 2 ? "application/wasm" : "text/javascript" }),
-    ),
-  );
-  try {
-    importScripts(urls[0]);
-    ort.env.logLevel = "error";
-    ort.env.wasm.numThreads = 1;
-    ort.env.wasm.wasmPaths = { mjs: urls[1], wasm: urls[2] };
-    return urls;
-  } catch (error) {
-    urls.forEach((url) => URL.revokeObjectURL(url));
-    throw error;
-  }
-}
 async function graph(model) {
   H.check(H.keys[model]);
   if (model === 3)
@@ -99,7 +68,7 @@ async function run({ model, rgb, expected, preferGPU }) {
   }
   const gpu = !!(preferGPU && navigator.gpu);
   stage("runtime");
-  const urls = await runtime(gpu);
+  const urls = await verifiedRuntime(C, cdn, gpu);
   try {
     stage("weights");
     const weights = await graph(model);

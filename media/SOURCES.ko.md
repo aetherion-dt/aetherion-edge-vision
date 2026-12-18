@@ -365,3 +365,13 @@ Qixing Zhang, Yang Jia, Yihan Guo, Yetang Chen, Xinmeng Zhang, Gang Wang. [Mmoda
 `media/warehouse/`에는 020과 021의 같은 카메라를 좌우로 합친 8초 무음 MP4 세 편이 있습니다. 해상도는 1920 × 540, 초당 10프레임입니다. JPG는 나눠 보기용 미리보기입니다. 00·03·16번 카메라의 75·225번 프레임은 무손실 WebP 12장으로 저장했습니다. 확대와 상자 표시는 앱에서 처리합니다. 수치 자료에는 식별자를 뺀 2D 정답 상자를 사용했습니다. 두 버전은 같은 시간축을 공유하며 실사 시험 영상은 포함하지 않습니다.
 
 AGPL-3.0 · [YOLO11n](https://huggingface.co/webnn/yolo11n/tree/9c5acfdd74aaff2d0f47c51b878506361039a51f) · [YOLO26n](https://huggingface.co/Younicorn/yolo26n-ONNX/tree/739a09c8295ae9bcfc52aba35b9452178de317d3) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [RT-DETRv4-S](../docs/detector-trial.ko.md) · [방법과 한계](../docs/warehouse.ko.md)
+
+## 한 구역만 다시 탐지하기
+
+[NVIDIA Physical AI Smart Spaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces/tree/d38193be60906679124732a4be9a6516821e2bed/MTMC_Tracking_2026/val) · MTMC_Tracking_2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[브라우저 실험](../docs/zoom.ko.md)은 위에서 밝힌 020·021의 무손실 이미지 12장을 다시 사용합니다. [소개 카드](zoom-preview.jpg)와 [화면 캡처](../docs/images/zoom/scene.ko.jpg)는 화면을 확대·축소하고 예측 윤곽, 상자, 선택 구역과 점수를 표시한 것입니다. [예시 기록](../outputs/zoom-examples.json)에는 0.5초 전 화면에서 구한 6 × 6픽셀 블록의 밝기와 모델 출력이 들어 있습니다. 영상은 추가로 배포하지 않습니다.
+
+프로젝트 코드는 Apache-2.0입니다. 별도로 받는 RF-DETR Seg Nano와 ONNX 변환본에는 Apache-2.0, YOLO26s에는 AGPL-3.0이 명시돼 있습니다. 모델 가중치는 배포본에 넣지 않습니다.
+
+[RF-DETR Seg Nano](https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9) · [ONNX](https://huggingface.co/imagingforgood/rfdetr-seg-nano-coco-onnx/tree/df998cd462307c9c7f70440db272896e7a845703) · [YOLO26s](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5)

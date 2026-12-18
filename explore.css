@@ -798,7 +798,7 @@ html:lang(ko) :is(.xCaption, .xName) {
   }
 }
 
-/* A paired, synthetic sample. Wide layout keeps the six existing cards together. */
+/* The first two cards share a warehouse scene. */
 .xPic-warehouse::after {
   content: "";
   position: absolute;
@@ -806,16 +806,17 @@ html:lang(ko) :is(.xCaption, .xName) {
   border-left: 2px solid #f5ffff;
   box-shadow: 0 0 6px #08182c55;
 }
-@media (min-width: 660px) {
-  .xShowcase .xTile[data-key="warehouse"] {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(200px, 31%) minmax(0, 1fr);
-    align-items: center;
+.xShowcase .xTile:is([data-key="warehouse"], [data-key="zoom"]) .xArt {
+  aspect-ratio: 2.38;
+}
+@media (min-width: 935px) and (max-width: 1100px), (min-width: 1211px) {
+  .xShowcase {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .xTile[data-key="warehouse"] .xArt {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 150px;
+  .xShowcase .xTile {
+    grid-column: span 2;
+  }
+  .xShowcase .xTile:is([data-key="warehouse"], [data-key="zoom"]) {
+    grid-column: span 3;
   }
 }

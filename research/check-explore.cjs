@@ -261,6 +261,9 @@ async function test() {
         const target = new URL(cards.find((x) => x[0] === "crew")[1]);
         assert.equal(target.searchParams.get("view"), "local");
         assert(!target.searchParams.has("still"));
+        const zoom = new URL(cards.find((x) => x[0] === "zoom")[1]);
+        assert.equal(zoom.searchParams.get("view"), "local");
+        assert.equal(zoom.searchParams.get("input"), value);
         assert.equal(await p.locator("#xGrid img").count(), 0);
       }
     }
@@ -434,6 +437,7 @@ async function test() {
             "torsoaudit",
             "pixelread",
             "indoor",
+            "zoom",
             "warehouse",
           ].includes(key)
         )
