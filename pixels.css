@@ -1,0 +1,786 @@
+/* This panel uses the same palette and reading width as the pose lab. */
+#ptPixels {
+  --space: clamp(12px, 1.45cqw, 21px);
+  --gap: clamp(10px, 1.2cqw, 17px);
+}
+#pxStage,
+.pxGrid {
+  display: grid;
+  gap: var(--gap);
+  align-items: start;
+}
+#pxStage {
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 29cqw, 377px);
+}
+#ptPixels .ptCard {
+  padding: var(--space);
+}
+#ptPixels #pxLeft {
+  padding: 0;
+  overflow: hidden;
+}
+#pxLeft .ptSub {
+  padding: 10px var(--space);
+}
+#pxChip,
+#pxSaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--ice);
+  color: var(--cool);
+  font-size: 12px;
+  font-weight: 720;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+#pxChip::before,
+#pxSaved::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 100%;
+  flex: none;
+}
+#pxChip[data-state="model"] {
+  color: var(--mint);
+  background: var(--soft);
+}
+#pxLeft .pxPhoto {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#ptPixels select {
+  max-width: 100%;
+  min-height: 40px;
+  text-overflow: ellipsis;
+}
+#pxPreview {
+  position: relative;
+  isolation: isolate;
+  background: #09182a;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  --cut: 49%;
+}
+#pxFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#pxPreview #pxSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.002;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  direction: ltr;
+  margin: 0;
+  z-index: 5;
+  appearance: none;
+  background: none;
+}
+#pxSlide::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+  background: transparent;
+}
+#pxSlide::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  background: transparent;
+  border: none;
+}
+#pxPreview:has(#pxSlide:focus-visible) {
+  outline: 3px solid #85eed7;
+  outline-offset: -4px;
+}
+#pxMask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #0005,
+    transparent 14%,
+    transparent 95%,
+    #0001
+  );
+}
+#pxPreview .pxTag {
+  position: absolute;
+  top: 14px;
+  color: #f8fcff;
+  background: #07182ddd;
+  border: 1px solid #e4eeff45;
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: 7px;
+  max-width: 40%;
+  font-weight: 690;
+  text-align: center;
+}
+#pxLeftTag {
+  left: 16px;
+}
+#pxRightTag {
+  right: 16px;
+}
+#pxPreview .pxLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  left: var(--cut);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#pxPreview .pxLine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 17px;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 7px #021d3877;
+}
+#pxPreview .pxLine b {
+  display: grid;
+  place-content: center;
+  color: #09243b;
+  background: white;
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 16px #00102155;
+  width: 36px;
+  height: 36px;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 50%;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+#pxPreview[data-open="false"] :is(.pxLine, .pxTag, #pxSlide) {
+  display: none;
+}
+#pxProblem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  text-align: center;
+  color: white;
+  padding: 16px;
+  z-index: 6;
+}
+#pxLegend {
+  padding: 10px var(--space);
+  background: var(--well);
+  border-bottom: 1px solid var(--ln);
+  font-size: 12px;
+  font-weight: 580;
+  display: flex;
+  gap: 9px 20px;
+  flex-wrap: wrap;
+}
+#pxLegend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#pxLegend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid #92a3b666;
+}
+#ptPixels .px-none {
+  background: #09182a;
+}
+#ptPixels .px-one {
+  background: #3dd8c0;
+}
+#ptPixels .px-many {
+  background: #ffba61;
+}
+#pxModes {
+  margin: 14px var(--space) 12px;
+}
+#pxZoom {
+  margin-left: auto;
+}
+#ptPixels #pxSceneNote {
+  margin: 0 var(--space) 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#ptPixels .pxCredit {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 0 var(--space) 14px;
+}
+#ptPixels #pxCredit {
+  text-align: right;
+}
+#pxSide {
+  display: grid;
+  gap: var(--gap);
+}
+#ptPixels .pxStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0 10px;
+}
+#ptPixels .pxStats > div {
+  display: flex;
+  gap: 3px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#ptPixels .pxStats > div + div {
+  border-left: 1px solid var(--ln);
+  padding-left: 13px;
+}
+#ptPixels .pxStats small,
+#ptPixels .pxPlay small,
+#ptPixels #pxFilters small {
+  font-size: 12px;
+  font-weight: 660;
+  color: var(--dim);
+}
+#ptPixels .pxStats b {
+  font-size: clamp(26px, 2.8cqw, 39px);
+  font-weight: 730;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+#ptPixels .pxStats > div:first-child b {
+  color: var(--mint);
+}
+#ptPixels .pxStrip,
+.pxBar {
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  height: 10px;
+  background: var(--rail);
+  outline: 1px solid var(--ln);
+}
+#ptPixels .pxStrip i,
+.pxBar i {
+  height: 100%;
+}
+#ptPixels .pxFacts p {
+  margin-top: 9px;
+  font-size: 13px;
+}
+#ptPixels .pxConfig,
+#ptPixels #pxFilters {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+#ptPixels :is(.pxConfig, #pxFilters) label {
+  display: grid;
+  gap: 4px;
+}
+#ptPixels :is(.pxConfig, #pxFilters) select {
+  width: 100%;
+  text-align: left;
+  text-align-last: left;
+  padding-inline: 9px 4px;
+}
+#ptPixels #pxButtons button {
+  width: 100%;
+  min-height: 43px;
+}
+#ptPixels #pxButtons #pxGo {
+  color: var(--contrast) !important;
+  background: var(--cta) !important;
+  border: 1px solid var(--cta) !important;
+  font-size: 14px;
+}
+#ptPixels #pxButtons #pxGo:hover {
+  filter: brightness(1.09);
+}
+#ptPixels #pxStatus {
+  margin-top: 11px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#ptPixels #pxStatus[data-issue="true"] {
+  color: var(--warn);
+  font-weight: 660;
+}
+#ptPixels #pxInference > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 5px 0 12px;
+}
+#ptPixels #pxInference > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 11px 12px;
+  background: var(--well);
+  border-radius: 9px;
+}
+#ptPixels #pxInference span {
+  font-size: 13px;
+  font-weight: 660;
+}
+#ptPixels #pxInference b {
+  color: var(--mint);
+  font-size: 29px;
+  line-height: 1.2;
+}
+#ptPixels #pxNotes {
+  margin-top: var(--gap);
+}
+#pxStudy {
+  border-top: 1px solid var(--ln);
+  margin: 28px 0 0;
+  padding-top: 23px;
+  scroll-margin-top: 90px;
+}
+#pxStudy .pxTitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+#pxStudy .pxTitle h2 {
+  font-size: clamp(21px, 2.2cqw, 30px);
+  margin-top: 8px;
+}
+#pxStudy #pxPass {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#pxStudy #pxExplain {
+  margin-top: 6px;
+  font-size: 15px;
+}
+#pxStudy .pxGrid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  margin-top: 18px;
+}
+#ptPixels #pxFilters {
+  grid-template-columns: minmax(0, 2.3fr) minmax(150px, 1fr);
+  align-items: end;
+  margin-top: 0;
+}
+#pxAggregate > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  background: var(--ice);
+  border-radius: 9px;
+  color: var(--cool);
+  font-size: 14px;
+  font-weight: 660;
+  padding: 10px 12px;
+}
+#pxAggregate b {
+  font-size: 19px;
+}
+#pxStudy #pxTip {
+  margin: 12px 0;
+  font-size: 13px;
+}
+#pxBars {
+  display: grid;
+  gap: 9px;
+}
+#ptPixels #pxBars button {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  padding: 13px 15px;
+  text-align: left;
+}
+#pxBars .pxBarTop {
+  display: flex;
+  gap: 4px 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#pxBars .pxBarTop strong {
+  font-size: 15px;
+}
+#pxBars .pxBarTop div {
+  font-size: 13px;
+}
+#pxBars .pxBarTop b {
+  font-size: 18px;
+  margin-left: 5px;
+}
+#ptPixels #pxBars .pxBarTop div span {
+  font-weight: 500;
+  color: var(--dim);
+}
+#pxBars .pxBar {
+  margin: 10px 0;
+}
+#pxBars .px-fewer {
+  background: var(--amber);
+}
+#pxBars .px-equal {
+  background: var(--rail);
+}
+#pxBars .px-more {
+  background: var(--green);
+}
+#pxBars .pxNums {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#pxBars .pxNums span {
+  font-size: 12px;
+  font-weight: 480;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#pxBars .pxNums strong {
+  font-size: 13px;
+}
+#pxBars .pxNums span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rail);
+}
+#pxBars .pxNums span:first-child::before {
+  background: var(--amber);
+}
+#pxBars .pxNums span:last-child::before {
+  background: var(--green);
+}
+#ptPixels #pxDetail h3 {
+  font-size: 18px;
+}
+#pxMain {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+#pxMain span {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--dim);
+}
+#pxMain b {
+  font-size: clamp(29px, 3.55cqw, 48px);
+  color: var(--mint);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+#pxMain small {
+  font-size: 15px;
+}
+#pxDetail :is(.pxPairRow, .pxTotals) {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+#pxDetail .pxPairRow {
+  grid-template-columns: 1fr 1fr;
+}
+#pxDetail :is(.pxPairRow, .pxTotals) > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: var(--well);
+}
+#pxDetail .pxPairRow > div {
+  flex-direction: column;
+  align-items: flex-start;
+}
+#pxDetail :is(.pxPairRow, .pxTotals) span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--dim);
+  font-weight: 550;
+}
+#pxDetail :is(.pxPairRow, .pxTotals) b {
+  font-size: 19px;
+  letter-spacing: -0.015em;
+}
+#pxDetail .pxUp {
+  color: var(--mint);
+}
+#pxDetail .pxDown {
+  color: var(--warn);
+}
+#pxDetail p,
+#pxStudyNote p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+#pxStudyNote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 10px var(--space);
+  margin: 18px 0 16px;
+}
+#pxStudyNote :is(h3, strong) {
+  display: block;
+  font-size: 14px;
+}
+#pxStudyNote div p {
+  margin-top: 5px;
+}
+@container lab (max-width:935px) {
+  #pxStage {
+    grid-template-columns: 1fr;
+  }
+  #pxSide {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: start;
+  }
+  #pxStudy .pxGrid {
+    grid-template-columns: 1fr;
+  }
+  #ptPixels .pxStats b {
+    font-size: 30px;
+  }
+}
+@container lab (max-width:650px) {
+  #pxSide,
+  #pxStudyNote,
+  #ptPixels #pxFilters {
+    grid-template-columns: 1fr;
+  }
+  #ptPixels .pxPlay .pxConfig {
+    grid-template-columns: 1fr;
+  }
+  #ptPixels #pxLeft .ptSub {
+    gap: 5px 10px;
+    padding-block: 9px;
+  }
+  #ptPixels #pxLeft .pxPhoto {
+    justify-content: space-between;
+    flex: 1 1 100%;
+  }
+  #ptPixels #pxLeft .pxPhoto select {
+    font-size: 13px;
+  }
+  #pxChip {
+    font-size: 11px;
+  }
+  #pxPreview .pxTag {
+    font-size: 11px;
+    padding: 4px 6px;
+    top: 7px;
+  }
+  #pxLeftTag {
+    left: 8px;
+  }
+  #pxRightTag {
+    right: 8px;
+  }
+  #pxPreview .pxLine b {
+    width: 28px;
+    height: 28px;
+    font-size: 17px;
+  }
+  #ptPixels #pxModes {
+    gap: 6px;
+    margin: 10px;
+  }
+  #ptPixels #pxModes button {
+    flex: 1 1 calc(50% - 6px);
+    margin: 0;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #ptPixels #pxSceneNote {
+    font-size: 13px;
+  }
+  #pxLegend {
+    gap: 5px 12px;
+    font-size: 11px;
+  }
+  #pxStudy .pxGrid {
+    margin-top: 12px;
+  }
+  #ptPixels #pxBars button {
+    padding: 12px;
+  }
+  #pxBars .pxBarTop strong {
+    font-size: 14px;
+  }
+  #pxBars .pxNums span {
+    font-size: 11px;
+  }
+  #pxBars .pxNums strong {
+    font-size: 12px;
+  }
+  #pxBars .pxNums span::before {
+    width: 6px;
+    height: 6px;
+  }
+  #pxBars .pxNums {
+    gap: 2px 5px;
+  }
+  #ptPixels .pxCredit {
+    font-size: 13px;
+  }
+}
+
+#ptPixels #pxSide,
+#ptPixels #pxStudy,
+#ptPixels #pxStage {
+  background: transparent;
+}
+#pxInspect {
+  margin: 0 var(--space) 16px;
+  background: var(--well);
+  padding: 12px;
+  border-radius: 12px;
+}
+#ptPixels #pxInspect .ptSub {
+  padding: 0 0 10px;
+}
+#pxInspect h3 {
+  font-size: 15px;
+}
+#pxNav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+#ptPixels #pxNav button {
+  padding: 6px 13px;
+  min-height: 36px;
+}
+#pxCrops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#pxCrops figure {
+  margin: 0;
+  background: #0b1d32;
+  overflow: hidden;
+  border-radius: 9px;
+}
+#pxCrops figcaption {
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 660;
+  color: #f1f6fe;
+}
+#pxCrops figure[data-hit="true"] figcaption {
+  color: #ffde87;
+}
+#pxCrops canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  display: block;
+}
+#ptPixels #pxMethod {
+  margin-top: 10px;
+  font-size: 13px;
+}
+@container lab (max-width:450px) {
+  #pxInspect {
+    margin: 0 10px 12px;
+    padding: 10px;
+  }
+  #pxCrops {
+    gap: 6px;
+  }
+  #pxCrops figcaption {
+    padding: 6px;
+    font-size: 11px;
+  }
+  #pxNav {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
+#ptPixels :is(#pxSide, #pxStudy) {
+  background: transparent !important;
+}
+#ptPixels #pxInspect {
+  background: var(--well) !important;
+}
+#ptPixels .pxShortcut {
+  display: none;
+}
+@container lab (max-width:935px) {
+  #ptPixels .pxShortcut {
+    display: flex;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 14px;
+    align-items: center;
+  }
+  #ptPixels .pxShortcut a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+  }
+}
+#pxInspect,
+#pxLeft,
+#pxPreview {
+  scroll-margin-top: 90px;
+}
+#pxStudy #pxBars button div {
+  line-height: 1.45;
+}
+#ptPixels #pxGo,
+#ptPixels #pxStop {
+  border-radius: 10px;
+}
+@container lab (max-width:400px) {
+  #pxLegend {
+    justify-content: space-between;
+  }
+  #ptPixels #pxChip {
+    font-size: 11px;
+  }
+}

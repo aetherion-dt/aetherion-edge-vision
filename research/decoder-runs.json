@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "revision": "7c54b210cffff2bd13aab1c8a551427a6094f6f5",
+  "plan": "c04703452fc2793373c4279b3c1e8f2224f04ada6ad18b714b0776ae83a9b09d",
+  "code": {
+    "research/decoder_collect.py": "83dba2cbefb2270015e8e7faed68518b9a775a82459470a04d63a31a79db2659",
+    "research/decode-canvas.cjs": "4ab39cee4ce8618abe31d1848ae512f8a19ddd51953c4fe726879a94cd30ff8b",
+    "research/decoder_score.py": "3b0f50659bc3d10eb42bf4023ff73046ff6eb341793a6931339890f78cbc5ebf"
+  },
+  "observations": [
+    "7241e943415e49876891d3e8cccb0bb364e087e757f233d58b521e6609778763",
+    "7241e943415e49876891d3e8cccb0bb364e087e757f233d58b521e6609778763"
+  ],
+  "aggregate": "54f3c70b108c790f427d8e0cd6e2aecf9aa9662e3701d8aaf7268a311e3a5343",
+  "identical": true,
+  "separateProcesses": 2,
+  "collectorCPUVersions": [
+    "3.12.11",
+    "Darwin",
+    "arm64",
+    "2.2.6",
+    "4.12.0",
+    "1.32.0"
+  ],
+  "browser": {
+    "chrome": "159.0.8154.112",
+    "node": "25.4.0",
+    "webkit": "26.4"
+  },
+  "drivers": {
+    "chromium": "playwright-core 1.66.0, channel chrome",
+    "webkit": "Playwright 1.59.1 WebKit driver"
+  },
+  "pillow": "13.0.0",
+  "forwardsPerRun": 2667,
+  "browserRequestsPerRun": 0,
+  "dimensions": {
+    "orderedSHA256": "f47c450ec6bbd07094d937e07301137cd837adfd68d4f558bec29b7f57bf993b",
+    "minAxis": 181,
+    "maxAxis": 640,
+    "shapeCount": 91,
+    "recordedRGBSizeMatches": true
+  },
+  "engineering": "The initial offline browser configuration blocked WebKit blob URLs on the first read, before a complete inference pair. No partial results are included. Both full runs intercept all non-blob requests, with an independent local CSP. Chrome also uses context offline mode. Each lossless control is decoded from an in-memory PNG.",
+  "independentPoster": "CC0, Slleong. Public station still, outside the 296 photos. Browser RF-DETR Keypoint Preview. Ordered eligible counts before ignores, default then frequent. Only a visual comparison. No reference annotations used.",
+  "posterSHA256": "0deec94cdb77e7fcc207cc8e61a2f0f961289e1a3a43335bbfb98758549b464c",
+  "checks": {
+    "chromeWebgpu": {
+      "browser": "159.0.8154.112",
+      "peakDifference": 1,
+      "rgbChanged": 131104,
+      "counts": [
+        9,
+        11
+      ],
+      "layouts": 114,
+      "charts": 270,
+      "replays": 12,
+      "remoteRequests": 0
+    },
+    "chromeWasm": {
+      "browser": "159.0.8154.112",
+      "peakDifference": 1,
+      "rgbChanged": 131104,
+      "counts": [
+        9,
+        11
+      ],
+      "layouts": 114,
+      "charts": 270,
+      "replays": 12,
+      "remoteRequests": 0
+    },
+    "webkitWasm": {
+      "browser": "26.4",
+      "peakDifference": 0,
+      "rgbChanged": 0,
+      "counts": [
+        9,
+        9
+      ],
+      "layouts": 114,
+      "charts": 270,
+      "replays": 12,
+      "remoteRequests": 0
+    }
+  }
+}

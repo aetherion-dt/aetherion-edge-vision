@@ -749,7 +749,7 @@ html.day #poseLab {
   }
   #poseLab .ptPages {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: repeat(3,minmax(0,1fr));
     width: 100%;
   }
   #poseLab .ptPages a {

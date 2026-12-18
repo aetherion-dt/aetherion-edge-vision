@@ -371,6 +371,45 @@ async function test() {
     assert(!(await themePage.evaluate(() => window.unexpectedMedia)));
     await themePage.close();
     const q = await make(true);
+    // Several routes verify a digest and then request a second image. Closing
+    // the page mid-request can turn an aborted blob URL into a WebKit error.
+    // Wait for the still assets, including requests begun by async renderers.
+    const pending = new Set();
+    let version = 0;
+    q.on("request", (req) => {
+      if (!["media", "websocket", "eventsource"].includes(req.resourceType())) {
+        pending.add(req);
+        version++;
+      }
+    });
+    const finished = (req) => {
+      if (pending.delete(req)) version++;
+    };
+    q.on("requestfinished", finished);
+    q.on("requestfailed", finished);
+    const settle = async (key) => {
+      const start = Date.now();
+      for (;;) {
+        const saw = version;
+        await q.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => resolve()),
+                ),
+              ),
+            ),
+        );
+        if (saw === version && !pending.size) return;
+        assert(
+          Date.now() - start < 17000,
+          key +
+            " waiting for " +
+            [...pending].map((r) => new URL(r.url()).pathname).join(" "),
+        );
+      }
+    };
     for (const [i, lang] of languages.entries()) {
       await q.setViewportSize({ width: [390, 1101, 320][i], height: 835 });
       await route(q, lang);
@@ -393,6 +432,7 @@ async function test() {
             "posecrop",
             "triopose",
             "torsoaudit",
+            "pixelread",
           ].includes(key)
         )
           continue;
@@ -448,7 +488,13 @@ async function test() {
           page === "browser" &&
           at.searchParams.get("study") === "torso"
         ) {
-          if (key === "torsoaudit") {
+          if (key === "pixelread") {
+            await q.waitForSelector("#pxPreview[data-open=true]");
+            await q.waitForSelector("#pxBars button");
+            assert.equal(await q.locator("#pxBars button").count(), 3);
+            assert(await q.isHidden("#ptCompare"));
+            assert(await q.isHidden("#ptAudit"));
+          } else if (key === "torsoaudit") {
             await q.waitForSelector("#ptAudit .ptEffectMain");
             assert.equal(await q.locator("#ptAudit .ptHist").count(), 3);
             assert(await q.isHidden("#ptCompare"));
@@ -474,6 +520,9 @@ async function test() {
               at.searchParams.get("clip"),
             );
         }
+        if (page === "campus")
+          await q.waitForSelector("#cp-board canvas[data-frame]");
+        await settle(key);
         opened++;
       }
     }

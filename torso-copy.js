@@ -30,6 +30,7 @@ export const words = {
     "映像を4画素ずつずらしても、肩と腰を同じ位置に推定できるでしょうか。",
   ],
   tool: ["All live tools", "실시간 분석 도구", "リアルタイム解析へ"],
+  pixels: ["Same JPEG", "같은 JPEG", "同じJPEG"],
   demo: ["Compare poses", "자세 비교", "姿勢を比較"],
   data: ["Check against labels", "정답 주석과 비교", "正解データと照合"],
   source: ["Source", "입력", "入力"],

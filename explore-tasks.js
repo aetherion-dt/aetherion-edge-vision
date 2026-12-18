@@ -205,6 +205,29 @@ window.demoTasks = [
     ],
   },
   {
+    key: "pixelread",
+    to: "browser.html?study=torso&panel=pixels",
+    tags: ["people"],
+    kind: "run",
+    sources: "p",
+    aliases:
+      "JPEG RGB ICC pixels camera canvas willReadFrequently browser pose RF-DETR keypoints WebKit ONNX joint 색상 캔버스 비교 자세 브라우저 화질 画素 ブラウザ 色の差 読み取り",
+    text: [
+      [
+        "Same JPEG, different pixels?",
+        "Compare how your browser reads the same file twice. Run one pose model on both inputs and zoom in on any unpaired boxes.",
+      ],
+      [
+        "같은 JPEG를 다르게 읽을까?",
+        "브라우저가 같은 사진을 읽는 방식을 바꿔 보세요. 두 입력을 한 모델로 분석하고 한쪽에만 남은 자세 후보를 확대할 수 있습니다.",
+      ],
+      [
+        "同じJPEGでも画素は変わる？",
+        "ブラウザで同じ写真を2通りの方法で読み取ります。同じモデルで姿勢を推定し、片方にしかない候補を拡大してみましょう。",
+      ],
+    ],
+  },
+  {
     key: "torsoaudit",
     to: "browser.html?study=torso&panel=labels",
     tags: ["people"],

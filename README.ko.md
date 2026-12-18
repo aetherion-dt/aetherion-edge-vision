@@ -28,6 +28,9 @@
 **[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ko)** · 자세 모델 3종<br>
 비교선을 뒤쪽 승객 위로 옮겨 RF-DETR Keypoint Preview와 YOLO 두 모델을 비교하세요. 296장으로 확인해 보니 같은 수의 자세를 고를 때 다섯 번 실행하는 방법이 점수순으로 고르는 방법보다 낫다는 뚜렷한 근거는 없었습니다. [검증 차트](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ko) · [실행 방법과 판정 기준](docs/pose-check.ko.md) · [결과 파일](outputs/torso-check.json)
 
+**[같은 역 사진에서 왜 한 번은 9건, 한 번은 11건일까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko)** · 브라우저 추론<br>
+비교선을 움직이면 눈으로 구별하기 어려운 색상 차이가 드러납니다. 두 입력에 RF-DETR을 실행해 한쪽에만 남은 자세 후보를 살펴보세요. 같은 기기에서 Chrome은 9건과 11건, WebKit은 둘 다 9건이었습니다. [296장 집계](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko#pxStudy) · [실험 재현 방법](docs/pixels.ko.md)
+
 **[역에서 같은 사람의 자세 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ko)** · 브라우저 추론<br>
 YOLO11n과 YOLO26n을 함께 실행하세요. 비교선을 옮기거나 **두 화면**을 선택하세요. 내 영상의 원본을 감추려면 **뼈대만**을 선택하세요.
 

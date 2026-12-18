@@ -28,6 +28,9 @@ The hosted demos need no installation. [Filter by local file](https://aetherion-
 **[Can a pose be stable and still be wrong?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=en)** · Three pose models<br>
 Slide the divider across the travelers in the background. Compare RF-DETR Keypoint Preview with two YOLO models. On 296 labeled and control photos, five passes gave no clear advantage over ranking by score at the same count. [See the counts](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=en) · [Try it and check the method](docs/pose-check.md) · [Results](outputs/torso-check.json)
 
+**[Why does the same photo give 9 poses, then 11?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en)** · Browser inference<br>
+Slide across a station photo to reveal tiny changes in color. Run RF-DETR on both readings and inspect each box left without a match. We saw 9 and 11 in Chrome, 9 and 9 in WebKit. [Check 296 photos](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en#pxStudy) · [Reproduce the test](docs/pixels.md)
+
 **[Compare two pose models at the station](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=en)** · Browser inference<br>
 Run YOLO11n and YOLO26n together. Drag the divider or switch to **Two views**. On your own video, select **Skeleton only** to hide the original.
 

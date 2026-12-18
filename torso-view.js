@@ -54,6 +54,7 @@ function html() {
  <div><h1 data-word="title"></h1><p data-word="intro"></p></div>
  <div class="ptPages">
  <a id="ptBench" href="browser.html?study=torso">${icon("split")}${label("demo")}</a>
+ <a id="ptPixelLink" href="browser.html?study=torso&panel=pixels">${icon("lens")}${label("pixels")}</a>
  <a id="ptCheck" href="browser.html?study=torso&panel=labels">${icon("chart")}${label("data")}</a>
  </div></div>
  <div id="ptCompare">
@@ -130,6 +131,7 @@ function html() {
  <p data-word="direct"></p>
  </details>
  </div>
+ <div id="ptPixels" hidden></div>
  <div id="ptAudit" hidden></div>
  <div id="ptFooter"><div>
  <a id="ptTool" href="browser.html?model=multi&clip=hall&pair=1" data-word="tool"></a>
@@ -179,6 +181,22 @@ export async function open(local) {
   host.innerHTML = html();
   $("camLab").after(host);
   const params = new URL(location.href).searchParams;
+  if (params.get("panel") === "pixels") {
+    const extra = document.createElement("link");
+    extra.rel = "stylesheet";
+    extra.href = "pixels.css";
+    const applied = new Promise((resolve, reject) => {
+      extra.onload = resolve;
+      extra.onerror = reject;
+    });
+    document.head.append(extra);
+    const [mod] = await Promise.all([
+      import("./pixel-view.js"),
+      loaded,
+      applied,
+    ]);
+    return mod.open({ host, local, catalog: previewPin, params });
+  }
   const evidence = params.get("panel") === "labels";
   const isLocal = !!document.querySelector("meta[name=edge-local]");
   const playable = window.cameraClips.filter(
@@ -717,6 +735,7 @@ export async function open(local) {
     s.kind = kind;
     s.lens = false;
     s.photo = photo || s.photo;
+    go();
     s.clip = video || s.clip;
     s.layer = privateInput() ? "bones" : "overlay";
     s.zoom = 1;
@@ -853,6 +872,12 @@ export async function open(local) {
         ? "&photo=" + initial + (s.lens ? "&detail=1" : "")
         : "",
     );
+    $("ptPixelLink").href = route(
+      "&panel=pixels" +
+        (!evidence && s.kind === "still" && s.photo !== "hall"
+          ? "&photo=" + s.photo
+          : ""),
+    );
     $("ptCheck").href = $("ptDataLink").href = route("&panel=labels");
     $("ptTool").href =
       "browser.html?model=multi&clip=hall&pair=1&lang=" + locale();
@@ -903,6 +928,7 @@ export async function open(local) {
     const query = new URL(location.href).searchParams;
     if (
       query.get("study") !== "torso" ||
+      query.get("panel") === "pixels" ||
       (query.get("panel") === "labels") !== evidence
     )
       location.reload();

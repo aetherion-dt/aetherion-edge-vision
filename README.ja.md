@@ -28,6 +28,9 @@
 **[何度ずらしても同じ位置に出る関節は、正しいのか](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ja)** · 3種類の姿勢推定モデル<br>
 境界線を奥の乗客に重ね、RF-DETR Keypoint Previewと2種類のYOLOを見比べます。写真296枚で採用件数をそろえると、5回推論する方法がスコア順の選び方を上回るという明確な結果は得られませんでした。 [検証グラフ](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ja) · [操作方法と判定基準](docs/pose-check.ja.md) · [集計結果](outputs/torso-check.json)
 
+**[同じ駅の写真で、姿勢の候補が9件から11件に変わるのはなぜ？](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja)** · ブラウザ推論<br>
+境界線を動かすと、目ではわかりにくい色の違いが浮かび上がります。両方の画像でRF-DETRを実行し、片方だけに出た候補を見比べてください。同じ端末で、Chromeは9件と11件、WebKitはどちらも9件でした。[296枚の集計](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja#pxStudy) · [検証手順](docs/pixels.ja.md)
+
 **[駅の同じ人物で姿勢推定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ja)** · ブラウザ推論<br>
 同じコマをYOLO11nとYOLO26nで解析し、境界線を動かすか **2画面** に切り替えます。手元の映像を隠すには **骨格のみ** を選びます。
 

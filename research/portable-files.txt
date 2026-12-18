@@ -436,6 +436,18 @@ docs/images/parking-aerial/page.ja.jpg
 docs/images/parking-aerial/page.jpg
 docs/images/parking-aerial/page.ko.jpg
 docs/images/pilot-results.svg
+docs/images/pixels/live.ja.jpg
+docs/images/pixels/live.jpg
+docs/images/pixels/live.ko.jpg
+docs/images/pixels/map.ja.jpg
+docs/images/pixels/map.jpg
+docs/images/pixels/map.ko.jpg
+docs/images/pixels/phone.ja.jpg
+docs/images/pixels/phone.jpg
+docs/images/pixels/phone.ko.jpg
+docs/images/pixels/study.ja.jpg
+docs/images/pixels/study.jpg
+docs/images/pixels/study.ko.jpg
 docs/images/plume/live.ja.jpg
 docs/images/plume/live.jpg
 docs/images/plume/live.ko.jpg
@@ -553,6 +565,9 @@ docs/one-second.md
 docs/parking-aerial.ja.md
 docs/parking-aerial.ko.md
 docs/parking-aerial.md
+docs/pixels.ja.md
+docs/pixels.ko.md
+docs/pixels.md
 docs/plume.ja.md
 docs/plume.ko.md
 docs/plume.md
@@ -689,6 +704,7 @@ research/capture-guide.cjs
 research/capture-incident.cjs
 research/capture-offsets.cjs
 research/capture-origins.cjs
+research/capture-pixels.cjs
 research/capture-studies.cjs
 research/capture-tiles.cjs
 research/capture-torso.cjs
@@ -758,6 +774,7 @@ research/check-offsets-sync.cjs
 research/check-offsets.cjs
 research/check-origins.cjs
 research/check-parking.cjs
+research/check-pixels.cjs
 research/check-plume-live.cjs
 research/check-plume-sync.cjs
 research/check-plume.cjs
@@ -811,7 +828,12 @@ research/crossover-plan.json
 research/data-manifest.ja.md
 research/data-manifest.ko.md
 research/data-manifest.md
+research/decode-canvas.cjs
 research/decoder-plan.json
+research/decoder-records.json
+research/decoder-runs.json
+research/decoder_collect.py
+research/decoder_score.py
 research/detect.py
 research/detector-requirements.txt
 research/detector_holdout.py
@@ -1100,6 +1122,7 @@ test_capture_tools.py
 test_ceiling.py
 test_ceiling_release.py
 test_crop_stability.py
+test_decoder.py
 test_demo_package.py
 test_detector_evidence.py
 test_dispatch.py

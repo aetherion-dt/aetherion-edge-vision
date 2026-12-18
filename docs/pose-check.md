@@ -6,6 +6,8 @@
 
 > **Research release. Do not use it for safety decisions or emergency alerts.**
 
+[Try the same photo with two canvas settings](pixels.md)
+
 **Watch the last traveler by the doors.** Move the divider slowly across one shoulder. Change the model on either side. To compare all three, choose **Side by side**. The 2.5× magnifier changes only what you see. **Center crop** in the run settings changes the pixels the models see.
 
 <picture>
