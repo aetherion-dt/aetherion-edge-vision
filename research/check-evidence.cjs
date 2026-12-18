@@ -2,6 +2,43 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
 const base = process.argv[2] || "http://127.0.0.1:8787/";
+// A slow dictionary should not reset either the link's language or a user's
+// selection. Hold the dictionary until the toolbar has appeared.
+async function checkLanguageStartup(p) {
+  const pattern = "**/translations.js";
+  let release;
+  const gate = new Promise((done) => {
+    release = done;
+  });
+  await p.route(
+    pattern,
+    async (route) => {
+      await gate;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const started = p.waitForRequest(pattern);
+  try {
+    await p.goto(base + "evidence.html?lang=ja&condition=jpeg#quality", {
+      waitUntil: "domcontentloaded",
+    });
+    await started;
+    assert.equal(await p.locator("html").getAttribute("lang"), "ja");
+    assert.equal(await p.inputValue("#locale"), "ja");
+    assert(await p.isDisabled("#locale"));
+  } finally {
+    release();
+  }
+  await p.waitForSelector("#locale:enabled");
+  await p.selectOption("#locale", "en");
+  const url = new URL(p.url());
+  assert.equal(url.searchParams.get("lang"), "en");
+  assert.equal(url.searchParams.get("condition"), "jpeg");
+  assert.equal(url.hash, "#quality");
+  assert.equal(await p.locator("html").getAttribute("lang"), "en");
+  await p.goto("about:blank");
+}
 // The quality link can open before the truck and holdout data arrive.
 // Keep both pending while the user changes language.
 async function checkPendingExplanation(p) {
@@ -73,6 +110,7 @@ async function checkPendingExplanation(p) {
       )
         fail.push(r.url().slice(0, 100));
     });
+    await checkLanguageStartup(p);
     await checkPendingExplanation(p);
     await p.goto(base + "evidence.html?frame=112");
     await p.waitForSelector("#paint rect", { state: "attached" });

@@ -325,7 +325,7 @@
     ${back ? '<a class="returnHome" href="./">' + icon("M3 11l9-8 9 8v10h-6v-7H9v7H3z") + "</a>" : ""}
     <span>Edge Vision　/</span><b></b>
     ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon(links.explore[2]) + '<span class="short"></span><span class="full"></span></a>'}
-    <select id="locale" aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
+    <select id="locale" disabled aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
     <button type="button" id="theme"></button></div>
     <button id="veil" type="button" tabindex="-1" translate="no"></button>
     <nav id="demo-nav" translate="no">
@@ -347,6 +347,9 @@
     </nav>`;
   document.body.prepend(area);
   const get = (id) => root.getElementById(id);
+  // Do not offer a selection before the dictionary's change handler exists.
+  const languageSelect = get("locale");
+  languageSelect.value = document.documentElement.lang;
   const nav = get("demo-nav");
   const language = () => ({ ko: 1, ja: 2 })[document.documentElement.lang] || 0;
   const t = (en, ko, ja) => [en, ko, ja][language()];
@@ -503,6 +506,9 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
     document.head.append(script);
   }
   loadScript("translations.js", () =>
-    loadScript("i18n.js", () => window.localizeVision(root, dir)),
+    loadScript("i18n.js", () => {
+      window.localizeVision(root, dir);
+      languageSelect.disabled = false;
+    }),
   );
 })();
