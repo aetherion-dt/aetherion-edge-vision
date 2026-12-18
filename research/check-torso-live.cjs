@@ -6,7 +6,7 @@ const path = require("node:path");
 const pw = require("playwright-core");
 const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const publicSite =
-  base.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  base.href === "https://vision.atrn.ai/";
 assert(publicSite || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(base.href));
 const wk = process.env.ENGINE === "webkit",
   gpu = process.env.GPU === "1",

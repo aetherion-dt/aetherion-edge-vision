@@ -10,7 +10,7 @@ const site = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const local = /^http:\/\/127\.0\.0\.1:\d+\/$/.test(site.href);
 assert(
   local ||
-    site.href === "https://aetherion-dt.github.io/aetherion-edge-vision/",
+    site.href === "https://vision.atrn.ai/",
 );
 const WK = process.env.ENGINE === "webkit",
   infer = process.env.INFER === "1",

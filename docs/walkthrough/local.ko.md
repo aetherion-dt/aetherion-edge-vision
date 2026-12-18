@@ -2,7 +2,7 @@
 
 [English](local.md) · **한국어** · [日本語](local.ja.md)
 
-[← 프로젝트 개요](../../README.ko.md)　·　[데모 찾기 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)　·　실험 안내 7 / 7
+[← 프로젝트 개요](../../README.ko.md)　·　[데모 찾기 ↗](https://vision.atrn.ai/explore.html?lang=ko)　·　실험 안내 7 / 7
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
@@ -32,4 +32,4 @@ python3 quickstart.py --no-open --port 8787
 
 ---
 
-[← 입력 조건별 검출기 비교](detectors.ko.md)　·　[데모 찾기 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
+[← 입력 조건별 검출기 비교](detectors.ko.md)　·　[데모 찾기 ↗](https://vision.atrn.ai/explore.html?lang=ko)

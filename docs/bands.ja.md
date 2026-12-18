@@ -2,7 +2,7 @@
 
 # 1秒後に同じ人を追えた件数から、何が分かるか
 
-[17 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=17&rate=3&mask=1)　·　[24 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1)　·　[固定条件の比較](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1#paired)　·　[JSON](../outputs/bands-study.json)
+[17 ↗](https://vision.atrn.ai/bands.html?lang=ja&cam=17&rate=3&mask=1)　·　[24 ↗](https://vision.atrn.ai/bands.html?lang=ja&cam=24&rate=3&mask=1)　·　[固定条件の比較](https://vision.atrn.ai/bands.html?lang=ja&cam=24&rate=3&mask=1#paired)　·　[JSON](../outputs/bands-study.json)
 
 **追跡を開始する条件が、結果を左右します。** 片方のカメラでは、ARC-SORTがOC-SORTより20組多く正しく追跡できました。両手法とも追跡を開始した場合に絞ると、差は2組です。正解279組のうち、両端で人物を検出できたのは125組でした。残る154組は、対応付けを試みる段階まで進めませんでした。
 

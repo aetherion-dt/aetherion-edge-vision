@@ -6,7 +6,7 @@ const results = require("../outputs/torso-check.json");
 const preview = require("../outputs/torso-preview.json");
 const site = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 assert(
-  site.href === "https://aetherion-dt.github.io/aetherion-edge-vision/" ||
+  site.href === "https://vision.atrn.ai/" ||
     /^http:\/\/127\.0\.0\.1:\d+\/$/.test(site.href),
 );
 const WK = process.env.ENGINE === "webkit";

@@ -2,13 +2,13 @@
 
 # 한 번 더 확인하면 불꽃·연기 신호는 어떻게 달라질까요?
 
-[사전에 정한 비교 방법과 입력 자료](../research/plume-plan.json) · [로컬 가중치 판독기](../research/plume_parameters.py) · [선택 사항인 변환 도구](../research/plume_export.py) · [공개 영상으로 연습](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=warehouse&reveal=1)
+[사전에 정한 비교 방법과 입력 자료](../research/plume-plan.json) · [로컬 가중치 판독기](../research/plume_parameters.py) · [선택 사항인 변환 도구](../research/plume_export.py) · [공개 영상으로 연습](https://vision.atrn.ai/annotation.html?lang=ko&clip=warehouse&reveal=1)
 
-**[실내 실험 영상 6편과 센서 기록 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko)** · [날짜를 나눠 평가한 별도 연구](indoor.ko.md). 아래 FIRESENSE 검증 49편과는 별도로 집계했습니다.
+**[실내 실험 영상 6편과 센서 기록 보기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko)** · [날짜를 나눠 평가한 별도 연구](indoor.ko.md). 아래 FIRESENSE 검증 49편과는 별도로 집계했습니다.
 
 ## 49편에서 무엇이 달라졌을까요?
 
-[**불꽃 감지 결과 나란히 보기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame) · [연기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=smoke) · [입력 크기만 변경](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame&a=viewer640&b=viewer) · [판정 규칙만 변경](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=flame&a=viewer&b=viewer&rule=pair)
+[**불꽃 감지 결과 나란히 보기 ↗**](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=flame) · [연기](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=smoke) · [입력 크기만 변경](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=flame&a=viewer640&b=viewer) · [판정 규칙만 변경](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=flame&a=viewer&b=viewer&rule=pair)
 
 가장 큰 차이는 **찾는 대상이 없는 영상**에서 나왔습니다. 불꽃이 없는 16편 중 두 모델이 모두 반응한 영상은 2편이었습니다. 기존 640 모델만 반응한 영상은 13편, 둘 다 반응하지 않은 영상은 1편이었습니다. 연기가 없는 9편 중에서는 기존 320 모델만 3편에 반응했고 나머지 6편에서는 두 모델 모두 신호를 내지 않았습니다.
 
@@ -27,15 +27,15 @@
 
 **입력 크기만으로 차이가 설명될까요?** 가중치가 같은 YOLO26s에 640픽셀과 928픽셀 입력을 넣었습니다. 불꽃이 없는 영상에서 3/16편과 2/16편으로 한 편만 달랐습니다. 연기가 없는 영상은 모두 0/9편이었습니다. 928픽셀에서 한 번만 반응해도 인정하면 불꽃이 없는 4편에 신호가 나왔고, 두 번 확인하면 2편으로 줄었습니다. 불꽃이 있는 11편에는 두 규칙 모두 신호를 냈습니다. 두 번 확인하는 동안 상자의 위치가 달라도 신호로 셉니다. 같은 물체를 추적한 결과로 해석할 수 없습니다.
 
-**초당 한 번만 관찰하면 어떨까요?** [첫 관찰 시점을 0.2초씩 옮겨 보세요.](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=smoke&hz=1&phase=2) 시작 위치 다섯 곳에 따라 기존 연기 모델이 반응한 영상은 연기가 있는 13편 중 12~13편, 연기가 없는 9편 중 0~1편이었습니다. 불꽃이 없는 16편에서는 기존 불꽃 모델이 12~15편, YOLO26s 928이 1~2편에 반응했습니다. 두 번의 신호 사이에 허용되는 간격은 5 Hz에서 최대 0.4초, 1 Hz에서 최대 2초입니다. 관찰 빈도와 확인 시간이 함께 달라집니다. 다섯 번 모두 같은 영상을 씁니다.
+**초당 한 번만 관찰하면 어떨까요?** [첫 관찰 시점을 0.2초씩 옮겨 보세요.](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=smoke&hz=1&phase=2) 시작 위치 다섯 곳에 따라 기존 연기 모델이 반응한 영상은 연기가 있는 13편 중 12~13편, 연기가 없는 9편 중 0~1편이었습니다. 불꽃이 없는 16편에서는 기존 불꽃 모델이 12~15편, YOLO26s 928이 1~2편에 반응했습니다. 두 번의 신호 사이에 허용되는 간격은 5 Hz에서 최대 0.4초, 1 Hz에서 최대 2초입니다. 관찰 빈도와 확인 시간이 함께 달라집니다. 다섯 번 모두 같은 영상을 씁니다.
 
 **해석할 때 주의할 점**　원본 정답은 영상 한 편에 하나씩 붙어 있습니다. 불꽃이 있는 영상에서 다른 물체나 다른 시점에 반응해도 맞힌 것으로 집계될 수 있습니다. 훈련 자료와의 중복 여부와 촬영 장면 간 관계도 모두 알 수 없습니다. 이 소규모 결과만으로 새 현장의 성능 순위, 탐지 지연, 시간당 오경보 수를 판단할 수 없습니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.
 
 ## 궁금한 부분을 직접 확인하는 세 가지 방법
 
-1. [**예시 영상 8편**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=scene&clip=windsor&tick=15)에서 주차장 3.00초의 연기 신호를 비교해 보세요. **다음 차이**를 누르면 판정이 갈린 시점으로 이동합니다. 한쪽 화면을 누르면 양쪽이 같이 확대됩니다. 휴대폰에서는 **세로로 보기**를 눌러 보세요. 막대는 미리 계산한 점수, 점은 선택한 규칙에서 신호가 난 시점입니다. 최고 점수가 기준값 이상일 때 해당 상자를 보여 줍니다. 확대해도 추론을 다시 하지는 않습니다.
-2. [**49편 검증**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=smoke&filter=gaps&row=S%2B02)에서는 브라우저가 익명화된 점수를 읽어 다시 집계합니다. 영상 한 줄을 선택하면 시간에 따른 점수 변화를 볼 수 있습니다. 새 프레임이 없는 시점도 한 칸을 차지하며, 반복된 화면은 두 번째 증거로 쓸 수 없습니다. 이 화면에서 FIRESENSE 원본 영상은 불러오지 않습니다.
-3. [**브라우저 추론**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=local&task=smoke)에서 공개 영상, 내 영상 또는 카메라를 선택하고 **두 모델 실행**을 누르세요. 두 모델이 같은 화면을 한 장씩 분석합니다. 공개 예시를 일시 정지하면 해당 시점에 CPU로 미리 계산한 점수와 브라우저 점수를 함께 보여 줍니다. 영상 디코딩이나 수치 연산에 따라 점수는 달라질 수 있습니다.
+1. [**예시 영상 8편**](https://vision.atrn.ai/plume.html?lang=ko&view=scene&clip=windsor&tick=15)에서 주차장 3.00초의 연기 신호를 비교해 보세요. **다음 차이**를 누르면 판정이 갈린 시점으로 이동합니다. 한쪽 화면을 누르면 양쪽이 같이 확대됩니다. 휴대폰에서는 **세로로 보기**를 눌러 보세요. 막대는 미리 계산한 점수, 점은 선택한 규칙에서 신호가 난 시점입니다. 최고 점수가 기준값 이상일 때 해당 상자를 보여 줍니다. 확대해도 추론을 다시 하지는 않습니다.
+2. [**49편 검증**](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=smoke&filter=gaps&row=S%2B02)에서는 브라우저가 익명화된 점수를 읽어 다시 집계합니다. 영상 한 줄을 선택하면 시간에 따른 점수 변화를 볼 수 있습니다. 새 프레임이 없는 시점도 한 칸을 차지하며, 반복된 화면은 두 번째 증거로 쓸 수 없습니다. 이 화면에서 FIRESENSE 원본 영상은 불러오지 않습니다.
+3. [**브라우저 추론**](https://vision.atrn.ai/plume.html?lang=ko&view=local&task=smoke)에서 공개 영상, 내 영상 또는 카메라를 선택하고 **두 모델 실행**을 누르세요. 두 모델이 같은 화면을 한 장씩 분석합니다. 공개 예시를 일시 정지하면 해당 시점에 CPU로 미리 계산한 점수와 브라우저 점수를 함께 보여 줍니다. 영상 디코딩이나 수치 연산에 따라 점수는 달라질 수 있습니다.
 
 <picture>
   <source media="(max-width: 600px)" srcset="images/plume/phone.ko.jpg">
@@ -54,7 +54,7 @@
 
 ## 결과를 다시 계산하고 실행을 검증하려면
 
-파일에 기재된 프레임 수는 총 40,184개, 실제로 읽은 수는 39,614개였습니다. 5편에서 두 수가 달랐습니다. [S−09](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=study&task=smoke&row=S-09)는 748개로 기재됐지만 182개가 읽혔습니다. 관찰 예정 시점 8,783개 중 S+02의 34개 시점에는 새 프레임이 없었습니다. CPU로 두 차례, 회당 43,745번 추론했습니다. 두 [점수 파일](../outputs/plume.json)은 바이트 단위로 일치했습니다. 파일에 49편의 원본 화면이나 위치 상자는 들어 있지 않습니다.
+파일에 기재된 프레임 수는 총 40,184개, 실제로 읽은 수는 39,614개였습니다. 5편에서 두 수가 달랐습니다. [S−09](https://vision.atrn.ai/plume.html?lang=ko&view=study&task=smoke&row=S-09)는 748개로 기재됐지만 182개가 읽혔습니다. 관찰 예정 시점 8,783개 중 S+02의 34개 시점에는 새 프레임이 없었습니다. CPU로 두 차례, 회당 43,745번 추론했습니다. 두 [점수 파일](../outputs/plume.json)은 바이트 단위로 일치했습니다. 파일에 49편의 원본 화면이나 위치 상자는 들어 있지 않습니다.
 
 [독립 집계 코드](../research/verify_plume.py) · [예시 점수](../outputs/plume-scenes.json) · [회귀 검사](../test_plume_release.py) · [브라우저 검사](../research/check-plume.cjs) · [화면 시점 대조](../research/check-plume-sync.cjs) · [실시간 검사](../research/check-plume-live.cjs)
 
@@ -81,7 +81,7 @@ node research/check-plume-sync.cjs http://127.0.0.1:8846/
 node research/check-plume-live.cjs http://127.0.0.1:8846/
 ```
 
-[영상을 처음부터 열어 보세요](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ko&view=scene&clip=windsor&tick=0). WebKit이 첫 장면을 한 번만 알리면 같은 프레임 안으로 다시 이동할 때 대기 시간이 초과되는 문제가 있었습니다. 재생 화면과 직접 실행 화면에서 모두 다른 시점에 들렀다가 돌아와 첫 장면의 시각을 확인합니다. 중간 화면은 표시하거나 모델에 넣지 않습니다. 이 동작을 공개 영상 8편 모두에서 확인했습니다. 시각이 같아도 [색상 값은 조금 다를 수 있습니다](ceiling-pixels.ko.md).
+[영상을 처음부터 열어 보세요](https://vision.atrn.ai/plume.html?lang=ko&view=scene&clip=windsor&tick=0). WebKit이 첫 장면을 한 번만 알리면 같은 프레임 안으로 다시 이동할 때 대기 시간이 초과되는 문제가 있었습니다. 재생 화면과 직접 실행 화면에서 모두 다른 시점에 들렀다가 돌아와 첫 장면의 시각을 확인합니다. 중간 화면은 표시하거나 모델에 넣지 않습니다. 이 동작을 공개 영상 8편 모두에서 확인했습니다. 시각이 같아도 [색상 값은 조금 다를 수 있습니다](ceiling-pixels.ko.md).
 
 Mac 한 대의 Chrome과 WebKit에서 각각 표시된 점수 3,300개가 모두 일치했습니다. 브라우저마다 330개 시점의 표시 시각과 픽셀을 확인했습니다. 화면을 96 × 54픽셀로 줄인 뒤 RGB 각 채널의 윤곽을 정규화해 FFmpeg로 읽은 원본과 대조했습니다. 각 시점에서 앞뒤 최대 네 프레임을 포함해 비교하자 요청한 프레임이 항상 가장 가까웠습니다. 디코더 간 모든 픽셀이 같다는 뜻은 아닙니다. 실제 모델과 합성 카메라로 권한 거부, 화면 정지, 뒤늦은 연결 등 13개 조건도 검사했습니다. 물리 카메라의 현장 신뢰성은 이 검사로 확인할 수 없습니다.
 

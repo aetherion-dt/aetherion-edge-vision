@@ -4,17 +4,17 @@
 
 作業現場のシーン表には、画像数が記載され、2人以上とされた行が **68件** ありました。大学構内の資料では、配布元が記載した例外を除いたカメラ別ファイル **35本のうち19本** で、人の項目2件以上と車の項目の時間帯が重なりました。原映像を確認する順番を決めるための集計です。独立評価に新たに登録した映像は **0本** です。
 
-[![作業現場のシーン表と大学構内の2つのシナリオから候補を絞る実際の画面](../docs/images/field-intake/source.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
+[![作業現場のシーン表と大学構内の2つのシナリオから候補を絞る実際の画面](../docs/images/field-intake/source.ja.jpg)](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
 
-[画面で絞り込む](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) · [JSON](../outputs/scene-index.json) · [登録手順](field-intake.ja.md)
+[画面で絞り込む](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) · [JSON](../outputs/scene-index.json) · [登録手順](field-intake.ja.md)
 
 ## シーン表から個人のヘルメット着用状況まで分かるか
 
 | 環境 | 全行 | 画像数の記載 | 2人以上 | ヘルメットあり | なし | 映像の乱れ | 画像数¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [両方](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) | 136 | 110 | 68 | 31 | 37 | 12 | 12135 |
-| [建設現場](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=site&campus=all&limited=0#source-audit) | 62 | 62 | 42 | 28 | 14 | 0 | 5835 |
-| [作業場](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=workshop&campus=all&limited=0#source-audit) | 74 | 48 | 26 | 3 | 23 | 12 | 6300 |
+| [両方](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) | 136 | 110 | 68 | 31 | 37 | 12 | 12135 |
+| [建設現場](https://vision.atrn.ai/catalog.html?lang=ja&place=site&campus=all&limited=0#source-audit) | 62 | 62 | 42 | 28 | 14 | 0 | 5835 |
+| [作業場](https://vision.atrn.ai/catalog.html?lang=ja&place=workshop&campus=all&limited=0#source-audit) | 74 | 48 | 26 | 3 | 23 | 12 | 6300 |
 
 ¹ 画像数の合計は、1人だけの場面を含め、正の画像数が記載された全行を対象にしています。最初のシートの6〜141行のうち、Q列がダッシュの行は画像数の集計から外しました。次にF列が2以上の行に限って、ヘルメット欄（N列）と映像の乱れ（P列）を数えました。P列が `no` 以外の行は作業場で12件ありました。ヘルメット欄は場面全体の記述です。各人の着用状況、未着用者の人数、映像の長さ、現場数は判断できません。
 
@@ -22,12 +22,12 @@
 
 | 対象 | ファイル | 物体の行数 | 分類空欄 | 人の項目 | 車の項目 | 2件重複¹ | 車も重複¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [シナリオ1 · 全件](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=first&limited=1#source-audit) | 25 | 412 | 338 | 31 | 26 | 3 | 3 |
-| [シナリオ2 · 全件](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=second&limited=1#source-audit) | 24 | 633 | 2 | 256 | 288 | 22 | 22 |
-| [合計 · 全件](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=1#source-audit) | 49 | 1045 | 340 | 287 | 314 | 25 | 25 |
-| [シナリオ1 · 例外を除く](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=first&limited=0#source-audit) | 17 | 268 | 195 | 31 | 26 | 3 | 3 |
-| [シナリオ2 · 例外を除く](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=second&limited=0#source-audit) | 18 | 472 | 1 | 181 | 226 | 16 | 16 |
-| [合計 · 例外を除く](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) | 35 | 740 | 196 | 212 | 252 | 19 | 19 |
+| [シナリオ1 · 全件](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=first&limited=1#source-audit) | 25 | 412 | 338 | 31 | 26 | 3 | 3 |
+| [シナリオ2 · 全件](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=second&limited=1#source-audit) | 24 | 633 | 2 | 256 | 288 | 22 | 22 |
+| [合計 · 全件](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=1#source-audit) | 49 | 1045 | 340 | 287 | 314 | 25 | 25 |
+| [シナリオ1 · 例外を除く](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=first&limited=0#source-audit) | 17 | 268 | 195 | 31 | 26 | 3 | 3 |
+| [シナリオ2 · 例外を除く](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=second&limited=0#source-audit) | 18 | 472 | 1 | 181 | 226 | 16 | 16 |
+| [合計 · 例外を除く](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit) | 35 | 740 | 196 | 212 | 252 | 19 | 19 |
 
 ¹ 最後の2列は **カメラ別ファイル数** です。各ファイルの `visualObj` と `visible_times` を使い、前後の空白と大文字・小文字の違いを除いて、`person` と `human` を人、`car` だけを車として数えました。同じ項目内で重なる区間はまとめました。人の項目が2件以上重なるファイルと、同時に車の項目も重なるファイルを、それぞれ1回ずつ数えています。端点が接するだけの区間は除きました。この表から、実際の人数や重なった時間の長さまでは分かりません。
 
@@ -71,7 +71,7 @@ python3 research/scene_scan.py --remote
 1件目のシーン表を撮影環境ごとにまとめて集計しました。この加工表には [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) を適用します。大学構内の集計には、2件目の [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) のアノテーションを使いました。コードは [Apache-2.0](../LICENSE) です。元のシーン表、アノテーションのアーカイブ、映像、音声、個人識別情報、個別の枠、モデルの重みは、この集計には含めていません。
 
 <!-- construction-labels -->
-[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
+[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
 
 ## 1秒間の追跡の連続性を調べる実験

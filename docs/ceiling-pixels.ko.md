@@ -2,7 +2,7 @@
 
 # 두 번 다 교량 영상의 4초를 골랐는데 왜 판정이 달라졌을까요?
 
-[**내 브라우저에서 같은 장면 실행**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=local&sample=bridge&at=4&model=ppe) · [창고 평가와 연결 규칙](ceiling.ko.md) · [측정값](../outputs/ceiling-agreement.json) · [비교 방법](../research/ceiling-decode-plan.json)
+[**내 브라우저에서 같은 장면 실행**](https://vision.atrn.ai/ceiling.html?lang=ko&view=local&sample=bridge&at=4&model=ppe) · [창고 평가와 연결 규칙](ceiling.ko.md) · [측정값](../outputs/ceiling-agreement.json) · [비교 방법](../research/ceiling-decode-plan.json)
 
 1. **모델 불러와 실행**을 누릅니다. 브라우저가 영상을 읽고 사람과 자세, 안전모를 차례로 찾습니다. 첫 실행에는 모델을 내려받는 시간이 걸립니다.
 2. 1번 상자에서 **기준 픽셀로 다시 실행**을 누릅니다. 이번에는 CPU 사전 계산에 쓴 장면을 PNG에서 읽습니다. [파일과 RGBA 값](../outputs/ceiling-reference.json)을 모두 검증한 뒤 같은 모델을 돌립니다. 이 기능은 공개 교량 영상의 4초에만 있습니다.

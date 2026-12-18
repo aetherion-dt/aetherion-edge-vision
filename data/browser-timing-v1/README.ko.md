@@ -2,9 +2,9 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[검증용 ZIP 내려받기](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [파일 해시](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1) · [측정 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#method) · [실험 방법](https://github.com/aetherion-dt/aetherion-edge-vision/blob/browser-timing-v1/docs/channel-cadence.ko.md)
+[검증용 ZIP 내려받기](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [파일 해시](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1) · [측정 결과 탐색](https://vision.atrn.ai/timing.html?lang=ko#method) · [실험 방법](https://github.com/aetherion-dt/aetherion-edge-vision/blob/browser-timing-v1/docs/channel-cadence.ko.md)
 
-**한 구간에서 동작 점수 표시율이 41.3%까지 떨어진 이유는 무엇일까요?** [분별 표](minute-totals.csv)에서 1회차, 4번 채널의 11분째 행을 찾아보세요. 첫 WASM 측정에서 10분이 지난 뒤 1분 동안 유효한 자세가 121번 잡혔고 그중 50번 점수가 표시됐습니다. 50회 모두 새로 계산한 값이었습니다. 영상에서 자세를 읽은 간격의 95백분위수는 880.6ms였습니다. 이 간격이 550ms를 넘으면 모델은 이전 동작 기록을 지우고 다시 쌓습니다. [데모에서 해당 구간 보기](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ko#long)
+**한 구간에서 동작 점수 표시율이 41.3%까지 떨어진 이유는 무엇일까요?** [분별 표](minute-totals.csv)에서 1회차, 4번 채널의 11분째 행을 찾아보세요. 첫 WASM 측정에서 10분이 지난 뒤 1분 동안 유효한 자세가 121번 잡혔고 그중 50번 점수가 표시됐습니다. 50회 모두 새로 계산한 값이었습니다. 영상에서 자세를 읽은 간격의 95백분위수는 880.6ms였습니다. 이 간격이 550ms를 넘으면 모델은 이전 동작 기록을 지우고 다시 쌓습니다. [데모에서 해당 구간 보기](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ko#long)
 
 한 대의 Mac에서 브라우저 탭 하나를 화면에 띄우고 같은 영상을 반복 재생했습니다. 385,193행은 브라우저가 화면에 분석 결과를 반영한 횟수입니다. 이 수치로 낙상 탐지 정확도나 사람 수, 사건 수, 다른 기기의 처리 성능을 판단할 수 없습니다. 두 자세 영상의 채널을 바꾼 8회는 후속 실험이므로 별도로 집계했습니다.
 

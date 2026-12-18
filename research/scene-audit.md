@@ -4,17 +4,17 @@
 
 The construction workbook lists at least two people in **68 rows with an image count**. In the campus annotations, **19 of 35 camera files** left after the source checks contain two person entries and a car entry at the same time. These figures describe which records to inspect. They add **zero** approved recordings to the independent evaluation.
 
-[![Interactive counts from a construction workbook and two staged campus scenes, with filters for image counts and camera exceptions](../docs/images/field-intake/source.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
+[![Interactive counts from a construction workbook and two staged campus scenes, with filters for image counts and camera exceptions](../docs/images/field-intake/source.jpg)](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
 
-[Filter the scene records](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) · [JSON](../outputs/scene-index.json) · [Collection protocol](field-intake.md)
+[Filter the scene records](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) · [JSON](../outputs/scene-index.json) · [Collection protocol](field-intake.md)
 
 ## A scene record cannot tell us who wore a helmet
 
 | Setting | Rows | Image count given | 2+ people | Helmet yes | Helmet no | Interference | Images¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Both settings](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) | 136 | 110 | 68 | 31 | 37 | 12 | 12135 |
-| [Construction site](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=site&campus=all&limited=0#source-audit) | 62 | 62 | 42 | 28 | 14 | 0 | 5835 |
-| [Workshop](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=workshop&campus=all&limited=0#source-audit) | 74 | 48 | 26 | 3 | 23 | 12 | 6300 |
+| [Both settings](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) | 136 | 110 | 68 | 31 | 37 | 12 | 12135 |
+| [Construction site](https://vision.atrn.ai/catalog.html?lang=en&place=site&campus=all&limited=0#source-audit) | 62 | 62 | 42 | 28 | 14 | 0 | 5835 |
+| [Workshop](https://vision.atrn.ai/catalog.html?lang=en&place=workshop&campus=all&limited=0#source-audit) | 74 | 48 | 26 | 3 | 23 | 12 | 6300 |
 
 ¹ The image total covers every row with a positive image count, including single-person scenes. In worksheet 1, read rows 6–141. Start with column Q. A dash means the count was not used. Then retain rows with two or more people in column F. Columns N and P describe only that subset in this table. P contributes a count when it differs from `no`. For instance, 12 rows in the workshop subset mention an image interference condition. A helmet flag describes the scene as a whole. It does not establish compliance, the number of uncovered heads, usable video duration or the number of sites.
 
@@ -22,12 +22,12 @@ The construction workbook lists at least two people in **68 rows with an image c
 
 | Scope | Views | Rows | Blank | People | Cars | Two people¹ | With a car¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Scene 1 · All](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=first&limited=1#source-audit) | 25 | 412 | 338 | 31 | 26 | 3 | 3 |
-| [Scene 2 · All](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=second&limited=1#source-audit) | 24 | 633 | 2 | 256 | 288 | 22 | 22 |
-| [Both · All](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=1#source-audit) | 49 | 1045 | 340 | 287 | 314 | 25 | 25 |
-| [Scene 1 · Filtered](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=first&limited=0#source-audit) | 17 | 268 | 195 | 31 | 26 | 3 | 3 |
-| [Scene 2 · Filtered](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=second&limited=0#source-audit) | 18 | 472 | 1 | 181 | 226 | 16 | 16 |
-| [Both · Filtered](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) | 35 | 740 | 196 | 212 | 252 | 19 | 19 |
+| [Scene 1 · All](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=first&limited=1#source-audit) | 25 | 412 | 338 | 31 | 26 | 3 | 3 |
+| [Scene 2 · All](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=second&limited=1#source-audit) | 24 | 633 | 2 | 256 | 288 | 22 | 22 |
+| [Both · All](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=1#source-audit) | 49 | 1045 | 340 | 287 | 314 | 25 | 25 |
+| [Scene 1 · Filtered](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=first&limited=0#source-audit) | 17 | 268 | 195 | 31 | 26 | 3 | 3 |
+| [Scene 2 · Filtered](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=second&limited=0#source-audit) | 18 | 472 | 1 | 181 | 226 | 16 | 16 |
+| [Both · Filtered](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit) | 35 | 740 | 196 | 212 | 252 | 19 | 19 |
 
 ¹ The last two columns count **camera files**. For each file, inspect `visualObj` entries and their `visible_times`. Trim spaces and ignore case. Count `person` and `human` as people, and only `car` as a car. Merge intervals within an entry. The last columns require overlap for a positive duration between at least two person entries, then between those entries and a car. Touching at an endpoint does not count. This says nothing about how long they were together or how many different people they represent.
 
@@ -71,7 +71,7 @@ python3 research/scene_scan.py --remote
 The scene table is adapted from the workbook in the first source and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We grouped rows and calculated counts. Campus counts are derived from the second source under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code is [Apache-2.0](../LICENSE). No source workbook, annotation archive, video, audio, identity, individual bounding box or model weight is included with this audit.
 
 <!-- construction-labels -->
-[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
+[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
 
 ## One-second continuity test

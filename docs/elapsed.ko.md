@@ -2,7 +2,7 @@
 
 # 프레임 사이의 시간이 달라지면 같은 사람을 계속 추적할 수 있을까요?
 
-[두 시간축 비교하기 · 24 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3)　·　[17 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&study=elapsed&cam=17&pace=early&mask=1&step=3)　·　[실행 전에 공개한 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bec963960b6617ed5d156b30465d2abbd18032a0/research/elapsed-plan.json)　·　[JSON](../outputs/elapsed.json)
+[두 시간축 비교하기 · 24 ↗](https://vision.atrn.ai/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3)　·　[17 ↗](https://vision.atrn.ai/bands.html?lang=ko&study=elapsed&cam=17&pace=early&mask=1&step=3)　·　[실행 전에 공개한 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bec963960b6617ed5d156b30465d2abbd18032a0/research/elapsed-plan.json)　·　[JSON](../outputs/elapsed.json)
 
 **평균은 초당 세 번이었습니다.** 24번 카메라에서 두 번을 짧은 간격으로 관측한 뒤, 다음 프레임까지 약 0.67초를 기다렸습니다. 똑같은 검출 상자를 넣고 추적기에 전달하는 시간만 일정 간격에서 기록된 간격으로 바꾸자 정답 여부가 12쌍에서 달라졌습니다. 3쌍을 새로 맞히고 9쌍을 놓쳐, **279쌍 중 정답이 55쌍에서 49쌍**으로 줄었습니다.
 
@@ -32,7 +32,7 @@ ToCaDa 2.0.0에서 앞서 살펴본 연출된 주차장 장면을 다시 썼습�
 
 24번 화면에서 표의 ARC-SORT를 고르세요. 279쌍 중 154쌍은 양끝 중 적어도 한쪽에서 기준을 충족한 검출이 없었습니다. 남은 125쌍 중 UT는 59쌍에서 시작을 보류했고 ARC-SORT는 모두 시작했습니다. 전체에서 ARC-SORT와 기록 간격을 쓴 UT가 맞힌 수는 **88쌍과 49쌍**입니다. 두 방식이 모두 시작한 66쌍으로 좁히면 **47쌍과 49쌍**입니다. 추적 시작 여부로 대상을 거르면 질문 자체가 달라집니다. 이 결과로 전반적인 순위를 매길 수 없습니다.
 
-[![방식별로 나눈 여섯 가지 결과와 ARC-SORT·UT를 비교할 때 달라지는 집계 대상](images/elapsed/methods.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)
+[![방식별로 나눈 여섯 가지 결과와 ARC-SORT·UT를 비교할 때 달라지는 집계 대상](images/elapsed/methods.ko.jpg)](https://vision.atrn.ai/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)
 
 양끝의 검출은 신뢰도 0.35 이상, 주석과의 겹침 비율(IoU) 0.50 이상이어야 합니다. 추적기에는 0.15부터 전달하며 UT의 새 추적 시작 기준은 0.55입니다. 검출 누락과 시작 보류를 제외하면 연결이 끊겼거나, 다른 주석에 닿았거나, 대응하는 주석이 없는 상자에 닿았거나, 올바르게 연결된 경우입니다. 주석과 짝이 없는 상자는 확인 불가로 둡니다. 다른 주석으로 연결된 수가 0이어도 사람이 바뀌었을 가능성은 남습니다.
 

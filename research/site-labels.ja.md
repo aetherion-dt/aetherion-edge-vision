@@ -4,16 +4,16 @@
 
 ファイル名をもとに、画像と注釈を12,135組照合しました。すべての枠が画像内に収まり、高さが画像の9分の1以下の枠で囲まれた人物が2人以上いることを条件にすると、候補は **9シーンの178枚** です。そのうち100枚が同じシーンに集中しています。座標のごく小さなずれを許すと、同じ9シーンから201枚が残ります。画像を取得せずに、注釈だけで再集計できます。
 
-[はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) · [許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=tolerant#source-audit) · [JSON](../outputs/site-labels.json) · [シーン表の集計](scene-audit.ja.md)
+[はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) · [許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=tolerant#source-audit) · [JSON](../outputs/site-labels.json) · [シーン表の集計](scene-audit.ja.md)
 
 | 条件と環境 | 組数 | 保留 | 空 | 採用 | 枠2個以上 | 小さな枠2個以上 | シーン数 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [全体 · はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) | 12135 | 1251 | 35 | 10849 | 4288 | 178 | 9 |
-| [建設現場 · はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=strict#source-audit) | 5835 | 827 | 7 | 5001 | 1971 | 173 | 8 |
-| [作業場 · はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 6300 | 424 | 28 | 5848 | 2317 | 5 | 1 |
-| [全体 · 許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 12135 | 108 | 35 | 11992 | 4780 | 201 | 9 |
-| [建設現場 · 許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 5835 | 1 | 7 | 5827 | 2295 | 196 | 8 |
-| [作業場 · 許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 6300 | 107 | 28 | 6165 | 2485 | 5 | 1 |
+| [全体 · はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) | 12135 | 1251 | 35 | 10849 | 4288 | 178 | 9 |
+| [建設現場 · はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=strict#source-audit) | 5835 | 827 | 7 | 5001 | 1971 | 173 | 8 |
+| [作業場 · はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 6300 | 424 | 28 | 5848 | 2317 | 5 | 1 |
+| [全体 · 許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 12135 | 108 | 35 | 11992 | 4780 | 201 | 9 |
+| [建設現場 · 許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 5835 | 1 | 7 | 5827 | 2295 | 196 | 8 |
+| [作業場 · 許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 6300 | 107 | 28 | 6165 | 2485 | 5 | 1 |
 
 最後の列以外はファイル単位です。最後の列は、小さな枠が2個以上ある候補について、シーン表の映像名を重複なく数えたものです。名前が違っても、撮影場所やカメラ、出演者が同じ可能性があります。独立評価に新たに採用した資料はありません。
 
@@ -21,12 +21,12 @@
 
 | 条件と環境 | 人物枠 | 小さな枠 | 候補画像・ヘルメットあり | 候補画像・ヘルメットなし |
 | --- | ---: | ---: | ---: | ---: |
-| [全体 · はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) | 15766 | 999 | 6 | 172 |
-| [建設現場 · はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=strict#source-audit) | 7590 | 772 | 6 | 167 |
-| [作業場 · はみ出しなし](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 8176 | 227 | 0 | 5 |
-| [全体 · 許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 17465 | 1091 | 8 | 193 |
-| [建設現場 · 許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 8804 | 856 | 8 | 188 |
-| [作業場 · 許容差あり](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 8661 | 235 | 0 | 5 |
+| [全体 · はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit) | 15766 | 999 | 6 | 172 |
+| [建設現場 · はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=strict#source-audit) | 7590 | 772 | 6 | 167 |
+| [作業場 · はみ出しなし](https://vision.atrn.ai/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 8176 | 227 | 0 | 5 |
+| [全体 · 許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 17465 | 1091 | 8 | 193 |
+| [建設現場 · 許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 8804 | 856 | 8 | 188 |
+| [作業場 · 許容差あり](https://vision.atrn.ai/catalog.html?lang=ja&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 8661 | 235 | 0 | 5 |
 
 人物枠と小さな枠は、検査を通過した空でない全ファイルが対象です。最後の2列だけを、小さな枠が2個以上ある画像に絞りました。ヘルメット欄はシーン表の値です。特定の時点や個人の着用状況は分からないため、違反件数や検出の適合率は算出できません。
 

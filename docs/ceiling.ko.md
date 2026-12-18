@@ -4,7 +4,7 @@
 
 [검증 계획](../research/ceiling-plan.json) · [추론 전 공개한 커밋](https://github.com/aetherion-dt/aetherion-edge-vision/tree/e23f49bcb79cff411ef8973671f7435762ed584c) · [앞선 확대 실험](focus.ko.md) · [원본 배포 페이지](https://data.mendeley.com/datasets/3gsccdgbjw/1)
 
-[**교량 4초에서 비교하기**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=scene&sample=bridge&at=4) · [창고 결과 다시 보기](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=local&sample=bridge&at=4) · [픽셀을 바꾼 재현 실험](ceiling-pixels.ko.md)
+[**교량 4초에서 비교하기**](https://vision.atrn.ai/ceiling.html?lang=ko&view=scene&sample=bridge&at=4) · [창고 결과 다시 보기](https://vision.atrn.ai/ceiling.html?lang=ko&view=study) · [내 기기에서 실행](https://vision.atrn.ai/ceiling.html?lang=ko&view=local&sample=bridge&at=4) · [픽셀을 바꾼 재현 실험](ceiling-pixels.ko.md)
 
 **이 창고 영상에서는 사람과 안전모를 연결하는 규칙을 바꿔도 미착용 정답을 더 찾지 못했습니다.** 사전에 정한 YOLO26s PPE의 좁은 확대 조건에서 두 규칙 모두 59개 중 10개를 맞혔습니다. 왜 그런지 후보가 사라지는 단계를 따라갔습니다. 연구용이며 실제 안전 판단에 쓰지 마세요.
 
@@ -23,7 +23,7 @@
 
 두 규칙이 맞힌 정답은 전부 같았습니다. 미착용 예측 17개 중 10개가 맞아 정밀도는 58.8%, 미착용 정답 59개 중 10개를 찾아 재현율은 16.9%였습니다. 이와 별개로 사람 상자 136개 중 50개에서 판정을 보류했습니다. 근거가 없는 상자 49개와 두 신호가 충돌한 상자 1개입니다. 몸통을 쓸 수 있는 상자는 122개였고, 자세를 짝짓지 못한 11개와 관절이 불확실한 3개에는 상단 규칙을 썼습니다.
 
-[![창고 평가의 두 규칙과 단계별 정답 수, 12장씩 나눈 결과](images/ceiling/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study&target=noHelmet&pair=orientation)
+[![창고 평가의 두 규칙과 단계별 정답 수, 12장씩 나눈 결과](images/ceiling/study.ko.jpg)](https://vision.atrn.ai/ceiling.html?lang=ko&view=study&target=noHelmet&pair=orientation)
 
 ## 확대와 몸 방향은 어떤 차이를 만들었을까요?
 
@@ -35,16 +35,16 @@
 | RF-DETR + DINOv2 · 상단 → 몸 방향 | 39 → 41 | 15 → 15 | 58 → 58 | 3 → 3 | 21 → 19 |
 | RF-DETR + DINOv2 · 수직 → 몸 방향 | 41 → 41 | 15 → 15 | 56 → 58 | 3 → 3 | 21 → 19 |
 
-- [확대 범위를 바꾸면](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study&pair=crop) 상단 규칙을 고정해도 결과가 달라집니다. YOLO26s PPE는 미착용 정답 8개를 더 맞혔지만 착용 정답 8개를 새로 놓쳤습니다. 두 분류 모두 짝이 없는 예측이 늘었습니다. 장비 검출 실행 횟수도 72회에서 136회로 늘었습니다.
-- [머리 검출과 착용 분류를 나누는 방식](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study&model=rf&pair=orientation)은 미착용 정답 두 개를 더 찾았습니다. 그런데 [같은 크기의 원을 수직으로 올려도](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study&model=rf&pair=direction) 그 두 개를 찾았습니다. 이 차이를 몸의 기울기를 반영한 효과로만 해석할 수 없습니다.
-- [화면을 90도 돌리면](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=study&model=rf&condition=roll&target=helmet) 이 조합의 착용 일치는 13개에서 25개로 늘었지만 미착용은 2개에서 1개로 줄었습니다. 사람 상자 133개 중 몸통을 쓸 수 있었던 것은 60개뿐입니다. 실제 넘어짐이나 새로운 장소를 시험한 수치로 볼 수 없습니다.
+- [확대 범위를 바꾸면](https://vision.atrn.ai/ceiling.html?lang=ko&view=study&pair=crop) 상단 규칙을 고정해도 결과가 달라집니다. YOLO26s PPE는 미착용 정답 8개를 더 맞혔지만 착용 정답 8개를 새로 놓쳤습니다. 두 분류 모두 짝이 없는 예측이 늘었습니다. 장비 검출 실행 횟수도 72회에서 136회로 늘었습니다.
+- [머리 검출과 착용 분류를 나누는 방식](https://vision.atrn.ai/ceiling.html?lang=ko&view=study&model=rf&pair=orientation)은 미착용 정답 두 개를 더 찾았습니다. 그런데 [같은 크기의 원을 수직으로 올려도](https://vision.atrn.ai/ceiling.html?lang=ko&view=study&model=rf&pair=direction) 그 두 개를 찾았습니다. 이 차이를 몸의 기울기를 반영한 효과로만 해석할 수 없습니다.
+- [화면을 90도 돌리면](https://vision.atrn.ai/ceiling.html?lang=ko&view=study&model=rf&condition=roll&target=helmet) 이 조합의 착용 일치는 13개에서 25개로 늘었지만 미착용은 2개에서 1개로 줄었습니다. 사람 상자 133개 중 몸통을 쓸 수 있었던 것은 60개뿐입니다. 실제 넘어짐이나 새로운 장소를 시험한 수치로 볼 수 없습니다.
 
 이 값은 한 영상에서 고정한 겹침률과 점수 기준에 따른 것입니다. 모델마다 학습 자료와 상자의 정의가 다를 수 있습니다. 정답에 전신 상자가 없어 누구에게 연결됐는지 직접 채점할 수도 없습니다. 현장 기본값은 유지합니다.
 
 ## 직접 확인할 세 가지 장면
 
-1. [교량 영상의 4초](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=scene&sample=bridge&at=4)에서 1번 상자를 보세요. 사전 계산된 YOLO11n 후보의 중심은 상단 40% 안에 있지만, 몸 방향으로 옮긴 원을 약 14픽셀 벗어납니다. ‘판정이 달라지는 다음 예시’를 누르면 두 상자가 겹친 사례도 볼 수 있습니다.
-2. [합성 그림](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ko&view=lab&angle=90&zoom=0)에서 화면을 90도로 돌려 보세요. 어깨 한 점을 불확실하게 바꾸면 오른쪽도 상단 규칙으로 돌아갑니다. 이 그림에는 AI 추론이 없습니다.
+1. [교량 영상의 4초](https://vision.atrn.ai/ceiling.html?lang=ko&view=scene&sample=bridge&at=4)에서 1번 상자를 보세요. 사전 계산된 YOLO11n 후보의 중심은 상단 40% 안에 있지만, 몸 방향으로 옮긴 원을 약 14픽셀 벗어납니다. ‘판정이 달라지는 다음 예시’를 누르면 두 상자가 겹친 사례도 볼 수 있습니다.
+2. [합성 그림](https://vision.atrn.ai/ceiling.html?lang=ko&view=lab&angle=90&zoom=0)에서 화면을 90도로 돌려 보세요. 어깨 한 점을 불확실하게 바꾸면 오른쪽도 상단 규칙으로 돌아갑니다. 이 그림에는 AI 추론이 없습니다.
 3. [직접 실행](ceiling-pixels.ko.md)에서 같은 시각의 영상과 무손실 기준 화면을 각각 추론하세요. 개인 파일과 카메라는 이 브라우저에서만 처리합니다.
 
 <picture>

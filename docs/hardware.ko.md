@@ -2,9 +2,9 @@
 
 [English](hardware.md) · [한국어](hardware.ko.md) · [日本語](hardware.ja.md)
 
-장비를 사기 전에 [브라우저에서 합성 영상으로 입력을 중단하고 재개](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko)해 보세요. 카메라 없이 모델 다운로드와 복구 동작을 확인할 수 있습니다. [실물 연결과 점검 방법](camera-check.ko.md)
+장비를 사기 전에 [브라우저에서 합성 영상으로 입력을 중단하고 재개](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko)해 보세요. 카메라 없이 모델 다운로드와 복구 동작을 확인할 수 있습니다. [실물 연결과 점검 방법](camera-check.ko.md)
 
-## [내 기기 속도 측정과 오프라인 실행](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+## [내 기기 속도 측정과 오프라인 실행](https://vision.atrn.ai/devices.html)
 
 장치 페이지에서 **측정 시작**을 누르세요. 온라인 측정에는 설치나 카메라가 필요 없습니다. 공개 이미지 3장을 정해진 순서로 사용해 모델별로 한 번 예열한 뒤 12회 측정합니다. 개별 측정값은 JSON으로 받을 수 있습니다. P50과 P95는 작업 스레드로 전송하는 시간을 포함한 브라우저 단일 스트림 결과입니다.
 
@@ -22,7 +22,7 @@ python3 offline.py serve
 
 [ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](../research/ort-web.json) · [Playwright](../research/check-offline.cjs) · [Licenses](../media/SOURCES.ko.md)
 
-[브라우저 체험](https://aetherion-dt.github.io/aetherion-edge-vision/)은 별도 장비 없이 실행됩니다. 직접 움직임을 측정하려면 먼저 노트북 내장 카메라를 사용하세요. 설치와 테스트는 컴퓨터 한 대에서 끝납니다.
+[브라우저 체험](https://vision.atrn.ai/browser.html)은 별도 장비 없이 실행됩니다. 직접 움직임을 측정하려면 먼저 노트북 내장 카메라를 사용하세요. 설치와 테스트는 컴퓨터 한 대에서 끝납니다.
 
 | 사용자 | 구매 후보 | 선택 기준 |
 |---|---|---|

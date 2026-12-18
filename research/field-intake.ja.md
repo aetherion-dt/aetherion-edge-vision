@@ -12,11 +12,11 @@
 `history` コマンドと非公開の登録手順は拡張後の一覧で照合します。過去の候補調査は当時の数値を維持しています。以前の登録記録は固定時のコードで確認し、記録を上書きしないでください。元のアーカイブ4点と900枚の画像が手元にある場合は `python3.12 -S research/field_exposure.py --archives --coco` で照合できます。ネット接続は不要です。再エンコード、抜粋、撮影場所や登場人物の重複は別途確認が必要です。
 <!-- /clocks -->
 
-[**オフライン用フォームの準備**](../docs/annotation.ja.md) · [公開映像8本で練習](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja) · [記録の基準](annotation-policy.json)。練習ファイルは現場の評価には使えません。オフライン版は配布されたファイルだけを端末で開き、予測を表示しません。
+[**オフライン用フォームの準備**](../docs/annotation.ja.md) · [公開映像8本で練習](https://vision.atrn.ai/annotation.html?lang=ja) · [記録の基準](annotation-policy.json)。練習ファイルは現場の評価には使えません。オフライン版は配布されたファイルだけを端末で開き、予測を表示しません。
 
-[![Chromeで開いた日本語のデータ一覧。異なるハッシュ値は各フォルダに544件と123件あり、共通の9件を引くと658件になります。](../docs/images/field-intake/candidates.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check)
+[![Chromeで開いた日本語のデータ一覧。異なるハッシュ値は各フォルダに544件と123件あり、共通の9件を引くと658件になります。](../docs/images/field-intake/candidates.ja.jpg)](https://vision.atrn.ai/catalog.html?lang=ja#field-check)
 
-[集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [集計結果](../outputs/field-candidates.json) · [既存資料の利用履歴](data-manifest.ja.md) · [収集計画](field-intake-plan.json)
+[集計方法を切り替える](https://vision.atrn.ai/catalog.html?lang=ja#field-check) · [集計結果](../outputs/field-candidates.json) · [既存資料の利用履歴](data-manifest.ja.md) · [収集計画](field-intake-plan.json)
 
 ## 実験室の記録は現場評価と分けて扱います
 
@@ -37,9 +37,9 @@
 
 32件のハッシュ値が複数の行動分類に現れました。同じ場面に複数の行動が含まれることもあります。同じファイルを開発用と評価用の両方に入れないよう、まず共通する9件を確認します。ハッシュ値が異なっても、同じ映像の再エンコード版や、同じ場所・参加者を撮影した映像の可能性があります。
 
-掘削工事データの第2版にはRARが21件、TXTが1件あります。映像用の圧縮ファイル4件に含まれるMP4を42件調べ、技術面の条件を満たした38件から確認用に3件だけ残しました。撮影距離、人数や、同じ撮影に由来する映像の重複は未確認です。 [パケットの検査と除外基準](../docs/field-streams.ja.md) · [合成例で表示順を確認 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams)
+掘削工事データの第2版にはRARが21件、TXTが1件あります。映像用の圧縮ファイル4件に含まれるMP4を42件調べ、技術面の条件を満たした38件から確認用に3件だけ残しました。撮影距離、人数や、同じ撮影に由来する映像の重複は未確認です。 [パケットの検査と除外基準](../docs/field-streams.ja.md) · [合成例で表示順を確認 ↗](https://vision.atrn.ai/catalog.html?lang=ja&archive=0&frame=4#field-streams)
 
-[時刻の検証・原本9本、映像は非公開](../docs/source-clock.ja.md) · [**時刻を比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg#source-clock)
+[時刻の検証・原本9本、映像は非公開](../docs/source-clock.ja.md) · [**時刻を比較 ↗**](https://vision.atrn.ai/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://vision.atrn.ai/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://vision.atrn.ai/catalog.html?lang=ja&clock=park&using=avg#source-clock)
 
 ### 出典と利用条件
 
@@ -122,9 +122,9 @@ python3 research/field_intake.py audit pilot-a
 この検査だけでは同意の有無、判定者の独立性、よく似た映像の重複や注釈の正確さを保証できません。評価前にモデル、重み、コード、しきい値、採点規則を別途固定してください。`work/`と判定資料は非公開で保管します。ローカルのデモには`quickstart.py`を使い、リポジトリ全体をファイルサーバーで公開しないでください。
 
 <!-- scene-audit -->
-[どの場面から確認するか](scene-audit.ja.md) · [画面で絞り込む](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
+[どの場面から確認するか](scene-audit.ja.md) · [画面で絞り込む](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
 <!-- /scene-audit -->
 
 <!-- construction-labels -->
-[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
+[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->

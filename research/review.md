@@ -2,7 +2,7 @@
 
 [English](review.md) · [한국어](review.ko.md) · [日本語](review.ja.md)
 
-[Demo](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.md)
+[Demo](https://vision.atrn.ai/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.md)
 
 Search by keyword, inspect the first candidate, record a decision and export all eleven cases. The 20 Hz timeline marks uncertain joints in amber. The report is generated from fixed fields. Export excludes video and coordinates. Review notes stay in memory until export or reload.
 

@@ -7,18 +7,18 @@
 A person at a tile boundary may appear in several boxes. Greedy non-maximum suppression (NMS) keeps a high-scoring box and removes close overlaps. SCAHI combines evidence across views of the same frame. **Both get the same input boxes and can return at most 12 per frame.** We count newly matched and lost references separately.
 
 <!-- clocks -->
-[**Try an unlabelled construction still**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3) · [Check the clocks and missing frames](clocks.md). This example needs a click to run inference. IoU compares one candidate with another.
+[**Try an unlabelled construction still**](https://vision.atrn.ai/tiles.html?lang=en&view=local&still=s09-3) · [Check the clocks and missing frames](clocks.md). This example needs a click to run inference. IoU compares one candidate with another.
 <!-- /clocks -->
 
 ## Try the comparison
 
-[**Look by the cones**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4) · [My file or camera](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local) · [900 frames](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study) · [Track at 1 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse) · [Why 128.86?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)
+[**Look by the cones**](https://vision.atrn.ai/tiles.html?lang=en&view=frame&cam=G424&box=4) · [My file or camera](https://vision.atrn.ai/tiles.html?lang=en&view=local) · [900 frames](https://vision.atrn.ai/tiles.html?lang=en&view=study) · [Track at 1 Hz](https://vision.atrn.ai/tiles.html?lang=en&view=motion&rate=sparse) · [Why 128.86?](https://vision.atrn.ai/tiles.html?lang=en&view=score&condition=aligned)
 
-The person bent over near the cones is just **52 pixels tall** in the annotation. Look at the white dashed rectangle. In this example only the green F2 box meets the overlap rule. Switch to [Behind the cars](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G340&box=5) for a counterexample. Choose **Analyze this frame** to replace the saved CPU result with a run on your device.
+The person bent over near the cones is just **52 pixels tall** in the annotation. Look at the white dashed rectangle. In this example only the green F2 box meets the overlap rule. Switch to [Behind the cars](https://vision.atrn.ai/tiles.html?lang=en&view=frame&cam=G340&box=5) for a counterexample. Choose **Analyze this frame** to replace the saved CPU result with a run on your device.
 
-[![One distant worker in the same crop. NMS misses annotation 4 and SCAHI F2 matches it.](images/tiles/frame.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G424&box=4)
+[![One distant worker in the same crop. NMS misses annotation 4 and SCAHI F2 matches it.](images/tiles/frame.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=frame&cam=G424&box=4)
 
-[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Selected frames, crops and overlays](../media/SOURCES.md#tiles-credits) · [Try it on a phone](images/tiles/phone.jpg) · [Hallway](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G423&box=1)
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Selected frames, crops and overlays](../media/SOURCES.md#tiles-credits) · [Try it on a phone](images/tiles/phone.jpg) · [Hallway](https://vision.atrn.ai/tiles.html?lang=en&view=frame&cam=G423&box=1)
 
 Select a number under the image. The white dashes trace the public annotation. Each solid rectangle is the candidate assigned to that annotation, or the closest overlap if no candidate qualifies. A candidate already paired to a different label cannot be counted twice. Arrow keys move between thumbnails. A public view link restores the example and settings. It always opens the saved CPU result.
 
@@ -27,7 +27,7 @@ Select a number under the image. The white dashes trace the public annotation. E
 
 Click **Analyze this frame**. One worker processes the whole frame and its four tiles with the selected detector. The badge reports WebGPU + WASM or WASM. Timing begins after model setup. Only the public examples have reference labels. The counts for all 900 frames and the one-second links always come from the CPU study.
 
-[![Chrome ran the model on the parking view in five passes](images/tiles/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=frame&cam=G340&box=5)
+[![Chrome ran the model on the parking view in five passes](images/tiles/live.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=frame&cam=G340&box=5)
 
 Use a file you have permission to process or a consenting camera source. Pause a video and choose one frame. The camera stops once you select a frame. Analysis starts only on a separate click. In the local tab, A and B numbers are ranks within that frame. The IoU is between candidate boxes, with no ground truth. A very low cut of 0.005 can admit background. Clear the image when you finish.
 
@@ -73,7 +73,7 @@ Column headers are start times. Each cell is F2 minus NMS at 12 boxes and 0.50 I
 
 </details>
 
-[![At a limit of 4, 12 or 24, F2 minus NMS changes sign](images/tiles/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=study)
+[![At a limit of 4, 12 or 24, F2 minus NMS changes sign](images/tiles/study.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=study)
 
 ## Which boxes survive in three real frames?
 
@@ -83,11 +83,11 @@ The JS implementation and the CPU reference gave the same label assignments at a
 
 Then we loaded the three PNGs and ran both ONNX models twice per browser configuration. The 15 unique input tensors matched the CPU digests in Chrome with WASM, Chrome with WebGPU and WASM available, and WebKit with WASM. All 180 forward calls ran on one Apple M4 Pro. At the same rank, corner coordinates differed by less than 0.001 pixels from the CPU run. Label matches and the ranks of their boxes stayed the same. Raw scores differed by up to 0.00674. A GPU-enabled session may still run some operators on the CPU.
 
-**A score above one.** In G424 at 113 s the first F3 output scored 128.86. For this peak, the scale window gave zero coverage, while nearby predictions still contributed 0.00012886. Dividing by the numerical safeguard of 0.000001 amplified that contribution. We show the original ranking score. It has no probability interpretation. [Does fixing a ranking score help find people?](support.md) · [Compare all eight cameras](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=audit)
+**A score above one.** In G424 at 113 s the first F3 output scored 128.86. For this peak, the scale window gave zero coverage, while nearby predictions still contributed 0.00012886. Dividing by the numerical safeguard of 0.000001 amplified that contribution. We show the original ranking score. It has no probability interpretation. [Does fixing a ranking score help find people?](support.md) · [Compare all eight cameras](https://vision.atrn.ai/tiles.html?lang=en&view=audit)
 
 [Licensed examples](../media/SOURCES.md#tiles-credits) · [Measured comparisons](../outputs/tiles-parity.json) · [Score experiment](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
 
-[![The first-ranked box drops to rank 27 when only its scoring rule changes](images/tiles/score.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score&condition=aligned)
+[![The first-ranked box drops to rank 27 when only its scoring rule changes](images/tiles/score.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=score&condition=aligned)
 
 ## Could the tracker keep the same link for one second?
 
@@ -110,7 +110,7 @@ Two passes through the recordings produced identical hashes for the inputs, prop
 
 [Counts for every setting](../outputs/tiles.json) · [Verification code](../research/tiles_report.py) · [Frozen plan in Git](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f8de7310b9fb7ddc35ed4b45481ab84ef108f9a1/research/tiles-plan.json)
 
-[![One-second pair counts with only one update per second](images/tiles/motion.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=motion&rate=sparse)
+[![One-second pair counts with only one update per second](images/tiles/motion.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=motion&rate=sparse)
 
 ## How we measured it
 

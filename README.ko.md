@@ -4,9 +4,9 @@
 
 **팔레트 너머 작업자 네 명이 보이시나요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 합성 창고에서 한 구역을 골라 전체 화면과 확대 화면에 같은 모델을 실행해 보세요.
 
-[**이 장면 살펴보기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko)　·　[내 파일로 실행](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&view=local&input=file)　·　[데모 전체 보기](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
+[**이 장면 살펴보기 ↗**](https://vision.atrn.ai/zoom.html?lang=ko)　·　[내 파일로 실행](https://vision.atrn.ai/zoom.html?lang=ko&view=local&input=file)　·　[데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko">
+<a href="https://vision.atrn.ai/zoom.html?lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.ko.jpg">
     <img src="docs/images/zoom/scene.ko.jpg" alt="합성 창고에서 RF-DETR Seg Nano가 정답 상자 3개를 찾고 04번 구역을 확대한 뒤 7개를 찾았습니다. 새로 찾은 네 명의 윤곽을 표시한 화면입니다." width="100%">
@@ -15,14 +15,14 @@
 
 03번 카메라의 2.50초 장면에서 정답 상자 19개 중 **전체 화면에서는 3개, 04번 구역을 한 번 더 보면 7개**가 일치합니다. 결과를 보고 고른 예시입니다. 다른 구역을 고르거나 놓친 위치를 표시해 보세요. **AI 직접 실행**을 누르면 저장된 결과 대신 지금 브라우저에서 계산한 결과가 표시됩니다.
 
-<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [실험 방법·출처·모델 검증](docs/zoom.ko.md) · [움직임으로 구역 고르기](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&cam=16&frame=225&policy=residual&motion=1)</sub>
+<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [실험 방법·출처·모델 검증](docs/zoom.ko.md) · [움직임으로 구역 고르기](https://vision.atrn.ai/zoom.html?lang=ko&cam=16&frame=225&policy=residual&motion=1)</sub>
 
-**76개 시점에서 한 곳씩 더 보기.** 위 예시와 다른 합성 장면 네 쌍을 평가했습니다. YOLO26s가 이미 찾은 사람 상자 밖의 움직임을 따라갔을 때, 작은 정답 상자 2,872개 중 두 화면에서 모두 찾은 수는 **0개**였습니다. 무작위로 고르자 평균 **1.73개**였습니다. 움직임을 따라가면 양쪽에서 찾은 비율이 **0.06%p** 낮았고, 모든 크기에서 정답과 짝이 없는 예측은 이미지 100장당 **2.09개** 더 많았습니다. [**여덟 가지 방식 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy) · [80가지 조건 검산](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy) · [원본 집계표](outputs/zoom-results.json)
+**76개 시점에서 한 곳씩 더 보기.** 위 예시와 다른 합성 장면 네 쌍을 평가했습니다. YOLO26s가 이미 찾은 사람 상자 밖의 움직임을 따라갔을 때, 작은 정답 상자 2,872개 중 두 화면에서 모두 찾은 수는 **0개**였습니다. 무작위로 고르자 평균 **1.73개**였습니다. 움직임을 따라가면 양쪽에서 찾은 비율이 **0.06%p** 낮았고, 모든 크기에서 정답과 짝이 없는 예측은 이미지 100장당 **2.09개** 더 많았습니다. [**여덟 가지 방식 비교**](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy) · [80가지 조건 검산](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=verify#zStudy) · [원본 집계표](outputs/zoom-results.json)
 
 <details>
 <summary>장면별 결과와 실행 시간 살펴보기</summary>
 
-[![두 화면에서 모두 찾은 상자 수와 자동 선택으로 새로 찾거나 놓친 위치](docs/images/zoom/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy)
+[![두 화면에서 모두 찾은 상자 수와 자동 선택으로 새로 찾거나 놓친 위치](docs/images/zoom/study.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy)
 
 [CPU 2회 측정과 실험 방법](docs/zoom.ko.md)
 
@@ -30,13 +30,13 @@
 
 **확대 위치를 학습하면 어떨까요?** 합성 화면에서 한 구역씩 더 봤습니다. YOLO26s가 두 화면에서 모두 찾은 작은 상자는 움직임을 따라가면 **0개**, 다른 장면에서 학습한 모델로 고르면 **2,872개 중 11개(0.38%)**였습니다. RF-DETR Seg Nano는 4개를 새로 찾고 4개를 놓쳐 합계는 **5개**로 같았습니다. YOLO26s는 48~95픽셀에서 30개를 더 찾고 96픽셀 이상에서 27개를 덜 찾았습니다.
 
-[**학습 모델로 구역 선택**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko) · [RF-DETR이 놓친 예](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1) · [실험 방법과 계수](docs/selector.ko.md)
+[**학습 모델로 구역 선택**](https://vision.atrn.ai/selector.html?lang=ko) · [RF-DETR이 놓친 예](https://vision.atrn.ai/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [내 기기에서 실행](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1) · [실험 방법과 계수](docs/selector.ko.md)
 
 <details>
 
 <summary>고른 위치와 놓친 상자 살펴보기</summary>
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko">
+<a href="https://vision.atrn.ai/selector.html?lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.ko.jpg">
     <img src="docs/images/selector/compare.ko.jpg" alt="합성 창고에서 학습 모델과 움직임 규칙으로 찾거나 놓친 작은 정답 상자" width="100%">
@@ -56,9 +56,9 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 **빨간 옷을 입은 작업자가 보이시나요?** 공사 현장 사진에 검출 모델을 실행하고 같은 작업자를 확대해, 상자를 합치는 두 방식의 차이를 살펴보세요. 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다.
 
-[**이 장면으로 직접 실행 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&still=s09-3&lang=ko)　·　[데모 찾기](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
+[**이 장면으로 직접 실행 ↗**](https://vision.atrn.ai/tiles.html?view=local&still=s09-3&lang=ko)　·　[데모 찾기](https://vision.atrn.ai/explore.html?lang=ko)
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&amp;still=s09-3&amp;lang=ko">
+<a href="https://vision.atrn.ai/tiles.html?view=local&amp;still=s09-3&amp;lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/clocks/worker-phone.ko.jpg">
     <img src="docs/images/clocks/inference.ko.jpg" alt="Chrome에서 YOLO26s를 실행한 실제 화면. 현장 전경과 같은 작업자를 확대한 NMS 및 SCAHI F2 결과입니다." width="100%">
@@ -67,24 +67,24 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 **이 장면 분석**을 누르세요. 같은 모델이 사진 전체와 서로 겹치는 네 조각을 분석합니다. 상자를 하나 고르면 반대편에서 가장 많이 겹치는 후보를 보여줍니다. 이 사진에는 정답 주석이 없어 **상자 수로 실제 인원수를 알 수 없습니다.**
 
-<sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [발췌·확대·표시 추가](docs/clocks.ko.md) · [촬영 화면의 시각 비교](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?view=read&sample=S09&step=4&lang=ko)</sub>
+<sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [발췌·확대·표시 추가](docs/clocks.ko.md) · [촬영 화면의 시각 비교](https://vision.atrn.ai/clocks.html?view=read&sample=S09&step=4&lang=ko)</sub>
 
 </details>
 
-**화면을 4픽셀 옮겨도 같은 자세가 나올까요?** 멀리서 찍은 공사 현장 한 장면에서 한 자세가 세 방향 이상 일치한 프레임을 셌습니다. 250프레임 중 전체 화면의 평가 구역에서는 두 모델 모두 0개, 중앙을 3배로 확대하면 **YOLO11n은 39개, YOLO26n은 8개**였습니다. 여러 번 일치한 자세도 틀릴 수 있습니다. [저장된 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko) · [확대해 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ko) · [방법과 집계](docs/camera-lab.ko.md)
+**화면을 4픽셀 옮겨도 같은 자세가 나올까요?** 멀리서 찍은 공사 현장 한 장면에서 한 자세가 세 방향 이상 일치한 프레임을 셌습니다. 250프레임 중 전체 화면의 평가 구역에서는 두 모델 모두 0개, 중앙을 3배로 확대하면 **YOLO11n은 39개, YOLO26n은 8개**였습니다. 여러 번 일치한 자세도 틀릴 수 있습니다. [저장된 결과 탐색](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko) · [확대해 직접 실행](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ko) · [방법과 집계](docs/camera-lab.ko.md)
 
 ## 양쪽 모두 3개, 같은 위치일까요?
 
 합성 창고의 같은 시각을 두 가지로 렌더링했습니다. YOLO11n이 양쪽에서 세 개씩 찾았지만 **같은 정답 위치에 겹친 상자는 두 개**입니다. 선반 옆 작업자를 확대하고 점수 기준을 0.35에서 0.15로 낮춰 보세요. 같은 위치에서 결과가 달라지는 이유를 확인할 수 있습니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
+<a href="https://vision.atrn.ai/warehouse.html?lang=ko&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/warehouse/phone.ko.jpg">
     <img src="docs/images/warehouse/pair.ko.jpg" alt="합성 창고 16번 카메라. 선택한 위치의 점수가 한쪽은 0.206, 다른 쪽은 0.500입니다." width="100%">
   </picture>
 </a>
 
-[**브라우저에서 비교 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)　·　[카메라 16대 결과](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&chart=scale#whStudy)　·　[방법과 한계](docs/warehouse.ko.md)
+[**브라우저에서 비교 ↗**](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)　·　[카메라 16대 결과](https://vision.atrn.ai/warehouse.html?lang=ko&chart=scale#whStudy)　·　[방법과 한계](docs/warehouse.ko.md)
 
 합성 창고 한 곳에서 얻은 정답 상자 7,754개에는 같은 작업자가 여러 번 나옵니다. 사전 계산 결과를 보거나 YOLO 세 모델을 직접 실행할 수 있습니다. RT-DETRv4-S를 실행하려면 로컬에서 별도로 변환해야 합니다.
 
@@ -92,39 +92,39 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 ## 공개 장면과 내 영상으로 실험하기
 
-설치 없이 바로 열 수 있습니다. [내 파일](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=file&mode=run)이나 [웹캠](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=camera&mode=run)으로 가능한 실험을 찾은 뒤 입력을 고르고 모델을 실행하세요. 처음에는 가중치와 추론 엔진을 내려받을 수 있습니다. 화면과 검색은 한국어·영어·일본어를 지원합니다.
+설치 없이 바로 열 수 있습니다. [내 파일](https://vision.atrn.ai/explore.html?lang=ko&input=file&mode=run)이나 [웹캠](https://vision.atrn.ai/explore.html?lang=ko&input=camera&mode=run)으로 가능한 실험을 찾은 뒤 입력을 고르고 모델을 실행하세요. 처음에는 가중치와 추론 엔진을 내려받을 수 있습니다. 화면과 검색은 한국어·영어·일본어를 지원합니다.
 
-**[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ko)** · 자세 모델 3종<br>
-비교선을 뒤쪽 승객 위로 옮겨 RF-DETR Keypoint Preview와 YOLO 두 모델을 비교하세요. 296장으로 확인해 보니 같은 수의 자세를 고를 때 다섯 번 실행하는 방법이 점수순으로 고르는 방법보다 낫다는 뚜렷한 근거는 없었습니다. [검증 차트](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ko) · [실행 방법과 판정 기준](docs/pose-check.ko.md) · [결과 파일](outputs/torso-check.json)
+**[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](https://vision.atrn.ai/browser.html?study=torso&detail=1&lang=ko)** · 자세 모델 3종<br>
+비교선을 뒤쪽 승객 위로 옮겨 RF-DETR Keypoint Preview와 YOLO 두 모델을 비교하세요. 296장으로 확인해 보니 같은 수의 자세를 고를 때 다섯 번 실행하는 방법이 점수순으로 고르는 방법보다 낫다는 뚜렷한 근거는 없었습니다. [검증 차트](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=ko) · [실행 방법과 판정 기준](docs/pose-check.ko.md) · [결과 파일](outputs/torso-check.json)
 
-**[같은 역 사진에서 왜 한 번은 9건, 한 번은 11건일까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko)** · 브라우저 추론<br>
-비교선을 움직이면 눈으로 구별하기 어려운 색상 차이가 드러납니다. 두 입력에 RF-DETR을 실행해 한쪽에만 남은 자세 후보를 살펴보세요. 같은 기기에서 Chrome은 9건과 11건, WebKit은 둘 다 9건이었습니다. [296장 집계](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko#pxStudy) · [실험 재현 방법](docs/pixels.ko.md)
+**[같은 역 사진에서 왜 한 번은 9건, 한 번은 11건일까요?](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko)** · 브라우저 추론<br>
+비교선을 움직이면 눈으로 구별하기 어려운 색상 차이가 드러납니다. 두 입력에 RF-DETR을 실행해 한쪽에만 남은 자세 후보를 살펴보세요. 같은 기기에서 Chrome은 9건과 11건, WebKit은 둘 다 9건이었습니다. [296장 집계](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko#pxStudy) · [실험 재현 방법](docs/pixels.ko.md)
 
-**[역에서 같은 사람의 자세 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ko)** · 브라우저 추론<br>
+**[역에서 같은 사람의 자세 비교](https://vision.atrn.ai/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ko)** · 브라우저 추론<br>
 YOLO11n과 YOLO26n을 함께 실행하세요. 비교선을 옮기거나 **두 화면**을 선택하세요. 내 영상의 원본을 감추려면 **뼈대만**을 선택하세요.
 
-**[드라이아이스도 연기로 보일까요?](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R15&models=1)** · 브라우저 추론과 센서 기록<br>
-**AI 비교**를 누르고 1×와 2×를 바꾸며 같은 프레임을 확인하세요. [불꽃이 보이는데 센서 기록이 끊긴 장면](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R22&frame=275)도 있습니다. [실험 33회의 결과와 한계](docs/indoor.ko.md)
+**[드라이아이스도 연기로 보일까요?](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R15&models=1)** · 브라우저 추론과 센서 기록<br>
+**AI 비교**를 누르고 1×와 2×를 바꾸며 같은 프레임을 확인하세요. [불꽃이 보이는데 센서 기록이 끊긴 장면](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R22&frame=275)도 있습니다. [실험 33회의 결과와 한계](docs/indoor.ko.md)
 
-**[주차장 차량 화재](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ko)** · 브라우저 추론<br>
+**[주차장 차량 화재](https://vision.atrn.ai/plume.html?view=local&task=smoke&lang=ko)** · 브라우저 추론<br>
 연기 모델 두 개를 실행해 같은 프레임에서 점수를 비교합니다.
 
-**[먼 거리의 안전모](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?sample=bridge&at=9&slot=1&lang=ko)** · 결과 재생<br>
-교량 위 작업자를 골라 전체 화면과 확대 화면을 비교합니다. [직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=road&slot=4)
+**[먼 거리의 안전모](https://vision.atrn.ai/focus.html?sample=bridge&at=9&slot=1&lang=ko)** · 결과 재생<br>
+교량 위 작업자를 골라 전체 화면과 확대 화면을 비교합니다. [직접 실행](https://vision.atrn.ai/focus.html?lang=ko&sample=road&slot=4)
 
-**[연출한 낙상](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?clip=backward&frame=76&mode=pose&lang=ko)** · 결과 재생<br>
-원본 영상 없이 관절 그림으로 첫 경보 시점을 비교합니다. [프레임을 일부 빼고 보기](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&clip=forward&tick=20)
+**[연출한 낙상](https://vision.atrn.ai/fall-review.html?clip=backward&frame=76&mode=pose&lang=ko)** · 결과 재생<br>
+원본 영상 없이 관절 그림으로 첫 경보 시점을 비교합니다. [프레임을 일부 빼고 보기](https://vision.atrn.ai/dropouts.html?lang=ko&clip=forward&tick=20)
 
-**[교차하는 보행자](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall&lang=ko)** · 결과 재생<br>
-통로에서 사람이 스쳐 갈 때의 추적 결과를 봅니다. [가림 조건으로 비교](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1#paired) · [긴 공백 옮기기](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3) ([연구 노트](docs/elapsed.ko.md))
+**[교차하는 보행자](https://vision.atrn.ai/field.html?clip=hall&lang=ko)** · 결과 재생<br>
+통로에서 사람이 스쳐 갈 때의 추적 결과를 봅니다. [가림 조건으로 비교](https://vision.atrn.ai/bands.html?lang=ko&cam=24&rate=3&mask=1#paired) · [긴 공백 옮기기](https://vision.atrn.ai/bands.html?lang=ko&study=elapsed&cam=24&pace=early&mask=1&step=3) ([연구 노트](docs/elapsed.ko.md))
 
-**[두 카메라에 찍힌 차량](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&at=36.0&clock=filename&lang=ko)** · 브라우저 추론<br>
+**[두 카메라에 찍힌 차량](https://vision.atrn.ai/offsets.html?view=pair&at=36.0&clock=filename&lang=ko)** · 브라우저 추론<br>
 두 영상의 재생 시점을 맞추고 양쪽에서 차량을 검출합니다.
 
-**[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=ko)** · 브라우저 추론<br>
-AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사례 네 편 재생](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko&clip=inspect)은 가중치가 필요 없습니다.
+**[4채널 관제](https://vision.atrn.ai/dispatch.html?clip=inspect&view=monitor&lang=ko)** · 브라우저 추론<br>
+AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사례 네 편 재생](https://vision.atrn.ai/dispatch.html?lang=ko&clip=inspect)은 가중치가 필요 없습니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&amp;detail=1&amp;lang=ko">
+<a href="https://vision.atrn.ai/browser.html?study=torso&amp;detail=1&amp;lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/pose-check/phone.ko.jpg">
     <img src="docs/images/pose-check/live.ko.jpg" alt="Chrome에서 역 통로를 확대했습니다. 넓은 화면은 직접 실행한 결과이며 휴대폰 화면은 저장된 뼈대입니다." width="100%">
@@ -135,9 +135,9 @@ AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사�
 
 ## 브라우저가 두 모델을 비교하는 과정
 
-[비교 화면](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko&clip=mdina&frame=20)에서 **두 모델 동시 실행**을 누르세요. 같은 프레임을 두 웹 워커에 전달하고 두 결과가 모두 도착하면 화면을 갱신합니다. 기본 조합은 ONNX Runtime Web과 WASM을 사용합니다. 일부 실험에서는 WebGPU를 먼저 시도하고, 지원되지 않으면 WASM으로 실행합니다.
+[비교 화면](https://vision.atrn.ai/?lang=ko&clip=mdina&frame=20)에서 **두 모델 동시 실행**을 누르세요. 같은 프레임을 두 웹 워커에 전달하고 두 결과가 모두 도착하면 화면을 갱신합니다. 기본 조합은 ONNX Runtime Web과 WASM을 사용합니다. 일부 실험에서는 WebGPU를 먼저 시도하고, 지원되지 않으면 WASM으로 실행합니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/?clip=mdina&amp;frame=20&amp;lang=ko">
+<a href="https://vision.atrn.ai/?clip=mdina&amp;frame=20&amp;lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/pipeline-narrow.ko.svg">
     <img src="docs/images/guide/pipeline.ko.svg" alt="같은 프레임을 별도 워커의 YOLO11n과 YOLO26n으로 보내 두 결과가 도착하면 비교 화면을 갱신합니다." width="100%">
@@ -148,9 +148,9 @@ AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사�
 
 ## 트럭 한 대를 열 시점에서 비교하면
 
-5.60초의 [112번 프레임](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko&frame=112)을 열어 보세요. 두 모델 모두 트럭을 찾았습니다. YOLO26n이 그린 상자와 사람이 표시한 기준 상자의 겹침 비율(IoU)은 소수점 넷째 자리까지 **0.4998**입니다. 기준을 **0.50에서 0.49로** 낮추면 상자는 그대로인데도 정답으로 인정됩니다.
+5.60초의 [112번 프레임](https://vision.atrn.ai/evidence.html?lang=ko&frame=112)을 열어 보세요. 두 모델 모두 트럭을 찾았습니다. YOLO26n이 그린 상자와 사람이 표시한 기준 상자의 겹침 비율(IoU)은 소수점 넷째 자리까지 **0.4998**입니다. 기준을 **0.50에서 0.49로** 낮추면 상자는 그대로인데도 정답으로 인정됩니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?frame=112&amp;lang=ko">
+<a href="https://vision.atrn.ai/evidence.html?frame=112&amp;lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/frames-narrow.ko.svg">
     <img src="docs/images/guide/frames.ko.svg" alt="IoU 0.50 이상을 만족한 프레임은 YOLO11n 10개, YOLO26n 7개입니다. 두 판정은 48, 112, 144번 프레임에서 다릅니다." width="100%">
@@ -159,11 +159,11 @@ AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사�
 
 IoU 0.50 이상으로 집계하면 YOLO11n은 **10/10**, YOLO26n은 **7/10**입니다. 한 차량을 반복해서 관찰했으므로 다른 도로에서의 우열을 판단할 근거는 부족합니다.
 
-[**실제 검출 상자 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?frame=112&lang=ko)　·　[수동 기준 상자](outputs/truck-reference.json)　·　Ds02006 · NewAsphaltToleBi · [Public domain](media/SOURCES.ko.md)
+[**실제 검출 상자 ↗**](https://vision.atrn.ai/evidence.html?frame=112&lang=ko)　·　[수동 기준 상자](outputs/truck-reference.json)　·　Ds02006 · NewAsphaltToleBi · [Public domain](media/SOURCES.ko.md)
 
 ## 어떤 조건에서 결과가 달라질까요?
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&amp;lang=ko#quality">
+<a href="https://vision.atrn.ai/evidence.html?condition=jpeg&amp;lang=ko#quality">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/compression-narrow.ko.svg">
     <img src="docs/images/guide/compression.ko.svg" alt="JPEG 품질 30으로 다시 압축하자 작은 사람 검출이 YOLO26s는 284건에서 145건, RT-DETRv4-S는 259건에서 170건으로 줄면서 두 모델의 순서가 바뀌었습니다." width="100%">
@@ -180,31 +180,31 @@ IoU 0.50 이상으로 집계하면 YOLO11n은 **10/10**, YOLO26n은 **7/10**입�
 FIRESENSE에서 Flame 640과 Fire Viewer YOLO26s 928 모두 불꽃이 있는 **11편 전부**에 반응했습니다. 불꽃이 없는 16편 중에서는 각각 **15편과 2편**에 반응했습니다. 초당 5회 관찰하고 최대 세 시점 중 두 번 점수가 0.25 이상이면 영상 한 편을 한 건으로 셌습니다. 이 주석으로는 탐지 지연을 알 수 없습니다.
 
 **[30쌍이 모두 동점인데 평균이 오른 이유](docs/indoor-windows.ko.md)**<br>
-모든 실험에서 처음 175초를 남기고 영상 점수 0.25 미만을 0으로 바꾸자 8월 10일의 30쌍이 모두 동점이 됐습니다. 동점에 반 점씩 주기 때문에 두 날짜의 평균 순위 점수는 **68.3%에서 75.0%**로 올랐습니다. [직접 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart)
+모든 실험에서 처음 175초를 남기고 영상 점수 0.25 미만을 0으로 바꾸자 8월 10일의 30쌍이 모두 동점이 됐습니다. 동점에 반 점씩 주기 때문에 두 날짜의 평균 순위 점수는 **68.3%에서 75.0%**로 올랐습니다. [직접 바꿔 보기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart)
 
 **[연출한 낙상](docs/fall-review.ko.md)**<br>
 같은 관절 좌표를 쓴 두 규칙 중 시계열 규칙은 **3.80초**, 순간 자세 규칙은 **4.20초**에 처음 반응했습니다. 뒤로 넘어지는 연출 한 사례입니다. 두 숫자는 영상 속 시각입니다. 지연을 재려면 낙상 시작점부터 정해야 합니다.
 
 **[오탐은 줄고, 놓친 낙상은 늘었습니다](docs/fall-transfer.ko.md)**<br>
-실내 영상 87편에서 같은 YOLO11n-pose 자세를 초당 5번씩 사용했습니다. 순간 자세에서 시계열로 바꾸자 일상 동작 69편 중 오탐은 **40편에서 11편**으로, 연출한 낙상 18편 중 검출은 **13편에서 5편**으로 줄었습니다. 보류는 1편에서 6편으로 늘었습니다. 영상 단위로 비교한 소규모 외부 평가입니다. [같은 영상의 판정 변화 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko)
+실내 영상 87편에서 같은 YOLO11n-pose 자세를 초당 5번씩 사용했습니다. 순간 자세에서 시계열로 바꾸자 일상 동작 69편 중 오탐은 **40편에서 11편**으로, 연출한 낙상 18편 중 검출은 **13편에서 5편**으로 줄었습니다. 보류는 1편에서 6편으로 늘었습니다. 영상 단위로 비교한 소규모 외부 평가입니다. [같은 영상의 판정 변화 보기](https://vision.atrn.ai/fall-transfer.html?lang=ko)
 
 **실험 결과 파일**　[JPEG](outputs/detector-stress.json)　·　[PPE](outputs/focus-study.json)　·　[FIRESENSE](outputs/plume.json)　·　[자세 신호](outputs/alert-playback.json)
 
-[연구 노트](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[낙상 연구](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf)
+[연구 노트](https://vision.atrn.ai/findings.ko.html)　·　[PDF](docs/research/Edge-Vision-Study-KO.pdf)　·　[낙상 연구](https://vision.atrn.ai/fall-study.ko.html)　·　[PDF](docs/research/Fall-Study-KO.pdf)
 
 ## 주제별 실험 안내
 
 | 실험 안내 | 브라우저에서 열기 |
 | --- | --- |
-| [먼 거리의 카메라에서 보이는 것](docs/walkthrough/views.ko.md) | [카메라 시간차 확인](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&clock=filename&at=36.0&lang=ko) |
-| [모델 실행부터 이벤트 검토까지](docs/walkthrough/browser.ko.md) | [사건 구간 기록](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?clip=paver&tick=8&lang=ko#anWorkspace) |
-| [낙상 판정의 시점과 구간](docs/walkthrough/falls.ko.md) | [프레임 저하 실험](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?clip=forward&tick=20&lang=ko) |
-| [가림과 시점 변화 속에서 사람 추적하기](docs/walkthrough/tracking.ko.md) | [추적기 6종 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180&lang=ko) |
-| [네 채널의 갱신 간격 측정](docs/walkthrough/channels.ko.md) | [30분 실행 기록 확인](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?longRun=2&longMinute=1&longMeasure=shown&lang=ko#worker-minutes) |
-| [입력 조건별 검출기 비교](docs/walkthrough/detectors.ko.md) | [압축 조건 전환](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=ko#quality) |
-| [로컬 실행과 검증, 배포 파일 만들기](docs/walkthrough/local.ko.md) | [내 기기에서 측정](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html?lang=ko) |
+| [먼 거리의 카메라에서 보이는 것](docs/walkthrough/views.ko.md) | [카메라 시간차 확인](https://vision.atrn.ai/offsets.html?view=pair&clock=filename&at=36.0&lang=ko) |
+| [모델 실행부터 이벤트 검토까지](docs/walkthrough/browser.ko.md) | [사건 구간 기록](https://vision.atrn.ai/annotation.html?clip=paver&tick=8&lang=ko#anWorkspace) |
+| [낙상 판정의 시점과 구간](docs/walkthrough/falls.ko.md) | [프레임 저하 실험](https://vision.atrn.ai/dropouts.html?clip=forward&tick=20&lang=ko) |
+| [가림과 시점 변화 속에서 사람 추적하기](docs/walkthrough/tracking.ko.md) | [추적기 6종 비교](https://vision.atrn.ai/tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180&lang=ko) |
+| [네 채널의 갱신 간격 측정](docs/walkthrough/channels.ko.md) | [30분 실행 기록 확인](https://vision.atrn.ai/timing.html?longRun=2&longMinute=1&longMeasure=shown&lang=ko#worker-minutes) |
+| [입력 조건별 검출기 비교](docs/walkthrough/detectors.ko.md) | [압축 조건 전환](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=ko#quality) |
+| [로컬 실행과 검증, 배포 파일 만들기](docs/walkthrough/local.ko.md) | [내 기기에서 측정](https://vision.atrn.ai/devices.html?lang=ko) |
 
-[화면 이동과 단축키](docs/explore.ko.md)　·　[여러 사람을 직접 추적](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&lang=ko)　·　[대상자 분할과 사건 단위 평가](research/validation-protocol.ko.md)　·　[실험 기록](docs/notebook.ko.md)
+[화면 이동과 단축키](docs/explore.ko.md)　·　[여러 사람을 직접 추적](https://vision.atrn.ai/browser.html?model=multi&lang=ko)　·　[대상자 분할과 사건 단위 평가](research/validation-protocol.ko.md)　·　[실험 기록](docs/notebook.ko.md)
 
 ## 내 컴퓨터에서 실행하기
 

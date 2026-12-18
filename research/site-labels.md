@@ -4,16 +4,16 @@
 
 We matched 12,135 image filenames to their annotation files. We required every box to fit inside the frame and at least two boxes around people to measure no more than one ninth of the image height. This left **178 candidate images in nine scenes**. A single scene accounted for 100 of them. Allowing tiny coordinate overruns gives 201 candidates from the same nine rows. These are label counts. No image pixels are needed to reproduce them.
 
-[Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) · [Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=tolerant#source-audit) · [JSON](../outputs/site-labels.json) · [Scene audit](scene-audit.md)
+[Exact](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) · [Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=tolerant#source-audit) · [JSON](../outputs/site-labels.json) · [Scene audit](scene-audit.md)
 
 | Filter and setting | Pairs | Excluded | Empty | Used | 2+ boxes | 2+ small | Scene rows |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [All · Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) | 12135 | 1251 | 35 | 10849 | 4288 | 178 | 9 |
-| [Site · Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=site&campus=all&limited=0&edge=strict#source-audit) | 5835 | 827 | 7 | 5001 | 1971 | 173 | 8 |
-| [Workshop · Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 6300 | 424 | 28 | 5848 | 2317 | 5 | 1 |
-| [All · Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 12135 | 108 | 35 | 11992 | 4780 | 201 | 9 |
-| [Site · Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 5835 | 1 | 7 | 5827 | 2295 | 196 | 8 |
-| [Workshop · Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 6300 | 107 | 28 | 6165 | 2485 | 5 | 1 |
+| [All · Exact](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) | 12135 | 1251 | 35 | 10849 | 4288 | 178 | 9 |
+| [Site · Exact](https://vision.atrn.ai/catalog.html?lang=en&place=site&campus=all&limited=0&edge=strict#source-audit) | 5835 | 827 | 7 | 5001 | 1971 | 173 | 8 |
+| [Workshop · Exact](https://vision.atrn.ai/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 6300 | 424 | 28 | 5848 | 2317 | 5 | 1 |
+| [All · Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 12135 | 108 | 35 | 11992 | 4780 | 201 | 9 |
+| [Site · Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 5835 | 1 | 7 | 5827 | 2295 | 196 | 8 |
+| [Workshop · Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 6300 | 107 | 28 | 6165 | 2485 | 5 | 1 |
 
 The first five numeric columns count files. The next column counts files with at least two small boxes. The final column counts distinct workbook video names among those candidates. A new filename does not establish a distinct recording site, camera or participant. We have admitted no new data to the independent evaluation.
 
@@ -21,12 +21,12 @@ The first five numeric columns count files. The next column counts files with at
 
 | Setting | Person boxes | Small boxes | Candidate files · helmet yes | Candidate files · helmet no |
 | --- | ---: | ---: | ---: | ---: |
-| [All · Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) | 15766 | 999 | 6 | 172 |
-| [Site · Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=site&campus=all&limited=0&edge=strict#source-audit) | 7590 | 772 | 6 | 167 |
-| [Workshop · Exact](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 8176 | 227 | 0 | 5 |
-| [All · Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 17465 | 1091 | 8 | 193 |
-| [Site · Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 8804 | 856 | 8 | 188 |
-| [Workshop · Tolerance](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 8661 | 235 | 0 | 5 |
+| [All · Exact](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit) | 15766 | 999 | 6 | 172 |
+| [Site · Exact](https://vision.atrn.ai/catalog.html?lang=en&place=site&campus=all&limited=0&edge=strict#source-audit) | 7590 | 772 | 6 | 167 |
+| [Workshop · Exact](https://vision.atrn.ai/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 8176 | 227 | 0 | 5 |
+| [All · Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 17465 | 1091 | 8 | 193 |
+| [Site · Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 8804 | 856 | 8 | 188 |
+| [Workshop · Tolerance](https://vision.atrn.ai/catalog.html?lang=en&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 8661 | 235 | 0 | 5 |
 
 Person and small-box totals use all nonempty files that passed the checks. Only the last two columns restrict the sample to images with two or more small boxes. A helmet field comes from the scene workbook. It assigns no status to a person or a particular frame. Neither a helmet violation count nor detection precision follows from this table.
 

@@ -4,9 +4,9 @@
 
 We ran three detectors locally on the **same 11 first frames**. The 177 person boxes and 679 car boxes are annotations across stills from a single parking area. People and vehicles can reappear. The online chart uses precomputed counts, with no photographs, video playback or inference.
 
-[![Captured comparison of full-frame and tiled detection with recall, precision, false positives and time per still](images/parking-aerial/compare.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[![Captured comparison of full-frame and tiled detection with recall, precision, false positives and time per still](images/parking-aerial/compare.jpg)](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
-[Explore the 96 settings](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [Input manifest](../outputs/aerial-inputs.json) · [Plan](../research/aerial-plan.json) · [JSON](../outputs/aerial-study.json)
+[Explore the 96 settings](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [Input manifest](../outputs/aerial-inputs.json) · [Plan](../research/aerial-plan.json) · [JSON](../outputs/aerial-study.json)
 
 ## Primary comparison
 
@@ -14,9 +14,9 @@ The preselected comparison is two overlapping squares against a full image for p
 
 | Detector | Matched / 177 | Recall | Extra | Gained / lost | More / tie / fewer | ms per still |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
-| [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
-| [RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
+| [YOLO11n](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
+| [YOLO26s](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
+| [RT-DETRv4-S](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
 
 Each arrow reads from full image to overlapping squares. Gained and lost count the labelled boxes matched by only one of those layouts. The last three counts describe how many stills had more, the same or fewer matches. All 11 stills are included, with no selection by appearance or prediction.
 
@@ -36,44 +36,44 @@ At the same two calls per image and a threshold of 0.35, overlapping squares mat
 
 The number of matched boxes is pooled across frames. A dash marks rates that cannot be calculated, such as precision when a detector makes no predictions. The web chart and CSV also include 0.15, 0.51 and 0.65. The 0.51 cutoff came from a previous COCO person experiment. We did not tune thresholds here. These stills cannot establish model superiority, reliability at a new site, detection of an incident or tracking quality.
 
-### [People · 177](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+### [People · 177](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
 | Detector | Layout | Matched | Extra | Missed | Precision | Recall | Midline | ms per still |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n | [Full image](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=full&still=1) | 1 | 2 | 176 | 33.3% | 0.6% | 0/3 | 23.0 |
-| YOLO11n | [Halves](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=halves&still=1) | 25 | 9 | 152 | 73.5% | 14.1% | 0/3 | 46.1 |
-| YOLO11n | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 24 | 8 | 153 | 75.0% | 13.6% | 0/3 | 46.5 |
-| YOLO11n | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=grid&still=1) | 57 | 12 | 120 | 82.6% | 32.2% | 1/3 | 201.4 |
-| YOLO26s | [Full image](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=person&cut=0.35&view=full&still=1) | 18 | 9 | 159 | 66.7% | 10.2% | 0/3 | 44.0 |
-| YOLO26s | [Halves](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=person&cut=0.35&view=halves&still=1) | 52 | 19 | 125 | 73.2% | 29.4% | 0/3 | 88.8 |
-| YOLO26s | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=person&cut=0.35&view=squares&still=1) | 51 | 24 | 126 | 68.0% | 28.8% | 0/3 | 88.9 |
-| YOLO26s | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=person&cut=0.35&view=grid&still=1) | 81 | 25 | 96 | 76.4% | 45.8% | 2/3 | 392.2 |
-| RT-DETRv4-S | [Full image](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=full&still=1) | 51 | 44 | 126 | 53.7% | 28.8% | 1/3 | 78.3 |
-| RT-DETRv4-S | [Halves](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=halves&still=1) | 81 | 48 | 96 | 62.8% | 45.8% | 1/3 | 156.8 |
-| RT-DETRv4-S | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 81 | 51 | 96 | 61.4% | 45.8% | 2/3 | 157.2 |
-| RT-DETRv4-S | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=grid&still=1) | 112 | 55 | 65 | 67.1% | 63.3% | 3/3 | 703.8 |
+| YOLO11n | [Full image](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=full&still=1) | 1 | 2 | 176 | 33.3% | 0.6% | 0/3 | 23.0 |
+| YOLO11n | [Halves](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=halves&still=1) | 25 | 9 | 152 | 73.5% | 14.1% | 0/3 | 46.1 |
+| YOLO11n | [Overlap](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 24 | 8 | 153 | 75.0% | 13.6% | 0/3 | 46.5 |
+| YOLO11n | [Nine tiles](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=grid&still=1) | 57 | 12 | 120 | 82.6% | 32.2% | 1/3 | 201.4 |
+| YOLO26s | [Full image](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=person&cut=0.35&view=full&still=1) | 18 | 9 | 159 | 66.7% | 10.2% | 0/3 | 44.0 |
+| YOLO26s | [Halves](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=person&cut=0.35&view=halves&still=1) | 52 | 19 | 125 | 73.2% | 29.4% | 0/3 | 88.8 |
+| YOLO26s | [Overlap](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=person&cut=0.35&view=squares&still=1) | 51 | 24 | 126 | 68.0% | 28.8% | 0/3 | 88.9 |
+| YOLO26s | [Nine tiles](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=person&cut=0.35&view=grid&still=1) | 81 | 25 | 96 | 76.4% | 45.8% | 2/3 | 392.2 |
+| RT-DETRv4-S | [Full image](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=full&still=1) | 51 | 44 | 126 | 53.7% | 28.8% | 1/3 | 78.3 |
+| RT-DETRv4-S | [Halves](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=halves&still=1) | 81 | 48 | 96 | 62.8% | 45.8% | 1/3 | 156.8 |
+| RT-DETRv4-S | [Overlap](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 81 | 51 | 96 | 61.4% | 45.8% | 2/3 | 157.2 |
+| RT-DETRv4-S | [Nine tiles](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=person&cut=0.35&view=grid&still=1) | 112 | 55 | 65 | 67.1% | 63.3% | 3/3 | 703.8 |
 
-### [Cars · 679](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=squares&still=1)
+### [Cars · 679](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=squares&still=1)
 
 | Detector | Layout | Matched | Extra | Missed | Precision | Recall | Midline | ms per still |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n | [Full image](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=full&still=1) | 179 | 11 | 500 | 94.2% | 26.4% | 16/52 | 23.0 |
-| YOLO11n | [Halves](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=halves&still=1) | 325 | 44 | 354 | 88.1% | 47.9% | 15/52 | 46.1 |
-| YOLO11n | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=squares&still=1) | 328 | 24 | 351 | 93.2% | 48.3% | 27/52 | 46.5 |
-| YOLO11n | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=grid&still=1) | 363 | 52 | 316 | 87.5% | 53.5% | 30/52 | 201.4 |
-| YOLO26s | [Full image](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=car&cut=0.35&view=full&still=1) | 302 | 18 | 377 | 94.4% | 44.5% | 24/52 | 44.0 |
-| YOLO26s | [Halves](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=car&cut=0.35&view=halves&still=1) | 431 | 51 | 248 | 89.4% | 63.5% | 21/52 | 88.8 |
-| YOLO26s | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=car&cut=0.35&view=squares&still=1) | 442 | 23 | 237 | 95.1% | 65.1% | 35/52 | 88.9 |
-| YOLO26s | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=scale&target=car&cut=0.35&view=grid&still=1) | 489 | 84 | 190 | 85.3% | 72.0% | 41/52 | 392.2 |
-| RT-DETRv4-S | [Full image](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=full&still=1) | 371 | 4 | 308 | 98.9% | 54.6% | 30/52 | 78.3 |
-| RT-DETRv4-S | [Halves](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=halves&still=1) | 469 | 48 | 210 | 90.7% | 69.1% | 23/52 | 156.8 |
-| RT-DETRv4-S | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=squares&still=1) | 469 | 22 | 210 | 95.5% | 69.1% | 34/52 | 157.2 |
-| RT-DETRv4-S | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=grid&still=1) | 530 | 161 | 149 | 76.7% | 78.1% | 47/52 | 703.8 |
+| YOLO11n | [Full image](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=full&still=1) | 179 | 11 | 500 | 94.2% | 26.4% | 16/52 | 23.0 |
+| YOLO11n | [Halves](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=halves&still=1) | 325 | 44 | 354 | 88.1% | 47.9% | 15/52 | 46.1 |
+| YOLO11n | [Overlap](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=squares&still=1) | 328 | 24 | 351 | 93.2% | 48.3% | 27/52 | 46.5 |
+| YOLO11n | [Nine tiles](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=car&cut=0.35&view=grid&still=1) | 363 | 52 | 316 | 87.5% | 53.5% | 30/52 | 201.4 |
+| YOLO26s | [Full image](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=car&cut=0.35&view=full&still=1) | 302 | 18 | 377 | 94.4% | 44.5% | 24/52 | 44.0 |
+| YOLO26s | [Halves](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=car&cut=0.35&view=halves&still=1) | 431 | 51 | 248 | 89.4% | 63.5% | 21/52 | 88.8 |
+| YOLO26s | [Overlap](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=car&cut=0.35&view=squares&still=1) | 442 | 23 | 237 | 95.1% | 65.1% | 35/52 | 88.9 |
+| YOLO26s | [Nine tiles](https://vision.atrn.ai/parking.html?lang=en&model=scale&target=car&cut=0.35&view=grid&still=1) | 489 | 84 | 190 | 85.3% | 72.0% | 41/52 | 392.2 |
+| RT-DETRv4-S | [Full image](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=full&still=1) | 371 | 4 | 308 | 98.9% | 54.6% | 30/52 | 78.3 |
+| RT-DETRv4-S | [Halves](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=halves&still=1) | 469 | 48 | 210 | 90.7% | 69.1% | 23/52 | 156.8 |
+| RT-DETRv4-S | [Overlap](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=squares&still=1) | 469 | 22 | 210 | 95.5% | 69.1% | 34/52 | 157.2 |
+| RT-DETRv4-S | [Nine tiles](https://vision.atrn.ai/parking.html?lang=en&model=rtv4&target=car&cut=0.35&view=grid&still=1) | 530 | 161 | 149 | 76.7% | 78.1% | 47/52 | 703.8 |
 
 <details>
 <summary>Full desktop capture</summary>
 
-[![Complete results page with all eleven paired changes and the preset comparison for each model](images/parking-aerial/page.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[![Complete results page with all eleven paired changes and the preset comparison for each model](images/parking-aerial/page.jpg)](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
 </details>
 

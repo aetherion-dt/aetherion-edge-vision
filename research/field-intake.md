@@ -12,11 +12,11 @@
 The command `history` and all private registration steps use this extended set. Older candidate reports retain their historical values. To verify a past freeze, use the matching project revision. Do not rewrite an old lock. Use `python3.12 -S research/field_exposure.py --archives --coco` only with the four local study archives and the original 900-image cache present. No network request is made. Re-encodes, shared people, related locations and edited excerpts still need a manual check.
 <!-- /clocks -->
 
-[**Prepare offline review forms**](../docs/annotation.md) · [Practice on eight public clips](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en) · [Event policy](annotation-policy.json). Public practice files are ineligible. The offline form reads only the assigned file from disk and keeps predictions out of the review.
+[**Prepare offline review forms**](../docs/annotation.md) · [Practice on eight public clips](https://vision.atrn.ai/annotation.html?lang=en) · [Event policy](annotation-policy.json). Public practice files are ineligible. The offline form reads only the assigned file from disk and keeps predictions out of the review.
 
-[![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check)
+[![Chrome capture of the catalog. The two folders contain 544 and 123 distinct hashes with 9 in common, giving 658 in total.](../docs/images/field-intake/candidates.jpg)](https://vision.atrn.ai/catalog.html?lang=en#field-check)
 
-[Switch the counting method](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Aggregate results](../outputs/field-candidates.json) · [Prior exposure](data-manifest.md) · [Collection plan](field-intake-plan.json)
+[Switch the counting method](https://vision.atrn.ai/catalog.html?lang=en#field-check) · [Aggregate results](../outputs/field-candidates.json) · [Prior exposure](data-manifest.md) · [Collection plan](field-intake-plan.json)
 
 ## Lab recordings are separate from field evidence
 
@@ -37,9 +37,9 @@ We grouped the MP4 entries in the production dataset v1 by the SHA-256 values su
 
 We found 32 hashes under multiple activity labels. A scene can contain more than one action. Check the 9 shared hashes before using these folders in an experiment. Treating copies of the same file as independent would put the same content on both sides of a split. Even different hashes can represent re-encodings of one recording, the same participants or the same site.
 
-The excavation release v2 lists 21 RAR archives and one TXT file. In a separate offline check of 42 MP4 files in the four video archives, 38 passed the technical checks. We kept three private candidates. Distance, people and recording families still require review. [Packet checks and exclusions](../docs/field-streams.md) · [Follow the simulated frames ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&archive=0&frame=4#field-streams)
+The excavation release v2 lists 21 RAR archives and one TXT file. In a separate offline check of 42 MP4 files in the four video archives, 38 passed the technical checks. We kept three private candidates. Distance, people and recording families still require review. [Packet checks and exclusions](../docs/field-streams.md) · [Follow the simulated frames ↗](https://vision.atrn.ai/catalog.html?lang=en&archive=0&frame=4#field-streams)
 
-[Timing check · 9 originals, no images](../docs/source-clock.md) · [**Compare the clocks ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=park&using=avg#source-clock)
+[Timing check · 9 originals, no images](../docs/source-clock.md) · [**Compare the clocks ↗**](https://vision.atrn.ai/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://vision.atrn.ai/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://vision.atrn.ai/catalog.html?lang=en&clock=park&using=avg#source-clock)
 
 ### Sources and permissions
 
@@ -122,9 +122,9 @@ python3 research/field_intake.py audit pilot-a
 These checks cannot establish consent, independence of reviewers, absence of near duplicates or label quality. Freeze the model, weights, code, thresholds and scoring rules separately before evaluation. Keep `work/` and review material private. Use `quickstart.py` for local demonstrations and avoid serving the entire repository.
 
 <!-- scene-audit -->
-[Which scenes merit a closer look?](scene-audit.md) · [Filter the scene records](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
+[Which scenes merit a closer look?](scene-audit.md) · [Filter the scene records](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
 <!-- /scene-audit -->
 
 <!-- construction-labels -->
-[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
+[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->

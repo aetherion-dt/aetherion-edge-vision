@@ -2,7 +2,7 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
-[집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](field-intake.ko.md)
+[집계 방식 바꾸기](https://vision.atrn.ai/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](field-intake.ko.md)
 
 
 **2026년 12월 17일 · 개발용 추가 자료.** [안전모 확대 비교](../docs/focus.ko.md)에 교량 공사 영상 12초와 사진 2장을 추가했습니다. 기존 자료실과 합하면 영상은 41편, 원본은 37개, 연관 그룹은 31개입니다. 사진 2장과 선정 과정에서 살펴본 다른 원본 4개도 독립 평가에서 제외했습니다. 새 평가에 등록된 영상은 없습니다.
@@ -15,7 +15,7 @@
 
 2026년 12월 15일 검토 · [영상별 기록](../media/provenance.json) · [저작자 및 이용 조건](../media/SOURCES.ko.md) · [평가 계획](validation-protocol.ko.md)
 
-**클립 40편은 모두 이미 검토한 자료입니다.** 데모와 재현 실험에 쓰며, 새 현장에서의 성능을 입증하는 평가에서는 제외합니다. [라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)에서 각 장면의 원본과 관련 클립을 확인할 수 있습니다.
+**클립 40편은 모두 이미 검토한 자료입니다.** 데모와 재현 실험에 쓰며, 새 현장에서의 성능을 입증하는 평가에서는 제외합니다. [라이브러리](https://vision.atrn.ai/catalog.html?lang=ko)에서 각 장면의 원본과 관련 클립을 확인할 수 있습니다.
 
 | 항목 | 확인한 범위 |
 |---|---|
@@ -28,9 +28,9 @@
 
 예를 들어 `deck`과 `platform`은 같은 파일의 다른 구간입니다. 두 영상은 같은 공사장에서 촬영한 `works`, `rig`, `crane`과도 한 그룹입니다. `roof`와 `facade`, `crowd`와 `crossing` 역시 각각 같은 원본에서 나왔습니다. `paired`는 한 참여자가 연기한 낙상과 물건 줍기를 나란히 배치한 **합성 영상**입니다.
 
-[![공사장 영상 5편 중 같은 원본의 두 구간과 같은 장소에서 촬영한 다른 영상 3편을 보여 주는 실제 화면](../docs/images/cadence/origins.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko)
+[![공사장 영상 5편 중 같은 원본의 두 구간과 같은 장소에서 촬영한 다른 영상 3편을 보여 주는 실제 화면](../docs/images/cadence/origins.ko.jpg)](https://vision.atrn.ai/catalog.html?origin=deck&lang=ko)
 
-실제 브라우저 캡처입니다. 미리보기에는 Acabashi가 촬영한 영상 네 편에서 발췌한 프레임을 축소해 사용했습니다. 화면 캡처의 이용 조건은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)입니다. [데모에서 열기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ko) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
+실제 브라우저 캡처입니다. 미리보기에는 Acabashi가 촬영한 영상 네 편에서 발췌한 프레임을 축소해 사용했습니다. 화면 캡처의 이용 조건은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)입니다. [데모에서 열기](https://vision.atrn.ai/catalog.html?origin=deck&lang=ko) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
 
 ## 데이터셋 버전과 공개 범위
 
@@ -64,11 +64,11 @@ python3 research/media_audit.py --remote --cauca
 앞의 두 명령은 로컬에서 실행합니다. 마지막 명령은 curl로 공개 메타데이터와 CSV만 대조합니다. 이미 가지고 있는 원본은 파일명을 `<origin-key>.src`로 맞춘 뒤 `--originals`로 폴더를 지정해 검사할 수 있습니다. 자체 영상과 카메라 식별자는 공개 목록에 추가하지 않습니다.
 
 <!-- scene-audit -->
-[어떤 장면을 먼저 살펴볼까요?](scene-audit.ko.md) · [화면에서 직접 확인](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
+[어떤 장면을 먼저 살펴볼까요?](scene-audit.ko.md) · [화면에서 직접 확인](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
 <!-- /scene-audit -->
 
 <!-- construction-labels -->
-[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
+[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
 
 <!-- field-pair -->

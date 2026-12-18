@@ -2,16 +2,16 @@
 
 # 세 개씩 찾았어도 같은 곳을 찾았을까요?
 
-[경계선 움직여 보기](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2) · [카메라 16대 비교](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&chart=scale#whStudy) · [작은 상자만 보기](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&group=low&chart=scale#whStudy) · [집계 파일](../outputs/warehouse-study.json)
+[경계선 움직여 보기](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2) · [카메라 16대 비교](https://vision.atrn.ai/warehouse.html?lang=ko&chart=scale#whStudy) · [작은 상자만 보기](https://vision.atrn.ai/warehouse.html?lang=ko&group=low&chart=scale#whStudy) · [집계 파일](../outputs/warehouse-study.json)
 
 > 연구·교육용 합성 영상입니다. 실제 안전 판정에 사용하지 마세요.
 
 16번 카메라의 7.50초 장면에서 YOLO11n은 양쪽 모두 사람 상자 세 개를 찾았습니다. 그런데 **같은 정답 위치에 겹친 것은 두 개**입니다. 한 곳을 놓치는 사이 다른 곳이 새로 잡혔습니다. 총개수만 보면 알아채기 어려운 차이입니다.
 
-[![같은 합성 창고의 두 장면. 선택한 위치의 점수가 0.206에서 0.500으로 바뀝니다.](images/warehouse/pair.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)
+[![같은 합성 창고의 두 장면. 선택한 위치의 점수가 0.206에서 0.500으로 바뀝니다.](images/warehouse/pair.ko.jpg)](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)
 
 1. 위 화면을 열면 **B만 일치**한 위치가 확대됩니다. 왼쪽 후보는 정답과 꽤 많이 겹치지만(IoU 0.864) 점수는 0.206입니다. 오른쪽은 IoU 0.847에 점수 0.500입니다. 기본 점수 기준은 0.35입니다.
-2. [점수 기준을 0.15로 낮춰 보세요](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2&cut=15). 같은 화면, 같은 검출 후보를 두고 기준만 바꿔도 왼쪽 후보가 포함됩니다. 화면의 수치는 반올림해 표시합니다.
+2. [점수 기준을 0.15로 낮춰 보세요](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2&cut=15). 같은 화면, 같은 검출 후보를 두고 기준만 바꿔도 왼쪽 후보가 포함됩니다. 화면의 수치는 반올림해 표시합니다.
 3. 기본 설정에서 **다음 차이 보기**를 누르거나 영상 속 사람을 눌러 다른 위치를 살펴보세요. 번호는 해당 프레임 안에서 상자를 고를 때만 씁니다. 개인을 식별하지 않습니다.
 4. 앞뒤 상황은 **8초 재생**으로 볼 수 있습니다. 좌우 영상을 무음 파일 하나에 담아 시점을 맞췄습니다. 재생 중에는 검출 결과를 숨기고, 재생이 끝나면 선택한 측정 시점으로 돌아옵니다. 모델에 넣는 자료는 2.50초와 7.50초의 무손실 정지 화면입니다.
 
@@ -19,7 +19,7 @@
 
 처음에는 사전 계산 결과를 보여줍니다. **두 장면 추론**을 누르면 모델과 ONNX Runtime Web을 불러옵니다. 모델 파일, 복원한 RGB 화면, 크기를 바꾼 입력의 해시를 확인한 뒤 별도 작업 스레드에서 두 장면을 분석합니다. 실행 창에는 시도한 실행 방식과 첫 호출을 포함한 두 번의 처리 시간이 표시됩니다. WebGPU를 선택해도 일부 연산에 WASM을 쓸 수 있습니다. WebGPU 실행에 실패하면 두 장면 모두 WASM으로 다시 처리합니다. 네 모델 비교표와 카메라 16대 연구 결과는 계속 사전 계산 값입니다.
 
-[![Chrome에서 WASM으로 YOLO11n을 실행한 화면. 양쪽의 흰 점선은 같은 정답 위치입니다.](images/warehouse/local.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)
+[![Chrome에서 WASM으로 YOLO11n을 실행한 화면. 양쪽의 흰 점선은 같은 정답 위치입니다.](images/warehouse/local.ko.jpg)](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)
 
 공개 웹에서는 YOLO 세 모델을 직접 실행할 수 있습니다. RT-DETRv4-S는 사전 계산 결과를 공개하며, 별도로 변환한 모델이 있는 로컬 환경에서 실행할 수 있습니다. 웹캠이나 로그인, 파일 업로드는 필요 없습니다. 입력 픽셀이 같아도 브라우저의 연산 방식에 따라 점수가 달라질 수 있습니다.
 
@@ -51,7 +51,7 @@
 | YOLO26s · 0.35 | 2,398 / 2,484 (96.5%) | 1,863 / 1,960 (95.1%) |
 | RT-DETRv4-S · 0.51 | 2,172 / 2,212 (98.2%) | 1,494 / 1,546 (96.6%) |
 
-[![네 모델의 양쪽 일치율, 한쪽에서만 찾은 상자 수와 카메라별 차이](images/warehouse/grid.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&chart=scale#whStudy)
+[![네 모델의 양쪽 일치율, 한쪽에서만 찾은 상자 수와 카메라별 차이](images/warehouse/grid.ko.jpg)](https://vision.atrn.ai/warehouse.html?lang=ko&chart=scale#whStudy)
 
 ## 화면에 사람의 어느 부분까지 보이나요?
 
@@ -64,7 +64,7 @@
 | YOLO26s · 0.35 | 0 / 2,757 (0.0%) | 136 / 2,519 (5.4%) | 1,643 / 2,478 (66.3%) |
 | RT-DETRv4-S · 0.51 | 0 / 2,757 (0.0%) | 72 / 2,519 (2.9%) | 1,343 / 2,478 (54.2%) |
 
-[![3번 카메라의 푸른 변환 장면. 화면 오른쪽에 있던 작업자를 확대해 두 결과를 비교합니다.](images/warehouse/blue.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=3&frame=75&model=scale&box=18)
+[![3번 카메라의 푸른 변환 장면. 화면 오른쪽에 있던 작업자를 확대해 두 결과를 비교합니다.](images/warehouse/blue.ko.jpg)](https://vision.atrn.ai/warehouse.html?lang=ko&cam=3&frame=75&model=scale&box=18)
 
 ## 기준을 하나씩 바꿔 보면
 

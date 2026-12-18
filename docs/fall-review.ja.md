@@ -2,22 +2,22 @@
 
 [English](fall-review.md) · [한국어](fall-review.ko.md) · [日本語](fall-review.ja.md)
 
-[3.80秒から比較](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76) · [元映像126本の分析](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis) · [入力の再現性](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja#repro) · [ライブ監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=ja)
+[3.80秒から比較](https://vision.atrn.ai/fall-review.html?lang=ja&clip=backward&frame=76) · [元映像126本の分析](https://vision.atrn.ai/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis) · [入力の再現性](https://vision.atrn.ai/fall-review.html?lang=ja#repro) · [ライブ監視](https://vision.atrn.ai/dispatch.html?clip=forward&lang=ja)
 
 **両方式で同じ34件の転倒を検知しました。一方、日常動作中の警報には差がありました。** 日常動作65本のうち、単一フレームで警報が出たのは18本、時系列では28本でした。警報を長く出し続けると、開始時刻が同じでも注釈と重なる時間が増える場合があります。そこで警報の回数と継続時間を両方調べました。
 
 ## まず1本の映像で試す
 
-[![76フレーム目の同じ姿勢に対し、単一フレームでは日常動作、時系列では転倒の疑いと表示された日本語のデモ画面](images/fall-review/player.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)
+[![76フレーム目の同じ姿勢に対し、単一フレームでは日常動作、時系列では転倒の疑いと表示された日本語のデモ画面](images/fall-review/player.ja.jpg)](https://vision.atrn.ai/fall-review.html?lang=ja&clip=backward&frame=76)
 
-1. 「最初の警報」の時刻を交互に押して、3.80秒と4.20秒の場面を見比べます。[後方への転倒](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76)の例では、時系列の方が0.40秒早く警報を出しました。この数値はこの映像での差です。
+1. 「最初の警報」の時刻を交互に押して、3.80秒と4.20秒の場面を見比べます。[後方への転倒](https://vision.atrn.ai/fall-review.html?lang=ja&clip=backward&frame=76)の例では、時系列の方が0.40秒早く警報を出しました。この数値はこの映像での差です。
 2. **2.5 Hz · A** は0秒から、**B** は0.20秒から、いずれも0.40秒おきに姿勢を観測します。映像は毎秒20フレームのままです。姿勢の観測時刻には直近の時刻を表示します。最初の観測までは次の姿勢を先取りしません。
 3. **画面下部35%の関節を隠す** を選びます。抽出済みの関節を取り除く実験です。実際の遮蔽物が検出器に及ぼす影響は測っていません。灰色の斜線は入力不足、紫色の斜線は上位のスコアの差が小さいために判定を保留した区間です。
-4. 色の帯は観測ごとの判定です。その下の細い線は、間隔が0.30秒以内の警報をつないだ区間です。青色はデータ提供者が示した転倒区間です。[座位からの転倒](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=seated)は開始・終了時刻がそろわないため採点から除いています。日常動作の例に転倒の注釈はありません。
+4. 色の帯は観測ごとの判定です。その下の細い線は、間隔が0.30秒以内の警報をつないだ区間です。青色はデータ提供者が示した転倒区間です。[座位からの転倒](https://vision.atrn.ai/fall-review.html?lang=ja&clip=seated)は開始・終了時刻がそろわないため採点から除いています。日常動作の例に転倒の注釈はありません。
 
-**再生とライブ推論の違い。** 公開例6本では、音声を除いた配布映像を事前に解析した結果を再生します。[骨格のみのリンク](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)を直接開くと、顔の関節を含まない骨格図、時刻、判定を読み込みます。MP4の取得はありません。映像を見た後で表示を切り替えた場合、以前読み込んだ映像がブラウザのキャッシュに残ることがあります。[スマートフォンでの表示](images/fall-review/mobile.ja.jpg) · [出典と加工内容](../media/SOURCES.ja.md#fall-review-examples)
+**再生とライブ推論の違い。** 公開例6本では、音声を除いた配布映像を事前に解析した結果を再生します。[骨格のみのリンク](https://vision.atrn.ai/fall-review.html?lang=ja&clip=backward&frame=76&mode=pose)を直接開くと、顔の関節を含まない骨格図、時刻、判定を読み込みます。MP4の取得はありません。映像を見た後で表示を切り替えた場合、以前読み込んだ映像がブラウザのキャッシュに残ることがあります。[スマートフォンでの表示](images/fall-review/mobile.ja.jpg) · [出典と加工内容](../media/SOURCES.ja.md#fall-review-examples)
 
-[ライブ監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=ja)で **AI 開始** を押すと、ブラウザ内で実際に推論します。前方、後方、座位からの転倒の公開映像で「転倒の疑い」が出たら、イベントを選んで **この時刻で比較** を押します。警報の前後を最大5秒ずつ確認でき、映像の端で再生が止まります。紫色の印が監視側の警報時刻です。**監視の警報** を押すとそのフレームに戻ります。2枚のカードには研究用に別途計算した判定を表示します。監視はその間も続きます。ブラウザの戻る操作か **監視に戻る** を使えば絞り込み条件が維持されます。個人のファイル、ウェブカメラ、合成映像のイベントにはこの比較を表示しません。
+[ライブ監視](https://vision.atrn.ai/dispatch.html?clip=forward&lang=ja)で **AI 開始** を押すと、ブラウザ内で実際に推論します。前方、後方、座位からの転倒の公開映像で「転倒の疑い」が出たら、イベントを選んで **この時刻で比較** を押します。警報の前後を最大5秒ずつ確認でき、映像の端で再生が止まります。紫色の印が監視側の警報時刻です。**監視の警報** を押すとそのフレームに戻ります。2枚のカードには研究用に別途計算した判定を表示します。監視はその間も続きます。ブラウザの戻る操作か **監視に戻る** を使えば絞り込み条件が維持されます。個人のファイル、ウェブカメラ、合成映像のイベントにはこの比較を表示しません。
 
 ## 元映像126本で分かったこと
 
@@ -35,7 +35,7 @@
 
 基本条件は5 Hz、追加のマスクなし、時間の重なり（tIoU）0.3以上です。tIoUは共通区間の長さを和集合の長さで割った値です。転倒ごとに条件を満たす警報のうち最も重なる1件を数え、余分な断片や重複は誤警報に含めます。両方式で同じ時刻の同じ姿勢を使い、時系列では直前の最大1.5秒間の変化も使います。日常映像のうち、両方で警報が出たのは16本、単一フレームのみは2本、時系列のみは12本、どちらでも出なかったのは35本でした。
 
-**最初に出た警報が注釈と一致するとは限りません。** 注釈の開始前に最初の警報が出たのは単一フレームで9本、時系列で11本でした。開始から1秒未満かつ注釈の終了前に最初の警報が出たのはそれぞれ29本と30本です。共通して一致した34件では単一フレームが先だったのが10件、時系列が先だったのが5件、同時だったのが19件です。転倒ごとに求めた開始時刻差の中央値は0秒でした。元映像の時刻は0.20秒刻みの推定値です。[ブラウザの処理時間](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja)は別に測定しています。
+**最初に出た警報が注釈と一致するとは限りません。** 注釈の開始前に最初の警報が出たのは単一フレームで9本、時系列で11本でした。開始から1秒未満かつ注釈の終了前に最初の警報が出たのはそれぞれ29本と30本です。共通して一致した34件では単一フレームが先だったのが10件、時系列が先だったのが5件、同時だったのが19件です。転倒ごとに求めた開始時刻差の中央値は0秒でした。元映像の時刻は0.20秒刻みの推定値です。[ブラウザの処理時間](https://vision.atrn.ai/timing.html?lang=ja)は別に測定しています。
 
 **両方式で見逃した27件。** 時系列では17件ですべての警報が注釈の長さの30%未満でした。時刻が正確でも一致の条件を満たせません。7件では一度も警報が出ず、残る3件はその他の不一致でした。単一フレームの内訳は同じ順に17件、6件、4件です。
 
@@ -50,7 +50,7 @@
 
 ## 警報の終了時刻だけを変える
 
-[![警報を0.8秒延長すると、一致した転倒が34件から45件、日常動作中の警報時間が95.8秒から129.0秒になった比較画面](images/fall-review/analysis.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)
+[![警報を0.8秒延長すると、一致した転倒が34件から45件、日常動作中の警報時間が95.8秒から129.0秒になった比較画面](images/fall-review/analysis.ja.jpg)](https://vision.atrn.ai/fall-review.html?lang=ja&method=trend&iou=0.3&tail=plus800#analysis)
 
 基本条件での集計と見逃しの内訳は確認済みでした。延長の比較を実行する前に[終了条件5通り](../research/paired-alert-plan.json)を決めました。最初の統合後に、延長なし、0.20秒、0.40秒、0.80秒の延長、最大0.40秒で最初の判定保留時に打ち切る場合を比べます。映像の末尾で切り、接する区間と重なる区間をまとめます。間隔が0.30秒以内の警報をつなぐ処理は最初の1回だけです。
 

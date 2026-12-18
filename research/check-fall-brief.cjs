@@ -6,7 +6,7 @@ const { chromium } = require("playwright-core");
 const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 assert.equal(base.hostname, "127.0.0.1");
 const published = new URL(
-  "https://aetherion-dt.github.io/aetherion-edge-vision/",
+  "https://vision.atrn.ai/",
 );
 const actions = require("../outputs/action-study.json").results.cauca.conditions
   .full.methods;
@@ -125,6 +125,7 @@ const scores = require("../outputs/alert-study.json").results.full["0.3"];
           percent(v.holdRate),
         ]),
       );
+      assert.equal(await p.locator(`main a[href="${entry}"]`).count(), 1);
       for (const href of await p
         .locator("main a")
         .evaluateAll((nodes) => nodes.map((a) => a.href))) {
@@ -133,6 +134,7 @@ const scores = require("../outputs/alert-study.json").results.full["0.3"];
           assert.equal(u.protocol, "https:");
           continue;
         }
+        if (u.href === new URL(entry, base).href) continue;
         if (u.pathname.endsWith(".html") || u.pathname === base.pathname)
           assert.equal(u.searchParams.get("lang"), lang);
       }

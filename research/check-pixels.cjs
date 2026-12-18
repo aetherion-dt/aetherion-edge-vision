@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const report = require("../outputs/decoder-check.json");
 const uri = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const remote =
-  uri.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  uri.href === "https://vision.atrn.ai/";
 assert(remote || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(uri.href));
 const wk = process.env.ENGINE === "webkit",
   run = process.env.PIXEL_RUN === "1";

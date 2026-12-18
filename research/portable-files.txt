@@ -1145,6 +1145,7 @@ research/site_sensitivity.py
 research/site_trial.py
 research/slot-plan.json
 research/slot-runs.json
+research/slot-v1/dispatch.html.txt
 research/slot-v1/dispatch.js.txt
 research/slot-v1/slot-order.css.txt
 research/slot-v1/slot-order.js.txt

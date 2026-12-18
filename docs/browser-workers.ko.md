@@ -4,9 +4,9 @@
 
 네 채널을 함께 재생했을 때 자세 점수를 표시한 횟수는 워커 1개에서 **0/348 (0.0%)**, 2개에서 **1155/1315 (87.8%)**였습니다. 분모는 점수를 표시할 수 있는 갱신 횟수입니다. 사전 기준을 모두 충족한 실행은 **0/4 → 4/4**였습니다. 한 브라우저에서 점수를 얼마나 자주 표시했는지 측정했습니다. 이 실험에서는 탐지 정확도를 평가하지 않았습니다.
 
-[![일곱 가지 채널 조합별 워커 수 비교와 자세 점수, 화재·차량·안전모 관측 기회를 나란히 보여 주는 실제 화면](images/browser-workers/pairs.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers)
+[![일곱 가지 채널 조합별 워커 수 비교와 자세 점수, 화재·차량·안전모 관측 기회를 나란히 보여 주는 실제 화면](images/browser-workers/pairs.ko.jpg)](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers)
 
-[28쌍 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko) · [측정 결과](../outputs/worker-study.json) · [갱신 시각 기록](../research/worker-runs.json)
+[28쌍 비교](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko) · [측정 결과](../outputs/worker-study.json) · [갱신 시각 기록](../research/worker-runs.json)
 
 **나머지 세 채널은 어땠을까요?** 1초 구간 안에서 서로 다른 프레임을 두 번 이상 관측할 수 있었던 비율은 워커 1개에서 47.0%–47.7%, 2개에서 95.0%–100.0%였습니다. 화재·차량·안전모 세 채널과 네 묶음에 걸친 범위입니다. 입력을 두 번 확보해도 탐지에 실패할 수 있습니다.
 
@@ -14,13 +14,13 @@
 
 | 사용 채널 | 워커 1개 | 워커 2개 |
 | --- | ---: | ---: |
-| 화재 · 차량 · 안전모 · 자세 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) |
-| 화재 · 차량 · 자세 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=124&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=124&workers=2&block=1&basis=frame#workers) |
-| 화재 · 안전모 · 자세 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=134&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=134&workers=2&block=1&basis=frame#workers) |
-| 차량 · 안전모 · 자세 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=234&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=234&workers=2&block=1&basis=frame#workers) |
-| 화재 · 자세 | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=14&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=14&workers=2&block=1&basis=frame#workers) |
-| 차량 · 자세 | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=24&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=24&workers=2&block=1&basis=frame#workers) |
-| 안전모 · 자세 | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=34&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=34&workers=2&block=1&basis=frame#workers) |
+| 화재 · 차량 · 안전모 · 자세 | [0/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) |
+| 화재 · 차량 · 자세 | [0/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=124&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=124&workers=2&block=1&basis=frame#workers) |
+| 화재 · 안전모 · 자세 | [0/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=134&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=134&workers=2&block=1&basis=frame#workers) |
+| 차량 · 안전모 · 자세 | [0/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=234&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=234&workers=2&block=1&basis=frame#workers) |
+| 화재 · 자세 | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=14&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=14&workers=2&block=1&basis=frame#workers) |
+| 차량 · 자세 | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=24&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=24&workers=2&block=1&basis=frame#workers) |
+| 안전모 · 자세 | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=34&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ko&feeds=34&workers=2&block=1&basis=frame#workers) |
 
 ## 관측 기회를 세는 방법
 
@@ -39,14 +39,14 @@
 
 | 묶음 | 실행 | 워커 수 | 표시 | 신규/초 | 자세 간격 P95, ms | 화재 | 차량 | 안전모 | 기준 충족 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=1&block=1&basis=frame#workers) | 1 | 0/88 | 0.00 | 671.8 | 47.7% | 47.5% | 47.5% | 13/16 |
-| 1 | [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) | 2 | 300/340 | 2.58 | 175.9 | 100.0% | 100.0% | 100.0% | 16/16 |
-| 2 | [23](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=2&basis=frame#workers) | 2 | 280/320 | 2.47 | 196.2 | 95.0% | 95.5% | 95.3% | 16/16 |
-| 2 | [24](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=1&block=2&basis=frame#workers) | 1 | 0/86 | 0.00 | 673.3 | 47.2% | 47.6% | 47.0% | 13/16 |
-| 3 | [33](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=1&block=3&basis=frame#workers) | 1 | 0/88 | 0.00 | 672.9 | 47.5% | 47.0% | 47.5% | 13/16 |
-| 3 | [34](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=3&basis=frame#workers) | 2 | 294/334 | 2.50 | 181.8 | 100.0% | 99.9% | 99.9% | 16/16 |
-| 4 | [55](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=4&basis=frame#workers) | 2 | 281/321 | 2.42 | 189.1 | 96.9% | 97.0% | 97.2% | 16/16 |
-| 4 | [56](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=1&block=4&basis=frame#workers) | 1 | 0/86 | 0.00 | 675.6 | 47.2% | 47.3% | 47.1% | 13/16 |
+| 1 | [1](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=1&block=1&basis=frame#workers) | 1 | 0/88 | 0.00 | 671.8 | 47.7% | 47.5% | 47.5% | 13/16 |
+| 1 | [2](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) | 2 | 300/340 | 2.58 | 175.9 | 100.0% | 100.0% | 100.0% | 16/16 |
+| 2 | [23](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=2&basis=frame#workers) | 2 | 280/320 | 2.47 | 196.2 | 95.0% | 95.5% | 95.3% | 16/16 |
+| 2 | [24](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=1&block=2&basis=frame#workers) | 1 | 0/86 | 0.00 | 673.3 | 47.2% | 47.6% | 47.0% | 13/16 |
+| 3 | [33](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=1&block=3&basis=frame#workers) | 1 | 0/88 | 0.00 | 672.9 | 47.5% | 47.0% | 47.5% | 13/16 |
+| 3 | [34](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=3&basis=frame#workers) | 2 | 294/334 | 2.50 | 181.8 | 100.0% | 99.9% | 99.9% | 16/16 |
+| 4 | [55](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=4&basis=frame#workers) | 2 | 281/321 | 2.42 | 189.1 | 96.9% | 97.0% | 97.2% | 16/16 |
+| 4 | [56](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=1&block=4&basis=frame#workers) | 1 | 0/86 | 0.00 | 675.6 | 47.2% | 47.3% | 47.1% | 13/16 |
 
 56회에 걸쳐 화면 갱신 **28,990건**, 영상 반복 경계 1,253건, 폐기한 응답 552건을 기록했습니다. 이전 구간의 결과가 뒤늦게 표시된 사례는 0건이었습니다. 4채널 입력부터 화면 요소 갱신까지 지연의 95백분위수는 워커 1개에서 182.5–183.4ms, 2개에서 181.2–195.1ms였습니다. 워커 두 개로 처리한 작업 중 화면에 반영된 작업이 동시에 진행 중이었던 시간은 60초 중 56.79–57.41초입니다. 전송과 대기도 포함됩니다. CPU 사용률과 소비 전력, 디스플레이 자체의 지연은 측정하지 않았습니다.
 
@@ -56,7 +56,7 @@
 
 직접 실행 링크에서 AI를 시작하세요. 공개 영상 네 편을 입력으로 브라우저에서 ONNX 모델을 실행합니다. 이 워커 실험은 카메라나 로컬 파일 접근을 요청하지 않습니다. 아래 화면은 별도 실행을 캡처한 것입니다. 위의 비교표는 저장된 결과를 읽습니다. 실시간 수치는 첫 1분 동안 누적하고 이후 최근 60초로 갱신합니다.
 
-[![Chrome에서 워커 두 개로 실제 WASM 추론을 실행하면서 캡처한 화면](images/browser-workers/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko)
+[![Chrome에서 워커 두 개로 실제 WASM 추론을 실행하면서 캡처한 화면](images/browser-workers/live.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko)
 
 ## 모델 없이 검산하기
 

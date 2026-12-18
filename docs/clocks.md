@@ -2,11 +2,11 @@
 
 # Why does the same frame have three different times?
 
-[**Open the last frame**](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=read&sample=S04&step=4) · [Inspect the next packet](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=trace&sample=S04&packet=1081) · [Try a model on the other recording](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3) · [Mobile view](images/clocks/phone.jpg)
+[**Open the last frame**](https://vision.atrn.ai/clocks.html?lang=en&view=read&sample=S04&step=4) · [Inspect the next packet](https://vision.atrn.ai/clocks.html?lang=en&view=trace&sample=S04&packet=1081) · [Try a model on the other recording](https://vision.atrn.ai/tiles.html?lang=en&view=local&still=s09-3) · [Mobile view](images/clocks/phone.jpg)
 
 In file S04, frame **821** appears **43.315 seconds** into playback. Dividing its zero-based index by the average frame rate gives **33.598 seconds**. The clock visible in the picture advances **170 seconds**. For replay, use the presentation timestamp (PTS). To measure how quickly an alert reached a person, we would also need a verified capture clock and a timestamp at delivery.
 
-[![Three time readings from the same damaged frame. The picture contains a bright band near the bottom.](images/clocks/read.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=read&sample=S04&step=4)
+[![Three time readings from the same damaged frame. The picture contains a bright band near the bottom.](images/clocks/read.jpg)](https://vision.atrn.ai/clocks.html?lang=en&view=read&sample=S04&step=4)
 
 ## Start with the three numbers
 
@@ -16,11 +16,11 @@ In file S04, frame **821** appears **43.315 seconds** into playback. Dividing it
 | File time | Packet 1,080 → decoded frame 821 → PTS 43,315 ms | When to show this frame during playback. The estimate above is 9.717 s earlier. |
 | In-picture clock | 18:07:02 → 18:09:52 | Difference between two displayed readings, in whole seconds. Actual elapsed time at the site is unknown. |
 
-Click **Enlarge time display** to read the embedded digits. Choose [S09](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=read&sample=S09&step=4) at the same decoded frame number. The file times differ by less than 1 ms and the clock display advances 33 seconds. Neither recording establishes clock synchronization. We cannot attribute the discrepancy to a camera fault, acceleration, packet loss in transit or model latency.
+Click **Enlarge time display** to read the embedded digits. Choose [S09](https://vision.atrn.ai/clocks.html?lang=en&view=read&sample=S09&step=4) at the same decoded frame number. The file times differ by less than 1 ms and the clock display advances 33 seconds. Neither recording establishes clock synchronization. We cannot attribute the discrepancy to a camera fault, acceleration, packet loss in transit or model latency.
 
 ## What happens one packet later?
 
-[![Playback inspector at packet 1,081. The final stripe shows the remaining interval without a decoded frame.](images/clocks/gap.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=en&view=trace&sample=S04&packet=1081)
+[![Playback inspector at packet 1,081. The final stripe shows the remaining interval without a decoded frame.](images/clocks/gap.jpg)](https://vision.atrn.ai/clocks.html?lang=en&view=trace&sample=S04&packet=1081)
 
 At 43.355 s a packet exists but there is no decoded picture with that PTS. The display withholds a reading. Jump to the next gap, move one packet at a time with the arrow keys, or use **Largest time difference** to return to the largest absolute difference between nominal and file time. Select a recording on the right to inspect its first gap. Each line spans that file's full video track.
 
@@ -44,9 +44,9 @@ The packet clock starts at zero and uses integer milliseconds. For these files o
 
 ## What can the browser detect at this distance?
 
-[![Chrome running YOLO26s on a public construction still. NMS and SCAHI F2 select slightly different boxes.](images/clocks/inference.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3)
+[![Chrome running YOLO26s on a public construction still. NMS and SCAHI F2 select slightly different boxes.](images/clocks/inference.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=local&still=s09-3)
 
-[Open S09 at 32.886 seconds](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=local&still=s09-3) and press **Analyze this frame**. Pick YOLO26s or YOLO11n. Each takes one full image and four overlapping tiles. Compare the same model outputs under different box merging rules. Selecting another model starts a new comparison when you run it. The score cutoff of 0.005 keeps weak proposals visible. Background objects can receive boxes.
+[Open S09 at 32.886 seconds](https://vision.atrn.ai/tiles.html?lang=en&view=local&still=s09-3) and press **Analyze this frame**. Pick YOLO26s or YOLO11n. Each takes one full image and four overlapping tiles. Compare the same model outputs under different box merging rules. Selecting another model starts a new comparison when you run it. The score cutoff of 0.005 keeps weak proposals visible. Background objects can receive boxes.
 
 The selected box is your reference. IoU here measures how much the other candidate overlaps it. No reference labels exist in this example. You cannot infer accuracy, head count or hard-hat compliance from these boxes. We left the visibly damaged final picture of S04 out of the example picker after visual inspection. Earlier stills may also contain artifacts.
 

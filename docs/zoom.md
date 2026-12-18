@@ -2,13 +2,13 @@
 
 # Where would you look for a person the camera missed?
 
-[Try a sample](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en) · [Use a file](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&view=local&input=file) · [Connect a camera](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&view=local&input=camera) · [All demos](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)
+[Try a sample](https://vision.atrn.ai/zoom.html?lang=en) · [Use a file](https://vision.atrn.ai/zoom.html?lang=en&view=local&input=file) · [Connect a camera](https://vision.atrn.ai/zoom.html?lang=en&view=local&input=camera) · [All demos](https://vision.atrn.ai/explore.html?lang=en)
 
 > Research and teaching only. Never use this for safety decisions. The warehouse scenes are synthetic.
 
 Zoom in on the far side of the pallets. On camera 03 at 2.50 s, RF-DETR Seg Nano finds three of the 19 annotated locations. A second pass over region 04 adds four matches. **Twelve are still missing.** A green outline is the model’s estimate of a person’s shape. Use the reference boxes to see what the model overlooked.
 
-[![Full frame on the left, region 04 on the right with four extra matches](images/zoom/scene.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en)
+[![Full frame on the left, region 04 on the right with four extra matches](images/zoom/scene.jpg)](https://vision.atrn.ai/zoom.html?lang=en)
 
 We chose this example after seeing the results. Try another time or the B render to see the limits. The numbers below refer to this one A frame. One region costs two model calls including the full frame. All 15 cost 16. Equal call counts can still take different amounts of time.
 
@@ -19,15 +19,15 @@ We chose this example after seeing the results. Try another time or the B render
 
 The table counts matched reference boxes, not unique workers. A box can match one annotation at intersection over union (IoU) ≥ 0.50. Each annotation can be used once. The two models use different score cutoffs, inputs and output filters. Their counts are specific to these settings.
 
-[Show the 19 reference boxes](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&refs=1) · [Try YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&model=0) · [Inspect the saved inputs](../outputs/zoom-examples.json)
+[Show the 19 reference boxes](https://vision.atrn.ai/zoom.html?lang=en&refs=1) · [Try YOLO26s](https://vision.atrn.ai/zoom.html?lang=en&model=0) · [Inspect the saved inputs](../outputs/zoom-examples.json)
 
 ## Which patch of motion matters?
 
 On camera 16, render A, at 7.50 s, switch from **Most motion** to **Outside boxes**. The first choice points to region 07. The second ignores movement inside and just outside boxes already found, then selects region 06. With RF-DETR Seg Nano, matches rise from 3 to 5. Both choices leave one box without a match. A moving pallet or a lighting change can also draw the model away from a person.
 
-[![Heat map on camera 16 with a new region highlighted after masking previous detections](images/zoom/motion.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&cam=16&frame=225&motion=1&policy=residual)
+[![Heat map on camera 16 with a new region highlighted after masking previous detections](images/zoom/motion.jpg)](https://vision.atrn.ai/zoom.html?lang=en&cam=16&frame=225&motion=1&policy=residual)
 
-[Most motion](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&cam=16&frame=225&motion=1&policy=motion) · [Outside boxes](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&cam=16&frame=225&motion=1&policy=residual) · [Sweep all 15 regions](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=all) · [Compare renders](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225)
+[Most motion](https://vision.atrn.ai/zoom.html?lang=en&cam=16&frame=225&motion=1&policy=motion) · [Outside boxes](https://vision.atrn.ai/zoom.html?lang=en&cam=16&frame=225&motion=1&policy=residual) · [Sweep all 15 regions](https://vision.atrn.ai/zoom.html?lang=en&policy=all) · [Compare renders](https://vision.atrn.ai/warehouse.html?lang=en&cam=16&frame=225)
 
 There is also a counterexample on camera 03. Both automatic rules point to 05, where RF-DETR Seg Nano reaches just 4 matches. The manually chosen 04 reaches 7, and all 15 reach 8. The 04 choice used information an automatic selector would not have.
 
@@ -39,14 +39,14 @@ There is also a counterexample on camera 03. Both automatic rules point to 05, w
 
 The example opens with **Precomputed** results. Select **Run AI** to load ONNX Runtime Web and the chosen model. The page verifies the files, runs a worker and reports the backend used. WebGPU can share work with WASM. A fallback can be slower. Change the sample, model or region to clear the live result. **Saved results** returns to the saved predictions.
 
-[![Chrome after running the same detector with WASM](images/zoom/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en)
+[![Chrome after running the same detector with WASM](images/zoom/live.jpg)](https://vision.atrn.ai/zoom.html?lang=en)
 
 - **Local file.** Choose a supported video or JPEG, PNG or WebP. Press Play before Run AI for continuous sampling. A paused frame runs once. Motion needs prior frames. Seeking clears the history. With no annotations, the counts are proposals only.
 - **Camera.** The link never requests permission on its own. Choose Connect camera to request video only. Leaving the tab, disconnecting, a muted track or a stalled signal clears the camera and its results. These tests used simulated camera input. We did not test a physical camera here.
 - **Timing.** The analyzed picture stays paired with its own boxes. The age label starts when the page copies the frame. It excludes device buffering. The displayed motion interval is the actual spacing of samples, which can differ from 0.50 s. The image is fitted inside 1920 × 1080 with padding.
 - **Privacy.** File contents, camera frames and names stay in the tab. There is no persistent person ID or face matching. A model mask does not anonymize a person. The hosted version contacts the site and downloads runtime code and weights on demand. Only open footage you have permission to use. Use the offline option for an isolated network.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en"><img src="images/zoom/phone.jpg" width="340" alt="Phone layout with counts followed by the wide shot and enlarged crop"></a>
+<a href="https://vision.atrn.ai/zoom.html?lang=en"><img src="images/zoom/phone.jpg" width="340" alt="Phone layout with counts followed by the wide shot and enlarged crop"></a>
 
 ## Do the downloaded weights preserve what the original model sees?
 
@@ -62,11 +62,11 @@ Two checks use the same 12 previously seen validation images. They cover three c
 
 ## One more crop on four other pairs
 
-[**Open the study**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy) · [Region choices](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=maps#zStudy) · [CPU timings](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=times#zStudy) · [Recount in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy)
+[**Open the study**](https://vision.atrn.ai/zoom.html?lang=en&study=1#zStudy) · [Region choices](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=maps#zStudy) · [CPU timings](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=times#zStudy) · [Recount in your browser](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=verify#zStudy)
 
 **One extra crop across 76 camera views.** In four other synthetic scene pairs, YOLO26s followed motion outside boxes it had already found. It matched **0 of 2,872** small boxes in both renders. A random region averaged **1.73** matches. Following motion lowered paired recall by **0.06 percentage points** and added **2.09 unmatched predictions per 100 images** across all sizes.
 
-[![Measured matches from both renders, gains and losses for the prespecified rule](images/zoom/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy)
+[![Measured matches from both renders, gains and losses for the prespecified rule](images/zoom/study.jpg)](https://vision.atrn.ai/zoom.html?lang=en&study=1#zStudy)
 
 **Does zero mean the detector saw no people?** With the motion rule, YOLO26s matched 67 small boxes in A alone and four in B alone. None overlapped across renders. Even using every region, it matched 277 in A and 25 in B, with only 22 in common. RF-DETR Seg Nano matched five in common with the motion rule. The same reference coordinates can cover very different visual detail. The comparison cannot isolate the cause of a miss.
 
@@ -111,7 +111,7 @@ Y = YOLO26s and R = RF-DETR Seg Nano. AB, A, B and Ø count a small reference in
 
 Masking previously found people changed the chosen region on 466 of 2,280 YOLO26s images and 456 RF-DETR images. The two renders led to the same masked-motion choice in 499 and 489 of the 1,140 pairs, respectively.
 
-[![How often each of 15 regions was selected with and without masking](images/zoom/tiles.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=maps#zStudy)
+[![How often each of 15 regions was selected with and without masking](images/zoom/tiles.jpg)](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=maps#zStudy)
 
 ### Which part depends on the scoring rule?
 
@@ -164,7 +164,7 @@ Two fresh CPU decodes and 72,960 model calls per run, excluding warm-up. **0 of 
 
 The browser verifies the hashes and recomputes 2 detectors × 8 choices × 5 scoring settings. It also lets you inspect each moment. Clicking a point brings up its match in A and B. The copied link records a box number valid only for that moment. No images are fetched by the study-only link. Alternatively run Python from the repository root.
 
-[![Recount of all settings and a location diagram for one synthetic moment](images/zoom/recount.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy)
+[![Recount of all settings and a location diagram for one synthetic moment](images/zoom/recount.jpg)](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=verify#zStudy)
 
 [Results](../outputs/zoom-results.json) · [Reference boxes and detector outputs](../outputs/zoom-proposals.json) · [Independent JavaScript recount](../zoom-counts.js) · [Reproducible captures](../research/capture-zoom-study.cjs)
 
@@ -176,13 +176,13 @@ python3 research/zoom_score.py --check outputs
 
 <summary>Phone view</summary>
 
-[![Study summary on a phone](images/zoom/narrow.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy)
+[![Study summary on a phone](images/zoom/narrow.jpg)](https://vision.atrn.ai/zoom.html?lang=en&study=1#zStudy)
 
 </details>
 
 A separate learned-selector experiment was specified during data collection, before inspecting predictions. It leaves this primary comparison unchanged. [Follow-up plan](https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json)
 
-**Can a model learn where to zoom?** With one extra crop and YOLO26s, the motion rule matched **0** small boxes in both synthetic views. Learning from the other scenes raised that to **11 of 2,872 (0.38%)**. For RF-DETR Seg Nano the count stayed at **5**. Four gains canceled out four losses. [Results and weights](selector.md) · [RF-DETR misses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Try learned selection](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1)
+**Can a model learn where to zoom?** With one extra crop and YOLO26s, the motion rule matched **0** small boxes in both synthetic views. Learning from the other scenes raised that to **11 of 2,872 (0.38%)**. For RF-DETR Seg Nano the count stayed at **5**. Four gains canceled out four losses. [Results and weights](selector.md) · [RF-DETR misses](https://vision.atrn.ai/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Try learned selection](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1)
 
 ## Reproduce the checks
 

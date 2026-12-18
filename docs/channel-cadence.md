@@ -2,15 +2,15 @@
 
 [English](channel-cadence.md) · [한국어](channel-cadence.ko.md) · [日本語](channel-cadence.ja.md)
 
-[Inspect recorded timings](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=en) · [Run on your device](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&lang=en) · [Evaluate fall alerts separately](pose-actions.md#intervals)
+[Inspect recorded timings](https://vision.atrn.ai/timing.html?layout=four&provider=WASM&repeat=1&lang=en) · [Run on your device](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&lang=en) · [Evaluate fall alerts separately](pose-actions.md#intervals)
 
-In two follow-up studies we [checked frame timestamps](frame-clock.md) in four runs and [varied the scroll position](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test) in six more. We keep those results separate from the 70 runs below.
+In two follow-up studies we [checked frame timestamps](frame-clock.md) in four runs and [varied the scroll position](https://vision.atrn.ai/timing.html?lang=en#viewport-test) in six more. We keep those results separate from the 70 runs below.
 
-[Follow-up with four processing orders](reserved-turns.md) · [Reserved turns](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve)
+[Follow-up with four processing orders](reserved-turns.md) · [Reserved turns](https://vision.atrn.ai/timing.html?lang=en&order=reserve&group=1&basis=frame#reserve)
 
 **The monitor can show a recent frame while the motion model has lost its history.** The display treats a result as recent for 3.5 seconds. A gap of more than 550 ms in video time clears the motion history for that track. In the two short four-channel WASM trials with the default rotation, the pose feed updated but displayed no TCN score. Adapting the schedule let the browser show a score on 87.1% and 89.6% of eligible updates. The other feeds were sampled less often. We kept rotation as the default.
 
-[![Recorded 75-second trials with three channel orders and an eight-second timeline.](images/cadence/timing.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=en)
+[![Recorded 75-second trials with three channel orders and an eight-second timeline.](images/cadence/timing.jpg)](https://vision.atrn.ai/timing.html?layout=four&provider=WASM&repeat=1&lang=en)
 
 ## Four inputs at normal speed
 
@@ -27,7 +27,7 @@ The four feeds show fire (`roof`), a vehicle (`tipper`), construction work (`cra
 
 **Check what other channels lose.** We asked how often two observations would fall inside a hypothetical one-second interval on the vehicle feed. In WASM this was possible for 37.5% and 43.4% of possible start times with rotation, and for 0% in both runs with either form of pose priority. With WebGPU it was 100% in all six runs. These fractions describe sampling opportunities. There were no annotated vehicle events in this test.
 
-The [coverage calculation](../research/opportunity-plan.json) was added after looking at early timing results. Place the start time uniformly over all positions where the whole interval fits between the first and last measured samples of one loop. For a duration `L` and `k` samples, take the union of `[tᵢ₊ₖ₋₁ − L, tᵢ]` clipped to those positions. Use the total length across loops as denominator. No eligible starting time means the value is unavailable. The [browser](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#window) lets you change the duration and required observations.
+The [coverage calculation](../research/opportunity-plan.json) was added after looking at early timing results. Place the start time uniformly over all positions where the whole interval fits between the first and last measured samples of one loop. For a duration `L` and `k` samples, take the union of `[tᵢ₊ₖ₋₁ − L, tᵢ]` clipped to those positions. Use the total length across loops as denominator. No eligible starting time means the value is unavailable. The [browser](https://vision.atrn.ai/timing.html?lang=en#window) lets you change the duration and required observations.
 
 ## Two 30-minute runs per backend
 
@@ -40,11 +40,11 @@ The [timing plan](../research/cadence-plan.json) tests the adaptive order only i
 | 3 · WebGPU | 68.4 | 29,176 / 31,425 | 92.8% | 3.99 | 71.6 | Pass |
 | 4 · WASM | 370.2 | 4,544 / 5,096 | 89.2% | 2.52 | 1107.1 | Pass |
 
-**Only WebGPU met all four targets in both runs on this machine.** The first WASM run missed on visibility. In 14 of its 30 one-minute windows, fewer than 85% of eligible updates showed a score. At [10–11 minutes](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=en#long) the score appeared on just 50 of 121 updates (41.3%). The second WASM run stayed between 87.7% and 89.7% minute by minute. The pass criterion applies to an entire run. The minute view shows when it varied.
+**Only WebGPU met all four targets in both runs on this machine.** The first WASM run missed on visibility. In 14 of its 30 one-minute windows, fewer than 85% of eligible updates showed a score. At [10–11 minutes](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=en#long) the score appeared on just 50 of 121 updates (41.3%). The second WASM run stayed between 87.7% and 89.7% minute by minute. The pass criterion applies to an entire run. The minute view shows when it varied.
 
 A visible score can be an earlier result. In the first WebGPU run, 7,201 of 30,080 displayed scores were newly computed. This is why the chart separates visibility from fresh scores per second. Across the 62 main runs, the display agreed with the recorded state on all 365,517 updates. This checks the display logic. It says nothing about whether a fall occurred.
 
-[![Minute-by-minute view with separate targets and measured results.](images/cadence/sustained.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=en#long)
+[![Minute-by-minute view with separate targets and measured results.](images/cadence/sustained.jpg)](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=en#long)
 
 ## If the two pose feeds trade places
 
@@ -63,9 +63,9 @@ In the two-pose layout we kept fire and vehicle and replaced the construction sc
 
 **The sign stayed the same on WebGPU.** The forward clip showed a score 12.9 to 15.1 percentage points more often on eligible updates across the four runs. Neither pose stream had a gap over 550 ms. The backward clip had 151 to 162 updates per run that were still building a sequence, compared with 74 to 88 for the forward clip. Both clips produced a new score on every complete loop. Switching channels alone did not remove the difference.
 
-**WASM varied more.** In the two swapped runs ([2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=dual&provider=WASM&lang=en#swap-2) and [7](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=dual&provider=WASM&lang=en#swap-7)), only one new score appeared across both feeds combined, outside the complete loops. The pose gap P95 exceeded 550 ms on both feeds in all four WASM runs. The sign varied or the difference vanished. The 19,676 updates belong to this follow-up alone. These runs cannot isolate an ordering effect from changes in processing load or the recordings themselves.
+**WASM varied more.** In the two swapped runs ([2](https://vision.atrn.ai/timing.html?layout=dual&provider=WASM&lang=en#swap-2) and [7](https://vision.atrn.ai/timing.html?layout=dual&provider=WASM&lang=en#swap-7)), only one new score appeared across both feeds combined, outside the complete loops. The pose gap P95 exceeded 550 ms on both feeds in all four WASM runs. The sign varied or the difference vanished. The 19,676 updates belong to this follow-up alone. These runs cannot isolate an ordering effect from changes in processing load or the recordings themselves.
 
-[![Eight additional runs, grouped by backend and channel position.](images/cadence/swap.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=en#swap)
+[![Eight additional runs, grouped by backend and channel position.](images/cadence/swap.jpg)](https://vision.atrn.ai/timing.html?provider=WebGPU&lang=en#swap)
 
 Expand a run to inspect each pose feed. For complete loops, measure from the first displayed sample of the loop to its first fresh score, using video time. Omit partial loops at the start and end. The median includes only loops with a fresh score. We also report how many complete loops never had one.
 

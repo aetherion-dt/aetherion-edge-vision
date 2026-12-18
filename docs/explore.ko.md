@@ -2,17 +2,17 @@
 
 [English](explore.md) · **한국어** · [日本語](explore.ja.md)
 
-[데모 찾기](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)를 열면 여섯 장면이 먼저 나옵니다. **미리보기 확대**를 끄면 주변 상황을 더 넓게 볼 수 있습니다. 미리보기를 확대해도 모델에 입력할 영상은 바뀌지 않습니다.
+[데모 찾기](https://vision.atrn.ai/explore.html?lang=ko)를 열면 여섯 장면이 먼저 나옵니다. **미리보기 확대**를 끄면 주변 상황을 더 넓게 볼 수 있습니다. 미리보기를 확대해도 모델에 입력할 영상은 바뀌지 않습니다.
 
-[![공사 현장, 주차장 화재, 연출한 낙상의 세 시점 등 여섯 장면](images/explore/gallery.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
+[![공사 현장, 주차장 화재, 연출한 낙상의 세 시점 등 여섯 장면](images/explore/gallery.ko.jpg)](https://vision.atrn.ai/explore.html?lang=ko)
 
 <sub>Arman Keresh · IITU v1 · CC BY 4.0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [영상 출처, 편집 내역과 이용 조건](../media/SOURCES.ko.md)</sub>
 
 ## 같은 사람을 두 화면에서 비교하기
 
-[자세 모델 두 개 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　**두 화면**을 선택하면 같은 시각의 결과를 나란히 봅니다. **뼈대만**을 누르면 원본이 가려집니다. 개인 입력을 끊으려면 사각형 종료 버튼을 누르세요.
+[자세 모델 두 개 실행](https://vision.atrn.ai/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　**두 화면**을 선택하면 같은 시각의 결과를 나란히 봅니다. **뼈대만**을 누르면 원본이 가려집니다. 개인 입력을 끊으려면 사각형 종료 버튼을 누르세요.
 
-[화면을 옮겨도 같은 자세가 나올까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　멀리서 찍은 공사 현장에서 미리 계산한 결과를 둘러보세요. 숫자가 달라지는 프레임을 찾아 그 자리에서 두 모델을 실행해 볼 수 있습니다.
+[화면을 옮겨도 같은 자세가 나올까요?](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　멀리서 찍은 공사 현장에서 미리 계산한 결과를 둘러보세요. 숫자가 달라지는 프레임을 찾아 그 자리에서 두 모델을 실행해 볼 수 있습니다.
 
 [사용법·집계·한계](camera-lab.ko.md)
 
@@ -20,18 +20,18 @@
 
 | 표시 | 첫 동작 |
 | --- | --- |
-| **브라우저 추론** | [멀리 있는 작업자 찾기](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3)에서 모델을 고르고 **이 장면 분석**을 누르세요. 모델 하나가 전체 사진과 겹치는 네 조각을 분석합니다. 같은 후보를 두 방식으로 합쳐 봅니다. 이 사진에는 채점용 정답 상자가 없습니다. |
-| **결과 재생** | [연출한 낙상 다시 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)는 원본 영상을 불러오지 않고 관절 그림과 저장된 결과만 사용합니다. 이 예시에서 두 규칙이 처음 반응한 3.80초와 4.20초를 오가며 확인하세요. |
-| **연구 결과** | [JPEG 압축 실험](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko&condition=jpeg#quality)을 열고 기준을 정할 때 보지 않은 사진에서 결과가 어떻게 바뀌었는지 살펴보세요. 차트를 볼 때 모델을 실행하지 않습니다. |
-| **도구·안내** | [사건 구간 기록](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&tick=8#anWorkspace)에서 먼저 시작과 끝을 표시하고 모델 결과를 열어 비교하세요. 불확실한 구간은 구분해서 기록합니다. |
+| **브라우저 추론** | [멀리 있는 작업자 찾기](https://vision.atrn.ai/tiles.html?lang=ko&view=local&still=s09-3)에서 모델을 고르고 **이 장면 분석**을 누르세요. 모델 하나가 전체 사진과 겹치는 네 조각을 분석합니다. 같은 후보를 두 방식으로 합쳐 봅니다. 이 사진에는 채점용 정답 상자가 없습니다. |
+| **결과 재생** | [연출한 낙상 다시 보기](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)는 원본 영상을 불러오지 않고 관절 그림과 저장된 결과만 사용합니다. 이 예시에서 두 규칙이 처음 반응한 3.80초와 4.20초를 오가며 확인하세요. |
+| **연구 결과** | [JPEG 압축 실험](https://vision.atrn.ai/evidence.html?lang=ko&condition=jpeg#quality)을 열고 기준을 정할 때 보지 않은 사진에서 결과가 어떻게 바뀌었는지 살펴보세요. 차트를 볼 때 모델을 실행하지 않습니다. |
+| **도구·안내** | [사건 구간 기록](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8#anWorkspace)에서 먼저 시작과 끝을 표시하고 모델 결과를 열어 비교하세요. 불확실한 구간은 구분해서 기록합니다. |
 
 ## 공개 예시에서 내 카메라로
 
-1. [웹캠과 브라우저 추론](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=camera&mode=run)을 함께 고르면 카메라 입력을 받는 실험만 보입니다. 녹화 파일은 [내 파일](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=file&mode=run)로 찾으세요. 검색 조건을 바꿔도 카메라가 켜지거나 모델이 실행되지 않습니다.
+1. [웹캠과 브라우저 추론](https://vision.atrn.ai/explore.html?lang=ko&input=camera&mode=run)을 함께 고르면 카메라 입력을 받는 실험만 보입니다. 녹화 파일은 [내 파일](https://vision.atrn.ai/explore.html?lang=ko&input=file&mode=run)로 찾으세요. 검색 조건을 바꿔도 카메라가 켜지거나 모델이 실행되지 않습니다.
 2. 해당 실험을 열어 입력을 선택하고 추론을 시작합니다. 촬영과 분석 권한이 있는 장소에서만 카메라 사용을 허용하세요. 처음 실행하면 추론 엔진과 가중치를 내려받을 수 있습니다. 인터넷 없이 시연하려면 [장치·오프라인 설치 안내](hardware.ko.md)를 먼저 읽으세요.
-3. 4채널 화면에는 [선별 사건 다시 보기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko&clip=inspect)와 [실시간 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko&clip=inspect&view=monitor)가 있습니다. 선별한 사건은 서로 다른 시각에 촬영한 예시입니다. 실시간 관제는 영상이 재생 중이어도 **AI 시작**을 눌러야 분석합니다. 메타데이터만 보관하면 메모리에 있던 이벤트 캡처도 지워집니다.
+3. 4채널 화면에는 [선별 사건 다시 보기](https://vision.atrn.ai/dispatch.html?lang=ko&clip=inspect)와 [실시간 관제](https://vision.atrn.ai/dispatch.html?lang=ko&clip=inspect&view=monitor)가 있습니다. 선별한 사건은 서로 다른 시각에 촬영한 예시입니다. 실시간 관제는 영상이 재생 중이어도 **AI 시작**을 눌러야 분석합니다. 메타데이터만 보관하면 메모리에 있던 이벤트 캡처도 지워집니다.
 
-[![웹캠 입력으로 좁힌 다크 테마 화면. 카메라 사용 권한을 요청하기 전입니다.](images/explore/camera.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko&input=camera&mode=run)
+[![웹캠 입력으로 좁힌 다크 테마 화면. 카메라 사용 권한을 요청하기 전입니다.](images/explore/camera.ko.jpg)](https://vision.atrn.ai/explore.html?lang=ko&input=camera&mode=run)
 
 ## 같은 자리로 돌아오기
 

@@ -4,9 +4,9 @@
 
 세 모델에 **촬영분마다 첫 사진 한 장씩, 같은 11장**을 입력했습니다. 주차장 한 곳에서 촬영한 사진에 표시된 사람 상자 177개와 자동차 상자 679개가 기준입니다. 여러 장에 같은 사람과 차가 나올 수 있습니다. 웹에서는 사전 추론 결과만 표시합니다. 사진을 불러오거나 브라우저에서 모델을 실행하지 않습니다.
 
-[![전체·좌우·중앙 겹침·9분할의 재현율, 정밀도, 오탐과 장당 처리 시간을 보여 주는 실제 비교 화면](images/parking-aerial/compare.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[![전체·좌우·중앙 겹침·9분할의 재현율, 정밀도, 오탐과 장당 처리 시간을 보여 주는 실제 비교 화면](images/parking-aerial/compare.ko.jpg)](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
-[96개 조합 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [입력 매니페스트](../outputs/aerial-inputs.json) · [계획서](../research/aerial-plan.json) · [JSON](../outputs/aerial-study.json)
+[96개 조합 비교하기](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [입력 매니페스트](../outputs/aerial-inputs.json) · [계획서](../research/aerial-plan.json) · [JSON](../outputs/aerial-study.json)
 
 ## 주 분석
 
@@ -14,9 +14,9 @@
 
 | 모델 | 정탐 / 177 | 재현율 | 오탐 | 추가 / 놓침 | 증가 / 동일 / 감소 | 장당 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
-| [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
-| [RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
+| [YOLO11n](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
+| [YOLO26s](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
+| [RT-DETRv4-S](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
 
 화살표는 전체 화면에서 중앙 겹침으로 바꾼 결과입니다. 추가와 놓침은 두 방식 중 한쪽만 맞힌 주석 상자 수입니다. 증가·동일·감소는 정탐 수가 늘거나 같거나 줄어든 사진 수입니다. 사진이나 예측을 보고 고르지 않고 11장을 모두 넣었습니다.
 
@@ -36,44 +36,44 @@
 
 비율은 사진마다 평균을 내지 않고 상자를 모두 합산해 구합니다. 예측이 한 건도 없어 정밀도를 정의할 수 없을 때처럼 분모가 0인 값은 대시로 표시합니다. 웹과 CSV에서는 0.15, 0.51, 0.65도 확인할 수 있습니다. 0.51은 이전 COCO 사람 검출 실험의 기준입니다. 이번 자료에 맞춰 임곗값을 조정하지 않았습니다. 이 사진만으로 모델 우열, 새 현장의 신뢰도, 사건 탐지나 추적 성능을 판단할 수 없습니다.
 
-### [사람 · 177](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+### [사람 · 177](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
 | 모델 | 분할 | 정탐 | 오탐 | 미탐 | 정밀도 | 재현율 | 중앙선 | 장당 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=full&still=1) | 1 | 2 | 176 | 33.3% | 0.6% | 0/3 | 23.0 |
-| YOLO11n | [좌우 반씩](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=halves&still=1) | 25 | 9 | 152 | 73.5% | 14.1% | 0/3 | 46.1 |
-| YOLO11n | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 24 | 8 | 153 | 75.0% | 13.6% | 0/3 | 46.5 |
-| YOLO11n | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=grid&still=1) | 57 | 12 | 120 | 82.6% | 32.2% | 1/3 | 201.4 |
-| YOLO26s | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=full&still=1) | 18 | 9 | 159 | 66.7% | 10.2% | 0/3 | 44.0 |
-| YOLO26s | [좌우 반씩](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=halves&still=1) | 52 | 19 | 125 | 73.2% | 29.4% | 0/3 | 88.8 |
-| YOLO26s | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=squares&still=1) | 51 | 24 | 126 | 68.0% | 28.8% | 0/3 | 88.9 |
-| YOLO26s | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=grid&still=1) | 81 | 25 | 96 | 76.4% | 45.8% | 2/3 | 392.2 |
-| RT-DETRv4-S | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=full&still=1) | 51 | 44 | 126 | 53.7% | 28.8% | 1/3 | 78.3 |
-| RT-DETRv4-S | [좌우 반씩](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=halves&still=1) | 81 | 48 | 96 | 62.8% | 45.8% | 1/3 | 156.8 |
-| RT-DETRv4-S | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 81 | 51 | 96 | 61.4% | 45.8% | 2/3 | 157.2 |
-| RT-DETRv4-S | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=grid&still=1) | 112 | 55 | 65 | 67.1% | 63.3% | 3/3 | 703.8 |
+| YOLO11n | [전체 화면](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=full&still=1) | 1 | 2 | 176 | 33.3% | 0.6% | 0/3 | 23.0 |
+| YOLO11n | [좌우 반씩](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=halves&still=1) | 25 | 9 | 152 | 73.5% | 14.1% | 0/3 | 46.1 |
+| YOLO11n | [중앙 겹침](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 24 | 8 | 153 | 75.0% | 13.6% | 0/3 | 46.5 |
+| YOLO11n | [9분할](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=grid&still=1) | 57 | 12 | 120 | 82.6% | 32.2% | 1/3 | 201.4 |
+| YOLO26s | [전체 화면](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=full&still=1) | 18 | 9 | 159 | 66.7% | 10.2% | 0/3 | 44.0 |
+| YOLO26s | [좌우 반씩](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=halves&still=1) | 52 | 19 | 125 | 73.2% | 29.4% | 0/3 | 88.8 |
+| YOLO26s | [중앙 겹침](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=squares&still=1) | 51 | 24 | 126 | 68.0% | 28.8% | 0/3 | 88.9 |
+| YOLO26s | [9분할](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=person&cut=0.35&view=grid&still=1) | 81 | 25 | 96 | 76.4% | 45.8% | 2/3 | 392.2 |
+| RT-DETRv4-S | [전체 화면](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=full&still=1) | 51 | 44 | 126 | 53.7% | 28.8% | 1/3 | 78.3 |
+| RT-DETRv4-S | [좌우 반씩](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=halves&still=1) | 81 | 48 | 96 | 62.8% | 45.8% | 1/3 | 156.8 |
+| RT-DETRv4-S | [중앙 겹침](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 81 | 51 | 96 | 61.4% | 45.8% | 2/3 | 157.2 |
+| RT-DETRv4-S | [9분할](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=person&cut=0.35&view=grid&still=1) | 112 | 55 | 65 | 67.1% | 63.3% | 3/3 | 703.8 |
 
-### [자동차 · 679](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=squares&still=1)
+### [자동차 · 679](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=squares&still=1)
 
 | 모델 | 분할 | 정탐 | 오탐 | 미탐 | 정밀도 | 재현율 | 중앙선 | 장당 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=full&still=1) | 179 | 11 | 500 | 94.2% | 26.4% | 16/52 | 23.0 |
-| YOLO11n | [좌우 반씩](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=halves&still=1) | 325 | 44 | 354 | 88.1% | 47.9% | 15/52 | 46.1 |
-| YOLO11n | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=squares&still=1) | 328 | 24 | 351 | 93.2% | 48.3% | 27/52 | 46.5 |
-| YOLO11n | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=grid&still=1) | 363 | 52 | 316 | 87.5% | 53.5% | 30/52 | 201.4 |
-| YOLO26s | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=full&still=1) | 302 | 18 | 377 | 94.4% | 44.5% | 24/52 | 44.0 |
-| YOLO26s | [좌우 반씩](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=halves&still=1) | 431 | 51 | 248 | 89.4% | 63.5% | 21/52 | 88.8 |
-| YOLO26s | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=squares&still=1) | 442 | 23 | 237 | 95.1% | 65.1% | 35/52 | 88.9 |
-| YOLO26s | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=grid&still=1) | 489 | 84 | 190 | 85.3% | 72.0% | 41/52 | 392.2 |
-| RT-DETRv4-S | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=full&still=1) | 371 | 4 | 308 | 98.9% | 54.6% | 30/52 | 78.3 |
-| RT-DETRv4-S | [좌우 반씩](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=halves&still=1) | 469 | 48 | 210 | 90.7% | 69.1% | 23/52 | 156.8 |
-| RT-DETRv4-S | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=squares&still=1) | 469 | 22 | 210 | 95.5% | 69.1% | 34/52 | 157.2 |
-| RT-DETRv4-S | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=grid&still=1) | 530 | 161 | 149 | 76.7% | 78.1% | 47/52 | 703.8 |
+| YOLO11n | [전체 화면](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=full&still=1) | 179 | 11 | 500 | 94.2% | 26.4% | 16/52 | 23.0 |
+| YOLO11n | [좌우 반씩](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=halves&still=1) | 325 | 44 | 354 | 88.1% | 47.9% | 15/52 | 46.1 |
+| YOLO11n | [중앙 겹침](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=squares&still=1) | 328 | 24 | 351 | 93.2% | 48.3% | 27/52 | 46.5 |
+| YOLO11n | [9분할](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=car&cut=0.35&view=grid&still=1) | 363 | 52 | 316 | 87.5% | 53.5% | 30/52 | 201.4 |
+| YOLO26s | [전체 화면](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=full&still=1) | 302 | 18 | 377 | 94.4% | 44.5% | 24/52 | 44.0 |
+| YOLO26s | [좌우 반씩](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=halves&still=1) | 431 | 51 | 248 | 89.4% | 63.5% | 21/52 | 88.8 |
+| YOLO26s | [중앙 겹침](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=squares&still=1) | 442 | 23 | 237 | 95.1% | 65.1% | 35/52 | 88.9 |
+| YOLO26s | [9분할](https://vision.atrn.ai/parking.html?lang=ko&model=scale&target=car&cut=0.35&view=grid&still=1) | 489 | 84 | 190 | 85.3% | 72.0% | 41/52 | 392.2 |
+| RT-DETRv4-S | [전체 화면](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=full&still=1) | 371 | 4 | 308 | 98.9% | 54.6% | 30/52 | 78.3 |
+| RT-DETRv4-S | [좌우 반씩](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=halves&still=1) | 469 | 48 | 210 | 90.7% | 69.1% | 23/52 | 156.8 |
+| RT-DETRv4-S | [중앙 겹침](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=squares&still=1) | 469 | 22 | 210 | 95.5% | 69.1% | 34/52 | 157.2 |
+| RT-DETRv4-S | [9분할](https://vision.atrn.ai/parking.html?lang=ko&model=rtv4&target=car&cut=0.35&view=grid&still=1) | 530 | 161 | 149 | 76.7% | 78.1% | 47/52 | 703.8 |
 
 <details>
 <summary>데스크톱 전체 화면 캡처</summary>
 
-[![사진별 변화와 세 모델의 주 분석 결과가 포함된 실제 전체 화면](images/parking-aerial/page.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[![사진별 변화와 세 모델의 주 분석 결과가 포함된 실제 전체 화면](images/parking-aerial/page.ko.jpg)](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
 </details>
 

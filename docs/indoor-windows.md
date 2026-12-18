@@ -2,13 +2,13 @@
 
 # What changes when every camera gets 175 seconds?
 
-[Compare observation times](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&window=first35#inWindow) · [See all 30 pairs tie](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart) · [Results](../outputs/indoor-windows.json)
+[Compare observation times](https://vision.atrn.ai/plume.html?view=indoor&lang=en&window=first35#inWindow) · [See all 30 pairs tie](https://vision.atrn.ai/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart) · [Results](../outputs/indoor-windows.json)
 
 > Research and teaching only. Do not use these results to make safety decisions or trigger alarms.
 
 On 10 August, six fire experiments and five controls give us 30 pairs. **A model that saw only the length of each recording ranked the fire experiment higher in 28 pairs.** That raises a question about the recording schedule. We repeated the comparison using just the first 175 seconds of each session, the length of the shortest recording.
 
-[![The first 175 seconds of R22 with a gap in the sensor record. The chart on the right compares four ways of scoring the same experiments.](images/indoor-windows/duration.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en#inWindow)
+[![The first 175 seconds of R22 with a gap in the sensor record. The chart on the right compares four ways of scoring the same experiments.](images/indoor-windows/duration.jpg)](https://vision.atrn.ai/plume.html?view=indoor&lang=en#inWindow)
 
 **Adding sensors made a bigger difference, even as both rankings got worse.** The camera score fell from 93.3% to 68.3%. With sensors it fell from 100.0% to 88.3%. The gap grew from 6.7 to 20.0 percentage points because the camera alone lost more ground.
 
@@ -33,17 +33,17 @@ We compare one fire experiment with one control recorded on the same day. Give o
 
 ## A better average with less information
 
-[Set camera scores below 0.25 to zero.](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart) In the first 175 seconds, both camera features now equal zero for all 11 sessions on 10 August. Each feature is a 95th percentile, so a short spike can vanish from the summary.
+[Set camera scores below 0.25 to zero.](https://vision.atrn.ai/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart) In the first 175 seconds, both camera features now equal zero for all 11 sessions on 10 August. Each feature is a 95th percentile, so a short spike can vanish from the summary.
 
 <img src="images/indoor-windows/phone.jpg" width="316" alt="The camera-only score reaches 75.0% across both dates even though all 30 pairs on 10 August tie">
 
 - Originally, ten higher scores and two ties earned 11 points out of 30.
 - Now all 30 pairs tie, earning 15 points. The four pairs on 4 August still earn four points. The two-day average rises from 68.3% to 75.0%.
-- The change affects stored camera scores only. It says nothing about the numerical precision of the model weights or the right threshold for an alert. [Restore the original scores](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C#iwChart) and check all three counts.
+- The change affects stored camera scores only. It says nothing about the numerical precision of the model weights or the right threshold for an alert. [Restore the original scores](https://vision.atrn.ai/plume.html?view=indoor&lang=en&rank=C#iwChart) and check all three counts.
 
 ## Why move the labels?
 
-[Recompute in the browser](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&shuffle=1#iwControls) to try every way of assigning labels while keeping each day's totals fixed. Five assignments on 4 August and 462 on 10 August give 2,310 combinations, including the recorded one. Training never uses labels from the day under evaluation.
+[Recompute in the browser](https://vision.atrn.ai/plume.html?view=indoor&lang=en&shuffle=1#iwControls) to try every way of assigning labels while keeping each day's totals fixed. Five assignments on 4 August and 462 on 10 August give 2,310 combinations, including the recorded one. Training never uses labels from the day under evaluation.
 
 ![Distribution of the difference after adding sensors for the first 175 seconds. In 275 assignments the difference was at least as large as observed.](images/indoor-windows/shuffle.jpg)
 
@@ -56,7 +56,7 @@ We had already seen the [full-recording results](indoor.md) when we published th
 - For each of 33 recordings we used the full timeline and three lengths at the start, middle and end of the paired observations. Each of the ten windows was tested with the original scores, with scores rounded to two decimals, and with values below 0.25 reset to zero. That gives 30 conditions.
 - We used 60, 120 and 175 seconds. Each camera input summarizes one YOLO26s 928 score every five seconds, separately for flame and smoke. Each of six sensor inputs measures the gap between its 95th and 5th percentiles. The final 95 seconds of R22 lack sensor readings. Short windows stop before this gap. Full duration includes it. No missing readings were filled in.
 - We held out a whole date at a time, refitting the class-balanced ridge model and its feature scaling on the remaining dates. The browser checks all 3,960 signed scores, covering 30 conditions, four inputs and 33 recordings. The label chart starts with a saved distribution. Run the calculation locally to check five distributions against the saved frequencies at every exact score, including ties.
-- [Excluding the empty room](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&empty=0#iwChart) changes the pair counts only. Over the first 175 seconds the camera scores 65.6%. Sensors alone and sensors plus video both score 89.6%. Whether the combined input ranks above sensors alone depends on this single control.
+- [Excluding the empty room](https://vision.atrn.ai/plume.html?view=indoor&lang=en&empty=0#iwChart) changes the pair counts only. Over the first 175 seconds the camera scores 65.6%. Sensors alone and sensors plus video both score 89.6%. Whether the combined input ranks above sensors alone depends on this single control.
 
 ## Reproduce the comparison
 

@@ -2,17 +2,17 @@
 
 [English](frame-clock.md) · [한국어](frame-clock.ko.md) · [日本語](frame-clock.ja.md)
 
-[フレーム時刻を比べる](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#frame-time) · [表示する段を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test) · [手元のブラウザで計測する](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja)
+[フレーム時刻を比べる](https://vision.atrn.ai/timing.html?lang=ja#frame-time) · [表示する段を切り替える](https://vision.atrn.ai/timing.html?lang=ja#viewport-test) · [手元のブラウザで計測する](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja)
 
 **1台のMacで記録した1,406回の更新のうち1,057回（75.2%）で、推論に使ったフレームの時刻と再生位置に25ミリ秒以上の差がありました。** カメラと手元のファイルは計測対象外です。以前に公開した[70回の計測](channel-cadence.ja.md)とは別の実験です。
 
 ## 手元の端末で試す
 
-1. [処理間隔の実験](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja)で **AI 開始** を押します。初回はモデルをダウンロードします。
+1. [処理間隔の実験](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja)で **AI 開始** を押します。初回はモデルをダウンロードします。
 2. フレーム時刻の欄でCH 04を選びます。推論に使ったフレームの時刻と取得時の再生位置を比べてください。もう一方の欄は、取得後にAIの処理が完了し、ページに結果が書き込まれるまでの経過時間です。
 3. 4つの映像がすべて見える位置までスクロールし、チャンネルを切り替えます。欄を閉じると計測値は消去されます。フレーム時刻を取得できない場合は「—」と表示します。モデルの時間基準は従来どおり再生位置です。
 
-[![実際のChromeでチャンネル4のフレーム時刻と入力後の経過時間を並べた画面](images/frame-clock/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja)
+[![実際のChromeでチャンネル4のフレーム時刻と入力後の経過時間を並べた画面](images/frame-clock/live.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ja)
 
 推論用のキャンバスにコピーする`VideoFrame`から、時刻を示す`timestamp`を読み取ります。コピー直後にフレームを解放します。再生位置には取得直前の`video.currentTime`を使います。この2つの値は映像内の位置を表します。時刻差に処理時間やディスプレイの表示遅延を加算することはできません。
 
@@ -22,7 +22,7 @@
 
 Chrome 159.0.8154.59とONNX Runtime WebのWASMを使い、公開映像4本を等速で繰り返し再生しました。表示領域は1440×1024です。チャンネルは火災、車両、ヘルメット、姿勢の順に固定しました。毎回ブラウザを新しく起動し、各チャンネルが最低3回更新された後の60秒間を計測しました。
 
-[![処理順を切り替えた4回の計測で、チャンネルごとの更新回数と時刻差の中央値を比較した図](images/frame-clock/channels.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#frame-time)
+[![処理順を切り替えた4回の計測で、チャンネルごとの更新回数と時刻差の中央値を比較した図](images/frame-clock/channels.ja.jpg)](https://vision.atrn.ai/timing.html?lang=ja#frame-time)
 
 | 回 | 処理順 | 火災 | 車両 | ヘルメット | 姿勢 | 新しい姿勢スコア | 絶対差の中央値 | 95パーセンタイル |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Chrome 159.0.8154.59とONNX Runtime WebのWASMを使い、公開映像4本を等
 
 どの条件でも計測パネルの高さを160ピクセル以上に保ち、スムーズスクロールとスクロール位置の自動補正をオフにしました。スクロール中も動画の再生を続けました。
 
-[![記録した値を使って表示領域の内外を比較する図。動画のフレームは含みません。](images/frame-clock/viewport.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test)
+[![記録した値を使って表示領域の内外を比較する図。動画のフレームは含みません。](images/frame-clock/viewport.ja.jpg)](https://vision.atrn.ai/timing.html?lang=ja#viewport-test)
 
 | チャンネル | 片方の段を表示したときの画面内 | 4つとも表示 | 画面外 | 対応差の中央値 |
 |---|---:|---:|---:|---:|

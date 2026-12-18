@@ -2,9 +2,9 @@
 
 # 불꽃은 보이는데 센서 기록이 끊겼습니다
 
-[영상에서 직접 확인하기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R22&frame=275) · [드라이아이스로 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R15&models=1) · [날짜별 결과 비교](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&sensors=0&mat=R32&ctrl=R27#inCompare)
+[영상에서 직접 확인하기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R22&frame=275) · [드라이아이스로 바꿔 보기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R15&models=1) · [날짜별 결과 비교](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&sensors=0&mat=R32&ctrl=R27#inCompare)
 
-**[30쌍이 모두 동점인데 평균이 오른 이유](indoor-windows.ko.md)** · [직접 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart)
+**[30쌍이 모두 동점인데 평균이 오른 이유](indoor-windows.ko.md)** · [직접 바꿔 보기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart)
 
 > 연구와 교육을 위한 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.
 
@@ -16,7 +16,7 @@
 
 1. 무음 영상 여섯 편 중 하나를 고릅니다. 눈금이 있는 세 시점으로 바로 이동하거나, 원하는 장면에서 멈춰도 됩니다. CPU 그래프는 원본에서 5초마다 한 장씩 분석한 결과입니다. 재생 중에는 세 표본 중 현재 위치와 가장 가까운 값을 보여 줍니다. 재생만으로는 AI 모델을 실행하지 않습니다.
 2. **AI 비교**를 누릅니다. 브라우저가 선택한 ONNX 모델과 추론 엔진을 내려받습니다. 두 모델에 멈춘 프레임 전체(1280 × 720)와 같은 프레임에서 자른 영역(640 × 360)을 차례로 넣습니다. **1×와 2×**를 바꾸면 영상, 점수, 감지 상자가 함께 전환됩니다. 확대할 범위는 영상마다 미리 지정했습니다. 확대하면 주변 정보가 빠집니다. 원래 없던 세부 정보를 복원하는 기능은 없습니다.
-3. **설정**에서 분석 대상과 모델 조합, 추론 엔진을 바꿔 보세요. 실선은 A, 점선은 B입니다. 선택한 종류에서 모델별 최고 점수가 0.25 이상일 때만 상자를 그립니다. 다른 프레임으로 옮기면 이전 결과가 사라집니다. [내 동영상이나 웹캠](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ko)으로도 실험할 수 있습니다.
+3. **설정**에서 분석 대상과 모델 조합, 추론 엔진을 바꿔 보세요. 실선은 A, 점선은 B입니다. 선택한 종류에서 모델별 최고 점수가 0.25 이상일 때만 상자를 그립니다. 다른 프레임으로 옮기면 이전 결과가 사라집니다. [내 동영상이나 웹캠](https://vision.atrn.ai/plume.html?view=local&task=smoke&lang=ko)으로도 실험할 수 있습니다.
 
 <img src="images/indoor/phone.ko.jpg" width="330" alt="드라이아이스 영상에서 D-Fire와 Lookout을 실행한 휴대폰 크기의 Chrome 화면">
 
@@ -24,16 +24,16 @@
 
 | 장면 | 살펴볼 점 |
 | --- | --- |
-| [R22 · 폴리우레탄](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R22&frame=275) | 센서 기록이 비어 있는 동안에도 불꽃이 보입니다. |
-| [R03 · 면 로프](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R03) | 작은 불꽃을 확대하면 그 주변의 어떤 정보가 사라질까요? |
-| [R15 · 드라이아이스](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R15&models=1&zoom=2) | 연기 점수가 한 번 오른 뒤에도 계속 높게 유지될까요? |
-| [R28 · 가습기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R28) | 연소 실험 없이 가습기에서 물안개가 나오는 대조 장면입니다. |
-| [R23 · 목재](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R23) | 화면이 뿌옇다는 사실만으로는 발화 시점을 알 수 없습니다. |
-| [R33 · 시야 가림](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&take=R33) | 화면 변화가 거의 없습니다. 적외선 기록은 어떻게 달라지는지 보세요. |
+| [R22 · 폴리우레탄](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R22&frame=275) | 센서 기록이 비어 있는 동안에도 불꽃이 보입니다. |
+| [R03 · 면 로프](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R03) | 작은 불꽃을 확대하면 그 주변의 어떤 정보가 사라질까요? |
+| [R15 · 드라이아이스](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R15&models=1&zoom=2) | 연기 점수가 한 번 오른 뒤에도 계속 높게 유지될까요? |
+| [R28 · 가습기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R28) | 연소 실험 없이 가습기에서 물안개가 나오는 대조 장면입니다. |
+| [R23 · 목재](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R23) | 화면이 뿌옇다는 사실만으로는 발화 시점을 알 수 없습니다. |
+| [R33 · 시야 가림](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&take=R33) | 화면 변화가 거의 없습니다. 적외선 기록은 어떻게 달라지는지 보세요. |
 
 ## 두 번 연속 신호가 있어야 한다면?
 
-[실험 33회 전체 보기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&record=R22&slot=51#inExplore)에서 모델과 점수 기준, 필요한 관측 횟수를 바꿀 수 있습니다. 영상만 보는 집계에서는 5초 구간마다 불꽃이나 연기 중 하나라도 기준에 도달하면 표시합니다. Lookout은 연기만 봅니다. 여러 번 표시해도 한 실험은 한 건으로 셉니다.
+[실험 33회 전체 보기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&record=R22&slot=51#inExplore)에서 모델과 점수 기준, 필요한 관측 횟수를 바꿀 수 있습니다. 영상만 보는 집계에서는 5초 구간마다 불꽃이나 연기 중 하나라도 기준에 도달하면 표시합니다. Lookout은 연기만 봅니다. 여러 번 표시해도 한 실험은 한 건으로 셉니다.
 
 ![연소 실험 24회와 대조 실험 9회의 신호, R22 센서 공백 속에서도 남아 있는 카메라 점수](images/indoor/gap.ko.jpg)
 
@@ -62,14 +62,14 @@ YOLO26s에 928픽셀로 입력했을 때 두 번 연속 확인하면 드라이�
 
 **8월 10일에는 녹화 길이만 써도 30쌍 중 28쌍에서 연소 실험 점수가 높았습니다.** 실험 일정과 조명, 같은 공간에서 촬영한 점 등이 결과에 영향을 줄 수 있습니다. 영상과 센서를 함께 썼을 때 모든 쌍에서 순서가 맞았지만 기준을 0으로 고정하면 연소 실험 R23과 R32는 기준에 미달했습니다. 다른 현장에서도 효과가 있을지는 추가 검증이 필요합니다.
 
-[영상만 선택한 화면](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&sensors=0&mat=R32&ctrl=R27#inCompare)에서 순서가 뒤집힌 네 칸은 모두 시야가 가려진 R32와 R33에 있습니다. **영상과 센서**로 바꾼 다음 한 칸을 누르면 두 실험의 기록으로 이동할 수 있습니다. 브라우저가 공개된 평가 점수 132개를 다시 계산해 일치 여부를 확인한 뒤 표를 표시합니다. 개별 센서 선택은 추가 탐색용입니다.
+[영상만 선택한 화면](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&sensors=0&mat=R32&ctrl=R27#inCompare)에서 순서가 뒤집힌 네 칸은 모두 시야가 가려진 R32와 R33에 있습니다. **영상과 센서**로 바꾼 다음 한 칸을 누르면 두 실험의 기록으로 이동할 수 있습니다. 브라우저가 공개된 평가 점수 132개를 다시 계산해 일치 여부를 확인한 뒤 표를 표시합니다. 개별 센서 선택은 추가 탐색용입니다.
 
 ![영상만 사용했을 때 대조 실험의 점수가 더 높았던 네 칸과 녹화 길이 대조 결과](images/indoor/pairs.ko.jpg)
 
 ## 검증 방법과 해석 범위
 
 - **자료와 시간 구간**　[MmodalFire 1판](https://doi.org/10.6084/m9.figshare.28804448.v1)의 장시간 영상 파일 28개를 조사했습니다. 실험 일지와 센서 기록을 맞춰 33회로 묶었습니다. [데이터 논문](https://doi.org/10.1038/s41597-026-06810-6)에서 편집한 영상 단위와 다릅니다. 5초 구간 4,584개 중 4,565개에 센서 기록이 충분했습니다. R22에서 연속으로 비어 있던 19구간을 추정값으로 채우지 않았습니다.
-- **시계 확인**　키프레임에 찍힌 날짜와 시각을 읽어 구간 시작 후 2초를 우선하고 다음으로 1초, 3초 순서로 골랐습니다. 기준보다 1초 이른 프레임이 2,282장, 일치한 프레임이 2,295장, 1초 늦은 프레임이 7장입니다. 실제 장비 시계가 동기화됐는지는 확인할 수 없습니다. CPU 분석 전에 시계와 실험실 표기를 가렸습니다. 실험 범위 밖에 있는 손상된 영상 뒷부분은 사전에 제외했습니다. [시점을 앞뒤로 30초씩 옮긴 결과](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko#inTiming)는 상관관계를 살펴보는 용도입니다. 이 값으로 경보 지연을 알 수 없습니다.
+- **시계 확인**　키프레임에 찍힌 날짜와 시각을 읽어 구간 시작 후 2초를 우선하고 다음으로 1초, 3초 순서로 골랐습니다. 기준보다 1초 이른 프레임이 2,282장, 일치한 프레임이 2,295장, 1초 늦은 프레임이 7장입니다. 실제 장비 시계가 동기화됐는지는 확인할 수 없습니다. CPU 분석 전에 시계와 실험실 표기를 가렸습니다. 실험 범위 밖에 있는 손상된 영상 뒷부분은 사전에 제외했습니다. [시점을 앞뒤로 30초씩 옮긴 결과](https://vision.atrn.ai/plume.html?view=indoor&lang=ko#inTiming)는 상관관계를 살펴보는 용도입니다. 이 값으로 경보 지연을 알 수 없습니다.
 - **관측값**　5초 동안 매초 40행 이상의 기록이 있어야 합니다. 센서 여섯 채널 각각에서 5초간 값의 중앙값을 구했습니다. 가운데 값이 두 개면 작은 쪽을 씁니다. 단위는 기기 출력값 그대로입니다. 영상은 YOLO26s 928의 불꽃과 연기 점수별 95백분위수를, 센서는 채널별 95백분위수와 5백분위수 차이를 사용했습니다. 실험 한 회를 요약하는 과정에서 시간 순서는 사라집니다.
 - **학습과 채점**　학습 자료로만 평균과 표준편차를 구했습니다. 두 집단에 같은 가중치를 두고 규제 강도 0.25로 릿지 회귀를 학습했습니다. 녹화 길이는 별도 모델에서만 사용했습니다. 날짜별 AUC에서 동점은 절반으로 세고 날짜별 결과를 같은 비중으로 평균합니다. 별도 기준값 검사에서는 점수가 0 이상일 때 표시합니다.
 - **반복 실행**　같은 기기에서 원본 압축을 두 번 따로 풀어 각 27,504회씩 CPU로 추론했습니다. 구간별 수치와 입력·출력 전체의 해시가 일치했습니다. 앞선 시도는 1,068회 후 프레임 선택 과정에서 중단됐습니다. 부분 점수는 쓰지 않았습니다. 선택 코드를 고친 뒤 원본 시각을 모두 다시 확인했습니다. 예시 영상은 채점 후 골랐습니다.

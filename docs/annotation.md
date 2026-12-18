@@ -2,11 +2,11 @@
 
 # Where would you mark the start of the event?
 
-[**Try a scene without predictions ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=site)　·　[See the fire at 2.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[Compare hard-hat signals](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anLesson)　·　[Field intake](../research/field-intake.md)
+[**Try a scene without predictions ↗**](https://vision.atrn.ai/annotation.html?lang=en&clip=site)　·　[See the fire at 2.80 s](https://vision.atrn.ai/annotation.html?lang=en&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[Compare hard-hat signals](https://vision.atrn.ai/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anLesson)　·　[Field intake](../research/field-intake.md)
 
 At 0.40 s in the road work clip, look at the worker on the right. One model draws a **17 × 17 pixel** box over a hard hat. The other gives no signal. Can you judge what the worker is wearing at the original size?
 
-[![An actual Chrome view of a parking lot fire. Two crops show the same pixels and two different flame boxes. Marius Nilsen, CC BY 3.0.](images/annotation/scene.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=windsor&tick=56&reveal=1#anWorkspace)
+[![An actual Chrome view of a parking lot fire. Two crops show the same pixels and two different flame boxes. Marius Nilsen, CC BY 3.0.](images/annotation/scene.jpg)](https://vision.atrn.ai/annotation.html?lang=en&clip=windsor&tick=56&reveal=1#anWorkspace)
 
 ## Try it in the browser
 
@@ -15,7 +15,7 @@ At 0.40 s in the road work clip, look at the worker on the right. One model draw
 3. For an optional size estimate, switch on **Measure height** and drag vertically, or type a whole number at that frame. Zoom changes the display only. It saves a height and time, with no spatial coordinates.
 4. Select **Add interval**, then compare beneath the list. If there was nothing to mark, record that explicitly. You can also explore the AI signals first. That view only describes the model outputs. Practice files cannot be submitted as field reviews.
 
-[![Signals from two PPE models on the road work excerpt. Eight of 40 samples and zero of 40.](images/annotation/compare.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anLesson)
+[![Signals from two PPE models on the road work excerpt. Eight of 40 samples and zero of 40.](images/annotation/compare.jpg)](https://vision.atrn.ai/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anLesson)
 
 ## What is being counted?
 
@@ -23,20 +23,20 @@ Each cell counts samples with a signal over all scheduled samples in one **previ
 
 | Clip | Category and methods, in order | Positive samples | Original and license |
 |---|---|---|---|
-| [Parking lot fire](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=windsor&reveal=1) | Flame · 640 / fire + smoke 320 | 37/40 · 38/40 | [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · CC BY 3.0 |
-| [Parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=parking&reveal=1) | Vehicle · YOLO11n / YOLO26n | 30/30 · 30/30 | [Supercircuits](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · Public domain |
-| [Road work](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=paver&reveal=1) | Hard hat · YOLO11n PPE / YOLO26s PPE | 8/40 · 0/40 | [Alexis Jazz](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · CC BY 4.0 |
-| [Track work](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=railcrew&reveal=1) | Hard hat · same pair | 2/40 · 0/40 | [ŠJů, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) · CC BY 4.0 |
-| [Warehouse](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=warehouse&reveal=1) | Smoke · fire + smoke 320 only | 40/40 | [Huangdan2060](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · CC BY 3.0 |
-| [Staged fall](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=forward&reveal=1) | Single pose / pose sequence | 17/33 · 17/33 | [Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed](https://zenodo.org/records/12921216) · CC BY 4.0 |
-| [Work crew](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=site&reveal=1) | Uncovered head · YOLO11n PPE / YOLO26s PPE | 11/27 · 1/27 | [Akum20](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · CC0 |
-| [Road traffic](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=berlin&reveal=1) | Vehicle · YOLO11n / YOLO26n | 40/40 · 40/40 | [LarsMueller](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm) · CC0 |
+| [Parking lot fire](https://vision.atrn.ai/annotation.html?lang=en&clip=windsor&reveal=1) | Flame · 640 / fire + smoke 320 | 37/40 · 38/40 | [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · CC BY 3.0 |
+| [Parking lot](https://vision.atrn.ai/annotation.html?lang=en&clip=parking&reveal=1) | Vehicle · YOLO11n / YOLO26n | 30/30 · 30/30 | [Supercircuits](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · Public domain |
+| [Road work](https://vision.atrn.ai/annotation.html?lang=en&clip=paver&reveal=1) | Hard hat · YOLO11n PPE / YOLO26s PPE | 8/40 · 0/40 | [Alexis Jazz](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · CC BY 4.0 |
+| [Track work](https://vision.atrn.ai/annotation.html?lang=en&clip=railcrew&reveal=1) | Hard hat · same pair | 2/40 · 0/40 | [ŠJů, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) · CC BY 4.0 |
+| [Warehouse](https://vision.atrn.ai/annotation.html?lang=en&clip=warehouse&reveal=1) | Smoke · fire + smoke 320 only | 40/40 | [Huangdan2060](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · CC BY 3.0 |
+| [Staged fall](https://vision.atrn.ai/annotation.html?lang=en&clip=forward&reveal=1) | Single pose / pose sequence | 17/33 · 17/33 | [Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed](https://zenodo.org/records/12921216) · CC BY 4.0 |
+| [Work crew](https://vision.atrn.ai/annotation.html?lang=en&clip=site&reveal=1) | Uncovered head · YOLO11n PPE / YOLO26s PPE | 11/27 · 1/27 | [Akum20](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · CC0 |
+| [Road traffic](https://vision.atrn.ai/annotation.html?lang=en&clip=berlin&reveal=1) | Vehicle · YOLO11n / YOLO26n | 40/40 · 40/40 | [LarsMueller](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm) · CC0 |
 
 The fall is staged. Both rules read the same [saved pose decisions](../outputs/alert-playback.json) on the original 5 Hz schedule. Gray hatching denotes an undecided sample or an uncertain mark. The period of descent can end while a pose signal is still active. Impact and time on the floor are optional separate fields.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anWorkspace"><img src="images/annotation/phone.jpg" width="316" alt="Road work at 0.40 s, zoomed 4× in a phone-sized Chrome viewport. Alexis Jazz, CC BY 4.0."></a>
+<a href="https://vision.atrn.ai/annotation.html?lang=en&clip=paver&tick=8&reveal=1#anWorkspace"><img src="images/annotation/phone.jpg" width="316" alt="Road work at 0.40 s, zoomed 4× in a phone-sized Chrome viewport. Alexis Jazz, CC BY 4.0."></a>
 
-The public page downloads the selected excerpt, public thumbnails and [saved signals](../outputs/practice-signals.json). It does the matching locally. **No live inference runs on this page.** [Run a model locally in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1). No preview of an original private recording is available on the practice site.
+The public page downloads the selected excerpt, public thumbnails and [saved signals](../outputs/practice-signals.json). It does the matching locally. **No live inference runs on this page.** [Run a model locally in your browser](https://vision.atrn.ai/focus.html?lang=en&sample=bridge&at=9&slot=1). No preview of an original private recording is available on the practice site.
 
 ### Reading the comparison
 

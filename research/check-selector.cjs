@@ -4,7 +4,7 @@ const pw = require("playwright-core"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
 const root = new URL(process.argv[2] || "http://127.0.0.1:8787/"),
-  live = root.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  live = root.href === "https://vision.atrn.ai/";
 assert(live || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href));
 const wk = process.env.ENGINE === "webkit",
   entry = new URL("selector.html?lang=en", root).href;

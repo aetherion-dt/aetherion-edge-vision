@@ -2,7 +2,7 @@
 
 # 同じ動画の4秒地点で、なぜ判定が変わったのか
 
-[**手元のブラウザーで試す**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=local&sample=bridge&at=4&model=ppe) · [倉庫での評価と対応付けのルール](ceiling.ja.md) · [測定結果](../outputs/ceiling-agreement.json) · [比較手順](../research/ceiling-decode-plan.json)
+[**手元のブラウザーで試す**](https://vision.atrn.ai/ceiling.html?lang=ja&view=local&sample=bridge&at=4&model=ppe) · [倉庫での評価と対応付けのルール](ceiling.ja.md) · [測定結果](../outputs/ceiling-agreement.json) · [比較手順](../research/ceiling-decode-plan.json)
 
 1. **読み込んで実行**を選びます。ブラウザーが動画の1フレームを読み、人物を検出して姿勢を推定し、保護具を探します。初回はモデルのダウンロードに時間がかかります。
 2. 1番の枠で**基準の画素で再実行**を選びます。今度はCPUでの事前計算に使った画像を可逆圧縮のPNGから読み込みます。[ファイルと復元後のRGBAの値](../outputs/ceiling-reference.json)を検証してから、同じモデルを実行します。この操作を試せるのは公開動画の橋の工事現場、4秒地点だけです。

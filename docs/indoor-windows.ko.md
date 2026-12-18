@@ -2,13 +2,13 @@
 
 # 모든 실험의 처음 175초만 보면 무엇이 달라질까요?
 
-[직접 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&window=first35#inWindow) · [30쌍이 모두 동점인 화면](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart) · [계산 결과](../outputs/indoor-windows.json)
+[직접 비교하기](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&window=first35#inWindow) · [30쌍이 모두 동점인 화면](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart) · [계산 결과](../outputs/indoor-windows.json)
 
 > 연구와 교육을 위한 실험입니다. 실제 안전 판정이나 화재 경보에 쓰지 마세요.
 
 8월 10일에 기록한 연소 실험 6회와 대조 실험 5회를 하나씩 짝지으면 30쌍이 됩니다. **녹화 길이만으로도 28쌍에서 연소 실험의 점수가 더 높았습니다.** 실험 일정이 결과에 어떤 영향을 주는지 확인하기 위해 모든 기록의 처음 175초만 남겨 다시 계산했습니다. 가장 짧은 실험에 맞춘 길이입니다.
 
-[![첫 175초를 선택한 화면. 왼쪽은 R22의 영상 점수와 센서 기록 공백, 오른쪽은 네 가지 입력의 순위 비교입니다.](images/indoor-windows/duration.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko#inWindow)
+[![첫 175초를 선택한 화면. 왼쪽은 R22의 영상 점수와 센서 기록 공백, 오른쪽은 네 가지 입력의 순위 비교입니다.](images/indoor-windows/duration.ko.jpg)](https://vision.atrn.ai/plume.html?view=indoor&lang=ko#inWindow)
 
 **영상에 센서를 더했을 때의 차이는 커졌지만, 두 순위 점수는 모두 낮아졌습니다.** 영상만 사용하면 93.3%에서 68.3%로, 영상과 센서를 함께 쓰면 100.0%에서 88.3%로 내려갔습니다. 두 입력 방식의 격차가 6.7%p에서 20.0%p로 커진 건 영상만 쓴 쪽이 더 크게 떨어졌기 때문입니다.
 
@@ -33,17 +33,17 @@
 
 ## 더 구별하기 어려워졌는데 평균이 오릅니다
 
-[영상 점수가 0.25 미만일 때 0으로 바꿔 보세요.](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart) 영상만 쓴 경우 8월 10일의 11개 실험에서 불꽃과 연기 점수의 95백분위수가 모두 0이 됩니다. 높은 점수가 잠깐 있었더라도 이 요약값에 남지 않을 수 있습니다.
+[영상 점수가 0.25 미만일 때 0으로 바꿔 보세요.](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&rank=C&precision=cut#iwChart) 영상만 쓴 경우 8월 10일의 11개 실험에서 불꽃과 연기 점수의 95백분위수가 모두 0이 됩니다. 높은 점수가 잠깐 있었더라도 이 요약값에 남지 않을 수 있습니다.
 
 <img src="images/indoor-windows/phone.ko.jpg" width="316" alt="8월 10일의 30쌍이 모두 동점이 돼도 두 날짜의 영상 순위 점수는 75.0%인 모바일 화면">
 
 - 원래는 연소 실험이 높은 10쌍과 동점 2쌍으로 30점 만점에 11점이었습니다.
 - 낮은 점수를 버리니 30쌍 모두 동점이 되어 15점을 얻었습니다. 8월 4일은 그대로 4점 만점입니다. 두 날짜의 평균은 68.3%에서 75.0%로 올랐습니다.
-- 이 변경은 저장된 **영상 점수**에만 적용합니다. 모델 가중치의 정밀도를 바꾼 실험도, 경보 기준을 정하는 실험도 아닙니다. [원래 점수로 복원](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&rank=C#iwChart)하면 세 칸이 어떻게 바뀌는지 보세요.
+- 이 변경은 저장된 **영상 점수**에만 적용합니다. 모델 가중치의 정밀도를 바꾼 실험도, 경보 기준을 정하는 실험도 아닙니다. [원래 점수로 복원](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&rank=C#iwChart)하면 세 칸이 어떻게 바뀌는지 보세요.
 
 ## 라벨을 바꿔 보는 이유
 
-[브라우저에서 다시 계산](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&shuffle=1#iwControls)을 누르면 날짜별 연소·대조 실험 수를 유지하면서 라벨을 배치하는 모든 경우를 계산합니다. 8월 4일의 5가지와 8월 10일의 462가지를 조합하면 원래 배치를 포함해 2,310가지입니다. 평가할 날의 라벨은 학습에 사용하지 않습니다.
+[브라우저에서 다시 계산](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&shuffle=1#iwControls)을 누르면 날짜별 연소·대조 실험 수를 유지하면서 라벨을 배치하는 모든 경우를 계산합니다. 8월 4일의 5가지와 8월 10일의 462가지를 조합하면 원래 배치를 포함해 2,310가지입니다. 평가할 날의 라벨은 학습에 사용하지 않습니다.
 
 ![처음 175초에서 영상에 센서를 더한 차이의 분포. 원래 차이 이상인 경우는 2,310가지 중 275가지입니다.](images/indoor-windows/shuffle.ko.jpg)
 
@@ -56,7 +56,7 @@
 - 33회 각각에서 전체 기록 또는 앞·가운데·끝의 60초, 120초, 175초를 사용했습니다. 10가지 구간 선택에 원래 점수, 소수점 둘째 자리로 반올림한 점수, 0.25 미만을 0으로 바꾼 점수를 적용해 30가지 조건을 만들었습니다.
 - 영상은 5초마다 한 장씩 분석한 YOLO26s 928의 불꽃·연기 점수를 따로 요약했습니다. 센서는 6개 채널 각각에서 95백분위수와 5백분위수의 차이를 썼습니다. 처음과 끝은 영상과 센서를 모두 확인할 수 있는 구간이 기준입니다. R22의 마지막 95초는 채우지 않았습니다. 전체 길이 기준에는 이 시간도 포함됩니다.
 - 평가할 날짜를 통째로 빼고 나머지 날짜에서 두 집단의 총 가중치를 같게 한 릿지 회귀를 다시 맞췄습니다. 표준화도 학습 자료만 사용했습니다. 웹 화면에서 먼저 확인한 수치 3,960개는 30가지 조건 × 입력 4종 × 실험 33회의 부호 있는 점수입니다. 라벨 배치별 분포는 저장된 결과를 먼저 보여 주며, 다시 계산하면 전체와 동점을 포함한 모든 구간별 빈도를 대조합니다.
-- [빈 방을 제외한 비교](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ko&empty=0#iwChart)는 순위를 셀 때만 해당 대조 실험을 뺍니다. 첫 175초의 영상 단독 점수는 65.6%, 센서만 쓴 점수와 두 입력을 합친 점수는 모두 89.6%입니다. 빈 방 한 건으로 두 방식의 순위 차이가 달라집니다.
+- [빈 방을 제외한 비교](https://vision.atrn.ai/plume.html?view=indoor&lang=ko&empty=0#iwChart)는 순위를 셀 때만 해당 대조 실험을 뺍니다. 첫 175초의 영상 단독 점수는 65.6%, 센서만 쓴 점수와 두 입력을 합친 점수는 모두 89.6%입니다. 빈 방 한 건으로 두 방식의 순위 차이가 달라집니다.
 
 ## 재현 방법
 

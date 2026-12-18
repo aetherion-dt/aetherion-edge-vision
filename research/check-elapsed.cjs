@@ -12,7 +12,7 @@ assert(
     !url.password &&
     !url.search &&
     !url.hash) ||
-    url.href === "https://aetherion-dt.github.io/aetherion-edge-vision/",
+    url.href === "https://vision.atrn.ai/",
 );
 const apple = process.env.ENGINE === "webkit";
 const production = url.protocol === "https:";

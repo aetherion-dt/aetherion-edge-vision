@@ -2,13 +2,13 @@
 
 # Can a camera learn where to zoom?
 
-[**Compare the two rules**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en) · [Gained matches](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&filter=gain#slStudy) · [RF-DETR losses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Test another detector](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf) · [Try it on an image](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1)
+[**Compare the two rules**](https://vision.atrn.ai/selector.html?lang=en) · [Gained matches](https://vision.atrn.ai/selector.html?lang=en&filter=gain#slStudy) · [RF-DETR losses](https://vision.atrn.ai/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Test another detector](https://vision.atrn.ai/selector.html?lang=en&detector=rf) · [Try it on an image](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1)
 
 > Research and education only. All study images are synthetic. Do not use for safety decisions.
 
 **If you can zoom in just once, where should you look?** On 2,872 small boxes across paired synthetic views, YOLO26s matched **0** in both renders using the motion rule. A selector trained on the other scenes matched **11 (0.38%)**. It still missed **2,861** in at least one view. Across all sizes, there were **0.75 fewer unmatched predictions per 100 images**. With RF-DETR Seg Nano the total stayed at **5**, but four new matches replaced four that were lost.
 
-[![New and lost matches, with a schematic of the same camera at one instant](images/selector/compare.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en)
+[![New and lost matches, with a schematic of the same camera at one instant](images/selector/compare.jpg)](https://vision.atrn.ai/selector.html?lang=en)
 
 **The effect changes with height.** YOLO26s gained 11 paired matches at 1–47 px and 30 at 48–95 px, but lost 27 at 96 px and above. That leaves **14 more matches across 7,260 boxes**. For RF-DETR Seg Nano the three net changes were 0, +67 and −36. We set the small-box test in advance. The other bands show what the choice can cost.
 
@@ -18,7 +18,7 @@ Start with a new match for YOLO26s or a lost match for RF-DETR. Choose a camera 
 
 <summary>Phone view</summary>
 
-[![Choose one of 15 regions on a phone](images/selector/mobile.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en#slStudy)
+[![Choose one of 15 regions on a phone](images/selector/mobile.jpg)](https://vision.atrn.ai/selector.html?lang=en#slStudy)
 
 </details>
 
@@ -69,7 +69,7 @@ Location alone matched **2** of the small references with YOLO26s. Using only mo
 
 The first three numeric columns give matches in both renders for 2,872, 1,998 and 2,390 references respectively. Unmatched counts cover all 2,280 images. The next column restricts that count to 196 empty images. The last two columns count shared locations across renders and changes relative to motion. For the random reference we average all 15 shared locations analytically. The shifted control moves each training target seven places round a 15-position cycle. It is a diagnostic control.
 
-[![Selected regions, reasons for missed boxes and the control methods](images/selector/folds.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en)
+[![Selected regions, reasons for missed boxes and the control methods](images/selector/folds.jpg)](https://vision.atrn.ai/selector.html?lang=en)
 
 ## What could one more crop recover?
 
@@ -90,11 +90,11 @@ During training only, try the same window in both renders. Use the increase in p
 
 ## Run the model on another image
 
-[RF-DETR Seg Nano · WASM / WebGPU](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1) · [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=0&refs=1) · [Local video](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&view=local&input=file&start=learned&model=0) · [Camera](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&view=local&input=camera&start=learned&model=0) · [Original test](zoom.md)
+[RF-DETR Seg Nano · WASM / WebGPU](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1) · [YOLO26s](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=0&refs=1) · [Local video](https://vision.atrn.ai/zoom.html?lang=en&view=local&input=file&start=learned&model=0) · [Camera](https://vision.atrn.ai/zoom.html?lang=en&view=local&input=camera&start=learned&model=0) · [Original test](zoom.md)
 
 After evaluation we fitted one new selector per detector using all four pairs. Those coefficients are used only by the separate zoom demo. The first view uses stored detector outputs for the 020/021 gallery. Choose **Run AI** to execute the detector on this device. The capture below is an actual browser run in WASM. No gallery prediction enters the tables above.
 
-[![RF-DETR Seg Nano and a learned selector running in the browser with WASM on a different synthetic image](images/selector/run.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1)
+[![RF-DETR Seg Nano and a learned selector running in the browser with WASM on a different synthetic image](images/selector/run.jpg)](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1)
 
 For a local test, choose a video you have permission to use or explicitly connect a camera. Let it play so the model can compare with an earlier frame. This option needs motion and a full-frame detection pass. The browser reads pixels locally. It may fetch runtime files and model weights over the network. Choose **Close input** to release the camera.
 
@@ -162,4 +162,4 @@ Further reading on where to spend an extra detector call. This is our own linear
 
 [DenseScout](https://arxiv.org/abs/2604.25300) · [ROI-Gated SAHI](https://arxiv.org/abs/2608.23923) · [When Does Sliced Inference Pay Off?](https://arxiv.org/abs/2611.12657)
 
-[All demos](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en) · [Repository](../README.md)
+[All demos](https://vision.atrn.ai/explore.html?lang=en) · [Repository](../README.md)

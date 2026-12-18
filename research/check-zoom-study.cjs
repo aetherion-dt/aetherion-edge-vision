@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const { createHash } = require("node:crypto");
 const root = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const live =
-  root.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  root.href === "https://vision.atrn.ai/";
 const kit = process.env.ENGINE === "webkit";
 assert(live || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href));
 const addr = (tail) => new URL("zoom.html?lang=en" + tail, root).href;

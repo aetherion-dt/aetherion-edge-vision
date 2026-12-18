@@ -2,13 +2,13 @@
 
 # 画面全体で見逃した人を探すなら、どこを拡大しますか？
 
-[サンプルを開く](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja) · [手元のファイル](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&view=local&input=file) · [カメラを接続](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&view=local&input=camera) · [デモ一覧](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)
+[サンプルを開く](https://vision.atrn.ai/zoom.html?lang=ja) · [手元のファイル](https://vision.atrn.ai/zoom.html?lang=ja&view=local&input=file) · [カメラを接続](https://vision.atrn.ai/zoom.html?lang=ja&view=local&input=camera) · [デモ一覧](https://vision.atrn.ai/explore.html?lang=ja)
 
 > 研究・教育用のデモです。実際の安全判断には使用しないでください。倉庫の映像は合成です。
 
 パレットの奥を拡大してみてください。カメラ03の2.50秒の場面には、人物の正解枠が19件あります。RF-DETR Seg Nano の検出と一致したのは、最初は3件。区画04をもう一度解析すると、さらに4件が見つかります。**それでも12件は見逃したままです。** ミント色の輪郭は、モデルが人物と推定した範囲です。正解枠を表示すると、どこを見逃したかが分かります。
 
-[![左は全体、右は区画04の拡大。新たに正解枠と一致した4件を表示](images/zoom/scene.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja)
+[![左は全体、右は区画04の拡大。新たに正解枠と一致した4件を表示](images/zoom/scene.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja)
 
 結果を見たうえで選んだ一例です。時刻を変えたり、描画Bに切り替えたりして、同じ方法がうまくいかない場合も確かめてみてください。表はこの場面の描画Aだけを集計したものです。画面全体の解析も含めると、1区画を追加したときは推論2回、全15区画なら16回です。回数が同じでも所要時間は変わります。
 
@@ -19,15 +19,15 @@
 
 表で数えるのは正解枠と一致した位置です。同じ人が別のフレームに映れば、そこで改めて数えます。2つの枠の重なりを両方の枠が占める面積で割った値（IoU）が0.50以上のとき、1対1で対応付けます。2つのモデルではスコアのしきい値、入力寸法、候補の絞り方が異なります。
 
-[正解枠19件を表示](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&refs=1) · [YOLO26s に切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&model=0) · [計算に使ったデータ](../outputs/zoom-examples.json)
+[正解枠19件を表示](https://vision.atrn.ai/zoom.html?lang=ja&refs=1) · [YOLO26s に切り替える](https://vision.atrn.ai/zoom.html?lang=ja&model=0) · [計算に使ったデータ](../outputs/zoom-examples.json)
 
 ## いちばん動いた場所を拡大すればよいのでしょうか？
 
 カメラ16の描画A、7.50秒の場面で、**動きが最大**と**枠の外の動き**を切り替えてください。前者が選ぶのは区画07です。すでに検出した人物の枠とその周囲を除くと、区画06が選ばれます。RF-DETR Seg Nano の一致数は3件から5件に増えます。一方、どちらも正解枠と対応しない候補が1件残ります。人が動かなくても、パレットの移動や照明の変化で拡大位置が変わることがあります。
 
-[![カメラ16で、検出済みの人物の周囲を除いた動きの分布と、選んだ区画を表示](images/zoom/motion.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&cam=16&frame=225&motion=1&policy=residual)
+[![カメラ16で、検出済みの人物の周囲を除いた動きの分布と、選んだ区画を表示](images/zoom/motion.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&cam=16&frame=225&motion=1&policy=residual)
 
-[動きが最大](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&cam=16&frame=225&motion=1&policy=motion) · [枠の外の動き](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&cam=16&frame=225&motion=1&policy=residual) · [全15か所を調べる](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=all) · [2種類の描画を比較](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225)
+[動きが最大](https://vision.atrn.ai/zoom.html?lang=ja&cam=16&frame=225&motion=1&policy=motion) · [枠の外の動き](https://vision.atrn.ai/zoom.html?lang=ja&cam=16&frame=225&motion=1&policy=residual) · [全15か所を調べる](https://vision.atrn.ai/zoom.html?lang=ja&policy=all) · [2種類の描画を比較](https://vision.atrn.ai/warehouse.html?lang=ja&cam=16&frame=225)
 
 逆の例がカメラ03です。どちらの自動選択でも区画05を選び、RF-DETR Seg Nano の一致数は4件にとどまります。結果を知ったうえで選んだ区画04では7件、全15区画を調べると8件です。
 
@@ -39,14 +39,14 @@
 
 サンプルを開くと、まず**計算済み**の結果が表示されます。**AIを実行**を押すと、ONNX Runtime Web と選んだモデルを取得してファイルを検証し、Web Worker で推論します。使用した実行環境も表示します。WebGPU と WASM を併用する場合があります。WASM だけで動作すると、時間がかかることがあります。場面、モデル、区画を切り替えると直前の推論結果は消えます。**保存結果に戻る**で再び計算済みの結果を表示できます。
 
-[![Chrome で WASM を使って実行した結果とフレームの処理時間](images/zoom/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja)
+[![Chrome で WASM を使って実行した結果とフレームの処理時間](images/zoom/live.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja)
 
 - **手元のファイル。** ブラウザで再生できる動画か、JPEG・PNG・WebP 画像を選びます。連続して解析するには、先に再生してから AI を実行します。一時停止中は1回だけ推論します。動きの計算には過去のフレームが必要です。再生位置を変えると履歴は消えます。正解枠のない映像では候補数を表示します。
 - **カメラ。** リンクを開いただけでは許可を求めません。「カメラを接続」を押すと映像だけの許可を求めます。タブを離れたときや、切断・信号停止時にはカメラを停止し、結果を消去します。今回の検証では模擬映像を使いました。実機のカメラ接続は検証の対象外です。
 - **時刻。** 枠はその推論に使った画像に重ねます。経過時間はタブが画像を読み込んだ時点から測るため、機器側での待ち時間は含みません。動きの計算に使った実際のフレーム間隔も表示します。処理速度によっては0.50秒からずれます。映像は縦横比を保って1920 × 1080に収め、余白を加えます。
 - **プライバシー。** ファイル名と内容、カメラ映像はタブ内だけで処理します。個人を継続的に識別する ID や顔照合は使いません。マスクの描画に匿名化の効果はありません。公開版はサイトに接続し、必要に応じて実行ファイルと重みを取得します。利用許可のある映像だけをお使いください。ネットワークを分離する場合は、後述のオフライン実行を選べます。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja"><img src="images/zoom/phone.ja.jpg" width="340" alt="スマートフォンでは、一致数、全体像、拡大図の順に縦に並びます"></a>
+<a href="https://vision.atrn.ai/zoom.html?lang=ja"><img src="images/zoom/phone.ja.jpg" width="340" alt="スマートフォンでは、一致数、全体像、拡大図の順に縦に並びます"></a>
 
 ## ブラウザ向けに変換すると、何が変わるのでしょうか？
 
@@ -62,11 +62,11 @@
 
 ## 別の4組で試す追加の拡大
 
-[**比較を開く**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy) · [区画の選択分布](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=maps#zStudy) · [CPUの処理時間](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=times#zStudy) · [ブラウザで再集計](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=verify#zStudy)
+[**比較を開く**](https://vision.atrn.ai/zoom.html?lang=ja&study=1#zStudy) · [区画の選択分布](https://vision.atrn.ai/zoom.html?lang=ja&study=1&detail=maps#zStudy) · [CPUの処理時間](https://vision.atrn.ai/zoom.html?lang=ja&study=1&detail=times#zStudy) · [ブラウザで再集計](https://vision.atrn.ai/zoom.html?lang=ja&study=1&detail=verify#zStudy)
 
 **76の視点で1区画ずつ拡大。** 上の例とは別の合成映像4組を調べました。YOLO26sで検出済みの枠の外にある動きを追うと、小さな正解枠2,872個のうち両方の画像で検出できたのは **0個** でした。区画を無作為に選ぶと平均 **1.73個** です。動きを追った場合は両方で検出した割合が **0.06ポイント** 低く、正解枠と一致しない予測は全サイズで画像100枚当たり **2.09個** 多くなりました。
 
-[![両方で一致した枠の数と、区画を変えて新たに検出または見逃した数](images/zoom/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy)
+[![両方で一致した枠の数と、区画を変えて新たに検出または見逃した数](images/zoom/study.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&study=1#zStudy)
 
 **0件なら、人物をまったく検出できなかったのでしょうか。** 枠の外の動きで区画を選ぶと、YOLO26sは小さな枠をAだけで67個、Bだけで4個検出しました。両方に共通する枠はありませんでした。15区画すべてを拡大しても、Aで277個、Bで25個、そのうち共通するのは22個でした。同じ動きのルールでRF-DETR Seg Nanoが両方で検出したのは5個です。正解枠の座標が同じでも人物の見え方は異なります。この比較だけでは見逃しの原因は特定できません。
 
@@ -111,7 +111,7 @@ YはYOLO26s、RはRF-DETR Seg Nanoです。小さい正解枠のうちABは両�
 
 検出済みの人物の周囲を除いたことで選択が変わったのは、2,280枚中YOLO26sで466枚、RF-DETRで456枚でした。この方法でAとBが同じ区画を選んだのは、1,140組中それぞれ499組、489組でした。
 
-[![マスクの有無による15区画の選択回数](images/zoom/tiles.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=maps#zStudy)
+[![マスクの有無による15区画の選択回数](images/zoom/tiles.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&study=1&detail=maps#zStudy)
 
 ### 判定基準を変えると？
 
@@ -164,7 +164,7 @@ Nは一致した正解枠、Pは適合率、Rは再現率です。U0は各描画
 
 ブラウザでファイルのハッシュを確認し、モデル2種 × 選択方法8種 × 判定条件5種を再集計します。配置図の印を選ぶとAとBでの一致を確認できます。コピーしたリンクに含まれる枠番号は、その時点の中だけで有効です。集計専用リンクでは元画像を読み込みません。リポジトリのルートでPythonによる検算もできます。
 
-[![全条件の再集計と1時点の正解枠の配置図](images/zoom/recount.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=verify#zStudy)
+[![全条件の再集計と1時点の正解枠の配置図](images/zoom/recount.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&study=1&detail=verify#zStudy)
 
 [集計表](../outputs/zoom-results.json) · [正解枠と予測枠](../outputs/zoom-proposals.json) · [JavaScriptによる検算](../zoom-counts.js) · [キャプチャ手順](../research/capture-zoom-study.cjs)
 
@@ -176,13 +176,13 @@ python3 research/zoom_score.py --check outputs
 
 <summary>スマートフォン画面</summary>
 
-[![スマートフォンでの比較](images/zoom/narrow.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy)
+[![スマートフォンでの比較](images/zoom/narrow.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&study=1#zStudy)
 
 </details>
 
 測定中、予測結果を見る前に別の学習実験の計画を固定しました。ここでの主な比較基準は変えていません。 [追加実験の計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json)
 
-**拡大する位置を学習させたら？** 合成映像で1区画だけ追加しました。YOLO26sが両方の画像で検出した小さな正解枠は、動きで選ぶと **0個**、別の場面で学習したモデルに選ばせると **2,872個中11個（0.38%）** でした。RF-DETR Seg Nanoは新たに4個を検出し、4個を見逃したため、合計は **5個** のままでした。 [結果と係数](selector.ja.md) · [RF-DETRの見逃し](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [学習モデルで拡大](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1)
+**拡大する位置を学習させたら？** 合成映像で1区画だけ追加しました。YOLO26sが両方の画像で検出した小さな正解枠は、動きで選ぶと **0個**、別の場面で学習したモデルに選ばせると **2,872個中11個（0.38%）** でした。RF-DETR Seg Nanoは新たに4個を検出し、4個を見逃したため、合計は **5個** のままでした。 [結果と係数](selector.ja.md) · [RF-DETRの見逃し](https://vision.atrn.ai/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [学習モデルで拡大](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=1&refs=1)
 
 ## 検証を再現する
 

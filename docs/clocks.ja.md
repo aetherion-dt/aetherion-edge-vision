@@ -2,11 +2,11 @@
 
 # 同じコマなのに、時刻が三つあるのはなぜ？
 
-[**最後のコマを開く**](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=read&sample=S04&step=4) · [次のパケットを調べる](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=trace&sample=S04&packet=1081) · [別の映像で人物検出を試す](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3) · [スマートフォン表示](images/clocks/phone.ja.jpg)
+[**最後のコマを開く**](https://vision.atrn.ai/clocks.html?lang=ja&view=read&sample=S04&step=4) · [次のパケットを調べる](https://vision.atrn.ai/clocks.html?lang=ja&view=trace&sample=S04&packet=1081) · [別の映像で人物検出を試す](https://vision.atrn.ai/tiles.html?lang=ja&view=local&still=s09-3) · [スマートフォン表示](images/clocks/phone.ja.jpg)
 
 工事現場の映像 S04 で、**821コマ目**が画面に出るのは再生開始から **43.315秒後**です。平均フレームレートで換算すると **33.598秒後**。一方、映像に写る時計は **170秒**進んでいます。もう一度そのコマを見るには、ファイルの表示時刻（PTS）を使います。担当者に通知が届くまでの時間を測るには、信頼できる撮影時刻と受信時刻の記録が別途必要です。
 
-[![下部に乱れのある工事現場の映像。平均FPS、再生時刻、映像内の時計を比較した画面](images/clocks/read.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=read&sample=S04&step=4)
+[![下部に乱れのある工事現場の映像。平均FPS、再生時刻、映像内の時計を比較した画面](images/clocks/read.ja.jpg)](https://vision.atrn.ai/clocks.html?lang=ja&view=read&sample=S04&step=4)
 
 ## 三つの値を読み比べる
 
@@ -16,11 +16,11 @@
 | ファイルの再生時刻 | 1,080番目のパケット → 821コマ目 → PTS 43,315 ms | このコマを表示する位置です。平均FPSでの計算より9.717秒遅れます。 |
 | 映像内の時計 | 18:07:02 → 18:09:52 | 秒単位で読んだ表示の差です。現場で実際に経過した時間は分かりません。 |
 
-**時計を拡大**して数字を確かめてください。[S09の同じコマ番号](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=read&sample=S09&step=4)では、ファイルから求めた二つの値の差は1 ms未満です。時計の表示は33秒進んでいます。どちらの映像も時計の同期は確認できていません。カメラの故障、早送り、伝送中の損失、AI処理の遅れのどれが原因かは判断できません。
+**時計を拡大**して数字を確かめてください。[S09の同じコマ番号](https://vision.atrn.ai/clocks.html?lang=ja&view=read&sample=S09&step=4)では、ファイルから求めた二つの値の差は1 ms未満です。時計の表示は33秒進んでいます。どちらの映像も時計の同期は確認できていません。カメラの故障、早送り、伝送中の損失、AI処理の遅れのどれが原因かは判断できません。
 
 ## 1パケット先に進むと？
 
-[![S04の1,081番目のパケット。映像トラックの最後までコマがないことを示すしま模様と11本の比較](images/clocks/gap.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ja&view=trace&sample=S04&packet=1081)
+[![S04の1,081番目のパケット。映像トラックの最後までコマがないことを示すしま模様と11本の比較](images/clocks/gap.ja.jpg)](https://vision.atrn.ai/clocks.html?lang=ja&view=trace&sample=S04&packet=1081)
 
 43.355秒には圧縮された映像データの単位であるパケットがありますが、同じ時刻の画像は読み出せませんでした。ここでデモは判定を保留します。**次の欠落区間**を選ぶか、矢印キーで1パケットずつ移動します。**時刻差が最大の位置**を選ぶと、平均FPSでの換算値と再生時刻の差が最も大きいコマに移ります。別の行を選ぶと、その映像の最初の欠落区間を確認できます。各行の幅は映像1本分です。
 
@@ -44,9 +44,9 @@
 
 ## この距離で作業員を検出できるか
 
-[![ChromeでYOLO26sを実行し、工事現場の作業員に付いた検出枠を二つの方法でまとめた例](images/clocks/inference.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3)
+[![ChromeでYOLO26sを実行し、工事現場の作業員に付いた検出枠を二つの方法でまとめた例](images/clocks/inference.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=local&still=s09-3)
 
-[S09の32.886秒](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3)を開き、**この画像を解析**を押します。モデルはYOLO26sとYOLO11nから選びます。画像全体と重なりのある4分割画像を処理し、同じモデルの同じ出力で検出枠のまとめ方を比較します。別のモデルを選んだら、もう一度解析してください。0.005という低い得点の候補も含むので、背景に枠が付くこともあります。
+[S09の32.886秒](https://vision.atrn.ai/tiles.html?lang=ja&view=local&still=s09-3)を開き、**この画像を解析**を押します。モデルはYOLO26sとYOLO11nから選びます。画像全体と重なりのある4分割画像を処理し、同じモデルの同じ出力で検出枠のまとめ方を比較します。別のモデルを選んだら、もう一度解析してください。0.005という低い得点の候補も含むので、背景に枠が付くこともあります。
 
 選んだ枠を基準にして、もう一方の候補との重なりをIoUで示します。正解の注釈がないため、この例から精度や人数、ヘルメット着用の有無は判断できません。S04の最後のコマは下部に大きな乱れがあり、目視確認の上でAIのデモから外しました。他のコマにも乱れが残っている可能性があります。
 

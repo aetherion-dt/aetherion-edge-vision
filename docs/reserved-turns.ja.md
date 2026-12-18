@@ -2,13 +2,13 @@
 
 [English](reserved-turns.md) · [한국어](reserved-turns.ko.md) · [日本語](reserved-turns.ja.md)
 
-[計測済みの16回を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve) · [手元のブラウザで実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ja) · [フレーム時刻の計測方法](frame-clock.ja.md)
+[計測済みの16回を比較](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve) · [手元のブラウザで実行](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ja) · [フレーム時刻の計測方法](frame-clock.ja.md)
 
 Mac 1台で4通りの処理順を比較しました。**処理枠を予約した場合は、4組すべてで6項目の基準を満たしました。** 車両映像の異なるフレームを1秒間に2回以上取得できた割合は、予約時が45.1〜45.4%、順送りが46.8〜47.5%でした。予約時には毎回、判定できた姿勢の更新173回のうち155回（89.6%）でスコアが表示されました。今回の順送りでは4回とも姿勢スコアが表示されませんでした。
 
 繰り返し再生した映像には、車両イベントの正解区間がありません。実際に見逃した件数は分からないため、初期設定は順送りのままです。
 
-[![4通りの処理順を4組で比較した一覧と、選んだ実行の6項目の判定](images/reserved-turns/matrix.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)
+[![4通りの処理順を4組で比較した一覧と、選んだ実行の6項目の判定](images/reserved-turns/matrix.ja.jpg)](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)
 
 ## 比較表の見方
 
@@ -16,28 +16,28 @@ Mac 1台で4通りの処理順を比較しました。**処理枠を予約した
 2. **入力フレームの時刻**と**再生位置**を切り替えます。前者は推論に使ったフレームの映像内時刻、後者はコピー直前のプレーヤーの位置です。表の割合を切り替えても、6項目の判定には両方の時刻を使います。
 3. 観測内訳を開くと、1秒間の開始時点を選べる時間幅が分かります。実行画面の **AI 開始** を押すと、初回にランタイムと重みを取得します。ライブ表示は準備中も含めて直近の最大60秒間を再生位置で集計するため、実験の数値とは異なる場合があります。
 
-[![ブラウザで推論中の直近8回の更新順と2種類の割合](images/reserved-turns/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ja)
+[![ブラウザで推論中の直近8回の更新順と2種類の割合](images/reserved-turns/live.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ja)
 
 ## 実行ごとの処理間隔と観測機会
 
 |組|実行|処理順|姿勢 P95, ms|表示率, %|新規/秒|他の最大 P95, ms|車両 再生位置, %|車両 フレーム, %|達成|
 |---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
-|1|1|[順送り](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=round&group=1&basis=frame#reserve)|670.9|0.0|0.00|670.4|47.2|46.8|3/6|
-|1|2|[姿勢優先](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=pose&group=1&basis=frame#reserve)|360.9|89.3|2.50|1032.3|2.1|2.1|4/6|
-|1|3|[処理枠を予約](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)|361.3|89.6|2.58|1364.0|45.0|45.1|6/6|
-|1|4|[間隔を自動調整](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=deadline&group=1&basis=frame#reserve)|361.7|89.7|2.60|1030.2|0.0|0.0|4/6|
-|2|5|[姿勢優先](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=pose&group=2&basis=frame#reserve)|362.0|89.3|2.50|1031.0|0.8|0.9|4/6|
-|2|6|[間隔を自動調整](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=deadline&group=2&basis=frame#reserve)|359.6|89.5|2.57|1026.7|0.0|0.1|4/6|
-|2|7|[順送り](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=round&group=2&basis=frame#reserve)|675.5|0.0|0.00|676.3|46.9|47.1|3/6|
-|2|8|[処理枠を予約](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=2&basis=frame#reserve)|359.1|89.6|2.58|1363.8|45.2|45.3|6/6|
-|3|9|[間隔を自動調整](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=deadline&group=3&basis=frame#reserve)|358.4|89.6|2.58|1023.5|0.0|0.0|4/6|
-|3|10|[処理枠を予約](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=3&basis=frame#reserve)|359.9|89.6|2.58|1360.3|45.1|45.4|6/6|
-|3|11|[姿勢優先](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=pose&group=3&basis=frame#reserve)|361.4|89.3|2.50|1033.4|0.4|0.4|4/6|
-|3|12|[順送り](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=round&group=3&basis=frame#reserve)|672.1|0.0|0.00|673.9|47.1|47.5|3/6|
-|4|13|[処理枠を予約](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=4&basis=frame#reserve)|359.6|89.6|2.58|1356.8|45.2|45.4|6/6|
-|4|14|[順送り](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=round&group=4&basis=frame#reserve)|675.3|0.0|0.00|676.3|47.3|47.5|3/6|
-|4|15|[間隔を自動調整](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=deadline&group=4&basis=frame#reserve)|359.3|89.6|2.58|1023.4|0.0|0.0|4/6|
-|4|16|[姿勢優先](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=pose&group=4&basis=frame#reserve)|360.0|89.5|2.55|1024.0|0.0|0.5|4/6|
+|1|1|[順送り](https://vision.atrn.ai/timing.html?lang=ja&order=round&group=1&basis=frame#reserve)|670.9|0.0|0.00|670.4|47.2|46.8|3/6|
+|1|2|[姿勢優先](https://vision.atrn.ai/timing.html?lang=ja&order=pose&group=1&basis=frame#reserve)|360.9|89.3|2.50|1032.3|2.1|2.1|4/6|
+|1|3|[処理枠を予約](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)|361.3|89.6|2.58|1364.0|45.0|45.1|6/6|
+|1|4|[間隔を自動調整](https://vision.atrn.ai/timing.html?lang=ja&order=deadline&group=1&basis=frame#reserve)|361.7|89.7|2.60|1030.2|0.0|0.0|4/6|
+|2|5|[姿勢優先](https://vision.atrn.ai/timing.html?lang=ja&order=pose&group=2&basis=frame#reserve)|362.0|89.3|2.50|1031.0|0.8|0.9|4/6|
+|2|6|[間隔を自動調整](https://vision.atrn.ai/timing.html?lang=ja&order=deadline&group=2&basis=frame#reserve)|359.6|89.5|2.57|1026.7|0.0|0.1|4/6|
+|2|7|[順送り](https://vision.atrn.ai/timing.html?lang=ja&order=round&group=2&basis=frame#reserve)|675.5|0.0|0.00|676.3|46.9|47.1|3/6|
+|2|8|[処理枠を予約](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=2&basis=frame#reserve)|359.1|89.6|2.58|1363.8|45.2|45.3|6/6|
+|3|9|[間隔を自動調整](https://vision.atrn.ai/timing.html?lang=ja&order=deadline&group=3&basis=frame#reserve)|358.4|89.6|2.58|1023.5|0.0|0.0|4/6|
+|3|10|[処理枠を予約](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=3&basis=frame#reserve)|359.9|89.6|2.58|1360.3|45.1|45.4|6/6|
+|3|11|[姿勢優先](https://vision.atrn.ai/timing.html?lang=ja&order=pose&group=3&basis=frame#reserve)|361.4|89.3|2.50|1033.4|0.4|0.4|4/6|
+|3|12|[順送り](https://vision.atrn.ai/timing.html?lang=ja&order=round&group=3&basis=frame#reserve)|672.1|0.0|0.00|673.9|47.1|47.5|3/6|
+|4|13|[処理枠を予約](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=4&basis=frame#reserve)|359.6|89.6|2.58|1356.8|45.2|45.4|6/6|
+|4|14|[順送り](https://vision.atrn.ai/timing.html?lang=ja&order=round&group=4&basis=frame#reserve)|675.3|0.0|0.00|676.3|47.3|47.5|3/6|
+|4|15|[間隔を自動調整](https://vision.atrn.ai/timing.html?lang=ja&order=deadline&group=4&basis=frame#reserve)|359.3|89.6|2.58|1023.4|0.0|0.0|4/6|
+|4|16|[姿勢優先](https://vision.atrn.ai/timing.html?lang=ja&order=pose&group=4&basis=frame#reserve)|360.0|89.5|2.55|1024.0|0.0|0.5|4/6|
 
 ## 火災とヘルメットの映像への影響
 
@@ -49,9 +49,9 @@ Mac 1台で4通りの処理順を比較しました。**処理枠を予約した
 
 **1秒間に2回取得できた割合が0%でも、映像の解析は続いていました。** 処理枠を予約した4回について入力フレームの時刻で集計すると、1秒間に1回以上取得できた割合は火災が69.6〜69.8%、車両が100%、ヘルメットが69.7〜70.3%でした。分母となる開始可能な時間幅は映像によって異なります。
 
-[0.25〜2秒を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ja&study=slots&policy=reserve&windowMs=1000) · [全480通り](../outputs/slot-windows.json) · [集計コード](../research/slot_windows.py)
+[0.25〜2秒を比較](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [手元で実行](https://vision.atrn.ai/dispatch.html?clip=cadence&lang=ja&study=slots&policy=reserve&windowMs=1000) · [全480通り](../outputs/slot-windows.json) · [集計コード](../research/slot_windows.py)
 
-[![火災・車両・ヘルメットの各映像について1回以上と2回以上の観測機会を比べる画面](images/reserved-turns/windows.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+[![火災・車両・ヘルメットの各映像について1回以上と2回以上の観測機会を比べる画面](images/reserved-turns/windows.ja.jpg)](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
 
 表は1組目の3回目に処理枠を予約したときの値です。各欄は1回以上、2回以上の順に示しています。ライブ表示は直近の最大60秒間の再生位置を使います。区間の長さを変更すると、モデルを再起動せずに棒グラフだけを再計算します。
 
@@ -125,4 +125,4 @@ python3 research/verify_slots.py --run local-slots
 python3 research/clock_replay.py --slots
 ~~~
 
-[姿勢推定専用のワーカーを使う場合は？](browser-workers.ja.md) · [全28組を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja)
+[姿勢推定専用のワーカーを使う場合は？](browser-workers.ja.md) · [全28組を比較](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja)

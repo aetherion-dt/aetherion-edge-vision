@@ -9,9 +9,9 @@
 
 ブラウザでモデルを比較し、4つの映像からイベントを確認できるオープンソースの研究ツールです。インストールせずに40本のサンプルを試せます。ホームの6本は2モデルの同時実行に対応しています。研究や実習にご利用ください。
 
-[**デモを開く**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [映像一覧](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [監視画面](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [研究結果](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [端末の測定](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [セットアップ](hardware.ja.md) · [ライセンス](../media/SOURCES.ja.md)
+[**デモを開く**](https://vision.atrn.ai/) · [映像一覧](https://vision.atrn.ai/catalog.html) · [監視画面](https://vision.atrn.ai/dispatch.html?clip=tipper) · [研究結果](https://vision.atrn.ai/#trials) · [端末の測定](https://vision.atrn.ai/devices.html) · [セットアップ](hardware.ja.md) · [ライセンス](../media/SOURCES.ja.md)
 
-## [手元の動画やカメラでモデルを比較](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [手元の動画やカメラでモデルを比較](https://vision.atrn.ai/)
 
 モデルの組み合わせと検出対象（人物または車両）を選び、動画を開くかカメラを起動します。縦横比を保った同じ画像を両モデルに渡します。タブを隠すか比較を終了するとカメラを解放します。録音・録画や動画の送信はありません。初回はHugging FaceとjsDelivrに接続します。大きいモデルの組み合わせでは重み約48 MBを取得します。実行前のサンプルには従来の組み合わせの事前解析結果を表示します。
 
@@ -19,7 +19,7 @@
 
 © Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.ja.md#industrial) · [Playwright](../research/check-local.cjs)
 
-## [4チャンネルの監視と確認結果の保存](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
+## [4チャンネルの監視と確認結果の保存](https://vision.atrn.ai/dispatch.html?clip=tipper)
 
 AIを起動し、**チャンネルの状態**を開きます。直近60件について映像上の解析頻度と画像取得から結果受信までの遅延の95パーセンタイルを表示します。解析間隔が1秒を超えた回数も示します。ループや入力変更時にリセットします。
 
@@ -29,7 +29,7 @@ Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · Sounds of Changes · [CC
 
 メタデータのみの設定にすると保存済みのイベント画像も破棄します。確認済み・誤報・判断保留を選んで結果を絞り込み、停止前にCSVまたはJSONで保存します。画像、ファイル名、カメラID、実時刻は含みません。JSONにはチャンネル指標も含まれます。保持するのは最大40件で、停止時に消去します。
 
-## [3つのオフライン評価を比較](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
+## [3つのオフライン評価を比較](https://vision.atrn.ai/#trials)
 
 ![3つのオフライン評価を比較](images/studies.png)
 
@@ -56,7 +56,7 @@ python3 research/trajectory.py
 python3 research/frame_trial.py
 ```
 
-## [端末での速度測定とオフライン実行](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+## [端末での速度測定とオフライン実行](https://vision.atrn.ai/devices.html)
 
 機器のページで**測定開始**を押します。オンライン測定にはインストールもカメラも不要です。公開画像3枚を決まった順で使い、モデルごとに1回の準備運転後、12回測定します。個別の測定値はJSONで保存できます。P50とP95はワーカーへの転送を含むブラウザ上の単一ストリームの結果です。
 
@@ -74,7 +74,7 @@ python3 offline.py serve
 
 [ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](../research/ort-web.json) · [Playwright](../research/check-offline.cjs) · [Hardware](hardware.ja.md) · [Licenses](../media/SOURCES.ja.md)
 
-## [ブラウザで2つのモデルを同時に実行](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+## [ブラウザで2つのモデルを同時に実行](https://vision.atrn.ai/?clip=tipper)
 
 6本の映像から1本を選び、**両モデルを実行**を押します。初回は約21 MBの重みとONNX Runtimeを取得します。2つのWASMワーカーで同じ画像を処理し、両方の結果がそろった時点で表示を更新します。一時停止して再生位置を変えると、その画像を再解析します。棒は前処理を含む処理時間です。端末の速度によってはフレームを飛ばします。終了すると毎秒5枚の事前解析に戻ります。
 
@@ -82,26 +82,26 @@ python3 offline.py serve
 
 Ds02006 · [Public domain](../media/SOURCES.ja.md) · [Playwright](../research/check-dual.cjs)
 
-### [遠方の火災](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=fires) · [4 CH](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor)
+### [遠方の火災](https://vision.atrn.ai/catalog.html?set=fires) · [4 CH](https://vision.atrn.ai/dispatch.html?clip=windsor)
 
 各映像から1秒おきに8枚を抽出し、見える炎全体を1つの枠で囲みました。検出枠の中心がその範囲に入った枚数と、枠の位置と大きさが一致した枚数（IoU ≥ 0.50）を分けて示します。窓ごとに検出された小さな枠は全体の枠と重なりにくくなります。全フレームに炎があるため、通常時の誤報率は評価できません。
 
 | 遠方の火災 | スコア ≥ | 中心が範囲内 | IoU ≥ 0.50 |
 |---|---|---|---|
-| [Windsor](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
-| [Grozny](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
+| [Windsor](https://vision.atrn.ai/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
+| [Grozny](https://vision.atrn.ai/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
 
 [python3 research/fire_distance.py](../research/fire_distance.py) · [CC BY 3.0](../media/SOURCES.ja.md#fire-distance)
 
-## [同じフレームで2つのモデルを見比べる](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [同じフレームで2つのモデルを見比べる](https://vision.atrn.ai/)
 
 境界線と再生位置を動かし、6つの映像を見比べてください。毎秒5枚、計260枚の同じフレームを両モデルで事前解析しました。数字は画面全体の検出数、棒はウォームアップ後のCPU処理時間の中央値です。**ブラウザでAIを試す**から、映像ごとに設定されたモデルを端末上で実行できます。
 
 ![同じフレームで2つのモデルを見比べる](images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.ja.md#industrial) · [映像40本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [道路の映像4本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.ja.md#industrial) · [映像40本](https://vision.atrn.ai/catalog.html) · [道路の映像4本](https://vision.atrn.ai/catalog.html?set=roads)
 
-### [同じダンプトラックを10フレームで確認](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+### [同じダンプトラックを10フレームで確認](https://vision.atrn.ai/?clip=tipper)
 
 塗りつぶしたマスは、トラックの検出枠が手作業で付けた正解枠と一致した箇所です（スコア ≥ 0.25、IoU ≥ 0.50）。同一車両の繰り返し観測で、ほかの場所での誤検出は集計していません。全体の精度を示す結果ではありません。
 
@@ -112,19 +112,19 @@ Ds02006 · [Public domain](../media/SOURCES.ja.md) · [Playwright](../research/c
 
 [python3 test_home.py](../test_home.py) · [ONNX](../research/home_compare.py) · [JSON](../outputs/home-compare.json)
 
-## [作業現場の映像とリアルタイムのTCN・SigLIP比較](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
+## [作業現場の映像とリアルタイムのTCN・SigLIP比較](https://vision.atrn.ai/dispatch.html?clip=warehouse&compare=live)
 
 **AI 開始**を押すと実際の作業現場の映像3本と室内で転倒を実演した映像1本が再生されます。手元の動画やウェブカメラを使う場合は、該当する画面で **YOLO26n · Pose** を選んでください。画像モデルは初回に約99MBをダウンロードします。併用判定は姿勢解析の画面だけで行います。
 
 ![作業現場の映像とリアルタイムのTCN・SigLIP比較](images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.ja.md#industrial) · [3 / 40](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.ja.md#industrial) · [3 / 40](https://vision.atrn.ai/catalog.html?set=industrial)
 
 追跡中の人物を1人ずつ切り出し、5種類の説明文と照合します。同じフレームのTCN 48スコアが0.50以上で、かつSigLIPがほかの4つの動作より床に横たわる姿を高く評価した場合に両方が反応したと表示します。後続フレームは参照しません。処理中は新しい入力を飛ばし、解析時点より1.5秒を超えて遅れた結果は破棄します。スコアは確認用です。人物画像はブラウザーの外に送信しません。
 
 **毎秒5枚の事前評価** · 前方への転倒は動画の3.2秒、座位からの転倒は2.8秒で両方が反応しました。後方への転倒と半分の大きさに縮小した合成映像の転倒は見逃しました。拾い上げと着席では両方が反応することはありませんでした。時間は映像内の位置で、検出の遅延ではありません。ブラウザーでは処理速度やリサイズ方法によって結果が異なります。
 
-### [マルタの工事現場で拡大範囲を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=mdina)
+### [マルタの工事現場で拡大範囲を比較](https://vision.atrn.ai/browser.html?model=ppe&clip=mdina)
 
 | 選択した観測点 | 全体 | 全体＋2領域 | 全体＋6領域 |
 |---|---:|---:|---:|
@@ -148,11 +148,11 @@ node research/check-visual.cjs
 
 </details>
 
-## [ブラウザで解析できる新着映像7本](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
+## [ブラウザで解析できる新着映像7本](https://vision.atrn.ai/catalog.html?set=new)
 
 映像を開いて **サンプルで実行** を選んでください。火災の2本は、同じ現場を離れた場所から撮影した映像の別の場面です。工事現場の2本では作業員がヘルメットを着用しています。見逃しや未着用と誤判定する場面を確認できます。転倒の実演は、歩行中に前方へ転ぶ場面、後方へ転ぶ場面、ベッドに座った状態から転ぶ場面の3本です。いずれもデモ用で、フレームごとの正解ラベルはありません。
 
-[4画面で監視する](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=roof) · [建物の間の炎](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=roof) · [屋根と外壁](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=facade) · [クレーン上の作業員](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=crane) · [作業床](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=platform) · [歩行中に前方へ転倒](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=forward) · [後方へ転倒](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=backward) · [座った状態から転倒](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=seated)
+[4画面で監視する](https://vision.atrn.ai/dispatch.html?clip=roof) · [建物の間の炎](https://vision.atrn.ai/browser.html?model=fire&clip=roof) · [屋根と外壁](https://vision.atrn.ai/browser.html?model=fire&clip=facade) · [クレーン上の作業員](https://vision.atrn.ai/browser.html?model=ppe&clip=crane) · [作業床](https://vision.atrn.ai/browser.html?model=ppe&clip=platform) · [歩行中に前方へ転倒](https://vision.atrn.ai/browser.html?model=fall&clip=forward) · [後方へ転倒](https://vision.atrn.ai/browser.html?model=fall&clip=backward) · [座った状態から転倒](https://vision.atrn.ai/browser.html?model=fall&clip=seated)
 
 ![ブラウザで解析できる新着映像7本](images/scenes.ja.png)
 
@@ -162,7 +162,7 @@ node research/check-visual.cjs
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.ja.md#scenes) · [SHA-256](../media/scenes.json)
 
-## [4種類のリスクを一覧で確認](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=mixed)
+## [4種類のリスクを一覧で確認](https://vision.atrn.ai/dispatch.html?clip=mixed)
 
 **AI 開始**を押すと、炎、煙、ヘルメット未着用、転倒の実演を別々の映像で解析します。上部の件数を選ぶと種類別に絞り込めます。1画面につき1モデルを実行します。WebGPUを使う場合は開始前に選択してください。初期設定はWASMです。TCNの比較をオンにすると、16本と48本で学習したモデルのスコアが順に表示されます。どちらも通知には使いません。
 
@@ -178,7 +178,7 @@ node research/check-visual.cjs
 | TCN 48 | 6/12 | 5/12 | 54.5% |
 | TCN 48 + SigLIP | 6/12 | 4/12 | 60.0% |
 
-[TCN 16 / 48](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn) · [JSON](../expanded-report.json) · [SigLIP](../research/visual24.json)
+[TCN 16 / 48](https://vision.atrn.ai/dispatch.html?clip=paired&compare=tcn) · [JSON](../expanded-report.json) · [SigLIP](../research/visual24.json)
 
 **追跡の再開** · オプションを有効にすると、最長0.95秒まで画面内の追跡番号を引き継ぎます。0.55秒を超えると姿勢の履歴は破棄します。毎秒5枚のうち連続3枚の検出を除くと、工事現場の34区間で51回、廊下の34区間で56回再接続しました。駐車場には条件を満たす区間がありませんでした。区間は重複し、複数人を含みます。再接続の回数だけでは同じ人物に正しく対応付けたかは分かりません。
 
@@ -223,7 +223,7 @@ python research/pose_external.py
 
 </details>
 
-## [姿勢スコアとGPU推論をリアルタイムで比較](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
+## [姿勢スコアとGPU推論をリアルタイムで比較](https://vision.atrn.ai/dispatch.html?clip=paired&compare=tcn)
 
 開始前に **WebGPU を優先して使用** と **転倒サンプルを等速再生** を選択します。各画面に実行方式が表示されます。WebGPU が利用できない場合は WASM で再試行します。時間間隔を考慮する畳み込みネットワーク（TCN）が、人物ごとに毎秒最大5回姿勢を解析します。関節が隠れた場合や追跡対象が変わった場合、解析間隔が0.55秒を超えた場合は表示を中断することがあります。スコアは事故の発生確率ではなく、通知には使いません。
 
@@ -256,7 +256,7 @@ python research/external_four.py /path/to/verified-avi-directory
 
 </details>
 
-## [4画面で転倒候補を確認](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
+## [4画面で転倒候補を確認](https://vision.atrn.ai/dispatch.html?clip=paired)
 
 **AI 開始**を押します。転倒のサンプル4本は姿勢の変化を追いやすくするため0.25倍速で再生します。手元の動画とカメラは通常速度です。解析間隔が0.55秒を超えると姿勢の履歴をリセットします。破線は急な姿勢変化の後に追跡が途切れた直前の位置です。転倒候補とは別に確認してください。合成映像では同じ人物の異なる動作を左右に並べています。
 
@@ -286,7 +286,7 @@ node research/scene_eval.cjs
 node research/check-scene.cjs
 ```
 
-## [リアルタイム統合監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
+## [リアルタイム統合監視](https://vision.atrn.ai/dispatch.html)
 
 **AI 開始**で公開映像4本を解析します。各画面の入力メニューからローカル動画またはカメラを選択してください。使用権限のあるカメラにのみアクセスを許可し、許可後は異なる機器名を選択します。HTTPSまたはlocalhostでブラウザが認識する機器を利用します。ネットワーク配信にはローカルのエッジサービスを使用してください。
 
@@ -302,16 +302,16 @@ node research/check-scene.cjs
 
 | 9 s × 5 Hz | YOLO11n · Person | RF-DETR Nano + ROI · Person | YOLO11n · Vehicle |
 |---|---:|---:|---:|
-| [Deck](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=deck) | 0 | 45 | 0 |
-| [Rig](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=rig) | 44 | 45 | 0 |
-| [Puri](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=puri) | 0 | 12 | 0 |
-| [Gate](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=gate) | 0 | 2 | 43 |
+| [Deck](https://vision.atrn.ai/dispatch.html?clip=deck) | 0 | 45 | 0 |
+| [Rig](https://vision.atrn.ai/dispatch.html?clip=rig) | 44 | 45 | 0 |
+| [Puri](https://vision.atrn.ai/dispatch.html?clip=puri) | 0 | 12 | 0 |
+| [Gate](https://vision.atrn.ai/dispatch.html?clip=gate) | 0 | 2 | 43 |
 
 [SHA-256](../media/dispatch.json) · [JSON](../outputs/dispatch.json) · [Python](../research/dispatch.py) · `python3 research/dispatch.py`
 
-## [21–30 · 動作と検出の実験](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
+## [21–30 · 動作と検出の実験](https://vision.atrn.ai/experiments.html)
 
-[RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.ja.md)
+[RF-DETR Nano · ONNX Runtime Web](https://vision.atrn.ai/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://vision.atrn.ai/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.ja.md)
 
 公開デモで English、한국어、日本語を選べます。設定はブラウザに保存します。メタデータ検索から原本160本に移動できます。内蔵サンプル40本のうち1本は合成です。
 
@@ -319,7 +319,7 @@ node research/check-scene.cjs
 
 COCO 100枚で拡大を追加すると、小人物276件中の正検出は82件から132件、誤検出は70件から96件に増えました。同じ評価対象者3人の追加映像で時系列モデルは転倒12本中7本を検出し、日常動作12本中9本を誤検出しました。映像単位の結果です。現場での遅延や別施設での性能は未検証です。追跡指標は合成入力のみで測定しました。
 
-### [転倒判定の根拠 · TCN × SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/fusion.html)
+### [転倒判定の根拠 · TCN × SigLIP](https://vision.atrn.ai/fusion.html)
 
 選択した原本1本をGitHubから取得し、SHA-256を照合して5 Hzのグラフと同期再生します。原本は追加配布しません。TCNは有効なロジット上位3件の平均を使用します。SigLIPは床に横たわる姿勢と、直立・歩行、着座、ベッドで横になる姿勢、身をかがめて拾う姿勢を比較します。映像内の最大スコア差がしきい値を超えた場合だけTCNの候補を残します。同じ24本でしきい値0では判定が変わらず、1では誤検出が減り見逃しが倍増しました。発生時刻の正解ラベルを含まない映像単位の探索実験です。
 
@@ -341,7 +341,7 @@ python3 research/search.py --install
 python3 research/fusion.py
 ```
 
-### [転倒の見逃しと誤検出](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
+### [転倒の見逃しと誤検出](https://vision.atrn.ai/experiments.html#paired-eval)
 
 GMDCSA-24の対象者2〜4、各動作09〜12番を使用しました。遮蔽なしの5 Hzで転倒と日常動作各12本を評価し、既存TCNは見逃し3件と誤検出6件、胴体長を基準にした下降ルールは見逃し9件と誤検出1件でした。ライブの既定設定は維持しました。下部20%の遮蔽は推論後に関節点を除去した条件です。対象者と部屋は以前の評価と同じです。
 
@@ -376,9 +376,9 @@ python3 research/cohort.py --extend
 python3 research/locked.py --extend
 ```
 
-## [13〜20 · 映像研究ワークスペース](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [13〜20 · 映像研究ワークスペース](https://vision.atrn.ai/)
 
-[遠距離比較](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [映像ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [端末確認](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+[遠距離比較](https://vision.atrn.ai/range.html) · [D-FINE Nano](https://vision.atrn.ai/browser.html?model=dfine&clip=works) · [映像ライブラリ](https://vision.atrn.ai/catalog.html) · [端末確認](https://vision.atrn.ai/devices.html)
 
 ![13〜20 · 映像研究ワークスペース](images/overview.png)
 
@@ -430,9 +430,9 @@ python3 research/package_demo.py
 
 </details>
 
-## [第6〜12段階 · 検証ラボ](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
+## [第6〜12段階 · 検証ラボ](https://vision.atrn.ai/lab.html)
 
-[映像検索](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [復旧試験](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](../outputs/locked.json) · [SigLIP](../outputs/retrieval.json) · [SmolVLM](../outputs/captions.json)
+[映像検索](https://vision.atrn.ai/lab.html#search) · [復旧試験](https://vision.atrn.ai/lab.html#checks) · [ONNX](../outputs/locked.json) · [SigLIP](../outputs/retrieval.json) · [SmolVLM](../outputs/captions.json)
 
 評価映像24本で時間間隔 TCN は転倒12件中9件を検出し、日常動作12件中6件を誤検出しました。姿勢ルールは6件を検出し、誤検出はありませんでした。ライブの既定モデルは維持しました。参加者・サンプリング頻度・関節の遮蔽を切り替えて4方式を比較できます。
 
@@ -478,9 +478,9 @@ python research/pilot_report.py work/events.sqlite3 --days 7
 
 </details>
 
-## [第5段階 · 複数人の追跡](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
+## [第5段階 · 複数人の追跡](https://vision.atrn.ai/field.html)
 
-[駅の通路](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [駐車場の対照映像](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [合成転倒](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [ブラウザで実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)
+[駅の通路](https://vision.atrn.ai/field.html?clip=hall) · [駐車場の対照映像](https://vision.atrn.ai/field.html?clip=parking) · [合成転倒](https://vision.atrn.ai/field.html?clip=paired) · [ブラウザで実行](https://vision.atrn.ai/browser.html?model=multi)
 
 共通メニューからホームや前の画面に戻り、テーマを切り替えられます。同期再生は事前推論です。ライブではサンプル・カメラ・端末の動画で YOLO26n Pose と追跡を実行します。一時番号は遮蔽後に変わる場合があり、保存しません。複数モデルによるヘルメット比較は事前再生専用です。
 
@@ -504,9 +504,9 @@ node research/check-field.cjs
 
 </details>
 
-## [第4段階 · モデル比較](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
+## [第4段階 · モデル比較](https://vision.atrn.ai/compare.html)
 
-[遠距離の歩行者](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [車両](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [ヘルメット基準点](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
+[遠距離の歩行者](https://vision.atrn.ai/compare.html?clip=crossing) · [3×3](https://vision.atrn.ai/compare.html?clip=crowd&tile=1) · [車両](https://vision.atrn.ai/compare.html?clip=berlin) · [ヘルメット基準点](https://vision.atrn.ai/compare.html?clip=site)
 
 遠距離の歩行者を選び、スコアの閾値や B の9分割を試せます。緑のボタンで両モデルをダウンロードし、ウォームアップ後に同じフレームを端末上で順に1回ずつ処理します。下段は常に CPU での事前評価です。候補数は実人数とは異なります。
 
@@ -537,7 +537,7 @@ done
 
 </details>
 
-## [運用センター](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
+## [運用センター](https://vision.atrn.ai/operations.html)
 
 公開版では模擬通知で 3 つの役割を体験できます。変更はメモリ内のみです。実際のチャンネル権限と通知履歴はローカルサーバーで利用します。
 
@@ -562,13 +562,13 @@ python operations.py lobby viewer 1
 
 ## 公開動画 10 本
 
-[site](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [helmet](https://aetherion-dt.github.io/aetherion-edge-vision/#helmet) · [burn](https://aetherion-dt.github.io/aetherion-edge-vision/#burn) · [night](https://aetherion-dt.github.io/aetherion-edge-vision/#night) · [junction](https://aetherion-dt.github.io/aetherion-edge-vision/#junction) · [pickup](https://aetherion-dt.github.io/aetherion-edge-vision/#pickup) · [sit](https://aetherion-dt.github.io/aetherion-edge-vision/#sit) · [fall](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [berlin](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire)
+[site](https://vision.atrn.ai/#site) · [helmet](https://vision.atrn.ai/#helmet) · [burn](https://vision.atrn.ai/#burn) · [night](https://vision.atrn.ai/#night) · [junction](https://vision.atrn.ai/#junction) · [pickup](https://vision.atrn.ai/#pickup) · [sit](https://vision.atrn.ai/#sit) · [fall](https://vision.atrn.ai/#fall) · [berlin](https://vision.atrn.ai/#berlin) · [fire](https://vision.atrn.ai/#fire)
 
 建設現場と教育映像でヘルメットの判定を比較します。消防車や背景の人物の誤検出、遠距離車両の見逃しも確認できます。従来の ppe.mp4 は着座の対照例です。数値は候補フレーム数で、精度は別途評価が必要です。
 
 ![PPE · ONNX Runtime Web](images/field.png)
 
-## [4 チャンネル監視](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
+## [4 チャンネル監視](https://vision.atrn.ai/wall.html)
 
 異なる公開動画 4 本を開始時刻で揃え、事前計算した結果を再生します。候補をクリックして全動画を移動し、拡大と表示切替を試せます。
 
@@ -603,7 +603,7 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/r
 
 </details>
 
-[イベント検証](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS 実験](../research/review.ja.md)
+[イベント検証](https://vision.atrn.ai/review.html) · [FPS 実験](../research/review.ja.md)
 
 11 条件を検索し、候補に移動して確認記録を出力します。緑は候補、橙は関節の信頼度不足です。キーワード検索と定型レポートを使用し、VLM は実行しません。
 
@@ -621,7 +621,7 @@ jsDelivr から ONNX Runtime Web を読み込み、Hugging Face の重みを [SH
 
 **ローカルでの再現**　下の共通コマンドは USB カメラ 0、複数モデル、姿勢抽出、学習の順です。端末サーバーの `/api/state` は直近 200 件を返します。学習前に被験者別に分割します。[予備実験](../outputs/GMDCSA24-PILOT.ja.md) は 1 人の 3 動画に限られます。[評価手順](../research/validation-protocol.ja.md) も参照してください。
 
-[PPE](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [Fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) · [Traffic](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [Pose](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [Simulation](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html) · [Pose Replay](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html)
+[デモ](https://vision.atrn.ai/) · [PPE](https://vision.atrn.ai/#site) · [Fire](https://vision.atrn.ai/#fire) · [Traffic](https://vision.atrn.ai/#berlin) · [Pose](https://vision.atrn.ai/#fall) · [Simulation](https://vision.atrn.ai/simulation.html) · [Pose Replay](https://vision.atrn.ai/pose.html) · [予備実験のデータ](../outputs/gmdcsa24-pilot-results.jsonl)
 
 20 Hz の陽性サンプル数
 

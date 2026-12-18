@@ -2,16 +2,16 @@
 
 # どちらも3件。同じ位置で検出したのは何件？
 
-[境界線を動かす](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2) · [全16視点の比較](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&chart=scale#whStudy) · [小さな枠に絞る](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&group=low&chart=scale#whStudy) · [集計ファイル](../outputs/warehouse-study.json)
+[境界線を動かす](https://vision.atrn.ai/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2) · [全16視点の比較](https://vision.atrn.ai/warehouse.html?lang=ja&chart=scale#whStudy) · [小さな枠に絞る](https://vision.atrn.ai/warehouse.html?lang=ja&group=low&chart=scale#whStudy) · [集計ファイル](../outputs/warehouse-study.json)
 
 > 研究・教育用の合成映像です。実際の安全判断には使用しないでください。
 
 カメラ16の7.50秒のフレームで、YOLO11nはどちらの映像でも人物を3件検出しました。ところが、**両方で同じ正解枠に対応したのは2件**です。ある位置で検出できなくなり、別の位置で新たに検出したため、合計には変化が表れませんでした。
 
-[![合成倉庫の同じ場所を二つの映像で比較。選択した位置のスコアが0.206から0.500に変わります。](images/warehouse/pair.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)
+[![合成倉庫の同じ場所を二つの映像で比較。選択した位置のスコアが0.206から0.500に変わります。](images/warehouse/pair.ja.jpg)](https://vision.atrn.ai/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)
 
 1. 上の画像を開くと、**Bのみ一致**した位置が拡大されます。左の候補は正解枠とよく重なりますが（IoU 0.864）、スコアは0.206です。右はIoU 0.847でスコアは0.500。初期設定ではスコアが0.35以上の候補を採用します。
-2. [しきい値を0.15に下げます](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2&cut=15)。入力画像も検出候補も同じですが、左の候補も一致するようになります。画面上の数値は丸めて表示しています。
+2. [しきい値を0.15に下げます](https://vision.atrn.ai/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2&cut=15)。入力画像も検出候補も同じですが、左の候補も一致するようになります。画面上の数値は丸めて表示しています。
 3. 初期設定で**次の変化を見る**を押すか、映像内の人物を選んでください。番号はそのフレームの枠を選ぶために使います。個人の識別は行いません。
 4. **8秒再生**で前後の動きを確認できます。左右の映像を1本の無音動画に収めて同期を保ちます。再生中は検出枠を隠し、終わると選んだ測定時点に戻ります。推論には2.50秒と7.50秒の可逆圧縮の静止画を使います。
 
@@ -19,7 +19,7 @@
 
 最初に表示するのは計算済みの結果です。**2枚を推論**を押すと、モデルとONNX Runtime Webを読み込みます。モデル、復号したRGB画像、リサイズした入力のハッシュを照合し、端末内のワーカーで2枚を解析します。推論パネルには選択された実行方式と、初回を含む2回の処理時間が表示されます。WebGPUの利用時にも一部の演算はWASMで動くことがあります。WebGPUで実行できなかった場合は両方ともWASMで再実行します。4モデルの比較表と16視点の集計には引き続き計算済みの値を使います。
 
-[![ChromeでWASMを使い、2枚の画像に対してYOLO11nを実行。白い破線は共通の正解枠です。](images/warehouse/local.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)
+[![ChromeでWASMを使い、2枚の画像に対してYOLO11nを実行。白い破線は共通の正解枠です。](images/warehouse/local.ja.jpg)](https://vision.atrn.ai/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)
 
 公開ページではYOLOの3モデルを実行できます。RT-DETRv4-Sは計算済みの結果を閲覧でき、別途変換したモデルがあればローカル環境で実行できます。カメラ、ログイン、ファイルのアップロードは不要です。入力画素が同じでも、ブラウザの演算処理によってスコアが変わることがあります。
 
@@ -51,7 +51,7 @@
 | YOLO26s · 0.35 | 2,398 / 2,484 (96.5%) | 1,863 / 1,960 (95.1%) |
 | RT-DETRv4-S · 0.51 | 2,172 / 2,212 (98.2%) | 1,494 / 1,546 (96.6%) |
 
-[![4モデルについて、両方で一致した割合、片方だけの一致、視点別の内訳を比較した画面](images/warehouse/grid.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&chart=scale#whStudy)
+[![4モデルについて、両方で一致した割合、片方だけの一致、視点別の内訳を比較した画面](images/warehouse/grid.ja.jpg)](https://vision.atrn.ai/warehouse.html?lang=ja&chart=scale#whStudy)
 
 ## 体のどこまでが見えているか
 
@@ -64,7 +64,7 @@
 | YOLO26s · 0.35 | 0 / 2,757 (0.0%) | 136 / 2,519 (5.4%) | 1,643 / 2,478 (66.3%) |
 | RT-DETRv4-S · 0.51 | 0 / 2,757 (0.0%) | 72 / 2,519 (2.9%) | 1,343 / 2,478 (54.2%) |
 
-[![カメラ03で青みがかった映像と比較。右端の作業員を拡大して検出の違いを確認できます。](images/warehouse/blue.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=3&frame=75&model=scale&box=18)
+[![カメラ03で青みがかった映像と比較。右端の作業員を拡大して検出の違いを確認できます。](images/warehouse/blue.ja.jpg)](https://vision.atrn.ai/warehouse.html?lang=ja&cam=3&frame=75&model=scale&box=18)
 
 ## 条件を一つずつ変えると
 

@@ -19,7 +19,7 @@ assert(
     ((base.protocol === "http:" &&
       base.hostname === "127.0.0.1" &&
       base.pathname === "/") ||
-      base.href === "https://aetherion-dt.github.io/aetherion-edge-vision/"),
+      base.href === "https://vision.atrn.ai/"),
 );
 const sha = (f) =>
   createHash("sha256").update(fs.readFileSync(f)).digest("hex");

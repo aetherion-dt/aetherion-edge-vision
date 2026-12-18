@@ -2,11 +2,11 @@
 
 [English](camera-lab.md) · **한국어** · [日本語](camera-lab.ja.md)
 
-[자세 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　·　[저장된 250프레임 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　·　[같은 구역에서 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ko)
+[자세 모델 비교](https://vision.atrn.ai/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　·　[저장된 250프레임 살펴보기](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　·　[같은 구역에서 직접 실행](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ko)
 
 > **연구 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
-**[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](pose-check.ko.md)** · [세 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=ko) · [검증 차트](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ko)
+**[매번 같은 곳에 찍힌 관절도 틀릴 수 있을까요?](pose-check.ko.md)** · [세 모델 비교](https://vision.atrn.ai/browser.html?study=torso&layout=trio&detail=1&lang=ko) · [검증 차트](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=ko)
 
 **먼저 역 통로로 가 보세요.** 위의 자세 모델 비교를 열고 2.80초에서 실행하세요. 비교선을 한 사람 위로 움직이다가 **두 화면**을 누르면 같은 사람에 대한 두 결과를 동시에 볼 수 있습니다. 좁은 화면에서는 위아래로 나옵니다. 추적 번호는 A와 B가 따로 매기며 실행을 끝내면 사라집니다.
 
@@ -23,27 +23,27 @@
 
 **뼈대만**을 선택하면 영상과 작은 위치 안내 화면 모두에서 원본을 가립니다. 추론은 기기 안의 픽셀을 사용합니다. 일시정지 중에도 입력은 연결돼 있습니다. 사각형 종료 버튼을 누르면 연결이 끊기고 프레임·추적 번호·관측 기록이 지워집니다. 탭을 숨겨도 개인 영상과 웹캠 입력은 종료됩니다. 링크로 공유할 수 있는 것은 공개 영상의 설정뿐입니다.
 
-**다른 분석도 해 보세요.** [안전모](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=newppe&clip=bridge&pair=1&lang=ko), [차량](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=newcar&clip=tipper&pair=1&lang=ko), [불꽃](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor&lang=ko) 중에서 고르세요. 안전모·불꽃·연기를 한 모델로 볼 때는 작은 구역도 같은 모델로 따로 분석할 수 있습니다. 미착용 신호가 없더라도 착용했다고 단정할 수 없습니다. 불꽃과 연기 후보도 원본에서 확인하세요.
+**다른 분석도 해 보세요.** [안전모](https://vision.atrn.ai/browser.html?model=newppe&clip=bridge&pair=1&lang=ko), [차량](https://vision.atrn.ai/browser.html?model=newcar&clip=tipper&pair=1&lang=ko), [불꽃](https://vision.atrn.ai/browser.html?model=fire&clip=windsor&lang=ko) 중에서 고르세요. 안전모·불꽃·연기를 한 모델로 볼 때는 작은 구역도 같은 모델로 따로 분석할 수 있습니다. 미착용 신호가 없더라도 착용했다고 단정할 수 없습니다. 불꽃과 연기 후보도 원본에서 확인하세요.
 
 ## 실시간 결과 읽기
 
-브라우저가 한 프레임을 가져오면 워커가 같은 픽셀로 두 모델을 차례로 실행합니다. **수평 자세**는 지금 이 한 장만 봅니다. **쓰러짐 후보**는 같은 추적 구간에서 앞서 몸을 세운 자세와 골반 하강, 수평 자세가 이어진 시간까지 확인합니다. 두 모델의 추적·쓰러짐 규칙은 같지만 관절 좌표는 각각 추정합니다. 규칙만 바꿔 보려면 [고정된 관절 좌표로 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?clip=forward&tick=20&lang=ko)하세요.
+브라우저가 한 프레임을 가져오면 워커가 같은 픽셀로 두 모델을 차례로 실행합니다. **수평 자세**는 지금 이 한 장만 봅니다. **쓰러짐 후보**는 같은 추적 구간에서 앞서 몸을 세운 자세와 골반 하강, 수평 자세가 이어진 시간까지 확인합니다. 두 모델의 추적·쓰러짐 규칙은 같지만 관절 좌표는 각각 추정합니다. 규칙만 바꿔 보려면 [고정된 관절 좌표로 비교](https://vision.atrn.ai/dropouts.html?clip=forward&tick=20&lang=ko)하세요.
 
-어깨나 골반의 점수가 낮으면 판정을 보류합니다. 아예 놓친 사람은 상자도 없을 수 있습니다. 영상 속도에 맞추면 일부 프레임을 건너뜁니다. 파일의 0.2초 간격 옵션은 결과가 나와야 다음 시각으로 갑니다. 실제로 초당 다섯 번씩 갱신된다는 뜻은 아닙니다. 직접 시각을 바꾸면 추적을 새로 시작합니다. [시간 간격 실험](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?study=elapsed&cam=24&pace=early&mask=1&step=3&lang=ko)에서 불규칙한 관측을 비교할 수 있습니다.
+어깨나 골반의 점수가 낮으면 판정을 보류합니다. 아예 놓친 사람은 상자도 없을 수 있습니다. 영상 속도에 맞추면 일부 프레임을 건너뜁니다. 파일의 0.2초 간격 옵션은 결과가 나와야 다음 시각으로 갑니다. 실제로 초당 다섯 번씩 갱신된다는 뜻은 아닙니다. 직접 시각을 바꾸면 추적을 새로 시작합니다. [시간 간격 실험](https://vision.atrn.ai/bands.html?study=elapsed&cam=24&pace=early&mask=1&step=3&lang=ko)에서 불규칙한 관측을 비교할 수 있습니다.
 
 ## 가운데를 확대하면 무엇이 달라질까요?
 
 카메라가 새로운 정보를 찍은 것은 아닙니다. 960 × 540 전체와 중앙 320 × 180 구역을 각각 640 × 640 입력에 맞춥니다. 중앙을 확대하면 모델이 받는 화면에서 사람이 더 크게 보이고 주변 정보는 줄어듭니다. 민트색 사각형은 두 화면에서 같은 288 × 144픽셀의 평가 구역입니다.
 
-[![미리 계산한 실험의 전체·확대 화면, 같은 평가 구역과 모델별 시간축.](images/camera-lab/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko)
+[![미리 계산한 실험의 전체·확대 화면, 같은 평가 구역과 모델별 시간축.](images/camera-lab/study.ko.jpg)](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko)
 
 **61번과 149번 프레임에서 두 모델의 결과가 뒤바뀝니다.** 중앙 확대 2.447초에서 YOLO11n은 네 방향 모두 일치했고 YOLO26n은 조건에 맞는 상자가 없었습니다. 5.976초에서는 YOLO26n이 세 방향에서 일치했고 YOLO11n은 조건에 맞는 상자가 없었습니다. 합계만 보면 알기 어려운 차이입니다.
 
-[#61 · 2.447 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=61&metric=repeat&lang=ko)　·　[#101 · 4.051 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　·　[#149 · 5.976 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=149&metric=repeat&lang=ko)
+[#61 · 2.447 s](https://vision.atrn.ai/browser.html?study=crop&frame=61&metric=repeat&lang=ko)　·　[#101 · 4.051 s](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　·　[#149 · 5.976 s](https://vision.atrn.ai/browser.html?study=crop&frame=149&metric=repeat&lang=ko)
 
 저장된 실험은 모든 프레임에서 두 모델을 비교합니다. 그 아래 실행 버튼은 이 브라우저에서 다시 계산합니다. 한 프레임이 표시되는 구간의 중앙으로 이동하므로 **4.051초**에 시작하는 101번은 **4.071초**를 요청합니다. 실행 화면에는 4.07초로 표시됩니다. 브라우저의 디코더, 색 변환, 추론 방식에 따라 점수는 달라질 수 있습니다.
 
-[![같은 중앙 3배 확대에서 Chrome으로 직접 분석했습니다. 이 프레임은 YOLO11n 4/4, YOLO26n 3/4입니다.](images/camera-lab/shift.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ko)
+[![같은 중앙 3배 확대에서 Chrome으로 직접 분석했습니다. 이 프레임은 YOLO11n 4/4, YOLO26n 3/4입니다.](images/camera-lab/shift.ko.jpg)](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ko)
 
 <sub>공사 현장 화면 두 장은 [Arman Keresh, IITU v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1)의 S09 영상에서 가져왔습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 374~623번 프레임을 발췌해 무음으로 자르고 다시 인코딩한 뒤 화면에 설명과 결과를 덧붙였습니다. 네 방향 이동은 인위적으로 만들었습니다.</sub>
 

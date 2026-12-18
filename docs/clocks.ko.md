@@ -2,11 +2,11 @@
 
 # 같은 장면인데 왜 시각이 세 가지일까요?
 
-[**마지막 화면에서 시작**](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=read&sample=S04&step=4) · [바로 다음 패킷](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=trace&sample=S04&packet=1081) · [다른 영상에서 사람 찾기](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3) · [모바일 화면](images/clocks/phone.ko.jpg)
+[**마지막 화면에서 시작**](https://vision.atrn.ai/clocks.html?lang=ko&view=read&sample=S04&step=4) · [바로 다음 패킷](https://vision.atrn.ai/clocks.html?lang=ko&view=trace&sample=S04&packet=1081) · [다른 영상에서 사람 찾기](https://vision.atrn.ai/tiles.html?lang=ko&view=local&still=s09-3) · [모바일 화면](images/clocks/phone.ko.jpg)
 
 공사 현장 영상 S04의 **821번째 화면**은 재생을 시작한 지 **43.315초**에 나타납니다. 평균 프레임률로 계산하면 **33.598초**이고, 영상에 찍힌 시계는 **170초**가 지났다고 표시합니다. 다시 볼 장면을 찾으려면 파일의 표시 시각(PTS)을 써야 합니다. 사람이 경보를 받기까지 얼마나 걸렸는지 측정하려면 신뢰할 수 있는 촬영 시각과 수신 시각이 따로 필요합니다.
 
-[![깨진 띠가 보이는 공사 현장 화면과 평균 FPS, 재생 시각, 화면 속 시계로 구한 세 값](images/clocks/read.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=read&sample=S04&step=4)
+[![깨진 띠가 보이는 공사 현장 화면과 평균 FPS, 재생 시각, 화면 속 시계로 구한 세 값](images/clocks/read.ko.jpg)](https://vision.atrn.ai/clocks.html?lang=ko&view=read&sample=S04&step=4)
 
 ## 세 숫자를 직접 확인하는 법
 
@@ -16,11 +16,11 @@
 | 파일 재생 시각 | 1,080번째 패킷 → 821번째 화면 → PTS 43,315 ms | 이 장면을 보여 줄 시점입니다. 평균 프레임률로 구한 값보다 9.717초 늦습니다. |
 | 영상에 찍힌 시계 | 18:07:02 → 18:09:52 | 초 단위로 읽은 두 표시의 차이입니다. 현장에서 실제로 얼마나 지났는지는 알 수 없습니다. |
 
-**시계 확대**를 눌러 직접 읽어 보세요. [S09의 같은 순번](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=read&sample=S09&step=4)에서는 파일에서 구한 두 시각의 차이가 1 ms보다 작습니다. 화면 속 시계는 33초가 지났다고 표시합니다. 두 파일 모두 시계가 정확히 맞았는지 알 수 없습니다. 이 기록만으로 카메라 고장, 배속 녹화, 전송 중 손실, AI 처리 지연 중 어느 것이 원인이라고 판단할 수 없습니다.
+**시계 확대**를 눌러 직접 읽어 보세요. [S09의 같은 순번](https://vision.atrn.ai/clocks.html?lang=ko&view=read&sample=S09&step=4)에서는 파일에서 구한 두 시각의 차이가 1 ms보다 작습니다. 화면 속 시계는 33초가 지났다고 표시합니다. 두 파일 모두 시계가 정확히 맞았는지 알 수 없습니다. 이 기록만으로 카메라 고장, 배속 녹화, 전송 중 손실, AI 처리 지연 중 어느 것이 원인이라고 판단할 수 없습니다.
 
 ## 패킷을 하나 더 넘기면 어떻게 될까요?
 
-[![1,081번째 패킷부터 재생 끝까지 화면이 빠진 S04와 11편의 누락 구간](images/clocks/gap.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?lang=ko&view=trace&sample=S04&packet=1081)
+[![1,081번째 패킷부터 재생 끝까지 화면이 빠진 S04와 11편의 누락 구간](images/clocks/gap.ko.jpg)](https://vision.atrn.ai/clocks.html?lang=ko&view=trace&sample=S04&packet=1081)
 
 43.355초에는 압축 영상 데이터인 패킷이 있습니다. 그러나 같은 시각에 디코더가 돌려준 화면은 없습니다. 이때 데모는 판정을 보류합니다. **다음 누락 구간**으로 이동하거나 방향키로 패킷을 하나씩 살펴보세요. **시각 차이가 가장 큰 곳**을 누르면 평균 프레임률로 계산한 값과 파일 재생 시각이 가장 크게 어긋난 지점으로 이동합니다. 목록에서 다른 영상을 선택하면 첫 누락 구간이 열립니다. 각 줄은 해당 영상 전체 길이에 맞춰 그렸습니다.
 
@@ -44,9 +44,9 @@
 
 ## 이 거리에서도 모델이 작업자를 찾을까요?
 
-[![Chrome에서 YOLO26s로 공사 현장 작업자를 검출한 뒤 두 방식으로 상자를 합쳐 본 결과](images/clocks/inference.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3)
+[![Chrome에서 YOLO26s로 공사 현장 작업자를 검출한 뒤 두 방식으로 상자를 합쳐 본 결과](images/clocks/inference.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=local&still=s09-3)
 
-[공사 현장 S09의 32.886초](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3)를 열고 **이 장면 분석**을 누르세요. YOLO26s나 YOLO11n 중 하나를 선택합니다. 전체 이미지와 서로 겹치는 네 조각에서 같은 모델로 후보를 구한 뒤 상자를 합치는 방식만 바꿉니다. 모델을 바꾸면 다시 분석해야 합니다. 점수가 0.005인 약한 신호부터 남기므로 배경에도 상자가 생길 수 있습니다.
+[공사 현장 S09의 32.886초](https://vision.atrn.ai/tiles.html?lang=ko&view=local&still=s09-3)를 열고 **이 장면 분석**을 누르세요. YOLO26s나 YOLO11n 중 하나를 선택합니다. 전체 이미지와 서로 겹치는 네 조각에서 같은 모델로 후보를 구한 뒤 상자를 합치는 방식만 바꿉니다. 모델을 바꾸면 다시 분석해야 합니다. 점수가 0.005인 약한 신호부터 남기므로 배경에도 상자가 생길 수 있습니다.
 
 선택한 상자가 기준입니다. IoU는 반대편 상자와 겹치는 정도입니다. 정답 주석이 없어 정확도나 총인원, 안전모 착용 여부는 알 수 없습니다. 육안으로 확인한 결과 S04의 마지막 화면은 아래쪽이 크게 깨져 AI 체험에서 제외했습니다. 다른 화면에도 작은 손상이 남아 있을 수 있습니다.
 

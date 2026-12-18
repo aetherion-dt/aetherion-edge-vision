@@ -2,15 +2,15 @@
 
 [English](pose-actions.md) · [한국어](pose-actions.ko.md) · [日本語](pose-actions.ja.md)
 
-[네 동작 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=ko) · [낙상 알림 분석](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [검증 절차](../research/validation-protocol.ko.md) · [데이터 이력](../research/data-manifest.ko.md)
+[네 동작 비교](https://vision.atrn.ai/inputs.html?view=actions&lang=ko) · [낙상 알림 분석](https://vision.atrn.ai/inputs.html?view=alerts&lang=ko) · [검증 절차](../research/validation-protocol.ko.md) · [데이터 이력](../research/data-manifest.ko.md)
 
-[두 쪽 연구 요약 읽기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [PDF](research/Fall-Study-KO.pdf)
+[두 쪽 연구 요약 읽기](https://vision.atrn.ai/fall-study.ko.html) · [PDF](research/Fall-Study-KO.pdf)
 
 **최근 움직임을 추가하면 정답으로 바뀐 영상도, 새로 틀린 영상도 있었습니다.** 재연 영상 100편에서 네 동작의 평균 재현율은 순간 자세 77%, 시계열 변화 73%였습니다. 별도 자료에서 알림 시각까지 비교하자 두 방법 모두 낙상 61건 중 34건을 찾았습니다. 시계열 방식에서는 일치하지 않은 알림이 20건 더 나왔습니다. 두 자료 모두 규모가 작고 기존 연구에 쓴 적이 있어 실제 현장의 탐지율을 예측하기 어렵습니다.
 
 ## 1. 영상에 나온 동작 구분하기
 
-[![참여자를 나누어 평가한 네 동작 비교 화면을 브라우저에서 캡처했습니다.](images/cadence/actions.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&method=trend&lang=ko)
+[![참여자를 나누어 평가한 네 동작 비교 화면을 브라우저에서 캡처했습니다.](images/cadence/actions.ko.jpg)](https://vision.atrn.ai/inputs.html?view=actions&method=trend&lang=ko)
 
 [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)는 한 사람당 영상 10편으로 구성됩니다. 매번 8명으로 학습하고 2명으로 평가해 10명이 한 번씩만 평가에 들어가게 했습니다. 쓰러짐 다섯 종류는 하나로 묶고 앉기·무릎 꿇기·물건 줍기는 구분했습니다. 걷기와 제자리 뛰기는 다섯 번째 범주인 ‘기타’입니다. 주 지표는 앞의 네 동작별 재현율을 같은 비중으로 평균합니다. 보류한 영상도 각 동작의 분모에 남깁니다.
 
@@ -26,13 +26,13 @@
 
 5Hz로 추출한 5,006개 표본 중 4,183개가 품질 기준을 통과했습니다. 화면 아래 35%에 있는 관절을 가리자 3,162개만 남았습니다. 평균 재현율은 표 순서대로 32.5%, 37.5%, 40%로 떨어졌습니다. 시계열 방식은 가림 조건에서 **쓰러짐 50편 중 14편**, **줍기 10편 중 8편**을 무릎 꿇기로 판정했습니다. 표본을 하나씩 건너뛰어 2.5Hz로 만들 때 시작점을 한 칸 옮기면 가림이 없을 때는 15편, 있을 때는 22편에서 시계열 판정이 달라졌습니다. 이미 추출한 관절에 변화를 준 실험입니다. 카메라 앞이 실제로 가려지면 포즈 추출 자체가 달라질 수 있습니다.
 
-이어서 가림 없는 원래 영상 100편으로 각 방식을 다시 학습하고 쓰러짐·일상 동작·보류로 결과를 묶었습니다. [GMDCSA-24 v2.0의 참여자 2~4 영상 128편](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&dataset=gmd&lang=ko)에서 순간 자세와 시계열 변화가 각각 84편을 맞혔습니다. 74편은 둘 다 맞혔고 각자 다른 방식이 놓친 10편씩을 맞혔습니다. 하단을 가리자 쓰러짐 63편 중 정답이 순간 자세는 43편에서 10편으로, 시계열은 45편에서 7편으로 줄었습니다. 초기 파일럿에 쓴 참여자 1은 제외했습니다. 이번 릿지 회귀 학습에는 GMDCSA를 쓰지 않았습니다.
+이어서 가림 없는 원래 영상 100편으로 각 방식을 다시 학습하고 쓰러짐·일상 동작·보류로 결과를 묶었습니다. [GMDCSA-24 v2.0의 참여자 2~4 영상 128편](https://vision.atrn.ai/inputs.html?view=actions&dataset=gmd&lang=ko)에서 순간 자세와 시계열 변화가 각각 84편을 맞혔습니다. 74편은 둘 다 맞혔고 각자 다른 방식이 놓친 10편씩을 맞혔습니다. 하단을 가리자 쓰러짐 63편 중 정답이 순간 자세는 43편에서 10편으로, 시계열은 45편에서 7편으로 줄었습니다. 초기 파일럿에 쓴 참여자 1은 제외했습니다. 이번 릿지 회귀 학습에는 GMDCSA를 쓰지 않았습니다.
 
 <a id="intervals"></a>
 
 ## 2. 알림이 실제 낙상 구간과 얼마나 겹쳤을까요?
 
-[![네 방식의 탐지 건수와 알림 길이를 보여 주는 실제 브라우저 화면](images/cadence/alerts.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko)
+[![네 방식의 탐지 건수와 알림 길이를 보여 주는 실제 브라우저 화면](images/cadence/alerts.ko.jpg)](https://vision.atrn.ai/inputs.html?view=alerts&lang=ko)
 
 [GMDCSA-24 v2.1](https://zenodo.org/records/13354453)에 구간 주석이 추가됐습니다. 영상 160개의 Git 파일 해시는 v2.0과 모두 같습니다. 앞서 본 128편에서 낙상 구간을 확정할 수 없는 2편을 뺀 **낙상 61편과 일상 동작 65편**을 사용했습니다. 낙상 중 방향이 바뀌어 구간이 연달아 나온 한 건은 합쳤습니다. 끝 시각이 표본 범위를 넘는 한 건은 그 범위까지만 썼습니다. 낙상 영상당 정답 구간은 하나입니다. 이번 구간 평가는 낙상만 다룹니다. 나머지 주석만으로는 네 동작을 같은 조건에서 평가할 수 없습니다.
 
@@ -45,9 +45,9 @@
 
 **시계열 방식은 61편 중 54편에서 알림을 냈는데 왜 34건만 탐지했을까요?** 20편에서는 알림과 주석이 충분히 겹치지 않았고 7편에서는 알림이 없었습니다. 일치하지 않은 알림 105건 중 55건은 일상 동작 28편에서 나왔습니다. 나머지 50건은 낙상 영상에서 추가로 울리거나 구간이 어긋난 알림입니다. 순간 자세는 85건 중 33건이 일상 동작 18편에서 나왔습니다. 이 짧은 영상들로 현장의 시간당 오경보 횟수를 추정할 수 없습니다.
 
-**TCN은 알림을 냈지만 주 기준에 맞는 구간이 없었습니다.** 학습할 때 영상별 점수 상위 세 개를 평균했고 낙상이 끝나는 시각을 가르치지 않았습니다. 결과를 본 뒤 길이를 확인하니 전체 알림 길이의 중앙값은 0.6초, 주석 길이의 중앙값은 3.6초였습니다. 낙상 영상의 알림 55건 중 48건은 정답 구간 안에 완전히 들어가도 0.3을 채울 수 없을 만큼 짧았습니다. 기준을 [0.1](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.1&lang=ko)로 내리면 10건, [0.5](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.5&lang=ko)로 올리면 0건이 일치했습니다. 주석에 쓰러진 뒤 누워 있는 시간도 포함될 수 있습니다. 다음 연구에서는 쓰러지는 순간과 누워 있는 시간의 평가를 분리할 필요가 있습니다.
+**TCN은 알림을 냈지만 주 기준에 맞는 구간이 없었습니다.** 학습할 때 영상별 점수 상위 세 개를 평균했고 낙상이 끝나는 시각을 가르치지 않았습니다. 결과를 본 뒤 길이를 확인하니 전체 알림 길이의 중앙값은 0.6초, 주석 길이의 중앙값은 3.6초였습니다. 낙상 영상의 알림 55건 중 48건은 정답 구간 안에 완전히 들어가도 0.3을 채울 수 없을 만큼 짧았습니다. 기준을 [0.1](https://vision.atrn.ai/inputs.html?view=alerts&method=tcn16&iou=0.1&lang=ko)로 내리면 10건, [0.5](https://vision.atrn.ai/inputs.html?view=alerts&method=tcn16&iou=0.5&lang=ko)로 올리면 0건이 일치했습니다. 주석에 쓰러진 뒤 누워 있는 시간도 포함될 수 있습니다. 다음 연구에서는 쓰러지는 순간과 누워 있는 시간의 평가를 분리할 필요가 있습니다.
 
-**지연을 읽을 때 주의하세요.** 일치한 알림의 시작 시각에서 주석의 낙상 시작 시각을 뺐습니다. 원본 프레임의 표시 시각이 캐시에 없어 표본 번호에 200ms를 곱해 근사했습니다. 순간 자세 6건과 시계열 4건은 조기 알림이었고, 이를 빼면 두 방식 모두 중앙값은 0.7초입니다. 조기 알림을 포함한 90백분위수는 둘 다 1.17초입니다. 순서 통계량을 보간하면서 표본 간격보다 작은 소수점이 생깁니다. 중앙값 차이 50ms로 기기의 추론 속도를 판단할 수 없습니다. 5Hz에서 [하단을 가리면](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&mask=35&lang=ko) 두 방식 모두 61건 중 4건만 탐지했습니다.
+**지연을 읽을 때 주의하세요.** 일치한 알림의 시작 시각에서 주석의 낙상 시작 시각을 뺐습니다. 원본 프레임의 표시 시각이 캐시에 없어 표본 번호에 200ms를 곱해 근사했습니다. 순간 자세 6건과 시계열 4건은 조기 알림이었고, 이를 빼면 두 방식 모두 중앙값은 0.7초입니다. 조기 알림을 포함한 90백분위수는 둘 다 1.17초입니다. 순서 통계량을 보간하면서 표본 간격보다 작은 소수점이 생깁니다. 중앙값 차이 50ms로 기기의 추론 속도를 판단할 수 없습니다. 5Hz에서 [하단을 가리면](https://vision.atrn.ai/inputs.html?view=alerts&mask=35&lang=ko) 두 방식 모두 61건 중 4건만 탐지했습니다.
 
 ## 실험 설계와 해석 범위
 

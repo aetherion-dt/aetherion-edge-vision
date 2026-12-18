@@ -2,13 +2,13 @@
 
 # Can a second observation change a fire or smoke signal?
 
-[Study plan and fixed inputs](../research/plume-plan.json) · [Local parameter reader](../research/plume_parameters.py) · [Optional conversion](../research/plume_export.py) · [Practice on public scenes](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=en&clip=warehouse&reveal=1)
+[Study plan and fixed inputs](../research/plume-plan.json) · [Local parameter reader](../research/plume_parameters.py) · [Optional conversion](../research/plume_export.py) · [Practice on public scenes](https://vision.atrn.ai/annotation.html?lang=en&clip=warehouse&reveal=1)
 
-**[Explore six lab clips with physical readings](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en)** · [A separate study across recording dates](indoor.md). The indoor sessions are reported separately from the 49 FIRESENSE clips below.
+**[Explore six lab clips with physical readings](https://vision.atrn.ai/plume.html?view=indoor&lang=en)** · [A separate study across recording dates](indoor.md). The indoor sessions are reported separately from the 49 FIRESENSE clips below.
 
 ## What changed on the 49 recordings?
 
-[**Compare the two flame detectors ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame) · [Smoke](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke) · [Hold the weights fixed](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame&a=viewer640&b=viewer) · [Change only the rule](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=flame&a=viewer&b=viewer&rule=pair)
+[**Compare the two flame detectors ↗**](https://vision.atrn.ai/plume.html?lang=en&view=study&task=flame) · [Smoke](https://vision.atrn.ai/plume.html?lang=en&view=study&task=smoke) · [Hold the weights fixed](https://vision.atrn.ai/plume.html?lang=en&view=study&task=flame&a=viewer640&b=viewer) · [Change only the rule](https://vision.atrn.ai/plume.html?lang=en&view=study&task=flame&a=viewer&b=viewer&rule=pair)
 
 The biggest difference was on clips **without** the target. On the 16 flame-negative recordings, both primary models signalled on the same two clips. Only Flame 640 signalled on another 13. Neither signalled on the remaining one. On the nine smoke-negative recordings, only the 320-pixel baseline signalled on three. Neither model signalled on the other six.
 
@@ -27,15 +27,15 @@ The table gives **clips with a signal / clips in that group**. The left number i
 
 **Is input size enough to explain this?** Using the same YOLO26s weights at 640 and 928 pixels changed one flame-negative clip, from 3/16 to 2/16. Both sizes gave 0/9 on smoke-negative clips. With YOLO26s at 928, requiring confirmation instead of a single hit took the flame-negative count from 4/16 to 2/16. Both rules signalled on all 11 positive clips. The boxes can be in different places. The two hits need not describe the same object.
 
-**Would the same clips count at 1 Hz?** [Try five starting offsets](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke&hz=1&phase=2). Shift the first observation in steps of 200 ms. The smoke baseline signalled on 12–13 of 13 positives and 0–1 of 9 negatives. On flame negatives, the baseline signalled on 12–15 of 16, YOLO26s 928 on 1–2 of 16. Two hits can be 400 ms apart at 5 Hz or 2 s apart at 1 Hz. This check changes both the sampling rate and the time available for confirmation. The five offsets reuse the same footage.
+**Would the same clips count at 1 Hz?** [Try five starting offsets](https://vision.atrn.ai/plume.html?lang=en&view=study&task=smoke&hz=1&phase=2). Shift the first observation in steps of 200 ms. The smoke baseline signalled on 12–13 of 13 positives and 0–1 of 9 negatives. On flame negatives, the baseline signalled on 12–15 of 16, YOLO26s 928 on 1–2 of 16. Two hits can be 400 ms apart at 5 Hz or 2 s apart at 1 Hz. This check changes both the sampling rate and the time available for confirmation. The five offsets reuse the same footage.
 
 **Limits.** A clip can count as a hit even if the detector reacted to a different object or a different moment. The published labels apply to whole clips. We cannot rule out overlap with training footage or related scenes. These small counts do not establish a ranking for a new site. They cannot tell us the warning time or the hourly false alarm rate. Do not use the demo for safety decisions or emergency alerts.
 
 ## Three ways to inspect an answer
 
-1. [**Replay eight excerpts**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=scene&clip=windsor&tick=15). At 3.00 s in the car park, compare the smoke signals. Use **Next difference**, tap either image to zoom both views or **Stack views** on a phone. The bars are precomputed scores. A dot marks a signal under the selected rule. The highest-scoring box is shown when it reaches the threshold. Enlarging the view does not rerun inference.
-2. [**Recount the study**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke&filter=gaps&row=S%2B02). The browser reads an anonymous score file and recalculates the counts. Open a row to inspect the time series. A missing observation occupies a slot and cannot confirm a hit. This view never loads a FIRESENSE video.
-3. [**Run two models in the browser**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=local&task=smoke). Choose a public clip, a local video or a camera. Select **Run both models** to load the runtime and models. They see one shared snapshot. The live view scores each frame it can process. Pause a public clip for a comparison against its stored CPU scores at the same sample time. Decoding and arithmetic can change the scores.
+1. [**Replay eight excerpts**](https://vision.atrn.ai/plume.html?lang=en&view=scene&clip=windsor&tick=15). At 3.00 s in the car park, compare the smoke signals. Use **Next difference**, tap either image to zoom both views or **Stack views** on a phone. The bars are precomputed scores. A dot marks a signal under the selected rule. The highest-scoring box is shown when it reaches the threshold. Enlarging the view does not rerun inference.
+2. [**Recount the study**](https://vision.atrn.ai/plume.html?lang=en&view=study&task=smoke&filter=gaps&row=S%2B02). The browser reads an anonymous score file and recalculates the counts. Open a row to inspect the time series. A missing observation occupies a slot and cannot confirm a hit. This view never loads a FIRESENSE video.
+3. [**Run two models in the browser**](https://vision.atrn.ai/plume.html?lang=en&view=local&task=smoke). Choose a public clip, a local video or a camera. Select **Run both models** to load the runtime and models. They see one shared snapshot. The live view scores each frame it can process. Pause a public clip for a comparison against its stored CPU scores at the same sample time. Decoding and arithmetic can change the scores.
 
 <picture>
   <source media="(max-width: 600px)" srcset="images/plume/phone.jpg">
@@ -54,7 +54,7 @@ The optional [ONNX Runtime Web 1.31.1](https://www.npmjs.com/package/onnxruntime
 
 ## Inspect or repeat the checks
 
-We decoded 39,614 frames, compared with 40,184 declared by the containers. Five clips differed. [S−09](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=study&task=smoke&row=S-09) had 182 decoded frames despite a declared count of 748. Of 8,783 scheduled observations, 34 in S+02 lacked a new frame. Each of two CPU runs made 43,745 inferences. The [score file](../outputs/plume.json) matched byte for byte. No images or boxes from the 49 clips are in that file.
+We decoded 39,614 frames, compared with 40,184 declared by the containers. Five clips differed. [S−09](https://vision.atrn.ai/plume.html?lang=en&view=study&task=smoke&row=S-09) had 182 decoded frames despite a declared count of 748. Of 8,783 scheduled observations, 34 in S+02 lacked a new frame. Each of two CPU runs made 43,745 inferences. The [score file](../outputs/plume.json) matched byte for byte. No images or boxes from the 49 clips are in that file.
 
 [Independent recount](../research/verify_plume.py) · [Teaching data](../outputs/plume-scenes.json) · [Regression tests](../test_plume_release.py) · [Browser checks](../research/check-plume.cjs) · [Frame alignment](../research/check-plume-sync.cjs) · [Live checks](../research/check-plume-live.cjs)
 
@@ -81,7 +81,7 @@ node research/check-plume-sync.cjs http://127.0.0.1:8846/
 node research/check-plume-live.cjs http://127.0.0.1:8846/
 ```
 
-Try a [cold start at 0.00 s](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=en&view=scene&clip=windsor&tick=0). WebKit sometimes presented the first frame only once, so seeking within that frame could time out. The player and the live demo now visit another timestamp and verify the first frame on return. The intermediate image never reaches the canvas or the model. The check covers all eight public clips. Matching a timestamp still leaves room for [small differences in color values](ceiling-pixels.md).
+Try a [cold start at 0.00 s](https://vision.atrn.ai/plume.html?lang=en&view=scene&clip=windsor&tick=0). WebKit sometimes presented the first frame only once, so seeking within that frame could time out. The player and the live demo now visit another timestamp and verify the first frame on return. The intermediate image never reaches the canvas or the model. The check covers all eight public clips. Matching a timestamp still leaves room for [small differences in color values](ceiling-pixels.md).
 
 Chrome and WebKit on one Mac displayed all 3,300 expected scores. At all 330 sampled instants in each browser, we checked the presentation time and compared the displayed frame with FFmpeg’s decode. At 96 × 54 pixels, normalised RGB edges were closest to the expected frame among that frame and up to four neighbours on each side. This tests alignment on these excerpts. It does not imply pixel equality across browsers. The live tests ran real models with 13 simulated camera conditions, including denial, a stalled stream and a late connection. Physical camera reliability remains untested here.
 

@@ -215,6 +215,7 @@ class PublishedWorkers(TestCase):
         self.assertEqual(len(pins), len(study.SOFTWARE))
         for name, expected in pins.items():
             self.assertEqual(study.sha(files[name]), expected)
+        self.assertEqual(files["dispatch.html"], files["research/slot-v1/dispatch.html.txt"])
         self.assertEqual(files["dispatch.js"], files["research/worker-v1/dispatch.js.txt"])
         for name in study.clock.SHARED_UI:
             self.assertEqual(files[name], files["research/clock-v1/"+name+".txt"])

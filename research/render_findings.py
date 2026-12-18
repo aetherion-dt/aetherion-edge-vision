@@ -6,9 +6,12 @@ from html import escape
 from html.parser import HTMLParser
 import json
 
-from render_guide import ROOT, load, compression
+if __package__:
+    from .render_guide import ROOT, load, compression
+else:
+    from render_guide import ROOT, load, compression
 
-HOST = "https://aetherion-dt.github.io/aetherion-edge-vision/"
+HOST = "https://vision.atrn.ai/"
 GIT = "https://github.com/aetherion-dt/aetherion-edge-vision"
 LOCALES = {"en": "", "ko": ".ko", "ja": ".ja"}
 TITLE = "Aetherion Edge Vision"
@@ -434,7 +437,7 @@ def render(lang):
 {browser}
 <div class="resources">
 <strong>{TITLE}　/　{banner}</strong>
-<a class="print-source" href="{url}">{landing}</a>
+<a class="print-source" href="{page}">{landing}</a>
 <a href="{methods}">{method_label}</a>
 <a class="screen" href="{pdf}" download>{pdf_label} ↓</a>
 </div>

@@ -7,18 +7,18 @@
 
 With one worker, **0 of 60 minutes** passed all 16 checks. With two, **60 of 60** passed. Entire runs meeting the target were **0/2** and **2/2**, respectively. Both runs must pass to meet the sustained criterion. These are repeated measurements on the same Mac with the same four public clips.
 
-[![Four 30-minute rows, individual check results and the corresponding minute with the other worker configuration](images/browser-workers/long.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
+[![Four 30-minute rows, individual check results and the corresponding minute with the other worker configuration](images/browser-workers/long.jpg)](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
 
-[Explore all 120 minutes](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [Inspect the final minute](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=30&longMeasure=delay#worker-minutes)
+[Explore all 120 minutes](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [Inspect the final minute](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=30&longMeasure=delay#worker-minutes)
 
 Of the pose updates eligible for a score, 0/5,251 (0.0%) displayed one with one worker and 17,582/19,798 (88.8%) with two. Faster runs can produce more eligible updates. This pooled fraction is descriptive. It cannot reverse a minute that failed, and it does not measure detection accuracy.
 
 | Run | Workers | Minutes meeting all checks | Longest streak (min) | Lowest display rate | Median rate | Updates | Capture to update P95 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,577 | 182.8 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.7% | 89.1% | 20,559 | 187.2 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.8% | 89.1% | 20,586 | 186.4 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,533 | 183.5 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,577 | 182.8 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.7% | 89.1% | 20,559 | 187.2 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.8% | 89.1% | 20,586 | 186.4 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,533 | 183.5 |
 
 Run numbers open the first minute below target, or minute one if all passed. The lowest and median rates use the 30 minute-by-minute display fractions. Capture-to-update time covers the browser pipeline up to the DOM change.
 
@@ -28,10 +28,10 @@ Each entry counts minutes. The first four columns after worker count refer to fo
 
 | Run | Workers | Pose gap | Displayed | New scores | Other gaps | Any sampling test | Unpaired |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
 
 ### First and last five minutes
 
@@ -39,10 +39,10 @@ Each minute has the same weight. Display rates average the per-minute fractions.
 
 | Run | Workers | Display · first | Display · last | Change (pp) | Updates · first | Updates · last | Change |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 353.0 | 353.0 | 0.00 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.7% | 88.8% | +0.11 | 682.4 | 685.6 | +3.20 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.8% | 88.9% | +0.09 | 685.2 | 687.4 | +2.20 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 350.2 | 352.8 | +2.60 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 353.0 | 353.0 | 0.00 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.7% | 88.8% | +0.11 | 682.4 | 685.6 | +3.20 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.8% | 88.9% | +0.09 | 685.2 | 687.4 | +2.20 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 350.2 | 352.8 | +2.60 |
 
 ### Gaps on the browser clock
 
@@ -50,22 +50,22 @@ Gaps here span all 30 minutes, including boundaries between minutes and loops. T
 
 | Run | Feed | Before first (ms) | After last (ms) | P95 gap (ms) | Longest gap (ms) | Loop cuts | Discards |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 193.1 | 385.4 | 673.6 | 1345.3 | 200 | 53 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 348.7 | 230.9 | 673.6 | 1350.7 | 225 | 60 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 500.2 | 78.4 | 673.7 | 1343.1 | 200 | 47 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 673.0 | 568.0 | 674.9 | 1344.9 | 276 | 78 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 43.9 | 204.4 | 518.4 | 1051.0 | 200 | 80 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 197.8 | 45.9 | 518.5 | 1039.8 | 225 | 65 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 346.9 | 391.1 | 520.2 | 1033.0 | 200 | 70 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 45.3 | 103.3 | 189.2 | 391.3 | 277 | 189 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 159.6 | 5.9 | 516.7 | 1061.9 | 200 | 74 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 317.5 | 340.0 | 515.3 | 1042.4 | 225 | 67 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 469.8 | 187.3 | 516.8 | 1028.7 | 200 | 64 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 152.5 | 91.0 | 188.5 | 380.0 | 277 | 193 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 167.6 | 595.6 | 678.3 | 1371.6 | 200 | 63 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 324.8 | 439.1 | 678.5 | 1350.4 | 225 | 62 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 478.7 | 287.2 | 678.1 | 1353.5 | 200 | 59 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 658.1 | 112.3 | 678.5 | 1375.0 | 276 | 70 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 193.1 | 385.4 | 673.6 | 1345.3 | 200 | 53 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 348.7 | 230.9 | 673.6 | 1350.7 | 225 | 60 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 500.2 | 78.4 | 673.7 | 1343.1 | 200 | 47 |
+| [1](https://vision.atrn.ai/timing.html?lang=en&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 673.0 | 568.0 | 674.9 | 1344.9 | 276 | 78 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 43.9 | 204.4 | 518.4 | 1051.0 | 200 | 80 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 197.8 | 45.9 | 518.5 | 1039.8 | 225 | 65 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 346.9 | 391.1 | 520.2 | 1033.0 | 200 | 70 |
+| [2](https://vision.atrn.ai/timing.html?lang=en&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 45.3 | 103.3 | 189.2 | 391.3 | 277 | 189 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 159.6 | 5.9 | 516.7 | 1061.9 | 200 | 74 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 317.5 | 340.0 | 515.3 | 1042.4 | 225 | 67 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 469.8 | 187.3 | 516.8 | 1028.7 | 200 | 64 |
+| [3](https://vision.atrn.ai/timing.html?lang=en&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 152.5 | 91.0 | 188.5 | 380.0 | 277 | 193 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Fire | 167.6 | 595.6 | 678.3 | 1371.6 | 200 | 63 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Vehicles | 324.8 | 439.1 | 678.5 | 1350.4 | 225 | 62 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Hard hats | 478.7 | 287.2 | 678.1 | 1353.5 | 200 | 59 |
+| [4](https://vision.atrn.ai/timing.html?lang=en&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | Pose | 658.1 | 112.3 | 678.5 | 1375.0 | 276 | 70 |
 
 ### Verify the published results
 
@@ -85,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - Timestamps SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- Report SHA-256　`cc504734bfda088fd246b62ab48983b75002763f15f2f386b1500802a9e0e227`
+- Report SHA-256　`ac3dc42d110f79324db18a47e03e6a7c090f83d98f31b2060fd511b944564287`
 
 ## Protocol fixed before measurement
 <!-- /half-hour-workers -->

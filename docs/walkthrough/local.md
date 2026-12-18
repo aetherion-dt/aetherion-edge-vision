@@ -2,7 +2,7 @@
 
 **English** · [한국어](local.ko.md) · [日本語](local.ja.md)
 
-[← Project overview](../../README.md)　·　[Explore the demos ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)　·　Demo guide 7 / 7
+[← Project overview](../../README.md)　·　[Explore the demos ↗](https://vision.atrn.ai/explore.html?lang=en)　·　Demo guide 7 / 7
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
@@ -32,4 +32,4 @@ The comparison page processes frames locally, with no video upload or recording.
 
 ---
 
-[← Compare detectors under changing input conditions](detectors.md)　·　[Explore the demos ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)
+[← Compare detectors under changing input conditions](detectors.md)　·　[Explore the demos ↗](https://vision.atrn.ai/explore.html?lang=en)

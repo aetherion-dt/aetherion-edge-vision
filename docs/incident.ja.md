@@ -2,11 +2,11 @@
 
 [English](incident.md)　·　[한국어](incident.ko.md)　·　**日本語**
 
-[**4つの映像を開く ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja)　·　[ブラウザで監視を試す](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&view=monitor)　·　[各例の数値](../outputs/review-moments.json)
+[**4つの映像を開く ↗**](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja)　·　[ブラウザで監視を試す](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&view=monitor)　·　[各例の数値](../outputs/review-moments.json)
 
 4本は別々の場所と時刻に撮影されています。スライダーの中央は**各映像で選んだ瞬間**です。前後1秒を見比べたり、元映像に切り替えたりできます。チャンネルを開くと1コマ（50ミリ秒）または0.5秒ずつ移動できます。枠が出るのは計算済みの時点だけです。隣のコマで枠が消えても、事象が終わったとは限りません。
 
-[![橋の改修、駐車場の車両火災、ダンプトラック、転倒の実演をそれぞれの注目時点にそろえた画面](images/incident/channels.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja)
+[![橋の改修、駐車場の車両火災、ダンプトラック、転倒の実演をそれぞれの注目時点にそろえた画面](images/incident/channels.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja)
 
 <sub>Chrome · 計算済みの例 · Mikael Maffei / Sounds of Changes · Marius Nilsen · Ds02006 · Alam et al. · [各映像の出典・利用条件・編集内容](../media/SOURCES.ja.md#incident)</sub>
 
@@ -14,16 +14,16 @@
 
 | CH | 時点（秒） | 注目点 |
 | --- | --- | --- |
-| [01 · ヘルメット](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=bridge) | 9.00 → 6.00 | 9秒の時点で01番の人物を切り出すとヘルメットの候補が現れます。6秒ではどちらも判定保留です。番号は毎回振り直します。個人別の正解ラベルはありません。 |
-| [02 · 炎](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=windsor) | 4.00 → 7.00 | 4秒では炎と最も重なる枠が両方の条件を満たします。7秒では重なりが大きくなる一方、スコアは基準を下回ります。 |
-| [03 · ダンプトラック](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=tipper) | 5.60 | 重なりの基準を0.50から0.49に下げてみてください。YOLO26nのIoUは丸める前で0.49982473です。枠はそのままで、一致の判定が変わります。 |
-| [04 · 転倒の実演](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=backward) | 3.80 → 4.20 | 同じ姿勢の系列で、動きも見るルールが先に反応しました。0.40秒の差はこの1例での結果です。姿勢の解析間隔は0.20秒です。 |
+| [01 · ヘルメット](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&moment=bridge) | 9.00 → 6.00 | 9秒の時点で01番の人物を切り出すとヘルメットの候補が現れます。6秒ではどちらも判定保留です。番号は毎回振り直します。個人別の正解ラベルはありません。 |
+| [02 · 炎](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&moment=windsor) | 4.00 → 7.00 | 4秒では炎と最も重なる枠が両方の条件を満たします。7秒では重なりが大きくなる一方、スコアは基準を下回ります。 |
+| [03 · ダンプトラック](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&moment=tipper) | 5.60 | 重なりの基準を0.50から0.49に下げてみてください。YOLO26nのIoUは丸める前で0.49982473です。枠はそのままで、一致の判定が変わります。 |
+| [04 · 転倒の実演](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&moment=backward) | 3.80 → 4.20 | 同じ姿勢の系列で、動きも見るルールが先に反応しました。0.40秒の差はこの1例での結果です。姿勢の解析間隔は0.20秒です。 |
 
 ## 炎を捉えた枠が、なぜ検出として数えられないのか
 
 **CH 02** で **4.00秒** と **7.00秒** を見比べてください。7秒の時点で炎と最もよく重なった枠のスコアは **0.247**。基準の **0.25** にわずかに届きません。1コマ進めると枠が消え、どの瞬間の数値なのかが分かります。
 
-[![7秒の時点でスコア0.247、IoUは0.814](images/incident/fire.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=windsor)
+[![7秒の時点でスコア0.247、IoUは0.814](images/incident/fire.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&moment=windsor)
 
 2つの枠が重なる面積を、両方の枠を合わせた面積で割った値がIoUです。白い破線は240 × 135の縮小画像で手作業で囲んだ炎の範囲です。スコア0.10以上の候補から最も重なる枠を表示します。**同じ枠が両方の条件を満たす**と一致です。スコアは火災の規模や緊急事態の確率を表すものではありません。
 
@@ -42,7 +42,7 @@
 
 3. 手元のファイルやウェブカメラには再生リンクが付きません。録画もアップロードも不要です。タブのメモリに残るのは直近40件までです。メタデータのみの設定にすると、保存済みの画像と枠の座標を消去します。停止すると一覧も消えます。事象へのリンクを共有できるのは用意した4例だけです。
 
-[![人物を切り出すと現れるヘルメットの候補](images/incident/closeup.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ja&moment=bridge)
+[![人物を切り出すと現れるヘルメットの候補](images/incident/closeup.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ja&moment=bridge)
 
 [ヘルメットの検証](focus.ja.md) · [転倒の時点を比較](fall-review.ja.md) · [スマートフォンでの表示](images/incident/phone.ja.jpg)
 

@@ -4,9 +4,9 @@
 
 On four feeds, a motion score appeared on **0/348 (0.0%)** eligible updates with one worker and **1155/1315 (87.8%)** with two. All criteria were met in **0/4 → 4/4** matched runs per setup. These are short measurements from one browser. They say how often the display received a score, without testing whether it was correct.
 
-[![Seven channel combinations in a 14-cell matrix, with one and two worker results side by side](images/browser-workers/pairs.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers)
+[![Seven channel combinations in a 14-cell matrix, with one and two worker results side by side](images/browser-workers/pairs.jpg)](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers)
 
-[Explore all 28 pairs](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) · [Run on your device](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en) · [Recorded results](../outputs/worker-study.json) · [Timing traces](../research/worker-runs.json)
+[Explore all 28 pairs](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) · [Run on your device](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en) · [Recorded results](../outputs/worker-study.json) · [Timing traces](../research/worker-runs.json)
 
 **What happened to the other feeds?** Across fire, vehicle and hard hat video, the share of possible one-second windows containing two or more distinct frame observations ranged from 47.0%–47.7% with one worker and 95.0%–100.0% with two. These ranges span three feeds and four blocks per arm. A sampling opportunity can still contain a missed detection.
 
@@ -14,13 +14,13 @@ Each cell counts runs meeting every condition. Select one to open the same combi
 
 | Active feeds | One worker | Two workers |
 | --- | ---: | ---: |
-| Fire · Vehicle · Hard hat · Pose | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) |
-| Fire · Vehicle · Pose | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=124&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=124&workers=2&block=1&basis=frame#workers) |
-| Fire · Hard hat · Pose | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=134&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=134&workers=2&block=1&basis=frame#workers) |
-| Vehicle · Hard hat · Pose | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=234&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=234&workers=2&block=1&basis=frame#workers) |
-| Fire · Pose | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=14&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=14&workers=2&block=1&basis=frame#workers) |
-| Vehicle · Pose | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=24&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=24&workers=2&block=1&basis=frame#workers) |
-| Hard hat · Pose | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=34&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=34&workers=2&block=1&basis=frame#workers) |
+| Fire · Vehicle · Hard hat · Pose | [0/4](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) |
+| Fire · Vehicle · Pose | [0/4](https://vision.atrn.ai/timing.html?lang=en&feeds=124&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=124&workers=2&block=1&basis=frame#workers) |
+| Fire · Hard hat · Pose | [0/4](https://vision.atrn.ai/timing.html?lang=en&feeds=134&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=134&workers=2&block=1&basis=frame#workers) |
+| Vehicle · Hard hat · Pose | [0/4](https://vision.atrn.ai/timing.html?lang=en&feeds=234&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=234&workers=2&block=1&basis=frame#workers) |
+| Fire · Pose | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=14&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=14&workers=2&block=1&basis=frame#workers) |
+| Vehicle · Pose | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=24&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=24&workers=2&block=1&basis=frame#workers) |
+| Hard hat · Pose | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=34&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=en&feeds=34&workers=2&block=1&basis=frame#workers) |
 
 ## How we counted observations
 
@@ -39,14 +39,14 @@ Each of the seven combinations appears once as a pair in each of four blocks. Ea
 
 | Block | Run | Workers | Shown | New/s | Gap P95, ms | Fire | Vehicle | Hard hat | Checks |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=1&block=1&basis=frame#workers) | 1 | 0/88 | 0.00 | 671.8 | 47.7% | 47.5% | 47.5% | 13/16 |
-| 1 | [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) | 2 | 300/340 | 2.58 | 175.9 | 100.0% | 100.0% | 100.0% | 16/16 |
-| 2 | [23](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=2&basis=frame#workers) | 2 | 280/320 | 2.47 | 196.2 | 95.0% | 95.5% | 95.3% | 16/16 |
-| 2 | [24](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=1&block=2&basis=frame#workers) | 1 | 0/86 | 0.00 | 673.3 | 47.2% | 47.6% | 47.0% | 13/16 |
-| 3 | [33](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=1&block=3&basis=frame#workers) | 1 | 0/88 | 0.00 | 672.9 | 47.5% | 47.0% | 47.5% | 13/16 |
-| 3 | [34](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=3&basis=frame#workers) | 2 | 294/334 | 2.50 | 181.8 | 100.0% | 99.9% | 99.9% | 16/16 |
-| 4 | [55](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=2&block=4&basis=frame#workers) | 2 | 281/321 | 2.42 | 189.1 | 96.9% | 97.0% | 97.2% | 16/16 |
-| 4 | [56](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en&feeds=1234&workers=1&block=4&basis=frame#workers) | 1 | 0/86 | 0.00 | 675.6 | 47.2% | 47.3% | 47.1% | 13/16 |
+| 1 | [1](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=1&block=1&basis=frame#workers) | 1 | 0/88 | 0.00 | 671.8 | 47.7% | 47.5% | 47.5% | 13/16 |
+| 1 | [2](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=1&basis=frame#workers) | 2 | 300/340 | 2.58 | 175.9 | 100.0% | 100.0% | 100.0% | 16/16 |
+| 2 | [23](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=2&basis=frame#workers) | 2 | 280/320 | 2.47 | 196.2 | 95.0% | 95.5% | 95.3% | 16/16 |
+| 2 | [24](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=1&block=2&basis=frame#workers) | 1 | 0/86 | 0.00 | 673.3 | 47.2% | 47.6% | 47.0% | 13/16 |
+| 3 | [33](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=1&block=3&basis=frame#workers) | 1 | 0/88 | 0.00 | 672.9 | 47.5% | 47.0% | 47.5% | 13/16 |
+| 3 | [34](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=3&basis=frame#workers) | 2 | 294/334 | 2.50 | 181.8 | 100.0% | 99.9% | 99.9% | 16/16 |
+| 4 | [55](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=2&block=4&basis=frame#workers) | 2 | 281/321 | 2.42 | 189.1 | 96.9% | 97.0% | 97.2% | 16/16 |
+| 4 | [56](https://vision.atrn.ai/timing.html?lang=en&feeds=1234&workers=1&block=4&basis=frame#workers) | 1 | 0/86 | 0.00 | 675.6 | 47.2% | 47.3% | 47.1% | 13/16 |
 
 Across 56 sessions we logged **28,990** display updates, 1,253 video loop boundaries and 552 discarded replies. No stale results reached the display. In the four-feed comparison, capture-to-DOM P95 ranged from 182.5–183.4 ms with one worker to 181.2–195.1 ms with two. In the split setup, two accepted jobs were in flight together for 56.79–57.41 seconds out of 60. This interval includes transfer and waiting. It does not show CPU utilisation, energy usage or the time a screen actually lit up.
 
@@ -56,7 +56,7 @@ The earlier turn-reservation study improved pose scores, but the fire and hard h
 
 Open the live link and start AI. All four inputs are bundled public clips. Only this mode runs ONNX in the browser. This worker experiment does not request a camera or local files. The live screenshot shows one separate check. The matrix above replays stored measurements. In the live panel, the first minute is a growing window and then it rolls.
 
-[![Actual Chrome window during the live two-worker WASM test](images/browser-workers/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en)
+[![Actual Chrome window during the live two-worker WASM test](images/browser-workers/live.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=en)
 
 ## Recompute without the models
 

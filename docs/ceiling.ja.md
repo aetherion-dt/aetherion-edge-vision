@@ -4,7 +4,7 @@
 
 [検証計画](../research/ceiling-plan.json) · [推論前に公開したコミット](https://github.com/aetherion-dt/aetherion-edge-vision/tree/e23f49bcb79cff411ef8973671f7435762ed584c) · [切り出し方の比較](focus.ja.md) · [配布元の記録](https://data.mendeley.com/datasets/3gsccdgbjw/1)
 
-[**橋の工事の4秒地点を開く**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=scene&sample=bridge&at=4) · [倉庫での評価結果](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study) · [この端末で実行](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=local&sample=bridge&at=4) · [画素値をそろえる実験](ceiling-pixels.ja.md)
+[**橋の工事の4秒地点を開く**](https://vision.atrn.ai/ceiling.html?lang=ja&view=scene&sample=bridge&at=4) · [倉庫での評価結果](https://vision.atrn.ai/ceiling.html?lang=ja&view=study) · [この端末で実行](https://vision.atrn.ai/ceiling.html?lang=ja&view=local&sample=bridge&at=4) · [画素値をそろえる実験](ceiling-pixels.ja.md)
 
 **今回の主比較では、候補を人物に結び付ける領域を変えても、未着用の検出は増えませんでした。** 人物ごとに切り出した画像をYOLO26s PPEに入力したところ、上部40%を使う方法でも胴体の向きを使う方法でも、未着用の正解59件のうち同じ10件が一致しました。どこで見逃したのか、正解ごとに追ってみました。研究用です。実際の安全判断には使用しないでください。
 
@@ -23,7 +23,7 @@
 
 未着用とした17件中10件が正解で、適合率は58.8%でした。正解59件中10件を捉えたので再現率は16.9%です。一方、判定を保留したのは人物枠136件のうち50件で、内訳は信号なし49件、信号の競合1件でした。胴体の向きが使えたのは122件です。対応する姿勢がなかった11件と関節の位置が不確かだった3件では上部40%を使いました。
 
-[![倉庫での対応付け、段階別の件数、連続12フレームごとの集計](images/ceiling/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study&target=noHelmet&pair=orientation)
+[![倉庫での対応付け、段階別の件数、連続12フレームごとの集計](images/ceiling/study.ja.jpg)](https://vision.atrn.ai/ceiling.html?lang=ja&view=study&target=noHelmet&pair=orientation)
 
 ## 切り出す範囲と胴体の向きは、それぞれ何を変えたか
 
@@ -35,16 +35,16 @@
 | RF-DETR + DINOv2・上部 → 胴体の向き | 39 → 41 | 15 → 15 | 58 → 58 | 3 → 3 | 21 → 19 |
 | RF-DETR + DINOv2・真上 → 胴体の向き | 41 → 41 | 15 → 15 | 56 → 58 | 3 → 3 | 21 → 19 |
 
-- 上部40%のルールを固定し、[切り出す範囲を変えました](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study&pair=crop)。YOLO26s PPEは未着用を新たに8件捉えた一方、着用を新たに8件見逃しました。どちらの分類でも正解と対応しない予測が増え、装備検出の実行回数は72回から136回に増えました。
-- [頭部を検出してから着用を分類する方法](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study&model=rf&pair=orientation)では、胴体の向きを使うと未着用を2件多く捉えました。ただし、同じ大きさの円を[肩の真上に置いても](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study&model=rf&pair=direction)、同じ2件を捉えました。胴体の傾きを反映した効果とまでは言えません。
-- [画面全体を90度回転させた実験](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=study&model=rf&condition=roll&target=helmet)では、同じ組み合わせで着用の一致が13件から25件に増え、未着用は2件から1件に減りました。胴体を使えたのは人物枠133件のうち60件です。実際の転倒や別の現場での性能を示すものではありません。
+- 上部40%のルールを固定し、[切り出す範囲を変えました](https://vision.atrn.ai/ceiling.html?lang=ja&view=study&pair=crop)。YOLO26s PPEは未着用を新たに8件捉えた一方、着用を新たに8件見逃しました。どちらの分類でも正解と対応しない予測が増え、装備検出の実行回数は72回から136回に増えました。
+- [頭部を検出してから着用を分類する方法](https://vision.atrn.ai/ceiling.html?lang=ja&view=study&model=rf&pair=orientation)では、胴体の向きを使うと未着用を2件多く捉えました。ただし、同じ大きさの円を[肩の真上に置いても](https://vision.atrn.ai/ceiling.html?lang=ja&view=study&model=rf&pair=direction)、同じ2件を捉えました。胴体の傾きを反映した効果とまでは言えません。
+- [画面全体を90度回転させた実験](https://vision.atrn.ai/ceiling.html?lang=ja&view=study&model=rf&condition=roll&target=helmet)では、同じ組み合わせで着用の一致が13件から25件に増え、未着用は2件から1件に減りました。胴体を使えたのは人物枠133件のうち60件です。実際の転倒や別の現場での性能を示すものではありません。
 
 この結果は1本の映像と設定したしきい値に依存します。モデルによって学習データや検出対象の枠の定義も異なります。全身の正解枠がないため、正しい人物に対応付けたかどうかを直接採点することはできません。初期設定は据え置きました。
 
 ## 画面で試せること
 
-1. [橋の工事の4秒地点](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=scene&sample=bridge&at=4)で枠1を選びます。YOLO11nの事前計算では、候補の中心は上部40%に入りますが、胴体から求めた円からは約14画素外れます。「結果が変わる次の例」を押すと人物枠が重なる例も確認できます。
-2. [模式図](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=ja&view=lab&angle=90&zoom=0)を90度傾け、肩の1点を不確かにしてみてください。右側でも上部40%を使うようになります。図は説明用の合成例で、AIは実行していません。
+1. [橋の工事の4秒地点](https://vision.atrn.ai/ceiling.html?lang=ja&view=scene&sample=bridge&at=4)で枠1を選びます。YOLO11nの事前計算では、候補の中心は上部40%に入りますが、胴体から求めた円からは約14画素外れます。「結果が変わる次の例」を押すと人物枠が重なる例も確認できます。
+2. [模式図](https://vision.atrn.ai/ceiling.html?lang=ja&view=lab&angle=90&zoom=0)を90度傾け、肩の1点を不確かにしてみてください。右側でも上部40%を使うようになります。図は説明用の合成例で、AIは実行していません。
 3. [ブラウザーで推論を実行](ceiling-pixels.ja.md)し、動画と同じ時刻の基準画像で比べます。手元のファイルやカメラの画像はブラウザー内で処理します。
 
 <picture>

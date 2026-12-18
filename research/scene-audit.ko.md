@@ -4,17 +4,17 @@
 
 산업현장 장면표에서 이미지 수를 기재하고 사람이 두 명 이상인 행은 **68개**였습니다. 캠퍼스 자료에서는 배포처의 예외 목록을 적용하고 남은 카메라 파일 **35개 중 19개**에서 사람 항목 두 개 이상과 자동차 항목의 시간이 겹쳤습니다. 원본 검토 순서를 정하는 데 쓰는 수치입니다. 독립 평가에 새로 등록한 영상은 **0편**입니다.
 
-[![산업현장 장면표와 캠퍼스 시나리오 두 건의 주석에서 검토 후보를 걸러 보는 실제 화면](../docs/images/field-intake/source.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
+[![산업현장 장면표와 캠퍼스 시나리오 두 건의 주석에서 검토 후보를 걸러 보는 실제 화면](../docs/images/field-intake/source.ko.jpg)](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
 
-[화면에서 직접 확인](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) · [JSON](../outputs/scene-index.json) · [등록 절차](field-intake.ko.md)
+[화면에서 직접 확인](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) · [JSON](../outputs/scene-index.json) · [등록 절차](field-intake.ko.md)
 
 ## 장면표에서 개인의 안전모 착용 여부까지 알 수 있을까요?
 
 | 환경 | 전체 행 | 이미지 수 기재 | 2명 이상 | 안전모 예 | 안전모 아니요 | 방해 요인 | 이미지¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [전체](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) | 136 | 110 | 68 | 31 | 37 | 12 | 12135 |
-| [건설현장](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=site&campus=all&limited=0#source-audit) | 62 | 62 | 42 | 28 | 14 | 0 | 5835 |
-| [작업장](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=workshop&campus=all&limited=0#source-audit) | 74 | 48 | 26 | 3 | 23 | 12 | 6300 |
+| [전체](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) | 136 | 110 | 68 | 31 | 37 | 12 | 12135 |
+| [건설현장](https://vision.atrn.ai/catalog.html?lang=ko&place=site&campus=all&limited=0#source-audit) | 62 | 62 | 42 | 28 | 14 | 0 | 5835 |
+| [작업장](https://vision.atrn.ai/catalog.html?lang=ko&place=workshop&campus=all&limited=0#source-audit) | 74 | 48 | 26 | 3 | 23 | 12 | 6300 |
 
 ¹ 이미지 합계는 한 명만 나온 장면까지 포함해 이미지 수가 양수인 모든 행을 더한 값입니다. 첫 시트의 6~141행 가운데 Q열이 대시인 행은 수량 집계에서 제외했습니다. 그다음 F열이 2 이상인 행에 한해 안전모 항목(N열)과 화면 방해 요인(P열)을 셌습니다. P열이 `no`가 아닌 경우에만 방해 요인이 있다고 집계했습니다. 작업장에서는 12개 행이 해당합니다. 장면의 안전모 항목만으로 개인별 착용 여부, 미착용 인원, 유효한 영상 길이, 촬영 장소 수는 알 수 없습니다.
 
@@ -22,12 +22,12 @@
 
 | 범위 | 파일 | 객체 행 | 분류 공란 | 사람 항목 | 자동차 항목 | 2개 겹침¹ | 자동차 포함¹ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [시나리오 1 · 전체](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=first&limited=1#source-audit) | 25 | 412 | 338 | 31 | 26 | 3 | 3 |
-| [시나리오 2 · 전체](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=second&limited=1#source-audit) | 24 | 633 | 2 | 256 | 288 | 22 | 22 |
-| [합계 · 전체](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=1#source-audit) | 49 | 1045 | 340 | 287 | 314 | 25 | 25 |
-| [시나리오 1 · 예외 제외](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=first&limited=0#source-audit) | 17 | 268 | 195 | 31 | 26 | 3 | 3 |
-| [시나리오 2 · 예외 제외](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=second&limited=0#source-audit) | 18 | 472 | 1 | 181 | 226 | 16 | 16 |
-| [합계 · 예외 제외](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) | 35 | 740 | 196 | 212 | 252 | 19 | 19 |
+| [시나리오 1 · 전체](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=first&limited=1#source-audit) | 25 | 412 | 338 | 31 | 26 | 3 | 3 |
+| [시나리오 2 · 전체](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=second&limited=1#source-audit) | 24 | 633 | 2 | 256 | 288 | 22 | 22 |
+| [합계 · 전체](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=1#source-audit) | 49 | 1045 | 340 | 287 | 314 | 25 | 25 |
+| [시나리오 1 · 예외 제외](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=first&limited=0#source-audit) | 17 | 268 | 195 | 31 | 26 | 3 | 3 |
+| [시나리오 2 · 예외 제외](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=second&limited=0#source-audit) | 18 | 472 | 1 | 181 | 226 | 16 | 16 |
+| [합계 · 예외 제외](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit) | 35 | 740 | 196 | 212 | 252 | 19 | 19 |
 
 ¹ 마지막 두 열의 단위는 **카메라 파일**입니다. 파일 안에서 `visualObj`의 각 항목과 `visible_times`를 읽었습니다. 앞뒤 공백과 영문 대소문자 차이를 무시하고 `person`과 `human`을 사람, `car`만 자동차로 셌습니다. 한 항목 안에서 겹치는 구간은 합쳤습니다. 사람 항목 둘 이상의 시간이 겹친 파일, 그때 자동차 항목도 겹친 파일을 각각 한 번씩 셌습니다. 끝점이 닿기만 하면 제외했습니다. 서로 다른 사람이 몇 명인지, 함께 있었던 시간이 얼마나 긴지는 이 표에서 알 수 없습니다.
 
@@ -71,7 +71,7 @@ python3 research/scene_scan.py --remote
 첫 번째 자료의 장면표를 환경별로 다시 묶고 수량을 계산했습니다. 이 가공 표에는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 적용합니다. 캠퍼스 집계는 두 번째 자료의 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 주석을 사용했습니다. 코드는 [Apache-2.0](../LICENSE)입니다. 이 집계에는 원본 장면표·주석 압축 파일, 영상·음성, 개인 식별 정보, 개별 경계 상자, 모델 가중치를 싣지 않았습니다.
 
 <!-- construction-labels -->
-[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
+[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
 
 ## 1초 구간의 추적 연속성 실험

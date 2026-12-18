@@ -2,7 +2,7 @@
 
 [English](pose-check.md) · **한국어** · [日本語](pose-check.ja.md)
 
-[비교선 움직이기](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ko)　·　[나란히 보기](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=ko)　·　[검증 차트](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ko)　·　[영상으로 실험](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&clip=hall&lang=ko)
+[비교선 움직이기](https://vision.atrn.ai/browser.html?study=torso&detail=1&lang=ko)　·　[나란히 보기](https://vision.atrn.ai/browser.html?study=torso&layout=trio&detail=1&lang=ko)　·　[검증 차트](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=ko)　·　[영상으로 실험](https://vision.atrn.ai/browser.html?study=torso&clip=hall&lang=ko)
 
 > **연구 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
@@ -19,7 +19,7 @@
 
 ## 이 기기에서 직접 실행하기
 
-1. **미리 계산**은 Chrome의 WASM으로 저장한 예시입니다. [건축 작업](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=site&lang=ko)·[원거리 공사 현장](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=slab&lang=ko)·[연출된 넘어짐](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=forward&lang=ko)도 살펴보세요. 표시가 없어도 현장에 사람이 없다고 단정할 수는 없습니다.
+1. **미리 계산**은 Chrome의 WASM으로 저장한 예시입니다. [건축 작업](https://vision.atrn.ai/browser.html?study=torso&photo=site&lang=ko)·[원거리 공사 현장](https://vision.atrn.ai/browser.html?study=torso&photo=slab&lang=ko)·[연출된 넘어짐](https://vision.atrn.ai/browser.html?study=torso&photo=forward&lang=ko)도 살펴보세요. 표시가 없어도 현장에 사람이 없다고 단정할 수는 없습니다.
 2. 실행 설정에서 모델을 고른 뒤 **선택한 모델 실행**을 누릅니다. RF 가중치만 약 163MB입니다. 메모리가 부족하면 YOLO 하나와 WASM으로 시작하세요. 위 화면은 4픽셀 검사를 켜고 같은 사진을 세 모델에 다섯 번씩, 총 15번 넣은 결과입니다.
 3. **내 동영상**이나 **웹캠**에는 처리 권한이 있는 영상만 쓰세요. 개인 입력은 뼈대 보기로 시작하며 얼굴 관절은 표시하지 않습니다. 사람별 식별자를 남기지 않고 원본은 탭 안에서만 처리합니다. 실행 파일과 모델은 Hugging Face와 jsDelivr에서 받을 수 있습니다. 종료하면 입력 연결을 끊고 결과를 지웁니다. 탭을 숨길 때도 개인 입력이 종료됩니다.
 

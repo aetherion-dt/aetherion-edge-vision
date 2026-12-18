@@ -2,16 +2,16 @@
 
 # The same count can hide a different detection
 
-[Move the divider](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2) · [Compare all 16 cameras](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&chart=scale#whStudy) · [Inspect small boxes](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&group=low&chart=scale#whStudy) · [Download the counts](../outputs/warehouse-study.json)
+[Move the divider](https://vision.atrn.ai/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2) · [Compare all 16 cameras](https://vision.atrn.ai/warehouse.html?lang=en&chart=scale#whStudy) · [Inspect small boxes](https://vision.atrn.ai/warehouse.html?lang=en&group=low&chart=scale#whStudy) · [Download the counts](../outputs/warehouse-study.json)
 
 > Research and teaching only. Do not use this demo to make safety decisions. The camera footage is synthetic.
 
 At 7.50 s on camera 16, YOLO11n returns three boxes in each render. **Only two match the same reference locations.** One box drops out on the left of the frame while another appears nearby. The model has no way to tell us from the total alone.
 
-[![The same synthetic scene in two renders. At one selected location the score rises from 0.206 to 0.500.](images/warehouse/pair.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)
+[![The same synthetic scene in two renders. At one selected location the score rises from 0.206 to 0.500.](images/warehouse/pair.jpg)](https://vision.atrn.ai/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)
 
 1. Select **B only** by opening the link above. In the first crop the closest candidate overlaps the reference well (IoU 0.864) but scores 0.206. In the other it scores 0.500 with IoU 0.847. A score of 0.35 is required.
-2. [Lower the cutoff to 0.15](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2&cut=15). The first candidate now qualifies. The stored boxes and input pixels have stayed the same. Scores are rounded for display.
+2. [Lower the cutoff to 0.15](https://vision.atrn.ai/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2&cut=15). The first candidate now qualifies. The stored boxes and input pixels have stayed the same. Scores are rounded for display.
 3. Select **Next change** at the default cutoff, or pick a reference by tapping the image. A reference number only locates a box in this still. It does not identify a person.
 4. Play the eight-second excerpt for context. Both sides are encoded in a single silent video. The app hides predictions during playback and returns to an exact measurement frame. The detector runs on the verified lossless stills at 2.50 and 7.50 s.
 
@@ -19,7 +19,7 @@ At 7.50 s on camera 16, YOLO11n returns three boxes in each render. **Only two m
 
 The viewer starts with saved detections. **Run both frames** fetches a model and ONNX Runtime Web, checks the hashes of the graph, the decoded RGB images and the resized inputs, then processes the pair locally in a worker. The inference panel shows the backend requested for the session and the duration of each call, including the first. WebGPU may run some operations in WASM. A fallback reruns both frames on WASM. The four-model table and the 16-camera study always use saved outputs.
 
-[![Chrome running YOLO11n on both frames with WASM. The dashed reference stays in the same place.](images/warehouse/local.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)
+[![Chrome running YOLO11n on both frames with WASM. The dashed reference stays in the same place.](images/warehouse/local.jpg)](https://vision.atrn.ai/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)
 
 Three YOLO graphs are available on demand. RT-DETRv4-S runs in the browser only with a separately prepared local graph. You can inspect its saved predictions on the public page. No camera, file picker, account or upload is required. Changes in browser kernels can still affect scores after input verification.
 
@@ -51,7 +51,7 @@ Here is a second view of the same counts. A matched prediction is a box assigned
 | YOLO26s · 0.35 | 2,398 / 2,484 (96.5%) | 1,863 / 1,960 (95.1%) |
 | RT-DETRv4-S · 0.51 | 2,172 / 2,212 (98.2%) | 1,494 / 1,546 (96.6%) |
 
-[![Camera-level agreement with four detectors and a breakdown of shared and changed matches.](images/warehouse/grid.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&chart=scale#whStudy)
+[![Camera-level agreement with four detectors and a breakdown of shared and changed matches.](images/warehouse/grid.jpg)](https://vision.atrn.ai/warehouse.html?lang=en&chart=scale#whStudy)
 
 ## How much of the person can be seen?
 
@@ -64,7 +64,7 @@ We group by the height of the **visible bounding box** in the original image. A 
 | YOLO26s · 0.35 | 0 / 2,757 (0.0%) | 136 / 2,519 (5.4%) | 1,643 / 2,478 (66.3%) |
 | RT-DETRv4-S · 0.51 | 0 / 2,757 (0.0%) | 72 / 2,519 (2.9%) | 1,343 / 2,478 (54.2%) |
 
-[![A blue re-render on camera 03. Zooming reveals one of the boxes that changes.](images/warehouse/blue.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=3&frame=75&model=scale&box=18)
+[![A blue re-render on camera 03. Zooming reveals one of the boxes that changes.](images/warehouse/blue.jpg)](https://vision.atrn.ai/warehouse.html?lang=en&cam=3&frame=75&model=scale&box=18)
 
 ## What else can change the result?
 

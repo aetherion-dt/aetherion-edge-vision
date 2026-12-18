@@ -7,18 +7,18 @@
 한 사람이 두 조각의 경계에 서면 여러 상자가 생길 수 있습니다. 점수가 가장 높은 상자부터 남기고 겹친 상자를 지우는 NMS와 여러 조각에서 나온 단서를 합치는 SCAHI를 비교합니다. **두 방식에 같은 상자를 넣고, 화면마다 최대 12개만 남깁니다.** 사람을 한 명 더 찾았더라도 다른 사람을 놓쳤다면 두 건을 따로 셉니다.
 
 <!-- clocks -->
-[**정답 주석이 없는 공사 현장 사진으로 실험하기**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local&still=s09-3) · [세 가지 시각과 누락 구간 확인](clocks.ko.md). 실행 버튼을 눌러야 모델을 불러옵니다. 이 예시의 IoU는 두 후보가 겹치는 정도입니다.
+[**정답 주석이 없는 공사 현장 사진으로 실험하기**](https://vision.atrn.ai/tiles.html?lang=ko&view=local&still=s09-3) · [세 가지 시각과 누락 구간 확인](clocks.ko.md). 실행 버튼을 눌러야 모델을 불러옵니다. 이 예시의 IoU는 두 후보가 겹치는 정도입니다.
 <!-- /clocks -->
 
 ## 검출 상자를 직접 비교하기
 
-[**주황색 고깔 옆 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4) · [내 파일·카메라](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=local) · [900장 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=study) · [초당 한 장씩 추적](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=motion&rate=sparse) · [점수가 왜 128.86일까?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score&condition=aligned)
+[**주황색 고깔 옆 보기**](https://vision.atrn.ai/tiles.html?lang=ko&view=frame&cam=G424&box=4) · [내 파일·카메라](https://vision.atrn.ai/tiles.html?lang=ko&view=local) · [900장 비교](https://vision.atrn.ai/tiles.html?lang=ko&view=study) · [초당 한 장씩 추적](https://vision.atrn.ai/tiles.html?lang=ko&view=motion&rate=sparse) · [점수가 왜 128.86일까?](https://vision.atrn.ai/tiles.html?lang=ko&view=score&condition=aligned)
 
-허리를 숙인 작업자의 주석 높이는 **52픽셀**입니다. 흰 점선을 기준으로 보세요. 이 장면에서는 오른쪽 초록색 F2 상자만 겹침 기준을 넘습니다. [차량 너머](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G340&box=5)에서는 반대입니다. **이 장면 분석**을 누르면 미리 계산한 결과 대신 내 브라우저에서 실행한 결과가 표시됩니다.
+허리를 숙인 작업자의 주석 높이는 **52픽셀**입니다. 흰 점선을 기준으로 보세요. 이 장면에서는 오른쪽 초록색 F2 상자만 겹침 기준을 넘습니다. [차량 너머](https://vision.atrn.ai/tiles.html?lang=ko&view=frame&cam=G340&box=5)에서는 반대입니다. **이 장면 분석**을 누르면 미리 계산한 결과 대신 내 브라우저에서 실행한 결과가 표시됩니다.
 
-[![멀리 있는 작업자를 같은 배율로 확대한 두 화면. 흰 점선 4번과 겹침 기준을 충족한 것은 오른쪽 F2 상자입니다.](images/tiles/frame.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G424&box=4)
+[![멀리 있는 작업자를 같은 배율로 확대한 두 화면. 흰 점선 4번과 겹침 기준을 충족한 것은 오른쪽 F2 상자입니다.](images/tiles/frame.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=frame&cam=G424&box=4)
 
-[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 정지 화면 발췌·확대 및 상자 표시](../media/SOURCES.ko.md#tiles-credits) · [모바일 화면](images/tiles/phone.ko.jpg) · [복도](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G423&box=1)
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 정지 화면 발췌·확대 및 상자 표시](../media/SOURCES.ko.md#tiles-credits) · [모바일 화면](images/tiles/phone.ko.jpg) · [복도](https://vision.atrn.ai/tiles.html?lang=ko&view=frame&cam=G423&box=1)
 
 사진 아래의 번호를 고르세요. 흰 점선은 공개 자료의 주석입니다. 실선은 주석과 일치한 후보입니다. 일치한 후보가 없으면 가장 많이 겹친 상자를 표시합니다. 다른 주석에 먼저 배정된 상자는 두 번 세지 않습니다. 방향키로도 썸네일을 옮겨 다닐 수 있습니다. 복사한 링크를 열면 같은 예시와 조건으로 CPU 사전 계산 결과가 표시됩니다.
 
@@ -27,7 +27,7 @@
 
 **이 장면 분석**을 누르면 선택한 검출기가 전체 한 장과 네 조각을 차례로 분석합니다. 실행 환경은 WebGPU + WASM 또는 WASM으로 표시됩니다. 시간은 모델 준비가 끝난 뒤부터 잽니다. 주석 대조는 공개 예시에서만 가능합니다. 900장 집계와 1초 추적 결과는 CPU로 미리 계산했습니다.
 
-[![차량 너머 장면에서 Chrome으로 다섯 번 추론한 결과](images/tiles/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=frame&cam=G340&box=5)
+[![차량 너머 장면에서 Chrome으로 다섯 번 추론한 결과](images/tiles/live.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=frame&cam=G340&box=5)
 
 사용 권한이 있는 파일이나 촬영에 동의한 사람의 영상만 쓰세요. 동영상을 일시 정지한 뒤 한 장을 선택합니다. 카메라는 한 장을 고르면 꺼집니다. 분석 버튼을 따로 눌러야 추론합니다. 내 파일에서는 A와 B의 번호가 해당 장면의 순위입니다. 두 후보끼리 겹치는 정도를 IoU로 보여 주며 정답 자료는 없습니다. 0.005부터 후보로 넣어 배경에도 상자가 생길 수 있습니다. 끝나면 장면을 지우세요.
 
@@ -73,7 +73,7 @@ YOLO26s에서 SCAHI F2는 NMS가 놓친 주석 **171개를 새로 찾고, NMS가
 
 </details>
 
-[![화면당 상자 수를 바꾸면 F2와 NMS의 우위가 바뀌는 집계 화면](images/tiles/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=study)
+[![화면당 상자 수를 바꾸면 F2와 NMS의 우위가 바뀌는 집계 화면](images/tiles/study.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=study)
 
 ## 원본 세 장에서 어떤 상자가 남았을까?
 
@@ -83,11 +83,11 @@ YOLO26s에서 SCAHI F2는 NMS가 놓친 주석 **171개를 새로 찾고, NMS가
 
 그다음 PNG 세 장을 브라우저에서 읽어 두 모델을 각각 두 번 실행했습니다. Chrome의 WASM, WebGPU와 WASM을 함께 허용한 Chrome, WebKit의 WASM 모두 입력 텐서 15개의 해시가 CPU와 같았습니다. Apple M4 Pro 한 대에서 총 180회 추론했습니다. CPU 결과와 같은 순위의 상자를 비교하니 좌표 차이는 0.001픽셀 미만이었고, 주석에 대응한 상자와 그 순위는 같았습니다. 점수 차이는 최대 약 0.00674였습니다. WebGPU를 켜도 일부 연산은 CPU에서 실행될 수 있습니다.
 
-**점수가 1을 넘는 이유**　G424의 113초 장면에서 F3의 첫 상자 점수는 128.86이었습니다. 해당 크기 구간에서는 가중치가 0이지만 이웃 후보들이 0.00012886만큼 기여했습니다. 0으로 나누지 않으려고 더한 0.000001이 그대로 분모가 되면서 값이 커졌습니다. 이 숫자는 순서를 정하는 데만 쓰며 확률로 읽을 수 없습니다. [점수를 바로잡으면 사람을 더 찾을 수 있을까?](support.ko.md) · [8개 카메라 비교](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=audit)
+**점수가 1을 넘는 이유**　G424의 113초 장면에서 F3의 첫 상자 점수는 128.86이었습니다. 해당 크기 구간에서는 가중치가 0이지만 이웃 후보들이 0.00012886만큼 기여했습니다. 0으로 나누지 않으려고 더한 0.000001이 그대로 분모가 되면서 값이 커졌습니다. 이 숫자는 순서를 정하는 데만 쓰며 확률로 읽을 수 없습니다. [점수를 바로잡으면 사람을 더 찾을 수 있을까?](support.ko.md) · [8개 카메라 비교](https://vision.atrn.ai/tiles.html?lang=ko&view=audit)
 
 [정지 화면 출처](../media/SOURCES.ko.md#tiles-credits) · [비교 기록](../outputs/tiles-parity.json) · [점수 검증 계획](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
 
-[![점수 계산식만 바꾸자 1위가 27위가 된 사례](images/tiles/score.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score&condition=aligned)
+[![점수 계산식만 바꾸자 1위가 27위가 된 사례](images/tiles/score.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=score&condition=aligned)
 
 ## 1초 뒤에도 같은 주석으로 이어졌을까?
 
@@ -110,7 +110,7 @@ YOLO26s에서 SCAHI F2는 NMS가 놓친 주석 **171개를 새로 찾고, NMS가
 
 [조건별 집계](../outputs/tiles.json) · [검증 코드](../research/tiles_report.py) · [실행 전 공개한 기준](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f8de7310b9fb7ddc35ed4b45481ab84ef108f9a1/research/tiles-plan.json)
 
-[![초당 한 번만 관측할 때 1초 뒤에 이어진 주석 수](images/tiles/motion.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=motion&rate=sparse)
+[![초당 한 번만 관측할 때 1초 뒤에 이어진 주석 수](images/tiles/motion.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=motion&rate=sparse)
 
 ## 비교 방법
 

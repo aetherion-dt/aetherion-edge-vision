@@ -2,7 +2,7 @@
 
 [English](input-resolution.md) · [한국어](input-resolution.ko.md) · [日本語](input-resolution.ja.md)
 
-[被写体の大きさを調べる](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&lang=ja) · [検出枠を比較する](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&lang=ja) · [プロジェクト紹介](../README.ja.md)
+[被写体の大きさを調べる](https://vision.atrn.ai/inputs.html?view=scale&width=640&lang=ja) · [検出枠を比較する](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&lang=ja) · [プロジェクト紹介](../README.ja.md)
 
 人の姿ははっきり見えても、頭部の細部までは分からないことがあります。映像を縮小すると、ヘルメットの高さは何ピクセル残るでしょうか。また、同じ場面でも入力方法によって検出位置は変わるでしょうか。二つの問いを**別々のデータ**で調べました。いずれもヘルメットの着用状況を判定する実験ではありません。
 
@@ -49,21 +49,21 @@
 
 二つ目の実験では、別途利用条件を確認した動画6本を使いました。抜粋の2秒と4秒の時点で、モデルとスコアのしきい値を固定し、入力処理を変えます。建設現場2か所、駅の通路、倉庫周辺では**人物**を、駐車場2か所では**車両**を対象にしました。車両には乗用車、バス、トラック、二輪車を含めます。煙が見える2本についても火災検知の評価はしていません。12件の観測は以前確認した6本の元動画から選び、今回の比較用の正解ラベルはありません。
 
-[![ロンドンの工事現場の2秒時点。元動画と公開版から得た検出枠を比較しています。背景はどちらも公開版の同じフレームです。](images/cadence/video.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ja)
+[![ロンドンの工事現場の2秒時点。元動画と公開版から得た検出枠を比較しています。背景はどちらも公開版の同じフレームです。](images/cadence/video.ja.jpg)](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ja)
 
 *Chromeで撮影した画面です。[Acabashi氏の原作](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm)を縮小して検出枠を重ねました。この画像は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) で利用できます。*
 
-**圧縮する前にも枠の数は変わります。** ロンドンの工事現場の2秒時点で、[YOLO26s、しきい値0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ja)は、960 × 540のキャンバスを経由すると人物の枠が3個から1個に減りました。以降の各段階でも1個でした。同じフレームで[RT-DETRv4-S、しきい値0.51](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=fit-replica&lang=ja)では、縮小後も2個あり、H.264で圧縮して復号した段階で1個に減りました。いずれも1フレームでの予測です。実際の人数を示す正解ラベルはありません。
+**圧縮する前にも枠の数は変わります。** ロンドンの工事現場の2秒時点で、[YOLO26s、しきい値0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ja)は、960 × 540のキャンバスを経由すると人物の枠が3個から1個に減りました。以降の各段階でも1個でした。同じフレームで[RT-DETRv4-S、しきい値0.51](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=fit-replica&lang=ja)では、縮小後も2個あり、H.264で圧縮して復号した段階で1個に減りました。いずれも1フレームでの予測です。実際の人数を示す正解ラベルはありません。
 
-**枠の数が同じでも、対象が一致するとは限りません。** [駐車場の4秒時点](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ja)では、YOLO26sの車両の枠は両側とも27個ですが、種類と重なりの条件を満たしたのは26組です。元動画を直接入力した場合と公開版で検出数が変わったのは、12フレーム中YOLO26s（0.35）で9枚、RT-DETRv4-S（0.51）で8枚でした。倉庫の2時点では、どちらの入力でも両モデルとも試した全てのしきい値で人物の枠が出ませんでした。一致したことだけで検出の正しさは判断できません。
+**枠の数が同じでも、対象が一致するとは限りません。** [駐車場の4秒時点](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ja)では、YOLO26sの車両の枠は両側とも27個ですが、種類と重なりの条件を満たしたのは26組です。元動画を直接入力した場合と公開版で検出数が変わったのは、12フレーム中YOLO26s（0.35）で9枚、RT-DETRv4-S（0.51）で8枚でした。倉庫の2時点では、どちらの入力でも両モデルとも試した全てのしきい値で人物の枠が出ませんでした。一致したことだけで検出の正しさは判断できません。
 
-**入力の検証** · Chrome 159.0.8154.59、ONNX Runtime Web 1.22.0、WASM、FFmpeg 8.1.1を使用しました。入力を記録したワーカーでの推論144回（12フレーム × 6経路 × 2モデル）は、すべて変更を加えていないワーカーの結果と一致しました。RT-DETRv4-Sの2つ目のしきい値は同じ予測に適用しています。6本とも再エンコード後に復号したYUV値は、全フレームで公開版と一致しました。指定時点でのみ輝度差が最小だったのは12枚中11枚です。[駐車場の2秒時点](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=40&net=rtv435&pair=direct-shipped&lang=ja)では次のフレーム（+50ミリ秒）の値が0.954201で、指定時点の0.955608よりわずかに小さくなりました。当初の時点を維持し、注意を表示しています。
+**入力の検証** · Chrome 159.0.8154.59、ONNX Runtime Web 1.22.0、WASM、FFmpeg 8.1.1を使用しました。入力を記録したワーカーでの推論144回（12フレーム × 6経路 × 2モデル）は、すべて変更を加えていないワーカーの結果と一致しました。RT-DETRv4-Sの2つ目のしきい値は同じ予測に適用しています。6本とも再エンコード後に復号したYUV値は、全フレームで公開版と一致しました。指定時点でのみ輝度差が最小だったのは12枚中11枚です。[駐車場の2秒時点](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=40&net=rtv435&pair=direct-shipped&lang=ja)では次のフレーム（+50ミリ秒）の値が0.954201で、指定時点の0.955608よりわずかに小さくなりました。当初の時点を維持し、注意を表示しています。
 
 ### 入力段階ごとの比較結果
 
 数値の最初の4列は**フレーム数**で、横に足すと12になります。次の列は12フレームの合計で、対応した枠の組数と片側だけに残った枠の数を示します。最後の列は640 × 640のRGB入力全体で求めた各チャンネルの値（0〜255）の平均絶対差です。モデルごとに入力を変えて比較しました。
 
-#### [YOLO26s · 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ja)
+#### [YOLO26s · 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ja)
 
 | A → B | 全て対応 | 両側ともなし | 同数で対応漏れ | 個数に差 | 組数 / Aのみ / Bのみ | RGB平均絶対差 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -74,7 +74,7 @@
 | direct → shipped | 1 | 2 | 0 | 9 | 106 / 11 / 2 | 13.666 |
 | direct → crop | 1 | 4 | 2 | 5 | 39 / 5 / 30 | — |
 
-#### [RT-DETRv4-S · 0.51](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=direct-shipped&lang=ja)
+#### [RT-DETRv4-S · 0.51](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=direct-shipped&lang=ja)
 
 | A → B | 全て対応 | 両側ともなし | 同数で対応漏れ | 個数に差 | 組数 / Aのみ / Bのみ | RGB平均絶対差 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@
 | direct → shipped | 2 | 2 | 0 | 8 | 85 / 6 / 12 | 20.439 |
 | direct → crop | 1 | 4 | 0 | 7 | 37 / 2 / 30 | — |
 
-#### [RT-DETRv4-S · 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv435&pair=direct-shipped&lang=ja)
+#### [RT-DETRv4-S · 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv435&pair=direct-shipped&lang=ja)
 
 | A → B | 全て対応 | 両側ともなし | 同数で対応漏れ | 個数に差 | 組数 / Aのみ / Bのみ | RGB平均絶対差 |
 |---|---:|---:|---:|---:|---:|---:|

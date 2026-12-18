@@ -2,7 +2,7 @@
 
 [English](review.md) · [한국어](review.ko.md) · [日本語](review.ja.md)
 
-[Demo](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.ja.md)
+[Demo](https://vision.atrn.ai/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.ja.md)
 
 キーワードで検索し、最初の候補に移動して判定を記録し、全 11 条件を出力します。20 Hz の橙色は関節の信頼度不足です。定型記録に動画や座標は含まれません。メモは現在のタブ内でのみ保持します。
 

@@ -4,9 +4,9 @@
 
 [比較計画](../research/offsets-plan.json) · [配布元の時刻表](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/meva-clip-camera-and-time-table.txt) · [補正式の説明](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/clip-table-readme.md) · [動作ラベルの対象一覧](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware/list-of-annotated-meva-clips.txt)
 
-[二つの映像を開く](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename) · [時刻の比較結果](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=study) · [手元の動画2本](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=local)
+[二つの映像を開く](https://vision.atrn.ai/offsets.html?lang=ja&view=pair&at=36.0&clock=filename) · [時刻の比較結果](https://vision.atrn.ai/offsets.html?lang=ja&view=study) · [手元の動画2本](https://vision.atrn.ai/offsets.html?lang=ja&view=local)
 
-[![Aを36秒に固定しBを30秒に合わせた映像と画素の変化を示すグラフ](images/offsets/turn.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
+[![Aを36秒に固定しBを30秒に合わせた映像と画素の変化を示すグラフ](images/offsets/turn.ja.jpg)](https://vision.atrn.ai/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
 
 ## 操作の手順
 
@@ -15,11 +15,11 @@
 - **車両AIを試す** で YOLO11n、YOLO26s または両方を選び、**2画面を解析** を押します。再生が止まり、表示中の2枚を使ってブラウザー内で推論します。再生を再開したり時刻を変えたりすると、前の枠は消えます。拡大は表示だけに反映されます。初回は実行環境と選んだモデルの重みを取得します。画像やファイル名は送信しません。
 - **手元の動画** で動画を2本選び、Bの時刻を前後60秒の範囲で動かしてみてください。再生できるのは両方の映像が重なる区間です。端末内の動画を移動したときの時刻は目安です。ファイルの保存やリンクによる共有は行いません。
 
-[![Chrome で両方のモデルを実行し、YOLO26s の枠を選択した画面](images/offsets/direct.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
+[![Chrome で両方のモデルを実行し、YOLO26s の枠を選択した画面](images/offsets/direct.ja.jpg)](https://vision.atrn.ai/offsets.html?lang=ja&view=pair&at=36.0&clock=filename)
 
 乗用車・バス・トラックの候補のうち得点0.35以上のものを対象に、同じ分類でIoUが0.50を超える重複を除きます。YOLO26s はモデル内部でも候補を絞ります。同じ映像の同じ時点でも、デコードの方式で枠が変わる場合があります。枠の数から精度やモデルの優劣は判断できません。研究用です。安全に関する判断には使わないでください。
 
-[![三つの基準で開始時刻が合った件数と、組ごとの増減](images/offsets/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=ja&view=study)
+[![三つの基準で開始時刻が合った件数と、組ごとの増減](images/offsets/study.ja.jpg)](https://vision.atrn.ai/offsets.html?lang=ja&view=study)
 
 ## 同じ瞬間を探す3つの方法
 

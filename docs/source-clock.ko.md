@@ -2,7 +2,7 @@
 
 # 20초짜리 영상이 왜 0.02초로 계산될까요?
 
-[**시각표 비교하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg#source-clock)
+[**시각표 비교하기 ↗**](https://vision.atrn.ai/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://vision.atrn.ai/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://vision.atrn.ai/catalog.html?lang=ko&clock=park&using=avg#source-clock)
 
 공항 영상에서 ffprobe 8.1.1이 보고한 `avg_frame_rate`는 `30000/1`입니다. 599개 간격을 이 값으로 나누면 0.01997초입니다. 영상 패킷 600개의 첫 표시 시각(PTS)과 마지막 표시 시각의 차이는 **19.987초**입니다. 이 영상에서는 `r_frame_rate = 30000/1001`로 바꾸면 오차가 1ms보다 작아집니다. 하지만 역 대합실 영상에서는 두 필드 모두 같은 오차를 냅니다.
 
@@ -27,15 +27,15 @@
 
 | 파일 | 패킷 | 기록 시간(초) | avg_frame_rate | 오차(ms) | 24 가정(ms) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [공장 01](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory1&using=avg&packet=322#source-clock) | 323 | 12.968184 | 2483/100 | 0 | +448.483 |
-| [공장 02](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory2&using=avg&packet=299#source-clock) | 300 | 11.960000 | 25/1 | 0 | +498.333 |
-| [공장 03](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory3&using=avg&packet=238#source-clock) | 239 | 9.585179 | 2483/100 | 0 | +331.487 |
-| [공장 04](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=227#source-clock) | 228 | 9.108984 | 2918400/117107 | −0.127 | +349.349 |
-| [공항](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg&packet=599#source-clock) | 600 | 19.987000 | 30000/1 | −19967.033 | — |
-| [지하 통로](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=tunnel&using=avg&packet=2448#source-clock) | 2449 | 97.920000 | 25/1 | 0 | — |
-| [대합실](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=concourse&using=avg&packet=604#source-clock) | 605 | 10.209000 | 21902/339 | −860.265 | — |
-| [주차장](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=parking&using=avg&packet=1909#source-clock) | 1910 | 63.633000 | 30/1 | +0.333 | — |
-| [타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg&packet=920#source-clock) | 921 | 30.697000 | 2997/100 | +0.364 | — |
+| [공장 01](https://vision.atrn.ai/catalog.html?lang=ko&clock=factory1&using=avg&packet=322#source-clock) | 323 | 12.968184 | 2483/100 | 0 | +448.483 |
+| [공장 02](https://vision.atrn.ai/catalog.html?lang=ko&clock=factory2&using=avg&packet=299#source-clock) | 300 | 11.960000 | 25/1 | 0 | +498.333 |
+| [공장 03](https://vision.atrn.ai/catalog.html?lang=ko&clock=factory3&using=avg&packet=238#source-clock) | 239 | 9.585179 | 2483/100 | 0 | +331.487 |
+| [공장 04](https://vision.atrn.ai/catalog.html?lang=ko&clock=factory4&using=avg&packet=227#source-clock) | 228 | 9.108984 | 2918400/117107 | −0.127 | +349.349 |
+| [공항](https://vision.atrn.ai/catalog.html?lang=ko&clock=walkway&using=avg&packet=599#source-clock) | 600 | 19.987000 | 30000/1 | −19967.033 | — |
+| [지하 통로](https://vision.atrn.ai/catalog.html?lang=ko&clock=tunnel&using=avg&packet=2448#source-clock) | 2449 | 97.920000 | 25/1 | 0 | — |
+| [대합실](https://vision.atrn.ai/catalog.html?lang=ko&clock=concourse&using=avg&packet=604#source-clock) | 605 | 10.209000 | 21902/339 | −860.265 | — |
+| [주차장](https://vision.atrn.ai/catalog.html?lang=ko&clock=parking&using=avg&packet=1909#source-clock) | 1910 | 63.633000 | 30/1 | +0.333 | — |
+| [타임랩스](https://vision.atrn.ai/catalog.html?lang=ko&clock=park&using=avg&packet=920#source-clock) | 921 | 30.697000 | 2997/100 | +0.364 | — |
 
 ## 어떤 시각을 기준으로 삼나요?
 
@@ -49,7 +49,7 @@ FFmpeg · [AVPacket](https://ffmpeg.org/doxygen/trunk/structAVPacket.html) · [A
 
 생산시설 자료에서는 전체 배포본에서 SHA-256이 한 번만 나오는 학습 폴더 항목만 골랐습니다. 미리 기록한 시드로 네 분류 안에서 각각 정렬해 첫 파일을 택했습니다. 네 파일의 해시가 모두 배포처와 일치합니다. 한 시설에서 뽑은 소수의 사례이므로 분류별 발생 빈도는 추정할 수 없습니다.
 
-굴착 공사 영상 압축 파일 4개에서 처음에는 헤더만 읽어 MP4 항목 12, 22, 6, 2개를 확인했습니다. 이후 별도 조사에서 42개 모두 압축을 풀어 검사했습니다. 이 조사에 쓴 원본 9개와는 따로 집계합니다. [패킷 검사와 제외 기준](field-streams.ko.md) · [합성 예시로 표시 순서 확인 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams)
+굴착 공사 영상 압축 파일 4개에서 처음에는 헤더만 읽어 MP4 항목 12, 22, 6, 2개를 확인했습니다. 이후 별도 조사에서 42개 모두 압축을 풀어 검사했습니다. 이 조사에 쓴 원본 9개와는 따로 집계합니다. [패킷 검사와 제외 기준](field-streams.ko.md) · [합성 예시로 표시 순서 확인 ↗](https://vision.atrn.ai/catalog.html?lang=ko&archive=0&frame=4#field-streams)
 
 검증 코드는 Apache-2.0입니다. 모델 가중치를 사용하지 않았습니다. 상대 간격, 계산 결과, 표본 선택 규칙만 공개합니다. 영상 원본, 음성, 절대 시각과 공장 영상의 개별 파일 식별자는 포함하지 않습니다. 원본별 이용 조건은 별도로 적용됩니다.
 

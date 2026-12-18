@@ -2,15 +2,15 @@
 
 [English](channel-cadence.md) · [한국어](channel-cadence.ko.md) · [日本語](channel-cadence.ja.md)
 
-[측정 결과 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ko) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&lang=ko) · [낙상 탐지 결과 별도 확인](pose-actions.ko.md#intervals)
+[측정 결과 탐색](https://vision.atrn.ai/timing.html?layout=four&provider=WASM&repeat=1&lang=ko) · [내 기기에서 실행](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&lang=ko) · [낙상 탐지 결과 별도 확인](pose-actions.ko.md#intervals)
 
-추가 실험에서 [AI가 읽은 프레임 시각](frame-clock.ko.md)을 4회 측정하고, 별도 6회에 걸쳐 [스크롤 위치를 바꿔 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test)했습니다. 두 실험은 이 문서의 기존 70회 집계와 분리했습니다.
+추가 실험에서 [AI가 읽은 프레임 시각](frame-clock.ko.md)을 4회 측정하고, 별도 6회에 걸쳐 [스크롤 위치를 바꿔 비교](https://vision.atrn.ai/timing.html?lang=ko#viewport-test)했습니다. 두 실험은 이 문서의 기존 70회 집계와 분리했습니다.
 
-[후속 실험에서 네 처리 순서 비교](reserved-turns.ko.md) · [순번 예약](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)
+[후속 실험에서 네 처리 순서 비교](reserved-turns.ko.md) · [순번 예약](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)
 
 **화면에 최근 분석 결과가 보여도 시계열 모델은 이전 자세를 잃을 수 있습니다.** 화면에서는 3.5초까지 최근 결과로 취급합니다. 하지만 영상 속 시간 기준으로 550ms 넘게 자세 입력이 끊기면 해당 경로의 시계열을 초기화합니다. 4채널 WASM 단기 실험 두 번 모두 기본 순환 방식에서는 자세 화면이 갱신돼도 TCN 점수가 한 번도 뜨지 않았습니다. 간격을 자동 조정하자 유효한 자세 갱신 중 87.1%, 89.6%에서 점수가 보였습니다. 다른 채널을 관측하는 빈도는 낮아졌습니다. 기본값은 순환으로 유지했습니다.
 
-[![같은 4채널에서 처리 순서 세 가지의 75초 측정값과 첫 8초 타임라인을 비교한 화면](images/cadence/timing.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ko)
+[![같은 4채널에서 처리 순서 세 가지의 75초 측정값과 첫 8초 타임라인을 비교한 화면](images/cadence/timing.ko.jpg)](https://vision.atrn.ai/timing.html?layout=four&provider=WASM&repeat=1&lang=ko)
 
 ## 네 채널을 1배속으로 재생했을 때
 
@@ -27,7 +27,7 @@
 
 **다른 채널에서 무엇을 놓칠 수 있는지도 확인하세요.** 차량 채널에서 임의의 1초 구간 안에 두 번 이상 관측할 수 있는 시작 시각의 비율을 계산했습니다. WASM 순환에서는 37.5%, 43.4%였고, 자세 우선과 간격 자동 조정에서는 두 번 모두 0%였습니다. WebGPU는 여섯 번 모두 100%였습니다. 이 비율은 영상을 관측할 기회를 뜻합니다. 이 실험에는 차량 이벤트 정답 구간이 없습니다.
 
-초기 결과를 본 뒤 [관측 기회 계산](../research/opportunity-plan.json)을 추가했습니다. 한 번의 재생에서 첫 표본과 마지막 표본 사이에 구간 전체가 들어갈 수 있는 시작 시각에 같은 가중치를 둡니다. 길이가 `L`이고 관측이 `k`번 필요할 때 `[tᵢ₊ₖ₋₁ − L, tᵢ]`를 가능한 범위로 자른 후 합집합의 길이를 구합니다. 전체 반복에서 가능한 시작 범위 길이의 합으로 나눕니다. 가능한 시작점이 없으면 값이 없다고 표시합니다. [화면에서 구간 길이와 관측 횟수를 바꿔 보세요.](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#window)
+초기 결과를 본 뒤 [관측 기회 계산](../research/opportunity-plan.json)을 추가했습니다. 한 번의 재생에서 첫 표본과 마지막 표본 사이에 구간 전체가 들어갈 수 있는 시작 시각에 같은 가중치를 둡니다. 길이가 `L`이고 관측이 `k`번 필요할 때 `[tᵢ₊ₖ₋₁ − L, tᵢ]`를 가능한 범위로 자른 후 합집합의 길이를 구합니다. 전체 반복에서 가능한 시작 범위 길이의 합으로 나눕니다. 가능한 시작점이 없으면 값이 없다고 표시합니다. [화면에서 구간 길이와 관측 횟수를 바꿔 보세요.](https://vision.atrn.ai/timing.html?lang=ko#window)
 
 ## 추론 환경별 30분 연속 측정 두 차례
 
@@ -40,11 +40,11 @@
 | 3 · WebGPU | 68.4 | 29,176 / 31,425 | 92.8% | 3.99 | 71.6 | 충족 |
 | 4 · WASM | 370.2 | 4,544 / 5,096 | 89.2% | 2.52 | 1107.1 | 충족 |
 
-**이 기기에서 두 번 모두 네 가지 기준을 충족한 환경은 WebGPU였습니다.** WASM 첫 회차는 표시율이 기준에 미달했습니다. 1분씩 나눠 보니 30개 구간 중 14개에서 표시율이 85%를 밑돌았습니다. 특히 [10~11분 구간](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ko#long)에는 121번 중 50번(41.3%)만 점수가 보였습니다. WASM 두 번째 회차의 분당 표시율은 87.7~89.7%였습니다. 충족 여부는 30분 전체로 판정하고, 분별 그래프에서 변동 시점을 확인할 수 있습니다.
+**이 기기에서 두 번 모두 네 가지 기준을 충족한 환경은 WebGPU였습니다.** WASM 첫 회차는 표시율이 기준에 미달했습니다. 1분씩 나눠 보니 30개 구간 중 14개에서 표시율이 85%를 밑돌았습니다. 특히 [10~11분 구간](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ko#long)에는 121번 중 50번(41.3%)만 점수가 보였습니다. WASM 두 번째 회차의 분당 표시율은 87.7~89.7%였습니다. 충족 여부는 30분 전체로 판정하고, 분별 그래프에서 변동 시점을 확인할 수 있습니다.
 
 WebGPU 첫 회차에서 점수가 표시된 30,080회 중 새로 계산한 횟수는 7,201회였습니다. 이전 점수가 다시 보일 수 있어 표시율과 초당 새 점수 수를 나란히 표시했습니다. 본 실험 62회에서 화면이 갱신된 365,517번 모두 표시 상태와 내부 기록이 일치했습니다. 이는 표시 로직을 검증한 결과이며 실제로 낙상이 일어났는지는 별도로 평가합니다.
 
-[![30분간 분 단위 추이와 기준별 충족 여부를 표시하는 실제 화면](images/cadence/sustained.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ko#long)
+[![30분간 분 단위 추이와 기준별 충족 여부를 표시하는 실제 화면](images/cadence/sustained.ko.jpg)](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ko#long)
 
 ## 두 자세 영상의 채널을 바꾸면
 
@@ -63,9 +63,9 @@ WebGPU 첫 회차에서 점수가 표시된 30,080회 중 새로 계산한 횟�
 
 **WebGPU에서는 채널을 바꿔도 차이의 방향이 같았습니다.** 네 번 모두 앞으로 넘어지는 영상의 점수 표시율이 12.9~15.1%p 높았습니다. 두 자세 채널 모두 550ms가 넘는 입력 간격은 없었습니다. 자세를 더 모으느라 점수가 나오지 않은 갱신은 회차당 뒤로 넘어지는 영상에서 151~162회, 앞으로 넘어지는 영상에서 74~88회였습니다. 온전히 재생된 구간마다 두 영상 모두 새 점수가 한 번 이상 나왔습니다.
 
-**WASM은 편차가 컸습니다.** 채널을 바꾼 [2회차](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=dual&provider=WASM&lang=ko#swap-2)와 [7회차](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=dual&provider=WASM&lang=ko#swap-7)를 통틀어 두 영상에서 새 점수가 나온 건 한 번뿐이었습니다. 그마저도 온전히 재생된 구간 밖에서 나왔습니다. 네 회차 모두 두 자세 채널의 입력 간격 P95가 550ms를 넘었고, 표시율 차이는 방향이 달라지거나 사라졌습니다. 추가 실험에서 기록한 갱신 19,676회는 본 실험과 따로 집계했습니다. 이 결과만으로 처리 순서, 기기 부하, 영상 자체의 영향을 분리할 수 없습니다.
+**WASM은 편차가 컸습니다.** 채널을 바꾼 [2회차](https://vision.atrn.ai/timing.html?layout=dual&provider=WASM&lang=ko#swap-2)와 [7회차](https://vision.atrn.ai/timing.html?layout=dual&provider=WASM&lang=ko#swap-7)를 통틀어 두 영상에서 새 점수가 나온 건 한 번뿐이었습니다. 그마저도 온전히 재생된 구간 밖에서 나왔습니다. 네 회차 모두 두 자세 채널의 입력 간격 P95가 550ms를 넘었고, 표시율 차이는 방향이 달라지거나 사라졌습니다. 추가 실험에서 기록한 갱신 19,676회는 본 실험과 따로 집계했습니다. 이 결과만으로 처리 순서, 기기 부하, 영상 자체의 영향을 분리할 수 없습니다.
 
-[![추론 환경과 채널 배치를 바꾼 추가 측정 8회의 실제 결과 화면](images/cadence/swap.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=ko#swap)
+[![추론 환경과 채널 배치를 바꾼 추가 측정 8회의 실제 결과 화면](images/cadence/swap.ko.jpg)](https://vision.atrn.ai/timing.html?provider=WebGPU&lang=ko#swap)
 
 각 행을 열면 자세 채널별 세부 수치를 볼 수 있습니다. 완전한 재생 반복마다 첫 화면 갱신에서 첫 새 점수가 나오기까지 영상 속 시간으로 얼마나 걸렸는지 계산했습니다. 처음과 끝의 불완전한 반복은 제외합니다. 중앙값은 새 점수가 나온 반복에 한해서 계산하고, 새 점수가 한 번도 나오지 않은 반복 수는 따로 셉니다.
 

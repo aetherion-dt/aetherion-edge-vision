@@ -2,9 +2,9 @@
 
 # A flame on camera, a gap in the sensor log
 
-[Open the experiment](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R22&frame=275) · [Try the dry ice scene](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R15&models=1) · [Compare days](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&sensors=0&mat=R32&ctrl=R27#inCompare)
+[Open the experiment](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R22&frame=275) · [Try the dry ice scene](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R15&models=1) · [Compare days](https://vision.atrn.ai/plume.html?view=indoor&lang=en&sensors=0&mat=R32&ctrl=R27#inCompare)
 
-**[Why a score rose when every pair tied](indoor-windows.md)** · [Try the change](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart)
+**[Why a score rose when every pair tied](indoor-windows.md)** · [Try the change](https://vision.atrn.ai/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart)
 
 > Research and teaching only. Never use these scores for safety decisions or emergency alerts.
 
@@ -16,7 +16,7 @@ At 11 seconds the flame is still visible. The six plots on the right stop togeth
 
 1. Open one of six short, silent excerpts. Choose one of three marked times, or pause on any frame. The CPU plots use a frame from the original recording every five seconds. The cursor follows the nearest marked instant. Playback alone never starts an AI model.
 2. Select **Run AI**. The browser downloads the chosen ONNX models and runtime on demand. Both models use the paused 1280 × 720 frame, then the same 640 × 360 area within it. **1× / 2×** switches the image, scores and boxes. The detail area was selected by hand for each clip. Cropping discards context and cannot recover missing detail.
-3. Select **Settings** to change the target, model pair or execution provider. A solid box marks model A and a dashed box marks B. Only the highest score per model for the chosen class can draw a box, at 0.25 or above. Move to another frame and the live results clear. For another source, open [a local video or webcam](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=en).
+3. Select **Settings** to change the target, model pair or execution provider. A solid box marks model A and a dashed box marks B. Only the highest score per model for the chosen class can draw a box, at 0.25 or above. Move to another frame and the live results clear. For another source, open [a local video or webcam](https://vision.atrn.ai/plume.html?view=local&task=smoke&lang=en).
 
 <img src="images/indoor/phone.jpg" width="330" alt="Dry ice in the 2× view, with two smoke signals from a live Chrome run">
 
@@ -24,16 +24,16 @@ At 11 seconds the flame is still visible. The six plots on the right stop togeth
 
 | Scene | What to look for |
 | --- | --- |
-| [R22 · Polyurethane](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R22&frame=275) | A visible flame persists through the sensor gap. |
-| [R03 · Cotton rope](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R03) | Watch what the crop removes around a small flame. |
-| [R15 · Dry ice](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R15&models=1&zoom=2) | Does a transient smoke score persist? |
-| [R28 · Humidifier](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R28) | Mist from an appliance in a control session. |
-| [R23 · Wood](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R23) | Haze cannot establish an ignition time. |
-| [R33 · Obstructed view](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R33) | Little changes in the picture. Check the infrared channels. |
+| [R22 · Polyurethane](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R22&frame=275) | A visible flame persists through the sensor gap. |
+| [R03 · Cotton rope](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R03) | Watch what the crop removes around a small flame. |
+| [R15 · Dry ice](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R15&models=1&zoom=2) | Does a transient smoke score persist? |
+| [R28 · Humidifier](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R28) | Mist from an appliance in a control session. |
+| [R23 · Wood](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R23) | Haze cannot establish an ignition time. |
+| [R33 · Obstructed view](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R33) | Little changes in the picture. Check the infrared channels. |
 
 ## What changes when a signal must repeat?
 
-[Explore the 33 sessions](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&record=R22&slot=51#inExplore) and change the model, cutoff or number of observations. In the camera-only count, a five-second block is marked if either class reaches the cutoff. Lookout supplies smoke only. We count a session once, even if many blocks are marked.
+[Explore the 33 sessions](https://vision.atrn.ai/plume.html?view=indoor&lang=en&record=R22&slot=51#inExplore) and change the model, cutoff or number of observations. In the camera-only count, a five-second block is marked if either class reaches the cutoff. Lookout supplies smoke only. We count a session once, even if many blocks are marked.
 
 ![Camera signals for 24 material sessions and nine controls, with a shaded gap and a visible camera trace in R22](images/indoor/gap.jpg)
 
@@ -62,14 +62,14 @@ The planned difference between camera plus sensors and camera alone was **0 on A
 
 **Length alone ranked 28 of 30 pairs correctly on Aug 10.** The schedule, light and shared room may all matter. Even with the full pair count, the combined score was below zero for two material sessions, R23 and R32. Perfect ordering on these dates can coexist with misses at a fixed cutoff. This study cannot establish an advantage at another site.
 
-[Start with camera only](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&sensors=0&mat=R32&ctrl=R27#inCompare). The four reversed pairs all involve R32 or R33, the two obstructed recordings. Turn on **Camera + sensors**, select a cell, then open either recording. The browser recomputes 132 held-out scores before it shows the table. Other combinations of channels are exploratory.
+[Start with camera only](https://vision.atrn.ai/plume.html?view=indoor&lang=en&sensors=0&mat=R32&ctrl=R27#inCompare). The four reversed pairs all involve R32 or R33, the two obstructed recordings. Turn on **Camera + sensors**, select a cell, then open either recording. The browser recomputes 132 held-out scores before it shows the table. Other combinations of channels are exploratory.
 
 ![A within-day grid with the four reversed camera-only pairs and a duration check](images/indoor/pairs.jpg)
 
 ## How the comparison works
 
 - **Files and time.** We audited 28 long camera files in [MmodalFire v1](https://doi.org/10.6084/m9.figshare.28804448.v1). We grouped 33 sensor sessions using the workbook and paired logs. These differ from the edited sequences in the [data paper](https://doi.org/10.1038/s41597-026-06810-6). Of 4,584 complete five-second blocks, 4,565 had enough sensor samples. Nineteen consecutive blocks in R22 did not. We made no substitutions.
-- **Clock check.** For each block we read the date and time printed on a keyframe, preferring second 2, then 1, then 3. The observed differences from the preferred second were −1 for 2,282 frames, zero for 2,295 and +1 for seven. This check cannot establish physical synchronization. We masked the clock and room text before the CPU runs. A damaged tail outside the experiment was excluded in advance. [Inspect the time-shift check](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en#inTiming) for delays of −30, 0 and +30 seconds. The correlations cannot estimate alarm latency.
+- **Clock check.** For each block we read the date and time printed on a keyframe, preferring second 2, then 1, then 3. The observed differences from the preferred second were −1 for 2,282 frames, zero for 2,295 and +1 for seven. This check cannot establish physical synchronization. We masked the clock and room text before the CPU runs. A damaged tail outside the experiment was excluded in advance. [Inspect the time-shift check](https://vision.atrn.ai/plume.html?view=indoor&lang=en#inTiming) for delays of −30, 0 and +30 seconds. The correlations cannot estimate alarm latency.
 - **Signals.** A block needs at least 40 rows in every second. We kept the lower median of six raw channels over that block. Values are in device units. The camera features are the 95th percentiles of the two YOLO26s 928 scores. Each sensor contributes its 95th minus 5th percentile. The features summarize a session and discard temporal order.
 - **Fitting.** We used training means and scales only, gave the two classes equal total weight and fitted a ridge model with penalty 0.25. We tested recording length separately. Same-day AUC gives a tie half credit. The two dates get equal weight. The model treats a score of zero or more as a mark in the separate threshold check.
 - **Repetition.** Two clean extractions and two CPU runs each produced 27,504 model calls on the same machine. The scalar traces and pooled digests matched exactly. In an earlier interrupted attempt the decoder stopped after 1,068 completed calls. No partial scores were used. We fixed the frame selector and checked all source timestamps again. The illustrations were chosen after scoring.

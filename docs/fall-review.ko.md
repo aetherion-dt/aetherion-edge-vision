@@ -2,22 +2,22 @@
 
 [English](fall-review.md) · [한국어](fall-review.ko.md) · [日本語](fall-review.ja.md)
 
-[3.80초에서 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76) · [원본 126편 분석](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis) · [재현성 검증](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko#repro) · [4채널 실시간 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=ko)
+[3.80초에서 비교하기](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76) · [원본 126편 분석](https://vision.atrn.ai/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis) · [재현성 검증](https://vision.atrn.ai/fall-review.html?lang=ko#repro) · [4채널 실시간 관제](https://vision.atrn.ai/dispatch.html?clip=forward&lang=ko)
 
 **같은 낙상 34건을 찾아도 사용자가 받는 경보는 달랐습니다.** 일상 동작 65편 중 순간 자세 방식은 18편, 시계열 방식은 28편에서 경보를 냈습니다. 경보를 오래 유지하면 주석과 더 많이 겹칠 수 있지만, 첫 감지가 빨라지지는 않습니다. 현장에 적용하기 전에 어떤 경보가 얼마나 오래 이어지는지도 확인해야 합니다.
 
 ## 먼저 한 장면을 살펴보세요
 
-[![한국어 데모에서 같은 76번 프레임을 보고 순간 자세는 일상 동작, 시계열은 낙상 경보로 판정한 화면](images/fall-review/player.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)
+[![한국어 데모에서 같은 76번 프레임을 보고 순간 자세는 일상 동작, 시계열은 낙상 경보로 판정한 화면](images/fall-review/player.ko.jpg)](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76)
 
-1. 두 카드의 첫 경보 시각을 눌러 3.80초와 4.20초를 오가세요. [뒤로 넘어지는 사례](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)의 시계열 판정은 0.40초 먼저 바뀝니다. 이 차이는 이 영상에서 관찰한 값입니다.
+1. 두 카드의 첫 경보 시각을 눌러 3.80초와 4.20초를 오가세요. [뒤로 넘어지는 사례](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76)의 시계열 판정은 0.40초 먼저 바뀝니다. 이 차이는 이 영상에서 관찰한 값입니다.
 2. 표본을 **2.5 Hz · A**로 바꾸면 0초부터, **B**로 바꾸면 0.20초부터 0.40초 간격으로 자세를 봅니다. 첫 표본 전에는 미래 값을 당겨 쓰지 않습니다. 영상 자체는 초당 20프레임입니다. 포즈 시각에는 마지막으로 관측한 시점을 표시합니다.
 3. **화면 하단 35% 관절 가림**을 켜세요. 이미 추출한 관절 중 화면 아래쪽에 있는 점을 빼는 실험입니다. 실제 장애물 뒤에서 검출기를 다시 실행하는 실험과 구분합니다. 회색 사선은 입력 부족, 보라색 사선은 점수 차이가 작아 판정을 보류한 구간입니다.
-4. 색 띠는 각 시점의 판정입니다. 아래의 가는 선은 0.30초 이하의 간격을 한 번 합친 경보입니다. 파란색은 작성자가 공개한 낙상 구간입니다. [앉았다가 넘어지는 영상](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=seated)은 구간 경계가 없어 채점에서 제외합니다. 일상 장면에는 낙상 주석이 없습니다.
+4. 색 띠는 각 시점의 판정입니다. 아래의 가는 선은 0.30초 이하의 간격을 한 번 합친 경보입니다. 파란색은 작성자가 공개한 낙상 구간입니다. [앉았다가 넘어지는 영상](https://vision.atrn.ai/fall-review.html?lang=ko&clip=seated)은 구간 경계가 없어 채점에서 제외합니다. 일상 장면에는 낙상 주석이 없습니다.
 
-**재생과 실제 추론을 구분합니다.** 공개 예시 6편은 기존 무음 배포본을 다시 분석한 결과입니다. [스켈레톤만 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)로 직접 열면 MP4를 요청하지 않습니다. 얼굴 관절을 제외한 도식, 시각, 판정만 읽습니다. 모드를 바꾸기 전에 이미 읽은 영상이 브라우저 캐시에 남을 수 있습니다. [모바일 화면](images/fall-review/mobile.ko.jpg) · [출처와 변경 내역](../media/SOURCES.ko.md#fall-review-examples)
+**재생과 실제 추론을 구분합니다.** 공개 예시 6편은 기존 무음 배포본을 다시 분석한 결과입니다. [스켈레톤만 보기](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)로 직접 열면 MP4를 요청하지 않습니다. 얼굴 관절을 제외한 도식, 시각, 판정만 읽습니다. 모드를 바꾸기 전에 이미 읽은 영상이 브라우저 캐시에 남을 수 있습니다. [모바일 화면](images/fall-review/mobile.ko.jpg) · [출처와 변경 내역](../media/SOURCES.ko.md#fall-review-examples)
 
-[관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=ko)에서 **AI 시작**을 누르면 브라우저가 실제로 추론합니다. 공개 영상에서 앞으로 넘어짐, 뒤로 넘어짐, 앉았다가 넘어짐 중 한 장면에 낙상 후보가 생기면 해당 이벤트와 **이 시점의 두 방식 비교**를 차례로 선택하세요. 비교 창은 경보 전후 최대 5초를 재생합니다. 영상 끝에서는 멈춥니다. 보라색 표시는 관제 시각입니다. **관제 경보**를 누르면 그 프레임으로 돌아갑니다. 두 카드의 판정은 별도 실험의 사전 계산값입니다. 채널은 계속 실행됩니다. 비교 창에서 뒤로 가거나 **관제로 복귀**를 눌러 원래 필터로 돌아갈 수 있습니다. 개인 파일, 웹캠, 합성 장면에는 이 비교를 붙이지 않습니다.
+[관제](https://vision.atrn.ai/dispatch.html?clip=forward&lang=ko)에서 **AI 시작**을 누르면 브라우저가 실제로 추론합니다. 공개 영상에서 앞으로 넘어짐, 뒤로 넘어짐, 앉았다가 넘어짐 중 한 장면에 낙상 후보가 생기면 해당 이벤트와 **이 시점의 두 방식 비교**를 차례로 선택하세요. 비교 창은 경보 전후 최대 5초를 재생합니다. 영상 끝에서는 멈춥니다. 보라색 표시는 관제 시각입니다. **관제 경보**를 누르면 그 프레임으로 돌아갑니다. 두 카드의 판정은 별도 실험의 사전 계산값입니다. 채널은 계속 실행됩니다. 비교 창에서 뒤로 가거나 **관제로 복귀**를 눌러 원래 필터로 돌아갈 수 있습니다. 개인 파일, 웹캠, 합성 장면에는 이 비교를 붙이지 않습니다.
 
 ## 원본 126편에서 확인한 결과
 
@@ -35,7 +35,7 @@
 
 기본 조건은 5 Hz, 추가 가림 없음, 시간 교집합을 합집합으로 나눈 tIoU가 0.3 이상입니다. 영상마다 가장 많이 겹친 경보 하나만 일치로 셉니다. 나머지 단편과 중복도 오경보에 포함합니다. 두 방식은 같은 시점의 포즈를 받습니다. 시계열 방식은 직전 최대 1.5초의 변화도 사용합니다. 일상 영상 16편에서 둘 다 경보를 냈고, 순간 자세만 2편, 시계열만 12편, 둘 다 조용한 영상은 35편이었습니다.
 
-**첫 경보와 일치한 경보의 시각이 다를 수 있습니다.** 주석 시작보다 먼저 첫 경보가 난 영상은 각각 9편과 11편이었습니다. 주석 시작부터 1초 미만이면서 주석 종료 전인 구간에서 첫 경보가 난 영상은 29편과 30편입니다. 두 방식이 함께 찾은 34건 중 순간 자세가 먼저인 경우는 10건, 시계열이 먼저인 경우는 5건, 동시인 경우는 19건입니다. 사건별 시작 시각 차이의 중앙값은 0초입니다. 이 연구의 영상 시각은 0.20초 간격의 추정값입니다. 브라우저 처리 속도는 [따로 측정합니다](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko).
+**첫 경보와 일치한 경보의 시각이 다를 수 있습니다.** 주석 시작보다 먼저 첫 경보가 난 영상은 각각 9편과 11편이었습니다. 주석 시작부터 1초 미만이면서 주석 종료 전인 구간에서 첫 경보가 난 영상은 29편과 30편입니다. 두 방식이 함께 찾은 34건 중 순간 자세가 먼저인 경우는 10건, 시계열이 먼저인 경우는 5건, 동시인 경우는 19건입니다. 사건별 시작 시각 차이의 중앙값은 0초입니다. 이 연구의 영상 시각은 0.20초 간격의 추정값입니다. 브라우저 처리 속도는 [따로 측정합니다](https://vision.atrn.ai/timing.html?lang=ko).
 
 **함께 놓친 27건** 중 시계열 기준 17건은 모든 경보가 주석 길이의 30%보다 짧았습니다. 위치를 정확히 맞춰도 최소 겹침에 도달할 수 없습니다. 7건은 경보가 없었고 3건은 그 밖의 불일치였습니다. 순간 자세의 같은 분류는 17건, 6건, 4건입니다.
 
@@ -50,7 +50,7 @@
 
 ## 경보를 더 오래 유지하면
 
-[![경보 종료를 0.8초 늦추면 일치한 낙상은 34건에서 45건으로, 일상 경보 시간은 95.8초에서 129.0초로 바뀌는 실제 화면](images/fall-review/analysis.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
+[![경보 종료를 0.8초 늦추면 일치한 낙상은 34건에서 45건으로, 일상 경보 시간은 95.8초에서 129.0초로 바뀌는 실제 화면](images/fall-review/analysis.ko.jpg)](https://vision.atrn.ai/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
 
 기존 결과와 미탐 분류는 이미 알고 있었습니다. [종료 규칙 5개](../research/paired-alert-plan.json)는 이 비교를 계산하기 전에 정했습니다. 기본 병합 후 종료만 0.20초, 0.40초, 0.80초씩 연장하거나, 0.40초 이내에 첫 보류가 나오면 거기서 멈춥니다. 영상 끝에서 자르고 맞닿거나 겹친 구간을 합칩니다. 0.30초 간격 병합을 다시 적용하지 않습니다.
 

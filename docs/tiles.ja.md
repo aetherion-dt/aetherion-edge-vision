@@ -7,18 +7,18 @@
 分割した画像の境目に人が立っていると、一人に複数の枠が付くことがあります。得点の高い枠から順に残して重複を除く NMS と、複数の画像から得た情報をまとめる SCAHI を比べます。**両者に同じ候補を渡し、残せる枠は各フレーム最大12個とします。** 新たに対応が付いた枠と、逆に見失った枠を別々に数えます。
 
 <!-- clocks -->
-[**工事現場の静止画で試す**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local&still=s09-3) · [三つの時刻と欠落区間を確認](clocks.ja.md)。モデルは実行ボタンを押してから読み込みます。正解枠のないこの例では、二つの候補の重なりをIoUで示します。
+[**工事現場の静止画で試す**](https://vision.atrn.ai/tiles.html?lang=ja&view=local&still=s09-3) · [三つの時刻と欠落区間を確認](clocks.ja.md)。モデルは実行ボタンを押してから読み込みます。正解枠のないこの例では、二つの候補の重なりをIoUで示します。
 <!-- /clocks -->
 
 ## 枠を実際に比べる
 
-[**カラーコーンのそばを見る**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4) · [手元の動画・カメラ](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=local) · [900枚で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study) · [毎秒1枚で追跡](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse) · [なぜ128.86？](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)
+[**カラーコーンのそばを見る**](https://vision.atrn.ai/tiles.html?lang=ja&view=frame&cam=G424&box=4) · [手元の動画・カメラ](https://vision.atrn.ai/tiles.html?lang=ja&view=local) · [900枚で比較](https://vision.atrn.ai/tiles.html?lang=ja&view=study) · [毎秒1枚で追跡](https://vision.atrn.ai/tiles.html?lang=ja&view=motion&rate=sparse) · [なぜ128.86？](https://vision.atrn.ai/tiles.html?lang=ja&view=score&condition=aligned)
 
-腰をかがめた作業員の注釈は高さ **52ピクセル**。白い破線と見比べてください。この場面で重なりの基準を満たすのは右の緑の枠だけです。[車の向こう](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G340&box=5)では逆の結果になります。検出を実行すると、計算済みの表示が手元のブラウザーでの結果に切り替わります。
+腰をかがめた作業員の注釈は高さ **52ピクセル**。白い破線と見比べてください。この場面で重なりの基準を満たすのは右の緑の枠だけです。[車の向こう](https://vision.atrn.ai/tiles.html?lang=ja&view=frame&cam=G340&box=5)では逆の結果になります。検出を実行すると、計算済みの表示が手元のブラウザーでの結果に切り替わります。
 
-[![同じ作業員を拡大した画面。白い破線の注釈4に対応したのは右の F2 です。](images/tiles/frame.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G424&box=4)
+[![同じ作業員を拡大した画面。白い破線の注釈4に対応したのは右の F2 です。](images/tiles/frame.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=frame&cam=G424&box=4)
 
-[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 静止画を抜粋し拡大、枠を追加](../media/SOURCES.ja.md#tiles-credits) · [スマートフォン表示](images/tiles/phone.ja.jpg) · [廊下](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G423&box=1)
+[MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 静止画を抜粋し拡大、枠を追加](../media/SOURCES.ja.md#tiles-credits) · [スマートフォン表示](images/tiles/phone.ja.jpg) · [廊下](https://vision.atrn.ai/tiles.html?lang=ja&view=frame&cam=G423&box=1)
 
 画像の下で番号を選びます。白い破線は公開データの注釈、実線は対応した候補です。対応が付かない場合は最も重なる候補を示します。別の注釈に割り当てられた枠は二重に数えません。サムネイルは矢印キーでも選べます。共有リンクは同じ画像と設定を開き、CPU で計算済みの結果を表示します。
 
@@ -27,7 +27,7 @@
 
 **この画像を解析** を押すと、選んだ検出器で画面全体と分割した4枚を順に調べます。実行環境は WebGPU + WASM または WASM と表示されます。計測はモデルの準備が終わってから始まります。注釈と照合できるのは公開例だけです。900枚の集計と1秒間の追跡結果は CPU で計算済みです。
 
-[![車の向こうの場面を Chrome で5回推論した結果](images/tiles/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=frame&cam=G340&box=5)
+[![車の向こうの場面を Chrome で5回推論した結果](images/tiles/live.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=frame&cam=G340&box=5)
 
 利用できるファイルか、撮影に同意のある映像を使ってください。動画を一時停止し、1枚を選びます。カメラは選択後に停止します。解析ボタンを押すまで推論は始まりません。手元のファイルでは A と B の番号はその画像での順位、IoU は候補同士の重なりです。正解の注釈はありません。0.005以上を候補に含めるため背景にも枠が付くことがあります。終了時に画像を消去してください。
 
@@ -73,7 +73,7 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 
 </details>
 
-[![枠の上限を4、12、24に変えると F2 と NMS の差が逆転する集計画面](images/tiles/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=study)
+[![枠の上限を4、12、24に変えると F2 と NMS の差が逆転する集計画面](images/tiles/study.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=study)
 
 ## 実際の3枚で残った枠を比べる
 
@@ -83,11 +83,11 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 
 次にブラウザで PNG 3枚を読み、条件ごとに2モデルを各2回実行しました。Chrome の WASM、WebGPU と WASM を併用できる Chrome、WebKit の WASM で、15通りの入力テンソルのハッシュは CPU 版と一致しました。Apple M4 Pro 1台で計180回の推論です。CPU 版の同じ順位の枠と比べると、座標の差は0.001ピクセル未満で、注釈と対応する枠もその順位も変わりませんでした。得点の差は最大約0.00674でした。WebGPU を有効にしても、一部の演算は CPU で行われることがあります。
 
-**得点が1を超えた理由**　G424 の113秒の場面で、F3 の第1候補の得点は128.86でした。ピークの位置では大きさに応じた重みが0でも、近くの候補から0.00012886の寄与がありました。ゼロ除算を避けるために加えた0.000001がそのまま分母となり、値が大きくなりました。これは順位を決める値です。確率としては解釈できません。[得点を補正すると、見つかる人は増えるか](support.ja.md) · [カメラ8台で比較](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=audit)
+**得点が1を超えた理由**　G424 の113秒の場面で、F3 の第1候補の得点は128.86でした。ピークの位置では大きさに応じた重みが0でも、近くの候補から0.00012886の寄与がありました。ゼロ除算を避けるために加えた0.000001がそのまま分母となり、値が大きくなりました。これは順位を決める値です。確率としては解釈できません。[得点を補正すると、見つかる人は増えるか](support.ja.md) · [カメラ8台で比較](https://vision.atrn.ai/tiles.html?lang=ja&view=audit)
 
 [静止画の出典](../media/SOURCES.ja.md#tiles-credits) · [照合記録](../outputs/tiles-parity.json) · [得点の検証計画](../research/support-plan.json) · [JS](../tiles-fusion.js) · [NOTICE](../research/scahi-NOTICE.txt)
 
-[![得点の式だけを変えると首位の枠が27位になる例](images/tiles/score.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score&condition=aligned)
+[![得点の式だけを変えると首位の枠が27位になる例](images/tiles/score.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=score&condition=aligned)
 
 ## 1秒後も同じ注釈につながったか
 
@@ -110,7 +110,7 @@ YOLO26s では、SCAHI F2 が NMS の取りこぼしを **171件拾う一方、N
 
 [全条件の集計](../outputs/tiles.json) · [検証コード](../research/tiles_report.py) · [実行前に公開した条件](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f8de7310b9fb7ddc35ed4b45481ab84ef108f9a1/research/tiles-plan.json)
 
-[![毎秒1回だけ観測したときの、1秒後につながった注釈数](images/tiles/motion.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=motion&rate=sparse)
+[![毎秒1回だけ観測したときの、1秒後につながった注釈数](images/tiles/motion.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=motion&rate=sparse)
 
 ## 比較の手順
 

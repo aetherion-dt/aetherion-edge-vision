@@ -2,7 +2,7 @@
 
 [English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
 
-**연구 요약**　[웹에서 읽기](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html) · [PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf) · [데모에서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=ko#quality) · [프로젝트 홈](../README.ko.md)
+**연구 요약**　[웹에서 읽기](https://vision.atrn.ai/findings.ko.html) · [PDF 내려받기](research/Edge-Vision-Study-KO.pdf) · [데모에서 비교](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=ko#quality) · [프로젝트 홈](../README.ko.md)
 
 YOLO26s와 ECCV 2026 채택 모델 RT-DETRv4-S를 비교했습니다. 별도 평가 표본에서 RT-DETRv4-S의 점수 기준을 0.35에서 0.51로 올리자 오탐이 322건 줄고, 올바르게 찾은 작은 사람도 147건 줄었습니다. 모델을 평가할 때는 기준을 정할 자료부터 분리하는 편이 좋습니다.
 
@@ -120,7 +120,7 @@ YOLO26s에서 원본을 썼을 때 작게 찍힌 사람을 더 많이 찾은 사
 
 ![16:9에 근접한 사진 8장에서 세 가지 모델과 점수 설정에 따른 적중과 오탐을 비교한 화면](images/guide/aspect.ko.jpg)
 
-[화면 비율별 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko#frame-shape) · [집계](../outputs/browser-aspects.json) · [분석 계획](../research/aspect-plan.json) · [재현 코드](../research/aspect_audit.py)
+[화면 비율별 비교](https://vision.atrn.ai/evidence.html?lang=ko#frame-shape) · [집계](../outputs/browser-aspects.json) · [분석 계획](../research/aspect-plan.json) · [재현 코드](../research/aspect_audit.py)
 
 ~~~sh
 python3 research/aspect_audit.py --metadata work/ab/val.json --check
@@ -200,4 +200,4 @@ node research/check-findings.cjs http://127.0.0.1:8787/
 
 [RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
 
-[주차장 사진을 둘로 나누면 사람을 더 찾을까요?](parking-aerial.ko.md) · [96개 조합 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[주차장 사진을 둘로 나누면 사람을 더 찾을까요?](parking-aerial.ko.md) · [96개 조합 비교하기](https://vision.atrn.ai/parking.html?lang=ko&model=vehicle&target=person&cut=0.35&view=squares&still=1)

@@ -2,7 +2,7 @@
 
 [English](input-resolution.md) · [한국어](input-resolution.ko.md) · [日本語](input-resolution.ja.md)
 
-[Explore object sizes](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&lang=en) · [Compare boxes](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&lang=en) · [Project home](../README.md)
+[Explore object sizes](https://vision.atrn.ai/inputs.html?view=scale&width=640&lang=en) · [Compare boxes](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&lang=en) · [Project home](../README.md)
 
 A person may still be easy to see when the details around their head have all but disappeared. How much height does a hard hat retain at the input to a detector? Then, if we change the route from video to model, which detections move? We answer those two questions with **different data**. Neither experiment measures compliance with helmet rules.
 
@@ -49,21 +49,21 @@ The public record does not resolve the mismatch. We keep the text keys separate 
 
 This second study uses six separately licensed clips. At 2 s and 4 s in each excerpt, we keep the detector and score threshold fixed and change the input. We check **people** in the two construction clips, station hall and warehouse, and **vehicles** in the two parking lots. The vehicle category includes cars, buses, trucks and motorcycles. The two scenes with smoke are not fire tests. The twelve observations come from six previously inspected sources and have no reference labels for this comparison.
 
-[![At two seconds in the London construction clip, review detections using the original and the published excerpt. Both overlays use the published frame as a common background.](images/cadence/video.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
+[![At two seconds in the London construction clip, review detections using the original and the published excerpt. Both overlays use the published frame as a common background.](images/cadence/video.jpg)](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
 
 *Screenshot from Chrome. We resized and annotated a frame from [Acabashi’s original](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm). The screenshot is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
-**The count can change before compression.** For [YOLO26s at 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=en), three person boxes became one when the image passed through a 960 × 540 canvas. One box remained at each subsequent stage. In the same scene, [RT-DETRv4-S at 0.51](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=fit-replica&lang=en) kept two through the first resize and produced one after H.264 encoding and decoding. These are predictions on one frame. The number of people present was not annotated.
+**The count can change before compression.** For [YOLO26s at 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=en), three person boxes became one when the image passed through a 960 × 540 canvas. One box remained at each subsequent stage. In the same scene, [RT-DETRv4-S at 0.51](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=fit-replica&lang=en) kept two through the first resize and produced one after H.264 encoding and decoding. These are predictions on one frame. The number of people present was not annotated.
 
-**Equal counts can conceal different detections.** Try [the parking area at four seconds](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=en). YOLO26s produced 27 vehicle boxes on each path. Only 26 paired by label and overlap. Across all 12 observations the direct and published paths differed in count on 9 frames for YOLO26s at 0.35 and 8 for RT-DETRv4-S at 0.51. Both times in the warehouse clip, neither model produced a person box at any tested cutoff on those two paths. Agreement alone cannot establish correctness.
+**Equal counts can conceal different detections.** Try [the parking area at four seconds](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=en). YOLO26s produced 27 vehicle boxes on each path. Only 26 paired by label and overlap. Across all 12 observations the direct and published paths differed in count on 9 frames for YOLO26s at 0.35 and 8 for RT-DETRv4-S at 0.51. Both times in the warehouse clip, neither model produced a person box at any tested cutoff on those two paths. Agreement alone cannot establish correctness.
 
-**Checks on the inputs.** Chrome 159.0.8154.59, ONNX Runtime Web 1.22.0, WASM and FFmpeg 8.1.1. The 144 instrumented calls (12 frames × 6 paths × 2 models) all agreed with their unmodified worker controls. The second RT-DETRv4-S cutoff reuses the same predictions. All six re-encodes matched the corresponding public video frame by frame in decoded YUV. In 11 of 12 alignment checks the nominal frame was the unique closest luma match. At [parking, 2 s](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=40&net=rtv435&pair=direct-shipped&lang=en) the next frame (+50 ms) was slightly closer, 0.954201 versus 0.955608. We kept the specified timestamp and flagged it.
+**Checks on the inputs.** Chrome 159.0.8154.59, ONNX Runtime Web 1.22.0, WASM and FFmpeg 8.1.1. The 144 instrumented calls (12 frames × 6 paths × 2 models) all agreed with their unmodified worker controls. The second RT-DETRv4-S cutoff reuses the same predictions. All six re-encodes matched the corresponding public video frame by frame in decoded YUV. In 11 of 12 alignment checks the nominal frame was the unique closest luma match. At [parking, 2 s](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=40&net=rtv435&pair=direct-shipped&lang=en) the next frame (+50 ms) was slightly closer, 0.954201 versus 0.955608. We kept the specified timestamp and flagged it.
 
 ### What changed at each step
 
 The first four numeric columns count **frames**. Read each row across to account for all 12. The next column counts box pairs and unpaired detections on each side, summed over the same frames. The last column is the mean absolute channel difference over the entire 640 × 640 RGB input (0–255). Each model is compared only to itself.
 
-#### [YOLO26s · 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
+#### [YOLO26s · 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
 
 | A → B | All paired | Both empty | Equal count, unpaired | Count changed | Pairs / A only / B only | RGB MAE |
 |---|---:|---:|---:|---:|---:|---:|
@@ -74,7 +74,7 @@ The first four numeric columns count **frames**. Read each row across to account
 | direct → shipped | 1 | 2 | 0 | 9 | 106 / 11 / 2 | 13.666 |
 | direct → crop | 1 | 4 | 2 | 5 | 39 / 5 / 30 | — |
 
-#### [RT-DETRv4-S · 0.51](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=direct-shipped&lang=en)
+#### [RT-DETRv4-S · 0.51](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=direct-shipped&lang=en)
 
 | A → B | All paired | Both empty | Equal count, unpaired | Count changed | Pairs / A only / B only | RGB MAE |
 |---|---:|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@ The first four numeric columns count **frames**. Read each row across to account
 | direct → shipped | 2 | 2 | 0 | 8 | 85 / 6 / 12 | 20.439 |
 | direct → crop | 1 | 4 | 0 | 7 | 37 / 2 / 30 | — |
 
-#### [RT-DETRv4-S · 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv435&pair=direct-shipped&lang=en)
+#### [RT-DETRv4-S · 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv435&pair=direct-shipped&lang=en)
 
 | A → B | All paired | Both empty | Equal count, unpaired | Count changed | Pairs / A only / B only | RGB MAE |
 |---|---:|---:|---:|---:|---:|---:|

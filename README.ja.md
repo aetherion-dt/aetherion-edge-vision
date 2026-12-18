@@ -4,9 +4,9 @@
 
 **パレットの向こうにいる4人が見えますか？** Aetherion Edge Vision は、ブラウザやエッジ機器で映像 AI を試せるオープンソースの研究プロジェクトです。合成した倉庫の映像から1区画を選び、画面全体と拡大した部分に同じ人物検出モデルをかけてみてください。
 
-[**この場面で試す ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja)　·　[手元のファイルを使う](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&view=local&input=file)　·　[デモ一覧](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)
+[**この場面で試す ↗**](https://vision.atrn.ai/zoom.html?lang=ja)　·　[手元のファイルを使う](https://vision.atrn.ai/zoom.html?lang=ja&view=local&input=file)　·　[デモ一覧](https://vision.atrn.ai/explore.html?lang=ja)
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja">
+<a href="https://vision.atrn.ai/zoom.html?lang=ja">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.ja.jpg">
     <img src="docs/images/zoom/scene.ja.jpg" alt="合成した倉庫で RF-DETR Seg Nano の検出が正解枠と一致したのは全体で3件。区画04を拡大すると7件に増え、新たに見つかった4人に輪郭が付きます。" width="100%">
@@ -15,14 +15,14 @@
 
 カメラ03の2.50秒地点で、正解枠19件のうち**全体で一致したのは3件、区画04を拡大すると7件**でした。結果を見て選んだ一例です。別の区画を選んだり、見逃した位置を表示したりできます。**AIを実行**を押すと、保存済みの結果に代わって、このブラウザでの推論結果が表示されます。
 
-<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [手順・出典・モデルの検証](docs/zoom.ja.md) · [動きから区画を選ぶ](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&cam=16&frame=225&policy=residual&motion=1)</sub>
+<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [手順・出典・モデルの検証](docs/zoom.ja.md) · [動きから区画を選ぶ](https://vision.atrn.ai/zoom.html?lang=ja&cam=16&frame=225&policy=residual&motion=1)</sub>
 
-**76の視点で1区画ずつ拡大。** 上の例とは別の合成映像4組を調べました。YOLO26sで検出済みの枠の外にある動きを追うと、小さな正解枠2,872個のうち両方の画像で検出できたのは **0個** でした。区画を無作為に選ぶと平均 **1.73個** です。動きを追った場合は両方で検出した割合が **0.06ポイント** 低く、正解枠と一致しない予測は全サイズで画像100枚当たり **2.09個** 多くなりました。 [**8方式を比較**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy) · [80条件を再集計](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1&detail=verify#zStudy) · [集計データ](outputs/zoom-results.json)
+**76の視点で1区画ずつ拡大。** 上の例とは別の合成映像4組を調べました。YOLO26sで検出済みの枠の外にある動きを追うと、小さな正解枠2,872個のうち両方の画像で検出できたのは **0個** でした。区画を無作為に選ぶと平均 **1.73個** です。動きを追った場合は両方で検出した割合が **0.06ポイント** 低く、正解枠と一致しない予測は全サイズで画像100枚当たり **2.09個** 多くなりました。 [**8方式を比較**](https://vision.atrn.ai/zoom.html?lang=ja&study=1#zStudy) · [80条件を再集計](https://vision.atrn.ai/zoom.html?lang=ja&study=1&detail=verify#zStudy) · [集計データ](outputs/zoom-results.json)
 
 <details>
 <summary>組ごとの結果と処理時間を確認</summary>
 
-[![両方で一致した枠の数と、区画を変えて新たに検出または見逃した数](docs/images/zoom/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&study=1#zStudy)
+[![両方で一致した枠の数と、区画を変えて新たに検出または見逃した数](docs/images/zoom/study.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&study=1#zStudy)
 
 [CPUでの2回の測定と方法](docs/zoom.ja.md)
 
@@ -30,13 +30,13 @@
 
 **拡大する位置を学習させたら？** 合成映像で1区画だけ追加しました。YOLO26sが両方の画像で検出した小さな正解枠は、動きで選ぶと **0個**、別の場面で学習したモデルに選ばせると **2,872個中11個（0.38%）** でした。RF-DETR Seg Nanoは新たに4個を検出し、4個を見逃したため、合計は **5個** のままでした。 YOLO26sの一致数は48〜95ピクセルで30個増え、96ピクセル以上で27個減りました。
 
-[**学習モデルで区画を選択**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja) · [RF-DETRの見逃し](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [端末で実行](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1) · [方法と係数](docs/selector.ja.md)
+[**学習モデルで区画を選択**](https://vision.atrn.ai/selector.html?lang=ja) · [RF-DETRの見逃し](https://vision.atrn.ai/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [端末で実行](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=1&refs=1) · [方法と係数](docs/selector.ja.md)
 
 <details>
 
 <summary>選んだ位置と見逃した枠を見る</summary>
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja">
+<a href="https://vision.atrn.ai/selector.html?lang=ja">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.ja.jpg">
     <img src="docs/images/selector/compare.ja.jpg" alt="合成倉庫で学習モデルと動きの規則が一致または見逃した小さな正解枠" width="100%">
@@ -56,9 +56,9 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 **赤い服の作業員を見つけられますか。** 工事現場の写真で人物を検出し、同じ作業員を拡大して、検出枠のまとめ方による違いを確かめます。Aetherion Edge Vision はブラウザとエッジ端末で映像AIを試せるオープンソースの研究プロジェクトです。
 
-[**この場面で試す ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&still=s09-3&lang=ja)　·　[デモを探す](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)
+[**この場面で試す ↗**](https://vision.atrn.ai/tiles.html?view=local&still=s09-3&lang=ja)　·　[デモを探す](https://vision.atrn.ai/explore.html?lang=ja)
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&amp;still=s09-3&amp;lang=ja">
+<a href="https://vision.atrn.ai/tiles.html?view=local&amp;still=s09-3&amp;lang=ja">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/clocks/worker-phone.ja.jpg">
     <img src="docs/images/clocks/inference.ja.jpg" alt="ChromeでYOLO26sを実行した画面。現場全体と、同じ作業員を拡大したNMSとSCAHI F2の出力。" width="100%">
@@ -67,24 +67,24 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 **この画像を解析** を選びます。1つのモデルで写真全体と一部が重なる4枚の部分画像を解析します。枠を選ぶと、もう一方で最も重なる候補が分かります。この写真には正解枠がないため、**枠の数から実際の人数は判断できません。**
 
-<sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [抜粋・拡大・検出枠を追加](docs/clocks.ja.md) · [時刻の比較](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?view=read&sample=S09&step=4&lang=ja)</sub>
+<sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [抜粋・拡大・検出枠を追加](docs/clocks.ja.md) · [時刻の比較](https://vision.atrn.ai/clocks.html?view=read&sample=S09&step=4&lang=ja)</sub>
 
 </details>
 
-**4画素ずらしても同じ姿勢が得られるか。** 工事現場を遠くから撮影した250コマで、一つの姿勢が3方向以上で一致したコマを数えました。全景の対象範囲では両モデルとも0コマ。中央を3倍に拡大すると **YOLO11nで39コマ、YOLO26nで8コマ** でした。一致していても推定が誤っている可能性はあります。[保存結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja) · [拡大して実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ja) · [手順と集計](docs/camera-lab.ja.md)
+**4画素ずらしても同じ姿勢が得られるか。** 工事現場を遠くから撮影した250コマで、一つの姿勢が3方向以上で一致したコマを数えました。全景の対象範囲では両モデルとも0コマ。中央を3倍に拡大すると **YOLO11nで39コマ、YOLO26nで8コマ** でした。一致していても推定が誤っている可能性はあります。[保存結果を見る](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ja) · [拡大して実行](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ja) · [手順と集計](docs/camera-lab.ja.md)
 
 ## どちらも3件。場所も同じ？
 
 合成倉庫の同じ時点を二通りに描画しました。YOLO11nは両方で3件ずつ検出しましたが、**同じ正解枠に対応したのは2件**です。棚の横の作業員を拡大し、しきい値を0.35から0.15に下げて違いを確かめてください。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
+<a href="https://vision.atrn.ai/warehouse.html?lang=ja&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/warehouse/phone.ja.jpg">
     <img src="docs/images/warehouse/pair.ja.jpg" alt="合成倉庫のカメラ16。同じ場所のスコアは一方で0.206、もう一方で0.500です。" width="100%">
   </picture>
 </a>
 
-[**ブラウザで比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)　·　[全16視点の結果](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ja&chart=scale#whStudy)　·　[手順と限界](docs/warehouse.ja.md)
+[**ブラウザで比較 ↗**](https://vision.atrn.ai/warehouse.html?lang=ja&cam=16&frame=225&model=vehicle&box=2)　·　[全16視点の結果](https://vision.atrn.ai/warehouse.html?lang=ja&chart=scale#whStudy)　·　[手順と限界](docs/warehouse.ja.md)
 
 合成倉庫は1か所です。正解枠7,754個には同じ作業員が繰り返し登場します。計算済みの結果を見たり、YOLOの3モデルを端末で実行したりできます。RT-DETRv4-Sの実行には別途変換したモデルが必要です。
 
@@ -92,39 +92,39 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 ## 公開映像や手元の動画で試す
 
-公開デモはインストール不要です。[手元のファイル](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=file&mode=run)や[ウェブカメラ](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja&input=camera&mode=run)で使えるデモを探し、入力を選んで実行します。初回はモデルの重みと実行環境の取得が必要な場合があります。画面表示と検索は日本語・英語・韓国語に対応しています。
+公開デモはインストール不要です。[手元のファイル](https://vision.atrn.ai/explore.html?lang=ja&input=file&mode=run)や[ウェブカメラ](https://vision.atrn.ai/explore.html?lang=ja&input=camera&mode=run)で使えるデモを探し、入力を選んで実行します。初回はモデルの重みと実行環境の取得が必要な場合があります。画面表示と検索は日本語・英語・韓国語に対応しています。
 
-**[何度ずらしても同じ位置に出る関節は、正しいのか](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ja)** · 3種類の姿勢推定モデル<br>
-境界線を奥の乗客に重ね、RF-DETR Keypoint Previewと2種類のYOLOを見比べます。写真296枚で採用件数をそろえると、5回推論する方法がスコア順の選び方を上回るという明確な結果は得られませんでした。 [検証グラフ](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ja) · [操作方法と判定基準](docs/pose-check.ja.md) · [集計結果](outputs/torso-check.json)
+**[何度ずらしても同じ位置に出る関節は、正しいのか](https://vision.atrn.ai/browser.html?study=torso&detail=1&lang=ja)** · 3種類の姿勢推定モデル<br>
+境界線を奥の乗客に重ね、RF-DETR Keypoint Previewと2種類のYOLOを見比べます。写真296枚で採用件数をそろえると、5回推論する方法がスコア順の選び方を上回るという明確な結果は得られませんでした。 [検証グラフ](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=ja) · [操作方法と判定基準](docs/pose-check.ja.md) · [集計結果](outputs/torso-check.json)
 
-**[同じ駅の写真で、姿勢の候補が9件から11件に変わるのはなぜ？](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja)** · ブラウザ推論<br>
-境界線を動かすと、目ではわかりにくい色の違いが浮かび上がります。両方の画像でRF-DETRを実行し、片方だけに出た候補を見比べてください。同じ端末で、Chromeは9件と11件、WebKitはどちらも9件でした。[296枚の集計](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja#pxStudy) · [検証手順](docs/pixels.ja.md)
+**[同じ駅の写真で、姿勢の候補が9件から11件に変わるのはなぜ？](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja)** · ブラウザ推論<br>
+境界線を動かすと、目ではわかりにくい色の違いが浮かび上がります。両方の画像でRF-DETRを実行し、片方だけに出た候補を見比べてください。同じ端末で、Chromeは9件と11件、WebKitはどちらも9件でした。[296枚の集計](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja#pxStudy) · [検証手順](docs/pixels.ja.md)
 
-**[駅の同じ人物で姿勢推定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ja)** · ブラウザ推論<br>
+**[駅の同じ人物で姿勢推定を比較](https://vision.atrn.ai/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=ja)** · ブラウザ推論<br>
 同じコマをYOLO11nとYOLO26nで解析し、境界線を動かすか **2画面** に切り替えます。手元の映像を隠すには **骨格のみ** を選びます。
 
-**[ドライアイスの霧を煙と見分けられる？](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R15&models=1)** · ブラウザー推論とセンサー記録<br>
-**AIで比較**を押し、同じフレームで1倍と2倍を切り替えてください。[センサー記録が途切れても炎が見えている場面](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R22&frame=275)もあります。[実験33回の結果と限界](docs/indoor.ja.md)
+**[ドライアイスの霧を煙と見分けられる？](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R15&models=1)** · ブラウザー推論とセンサー記録<br>
+**AIで比較**を押し、同じフレームで1倍と2倍を切り替えてください。[センサー記録が途切れても炎が見えている場面](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R22&frame=275)もあります。[実験33回の結果と限界](docs/indoor.ja.md)
 
-**[駐車場の車両火災](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ja)** · ブラウザ推論<br>
+**[駐車場の車両火災](https://vision.atrn.ai/plume.html?view=local&task=smoke&lang=ja)** · ブラウザ推論<br>
 煙を検出する2つのモデルを実行し、同じフレームのスコアを比べます。
 
-**[遠くのヘルメット](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?sample=bridge&at=9&slot=1&lang=ja)** · 結果を再生<br>
-橋の作業員を1人選び、全画面と切り出しを比べます。[端末で実行](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=road&slot=4)
+**[遠くのヘルメット](https://vision.atrn.ai/focus.html?sample=bridge&at=9&slot=1&lang=ja)** · 結果を再生<br>
+橋の作業員を1人選び、全画面と切り出しを比べます。[端末で実行](https://vision.atrn.ai/focus.html?lang=ja&sample=road&slot=4)
 
-**[演技による転倒](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?clip=backward&frame=76&mode=pose&lang=ja)** · 結果を再生<br>
-元映像を読み込まず、骨格だけで最初の検出時刻を比べます。[観測を間引く](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ja&clip=forward&tick=20)
+**[演技による転倒](https://vision.atrn.ai/fall-review.html?clip=backward&frame=76&mode=pose&lang=ja)** · 結果を再生<br>
+元映像を読み込まず、骨格だけで最初の検出時刻を比べます。[観測を間引く](https://vision.atrn.ai/dropouts.html?lang=ja&clip=forward&tick=20)
 
-**[すれ違う歩行者](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall&lang=ja)** · 結果を再生<br>
-通路ですれ違う人の軌跡を確認します。[遮蔽を加えて比較](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&cam=24&rate=3&mask=1#paired) · [長い間隔を移動](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3) ([研究ノート](docs/elapsed.ja.md))
+**[すれ違う歩行者](https://vision.atrn.ai/field.html?clip=hall&lang=ja)** · 結果を再生<br>
+通路ですれ違う人の軌跡を確認します。[遮蔽を加えて比較](https://vision.atrn.ai/bands.html?lang=ja&cam=24&rate=3&mask=1#paired) · [長い間隔を移動](https://vision.atrn.ai/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3) ([研究ノート](docs/elapsed.ja.md))
 
-**[2台のカメラに映る車](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&at=36.0&clock=filename&lang=ja)** · ブラウザ推論<br>
+**[2台のカメラに映る車](https://vision.atrn.ai/offsets.html?view=pair&at=36.0&clock=filename&lang=ja)** · ブラウザ推論<br>
 再生位置をそろえて、両方の画面で車両を検出します。
 
-**[4画面の監視](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=ja)** · ブラウザ推論<br>
-推論を開始し、イベントを選んで該当フレームを確認します。[4つの事例の再生](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ja&clip=inspect)にモデルの取得は不要です。
+**[4画面の監視](https://vision.atrn.ai/dispatch.html?clip=inspect&view=monitor&lang=ja)** · ブラウザ推論<br>
+推論を開始し、イベントを選んで該当フレームを確認します。[4つの事例の再生](https://vision.atrn.ai/dispatch.html?lang=ja&clip=inspect)にモデルの取得は不要です。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&amp;detail=1&amp;lang=ja">
+<a href="https://vision.atrn.ai/browser.html?study=torso&amp;detail=1&amp;lang=ja">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/pose-check/phone.ja.jpg">
     <img src="docs/images/pose-check/live.ja.jpg" alt="Chromeで駅の奥を拡大。大画面はその場で実行した結果、スマートフォン表示は保存した骨格です。" width="100%">
@@ -135,9 +135,9 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 ## ブラウザで2つのモデルを比べる仕組み
 
-[比較画面](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ja&clip=mdina&frame=20)で **両モデルを実行** を選びます。2つのWeb Workerに同じフレームを渡し、両方の結果がそろってから画面を更新します。初期設定ではONNX Runtime WebとWASMを使います。実験によってはWebGPUを優先し、利用できない場合にWASMで実行できます。
+[比較画面](https://vision.atrn.ai/?lang=ja&clip=mdina&frame=20)で **両モデルを実行** を選びます。2つのWeb Workerに同じフレームを渡し、両方の結果がそろってから画面を更新します。初期設定ではONNX Runtime WebとWASMを使います。実験によってはWebGPUを優先し、利用できない場合にWASMで実行できます。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/?clip=mdina&amp;frame=20&amp;lang=ja">
+<a href="https://vision.atrn.ai/?clip=mdina&amp;frame=20&amp;lang=ja">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/pipeline-narrow.ja.svg">
     <img src="docs/images/guide/pipeline.ja.svg" alt="同一フレームを別々のワーカーでYOLO11nとYOLO26nに渡し、両方の完了後に比較画面を更新します。" width="100%">
@@ -148,9 +148,9 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 ## 1台のトラックを10フレームで比較
 
-5.60秒の[フレーム112](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ja&frame=112)を開きます。両方のモデルがトラックを検出しました。YOLO26nの枠と手作業で付けた正解枠の重なり（IoU）は、小数第4位までで **0.4998** です。基準を **0.50から0.49へ** 下げると、枠は動かないまま正解になります。
+5.60秒の[フレーム112](https://vision.atrn.ai/evidence.html?lang=ja&frame=112)を開きます。両方のモデルがトラックを検出しました。YOLO26nの枠と手作業で付けた正解枠の重なり（IoU）は、小数第4位までで **0.4998** です。基準を **0.50から0.49へ** 下げると、枠は動かないまま正解になります。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?frame=112&amp;lang=ja">
+<a href="https://vision.atrn.ai/evidence.html?frame=112&amp;lang=ja">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/frames-narrow.ja.svg">
     <img src="docs/images/guide/frames.ja.svg" alt="IoU 0.50以上はYOLO11nで10フレーム、YOLO26nで7フレーム。結果が違うのはフレーム48、112、144です。" width="100%">
@@ -159,11 +159,11 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 IoU 0.50以上で数えると、YOLO11nは **10/10**、YOLO26nは **7/10** でした。すべて同じ車両の観測であり、別の道路での優劣までは分かりません。
 
-[**検出枠を見る ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?frame=112&lang=ja)　·　[手作業の正解枠](outputs/truck-reference.json)　·　Ds02006 · NewAsphaltToleBi · [Public domain](media/SOURCES.ja.md)
+[**検出枠を見る ↗**](https://vision.atrn.ai/evidence.html?frame=112&lang=ja)　·　[手作業の正解枠](outputs/truck-reference.json)　·　Ds02006 · NewAsphaltToleBi · [Public domain](media/SOURCES.ja.md)
 
 ## 結果はどの条件で変わるか
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&amp;lang=ja#quality">
+<a href="https://vision.atrn.ai/evidence.html?condition=jpeg&amp;lang=ja#quality">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/compression-narrow.ja.svg">
     <img src="docs/images/guide/compression.ja.svg" alt="JPEG品質30で再圧縮すると、小さな人物の正検出数はYOLO26sで284件から145件に、RT-DETRv4-Sで259件から170件に減り、順位が入れ替わりました。" width="100%">
@@ -180,31 +180,31 @@ IoU 0.50以上で数えると、YOLO11nは **10/10**、YOLO26nは **7/10** で�
 FIRESENSEで炎のある **11本すべて** にFlame 640とFire Viewer YOLO26s 928が反応しました。炎のない16本では、それぞれ **15本と2本** に反応しました。 毎秒5回、最大3時点のうち2回で0.25以上になれば1本と集計しました。このラベルから検出の遅れは測れません。
 
 **[30組すべて同点でも平均が上がる理由](docs/indoor-windows.ja.md)**<br>
-各実験の冒頭175秒に絞り、0.25未満の映像スコアを0にすると、8月10日の30組がすべて同点になりました。同点を0.5点と数えるため、2日分の平均は**68.3%から75.0%**に上がりました。 [画面で試す](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart)
+各実験の冒頭175秒に絞り、0.25未満の映像スコアを0にすると、8月10日の30組がすべて同点になりました。同点を0.5点と数えるため、2日分の平均は**68.3%から75.0%**に上がりました。 [画面で試す](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart)
 
 **[演技による転倒](docs/fall-review.ja.md)**<br>
 同じ骨格を使った後方転倒の例では、時系列のルールが **3.80秒**、単一フレームのルールが **4.20秒** で初めて反応しました。 演技による1例の動画内時刻です。検出の遅れを測るには転倒の開始時刻を定義する必要があります。
 
 **[誤検出は減り、転倒の見逃しは増えました](docs/fall-transfer.ja.md)**<br>
-室内映像87本からYOLO11n-poseで毎秒5回抽出した同じ姿勢データを使いました。直前の動きも考慮すると、日常動作69本の誤検出は**40本から11本**に、演じた転倒18本の検出は**13本から5本**に減りました。保留は1本から6本に増えました。映像単位で比較した小規模な外部評価です。 [判定の変化をたどる](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja)
+室内映像87本からYOLO11n-poseで毎秒5回抽出した同じ姿勢データを使いました。直前の動きも考慮すると、日常動作69本の誤検出は**40本から11本**に、演じた転倒18本の検出は**13本から5本**に減りました。保留は1本から6本に増えました。映像単位で比較した小規模な外部評価です。 [判定の変化をたどる](https://vision.atrn.ai/fall-transfer.html?lang=ja)
 
 **実験結果のファイル**　[JPEG](outputs/detector-stress.json)　·　[PPE](outputs/focus-study.json)　·　[FIRESENSE](outputs/plume.json)　·　[姿勢の信号](outputs/alert-playback.json)
 
-[研究ノート](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf)　·　[転倒の研究](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-JA.pdf)
+[研究ノート](https://vision.atrn.ai/findings.ja.html)　·　[PDF](docs/research/Edge-Vision-Study-JA.pdf)　·　[転倒の研究](https://vision.atrn.ai/fall-study.ja.html)　·　[PDF](docs/research/Fall-Study-JA.pdf)
 
 ## テーマ別の実験ガイド
 
 | 実験ガイド | ブラウザで開く |
 | --- | --- |
-| [遠くのカメラで見えるもの](docs/walkthrough/views.ja.md) | [カメラの時刻を比較](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&clock=filename&at=36.0&lang=ja) |
-| [モデルを実行して検出結果を確認する](docs/walkthrough/browser.ja.md) | [区間の記録](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?clip=paver&tick=8&lang=ja#anWorkspace) |
-| [転倒の検出時刻と区間](docs/walkthrough/falls.ja.md) | [フレームを間引く](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?clip=forward&tick=20&lang=ja) |
-| [映像の途切れや視点の違いと人物追跡](docs/walkthrough/tracking.ja.md) | [追跡器6種を比較](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180&lang=ja) |
-| [4つの映像の更新間隔を測る](docs/walkthrough/channels.ja.md) | [30分間の記録を確認](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?longRun=2&longMinute=1&longMeasure=shown&lang=ja#worker-minutes) |
-| [入力条件を変えて検出器を比べる](docs/walkthrough/detectors.ja.md) | [圧縮条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=ja#quality) |
-| [ローカル実行、検証、配布ファイルの作成](docs/walkthrough/local.ja.md) | [端末で測定](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html?lang=ja) |
+| [遠くのカメラで見えるもの](docs/walkthrough/views.ja.md) | [カメラの時刻を比較](https://vision.atrn.ai/offsets.html?view=pair&clock=filename&at=36.0&lang=ja) |
+| [モデルを実行して検出結果を確認する](docs/walkthrough/browser.ja.md) | [区間の記録](https://vision.atrn.ai/annotation.html?clip=paver&tick=8&lang=ja#anWorkspace) |
+| [転倒の検出時刻と区間](docs/walkthrough/falls.ja.md) | [フレームを間引く](https://vision.atrn.ai/dropouts.html?clip=forward&tick=20&lang=ja) |
+| [映像の途切れや視点の違いと人物追跡](docs/walkthrough/tracking.ja.md) | [追跡器6種を比較](https://vision.atrn.ai/tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180&lang=ja) |
+| [4つの映像の更新間隔を測る](docs/walkthrough/channels.ja.md) | [30分間の記録を確認](https://vision.atrn.ai/timing.html?longRun=2&longMinute=1&longMeasure=shown&lang=ja#worker-minutes) |
+| [入力条件を変えて検出器を比べる](docs/walkthrough/detectors.ja.md) | [圧縮条件を切り替える](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=ja#quality) |
+| [ローカル実行、検証、配布ファイルの作成](docs/walkthrough/local.ja.md) | [端末で測定](https://vision.atrn.ai/devices.html?lang=ja) |
 
-[画面の移動とショートカット](docs/explore.ja.md)　·　[複数人を追跡](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&lang=ja)　·　[被験者の分割とイベント単位の評価](research/validation-protocol.ja.md)　·　[実験ノート](docs/notebook.ja.md)
+[画面の移動とショートカット](docs/explore.ja.md)　·　[複数人を追跡](https://vision.atrn.ai/browser.html?model=multi&lang=ja)　·　[被験者の分割とイベント単位の評価](research/validation-protocol.ja.md)　·　[実験ノート](docs/notebook.ja.md)
 
 ## ローカルで動かす
 

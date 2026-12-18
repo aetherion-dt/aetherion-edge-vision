@@ -3,11 +3,11 @@
 [English](site-trial.md)　·　[한국어](site-trial.ko.md)　·　**日本語**
 
 
-[人は見えても、ヘルメットまで見えるでしょうか](focus.ja.md) · [橋の工事現場を9秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1)
+[人は見えても、ヘルメットまで見えるでしょうか](focus.ja.md) · [橋の工事現場を9秒から見る](https://vision.atrn.ai/focus.html?lang=ja&sample=bridge&at=9&slot=1)
 
 作業現場で人が小さく写ると、どこまで分かるでしょうか。建設現場の8シーンと作業場の1シーンから画像を1枚ずつ選びました。人物の注釈は計30個です。ヘルメット欄はシーン全体を説明するもので、**個人の着用状況は確認できません。**
 
-[比較画面を開く](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) · [どちらも推論2回 · 左右に2分割 → 中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [事前に公開した選定条件](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [2台のカメラで比較](two-views.ja.md)
+[比較画面を開く](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) · [どちらも推論2回 · 左右に2分割 → 中央を重ねる](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [事前に公開した選定条件](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [2台のカメラで比較](two-views.ja.md)
 
 ![事前に集計した9シーンの人物枠の一致数とヘルメットの検出状況4種類](images/field-pair/worksite.ja.jpg)
 
@@ -41,24 +41,24 @@
 
 | モデル | 分割 | 着用の検出のみ | 未着用の検出のみ | 両方 | どちらもなし |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n PPE | [画面全体](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
-| YOLO11n PPE | [左右に2分割](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=halves&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
-| YOLO11n PPE | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
-| YOLO11n PPE | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=grid&cut=0.35&scope=small&scene=0) | 2 | 0 | 0 | 19 |
-| YOLO26s PPE | [画面全体](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
-| YOLO26s PPE | [左右に2分割](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=halves&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
-| YOLO26s PPE | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
-| YOLO26s PPE | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=grid&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO11n PPE | [画面全体](https://vision.atrn.ai/worksite.html?lang=ja&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
+| YOLO11n PPE | [左右に2分割](https://vision.atrn.ai/worksite.html?lang=ja&view=halves&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
+| YOLO11n PPE | [中央を重ねる](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
+| YOLO11n PPE | [9分割](https://vision.atrn.ai/worksite.html?lang=ja&view=grid&cut=0.35&scope=small&scene=0) | 2 | 0 | 0 | 19 |
+| YOLO26s PPE | [画面全体](https://vision.atrn.ai/worksite.html?lang=ja&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
+| YOLO26s PPE | [左右に2分割](https://vision.atrn.ai/worksite.html?lang=ja&view=halves&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO26s PPE | [中央を重ねる](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO26s PPE | [9分割](https://vision.atrn.ai/worksite.html?lang=ja&view=grid&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
 
 ### 注釈の解釈が難しい3シーンを除くとどう変わるか
 
 標本を決めた後、注釈を1回目視しました。Video26には工事標識と重なる枠があり、Video29では手前の人物の後ろで2つの枠が重なっています。Video36では手前にいる人の頭部と上半身の一部だけが小さな枠で囲まれています。元の注釈を変更せず、推論前に追加の比較方法を公開しました。ほかの6枚にも曖昧な箇所が残る可能性があります。
 
-[推論前の確認記録](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bdcfb04616addfa72eea9be2bb914bcd7f1ac50e/research/site-labels.ja.md) · [84通りを比較する](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [site-sensitivity-plan.json](../research/site-sensitivity-plan.json) · [site_sensitivity.py](../research/site_sensitivity.py)
+[推論前の確認記録](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bdcfb04616addfa72eea9be2bb914bcd7f1ac50e/research/site-labels.ja.md) · [84通りを比較する](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [site-sensitivity-plan.json](../research/site-sensitivity-plan.json) · [site_sensitivity.py](../research/site_sensitivity.py)
 
 **ヘルメットの検出は、推論前に印を付けたシーンに集中しました。** スコアの下限を0.35とし、中央を重ねて2分割した場合、小さな枠21個のうち着用の検出だけがあったのはYOLO11n PPEで3個、YOLO26s PPEで1個でした。印を付けた3シーンを除くと、残る15個の枠では画面全体でも中央を重ねた2分割でも、両モデルとも着用・未着用のどちらも検出されませんでした。検出がない場合、着用の有無は判断できません。
 
-[![6枚を選ぶ全84通りでの一致数の変化と、目視確認後に残した6枚のヘルメット検出状況](images/field-pair/worksite-review.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck)
+[![6枚を選ぶ全84通りでの一致数の変化と、目視確認後に残した6枚のヘルメット検出状況](images/field-pair/worksite-review.ja.jpg)](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=0#ws-recheck)
 
 最初の2列の件数は、残した6枚の小さな枠15個を対象にしています。後ろの4列では、9枚から6枚を選ぶ全84通りについて、同じ6枚で画面全体と中央が重なる2分割を比較しました。一致数が増加・維持・減少した組み合わせの数と、変化の最小値・最大値を示します。組み合わせによって注釈数は異なり、同じ画像が繰り返し現れます。画像の選び方による変動を見るための集計です。
 
@@ -78,7 +78,7 @@ python3 -m unittest -q test_site_sensitivity
 
 実際に推論するには、下のリンクから工事現場の映像を開き、ブラウザーの AI を開始して2つのモデルを順に試してください。手元の動画を選ぶか、カメラの使用を許可することもできます。研究に使用した画像とは **別の映像** なので、上の集計の検証には使えません。
 
-[YOLO11n PPE](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=ja&model=ppe&clip=works) · [YOLO26s PPE](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=ja&model=newppe&clip=works)
+[YOLO11n PPE](https://vision.atrn.ai/browser.html?lang=ja&model=ppe&clip=works) · [YOLO26s PPE](https://vision.atrn.ai/browser.html?lang=ja&model=newppe&clip=works)
 
 ## 画像を見る前に決めた手順
 
@@ -88,15 +88,15 @@ python3 -m unittest -q test_site_sensitivity
 
 | シーン | 元の番号 | 元の寸法 | 候補 | 枠 | 小さな枠 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Video25](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=1) | 312 | 1920 × 1080 | 7 | 3 | 2 |
-| [Video26](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=2) | 287 | 1920 × 1080 | 2 | 2 | 2 |
-| [Video27](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=3) | 285 | 1920 × 1080 | 57 | 4 | 3 |
-| [Video29](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=4) | 345 | 1920 × 1080 | 1 | 3 | 2 |
-| [Video35](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=5) | 511 | 1920 × 1080 | 100 | 5 | 3 |
-| [Video36](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=6) | 242 | 1920 × 1080 | 1 | 3 | 2 |
-| [Video38](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=7) | 592 | 1920 × 1080 | 1 | 4 | 3 |
-| [Video47](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=8) | 538 | 1920 × 1080 | 4 | 3 | 2 |
-| [Video86](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=9) | 2955 | 1920 × 1080 | 5 | 3 | 2 |
+| [Video25](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=1) | 312 | 1920 × 1080 | 7 | 3 | 2 |
+| [Video26](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=2) | 287 | 1920 × 1080 | 2 | 2 | 2 |
+| [Video27](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=3) | 285 | 1920 × 1080 | 57 | 4 | 3 |
+| [Video29](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=4) | 345 | 1920 × 1080 | 1 | 3 | 2 |
+| [Video35](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=5) | 511 | 1920 × 1080 | 100 | 5 | 3 |
+| [Video36](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=6) | 242 | 1920 × 1080 | 1 | 3 | 2 |
+| [Video38](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=7) | 592 | 1920 × 1080 | 1 | 4 | 3 |
+| [Video47](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=8) | 538 | 1920 × 1080 | 4 | 3 | 2 |
+| [Video86](https://vision.atrn.ai/worksite.html?lang=ja&view=squares&cut=0.35&scope=small&scene=9) | 2955 | 1920 × 1080 | 5 | 3 | 2 |
 
 画像1枚あたりの推論は、全体で1回、左右分割で2回、中央を重ねる場合も2回、格子状の分割で9回です。重ねる場合は左右からそれぞれ幅の9/16を取り、中央の1/8を共有します。画像の端で検出枠を切り詰め、中心がその側にある枠だけを残します。中央線上は右側とします。9分割は重なりません。各画像を640 × 640で入力します。
 

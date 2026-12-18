@@ -10,7 +10,7 @@ const R = require("../zoom-route.js");
 const coefficients = R.checkRefit(require("../outputs/zoom-weights.json"));
 const root = new URL(process.argv[2] || "http://127.0.0.1:8787/"),
   remote =
-    root.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+    root.href === "https://vision.atrn.ai/";
 const kit = process.env.ENGINE === "webkit",
   ai = process.env.ZOOM_AI === "1";
 assert(remote || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href));

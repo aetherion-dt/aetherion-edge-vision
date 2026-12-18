@@ -2,15 +2,15 @@
 
 [English](pose-actions.md) · [한국어](pose-actions.ko.md) · [日本語](pose-actions.ja.md)
 
-[Compare four actions](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=en) · [Examine fall alerts](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Protocol](../research/validation-protocol.md) · [Data history](../research/data-manifest.md)
+[Compare four actions](https://vision.atrn.ai/inputs.html?view=actions&lang=en) · [Examine fall alerts](https://vision.atrn.ai/inputs.html?view=alerts&lang=en) · [Protocol](../research/validation-protocol.md) · [Data history](../research/data-manifest.md)
 
-[Read the two-page brief](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [PDF](research/Fall-Study-EN.pdf)
+[Read the two-page brief](https://vision.atrn.ai/fall-study.html) · [PDF](research/Fall-Study-EN.pdf)
 
 **Recent motion helped with some clips and hurt on others.** On 100 staged clips, mean recall across four actions was 77% for current pose and 73% with motion trends. On a separate set of timed recordings both matched 34 of 61 falls. Motion trends produced 20 more unmatched alerts. These are small, previously examined datasets. Neither result establishes how often a deployed system would alert correctly.
 
 ## 1. Which action appears in the clip?
 
-[![Actual browser capture of the participant-separated clip comparison.](images/cadence/actions.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&method=trend&lang=en)
+[![Actual browser capture of the participant-separated clip comparison.](images/cadence/actions.jpg)](https://vision.atrn.ai/inputs.html?view=actions&method=trend&lang=en)
 
 [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5) contains ten clips per participant. We held out two participants at a time, fitting on the other eight. Each person appeared in the evaluation once. We combined five fall types and kept sitting, kneeling and picking up an object distinct. Walking and hopping form a fifth class. The primary measure averages recall for the first four classes with equal weight. A withheld judgment counts against recall.
 
@@ -26,13 +26,13 @@
 
 At 5 Hz, 4,183 of 5,006 samples met the quality rule. After suppressing joints in the bottom 35% of the image, 3,162 remained. Mean recall dropped to 32.5%, 37.5% and 40% respectively. With the mask, the motion classifier called **14 of 50 falls** and **8 of 10 pickups** kneeling. At 2.5 Hz, changing which alternating samples we kept changed the motion prediction on 15 clips without the mask and 22 with it. These variants reuse the same clips. We removed joints after extraction. A physical obstruction in front of a camera could change pose extraction itself.
 
-We then fitted each method to all 100 unmodified clips and collapsed the output to fall, everyday activity or hold. In [128 GMDCSA-24 v2.0 clips](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&dataset=gmd&lang=en) from participants 2–4, current pose and motion both got 84 correct. They agreed on 74 correct clips and each solved ten that the other missed. With the lower mask, correct fall calls dropped from 43 to 10 for current pose and from 45 to 7 for motion, out of 63. Participant 1 was the early pilot. We used no GMDCSA data in these ridge fits.
+We then fitted each method to all 100 unmodified clips and collapsed the output to fall, everyday activity or hold. In [128 GMDCSA-24 v2.0 clips](https://vision.atrn.ai/inputs.html?view=actions&dataset=gmd&lang=en) from participants 2–4, current pose and motion both got 84 correct. They agreed on 74 correct clips and each solved ten that the other missed. With the lower mask, correct fall calls dropped from 43 to 10 for current pose and from 45 to 7 for motion, out of 63. Participant 1 was the early pilot. We used no GMDCSA data in these ridge fits.
 
 <a id="intervals"></a>
 
 ## 2. Did the alert overlap the fall?
 
-[![Four methods, event counts and alert lengths in the browser.](images/cadence/alerts.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en)
+[![Four methods, event counts and alert lengths in the browser.](images/cadence/alerts.jpg)](https://vision.atrn.ai/inputs.html?view=alerts&lang=en)
 
 [GMDCSA-24 v2.1](https://zenodo.org/records/13354453) adds timed labels. The 160 video files have the same Git blob IDs as v2.0. Of the same 128 clips, two lack an unambiguous fall interval. We kept the other **61 fall clips and 65 everyday clips**. We joined two contiguous directions of a single fall and capped one end time at the available sample window. There is one reference interval per retained positive clip. We used only fall times. The other action labels do not provide a four-action event test.
 
@@ -45,9 +45,9 @@ We then fitted each method to all 100 unmodified clips and collapsed the output 
 
 **An alarm sounded in 54 of 61 fall clips with motion. Why only 34 matches?** In 20 clips it never overlapped the labeled interval enough. Seven had no alarm. Of 105 unmatched alerts, 55 occurred in 28 everyday clips. The other 50 came from fall clips, including extra fragments. With current pose, 33 of 85 unmatched alerts came from 18 everyday clips. These short examples cannot estimate false alarms per hour.
 
-**The TCN emitted alerts but none met the main interval criterion.** Its training objective pools the largest three scores per clip. It does not teach the model when a fall ends. A follow-up check found a median alert length of 0.6 s across all clips and a median reference length of 3.6 s. Of 55 alerts in positive clips, 48 were too short to reach 0.3 even inside the reference. At [0.1](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.1&lang=en), ten matched. At [0.5](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.5&lang=en), none matched. Annotations can include time spent lying down. This is a limitation of the task definition and a reason to score onset and duration separately in future studies.
+**The TCN emitted alerts but none met the main interval criterion.** Its training objective pools the largest three scores per clip. It does not teach the model when a fall ends. A follow-up check found a median alert length of 0.6 s across all clips and a median reference length of 3.6 s. Of 55 alerts in positive clips, 48 were too short to reach 0.3 even inside the reference. At [0.1](https://vision.atrn.ai/inputs.html?view=alerts&method=tcn16&iou=0.1&lang=en), ten matched. At [0.5](https://vision.atrn.ai/inputs.html?view=alerts&method=tcn16&iou=0.5&lang=en), none matched. Annotations can include time spent lying down. This is a limitation of the task definition and a reason to score onset and duration separately in future studies.
 
-**Latency has a limited meaning here.** We measured the first point in a matched alert minus the annotated onset, using sample index × 200 ms. The original frame presentation timestamps were unavailable in this cache. Six current-pose matches and four motion matches started early. With those removed, both medians were 0.7 s. Both signed p90s were 1.17 s. Interpolation between order statistics can produce fractions below the sample interval. A 50 ms difference in medians gives no evidence of faster device inference. At 5 Hz with the [lower mask](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&mask=35&lang=en), both matched only 4 of 61 events.
+**Latency has a limited meaning here.** We measured the first point in a matched alert minus the annotated onset, using sample index × 200 ms. The original frame presentation timestamps were unavailable in this cache. Six current-pose matches and four motion matches started early. With those removed, both medians were 0.7 s. Both signed p90s were 1.17 s. Interpolation between order statistics can produce fractions below the sample interval. A 50 ms difference in medians gives no evidence of faster device inference. At 5 Hz with the [lower mask](https://vision.atrn.ai/inputs.html?view=alerts&mask=35&lang=en), both matched only 4 of 61 events.
 
 ## Methods and scope
 

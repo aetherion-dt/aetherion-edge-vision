@@ -4,7 +4,7 @@
 
 [Fixed protocol](../research/ceiling-plan.json) · [Original commit](https://github.com/aetherion-dt/aetherion-edge-vision/tree/e23f49bcb79cff411ef8973671f7435762ed584c) · [Earlier crop study](focus.md) · [Source record](https://data.mendeley.com/datasets/3gsccdgbjw/1)
 
-[**See the bridge at 4 s**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=scene&sample=bridge&at=4) · [Explore the warehouse counts](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study) · [Run on this device](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=local&sample=bridge&at=4) · [Test the effect of decoding](ceiling-pixels.md)
+[**See the bridge at 4 s**](https://vision.atrn.ai/ceiling.html?lang=en&view=scene&sample=bridge&at=4) · [Explore the warehouse counts](https://vision.atrn.ai/ceiling.html?lang=en&view=study) · [Run on this device](https://vision.atrn.ai/ceiling.html?lang=en&view=local&sample=bridge&at=4) · [Test the effect of decoding](ceiling-pixels.md)
 
 **Changing the region around a person recovered no additional uncovered heads in the primary comparison.** With YOLO26s PPE on tight crops, the top band and the torso rule matched the same 10 of 59 uncovered-head labels. We followed each label through the pipeline to understand why. Research only. Never use these outputs to make safety decisions.
 
@@ -23,7 +23,7 @@ The table counts **labels**. The same candidate can overlap several labels until
 
 Both rules matched exactly the same labels. Ten of 17 uncovered-head predictions matched, giving 58.8% precision. Ten of 59 labels were found, giving 16.9% recall. Separately, the system withheld 50 of 136 person boxes. Forty-nine lacked evidence and one received conflicting signals. The torso estimate was usable in 122 boxes. Eleven boxes had no matching pose and three had an uncertain joint, so both used the upper band in those 14 cases.
 
-[![Warehouse results with paired matches, candidate counts and six consecutive blocks](images/ceiling/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study&target=noHelmet&pair=orientation)
+[![Warehouse results with paired matches, candidate counts and six consecutive blocks](images/ceiling/study.jpg)](https://vision.atrn.ai/ceiling.html?lang=en&view=study&target=noHelmet&pair=orientation)
 
 ## What did cropping and orientation change?
 
@@ -35,16 +35,16 @@ Both rules matched exactly the same labels. Ten of 17 uncovered-head predictions
 | RF-DETR + DINOv2 · band → axis | 39 → 41 | 15 → 15 | 58 → 58 | 3 → 3 | 21 → 19 |
 | RF-DETR + DINOv2 · vertical → axis | 41 → 41 | 15 → 15 | 56 → 58 | 3 → 3 | 21 → 19 |
 
-- [Change the crop](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study&pair=crop) while keeping the upper band fixed. YOLO26s PPE gained eight uncovered-head matches and lost eight helmet matches. Both classes produced more unmatched predictions. PPE detector calls rose from 72 to 136.
-- [Locate heads and classify each one](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study&model=rf&pair=orientation). This approach recovered two uncovered heads with the torso region. Placing a circle of the same size [straight above the shoulders](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study&model=rf&pair=direction) recovered the same two. We cannot credit the tilt of the torso for that gain.
-- [Rotate the whole image 90°](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=study&model=rf&condition=roll&target=helmet). In this stress test, the same head detector and classifier gained helmet matches from 13 to 25, while uncovered-head matches fell from two to one. Only 60 of 133 person boxes had usable torso estimates. This transformation tells us little about falls or new sites.
+- [Change the crop](https://vision.atrn.ai/ceiling.html?lang=en&view=study&pair=crop) while keeping the upper band fixed. YOLO26s PPE gained eight uncovered-head matches and lost eight helmet matches. Both classes produced more unmatched predictions. PPE detector calls rose from 72 to 136.
+- [Locate heads and classify each one](https://vision.atrn.ai/ceiling.html?lang=en&view=study&model=rf&pair=orientation). This approach recovered two uncovered heads with the torso region. Placing a circle of the same size [straight above the shoulders](https://vision.atrn.ai/ceiling.html?lang=en&view=study&model=rf&pair=direction) recovered the same two. We cannot credit the tilt of the torso for that gain.
+- [Rotate the whole image 90°](https://vision.atrn.ai/ceiling.html?lang=en&view=study&model=rf&condition=roll&target=helmet). In this stress test, the same head detector and classifier gained helmet matches from 13 to 25, while uncovered-head matches fell from two to one. Only 60 of 133 person boxes had usable torso estimates. This transformation tells us little about falls or new sites.
 
 The results depend on one recording, the chosen threshold and how the boxes are defined. Models can differ in training data and target geometry. Without full-body reference boxes we cannot score ownership directly. The default rule is unchanged.
 
 ## Three things to try
 
-1. [Open the bridge at 4 s](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=scene&sample=bridge&at=4) and select box 1. The center of the stored YOLO11n detection falls in the top 40% but lies about 14 pixels outside the torso circle. **Next difference** takes you to a case with overlapping boxes.
-2. [Rotate the illustration](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=lab&angle=90&zoom=0) to 90°. Make one joint uncertain and the circle falls back to the upper band. The drawing uses simulated inputs and runs no models.
+1. [Open the bridge at 4 s](https://vision.atrn.ai/ceiling.html?lang=en&view=scene&sample=bridge&at=4) and select box 1. The center of the stored YOLO11n detection falls in the top 40% but lies about 14 pixels outside the torso circle. **Next difference** takes you to a case with overlapping boxes.
+2. [Rotate the illustration](https://vision.atrn.ai/ceiling.html?lang=en&view=lab&angle=90&zoom=0) to 90°. Make one joint uncertain and the circle falls back to the upper band. The drawing uses simulated inputs and runs no models.
 3. [Run inference in the browser](ceiling-pixels.md) on a video frame and its lossless reference. Local files and camera images stay in the browser.
 
 <picture>

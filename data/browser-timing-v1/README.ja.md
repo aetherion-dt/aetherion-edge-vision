@@ -2,9 +2,9 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[検証用ZIPをダウンロード](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [ハッシュ値](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1) · [計測結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#method) · [実験手順](https://github.com/aetherion-dt/aetherion-edge-vision/blob/browser-timing-v1/docs/channel-cadence.ja.md)
+[検証用ZIPをダウンロード](https://github.com/aetherion-dt/aetherion-edge-vision/releases/download/browser-timing-v1/aetherion-browser-timing-v1.zip) · [ハッシュ値](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1) · [計測結果を見る](https://vision.atrn.ai/timing.html?lang=ja#method) · [実験手順](https://github.com/aetherion-dt/aetherion-edge-vision/blob/browser-timing-v1/docs/channel-cadence.ja.md)
 
-**ある1分間に、動作スコアの表示率が41.3%まで下がったのはなぜでしょうか。** [1分ごとの集計表](minute-totals.csv)で、試行1、チャンネル4、11分目の行を見てください。WASMの初回計測で、開始10分後から11分後までに有効な姿勢が得られたのは121回。そのうちスコアが表示されたのは50回で、すべて新たに計算した値でした。映像上で姿勢を読み取る間隔の95パーセンタイルは880.6ミリ秒でした。間隔が550ミリ秒を超えると、それまでの姿勢の履歴がリセットされます。[デモでこの1分間を確認する](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ja#long)
+**ある1分間に、動作スコアの表示率が41.3%まで下がったのはなぜでしょうか。** [1分ごとの集計表](minute-totals.csv)で、試行1、チャンネル4、11分目の行を見てください。WASMの初回計測で、開始10分後から11分後までに有効な姿勢が得られたのは121回。そのうちスコアが表示されたのは50回で、すべて新たに計算した値でした。映像上で姿勢を読み取る間隔の95パーセンタイルは880.6ミリ秒でした。間隔が550ミリ秒を超えると、それまでの姿勢の履歴がリセットされます。[デモでこの1分間を確認する](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ja#long)
 
 1台のMacでブラウザーのタブを1つ前面に表示し、同じ映像を繰り返し再生しました。全385,193行は、ブラウザーが解析結果を画面に反映した回数に対応します。この数値から転倒検出の精度や人数、発生件数、他の機器での処理能力を判断することはできません。姿勢を解析する2つの映像の割り当てを入れ替えた8回は、追加実験として別に集計しました。
 

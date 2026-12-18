@@ -6,7 +6,7 @@ const pw = require("playwright-core");
 const H = require("../warehouse-core.js");
 const root = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const remote =
-  root.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  root.href === "https://vision.atrn.ai/";
 assert(remote || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href));
 const useKit = process.env.ENGINE === "webkit",
   computers = process.env.WAREHOUSE_AI === "1";

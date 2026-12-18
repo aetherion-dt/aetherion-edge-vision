@@ -2,13 +2,13 @@
 
 **English** · [한국어](detectors.ko.md) · [日本語](detectors.ja.md)
 
-[← Project overview](../../README.md)　·　[Explore the demos ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)　·　Demo guide 6 / 7
+[← Project overview](../../README.md)　·　[Explore the demos ↗](https://vision.atrn.ai/explore.html?lang=en)　·　Demo guide 6 / 7
 
 Research use only. Do not use these examples for safety decisions. Run commands from the repository root.
 
 ## Can a camera learn where to zoom?
 
-[**Compare the two rules**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en) · [Gained matches](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&filter=gain#slStudy) · [RF-DETR losses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Test another detector](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf) · [Try it on an image](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1)
+[**Compare the two rules**](https://vision.atrn.ai/selector.html?lang=en) · [Gained matches](https://vision.atrn.ai/selector.html?lang=en&filter=gain#slStudy) · [RF-DETR losses](https://vision.atrn.ai/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Test another detector](https://vision.atrn.ai/selector.html?lang=en&detector=rf) · [Try it on an image](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1)
 
 Select RF-DETR Seg Nano. Inspect one lost match, then a new match. Move one crop on the diagram and switch renders. Now run the browser model on a different scene. The comparison reuses saved detections. The example runs a detector on your device when requested.
 
@@ -16,7 +16,7 @@ Select RF-DETR Seg Nano. Inspect one lost match, then a new match. Move one crop
 
 ## One more crop on four other pairs
 
-[**Open the study**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy) · [Region choices](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=maps#zStudy) · [CPU timings](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=times#zStudy) · [Recount in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy)
+[**Open the study**](https://vision.atrn.ai/zoom.html?lang=en&study=1#zStudy) · [Region choices](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=maps#zStudy) · [CPU timings](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=times#zStudy) · [Recount in your browser](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=verify#zStudy)
 
 Try a pair, then change the height band. Compare automatic selection with the average of 15 choices. Switch to the second detector and check whether the change in unmatched boxes goes the same way. Click the recount button to inspect one paired moment.
 
@@ -42,9 +42,9 @@ The comparison view fits each frame to a 960 × 540 canvas. What if the models g
 
 ![Recorded Chrome results for YOLO26s. Small matches rose from 190 to 283 and false positives from 96 to 105. The diagrams show the space a portrait photo occupies in each input.](../images/guide/input.jpg)
 
-[Inspect the browser measurements](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en#input-path) · [Counts by image](../../outputs/browser-inputs.json) · [Protocol](../../research/browser-input-plan.json)
+[Inspect the browser measurements](https://vision.atrn.ai/evidence.html?lang=en#input-path) · [Counts by image](../../outputs/browser-inputs.json) · [Protocol](../../research/browser-input-plan.json)
 
-**How much carries over to 16:9 cameras?** Of the net gain of 93 matches with YOLO26s, 91 came from photos narrower than 1.6 times their height. Just eight photos were within 1% of 16:9. On those eight, YOLO26s matched 5 of 15 small figures with either input. That sample is too small to predict gains on widescreen video. [Compare frame shapes](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en#frame-shape) · [Counts](../../outputs/browser-aspects.json)
+**How much carries over to 16:9 cameras?** Of the net gain of 93 matches with YOLO26s, 91 came from photos narrower than 1.6 times their height. Just eight photos were within 1% of 16:9. On those eight, YOLO26s matched 5 of 15 small figures with either input. That sample is too small to predict gains on widescreen video. [Compare frame shapes](https://vision.atrn.ai/evidence.html?lang=en#frame-shape) · [Counts](../../outputs/browser-aspects.json)
 
 With the local study profile, choose **Source** or **16:9** and start the model pair. Pause a scene with people, then switch B between 0.35 and 0.51. The boxes update on the same frame without another inference. The change in count alone cannot tell you which predictions were correct.
 
@@ -52,25 +52,25 @@ With the local study profile, choose **Source** or **16:9** and start the model 
 
 ## Does a smaller frame change what the detector sees?
 
-[![At two seconds in a London construction clip, YOLO26s returned three person boxes from the original and one from the public MP4. Both overlays use the same public frame.](../images/cadence/video.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
+[![At two seconds in a London construction clip, YOLO26s returned three person boxes from the original and one from the public MP4. Both overlays use the same public frame.](../images/cadence/video.jpg)](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=en)
 
-**London, 2 seconds.** The count dropped from three to one when YOLO26s went through a [960 × 540 canvas](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=en), before video compression. At the [parking area, 4 seconds](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=en), each side had 27 vehicle boxes, but only 26 pairs matched. Try the split view or select a box to zoom in on both sides.
+**London, 2 seconds.** The count dropped from three to one when YOLO26s went through a [960 × 540 canvas](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=en), before video compression. At the [parking area, 4 seconds](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=en), each side had 27 vehicle boxes, but only 26 pairs matched. Try the split view or select a box to zoom in on both sides.
 
 Six videos, two fixed times per excerpt. Switching from the original to the public file changed the count on **9 of 12** frames for YOLO26s (0.35) and **8 of 12** for RT-DETRv4-S (0.51). There are no reference boxes here to tell us which detections were correct. The initial view uses saved predictions. **Run this frame here** loads YOLO26s on your device and compares its result with the stored output on the public clip. RT-DETRv4-S runs locally in the study profile.
 
-[All 216 comparisons](../../outputs/video-agreement.json) · [Methods and credits](../input-resolution.md#video) · [View the clip’s source](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=works&lang=en). Screenshot adapted from Acabashi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[All 216 comparisons](../../outputs/video-agreement.json) · [Methods and credits](../input-resolution.md#video) · [View the clip’s source](https://vision.atrn.ai/catalog.html?origin=works&lang=en). Screenshot adapted from Acabashi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## More experiments
 
-[**Open the web demo ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=en)　/　[Sample library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en)　/　[Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](../hardware.md)　/　[Experiment notebook](../notebook.md)　/　[Explore the four processing orders](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#reserve)
+[**Open the web demo ↗**](https://vision.atrn.ai/?clip=tipper&frame=112&lang=en)　/　[Sample library](https://vision.atrn.ai/catalog.html?lang=en)　/　[Four-channel monitor](https://vision.atrn.ai/dispatch.html?clip=windsor&lang=en)　/　[Hardware and setup](../hardware.md)　/　[Experiment notebook](../notebook.md)　/　[Explore the four processing orders](https://vision.atrn.ai/timing.html?lang=en#reserve)
 
-**Missing frames**　[One fall at 4.00 s](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&clip=forward&tick=20)　·　[126 recordings, eight offsets](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en#study)　·　[Check the calculations](../dropouts.md)
+**Missing frames**　[One fall at 4.00 s](https://vision.atrn.ai/dropouts.html?lang=en&clip=forward&tick=20)　·　[126 recordings, eight offsets](https://vision.atrn.ai/dropouts.html?lang=en#study)　·　[Check the calculations](../dropouts.md)
 
-**Fall alert replay**　[Start at 3.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76)　·　[View the skeleton without loading video](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose)　·　[Change the alarm duration](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
+**Fall alert replay**　[Start at 3.80 s](https://vision.atrn.ai/fall-review.html?lang=en&clip=backward&frame=76)　·　[View the skeleton without loading video](https://vision.atrn.ai/fall-review.html?lang=en&clip=backward&frame=76&mode=pose)　·　[Change the alarm duration](https://vision.atrn.ai/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
 
-[**Explore three studies**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html) · [Two-page PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf) · [Try the interval test](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en) · [Timing data v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
+[**Explore three studies**](https://vision.atrn.ai/?lang=en#researchNow)　[Can motion help distinguish a fall?](https://vision.atrn.ai/fall-study.html) · [Two-page PDF](../research/Fall-Study-EN.pdf) · [Try the interval test](https://vision.atrn.ai/inputs.html?view=alerts&lang=en) · [Four-channel timing](https://vision.atrn.ai/timing.html?lang=en) · [Timing data v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
-**Research note**　[What changes when you recompress a photo?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](../detector-trial.md)
+**Research note**　[What changes when you recompress a photo?](https://vision.atrn.ai/findings.html)　·　[Download the PDF](../research/Edge-Vision-Study-EN.pdf)　·　[Methods and data](../detector-trial.md)
 
 ---
 

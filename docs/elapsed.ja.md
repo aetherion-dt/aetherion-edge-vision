@@ -2,7 +2,7 @@
 
 # フレームの間隔が変わっても同じ人を追えるか
 
-[2本の時間軸を比べる · 24 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3)　·　[17 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&study=elapsed&cam=17&pace=early&mask=1&step=3)　·　[実行前に公開した計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bec963960b6617ed5d156b30465d2abbd18032a0/research/elapsed-plan.json)　·　[JSON](../outputs/elapsed.json)
+[2本の時間軸を比べる · 24 ↗](https://vision.atrn.ai/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3)　·　[17 ↗](https://vision.atrn.ai/bands.html?lang=ja&study=elapsed&cam=17&pace=early&mask=1&step=3)　·　[実行前に公開した計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bec963960b6617ed5d156b30465d2abbd18032a0/research/elapsed-plan.json)　·　[JSON](../outputs/elapsed.json)
 
 **観測回数は平均で毎秒3回です。** カメラ24では、短い間隔で2回観測した後、次の画像まで約0.67秒空きました。検出枠はそのままに、追跡器に渡す時間を一定値から映像に記録された間隔に変えると、12組で正誤が入れ替わりました。新たに3組を正しく追えた一方、9組を取りこぼし、**279組中の正解数は55組から49組**に減りました。
 
@@ -32,7 +32,7 @@
 
 カメラ24の表でARC-SORTを選びます。279組のうち154組では、少なくとも片端で条件を満たす検出がありません。残り125組のうちUTは59組で開始を見送り、ARC-SORTは全組で開始しました。全体でARC-SORTと記録時刻を使ったUTが正しく追えたのは **88組と49組**。双方が開始した66組に限ると **47組と49組** です。開始の有無で絞れば、問う内容も変わります。どちらの比較からも一般的な優劣は決められません。
 
-[![手法別の6種類の結果とARC-SORT、UTを比較する際の2つの分母](images/elapsed/methods.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)
+[![手法別の6種類の結果とARC-SORT、UTを比較する際の2つの分母](images/elapsed/methods.ja.jpg)](https://vision.atrn.ai/bands.html?lang=ja&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)
 
 両端で検出スコア0.35以上、注釈との重なり（IoU）0.50以上を求めます。追跡器には0.15から渡し、UTの新規追跡のしきい値は0.55です。検出漏れと開始保留を除くと、途中で切れた、別の人の注釈に続いた、注釈に対応しない枠に続いた、正しく追えた、の4通りです。対応する注釈のない枠は未確認とします。別の人の注釈への接続が0件でも、人物の取り違えを否定できません。
 

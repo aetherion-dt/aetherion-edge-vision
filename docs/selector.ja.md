@@ -2,13 +2,13 @@
 
 # 拡大する場所は学習できる？
 
-[**2つの方法を比較**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja) · [新たに一致した例](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&filter=gain#slStudy) · [RF-DETRの見逃し](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [別の検出器](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja&detector=rf) · [画像で試す](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1)
+[**2つの方法を比較**](https://vision.atrn.ai/selector.html?lang=ja) · [新たに一致した例](https://vision.atrn.ai/selector.html?lang=ja&filter=gain#slStudy) · [RF-DETRの見逃し](https://vision.atrn.ai/selector.html?lang=ja&detector=rf&filter=loss#slStudy) · [別の検出器](https://vision.atrn.ai/selector.html?lang=ja&detector=rf) · [画像で試す](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=1&refs=1)
 
 > 研究・教育用です。評価に使った画像はすべて合成です。実際の安全判断には使わないでください。
 
 **1か所だけ拡大するなら、どこを選びますか？** 合成映像の小さな正解枠2,872個のうち、YOLO26sが両方の画像で検出したのは、動きで選ぶと **0個**、別の場面で学習したモデルに選ばせると **11個（0.38%）** でした。残る **2,861個** は少なくとも片方で見逃しました。全サイズで正解枠に対応しない予測は画像100枚当たり **0.75個** 減りました。RF-DETR Seg Nanoではどちらも **5個** ですが、新たに4個を検出する一方で4個を見逃しました。
 
-[![新たな一致と見逃し、同時刻の枠の配置図](images/selector/compare.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja)
+[![新たな一致と見逃し、同時刻の枠の配置図](images/selector/compare.ja.jpg)](https://vision.atrn.ai/selector.html?lang=ja)
 
 **枠の高さによって結果が変わりました。** YOLO26sが両方で検出した数は1〜47ピクセルで11個、48〜95ピクセルで30個増え、96ピクセル以上で27個減りました。**全7,260個での純増は14個** です。RF-DETR Seg Nanoでは同じ順に変化なし、67個増、36個減でした。事前に主な評価対象としたのは小さな枠です。ほかの大きさで見逃しが増えていないかも調べました。
 
@@ -18,7 +18,7 @@
 
 <summary>スマートフォン表示</summary>
 
-[![スマートフォンで15区画から選択](images/selector/mobile.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja#slStudy)
+[![スマートフォンで15区画から選択](images/selector/mobile.ja.jpg)](https://vision.atrn.ai/selector.html?lang=ja#slStudy)
 
 </details>
 
@@ -69,7 +69,7 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 先頭の3列は高さ別の両画像での一致数です。正解枠数は順に2,872個、1,998個、2,390個です。不一致の予測は2,280枚全体の数で、次の列はそのうち無人の196枚に限った数です。最後の2列は両方で同じ位置を選んだ回数と、動きの規則から選択を変えた回数です。無作為の平均は、両方で同じ場所を選ぶ15通りをすべて集計しました。学習の正解をずらす条件では、15区画の正解を7つずつ循環移動して学習させました。
 
-[![区画の選択分布、見逃しの内訳と対照条件](images/selector/folds.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ja)
+[![区画の選択分布、見逃しの内訳と対照条件](images/selector/folds.ja.jpg)](https://vision.atrn.ai/selector.html?lang=ja)
 
 ## 拡大位置を変えたら見つかったか？
 
@@ -90,11 +90,11 @@ YOLO26sでは位置だけを学習すると小さな正解枠 **2個** 、動き
 
 ## 別の画像でモデルを試す
 
-[RF-DETR Seg Nano · WASM / WebGPU](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1) · [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=0&refs=1) · [手元の動画](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&view=local&input=file&start=learned&model=0) · [カメラ](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&view=local&input=camera&start=learned&model=0) · [元の比較](zoom.ja.md)
+[RF-DETR Seg Nano · WASM / WebGPU](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=1&refs=1) · [YOLO26s](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=0&refs=1) · [手元の動画](https://vision.atrn.ai/zoom.html?lang=ja&view=local&input=file&start=learned&model=0) · [カメラ](https://vision.atrn.ai/zoom.html?lang=ja&view=local&input=camera&start=learned&model=0) · [元の比較](zoom.ja.md)
 
 評価後に4組すべてで検出器ごとに区画選択モデルを学習し直しました。この係数は別の拡大デモだけで使います。最初は020・021のサンプルで保存済みの検出結果を表示します。**AIを実行**を押すと、この端末で検出器が動きます。下の画像はブラウザで実際にWASMを使って実行した画面です。サンプルの結果は上の表に含めていません。
 
-[![別の合成画像でRF-DETR Seg Nanoと区画選択をブラウザ内のWASMで実行した結果](images/selector/run.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ja&policy=learned&model=1&refs=1)
+[![別の合成画像でRF-DETR Seg Nanoと区画選択をブラウザ内のWASMで実行した結果](images/selector/run.ja.jpg)](https://vision.atrn.ai/zoom.html?lang=ja&policy=learned&model=1&refs=1)
 
 手元で試す場合は、利用許可のある動画を選ぶか、カメラの接続を自分で許可します。過去の画像と比較できるように動画を再生してください。この方法には動きの値と全体の検出結果が必要です。映像はブラウザ内で処理します。実行ファイルや重みを取得するために通信する場合があります。**入力を閉じる** を押すとカメラを切断できます。
 
@@ -162,4 +162,4 @@ python3 research/zoom_choice_devices.py --check
 
 [DenseScout](https://arxiv.org/abs/2604.25300) · [ROI-Gated SAHI](https://arxiv.org/abs/2608.23923) · [When Does Sliced Inference Pay Off?](https://arxiv.org/abs/2611.12657)
 
-[デモ一覧](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja) · [リポジトリ](../README.ja.md)
+[デモ一覧](https://vision.atrn.ai/explore.html?lang=ja) · [リポジトリ](../README.ja.md)

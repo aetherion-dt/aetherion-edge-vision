@@ -2,11 +2,11 @@
 
 # 어디서부터 사건으로 볼까요?
 
-[**AI 신호를 가리고 먼저 표시하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=site)　·　[주차장 화재 2.80초](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[안전모 신호 비교](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anLesson)　·　[현장 자료 등록](../research/field-intake.ko.md)
+[**AI 신호를 가리고 먼저 표시하기 ↗**](https://vision.atrn.ai/annotation.html?lang=ko&clip=site)　·　[주차장 화재 2.80초](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[안전모 신호 비교](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anLesson)　·　[현장 자료 등록](../research/field-intake.ko.md)
 
 도로 포장 영상의 0.40초에서 오른쪽 작업자를 보세요. 한 모델은 안전모가 보이는 위치에 **17 × 17픽셀** 상자를 그렸고 다른 모델은 신호를 내지 않았습니다. 화면을 확대하기 전에도 착용 여부를 판단할 수 있었나요?
 
-[![주차장 화재를 Chrome에서 캡처한 화면. 같은 장면의 불꽃을 감싼 두 상자를 나란히 확대했습니다. Marius Nilsen, CC BY 3.0.](images/annotation/scene.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)
+[![주차장 화재를 Chrome에서 캡처한 화면. 같은 장면의 불꽃을 감싼 두 상자를 나란히 확대했습니다. Marius Nilsen, CC BY 3.0.](images/annotation/scene.ko.jpg)](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)
 
 ## 브라우저에서 직접 확인하기
 
@@ -15,7 +15,7 @@
 3. 필요하면 **높이 측정**을 켜고 위에서 아래로 드래그하거나 해당 프레임에서 높이를 정수로 입력합니다. 확대해도 기록은 원본 픽셀 기준입니다. 측정값은 높이와 시각뿐입니다. 좌표는 남기지 않습니다.
 4. **구간 추가**를 누른 뒤 기록 아래에서 AI 신호와 비교하세요. 기록할 사건이 없으면 해당 칸에 표시합니다. AI 신호부터 살펴보는 것도 가능합니다. 이때는 모델이 무엇을 표시했는지만 볼 수 있습니다. 연습 기록을 현장 검토에 제출할 수 없습니다.
 
-[![도로 포장 영상의 안전모 신호. 40번의 관측 중 각각 8번과 0번 신호가 나왔습니다.](images/annotation/compare.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anLesson)
+[![도로 포장 영상의 안전모 신호. 40번의 관측 중 각각 8번과 0번 신호가 나왔습니다.](images/annotation/compare.ko.jpg)](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anLesson)
 
 ## 숫자의 의미
 
@@ -23,20 +23,20 @@
 
 | 장면 | 대상과 비교 순서 | 신호가 나온 횟수 | 원본 제작자와 이용 조건 |
 |---|---|---|---|
-| [주차장 화재](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor&reveal=1) | 불꽃 · 불꽃 640 / 불꽃·연기 320 | 37/40 · 38/40 | [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · CC BY 3.0 |
-| [주차장 전경](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=parking&reveal=1) | 차량 · YOLO11n / YOLO26n | 30/30 · 30/30 | [Supercircuits](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · Public domain |
-| [도로 포장](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&reveal=1) | 안전모 착용 · YOLO11n PPE / YOLO26s PPE | 8/40 · 0/40 | [Alexis Jazz](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · CC BY 4.0 |
-| [선로 작업](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=railcrew&reveal=1) | 안전모 착용 · 같은 순서 | 2/40 · 0/40 | [ŠJů, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) · CC BY 4.0 |
-| [창고 연기](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=warehouse&reveal=1) | 연기 · 불꽃·연기 320만 지원 | 40/40 | [Huangdan2060](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · CC BY 3.0 |
-| [연출 낙상](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=forward&reveal=1) | 순간 자세 / 자세 시계열 | 17/33 · 17/33 | [Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed](https://zenodo.org/records/12921216) · CC BY 4.0 |
-| [작업자](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=site&reveal=1) | 머리가 드러남 · YOLO11n PPE / YOLO26s PPE | 11/27 · 1/27 | [Akum20](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · CC0 |
-| [도로 차량](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=berlin&reveal=1) | 차량 · YOLO11n / YOLO26n | 40/40 · 40/40 | [LarsMueller](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm) · CC0 |
+| [주차장 화재](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor&reveal=1) | 불꽃 · 불꽃 640 / 불꽃·연기 320 | 37/40 · 38/40 | [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · CC BY 3.0 |
+| [주차장 전경](https://vision.atrn.ai/annotation.html?lang=ko&clip=parking&reveal=1) | 차량 · YOLO11n / YOLO26n | 30/30 · 30/30 | [Supercircuits](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · Public domain |
+| [도로 포장](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&reveal=1) | 안전모 착용 · YOLO11n PPE / YOLO26s PPE | 8/40 · 0/40 | [Alexis Jazz](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · CC BY 4.0 |
+| [선로 작업](https://vision.atrn.ai/annotation.html?lang=ko&clip=railcrew&reveal=1) | 안전모 착용 · 같은 순서 | 2/40 · 0/40 | [ŠJů, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) · CC BY 4.0 |
+| [창고 연기](https://vision.atrn.ai/annotation.html?lang=ko&clip=warehouse&reveal=1) | 연기 · 불꽃·연기 320만 지원 | 40/40 | [Huangdan2060](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · CC BY 3.0 |
+| [연출 낙상](https://vision.atrn.ai/annotation.html?lang=ko&clip=forward&reveal=1) | 순간 자세 / 자세 시계열 | 17/33 · 17/33 | [Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed](https://zenodo.org/records/12921216) · CC BY 4.0 |
+| [작업자](https://vision.atrn.ai/annotation.html?lang=ko&clip=site&reveal=1) | 머리가 드러남 · YOLO11n PPE / YOLO26s PPE | 11/27 · 1/27 | [Akum20](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · CC0 |
+| [도로 차량](https://vision.atrn.ai/annotation.html?lang=ko&clip=berlin&reveal=1) | 차량 · YOLO11n / YOLO26n | 40/40 · 40/40 | [LarsMueller](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm) · CC0 |
 
 넘어짐은 연출 장면입니다. 같은 자세 입력에 두 규칙을 적용한 [기존 판정 기록](../outputs/alert-playback.json)에서 가림이나 프레임 누락을 추가하지 않은 5 Hz 조건을 사용합니다. 회색 빗금은 모델이 판정을 보류했거나 사람이 판독하기 어렵다고 기록한 부분입니다. 내려가는 동작이 끝나도 자세 신호가 이어질 수 있습니다. 충격 시점과 바닥에 머문 시간은 확인할 수 있을 때 따로 기록합니다.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anWorkspace"><img src="images/annotation/phone.ko.jpg" width="316" alt="휴대전화 너비로 설정한 Chrome에서 도로 포장 영상 0.40초를 4배 확대한 화면. Alexis Jazz, CC BY 4.0."></a>
+<a href="https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anWorkspace"><img src="images/annotation/phone.ko.jpg" width="316" alt="휴대전화 너비로 설정한 Chrome에서 도로 포장 영상 0.40초를 4배 확대한 화면. Alexis Jazz, CC BY 4.0."></a>
 
-공개 페이지는 선택한 영상, 공개 미리보기와 [미리 계산한 신호](../outputs/practice-signals.json)를 불러옵니다. 구간을 짝짓는 계산은 이 기기에서 합니다. **이 페이지에서 모델을 실시간으로 돌리지는 않습니다.** 직접 추론하려면 [브라우저 실행 화면](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1)을 이용하세요. 연습 페이지에서는 비공개 원본을 열 수 없습니다.
+공개 페이지는 선택한 영상, 공개 미리보기와 [미리 계산한 신호](../outputs/practice-signals.json)를 불러옵니다. 구간을 짝짓는 계산은 이 기기에서 합니다. **이 페이지에서 모델을 실시간으로 돌리지는 않습니다.** 직접 추론하려면 [브라우저 실행 화면](https://vision.atrn.ai/focus.html?lang=ko&sample=bridge&at=9&slot=1)을 이용하세요. 연습 페이지에서는 비공개 원본을 열 수 없습니다.
 
 ### 비교표 읽기
 

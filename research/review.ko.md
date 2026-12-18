@@ -2,7 +2,7 @@
 
 [English](review.md) · [한국어](review.ko.md) · [日本語](review.ja.md)
 
-[Demo](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.ko.md)
+[Demo](https://vision.atrn.ai/review.html) · [JSON](../outputs/review-check.json) · [Media](../media/SOURCES.ko.md)
 
 키워드 검색 후 첫 후보를 확인하고 검토 결과를 선택해 전체 열한 조건을 내보냅니다. 20 Hz 타임라인의 주황색은 관절 신뢰도 부족을 뜻합니다. 정형 일지에는 영상과 좌표가 포함되지 않습니다. 메모는 현재 탭에서만 유지됩니다.
 

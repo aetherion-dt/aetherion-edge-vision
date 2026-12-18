@@ -2,7 +2,7 @@
 
 [English](focus.md)　·　**한국어**　·　[日本語](focus.ja.md)
 
-[**교량 공사 9초 지점 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1) · [결과 차트 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko#results) · [실행 전에 공개한 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/d7e9597b66ab66c8d2891d070f20770a97402d06/research/focus-plan.json) · [집계 원본](../outputs/focus-study.json)
+[**교량 공사 9초 지점 열기 ↗**](https://vision.atrn.ai/focus.html?lang=ko&sample=bridge&at=9&slot=1) · [결과 차트 바꿔 보기](https://vision.atrn.ai/focus.html?lang=ko#results) · [실행 전에 공개한 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/d7e9597b66ab66c8d2891d070f20770a97402d06/research/focus-plan.json) · [집계 원본](../outputs/focus-study.json)
 
 별도의 검증 이미지 200장에서 YOLO26s PPE가 맞힌 미착용 정답은 179개 중 **30개에서 56개**로 늘었습니다. 33개를 새로 찾고 7개를 놓쳤으며, 확대 후에도 123개를 놓쳤습니다. 반면 현장 사진 9장에서 작게 찍힌 사람 중 찾아낸 14명은 확대 후에도 **전원 보류**했습니다. 현장 사진에는 개인별 착용 정답이 없습니다. **연구 공개판입니다. 실제 안전 판정에 사용하지 마세요.**
 
@@ -12,11 +12,11 @@
 
 교량 공사 영상 6초에서는 검출된 네 영역 모두 두 방식에서 보류입니다. 9초로 옮기면 확대 화면 두 곳에 안전모 신호가 생깁니다. 번호는 그 장면의 점수순입니다. 앞뒤 장면의 같은 번호가 같은 사람을 가리키지는 않습니다. 사전 계산은 초당 한 장을 사용합니다. 도로 포장과 이동 중인 작업자 예시는 사진입니다.
 
-[6 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=6&slot=1) → [9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1) · [04](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=road&slot=4)
+[6 s](https://vision.atrn.ai/focus.html?lang=ko&sample=bridge&at=6&slot=1) → [9 s](https://vision.atrn.ai/focus.html?lang=ko&sample=bridge&at=9&slot=1) · [04](https://vision.atrn.ai/focus.html?lang=ko&sample=road&slot=4)
 
 **도로 포장 → 사람 04 → 브라우저에서 실행**을 선택하세요. 브라우저가 모델 파일을 검증하고 같은 장면을 두 방식으로 분석합니다. 모델 입력에서 사람의 높이가 몇 픽셀인지, 신호와 시간이 어떻게 달라지는지 확인하세요. 확대하면 원본의 작은 단서를 볼 수 있지만 가려진 머리를 복원할 수는 없습니다. 아래 어두운 화면은 Chrome에서 WebGPU와 WASM으로 직접 실행한 결과이고, 모바일 화면은 사전 계산 결과입니다.
 
-[![Chrome에서 YOLO26s PPE를 실행한 화면. 왼쪽 끝 작업자의 안전모 신호는 확대 후에만 나타납니다.](images/focus/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=road&slot=4)
+[![Chrome에서 YOLO26s PPE를 실행한 화면. 왼쪽 끝 작업자의 안전모 신호는 확대 후에만 나타납니다.](images/focus/live.ko.jpg)](https://vision.atrn.ai/focus.html?lang=ko&sample=road&slot=4)
 
 <sub>Chrome · WebGPU + WASM · [ITB495](https://commons.wikimedia.org/wiki/File:I-69_Construction_Indiana_-_53263467569.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [세 자료의 원본과 이용 조건](../media/SOURCES.ko.md#focus)</sub>
 
@@ -33,7 +33,7 @@ Chrome에서 캡처한 사전 계산 예시 · 영역 확대와 표시 추가 ·
 
 ## 어떤 정답을 더 찾았을까요?
 
-[![검증용 이미지 200장의 사전 계산 차트. 전체 화면 30개, 사람별 확대 56개 일치.](images/focus/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko#results)
+[![검증용 이미지 200장의 사전 계산 차트. 전체 화면 30개, 사람별 확대 56개 일치.](images/focus/study.ko.jpg)](https://vision.atrn.ai/focus.html?lang=ko#results)
 
 | 입력 범위 | 보호구 검출 횟수 | 일치 / 179 | 불일치 | 놓침 | 보류 / 491 | 중앙값 · 95백분위(ms) |
 |---|---:|---:|---:|---:|---:|---:|

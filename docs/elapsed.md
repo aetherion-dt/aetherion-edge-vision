@@ -2,7 +2,7 @@
 
 # Does the time between frames change who stays in view?
 
-[Try the two clocks · 24 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3)　·　[17 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&study=elapsed&cam=17&pace=early&mask=1&step=3)　·　[Plan published before this run](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bec963960b6617ed5d156b30465d2abbd18032a0/research/elapsed-plan.json)　·　[JSON](../outputs/elapsed.json)
+[Try the two clocks · 24 ↗](https://vision.atrn.ai/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3)　·　[17 ↗](https://vision.atrn.ai/bands.html?lang=en&study=elapsed&cam=17&pace=early&mask=1&step=3)　·　[Plan published before this run](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bec963960b6617ed5d156b30465d2abbd18032a0/research/elapsed-plan.json)　·　[JSON](../outputs/elapsed.json)
 
 **The average was three observations per second.** In camera 24, two observations came close together, then the tracker waited two thirds of a second. With the same boxes, passing the recorded gaps instead of an equal step changed 12 decisions about whether a link was correct. Three pairs became correct and nine stopped being correct. The total fell from **55 to 49 out of 279**.
 
@@ -32,7 +32,7 @@ When the long gap came first in camera 24, the two clocks gave **57 and 60** cor
 
 In camera 24, select ARC-SORT in the table. Of 279 pairs, 154 lacked a qualifying detection at one or both ends. Of the remaining 125, UT declined to start 59 and ARC-SORT started all 125. Across all pairs, ARC-SORT and UT with video time linked **88 and 49** correctly. Among the 66 shared starts the counts were **47 and 49**. Conditioning on starts changes the question. Neither comparison supports a general ranking.
 
-[![Six outcomes by method and the two denominators for ARC-SORT and UT](images/elapsed/methods.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)
+[![Six outcomes by method and the two denominators for ARC-SORT and UT](images/elapsed/methods.jpg)](https://vision.atrn.ai/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3&rule=arc)
 
 Both endpoints require a match at confidence ≥ 0.35 and IoU ≥ 0.50. The input list starts at 0.15. UT uses 0.55 for new tracks. After missing detections and withheld starts, a pair can lose its track, end at a different label, end at an unmatched box, or connect correctly. A destination with no matched label stays unverified. Zero links to a different label cannot rule out identity switches.
 

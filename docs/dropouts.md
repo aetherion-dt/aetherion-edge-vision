@@ -2,7 +2,7 @@
 
 # What breaks when missing frames arrive in bursts?
 
-[**Compare the two timelines ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&clip=forward&tick=20)　·　[All 126 recordings](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en#study)　·　[Four actions](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en#actions)　·　[Results](../outputs/loss-study.json)
+[**Compare the two timelines ↗**](https://vision.atrn.ai/dropouts.html?lang=en&clip=forward&tick=20)　·　[All 126 recordings](https://vision.atrn.ai/dropouts.html?lang=en#study)　·　[Four actions](https://vision.atrn.ai/dropouts.html?lang=en#actions)　·　[Results](../outputs/loss-study.json)
 
 At **4.00 s** both timelines show a fall signal. One qualifies as a match and the other cannot. The difference in this example comes from how we turn observations into intervals.
 
@@ -20,7 +20,7 @@ The annotation covers 2.50–6.00 s. Each positive observation contributes up to
 | A · Skip every other time | 21/33 | 3.20–6.50 | 70.0% | 97.2% |
 | B · Skip four in a row | 21/33 | 4.00–4.80, 5.60–6.50 | 22.9% | 22.9% |
 
-B leaves a 0.80 s gap between two pieces of evidence. Neither piece covers 30% of the union. Even with freedom to choose which supplied times to call positive, no interval can clear 30%. [Try 10%](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&threshold=1&tick=20). The decision at each instant stays the same. The match changes because the scoring rule changed.
+B leaves a 0.80 s gap between two pieces of evidence. Neither piece covers 30% of the union. Even with freedom to choose which supplied times to call positive, no interval can clear 30%. [Try 10%](https://vision.atrn.ai/dropouts.html?lang=en&threshold=1&tick=20). The decision at each instant stays the same. The match changes because the scoring rule changed.
 
 The player redraws six existing, staged excerpts using [precomputed decisions](../outputs/loss-examples.json). The original files have a verified 20 fps time base. The displayed pose clock steps by 0.20 s. The nearest tick at or after 2.50 s is 2.60 s. Faint silhouettes trace the previous 1.2 s for context. Disable them to see just the current pose. In skeleton mode the player requests only diagrams and data, with no video, tracking identity or upload. Choosing **Video** or **Overlay** fetches the selected public excerpt. The chair fall has an incomplete annotation and carries no interval score. The two daily actions show false alerts, if any.
 
@@ -55,7 +55,7 @@ For each fall, check the full time grid, then supplied times, usable poses, and 
 
 Count a fall at its first failed check. With history under B, the average counts were 0 for the original grid, **47.375 for missing input**, 5.25 for pose quality and 0.75 for withheld decisions. Another 2.125 could have qualified but did not. The remaining 5.5 matched. The order of the checks matters. The upper bound is a property of these samples and this scorer, with no claim about real-world causes.
 
-* **Two versus four.** [Skipping two adjacent times](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&run=2#study) leaves repeated short islands. The gap exceeds the merge allowance and the retained islands are shorter than with four consecutive skips. The average number of unattainable matches due to input alone rose to 55.5. With history, 2 of 61 matched on average. Increasing burst length need not decrease this score monotonically.
+* **Two versus four.** [Skipping two adjacent times](https://vision.atrn.ai/dropouts.html?lang=en&run=2#study) leaves repeated short islands. The gap exceeds the merge allowance and the retained islands are shorter than with four consecutive skips. The average number of unattainable matches due to input alone rose to 55.5. With history, 2 of 61 matched on average. Increasing burst length need not decrease this score monotonically.
 * **Threshold and mask.** With history, A and B matched 40 and 38 at 10%, then 24.5 and 0.5 at 50%. Hiding joints in the bottom 35% after estimation reduced the 30% counts to 3.5 and 1.375. This intervention does not reproduce the effect of covering a lens.
 
 ## A whole-clip question gives a different answer

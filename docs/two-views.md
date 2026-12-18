@@ -4,7 +4,7 @@
 
 Two cameras recorded the same staged scenario at one campus. We chose 15 timestamps with many small person annotations. In camera 17 we found 37 eligible small boxes. In camera 24 there were 45. A person can appear repeatedly or in both views. These 82 boxes are observations, and we never match identities between cameras.
 
-[Open the comparison](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) · [Two calls each · halves → overlap](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) · [Published selection](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/two-view-plan.json) · [Explore nine scenes](site-trial.md)
+[Open the comparison](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) · [Two calls each · halves → overlap](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) · [Published selection](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/two-view-plan.json) · [Explore nine scenes](site-trial.md)
 
 ![Two synchronized ToCaDa previews with a shared timeline and precomputed matches for both layouts](images/field-pair/campus.jpg)
 
@@ -16,12 +16,12 @@ A and B refer to the first and second layouts in each heading. The last column c
 
 | Camera · model | A / ref. | B / ref. | Both | A only | B only | Neither | More / equal / fewer |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 0/37 | 5/37 | 0 | 0 | 5 | 32 | 5 / 10 / 0 |
-| [17 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 4/37 | 8/37 | 3 | 1 | 5 | 28 | 5 / 9 / 1 |
-| [17 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 17/37 | 19/37 | 14 | 3 | 5 | 15 | 4 / 9 / 2 |
-| [24 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 5/45 | 19/45 | 5 | 0 | 14 | 26 | 9 / 6 / 0 |
-| [24 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 17/45 | 30/45 | 17 | 0 | 13 | 15 | 9 / 6 / 0 |
-| [24 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 27/45 | 37/45 | 27 | 0 | 10 | 8 | 9 / 6 / 0 |
+| [17 · YOLO11n](https://vision.atrn.ai/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 0/37 | 5/37 | 0 | 0 | 5 | 32 | 5 / 10 / 0 |
+| [17 · YOLO26s](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 4/37 | 8/37 | 3 | 1 | 5 | 28 | 5 / 9 / 1 |
+| [17 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 17/37 | 19/37 | 14 | 3 | 5 | 15 | 4 / 9 / 2 |
+| [24 · YOLO11n](https://vision.atrn.ai/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 5/45 | 19/45 | 5 | 0 | 14 | 26 | 9 / 6 / 0 |
+| [24 · YOLO26s](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 17/45 | 30/45 | 17 | 0 | 13 | 15 | 9 / 6 / 0 |
+| [24 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 27/45 | 37/45 | 27 | 0 | 10 | 8 | 9 / 6 / 0 |
 
 F2C17　YOLO11n **+5** · YOLO26s **+4** · RT-DETRv4-S **+2**
 
@@ -33,12 +33,12 @@ The changes below compare counts of small matches. Neither case keeps the pixels
 
 | Camera · model | A / ref. | B / ref. | Both | A only | B only | Neither | More / equal / fewer |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 6/37 | 5/37 | 4 | 2 | 1 | 30 | 1 / 12 / 2 |
-| [17 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 7/37 | 8/37 | 6 | 1 | 2 | 28 | 2 / 12 / 1 |
-| [17 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 17/37 | 19/37 | 17 | 0 | 2 | 18 | 2 / 13 / 0 |
-| [24 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 18/45 | 19/45 | 17 | 1 | 2 | 25 | 2 / 12 / 1 |
-| [24 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 31/45 | 30/45 | 30 | 1 | 0 | 14 | 0 / 14 / 1 |
-| [24 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 37/45 | 37/45 | 34 | 3 | 3 | 5 | 3 / 9 / 3 |
+| [17 · YOLO11n](https://vision.atrn.ai/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 6/37 | 5/37 | 4 | 2 | 1 | 30 | 1 / 12 / 2 |
+| [17 · YOLO26s](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 7/37 | 8/37 | 6 | 1 | 2 | 28 | 2 / 12 / 1 |
+| [17 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 17/37 | 19/37 | 17 | 0 | 2 | 18 | 2 / 13 / 0 |
+| [24 · YOLO11n](https://vision.atrn.ai/campus.html?lang=en&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 18/45 | 19/45 | 17 | 1 | 2 | 25 | 2 / 12 / 1 |
+| [24 · YOLO26s](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 31/45 | 30/45 | 30 | 1 | 0 | 14 | 0 / 14 / 1 |
+| [24 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=en&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 37/45 | 37/45 | 34 | 3 | 3 | 5 | 3 / 9 / 3 |
 
 F2C17　YOLO11n **−1** · YOLO26s **+1** · RT-DETRv4-S **+2**
 
@@ -174,7 +174,7 @@ After the visual check and before inference we fixed three bands using the origi
 | F2C24 | 20 < h ≤ 40 | 19 | 0 → 11 → 13 | 10 → 19 → 19 | 18 → 19 → 19 |
 | F2C24 | 40 < h ≤ 60 | 7 | 5 → 6 → 6 | 7 → 7 → 7 | 6 → 6 → 6 |
 
-[![Chart from the working demo comparing three annotated height bands for both cameras](images/field-pair/campus-height.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
+[![Chart from the working demo comparing three annotated height bands for both cameras](images/field-pair/campus-height.jpg)](https://vision.atrn.ai/campus.html?lang=en&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
 
 The supplement makes 1,260 additional inference calls on the verified frames. It preserves the larger box during matching and groups only the small subset afterwards. The three bands reconstruct all 96 small-box histogram cells at 0.35. A separate preprocessing and scoring implementation matched every one of the 288 cells across the three bands. The CSV adds 3 × 3 tiling and the boxes matched by only one layout.
 
@@ -193,5 +193,5 @@ python research/scale_strata.py --run campus-run
 
 **Precomputed results.** The images come from a staged recording. We simulated loss by removing observations. The camera kept recording. These data do not measure real occlusion.
 
-[Explore the one-second test](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=en&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [Read the method and counts](one-second.md)
+[Explore the one-second test](https://vision.atrn.ai/continuity.html?lang=en&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [Read the method and counts](one-second.md)
 <!-- /one-second -->

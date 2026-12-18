@@ -2,11 +2,11 @@
 
 # 事象の始まりをどこに置きますか
 
-[**予測を見ずに記録する ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=site)　·　[駐車場の火災を2.80秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[ヘルメットの検出を比べる](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anLesson)　·　[現場映像の登録](../research/field-intake.ja.md)
+[**予測を見ずに記録する ↗**](https://vision.atrn.ai/annotation.html?lang=ja&clip=site)　·　[駐車場の火災を2.80秒から見る](https://vision.atrn.ai/annotation.html?lang=ja&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[ヘルメットの検出を比べる](https://vision.atrn.ai/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anLesson)　·　[現場映像の登録](../research/field-intake.ja.md)
 
 道路の舗装作業を映した映像を0.40秒で止め、画面の右にいる作業員に注目してください。一方のモデルはヘルメットの位置に **17 × 17ピクセル** の枠を付けました。もう一方には信号がありません。拡大する前の映像から着用の有無を判別できるでしょうか。
 
-[![駐車場の火災をChromeで表示した画面。同じ範囲を拡大し、炎を囲む二つの枠を見比べられます。Marius Nilsen、CC BY 3.0。](images/annotation/scene.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=windsor&tick=56&reveal=1#anWorkspace)
+[![駐車場の火災をChromeで表示した画面。同じ範囲を拡大し、炎を囲む二つの枠を見比べられます。Marius Nilsen、CC BY 3.0。](images/annotation/scene.ja.jpg)](https://vision.atrn.ai/annotation.html?lang=ja&clip=windsor&tick=56&reveal=1#anWorkspace)
 
 ## ブラウザで試す
 
@@ -15,7 +15,7 @@
 3. 必要に応じて **高さを測る** を選んで上端から下端までドラッグするか、そのコマで高さを整数で入力します。拡大しても元映像のピクセル数で測ります。測定結果として残すのは高さと時刻だけで、位置の座標は保存しません。
 4. **区間を追加** し、一覧の下にあるボタンでAIの信号と比較します。記録するものがなければ該当なしと明記します。AIの信号を先に見る場合はモデルの出力だけを確認できます。練習の記録は現場評価には使えません。
 
-[![舗装作業の映像でヘルメットを検出した回数。40回の観測でそれぞれ8回と0回でした。](images/annotation/compare.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anLesson)
+[![舗装作業の映像でヘルメットを検出した回数。40回の観測でそれぞれ8回と0回でした。](images/annotation/compare.ja.jpg)](https://vision.atrn.ai/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anLesson)
 
 ## 数値の読み方
 
@@ -23,20 +23,20 @@
 
 | 場面 | 対象と比較の順序 | 信号が出た回数 | 元映像の提供者とライセンス |
 |---|---|---|---|
-| [駐車場の火災](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=windsor&reveal=1) | 炎 · 炎 640 / 炎・煙 320 | 37/40 · 38/40 | [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · CC BY 3.0 |
-| [駐車場](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=parking&reveal=1) | 車両 · YOLO11n / YOLO26n | 30/30 · 30/30 | [Supercircuits](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · Public domain |
-| [道路の舗装](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=paver&reveal=1) | ヘルメット着用 · YOLO11n PPE / YOLO26s PPE | 8/40 · 0/40 | [Alexis Jazz](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · CC BY 4.0 |
-| [線路工事](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=railcrew&reveal=1) | ヘルメット着用 · 同じ順序 | 2/40 · 0/40 | [ŠJů, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) · CC BY 4.0 |
-| [倉庫の煙](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=warehouse&reveal=1) | 煙 · 炎・煙 320のみ対応 | 40/40 | [Huangdan2060](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · CC BY 3.0 |
-| [転倒の演技](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=forward&reveal=1) | 一時点の姿勢 / 姿勢の時系列 | 17/33 · 17/33 | [Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed](https://zenodo.org/records/12921216) · CC BY 4.0 |
-| [作業員](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=site&reveal=1) | 頭部の露出 · YOLO11n PPE / YOLO26s PPE | 11/27 · 1/27 | [Akum20](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · CC0 |
-| [道路の車両](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=berlin&reveal=1) | 車両 · YOLO11n / YOLO26n | 40/40 · 40/40 | [LarsMueller](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm) · CC0 |
+| [駐車場の火災](https://vision.atrn.ai/annotation.html?lang=ja&clip=windsor&reveal=1) | 炎 · 炎 640 / 炎・煙 320 | 37/40 · 38/40 | [Marius Nilsen](https://commons.wikimedia.org/wiki/File:Car_fire_in_Parking_Lot,_WINDSOR,_03-24-2019.webm) · CC BY 3.0 |
+| [駐車場](https://vision.atrn.ai/annotation.html?lang=ja&clip=parking&reveal=1) | 車両 · YOLO11n / YOLO26n | 30/30 · 30/30 | [Supercircuits](https://commons.wikimedia.org/wiki/File:BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video.webm) · Public domain |
+| [道路の舗装](https://vision.atrn.ai/annotation.html?lang=ja&clip=paver&reveal=1) | ヘルメット着用 · YOLO11n PPE / YOLO26s PPE | 8/40 · 0/40 | [Alexis Jazz](https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Paving_the_road_with_asphalt,_Weiler_E2850B.webm) · CC BY 4.0 |
+| [線路工事](https://vision.atrn.ai/annotation.html?lang=ja&clip=railcrew&reveal=1) | ヘルメット着用 · 同じ順序 | 2/40 · 0/40 | [ŠJů, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_zast%C3%A1vka_Praha-Podbaba,_kolejov%C3%BD_je%C5%99%C3%A1b_EDK_750.webm) · CC BY 4.0 |
+| [倉庫の煙](https://vision.atrn.ai/annotation.html?lang=ja&clip=warehouse&reveal=1) | 煙 · 炎・煙 320のみ対応 | 40/40 | [Huangdan2060](https://commons.wikimedia.org/wiki/File:Smoke_from_a_warehouse_fire_in_Changsha,_Hunan,_China_2021060501.webm) · CC BY 3.0 |
+| [転倒の演技](https://vision.atrn.ai/annotation.html?lang=ja&clip=forward&reveal=1) | 一時点の姿勢 / 姿勢の時系列 | 17/33 · 17/33 | [Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo, Ibrahim A. Hameed](https://zenodo.org/records/12921216) · CC BY 4.0 |
+| [作業員](https://vision.atrn.ai/annotation.html?lang=ja&clip=site&reveal=1) | 頭部の露出 · YOLO11n PPE / YOLO26s PPE | 11/27 · 1/27 | [Akum20](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm) · CC0 |
+| [道路の車両](https://vision.atrn.ai/annotation.html?lang=ja&clip=berlin&reveal=1) | 車両 · YOLO11n / YOLO26n | 40/40 · 40/40 | [LarsMueller](https://commons.wikimedia.org/wiki/File:Berlin_Bundesautobahn_100_2026-03-25_mov03.webm) · CC0 |
 
 転倒は演技です。同じ姿勢データに二つの規則を適用した[過去の判定記録](../outputs/alert-playback.json)から、遮蔽やコマ落ちを加えていない5 Hzの条件を使います。灰色の斜線はモデルが判定を保留した時点、または人が判別できなかった区間です。身体の下降が終わっても姿勢の信号が続く場合があります。接触した時点と床に倒れていた時間は、確認できる場合に別途記録します。
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anWorkspace"><img src="images/annotation/phone.ja.jpg" width="316" alt="スマートフォン幅のChromeで道路の舗装作業を0.40秒で止めて4倍表示した画面。Alexis Jazz、CC BY 4.0。"></a>
+<a href="https://vision.atrn.ai/annotation.html?lang=ja&clip=paver&tick=8&reveal=1#anWorkspace"><img src="images/annotation/phone.ja.jpg" width="316" alt="スマートフォン幅のChromeで道路の舗装作業を0.40秒で止めて4倍表示した画面。Alexis Jazz、CC BY 4.0。"></a>
 
-公開ページは、選択した映像、公開サムネイル、[計算済みの信号](../outputs/practice-signals.json)を読み込み、端末上で区間を対応付けます。**このページでリアルタイム推論は行いません。** モデルを実行するには[ブラウザで推論するページ](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1)を開いてください。練習ページに非公開の映像を読み込む機能はありません。
+公開ページは、選択した映像、公開サムネイル、[計算済みの信号](../outputs/practice-signals.json)を読み込み、端末上で区間を対応付けます。**このページでリアルタイム推論は行いません。** モデルを実行するには[ブラウザで推論するページ](https://vision.atrn.ai/focus.html?lang=ja&sample=bridge&at=9&slot=1)を開いてください。練習ページに非公開の映像を読み込む機能はありません。
 
 ### 比較表の見方
 

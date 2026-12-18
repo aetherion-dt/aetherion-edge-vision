@@ -2,11 +2,11 @@
 
 [English](camera-check.md) · [한국어](camera-check.ko.md) · [日本語](camera-check.ja.md)
 
-[**Run the check without a webcam**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en) · [Open the monitor with your own inputs](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=en) · [Compare frame timestamps](frame-clock.md)
+[**Run the check without a webcam**](https://vision.atrn.ai/dispatch.html?clip=signal&lang=en) · [Open the monitor with your own inputs](https://vision.atrn.ai/dispatch.html?lang=en) · [Compare frame timestamps](frame-clock.md)
 
 **The video is synthetic. Start AI runs a real model in your browser.** Your device draws the moving test pattern. Opening this check does not enumerate cameras or ask for camera access.
 
-[![The first result after resuming a synthetic feed. Gaps in the two rows show when the input and AI stopped updating.](images/camera-check/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en)
+[![The first result after resuming a synthetic feed. Gaps in the two rows show when the input and AI stopped updating.](images/camera-check/live.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=en)
 
 ## Try it
 
@@ -15,7 +15,7 @@
 3. Select **Resume input**. The timer runs until the first result from the resumed feed reaches the page.
 4. Select **Disconnect**, then **Reconnect**. This closes the track and creates a new one. **Stop and clear** ends the session and clears its history.
 
-[![Light theme during a pause. The previous result has cleared and the button now resumes the input.](images/camera-check/pause.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=en)
+[![Light theme during a pause. The previous result has cleared and the button now resumes the input.](images/camera-check/pause.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=en)
 
 ## Read the display
 
@@ -32,7 +32,7 @@ The three language editions show captures taken at different times in one sessio
 
 ## Connect a real source
 
-In the [live monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=en), select a source and model for the channel. Enable **Keep metadata only** to discard event snapshots. Grant camera access if needed, then select **Start AI**. Use footage you have permission to process. Export any review notes you need before choosing **Stop & erase**.
+In the [live monitor](https://vision.atrn.ai/dispatch.html?lang=en), select a source and model for the channel. Enable **Keep metadata only** to discard event snapshots. Grant camera access if needed, then select **Start AI**. Use footage you have permission to process. Export any review notes you need before choosing **Stop & erase**.
 
 - If access is blocked, check site permissions and select the camera again. If a camera disconnects, reconnect the device and select it again.
 - Where supported, the monitor reads the latest frame directly from the video track and releases frames after use or replacement. On the preview path, scroll the camera into view if updates stall.

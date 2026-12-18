@@ -2,17 +2,17 @@
 
 [English](frame-clock.md) · [한국어](frame-clock.ko.md) · [日本語](frame-clock.ja.md)
 
-[Compare frame times](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#frame-time) · [Change the visible rows](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test) · [Measure in this browser](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en)
+[Compare frame times](https://vision.atrn.ai/timing.html?lang=en#frame-time) · [Change the visible rows](https://vision.atrn.ai/timing.html?lang=en#viewport-test) · [Measure in this browser](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en)
 
 **On one Mac, the timestamp of the frame used for inference differed from the playhead by at least 25 ms on 1,057 of 1,406 updates (75.2%).** We excluded cameras and user files. This pilot is separate from the [70 archived runs](channel-cadence.md).
 
 ## Try your own device
 
-1. Open the [timing lab](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en) and choose **Start AI**. The browser downloads model files on first use.
+1. Open the [timing lab](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en) and choose **Start AI**. The browser downloads model files on first use.
 2. Select CH 04 in the frame timing panel. Compare the timestamp of the frame copied for inference with the player position at capture. The other group shows elapsed time from capture until the worker completes and the page writes the result.
 3. Scroll until all four videos fit on screen, then switch channels. Closing the panel clears the readings. A dash (—) means the browser did not supply a frame timestamp. The motion model continues to use the playhead.
 
-[![Chrome measuring the media timeline and processing time for a single update on channel four.](images/frame-clock/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en)
+[![Chrome measuring the media timeline and processing time for a single update on channel four.](images/frame-clock/live.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=en)
 
 We read `timestamp` from the same `VideoFrame` that the page copies onto the inference canvas. It releases the frame immediately after the copy. We read `video.currentTime` just before capture. Both values describe a position in the video. The difference has a separate meaning from processing time or display latency.
 
@@ -22,7 +22,7 @@ We read `timestamp` from the same `VideoFrame` that the page copies onto the inf
 
 We ran four public videos at normal speed on Chrome 159.0.8154.59 with ONNX Runtime Web using WASM. The viewport was 1440×1024. The channels covered fire, vehicles, hard hats and pose, in that order. Each trial used a fresh browser. We waited for at least 3 updates on each channel before recording 60 seconds.
 
-[![Channel updates and median absolute time differences across four trials.](images/frame-clock/channels.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#frame-time)
+[![Channel updates and median absolute time differences across four trials.](images/frame-clock/channels.jpg)](https://vision.atrn.ai/timing.html?lang=en#frame-time)
 
 | Run | Schedule | Fire | Vehicle | Hard hat | Pose | New pose scores | Median absolute difference | 95th percentile |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ The lower row had larger differences in the first pilot. For the follow-up we he
 
 In every condition we reserved at least 160 pixels of height for the timing panel and disabled smooth scrolling and scroll anchoring. Playback continued while we scrolled.
 
-[![Interactive diagram of measured time differences for video elements inside and outside the viewport. No video frames are included.](images/frame-clock/viewport.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en#viewport-test)
+[![Interactive diagram of measured time differences for video elements inside and outside the viewport. No video frames are included.](images/frame-clock/viewport.jpg)](https://vision.atrn.ai/timing.html?lang=en#viewport-test)
 
 | Channel | Visible row only | All four visible | Outside viewport | Median paired difference |
 |---|---:|---:|---:|---:|

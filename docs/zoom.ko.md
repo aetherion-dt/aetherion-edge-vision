@@ -2,13 +2,13 @@
 
 # 전체 화면에서 놓친 사람, 어디를 확대하면 보일까요?
 
-[예시 실행](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko) · [내 파일](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&view=local&input=file) · [카메라 연결](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&view=local&input=camera) · [데모 전체 보기](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)
+[예시 실행](https://vision.atrn.ai/zoom.html?lang=ko) · [내 파일](https://vision.atrn.ai/zoom.html?lang=ko&view=local&input=file) · [카메라 연결](https://vision.atrn.ai/zoom.html?lang=ko&view=local&input=camera) · [데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)
 
 > 연구·교육용 공개판입니다. 실제 안전 판정에 쓰지 마세요. 예시로 쓰인 창고 영상은 합성입니다.
 
 팔레트 너머를 확대해 보세요. 03번 카메라의 2.50초 장면에는 정답 상자 19개가 있습니다. RF-DETR Seg Nano가 처음에 찾은 것은 3개입니다. 04번 구역을 한 번 더 보면 4개를 추가로 찾습니다. **그래도 12개는 놓칩니다.** 민트색 윤곽은 모델이 사람으로 추정한 영역입니다. 정답 상자를 켜서 어떤 위치가 빠졌는지 확인해 보세요.
 
-[![왼쪽 전체 장면과 오른쪽 04번 구역 확대 화면. 새로 일치한 위치 4개가 보입니다.](images/zoom/scene.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko)
+[![왼쪽 전체 장면과 오른쪽 04번 구역 확대 화면. 새로 일치한 위치 4개가 보입니다.](images/zoom/scene.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko)
 
 이 장면은 결과를 확인한 뒤 골랐습니다. 시각을 바꾸거나 B 화면으로 전환하면 같은 방식이 잘 통하지 않는 경우도 볼 수 있습니다. 아래 숫자는 이 장면의 A 화면 하나에서 얻은 값입니다. 전체 화면 분석을 포함해 한 구역을 더 보면 2회, 15곳을 다 보면 16회 모델을 실행합니다. 실행 횟수가 같아도 걸리는 시간은 다를 수 있습니다.
 
@@ -19,15 +19,15 @@
 
 표에서 세는 것은 정답과 일치한 위치입니다. 같은 사람이 다른 프레임에도 나오면 다시 셉니다. 예측과 정답이 겹친 면적을 합친 면적으로 나눈 값(IoU)이 0.50 이상일 때 한 쌍으로 연결합니다. 한 상자는 한 번만 사용합니다. 두 모델은 점수 기준과 입력 크기, 후보를 추리는 방법이 다릅니다.
 
-[정답 상자 19개 표시](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&refs=1) · [YOLO26s로 전환](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&model=0) · [계산에 쓴 입력 보기](../outputs/zoom-examples.json)
+[정답 상자 19개 표시](https://vision.atrn.ai/zoom.html?lang=ko&refs=1) · [YOLO26s로 전환](https://vision.atrn.ai/zoom.html?lang=ko&model=0) · [계산에 쓴 입력 보기](../outputs/zoom-examples.json)
 
 ## 움직임이 가장 큰 곳을 확대하면 될까요?
 
 16번 카메라의 A 화면 7.50초에서 **움직임 최대**와 **상자 밖 움직임**을 번갈아 선택해 보세요. 처음에는 07번 구역을 고릅니다. 이미 찾은 사람의 상자와 바로 주변을 제외하면 06번 구역이 선택됩니다. RF-DETR Seg Nano가 정답과 짝지은 상자는 3개에서 5개로 늘어납니다. 어느 쪽에도 정답과 맞지 않는 후보가 하나씩 남습니다. 팔레트가 움직이거나 조명이 바뀌어도 확대 위치가 달라질 수 있습니다.
 
-[![16번 카메라에서 이미 찾은 사람 주변을 제외하고 남은 움직임과 선택한 구역을 표시한 화면](images/zoom/motion.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&cam=16&frame=225&motion=1&policy=residual)
+[![16번 카메라에서 이미 찾은 사람 주변을 제외하고 남은 움직임과 선택한 구역을 표시한 화면](images/zoom/motion.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&cam=16&frame=225&motion=1&policy=residual)
 
-[움직임 최대](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&cam=16&frame=225&motion=1&policy=motion) · [상자 밖 움직임](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&cam=16&frame=225&motion=1&policy=residual) · [15곳 전체 탐색](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=all) · [두 렌더링 비교](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=ko&cam=16&frame=225)
+[움직임 최대](https://vision.atrn.ai/zoom.html?lang=ko&cam=16&frame=225&motion=1&policy=motion) · [상자 밖 움직임](https://vision.atrn.ai/zoom.html?lang=ko&cam=16&frame=225&motion=1&policy=residual) · [15곳 전체 탐색](https://vision.atrn.ai/zoom.html?lang=ko&policy=all) · [두 렌더링 비교](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225)
 
 반대로 03번 카메라에서는 두 자동 규칙이 모두 05번을 골라 RF-DETR Seg Nano의 일치 수가 4개에 그칩니다. 사람이 고른 04번에서는 7개, 15곳 전체를 보면 8개입니다. 04번은 결과를 미리 알고 고른 위치입니다.
 
@@ -39,14 +39,14 @@
 
 예시는 **사전 계산** 결과로 열립니다. **AI 직접 실행**을 누르면 ONNX Runtime Web과 선택한 모델을 받아 파일을 검증하고 별도 작업 스레드에서 계산합니다. 화면에 실제 실행 방식이 표시됩니다. WebGPU와 WASM을 함께 쓸 수 있으며, 기기에 따라 WASM만 사용해 시간이 더 걸릴 수 있습니다. 예시나 모델, 구역을 바꾸면 이전 추론 결과가 지워집니다. **저장 결과로**를 누르면 처음의 계산값으로 돌아갑니다.
 
-[![Chrome에서 WASM으로 직접 추론한 결과와 화면 처리 시간](images/zoom/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko)
+[![Chrome에서 WASM으로 직접 추론한 결과와 화면 처리 시간](images/zoom/live.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko)
 
 - **내 파일.** 브라우저가 지원하는 영상이나 JPEG·PNG·WebP 이미지를 여세요. 재생을 먼저 누른 뒤 AI를 실행하면 재생 중인 화면을 연속으로 분석합니다. 정지 화면에서는 한 번만 실행합니다. 움직임을 보려면 이전 화면이 필요합니다. 재생 위치를 옮기면 이전 기록이 초기화됩니다. 정답이 없는 파일에서는 후보 수만 표시합니다.
 - **카메라.** 링크를 여는 것만으로는 권한을 요청하지 않습니다. 카메라 연결을 누르면 영상 권한만 요청합니다. 탭을 떠나거나 연결이 끊기거나 신호가 멈추면 카메라와 결과를 정리합니다. 이번 검증에는 모의 영상 신호를 사용했습니다. 실물 카메라 연결은 검증 범위에 포함되지 않습니다.
 - **시각.** 상자는 분석에 사용한 장면 위에 표시합니다. 화면 경과 시간은 이 탭이 영상을 읽은 시점부터 잽니다. 기기 내부 버퍼에 머문 시간은 빠집니다. 움직임 계산에 사용한 실제 화면 간격도 표시합니다. 처리 속도에 따라 0.50초와 다를 수 있습니다. 화면 비율을 유지하고 여백을 더해 1920 × 1080 안에 맞춥니다.
 - **개인정보.** 파일 이름과 내용, 카메라 영상은 이 탭에서만 처리합니다. 사람을 장기간 구별하는 식별자나 얼굴 대조는 쓰지 않습니다. 윤곽을 그려도 영상 속 사람이 익명화되지는 않습니다. 공개 웹 버전은 사이트에 접속하고 필요한 실행 파일과 모델을 내려받습니다. 사용 권한이 있는 영상만 여세요. 망을 분리하려면 아래 오프라인 실행을 이용하세요.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko"><img src="images/zoom/phone.ko.jpg" width="340" alt="일치 수, 전체 장면, 확대 구역이 위아래로 이어지는 모바일 화면"></a>
+<a href="https://vision.atrn.ai/zoom.html?lang=ko"><img src="images/zoom/phone.ko.jpg" width="340" alt="일치 수, 전체 장면, 확대 구역이 위아래로 이어지는 모바일 화면"></a>
 
 ## 브라우저용 모델로 바꾸면 결과도 달라질까요?
 
@@ -62,11 +62,11 @@
 
 ## 다른 장면 네 쌍에서 한 구역 더 보기
 
-[**비교 화면 열기**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy) · [구역 선택 분포](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=maps#zStudy) · [CPU 소요 시간](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=times#zStudy) · [브라우저에서 검산](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy)
+[**비교 화면 열기**](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy) · [구역 선택 분포](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=maps#zStudy) · [CPU 소요 시간](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=times#zStudy) · [브라우저에서 검산](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=verify#zStudy)
 
 **76개 시점에서 한 곳씩 더 보기.** 위 예시와 다른 합성 장면 네 쌍을 평가했습니다. YOLO26s가 이미 찾은 사람 상자 밖의 움직임을 따라갔을 때, 작은 정답 상자 2,872개 중 두 화면에서 모두 찾은 수는 **0개**였습니다. 무작위로 고르자 평균 **1.73개**였습니다. 움직임을 따라가면 양쪽에서 찾은 비율이 **0.06%p** 낮았고, 모든 크기에서 정답과 짝이 없는 예측은 이미지 100장당 **2.09개** 더 많았습니다.
 
-[![두 화면에서 모두 찾은 상자 수와 자동 선택으로 새로 찾거나 놓친 위치](images/zoom/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy)
+[![두 화면에서 모두 찾은 상자 수와 자동 선택으로 새로 찾거나 놓친 위치](images/zoom/study.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy)
 
 **0개라면 사람을 전혀 찾지 못했다는 뜻일까요?** 상자 밖 움직임을 따라갔을 때 YOLO26s는 작은 상자를 A에서만 67개, B에서만 4개 찾았습니다. 양쪽에서 함께 찾은 상자가 없었습니다. 15곳을 전부 확대해도 A에서 277개, B에서 25개를 찾았고 이 중 공통으로 찾은 건 22개였습니다. 같은 움직임 규칙으로 RF-DETR Seg Nano가 양쪽에서 찾은 수는 5개였습니다. 정답 좌표가 같아도 사람의 윤곽이 다르게 보일 수 있어, 이 결과만으로 놓친 원인을 구분하기는 어렵습니다.
 
@@ -111,7 +111,7 @@ Y는 YOLO26s, R은 RF-DETR Seg Nano입니다. AB는 양쪽, A와 B는 해당 화
 
 이미 찾은 사람 주변을 빼자 선택 구역이 달라진 경우는 2,280장 중 YOLO26s에서 466장, RF-DETR에서 456장입니다. 이 방식에서 두 화면이 같은 구역을 고른 경우는 1,140쌍 중 각각 499쌍과 489쌍입니다.
 
-[![전체 움직임과 상자 밖 움직임으로 15개 구역을 고른 횟수](images/zoom/tiles.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=maps#zStudy)
+[![전체 움직임과 상자 밖 움직임으로 15개 구역을 고른 횟수](images/zoom/tiles.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=maps#zStudy)
 
 ### 판정 기준을 바꾸면 무엇이 달라질까요?
 
@@ -164,7 +164,7 @@ N은 일치한 정답 수, P는 상자 정밀도, R은 상자 재현율입니다
 
 브라우저는 파일 해시를 확인하고 모델 2종 × 선택 방식 8종 × 판정 조건 5종을 다시 계산합니다. 위치도의 점을 누르면 그 상자가 A와 B에서 어떻게 연결됐는지 알 수 있습니다. 복사한 링크에는 해당 시각 안에서만 쓰는 상자 번호가 들어갑니다. 집계 전용 링크에서는 원본 이미지를 불러오지 않습니다. 저장소 최상위에서 Python으로도 검산할 수 있습니다.
 
-[![전체 조건 재집계와 한 시각의 합성 정답 위치도](images/zoom/recount.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy)
+[![전체 조건 재집계와 한 시각의 합성 정답 위치도](images/zoom/recount.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=verify#zStudy)
 
 [집계표](../outputs/zoom-results.json) · [정답과 예측 상자](../outputs/zoom-proposals.json) · [자바스크립트 검산 코드](../zoom-counts.js) · [캡처 방법](../research/capture-zoom-study.cjs)
 
@@ -176,13 +176,13 @@ python3 research/zoom_score.py --check outputs
 
 <summary>휴대폰 화면</summary>
 
-[![휴대폰에서 본 비교 결과](images/zoom/narrow.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy)
+[![휴대폰에서 본 비교 결과](images/zoom/narrow.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy)
 
 </details>
 
 측정 도중 예측값을 확인하기 전에 별도 학습 실험 계획을 고정했습니다. 이 문서의 주요 비교 기준은 그대로입니다. [후속 실험 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/679348b5d0a693cf092f12722fead82b04c90771/research/zoom-selector-plan.json)
 
-**확대 위치를 학습하면 어떨까요?** 합성 화면에서 한 구역씩 더 봤습니다. YOLO26s가 두 화면에서 모두 찾은 작은 상자는 움직임을 따라가면 **0개**, 다른 장면에서 학습한 모델로 고르면 **2,872개 중 11개(0.38%)**였습니다. RF-DETR Seg Nano는 4개를 새로 찾고 4개를 놓쳐 합계는 **5개**로 같았습니다. [결과와 계수](selector.ko.md) · [RF-DETR이 놓친 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [학습한 모델로 확대](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1)
+**확대 위치를 학습하면 어떨까요?** 합성 화면에서 한 구역씩 더 봤습니다. YOLO26s가 두 화면에서 모두 찾은 작은 상자는 움직임을 따라가면 **0개**, 다른 장면에서 학습한 모델로 고르면 **2,872개 중 11개(0.38%)**였습니다. RF-DETR Seg Nano는 4개를 새로 찾고 4개를 놓쳐 합계는 **5개**로 같았습니다. [결과와 계수](selector.ko.md) · [RF-DETR이 놓친 경우](https://vision.atrn.ai/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [학습한 모델로 확대](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1)
 
 ## 직접 재현하기
 

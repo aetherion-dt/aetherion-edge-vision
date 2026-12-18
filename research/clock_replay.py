@@ -87,7 +87,7 @@ def worker_sources():
         "outputs/worker-study.json", "public-files.json",
     }
     files = {key: inventory[key] for key in required}
-    for key in (study.RUNNER, "dispatch.js"):
+    for key in (study.RUNNER, "dispatch.html", "dispatch.js"):
         files[key] = study.measured_source(trace, key)
         files[files[key].relative_to(ROOT).as_posix()] = files[key]
     return shared_ui(files, trace, study.MEASURED)

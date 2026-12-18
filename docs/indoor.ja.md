@@ -2,9 +2,9 @@
 
 # 炎が見えているのに、センサーの記録が途切れたら
 
-[映像で確かめる](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R22&frame=275) · [ドライアイスの霧を試す](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R15&models=1) · [日別の結果を比べる](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&sensors=0&mat=R32&ctrl=R27#inCompare)
+[映像で確かめる](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R22&frame=275) · [ドライアイスの霧を試す](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R15&models=1) · [日別の結果を比べる](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&sensors=0&mat=R32&ctrl=R27#inCompare)
 
-**[30組すべて同点でも平均が上がる理由](indoor-windows.ja.md)** · [画面で試す](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart)
+**[30組すべて同点でも平均が上がる理由](indoor-windows.ja.md)** · [画面で試す](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart)
 
 > 研究・教育用の公開版です。実際の安全判断や緊急時の警報には使用しないでください。
 
@@ -16,7 +16,7 @@
 
 1. 音声なしの短い映像6本から1本を選びます。目印のある3か所に直接移動することも、好きなフレームで止めることもできます。CPUのグラフは元の映像を5秒ごとに1枚ずつ解析した結果です。再生中は3か所のうち現在位置に最も近い値を表示します。再生するだけでAIモデルが動くことはありません。
 2. **AIで比較**を押すと、ブラウザーが選んだONNXモデルと実行環境を読み込みます。各モデルには、一時停止したフレーム全体（1280 × 720）と、同じフレームから切り出した部分（640 × 360）を順に入力します。**1×と2×**を切り替えると、映像、スコア、枠が一緒に変わります。切り出す範囲は各映像について手作業で決めました。拡大すると周囲の情報が失われ、元の映像にない細部も復元できません。
-3. **設定**で対象、モデルの組み合わせ、実行環境を変更できます。実線がA、破線がBです。対象クラスで最も高いスコアが0.25以上のときだけ、各モデルの枠が表示されます。別のフレームに移ると、直前の結果は消えます。[お手元の動画やウェブカメラ](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=ja)でも試せます。
+3. **設定**で対象、モデルの組み合わせ、実行環境を変更できます。実線がA、破線がBです。対象クラスで最も高いスコアが0.25以上のときだけ、各モデルの枠が表示されます。別のフレームに移ると、直前の結果は消えます。[お手元の動画やウェブカメラ](https://vision.atrn.ai/plume.html?view=local&task=smoke&lang=ja)でも試せます。
 
 <img src="images/indoor/phone.ja.jpg" width="330" alt="ドライアイスの霧を2倍に拡大し、Chromeで2つのモデルを実行したスマートフォン幅の画面">
 
@@ -24,16 +24,16 @@
 
 | 場面 | 見どころ |
 | --- | --- |
-| [R22・ポリウレタン](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R22&frame=275) | センサー記録が途切れた間も炎が見えます。 |
-| [R03・綿ロープ](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R03) | 小さな炎を拡大すると、周囲の何が見えなくなるでしょうか。 |
-| [R15・ドライアイス](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R15&models=1&zoom=2) | 煙のスコアは一度上がった後も高いままでしょうか。 |
-| [R28・加湿器](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R28) | 加湿器から霧が出る対照実験です。 |
-| [R23・木材](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R23) | 映像のかすみだけでは発火時刻は分かりません。 |
-| [R33・視界の遮蔽](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&take=R33) | 映像はほとんど変わりません。赤外線の値の変化に注目してください。 |
+| [R22・ポリウレタン](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R22&frame=275) | センサー記録が途切れた間も炎が見えます。 |
+| [R03・綿ロープ](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R03) | 小さな炎を拡大すると、周囲の何が見えなくなるでしょうか。 |
+| [R15・ドライアイス](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R15&models=1&zoom=2) | 煙のスコアは一度上がった後も高いままでしょうか。 |
+| [R28・加湿器](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R28) | 加湿器から霧が出る対照実験です。 |
+| [R23・木材](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R23) | 映像のかすみだけでは発火時刻は分かりません。 |
+| [R33・視界の遮蔽](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&take=R33) | 映像はほとんど変わりません。赤外線の値の変化に注目してください。 |
 
 ## 2回続けて反応したときだけ数えると？
 
-[全33回の記録](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&record=R22&slot=51#inExplore)で、モデル、しきい値、必要な観測回数を変更できます。映像だけの集計では、5秒間の各区間で炎か煙のどちらかが基準に達すると印を付けます。Lookoutの対象は煙だけです。同じ実験で何度反応しても、実験単位では1件と数えます。
+[全33回の記録](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&record=R22&slot=51#inExplore)で、モデル、しきい値、必要な観測回数を変更できます。映像だけの集計では、5秒間の各区間で炎か煙のどちらかが基準に達すると印を付けます。Lookoutの対象は煙だけです。同じ実験で何度反応しても、実験単位では1件と数えます。
 
 ![燃焼実験24回と対照実験9回の反応。R22ではセンサーが欠測しても映像のスコアは残る](images/indoor/gap.ja.jpg)
 
@@ -62,14 +62,14 @@ YOLO26sの928ピクセル入力で2回連続を条件にすると、ドライア
 
 **8月10日は、収録時間の長さだけでも30組中28組で燃焼実験のスコアが高くなりました。** 実験の日程、照明、同じ部屋での撮影などが結果に影響した可能性があります。映像とセンサーを組み合わせるとすべての組で燃焼実験が上回りましたが、基準を0に固定すると燃焼実験のR23とR32は基準に届きません。別の現場でも効果があるかは、さらに検証が必要です。
 
-[映像だけを選んだ画面](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&sensors=0&mat=R32&ctrl=R27#inCompare)で順序が逆になった4か所は、すべて視界が遮られたR32とR33にあります。**映像とセンサー**に切り替え、マスを選ぶと両方の記録を開けます。ブラウザーが公開済みの評価スコア132個を再計算し、一致を確かめてから表を表示します。個々のセンサーを選ぶ機能は追加の探索用です。
+[映像だけを選んだ画面](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&sensors=0&mat=R32&ctrl=R27#inCompare)で順序が逆になった4か所は、すべて視界が遮られたR32とR33にあります。**映像とセンサー**に切り替え、マスを選ぶと両方の記録を開けます。ブラウザーが公開済みの評価スコア132個を再計算し、一致を確かめてから表を表示します。個々のセンサーを選ぶ機能は追加の探索用です。
 
 ![映像だけの比較で対照実験の方が高くなった4か所と、収録時間の長さだけで試した結果](images/indoor/pairs.ja.jpg)
 
 ## 検証方法と解釈の範囲
 
 - **資料と時間区分**　[MmodalFire 第1版](https://doi.org/10.6084/m9.figshare.28804448.v1)の長時間映像28ファイルを調べ、実験日誌とセンサー記録を照合して33回の実験にまとめました。[データ論文](https://doi.org/10.1038/s41597-026-06810-6)で編集された映像の区分とは異なります。5秒ずつに区切った4,584区間のうち、センサー記録が十分にあったのは4,565区間です。R22で連続して欠けた19区間は補間していません。
-- **時計の照合**　キーフレームに写る日付と時刻を読み、区間の開始から2秒後を優先し、次に1秒後、3秒後の順で選びました。基準より1秒早いものが2,282枚、一致したものが2,295枚、1秒遅いものが7枚です。機器同士の時計が実際に同期していたかは確認できません。CPUで解析する前に時計と部屋の文字表示を隠しました。実験範囲より後にある破損部分は事前に除外しました。[前後に30秒ずらした比較](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja#inTiming)は相関を見るためのもので、警報の遅れは測れません。
+- **時計の照合**　キーフレームに写る日付と時刻を読み、区間の開始から2秒後を優先し、次に1秒後、3秒後の順で選びました。基準より1秒早いものが2,282枚、一致したものが2,295枚、1秒遅いものが7枚です。機器同士の時計が実際に同期していたかは確認できません。CPUで解析する前に時計と部屋の文字表示を隠しました。実験範囲より後にある破損部分は事前に除外しました。[前後に30秒ずらした比較](https://vision.atrn.ai/plume.html?view=indoor&lang=ja#inTiming)は相関を見るためのもので、警報の遅れは測れません。
 - **観測値**　各区間で毎秒40行以上の記録がある場合に、センサーの6チャンネルごとに5秒間の中央値を求めました。中央の値が2つあれば小さい方を採用し、単位は機器の出力のままとしました。映像にはYOLO26sの928ピクセル入力による炎と煙の各スコアの95パーセンタイル値を、センサーには各チャンネルの95パーセンタイル値と5パーセンタイル値の差を使いました。1回分の実験に集約する際に時間順序は失われます。
 - **学習と採点**　平均と標準偏差は学習データだけから求め、両クラスの重みの合計を等しくして、正則化係数0.25でリッジ回帰を行いました。収録時間は別のモデルだけで使用しました。日別AUCの計算では同点を0.5件とし、2日間を均等に扱います。別に行ったしきい値の検証では、スコアが0以上のときに印を付けました。
 - **繰り返し実行**　同じ端末で元の圧縮ファイルを別々に2回展開し、それぞれCPUで27,504回推論しました。区間ごとの値と入出力全体のハッシュが一致しました。先行する試行では1,068回の推論後、フレームの選択処理で停止しました。途中結果は使わず、選択コードを修正して元の時刻をすべて再確認しました。例示する映像は採点後に選んでいます。

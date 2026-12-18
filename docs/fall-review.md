@@ -2,22 +2,22 @@
 
 [English](fall-review.md) · [한국어](fall-review.ko.md) · [日本語](fall-review.ja.md)
 
-[Compare at 3.80 s](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76) · [126 source recordings](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis) · [Input reproducibility](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en#repro) · [Live monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=en)
+[Compare at 3.80 s](https://vision.atrn.ai/fall-review.html?lang=en&clip=backward&frame=76) · [126 source recordings](https://vision.atrn.ai/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis) · [Input reproducibility](https://vision.atrn.ai/fall-review.html?lang=en#repro) · [Live monitor](https://vision.atrn.ai/dispatch.html?clip=forward&lang=en)
 
 **Both methods matched the same 34 falls. Their alarms during everyday activities were different.** Among 65 daily clips, the single-frame method raised alarms in 18 and the motion-history method in 28. Extending alarms can increase their overlap with a reference while leaving every first alert unchanged. We measured both the number of alarms and the time people would spend under alarm.
 
 ## Start with one recording
 
-[![At frame 76, the single-frame card shows daily activity while the motion-history card shows a fall alert. Both use the same pose.](images/fall-review/player.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76)
+[![At frame 76, the single-frame card shows daily activity while the motion-history card shows a fall alert. Both use the same pose.](images/fall-review/player.jpg)](https://vision.atrn.ai/fall-review.html?lang=en&clip=backward&frame=76)
 
-1. Click the first-alert times to move between 3.80 s and 4.20 s. In this [backward fall](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76), motion history raised the first alert 0.40 s earlier. That difference describes this example.
+1. Click the first-alert times to move between 3.80 s and 4.20 s. In this [backward fall](https://vision.atrn.ai/fall-review.html?lang=en&clip=backward&frame=76), motion history raised the first alert 0.40 s earlier. That difference describes this example.
 2. Choose **2.5 Hz · A** to start at 0 s, or **B** to start at 0.20 s. Both sample every 0.40 s. The video still runs at 20 fps. The pose clock shows the most recent observation. Until the first sample, the display stays empty.
 3. Toggle **Mask joints in bottom 35%**. This removes joints after pose extraction. A physical obstruction can also affect the detector itself, which this experiment cannot measure. Grey stripes mark missing inputs. Purple stripes mark scores too close to decide.
-4. Each colored band shows sample decisions. A thin line below joins alarms separated by at most 0.30 s. Blue shows the published annotation. The [fall from a seat](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=seated) has no complete time bounds and is excluded from scoring. Daily examples contain no annotated falls.
+4. Each colored band shows sample decisions. A thin line below joins alarms separated by at most 0.30 s. Blue shows the published annotation. The [fall from a seat](https://vision.atrn.ai/fall-review.html?lang=en&clip=seated) has no complete time bounds and is excluded from scoring. Daily examples contain no annotated falls.
 
-**Replay and live inference.** The six examples use decisions computed in advance on the distributed silent videos. Opening the [skeleton-only link](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&clip=backward&frame=76&mode=pose) requests no MP4. It loads limb diagrams without face points, timing and decisions. Switching to that view after watching video may leave previously loaded media in the browser cache. [Mobile view](images/fall-review/mobile.jpg) · [Sources and changes](../media/SOURCES.md#fall-review-examples)
+**Replay and live inference.** The six examples use decisions computed in advance on the distributed silent videos. Opening the [skeleton-only link](https://vision.atrn.ai/fall-review.html?lang=en&clip=backward&frame=76&mode=pose) requests no MP4. It loads limb diagrams without face points, timing and decisions. Switching to that view after watching video may leave previously loaded media in the browser cache. [Mobile view](images/fall-review/mobile.jpg) · [Sources and changes](../media/SOURCES.md#fall-review-examples)
 
-Select **Start AI** in the [live monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=forward&lang=en) for actual browser inference. On the public forward, backward and seated falls, choose a possible fall and then **Compare at this time**. Review up to five seconds on either side, without wrapping at the clip boundary. The purple marker is the monitor alert. Select **Monitor alert** to jump back to its frame. The two cards show separate precomputed classifiers. Channels keep running. Browser Back and **Back to monitoring** preserve the filters. Local files, webcams and composite scenes never open this event comparison.
+Select **Start AI** in the [live monitor](https://vision.atrn.ai/dispatch.html?clip=forward&lang=en) for actual browser inference. On the public forward, backward and seated falls, choose a possible fall and then **Compare at this time**. Review up to five seconds on either side, without wrapping at the clip boundary. The purple marker is the monitor alert. Select **Monitor alert** to jump back to its frame. The two cards show separate precomputed classifiers. Channels keep running. Browser Back and **Back to monitoring** preserve the filters. Local files, webcams and composite scenes never open this event comparison.
 
 ## What happened on 126 source recordings
 
@@ -35,7 +35,7 @@ We trained on 100 [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5
 
 The primary setting uses 5 Hz, no added mask and temporal intersection over union (tIoU) ≥ 0.3. We credit only the best qualifying overlap per fall. Extra fragments and duplicates count as false positives. Both methods see the same poses at the same times. Motion history can also use the preceding 1.5 s. In the daily clips, 16 triggered both methods, two triggered only the single-frame method, 12 triggered only motion history and 35 triggered neither.
 
-**A first alarm and a matched alarm can start at different times.** The first alarm preceded the annotation in nine clips for the single frame and 11 for motion history. In 29 and 30 respectively it began in the first second, from onset up to but excluding 1.00 s or the annotation end, whichever came first. Across the 34 shared matches, the single frame led in ten, motion history led in five, and 19 tied. The median within-pair difference was 0 s. Source times use a nominal 0.20 s grid. We measure [browser processing time separately](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=en).
+**A first alarm and a matched alarm can start at different times.** The first alarm preceded the annotation in nine clips for the single frame and 11 for motion history. In 29 and 30 respectively it began in the first second, from onset up to but excluding 1.00 s or the annotation end, whichever came first. Across the 34 shared matches, the single frame led in ten, motion history led in five, and 19 tied. The median within-pair difference was 0 s. Source times use a nominal 0.20 s grid. We measure [browser processing time separately](https://vision.atrn.ai/timing.html?lang=en).
 
 **The 27 shared misses.** With motion history, all alarms in 17 clips were shorter than 30% of the annotation. They could never qualify even with perfect placement. Seven clips had no alarm and three had another mismatch. The same breakdown for the single frame was 17, six and four.
 
@@ -50,7 +50,7 @@ The primary setting uses 5 Hz, no added mask and temporal intersection over unio
 
 ## Changing only the closing time
 
-[![With an extra 0.8 s, matches rose from 34 to 45 and daily alarm time from 95.8 to 129.0 seconds.](images/fall-review/analysis.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
+[![With an extra 0.8 s, matches rose from 34 to 45 and daily alarm time from 95.8 to 129.0 seconds.](images/fall-review/analysis.jpg)](https://vision.atrn.ai/fall-review.html?lang=en&method=trend&iou=0.3&tail=plus800#analysis)
 
 We already knew the baseline counts and miss categories. We specified [five closing rules](../research/paired-alert-plan.json) before calculating the duration comparison. After the original merge, keep the end unchanged, extend by 0.20, 0.40 or 0.80 s, or extend by up to 0.40 s and stop at the first withheld sample. Clip at the recording end, then combine touching or overlapping intervals. The 0.30 s merge runs only once.
 

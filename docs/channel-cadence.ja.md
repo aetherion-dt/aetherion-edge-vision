@@ -2,15 +2,15 @@
 
 [English](channel-cadence.md) · [한국어](channel-cadence.ko.md) · [日本語](channel-cadence.ja.md)
 
-[計測結果を見る](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ja) · [自分の端末で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&lang=ja) · [転倒検出の評価はこちら](pose-actions.ja.md#intervals)
+[計測結果を見る](https://vision.atrn.ai/timing.html?layout=four&provider=WASM&repeat=1&lang=ja) · [自分の端末で実行](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&lang=ja) · [転倒検出の評価はこちら](pose-actions.ja.md#intervals)
 
-追加実験では[推論に使ったフレームの時刻](frame-clock.ja.md)を4回計測し、さらに6回の計測で[表示位置による違い](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#viewport-test)を調べました。このページで扱う70回の集計には含めていません。
+追加実験では[推論に使ったフレームの時刻](frame-clock.ja.md)を4回計測し、さらに6回の計測で[表示位置による違い](https://vision.atrn.ai/timing.html?lang=ja#viewport-test)を調べました。このページで扱う70回の集計には含めていません。
 
-[続編で4通りの処理順を比較](reserved-turns.ja.md) · [処理枠を予約](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)
+[続編で4通りの処理順を比較](reserved-turns.ja.md) · [処理枠を予約](https://vision.atrn.ai/timing.html?lang=ja&order=reserve&group=1&basis=frame#reserve)
 
 **画面には直近の解析結果が残っていても、動きの履歴が途切れることがあります。** 画面では3.5秒以内の結果を新しいものとして扱います。一方、映像内で姿勢の入力間隔が550ミリ秒を超えると、その軌跡の履歴を消去します。4映像をWASMで順番に処理した短時間の計測では、2回とも姿勢の画面は更新されてもTCNのスコアが表示されませんでした。間隔を自動調整すると、有効な更新の87.1%と89.6%でスコアが表示されましたが、他の映像を観測する頻度は下がりました。初期設定は順送りのままです。
 
-[![同じ4映像で3つの処理順を比較した75秒の集計と冒頭8秒のタイムライン](images/cadence/timing.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=four&provider=WASM&repeat=1&lang=ja)
+[![同じ4映像で3つの処理順を比較した75秒の集計と冒頭8秒のタイムライン](images/cadence/timing.ja.jpg)](https://vision.atrn.ai/timing.html?layout=four&provider=WASM&repeat=1&lang=ja)
 
 ## 4映像を等速で再生した結果
 
@@ -27,7 +27,7 @@
 
 **他の映像への影響も確認してください。** 車両映像の任意の1秒間に2回以上観測できる開始時刻の割合を求めました。WASMの順送りで37.5%と43.4%、姿勢優先と間隔の自動調整ではどちらも2回とも0%でした。WebGPUでは6回とも100%でした。ここで示すのは観測の機会です。車両イベントの正解区間は付けていません。
 
-初期の結果を確認してから[観測機会の計算](../research/opportunity-plan.json)を追加しました。1回の再生で最初と最後の標本の間に区間全体が収まる開始時刻を一様に選びます。長さを `L`、必要な観測数を `k` とすると、`[tᵢ₊ₖ₋₁ − L, tᵢ]` を可能な範囲で切り取り、和集合の長さを求めます。分母は各再生で開始できる時間幅の総和です。該当範囲がなければ未算出とします。[長さと観測数を変更できます。](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja#window)
+初期の結果を確認してから[観測機会の計算](../research/opportunity-plan.json)を追加しました。1回の再生で最初と最後の標本の間に区間全体が収まる開始時刻を一様に選びます。長さを `L`、必要な観測数を `k` とすると、`[tᵢ₊ₖ₋₁ − L, tᵢ]` を可能な範囲で切り取り、和集合の長さを求めます。分母は各再生で開始できる時間幅の総和です。該当範囲がなければ未算出とします。[長さと観測数を変更できます。](https://vision.atrn.ai/timing.html?lang=ja#window)
 
 ## 実行環境ごとに30分の連続計測を2回
 
@@ -40,11 +40,11 @@
 | 3 · WebGPU | 68.4 | 29,176 / 31,425 | 92.8% | 3.99 | 71.6 | 達成 |
 | 4 · WASM | 370.2 | 4,544 / 5,096 | 89.2% | 2.52 | 1107.1 | 達成 |
 
-**この端末で2回とも4項目を満たしたのはWebGPUでした。** WASMの初回は表示率が基準に届きませんでした。1分ごとに見ると、30区間のうち14区間で表示率が85%を下回りました。[開始10〜11分](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ja#long)では121回中50回（41.3%）にとどまりました。WASMの2回目は毎分87.7〜89.7%でした。基準の判定には30分全体の値を使い、グラフでは変動した時間帯を確認できます。
+**この端末で2回とも4項目を満たしたのはWebGPUでした。** WASMの初回は表示率が基準に届きませんでした。1分ごとに見ると、30区間のうち14区間で表示率が85%を下回りました。[開始10〜11分](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ja#long)では121回中50回（41.3%）にとどまりました。WASMの2回目は毎分87.7〜89.7%でした。基準の判定には30分全体の値を使い、グラフでは変動した時間帯を確認できます。
 
 WebGPUの初回にスコアが表示された30,080回のうち、新たに計算したのは7,201回でした。前の値が再び表示されることもあるため、表示率と1秒あたりの新規計算回数を分けています。本実験62回では、画面が更新された365,517回すべてで表示と内部の記録が一致しました。ここで確かめたのは表示の処理です。実際の転倒を捉えたかどうかは別に評価します。
 
-[![30分間の推移と基準ごとの達成状況を示す実際の画面](images/cadence/sustained.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ja#long)
+[![30分間の推移と基準ごとの達成状況を示す実際の画面](images/cadence/sustained.ja.jpg)](https://vision.atrn.ai/timing.html?provider=WASM&repeat=1&metric=coverage&minute=11&lang=ja#long)
 
 ## 姿勢を解析する2つの映像を入れ替えると
 
@@ -63,9 +63,9 @@ WebGPUの初回にスコアが表示された30,080回のうち、新たに計�
 
 **WebGPUでは映像を入れ替えても差の向きは同じでした。** 4回とも前方への転倒のほうがスコア表示率は12.9〜15.1ポイント高く、どちらの映像でも入力間隔が550ミリ秒を超えることはありませんでした。姿勢の蓄積中でスコアを出せなかった更新は、1回の計測につき後方への転倒で151〜162回、前方への転倒で74〜88回ありました。両映像とも、最初から最後まで再生した各ループで新しいスコアが出ました。
 
-**WASMでは試行ごとのばらつきが大きくなりました。** 配置を入れ替えた[試行2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=dual&provider=WASM&lang=ja#swap-2)と[試行7](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?layout=dual&provider=WASM&lang=ja#swap-7)では、2本を合わせて新しいスコアが出たのは1回だけで、しかも完全なループの外でした。4回とも両映像で入力間隔のP95が550ミリ秒を超え、表示率の差は逆転したりゼロになったりしました。追加実験の更新19,676回は本実験とは別に集計しています。処理順、機器の負荷、映像自体の影響は切り分けられません。
+**WASMでは試行ごとのばらつきが大きくなりました。** 配置を入れ替えた[試行2](https://vision.atrn.ai/timing.html?layout=dual&provider=WASM&lang=ja#swap-2)と[試行7](https://vision.atrn.ai/timing.html?layout=dual&provider=WASM&lang=ja#swap-7)では、2本を合わせて新しいスコアが出たのは1回だけで、しかも完全なループの外でした。4回とも両映像で入力間隔のP95が550ミリ秒を超え、表示率の差は逆転したりゼロになったりしました。追加実験の更新19,676回は本実験とは別に集計しています。処理順、機器の負荷、映像自体の影響は切り分けられません。
 
-[![実行環境と映像の配置を変えた追加8試行をまとめた画面](images/cadence/swap.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?provider=WebGPU&lang=ja#swap)
+[![実行環境と映像の配置を変えた追加8試行をまとめた画面](images/cadence/swap.ja.jpg)](https://vision.atrn.ai/timing.html?provider=WebGPU&lang=ja#swap)
 
 行を開くと姿勢を解析した各映像の内訳が表示されます。完全に再生した回ごとに、最初の画面更新から新しいスコアが出るまでを映像の時刻で測りました。冒頭と末尾の不完全な回を除き、新しいスコアが出た回だけで中央値を計算します。一度も出なかった回数も別に示します。
 

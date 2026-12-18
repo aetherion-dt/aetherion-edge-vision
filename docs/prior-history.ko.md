@@ -2,26 +2,26 @@
 
 # 추적에 직전 화면을 쓰면 복사본과 어떤 차이가 날까요?
 
-[F2C24 · 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) · [F2C17 · 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) · [직전 1장 → 직전 5장](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3) · [측정 전에 공개한 실험 계획 · 7727a3f](https://github.com/aetherion-dt/aetherion-edge-vision/blob/7727a3ff153003a6a460c999864778125b45c065/research/prefix-plan.json)
+[F2C24 · 03:08](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) · [F2C17 · 03:12](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) · [직전 1장 → 직전 5장](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3) · [측정 전에 공개한 실험 계획 · 7727a3f](https://github.com/aetherion-dt/aetherion-edge-vision/blob/7727a3ff153003a6a460c999864778125b45c065/research/prefix-plan.json)
 
 **추적기 갱신 횟수를 맞춰도 직전 화면을 썼을 때의 효과는 카메라마다 달랐습니다.** 첫 검출 결과를 복사해 먼저 입력한 경우를 A, 0.2초 전 화면에서 검출한 결과를 먼저 입력한 경우를 B로 정했습니다. 두 조건에서 이후 1초 동안의 입력은 같습니다. 결과는 미리 계산했습니다.
 
-[![24번 카메라의 ByteTrack 입력 시점과 전체 27쌍 중 11쌍, 12쌍이 맞은 두 조건](images/prior-history/compare.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)
+[![24번 카메라의 ByteTrack 입력 시점과 전체 27쌍 중 11쌍, 12쌍이 맞은 두 조건](images/prior-history/compare.ko.jpg)](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)
 
 YOLO26s로 화면 중앙을 겹쳐 나눠 검출하고 마지막 두 관측 사이를 800ms로 벌렸습니다. 아래는 ByteTrack의 결과입니다. 맨 오른쪽은 실제 관측을 다섯 번 준 추가 실험입니다.
 
 | 카메라 | 전체 쌍 | 양 끝 검출 | 시작 번호 · A → B | 일치 · A → B | 일치 · 직전 5장 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [F2C17](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 29 | 5 | 5 → 2 | 2 → 1 | [0](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) |
-| [F2C24](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 27 | 17 | 17 → 13 | 11 → 12 | [16](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) |
+| [F2C17](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 29 | 5 | 5 → 2 | 2 → 1 | [0](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) |
+| [F2C24](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 27 | 17 | 17 → 13 | 11 → 12 | [16](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) |
 
 24번에서는 시작 번호를 받은 쌍이 17쌍에서 13쌍으로 줄었는데도 올바른 연결은 11쌍에서 12쌍으로 늘었습니다. 17번에서는 시작 번호를 받은 쌍이 5쌍에서 2쌍으로 줄고 올바른 연결도 2쌍에서 1쌍으로 줄었습니다. **일찍 번호를 받았다는 것만으로는 1초 뒤에도 연결이 맞을지 알 수 없습니다.**
 
 ## 한 구간을 빼면 결과가 어떻게 바뀔까요?
 
-[24번의 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)에서 A가 맞힌 쌍은 2쌍 중 1쌍, B는 2쌍이었습니다. [17번의 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0)에서는 A가 1쌍을 맞혔고 B는 놓쳤습니다. 이 구간 하나씩을 제외하면 두 카메라 모두 A와 B의 총 일치 건수가 같아집니다. 같은 사람이 여러 구간에 등장할 수 있으므로 구간별 건수를 서로 독립인 사례 수로 보지 않습니다.
+[24번의 03:08](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)에서 A가 맞힌 쌍은 2쌍 중 1쌍, B는 2쌍이었습니다. [17번의 03:12](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0)에서는 A가 1쌍을 맞혔고 B는 놓쳤습니다. 이 구간 하나씩을 제외하면 두 카메라 모두 A와 B의 총 일치 건수가 같아집니다. 같은 사람이 여러 구간에 등장할 수 있으므로 구간별 건수를 서로 독립인 사례 수로 보지 않습니다.
 
-[![F2C24의 13개 구간, 03:08 시점의 내역과 추적기 6종 비교](images/prior-history/intervals.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)
+[![F2C24의 13개 구간, 03:08 시점의 내역과 추적기 6종 비교](images/prior-history/intervals.ko.jpg)](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0)
 
 - **달라진 구간 보기**를 누르면 일치 건수에 차이가 난 구간으로 이동합니다. 시각 버튼을 누르거나 좌우 방향키로 1초씩 이동할 수도 있습니다. 위쪽 합계는 항상 13개 구간을 기준으로 합니다.
 - **양 끝 사진 보기**는 같은 시각의 사진이 있는 1초 추적 화면을 엽니다. 그 화면의 수치는 자체 복구 규칙으로 계산했습니다. 원래 비교로 돌아가려면 브라우저에서 뒤로 가기를 누르세요.
@@ -41,18 +41,18 @@ YOLO26s로 화면 중앙을 겹쳐 나눠 검출하고 마지막 두 관측 사�
 
 | 카메라 · 추적기 | 시작 번호 | 일치 | 다른 상자 | 일치 / 전체 쌍 | 일치 / 양 끝 검출 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [17 · 자체 복구](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 5 → 5 | 2 → 2 | 0 → 0 | 2/29 → 2/29 | 2/5 → 2/5 |
-| [17 · SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | 5 → 2 | 1 → 0 | 0 → 0 | 1/29 → 0/29 | 1/5 → 0/5 |
-| [17 · ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 5 → 2 | 2 → 1 | 0 → 0 | 2/29 → 1/29 | 2/5 → 1/5 |
-| [17 · OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=188&pair=0) | 5 → 2 | 2 → 0 | 0 → 0 | 2/29 → 0/29 | 2/5 → 0/5 |
-| [17 · BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=188&pair=0) | 5 → 2 | 2 → 0 | 0 → 0 | 2/29 → 0/29 | 2/5 → 0/5 |
-| [17 · C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=192&pair=0) | 5 → 2 | 2 → 1 | 0 → 0 | 2/29 → 1/29 | 2/5 → 1/5 |
-| [24 · 자체 복구](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 17 → 17 | 7 → 7 | 0 → 0 | 7/27 → 7/27 | 7/17 → 7/17 |
-| [24 · SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | 17 → 12 | 8 → 10 | 0 → 0 | 8/27 → 10/27 | 8/17 → 10/17 |
-| [24 · ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 17 → 13 | 11 → 12 | 0 → 0 | 11/27 → 12/27 | 11/17 → 12/17 |
-| [24 · OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=183&pair=0) | 17 → 12 | 9 → 11 | 0 → 0 | 9/27 → 11/27 | 9/17 → 11/17 |
-| [24 · BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=192&pair=0) | 17 → 12 | 6 → 7 | 0 → 0 | 6/27 → 7/27 | 6/17 → 7/17 |
-| [24 · C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=188&pair=0) | 17 → 15 | 8 → 9 | 0 → 0 | 8/27 → 9/27 | 8/17 → 9/17 |
+| [17 · 자체 복구](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 5 → 5 | 2 → 2 | 0 → 0 | 2/29 → 2/29 | 2/5 → 2/5 |
+| [17 · SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | 5 → 2 | 1 → 0 | 0 → 0 | 1/29 → 0/29 | 1/5 → 0/5 |
+| [17 · ByteTrack](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 5 → 2 | 2 → 1 | 0 → 0 | 2/29 → 1/29 | 2/5 → 1/5 |
+| [17 · OC-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=188&pair=0) | 5 → 2 | 2 → 0 | 0 → 0 | 2/29 → 0/29 | 2/5 → 0/5 |
+| [17 · BoT-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=188&pair=0) | 5 → 2 | 2 → 0 | 0 → 0 | 2/29 → 0/29 | 2/5 → 0/5 |
+| [17 · C-BIoU](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=192&pair=0) | 5 → 2 | 2 → 1 | 0 → 0 | 2/29 → 1/29 | 2/5 → 1/5 |
+| [24 · 자체 복구](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 17 → 17 | 7 → 7 | 0 → 0 | 7/27 → 7/27 | 7/17 → 7/17 |
+| [24 · SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | 17 → 12 | 8 → 10 | 0 → 0 | 8/27 → 10/27 | 8/17 → 10/17 |
+| [24 · ByteTrack](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 17 → 13 | 11 → 12 | 0 → 0 | 11/27 → 12/27 | 11/17 → 12/17 |
+| [24 · OC-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=183&pair=0) | 17 → 12 | 9 → 11 | 0 → 0 | 9/27 → 11/27 | 9/17 → 11/17 |
+| [24 · BoT-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=192&pair=0) | 17 → 12 | 6 → 7 | 0 → 0 | 6/27 → 7/27 | 6/17 → 7/17 |
+| [24 · C-BIoU](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=188&pair=0) | 17 → 15 | 8 → 9 | 0 → 0 | 8/27 → 9/27 | 8/17 → 9/17 |
 
 ## 변화가 특정 구간에 몰렸나요?
 
@@ -60,18 +60,18 @@ YOLO26s로 화면 중앙을 겹쳐 나눠 검출하고 마지막 두 관측 사�
 
 | 카메라 · 추적기 | Δ 시작 번호 | Δ 일치 | Δ 다른 상자 | 증가 | 동일 | 감소 | 하나씩 제외 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · 자체 복구](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 0 | 0 | 0 | 0 | 13 | 0 | 0 … 0 |
-| [17 · SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | −3 | −1 | 0 | 0 | 12 | 1 | −1 … 0 |
-| [17 · ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | −3 | −1 | 0 | 0 | 12 | 1 | −1 … 0 |
-| [17 · OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=188&pair=0) | −3 | −2 | 0 | 0 | 11 | 2 | −2 … −1 |
-| [17 · BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=188&pair=0) | −3 | −2 | 0 | 0 | 11 | 2 | −2 … −1 |
-| [17 · C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=192&pair=0) | −3 | −1 | 0 | 0 | 12 | 1 | −1 … 0 |
-| [24 · 자체 복구](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 0 | 0 | 0 | 0 | 13 | 0 | 0 … 0 |
-| [24 · SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | −5 | +2 | 0 | 2 | 11 | 0 | +1 … +2 |
-| [24 · ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | −4 | +1 | 0 | 1 | 12 | 0 | 0 … +1 |
-| [24 · OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=183&pair=0) | −5 | +2 | 0 | 2 | 11 | 0 | +1 … +2 |
-| [24 · BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=192&pair=0) | −5 | +1 | 0 | 1 | 12 | 0 | 0 … +1 |
-| [24 · C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=188&pair=0) | −2 | +1 | 0 | 1 | 12 | 0 | 0 … +1 |
+| [17 · 자체 복구](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 0 | 0 | 0 | 0 | 13 | 0 | 0 … 0 |
+| [17 · SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | −3 | −1 | 0 | 0 | 12 | 1 | −1 … 0 |
+| [17 · ByteTrack](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | −3 | −1 | 0 | 0 | 12 | 1 | −1 … 0 |
+| [17 · OC-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=188&pair=0) | −3 | −2 | 0 | 0 | 11 | 2 | −2 … −1 |
+| [17 · BoT-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=188&pair=0) | −3 | −2 | 0 | 0 | 11 | 2 | −2 … −1 |
+| [17 · C-BIoU](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=192&pair=0) | −3 | −1 | 0 | 0 | 12 | 1 | −1 … 0 |
+| [24 · 자체 복구](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=recovery&t=181&pair=0) | 0 | 0 | 0 | 0 | 13 | 0 | 0 … 0 |
+| [24 · SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=0) | −5 | +2 | 0 | 2 | 11 | 0 | +1 … +2 |
+| [24 · ByteTrack](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | −4 | +1 | 0 | 1 | 12 | 0 | 0 … +1 |
+| [24 · OC-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=183&pair=0) | −5 | +2 | 0 | 2 | 11 | 0 | +1 … +2 |
+| [24 · BoT-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=192&pair=0) | −5 | +1 | 0 | 1 | 12 | 0 | 0 … +1 |
+| [24 · C-BIoU](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=188&pair=0) | −2 | +1 | 0 | 1 | 12 | 0 | 0 … +1 |
 
 <details>
 <summary>ByteTrack의 구간별 내역을 두 카메라에서 확인하기</summary>
@@ -80,32 +80,32 @@ YOLO26s로 화면 중앙을 겹쳐 나눠 검출하고 마지막 두 관측 사�
 
 | 카메라 · 시작 시각 | 전체 쌍 | 양 끝 검출 | 복사 | 직전 1장 | 직전 5장 | Δ B − A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · 03:01](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=181&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:02](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=182&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:03](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=183&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:04](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:05](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=185&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:06](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=186&pair=0) | 1 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:07](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=187&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
-| [17 · 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 2 | 1 | 1 | 1 | 0 | 0 |
-| [17 · 03:09](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=189&pair=0) | 2 | 1 | 0 | 0 | 0 | 0 |
-| [17 · 03:10](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=190&pair=0) | 2 | 1 | 0 | 0 | 0 | 0 |
-| [17 · 03:11](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=191&pair=0) | 2 | 1 | 0 | 0 | 0 | 0 |
-| [17 · 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 2 | 1 | 1 | 0 | 0 | −1 |
-| [17 · 03:13](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=193&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
-| [24 · 03:01](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=181&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
-| [24 · 03:02](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=182&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
-| [24 · 03:03](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=183&pair=0) | 2 | 1 | 1 | 1 | 1 | 0 |
-| [24 · 03:04](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=0) | 2 | 1 | 0 | 0 | 1 | 0 |
-| [24 · 03:05](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=185&pair=0) | 3 | 2 | 1 | 1 | 1 | 0 |
-| [24 · 03:06](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=186&pair=0) | 2 | 2 | 1 | 1 | 2 | 0 |
-| [24 · 03:07](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=187&pair=0) | 3 | 2 | 1 | 1 | 2 | 0 |
-| [24 · 03:08](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 2 | 2 | 1 | 2 | 2 | +1 |
-| [24 · 03:09](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=189&pair=0) | 3 | 3 | 2 | 2 | 3 | 0 |
-| [24 · 03:10](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=190&pair=0) | 1 | 1 | 1 | 1 | 1 | 0 |
-| [24 · 03:11](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=191&pair=0) | 1 | 1 | 1 | 1 | 1 | 0 |
-| [24 · 03:12](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 2 | 2 | 2 | 2 | 2 | 0 |
-| [24 · 03:13](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=193&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:01](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=181&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:02](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=182&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:03](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=183&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:04](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=0) | 3 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:05](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=185&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:06](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=186&pair=0) | 1 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:07](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=187&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
+| [17 · 03:08](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 2 | 1 | 1 | 1 | 0 | 0 |
+| [17 · 03:09](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=189&pair=0) | 2 | 1 | 0 | 0 | 0 | 0 |
+| [17 · 03:10](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=190&pair=0) | 2 | 1 | 0 | 0 | 0 | 0 |
+| [17 · 03:11](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=191&pair=0) | 2 | 1 | 0 | 0 | 0 | 0 |
+| [17 · 03:12](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 2 | 1 | 1 | 0 | 0 | −1 |
+| [17 · 03:13](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=193&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
+| [24 · 03:01](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=181&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
+| [24 · 03:02](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=182&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
+| [24 · 03:03](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=183&pair=0) | 2 | 1 | 1 | 1 | 1 | 0 |
+| [24 · 03:04](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=0) | 2 | 1 | 0 | 0 | 1 | 0 |
+| [24 · 03:05](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=185&pair=0) | 3 | 2 | 1 | 1 | 1 | 0 |
+| [24 · 03:06](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=186&pair=0) | 2 | 2 | 1 | 1 | 2 | 0 |
+| [24 · 03:07](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=187&pair=0) | 3 | 2 | 1 | 1 | 2 | 0 |
+| [24 · 03:08](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=0) | 2 | 2 | 1 | 2 | 2 | +1 |
+| [24 · 03:09](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=189&pair=0) | 3 | 3 | 2 | 2 | 3 | 0 |
+| [24 · 03:10](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=190&pair=0) | 1 | 1 | 1 | 1 | 1 | 0 |
+| [24 · 03:11](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=191&pair=0) | 1 | 1 | 1 | 1 | 1 | 0 |
+| [24 · 03:12](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=0) | 2 | 2 | 2 | 2 | 2 | 0 |
+| [24 · 03:13](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=193&pair=0) | 2 | 0 | 0 | 0 | 0 | 0 |
 
 </details>
 
@@ -115,20 +115,20 @@ YOLO26s로 화면 중앙을 겹쳐 나눠 검출하고 마지막 두 관측 사�
 
 | 카메라 · 추적기 | 없음 | 복사 | 빈 입력 | 직전 1장 | 직전 5장 | Δ 5 − 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · 자체 복구](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=recovery&t=192&pair=3) | 2 | 2 | 2 | 2 | 2 | 0 |
-| [17 · SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=192&pair=3) | 0 | 1 | 0 | 0 | 0 | 0 |
-| [17 · ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) | 0 | 2 | 0 | 1 | 0 | −1 |
-| [17 · OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=192&pair=3) | 0 | 2 | 0 | 0 | 1 | +1 |
-| [17 · BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=192&pair=3) | 2 | 2 | 0 | 0 | 0 | 0 |
-| [17 · C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=192&pair=3) | 2 | 2 | 0 | 1 | 0 | −1 |
-| [24 · 자체 복구](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=recovery&t=188&pair=3) | 7 | 7 | 7 | 7 | 7 | 0 |
-| [24 · SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=3) | 0 | 8 | 0 | 10 | 9 | −1 |
-| [24 · ByteTrack](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) | 0 | 11 | 0 | 12 | 16 | +4 |
-| [24 · OC-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=188&pair=3) | 0 | 9 | 0 | 11 | 10 | −1 |
-| [24 · BoT-SORT](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=188&pair=3) | 6 | 6 | 0 | 7 | 6 | −1 |
-| [24 · C-BIoU](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=188&pair=3) | 7 | 8 | 0 | 9 | 14 | +5 |
+| [17 · 자체 복구](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=recovery&t=192&pair=3) | 2 | 2 | 2 | 2 | 2 | 0 |
+| [17 · SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=SORTTracker&t=192&pair=3) | 0 | 1 | 0 | 0 | 0 | 0 |
+| [17 · ByteTrack](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=192&pair=3) | 0 | 2 | 0 | 1 | 0 | −1 |
+| [17 · OC-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=192&pair=3) | 0 | 2 | 0 | 0 | 1 | +1 |
+| [17 · BoT-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=192&pair=3) | 2 | 2 | 0 | 0 | 0 | 0 |
+| [17 · C-BIoU](https://vision.atrn.ai/prefix.html?lang=ko&view=17&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=192&pair=3) | 2 | 2 | 0 | 1 | 0 | −1 |
+| [24 · 자체 복구](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=recovery&t=188&pair=3) | 7 | 7 | 7 | 7 | 7 | 0 |
+| [24 · SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=SORTTracker&t=188&pair=3) | 0 | 8 | 0 | 10 | 9 | −1 |
+| [24 · ByteTrack](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=188&pair=3) | 0 | 11 | 0 | 12 | 16 | +4 |
+| [24 · OC-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=OCSORTTracker&t=188&pair=3) | 0 | 9 | 0 | 11 | 10 | −1 |
+| [24 · BoT-SORT](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=BoTSORTTracker&t=188&pair=3) | 6 | 6 | 0 | 7 | 6 | −1 |
+| [24 · C-BIoU](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=CBIoUTracker&t=188&pair=3) | 7 | 8 | 0 | 9 | 14 | +5 |
 
-[24번의 추가 비교](https://aetherion-dt.github.io/aetherion-edge-vision/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3)에서 ByteTrack은 12쌍에서 16쌍으로 늘었습니다. 네 구간에서 1쌍씩 늘었고, 나머지 아홉 구간은 같았습니다. 17번에서는 1쌍에서 0쌍으로 줄었습니다. 입력 횟수도 네 번 늘었으므로 이 차이를 움직임 정보만의 효과로 해석할 수 없습니다. 여러 영상에서 다시 확인할 가설입니다.
+[24번의 추가 비교](https://vision.atrn.ai/prefix.html?lang=ko&view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=184&pair=3)에서 ByteTrack은 12쌍에서 16쌍으로 늘었습니다. 네 구간에서 1쌍씩 늘었고, 나머지 아홉 구간은 같았습니다. 17번에서는 1쌍에서 0쌍으로 줄었습니다. 입력 횟수도 네 번 늘었으므로 이 차이를 움직임 정보만의 효과로 해석할 수 없습니다. 여러 영상에서 다시 확인할 가설입니다.
 
 ### 측정 전의 다섯 조건
 

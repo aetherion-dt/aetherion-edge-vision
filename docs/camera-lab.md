@@ -2,11 +2,11 @@
 
 **English** · [한국어](camera-lab.ko.md) · [日本語](camera-lab.ja.md)
 
-[Compare pose models](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=en)　·　[Explore 250 saved frames](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en)　·　[Run on the same crop](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=en)
+[Compare pose models](https://vision.atrn.ai/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=en)　·　[Explore 250 saved frames](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=en)　·　[Run on the same crop](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=en)
 
 > **Research preview only. Never use these signals for safety decisions or emergency alerts.**
 
-**[Can a pose be stable and still be wrong?](pose-check.md)** · [Three models](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=en) · [See the counts](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=en)
+**[Can a pose be stable and still be wrong?](pose-check.md)** · [Three models](https://vision.atrn.ai/browser.html?study=torso&layout=trio&detail=1&lang=en) · [See the counts](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=en)
 
 **Start at the station.** Open the comparison above and run the sample at 2.80 s. Slide the divider over one traveler. Choose **Two views** to see both predictions for that person at once. On a narrow screen the views stack. A and B have separate track numbers that last only for that run.
 
@@ -23,27 +23,27 @@
 
 **Skeleton only** hides the image in the viewer and the overview. The model still needs the local pixels. Pausing leaves the input connected. Use the square stop button to release it and clear the frame, tracks and history. Hiding the tab also closes a private file or webcam. Sharing is limited to public sample settings.
 
-**Other tasks.** Try [hard hats](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=newppe&clip=bridge&pair=1&lang=en), [vehicles](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=newcar&clip=tipper&pair=1&lang=en) or [flames](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor&lang=en). In single-model hard hat, flame and smoke modes, extra tiles run the same graph on smaller regions. A missing helmet signal cannot establish compliance. A flame or smoke box needs review.
+**Other tasks.** Try [hard hats](https://vision.atrn.ai/browser.html?model=newppe&clip=bridge&pair=1&lang=en), [vehicles](https://vision.atrn.ai/browser.html?model=newcar&clip=tipper&pair=1&lang=en) or [flames](https://vision.atrn.ai/browser.html?model=fire&clip=windsor&lang=en). In single-model hard hat, flame and smoke modes, extra tiles run the same graph on smaller regions. A missing helmet signal cannot establish compliance. A flame or smoke box needs review.
 
 ## How to read the live signals
 
-The browser captures one frame. A worker uses those pixels for each model in turn. **Horizontal** counts poses from this instant. A **fall signal** also needs a recent upright pose, downward hip motion and sustained horizontal posture on the same short track. Both models in a pair use the same tracking and fall rules. Each model produces its own joints. To isolate a rule change, use [one fixed pose sequence](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?clip=forward&tick=20&lang=en).
+The browser captures one frame. A worker uses those pixels for each model in turn. **Horizontal** counts poses from this instant. A **fall signal** also needs a recent upright pose, downward hip motion and sustained horizontal posture on the same short track. Both models in a pair use the same tracking and fall rules. Each model produces its own joints. To isolate a rule change, use [one fixed pose sequence](https://vision.atrn.ai/dropouts.html?clip=forward&tick=20&lang=en).
 
-Low scores at the shoulders or hips can put a pose on hold. A missed detection can leave no box at all. Fast playback may skip observations. The 0.2 s option waits for each result before moving forward in a file. It does not promise five updates a second. A manual seek resets tracking. Use the [timing study](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?study=elapsed&cam=24&pace=early&mask=1&step=3&lang=en) to inspect uneven sampling.
+Low scores at the shoulders or hips can put a pose on hold. A missed detection can leave no box at all. Fast playback may skip observations. The 0.2 s option waits for each result before moving forward in a file. It does not promise five updates a second. A manual seek resets tracking. Use the [timing study](https://vision.atrn.ai/bands.html?study=elapsed&cam=24&pace=early&mask=1&step=3&lang=en) to inspect uneven sampling.
 
 ## Does enlarging the center help?
 
 The camera does not gain detail. A 320 × 180 crop replaces the full 960 × 540 image as input. Each fits into the same 640 × 640 square. A worker occupies more of the grid while the model sees less of the surrounding scene. The mint rectangle shows only the scoring area, 288 × 144 source pixels in both views.
 
-[![Precomputed study with both fields of view, the scoring area, and four lanes of frame counts.](images/camera-lab/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en)
+[![Precomputed study with both fields of view, the scoring area, and four lanes of frame counts.](images/camera-lab/study.jpg)](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=en)
 
 **Look at frames 61 and 149.** The two models trade places. On the crop at 2.447 s, YOLO11n matched all four shifts and YOLO26n returned no qualifying box. At 5.976 s, YOLO26n matched three and YOLO11n returned no qualifying box. The aggregate alone hides this reversal.
 
-[#61 · 2.447 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=61&metric=repeat&lang=en)　·　[#101 · 4.051 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en)　·　[#149 · 5.976 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=149&metric=repeat&lang=en)
+[#61 · 2.447 s](https://vision.atrn.ai/browser.html?study=crop&frame=61&metric=repeat&lang=en)　·　[#101 · 4.051 s](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=en)　·　[#149 · 5.976 s](https://vision.atrn.ai/browser.html?study=crop&frame=149&metric=repeat&lang=en)
 
 The saved study compares both models on every frame. The control underneath runs a new check in this browser. It seeks to the middle of the selected frame’s display interval. Frame 101 starts at **4.051 s** and the target is **4.071 s**. The app displays that seek position rounded to 4.07 s. A native decoder, a different graph backend or color conversion may change a score.
 
-[![Live Chrome inference on the same 3× crop. YOLO11n shows 4/4 and YOLO26n 3/4 on this frame.](images/camera-lab/shift.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=en)
+[![Live Chrome inference on the same 3× crop. YOLO11n shows 4/4 and YOLO26n 3/4 on this frame.](images/camera-lab/shift.jpg)](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=en)
 
 <sub>Both site screenshots use a silent excerpt from [Arman Keresh, IITU v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Frames 374–623 of S09 were cropped and re-encoded. We added controls and overlays. The four shifts are simulated.</sub>
 

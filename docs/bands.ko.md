@@ -2,7 +2,7 @@
 
 # 1초 뒤 같은 사람을 연결한 수는 무엇을 말해 줄까요?
 
-[17 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=17&rate=3&mask=1)　·　[24 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1)　·　[고정 조건 비교](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=ko&cam=24&rate=3&mask=1#paired)　·　[JSON](../outputs/bands-study.json)
+[17 ↗](https://vision.atrn.ai/bands.html?lang=ko&cam=17&rate=3&mask=1)　·　[24 ↗](https://vision.atrn.ai/bands.html?lang=ko&cam=24&rate=3&mask=1)　·　[고정 조건 비교](https://vision.atrn.ai/bands.html?lang=ko&cam=24&rate=3&mask=1#paired)　·　[JSON](../outputs/bands-study.json)
 
 **추적을 시작하는 조건에 따라 결과가 달라집니다.** 한 카메라에서 ARC-SORT가 OC-SORT보다 20쌍을 더 올바르게 연결했습니다. 두 방식이 모두 추적을 시작한 경우만 모으면 차이는 2쌍입니다. 정답 279쌍 중 양끝에서 사람을 검출한 것은 125쌍뿐입니다. 나머지 154쌍은 연결할 기회가 없었습니다.
 

@@ -2,7 +2,7 @@
 
 # 動きも見ると誤検出が減った。転倒の見逃しは？
 
-[判定の変化を見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja) · [転倒だけを見る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&activity=Fall) · [事前の計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json) · [集計表](../outputs/hare-results.json)
+[判定の変化を見る](https://vision.atrn.ai/fall-transfer.html?lang=ja) · [転倒だけを見る](https://vision.atrn.ai/fall-transfer.html?lang=ja&activity=Fall) · [事前の計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json) · [集計表](../outputs/hare-results.json)
 
 > 研究用です。実際の安全判断には使用しないでください。ブラウザには計算済みの集計結果だけを読み込み、映像は表示しません。
 
@@ -35,10 +35,10 @@
 
 | 動作 | 映像数 | 姿勢のみ | 直前の動きも考慮 | 映像全体の軌跡 |
 | --- | ---: | ---: | ---: | ---: |
-| [体を低くする](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&activity=NGD) | 18 | 13 | 0 | 5 |
-| [起き上がる](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&activity=NGU) | 18 | 16 | 2 | 2 |
-| [座る](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&activity=SIT) | 15 | 2 | 3 | 0 |
-| [歩く](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&activity=WALK) | 18 | 9 | 6 | 6 |
+| [体を低くする](https://vision.atrn.ai/fall-transfer.html?lang=ja&activity=NGD) | 18 | 13 | 0 | 5 |
+| [起き上がる](https://vision.atrn.ai/fall-transfer.html?lang=ja&activity=NGU) | 18 | 16 | 2 | 2 |
+| [座る](https://vision.atrn.ai/fall-transfer.html?lang=ja&activity=SIT) | 15 | 2 | 3 | 0 |
+| [歩く](https://vision.atrn.ai/fall-transfer.html?lang=ja&activity=WALK) | 18 | 9 | 6 | 6 |
 
 ## 参加者を変えると差はどれだけ動くか
 
@@ -46,9 +46,9 @@
 
 | 対象 | 転倒の検出 | 日常動作の誤検出 | 判定保留 |
 | --- | ---: | ---: | ---: |
-| [明室](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&cohort=DAY) | 6 → 2 / 9 | 22 → 5 / 36 | 1 → 3 / 45 |
-| [暗室](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&cohort=NIGHT) | 7 → 3 / 9 | 18 → 6 / 33 | 0 → 3 / 42 |
-| [全5動作](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&cohort=complete) | 10 → 5 / 15 | 32 → 9 / 60 | 1 → 6 / 75 |
+| [明室](https://vision.atrn.ai/fall-transfer.html?lang=ja&cohort=DAY) | 6 → 2 / 9 | 22 → 5 / 36 | 1 → 3 / 45 |
+| [暗室](https://vision.atrn.ai/fall-transfer.html?lang=ja&cohort=NIGHT) | 7 → 3 / 9 | 18 → 6 / 33 | 0 → 3 / 42 |
+| [全5動作](https://vision.atrn.ai/fall-transfer.html?lang=ja&cohort=complete) | 10 → 5 / 15 | 32 → 9 / 60 | 1 → 6 / 75 |
 
 | 直前の動きを加えたときの差（ポイント） | 6人全員 | 1人除外時の最小値 | 1人除外時の最大値 |
 | --- | ---: | ---: | ---: |
@@ -62,18 +62,18 @@
 
 | 入力 | Hz | 利用可能な姿勢 | 転倒の検出 / 18 | 日常動作の誤検出 / 69 | 判定保留 / 87 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [11n · 遮蔽なし](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=fall&input=intact&step=1#hRecord) | 5 | 2525 / 3290 | 13 → 5 | 40 → 11 | 1 → 6 |
-| [11n · 映像](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=fall&input=blackout&step=1#hRecord) | 5 | 2129 / 3290 | 11 → 6 | 35 → 23 | 2 → 7 |
-| [11n · 関節](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=fall&input=censor&step=1#hRecord) | 5 | 2253 / 3290 | 13 → 6 | 37 → 26 | 4 → 11 |
-| [11n · 遮蔽なし](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=fall&input=intact&step=2#hRecord) | 2.5 | 1268 / 1662 | 12 → 5 | 37 → 11 | 1 → 9 |
-| [11n · 映像](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=fall&input=blackout&step=2#hRecord) | 2.5 | 1071 / 1662 | 10 → 5 | 31 → 13 | 2 → 13 |
-| [11n · 関節](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=fall&input=censor&step=2#hRecord) | 2.5 | 1131 / 1662 | 11 → 5 | 34 → 17 | 4 → 14 |
-| [26n · 遮蔽なし](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=multi&input=intact&step=1#hRecord) | 5 | 2660 / 3290 | 14 → 5 | 45 → 15 | 2 → 5 |
-| [26n · 映像](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=multi&input=blackout&step=1#hRecord) | 5 | 2237 / 3290 | 10 → 5 | 38 → 23 | 2 → 8 |
-| [26n · 関節](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=multi&input=censor&step=1#hRecord) | 5 | 2391 / 3290 | 14 → 5 | 42 → 20 | 5 → 8 |
-| [26n · 遮蔽なし](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=multi&input=intact&step=2#hRecord) | 2.5 | 1336 / 1662 | 11 → 2 | 41 → 11 | 3 → 8 |
-| [26n · 映像](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=multi&input=blackout&step=2#hRecord) | 2.5 | 1127 / 1662 | 10 → 5 | 35 → 17 | 3 → 15 |
-| [26n · 関節](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&model=multi&input=censor&step=2#hRecord) | 2.5 | 1198 / 1662 | 11 → 4 | 37 → 16 | 6 → 13 |
+| [11n · 遮蔽なし](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=fall&input=intact&step=1#hRecord) | 5 | 2525 / 3290 | 13 → 5 | 40 → 11 | 1 → 6 |
+| [11n · 映像](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=fall&input=blackout&step=1#hRecord) | 5 | 2129 / 3290 | 11 → 6 | 35 → 23 | 2 → 7 |
+| [11n · 関節](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=fall&input=censor&step=1#hRecord) | 5 | 2253 / 3290 | 13 → 6 | 37 → 26 | 4 → 11 |
+| [11n · 遮蔽なし](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=fall&input=intact&step=2#hRecord) | 2.5 | 1268 / 1662 | 12 → 5 | 37 → 11 | 1 → 9 |
+| [11n · 映像](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=fall&input=blackout&step=2#hRecord) | 2.5 | 1071 / 1662 | 10 → 5 | 31 → 13 | 2 → 13 |
+| [11n · 関節](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=fall&input=censor&step=2#hRecord) | 2.5 | 1131 / 1662 | 11 → 5 | 34 → 17 | 4 → 14 |
+| [26n · 遮蔽なし](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=multi&input=intact&step=1#hRecord) | 5 | 2660 / 3290 | 14 → 5 | 45 → 15 | 2 → 5 |
+| [26n · 映像](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=multi&input=blackout&step=1#hRecord) | 5 | 2237 / 3290 | 10 → 5 | 38 → 23 | 2 → 8 |
+| [26n · 関節](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=multi&input=censor&step=1#hRecord) | 5 | 2391 / 3290 | 14 → 5 | 42 → 20 | 5 → 8 |
+| [26n · 遮蔽なし](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=multi&input=intact&step=2#hRecord) | 2.5 | 1336 / 1662 | 11 → 2 | 41 → 11 | 3 → 8 |
+| [26n · 映像](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=multi&input=blackout&step=2#hRecord) | 2.5 | 1127 / 1662 | 10 → 5 | 35 → 17 | 3 → 15 |
+| [26n · 関節](https://vision.atrn.ai/fall-transfer.html?lang=ja&model=multi&input=censor&step=2#hRecord) | 2.5 | 1198 / 1662 | 11 → 4 | 37 → 16 | 6 → 13 |
 
 **判定に使える姿勢が増えても、検出できた転倒の本数は同じでした。** 遮蔽なしの5 Hzでは、利用できた姿勢がYOLO11n-poseの2,525回からYOLO26n-poseの2,660回に増えましたが、動きも考慮した方式で検出できた転倒はどちらも5本でした。YOLO11n-poseに入力する前に画面下部を隠すと、人物を検出できなかった回数は430回から752回に増えます。姿勢推定後に関節だけを除外しても430回のままです。
 
@@ -108,7 +108,7 @@
 
 ### どの段階で情報を隠すか
 
-[映像の下部を隠す](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&input=blackout#hLayers)場合は、縦横比を保って余白を加えた960 × 540の画面の下35%を黒く塗り、改めて姿勢を推定します。[下部の関節を除外](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ja&input=censor#hLayers)する場合は、元の映像から姿勢を推定した後、同じ範囲の関節座標だけを消します。前者では人物自体を検出できなくなる場合があります。後者では元の人物検出の結果が保たれます。2.5 Hzでは5 Hzの観測値を1回おきに使います。人が手前を横切る状況や実際の通信障害を測定したものではありません。
+[映像の下部を隠す](https://vision.atrn.ai/fall-transfer.html?lang=ja&input=blackout#hLayers)場合は、縦横比を保って余白を加えた960 × 540の画面の下35%を黒く塗り、改めて姿勢を推定します。[下部の関節を除外](https://vision.atrn.ai/fall-transfer.html?lang=ja&input=censor#hLayers)する場合は、元の映像から姿勢を推定した後、同じ範囲の関節座標だけを消します。前者では人物自体を検出できなくなる場合があります。後者では元の人物検出の結果が保たれます。2.5 Hzでは5 Hzの観測値を1回おきに使います。人が手前を横切る状況や実際の通信障害を測定したものではありません。
 
 ![三つの判定方法と、情報の隠し方別に使える姿勢の数。Chromeのダークモードで撮影。](images/fall-transfer/coverage.ja.jpg)
 

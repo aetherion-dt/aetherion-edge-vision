@@ -2,13 +2,13 @@
 
 # 観測時間を最初の175秒にそろえると、何が変わるか
 
-[観測時間を変えてみる](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&window=first35#inWindow) · [30組すべてが同点になる例](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart) · [計算結果](../outputs/indoor-windows.json)
+[観測時間を変えてみる](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&window=first35#inWindow) · [30組すべてが同点になる例](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart) · [計算結果](../outputs/indoor-windows.json)
 
 > 研究・教育向けの公開版です。実際の安全判断や火災警報には使わないでください。
 
 8月10日の燃焼実験6回と対照実験5回を1件ずつ組み合わせると、30組のペアができます。**録画の長さしか使わなくても、30組のうち28組で燃焼実験のスコアが上回りました。** 実験の日程が結果に影響した可能性があります。そこで、一番短い記録に合わせて、どの実験も冒頭の175秒だけで比較し直しました。
 
-[![冒頭175秒を選択した画面。左にR22の映像スコアとセンサーの欠測区間、右に4通りの入力で比較した結果を表示](images/indoor-windows/duration.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja#inWindow)
+[![冒頭175秒を選択した画面。左にR22の映像スコアとセンサーの欠測区間、右に4通りの入力で比較した結果を表示](images/indoor-windows/duration.ja.jpg)](https://vision.atrn.ai/plume.html?view=indoor&lang=ja#inWindow)
 
 **センサーを加えたときの差は広がりましたが、順位スコアは両方とも下がりました。** 映像だけでは93.3%から68.3%に、映像とセンサーを合わせると100.0%から88.3%に下がりました。差が6.7ポイントから20.0ポイントに広がったのは、映像だけの場合に、より大きく低下したためです。
 
@@ -33,17 +33,17 @@
 
 ## 区別できなくなっても平均が上がる例
 
-[0.25未満の映像スコアを0にしてみてください。](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart) 冒頭175秒に絞ると、8月10日の11件すべてで、炎と煙のスコアの95パーセンタイルがともに0になります。一時的に高いスコアが出ても、この集計値には残らないことがあります。
+[0.25未満の映像スコアを0にしてみてください。](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&rank=C&precision=cut#iwChart) 冒頭175秒に絞ると、8月10日の11件すべてで、炎と煙のスコアの95パーセンタイルがともに0になります。一時的に高いスコアが出ても、この集計値には残らないことがあります。
 
 <img src="images/indoor-windows/phone.ja.jpg" width="316" alt="8月10日の30組がすべて同点になっても、2日間の映像の順位スコアは75.0%に上がる例">
 
 - 元の集計では、燃焼実験が上回った10組と同点の2組で、30点中11点でした。
 - 変更後は30組すべてが同点で15点です。8月4日は4点満点のままなので、2日間の平均は68.3%から75.0%に上がります。
-- 変更したのは保存済みの映像スコアだけです。モデルの重みの数値精度や警報のしきい値を評価する実験ではありません。[元のスコアに戻して](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&rank=C#iwChart)、3つの欄の数を見比べてください。
+- 変更したのは保存済みの映像スコアだけです。モデルの重みの数値精度や警報のしきい値を評価する実験ではありません。[元のスコアに戻して](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&rank=C#iwChart)、3つの欄の数を見比べてください。
 
 ## ラベルを入れ替える理由
 
-[ブラウザで再計算](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&shuffle=1#iwControls)を押すと、日ごとの燃焼実験と対照実験の件数を変えずに、ラベルの付け方をすべて試せます。8月4日は5通り、8月10日は462通りです。元の組み合わせを含めて計2,310通りになります。評価日のラベルは学習には使いません。
+[ブラウザで再計算](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&shuffle=1#iwControls)を押すと、日ごとの燃焼実験と対照実験の件数を変えずに、ラベルの付け方をすべて試せます。8月4日は5通り、8月10日は462通りです。元の組み合わせを含めて計2,310通りになります。評価日のラベルは学習には使いません。
 
 ![冒頭175秒でセンサーを加えたときの差の分布。2,310通りのうち275通りで元の差と同じかそれ以上](images/indoor-windows/shuffle.ja.jpg)
 
@@ -56,7 +56,7 @@
 - 33回の実験について、全編と、冒頭・中央・末尾の60秒、120秒、175秒を調べました。10通りの区間それぞれで、映像スコアをそのまま使う、小数第2位に丸める、0.25未満を0に置き換える、という3通りを試し、計30条件を比較しました。
 - 映像には、YOLO26s 928で5秒に1枚ずつ求めた炎と煙のスコアを別々に使いました。センサーには6チャンネルごとに95パーセンタイルと5パーセンタイルの差を使いました。区間の起点と終点は映像とセンサーが両方そろう範囲で決めます。R22の末尾95秒はセンサーの欠測を補わず、全編の長さには含めています。
 - 評価する日を丸ごと外し、残りの日で2群の重みが等しくなるようにリッジ回帰を学習し直しました。標準化にも学習データだけを使いました。ブラウザは30条件と4通りの入力、33回の実験から得た符号付きスコア3,960件を照合します。ラベルの分布は、初めに保存済みの集計を示します。再計算すると、同点も含めてすべての値の度数を5つの分布で照合します。
-- [空室での対照実験を除く](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja&empty=0#iwChart)と、順位の集計だけが変わります。冒頭175秒では映像のみが65.6%、センサーのみと映像・センサーの併用はともに89.6%です。この1件を含めるかどうかで、併用とセンサーのみの差が変わります。
+- [空室での対照実験を除く](https://vision.atrn.ai/plume.html?view=indoor&lang=ja&empty=0#iwChart)と、順位の集計だけが変わります。冒頭175秒では映像のみが65.6%、センサーのみと映像・センサーの併用はともに89.6%です。この1件を含めるかどうかで、併用とセンサーのみの差が変わります。
 
 ## 再現手順
 

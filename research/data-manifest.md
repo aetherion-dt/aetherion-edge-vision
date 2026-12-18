@@ -2,7 +2,7 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
-[Switch how files are counted](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en#field-check) · [Registration, splits and independent review](field-intake.md)
+[Switch how files are counted](https://vision.atrn.ai/catalog.html?lang=en#field-check) · [Registration, splits and independent review](field-intake.md)
 
 
 **17 December 2026 · Development only.** The [close-up study](../docs/focus.md) adds a 12-second bridge excerpt and two stills. Including the original library, we have seen 41 excerpts from 37 recordings in 31 groups. We also exclude the two stills and four other originals screened during selection. No new recording qualifies for a blind test.
@@ -15,7 +15,7 @@ The original catalog snapshot follows.
 
 Reviewed 15 December 2026 · [Clip ledger](../media/provenance.json) · [Credits and terms](../media/SOURCES.md) · [Validation protocol](validation-protocol.md)
 
-**All 40 examples have already been examined.** We use them for demonstrations and repeatable diagnostics. We exclude them from any new test of generalization to unseen sites. The [library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en) links each excerpt to its source and related clips.
+**All 40 examples have already been examined.** We use them for demonstrations and repeatable diagnostics. We exclude them from any new test of generalization to unseen sites. The [library](https://vision.atrn.ai/catalog.html?lang=en) links each excerpt to its source and related clips.
 
 | Inventory | What we checked |
 |---|---|
@@ -28,9 +28,9 @@ Four additional sources are listed in [Distant views](../media/SOURCES.md#distan
 
 For example, `deck` and `platform` come from different parts of the same recording. We grouped them with `works`, `rig` and `crane` from the same construction site. The pairs `roof` and `facade`, and `crowd` and `crossing`, also share a source within each pair. The **composite** `paired` shows the same participant performing a staged fall and picking up an object, side by side.
 
-[![The source card links five excerpts from a construction site, two from the same recording.](../docs/images/cadence/origins.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en)
+[![The source card links five excerpts from a construction site, two from the same recording.](../docs/images/cadence/origins.jpg)](https://vision.atrn.ai/catalog.html?origin=deck&lang=en)
 
-Actual browser capture. The thumbnails are resized frames from four recordings by Acabashi. The screenshot is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Open this example](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=en) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
+Actual browser capture. The thumbnails are resized frames from four recordings by Acabashi. The screenshot is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Open this example](https://vision.atrn.ai/catalog.html?origin=deck&lang=en) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
 
 ## Releases and distribution
 
@@ -64,11 +64,11 @@ python3 research/media_audit.py --remote --cauca
 The first two commands run offline. The last uses curl to compare public metadata and CSVs only. To verify originals you already hold, name each file `<origin-key>.src` and pass its directory with `--originals`. Keep personal recordings and camera identifiers out of the public inventory.
 
 <!-- scene-audit -->
-[Which scenes merit a closer look?](scene-audit.md) · [Filter the scene records](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
+[Which scenes merit a closer look?](scene-audit.md) · [Filter the scene records](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0#source-audit)
 <!-- /scene-audit -->
 
 <!-- construction-labels -->
-[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
+[How many images contain at least two small boxes around people?](site-labels.md) · [Check the boundary choice](https://vision.atrn.ai/catalog.html?lang=en&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
 
 <!-- field-pair -->

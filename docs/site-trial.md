@@ -3,11 +3,11 @@
 **English**　·　[한국어](site-trial.ko.md)　·　[日本語](site-trial.ja.md)
 
 
-[Can the model see a hard hat from here?](focus.md) · [Open the bridge at 9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1)
+[Can the model see a hard hat from here?](focus.md) · [Open the bridge at 9 s](https://vision.atrn.ai/focus.html?lang=en&sample=bridge&at=9&slot=1)
 
 What can a model detect when people occupy little of a worksite image? We took one still from each of nine scene entries, eight construction scenes and one workshop. All have person annotations. The workbook describes helmet use for whole scenes. **It cannot tell us whether a particular person is wearing a helmet.**
 
-[Open the comparison](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) · [Two calls each · halves → overlap](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [Published selection](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [Explore both cameras](two-views.md)
+[Open the comparison](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) · [Two calls each · halves → overlap](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [Published selection](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [Explore both cameras](two-views.md)
 
 ![Person matches and four helmet-signal states for nine scenes, using recorded data only](images/field-pair/worksite.jpg)
 
@@ -41,24 +41,24 @@ Each row partitions the **same 21 small person boxes** at 0.35. The two PPE mode
 
 | Model | Layout | Helmet only | No-helmet only | Both | Neither |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n PPE | [Full frame](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
-| YOLO11n PPE | [Two halves](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=halves&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
-| YOLO11n PPE | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
-| YOLO11n PPE | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=grid&cut=0.35&scope=small&scene=0) | 2 | 0 | 0 | 19 |
-| YOLO26s PPE | [Full frame](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
-| YOLO26s PPE | [Two halves](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=halves&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
-| YOLO26s PPE | [Overlap](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
-| YOLO26s PPE | [Nine tiles](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=grid&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO11n PPE | [Full frame](https://vision.atrn.ai/worksite.html?lang=en&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
+| YOLO11n PPE | [Two halves](https://vision.atrn.ai/worksite.html?lang=en&view=halves&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
+| YOLO11n PPE | [Overlap](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
+| YOLO11n PPE | [Nine tiles](https://vision.atrn.ai/worksite.html?lang=en&view=grid&cut=0.35&scope=small&scene=0) | 2 | 0 | 0 | 19 |
+| YOLO26s PPE | [Full frame](https://vision.atrn.ai/worksite.html?lang=en&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
+| YOLO26s PPE | [Two halves](https://vision.atrn.ai/worksite.html?lang=en&view=halves&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO26s PPE | [Overlap](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO26s PPE | [Nine tiles](https://vision.atrn.ai/worksite.html?lang=en&view=grid&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
 
 ### What changes when three ambiguous scenes are set aside?
 
 After the sample was fixed, one visual review identified three images that warranted caution. A box overlaps a striped traffic marker in Video26. Two boxes overlap behind a person in Video29. In Video36 a small box covers the head and part of the upper body of someone close to the camera. We kept the original labels and registered this additional comparison before inference. The other six images may also contain ambiguous labels.
 
-[Review before inference](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bdcfb04616addfa72eea9be2bb914bcd7f1ac50e/research/site-labels.md) · [Explore 84 subsets](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [site-sensitivity-plan.json](../research/site-sensitivity-plan.json) · [site_sensitivity.py](../research/site_sensitivity.py)
+[Review before inference](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bdcfb04616addfa72eea9be2bb914bcd7f1ac50e/research/site-labels.md) · [Explore 84 subsets](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [site-sensitivity-plan.json](../research/site-sensitivity-plan.json) · [site_sensitivity.py](../research/site_sensitivity.py)
 
 **Helmet signals were concentrated in the flagged scenes.** At 0.35, overlapping crops yielded helmet-only signals for 3/21 small boxes with YOLO11n PPE and 1/21 with YOLO26s PPE. After removing the three images flagged before inference, neither model returned an assigned helmet or no-helmet signal for any of the remaining 15 boxes in either layout. Missing signals cannot establish whether someone wore a helmet.
 
-[![Match changes across 84 six-image subsets and the four helmet signal states for the six retained scenes](images/field-pair/worksite-review.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck)
+[![Match changes across 84 six-image subsets and the four helmet signal states for the six retained scenes](images/field-pair/worksite-review.jpg)](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=0#ws-recheck)
 
 The first two columns of counts use the six retained images and 15 small boxes. The last four columns cover all 84 ways to choose six of the nine images. Each comparison uses the same images for both layouts. More, tied and fewer count subsets. The range gives the smallest and largest changes in matches. Images recur in multiple subsets and the number of boxes varies. These are sensitivity checks, with no statistical inference.
 
@@ -78,7 +78,7 @@ python3 -m unittest -q test_site_sensitivity
 
 To try real inference, open the separate construction clip below, press Start on the browser AI page and compare the two models. You can select your own local file or grant camera access there. This **different clip** cannot verify the counts in this study.
 
-[YOLO11n PPE](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=en&model=ppe&clip=works) · [YOLO26s PPE](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=en&model=newppe&clip=works)
+[YOLO11n PPE](https://vision.atrn.ai/browser.html?lang=en&model=ppe&clip=works) · [YOLO26s PPE](https://vision.atrn.ai/browser.html?lang=en&model=newppe&clip=works)
 
 ## Design fixed before viewing the images
 
@@ -88,15 +88,15 @@ The [label audit](../research/site-labels.md) covered 12,135 image–label pairs
 
 | Scene | Source frame | Native dimensions | Candidates | Boxes | Small |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Video25](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=1) | 312 | 1920 × 1080 | 7 | 3 | 2 |
-| [Video26](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=2) | 287 | 1920 × 1080 | 2 | 2 | 2 |
-| [Video27](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=3) | 285 | 1920 × 1080 | 57 | 4 | 3 |
-| [Video29](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=4) | 345 | 1920 × 1080 | 1 | 3 | 2 |
-| [Video35](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=5) | 511 | 1920 × 1080 | 100 | 5 | 3 |
-| [Video36](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=6) | 242 | 1920 × 1080 | 1 | 3 | 2 |
-| [Video38](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=7) | 592 | 1920 × 1080 | 1 | 4 | 3 |
-| [Video47](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=8) | 538 | 1920 × 1080 | 4 | 3 | 2 |
-| [Video86](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=9) | 2955 | 1920 × 1080 | 5 | 3 | 2 |
+| [Video25](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=1) | 312 | 1920 × 1080 | 7 | 3 | 2 |
+| [Video26](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=2) | 287 | 1920 × 1080 | 2 | 2 | 2 |
+| [Video27](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=3) | 285 | 1920 × 1080 | 57 | 4 | 3 |
+| [Video29](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=4) | 345 | 1920 × 1080 | 1 | 3 | 2 |
+| [Video35](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=5) | 511 | 1920 × 1080 | 100 | 5 | 3 |
+| [Video36](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=6) | 242 | 1920 × 1080 | 1 | 3 | 2 |
+| [Video38](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=7) | 592 | 1920 × 1080 | 1 | 4 | 3 |
+| [Video47](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=8) | 538 | 1920 × 1080 | 4 | 3 | 2 |
+| [Video86](https://vision.atrn.ai/worksite.html?lang=en&view=squares&cut=0.35&scope=small&scene=9) | 2955 | 1920 × 1080 | 5 | 3 | 2 |
 
 Four layouts use one, two, two and nine calls per image. The two disjoint halves split at the middle. The overlapping windows each take 9/16 of the width and share the middle 1/8. After clipping, only centers on a window’s own side count. A center exactly on the midline belongs to the right. Grid tiles meet without overlap. Each view is processed at 640 × 640.
 

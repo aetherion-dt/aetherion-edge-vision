@@ -5,7 +5,7 @@ const { chromium, webkit } = require("playwright-core");
 const assert = require("node:assert/strict");
 const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const publicSite =
-  base.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  base.href === "https://vision.atrn.ai/";
 assert(
   publicSite ||
     (base.protocol === "http:" &&

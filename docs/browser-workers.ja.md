@@ -4,9 +4,9 @@
 
 4チャンネルの同時再生で、姿勢スコアが表示されたのは対象となる更新のうち、ワーカー1つで**0/348 (0.0%)**、2つで**1155/1315 (87.8%)**でした。事前に決めた条件をすべて満たした回数は**0/4 → 4/4**でした。1台のMacでスコアの表示頻度を測った短時間の試験です。判定の正しさは調べていません。
 
-[![7通りのチャンネル構成ごとに、ワーカー数と姿勢スコアの表示率、火災・車両・ヘルメットの観測機会を比較する実画面](images/browser-workers/pairs.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers)
+[![7通りのチャンネル構成ごとに、ワーカー数と姿勢スコアの表示率、火災・車両・ヘルメットの観測機会を比較する実画面](images/browser-workers/pairs.ja.jpg)](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers)
 
-[全28組を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja) · [計測結果](../outputs/worker-study.json) · [時刻の記録](../research/worker-runs.json)
+[全28組を比較](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) · [手元で実行](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja) · [計測結果](../outputs/worker-study.json) · [時刻の記録](../research/worker-runs.json)
 
 **ほかの映像はどうなったか。** 1秒間に異なるフレームを2回以上観測できる区間の割合は、ワーカー1つで47.0%–47.7%、2つで95.0%–100.0%でした。火災・車両・ヘルメットの3映像を各4組で測った範囲です。観測が2回あっても、見逃しは起こり得ます。
 
@@ -14,13 +14,13 @@
 
 | 使用チャンネル | ワーカー1つ | ワーカー2つ |
 | --- | ---: | ---: |
-| 火災 · 車両 · ヘルメット · 姿勢 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) |
-| 火災 · 車両 · 姿勢 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=124&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=124&workers=2&block=1&basis=frame#workers) |
-| 火災 · ヘルメット · 姿勢 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=134&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=134&workers=2&block=1&basis=frame#workers) |
-| 車両 · ヘルメット · 姿勢 | [0/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=234&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=234&workers=2&block=1&basis=frame#workers) |
-| 火災 · 姿勢 | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=14&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=14&workers=2&block=1&basis=frame#workers) |
-| 車両 · 姿勢 | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=24&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=24&workers=2&block=1&basis=frame#workers) |
-| ヘルメット · 姿勢 | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=34&workers=1&block=1&basis=frame#workers) | [4/4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=34&workers=2&block=1&basis=frame#workers) |
+| 火災 · 車両 · ヘルメット · 姿勢 | [0/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) |
+| 火災 · 車両 · 姿勢 | [0/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=124&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=124&workers=2&block=1&basis=frame#workers) |
+| 火災 · ヘルメット · 姿勢 | [0/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=134&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=134&workers=2&block=1&basis=frame#workers) |
+| 車両 · ヘルメット · 姿勢 | [0/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=234&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=234&workers=2&block=1&basis=frame#workers) |
+| 火災 · 姿勢 | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=14&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=14&workers=2&block=1&basis=frame#workers) |
+| 車両 · 姿勢 | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=24&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=24&workers=2&block=1&basis=frame#workers) |
+| ヘルメット · 姿勢 | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=34&workers=1&block=1&basis=frame#workers) | [4/4](https://vision.atrn.ai/timing.html?lang=ja&feeds=34&workers=2&block=1&basis=frame#workers) |
 
 ## 観測機会の数え方
 
@@ -39,14 +39,14 @@
 
 | 組 | 試行 | ワーカー数 | 表示 | 新規/秒 | 姿勢の間隔 P95, ms | 火災 | 車両 | ヘルメット | 条件達成 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=1&block=1&basis=frame#workers) | 1 | 0/88 | 0.00 | 671.8 | 47.7% | 47.5% | 47.5% | 13/16 |
-| 1 | [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) | 2 | 300/340 | 2.58 | 175.9 | 100.0% | 100.0% | 100.0% | 16/16 |
-| 2 | [23](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=2&basis=frame#workers) | 2 | 280/320 | 2.47 | 196.2 | 95.0% | 95.5% | 95.3% | 16/16 |
-| 2 | [24](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=1&block=2&basis=frame#workers) | 1 | 0/86 | 0.00 | 673.3 | 47.2% | 47.6% | 47.0% | 13/16 |
-| 3 | [33](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=1&block=3&basis=frame#workers) | 1 | 0/88 | 0.00 | 672.9 | 47.5% | 47.0% | 47.5% | 13/16 |
-| 3 | [34](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=3&basis=frame#workers) | 2 | 294/334 | 2.50 | 181.8 | 100.0% | 99.9% | 99.9% | 16/16 |
-| 4 | [55](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=2&block=4&basis=frame#workers) | 2 | 281/321 | 2.42 | 189.1 | 96.9% | 97.0% | 97.2% | 16/16 |
-| 4 | [56](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&feeds=1234&workers=1&block=4&basis=frame#workers) | 1 | 0/86 | 0.00 | 675.6 | 47.2% | 47.3% | 47.1% | 13/16 |
+| 1 | [1](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=1&block=1&basis=frame#workers) | 1 | 0/88 | 0.00 | 671.8 | 47.7% | 47.5% | 47.5% | 13/16 |
+| 1 | [2](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=1&basis=frame#workers) | 2 | 300/340 | 2.58 | 175.9 | 100.0% | 100.0% | 100.0% | 16/16 |
+| 2 | [23](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=2&basis=frame#workers) | 2 | 280/320 | 2.47 | 196.2 | 95.0% | 95.5% | 95.3% | 16/16 |
+| 2 | [24](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=1&block=2&basis=frame#workers) | 1 | 0/86 | 0.00 | 673.3 | 47.2% | 47.6% | 47.0% | 13/16 |
+| 3 | [33](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=1&block=3&basis=frame#workers) | 1 | 0/88 | 0.00 | 672.9 | 47.5% | 47.0% | 47.5% | 13/16 |
+| 3 | [34](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=3&basis=frame#workers) | 2 | 294/334 | 2.50 | 181.8 | 100.0% | 99.9% | 99.9% | 16/16 |
+| 4 | [55](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=2&block=4&basis=frame#workers) | 2 | 281/321 | 2.42 | 189.1 | 96.9% | 97.0% | 97.2% | 16/16 |
+| 4 | [56](https://vision.atrn.ai/timing.html?lang=ja&feeds=1234&workers=1&block=4&basis=frame#workers) | 1 | 0/86 | 0.00 | 675.6 | 47.2% | 47.3% | 47.1% | 13/16 |
 
 全56回で表示更新は**28,990件**、動画の繰り返し境界は1,253件、破棄した応答は552件でした。古い区間の結果が遅れて表示された例は0件です。4チャンネルでの入力から画面要素更新までの遅延の95パーセンタイルは、ワーカー1つで182.5–183.4 ms、2つで181.2–195.1 msでした。2つのワーカーで結果が表示された処理のうち、2件が同時に進行していた時間は60秒中56.79–57.41秒です。転送や待機も含みます。CPU使用率、消費電力、ディスプレイの表示遅延は測っていません。
 
@@ -56,7 +56,7 @@
 
 実行リンクからAIを開始すると、同梱の公開動画4本を使ってブラウザ内でONNXモデルが動きます。この試験はカメラやローカルファイルへのアクセスを要求しません。下の画像は別途実行して撮影したものです。上の比較表には保存した結果を使います。実行中は最初の1分間を累積し、その後は直近60秒間を表示します。
 
-[![Chromeでワーカーを2つ使い、WASM推論を実行した画面](images/browser-workers/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja)
+[![Chromeでワーカーを2つ使い、WASM推論を実行した画面](images/browser-workers/live.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ja)
 
 ## モデルなしで再計算
 

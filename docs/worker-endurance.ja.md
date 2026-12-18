@@ -7,18 +7,18 @@
 
 16項目をすべて満たしたのは、ワーカー1つで **60分中0分**、2つで **60分中60分** でした。30分を通して合格したのはそれぞれ **2回中0回**、**2回中2回** です。2回とも合格した場合に限り、継続の基準を満たします。同じMac 1台で公開映像4本を繰り返し再生した結果です。
 
-[![30分間の試験4回と、同じ分におけるワーカー数別の条件判定を示す実際の画面](images/browser-workers/long.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
+[![30分間の試験4回と、同じ分におけるワーカー数別の条件判定を示す実際の画面](images/browser-workers/long.ja.jpg)](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
 
-[全120分を比較](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [最後の1分間の処理時間](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=30&longMeasure=delay#worker-minutes)
+[全120分を比較](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [最後の1分間の処理時間](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=30&longMeasure=delay#worker-minutes)
 
 スコアを表示できる姿勢更新のうち実際に表示された割合は、ワーカー1つで 0/5,251 (0.0%)、2つで 17,582/19,798 (88.8%) でした。処理の速さによって対象となる更新回数が変わります。全体の表示率が高くても、基準を満たさなかった分の判定は変えません。検出精度は別の試験で評価する必要があります。
 
 | 試験 | ワーカー数 | 全項目合格 | 最長連続合格（分） | 最低表示率 | 表示率の中央値 | 画面更新 | 入力から更新のP95（ms） |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,577 | 182.8 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.7% | 89.1% | 20,559 | 187.2 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.8% | 89.1% | 20,586 | 186.4 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,533 | 183.5 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,577 | 182.8 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.7% | 89.1% | 20,559 | 187.2 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.8% | 89.1% | 20,586 | 186.4 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,533 | 183.5 |
 
 試験番号を選ぶと、最初に基準を下回った分が開きます。全項目を満たした場合は1分目です。最低表示率と中央値には各分の表示率30個を使いました。入力から更新までの時間は、ブラウザーが表示要素を書き換えるまでを測りました。
 
@@ -28,10 +28,10 @@
 
 | 試験 | ワーカー数 | 姿勢の間隔 | 表示率 | 新規スコア | 他画面の間隔 | 観測条件1つ以上 | 比較不可 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
 
 ### 最初と最後の5分間
 
@@ -39,10 +39,10 @@
 
 | 試験 | ワーカー数 | 表示率・最初 | 表示率・最後 | 差（ポイント） | 更新・最初 | 更新・最後 | 差 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 353.0 | 353.0 | 0.00 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.7% | 88.8% | +0.11 | 682.4 | 685.6 | +3.20 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.8% | 88.9% | +0.09 | 685.2 | 687.4 | +2.20 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 350.2 | 352.8 | +2.60 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 353.0 | 353.0 | 0.00 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.7% | 88.8% | +0.11 | 682.4 | 685.6 | +3.20 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.8% | 88.9% | +0.09 | 685.2 | 687.4 | +2.20 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 350.2 | 352.8 | +2.60 |
 
 ### ブラウザーで測った更新間隔
 
@@ -50,22 +50,22 @@
 
 | 試験 | 画面 | 開始から（ms） | 終了まで（ms） | 間隔P95（ms） | 最長間隔（ms） | ループ境界 | 破棄 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 193.1 | 385.4 | 673.6 | 1345.3 | 200 | 53 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 348.7 | 230.9 | 673.6 | 1350.7 | 225 | 60 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 500.2 | 78.4 | 673.7 | 1343.1 | 200 | 47 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 673.0 | 568.0 | 674.9 | 1344.9 | 276 | 78 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 43.9 | 204.4 | 518.4 | 1051.0 | 200 | 80 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 197.8 | 45.9 | 518.5 | 1039.8 | 225 | 65 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 346.9 | 391.1 | 520.2 | 1033.0 | 200 | 70 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 45.3 | 103.3 | 189.2 | 391.3 | 277 | 189 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 159.6 | 5.9 | 516.7 | 1061.9 | 200 | 74 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 317.5 | 340.0 | 515.3 | 1042.4 | 225 | 67 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 469.8 | 187.3 | 516.8 | 1028.7 | 200 | 64 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 152.5 | 91.0 | 188.5 | 380.0 | 277 | 193 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 167.6 | 595.6 | 678.3 | 1371.6 | 200 | 63 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 324.8 | 439.1 | 678.5 | 1350.4 | 225 | 62 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 478.7 | 287.2 | 678.1 | 1353.5 | 200 | 59 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 658.1 | 112.3 | 678.5 | 1375.0 | 276 | 70 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 193.1 | 385.4 | 673.6 | 1345.3 | 200 | 53 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 348.7 | 230.9 | 673.6 | 1350.7 | 225 | 60 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 500.2 | 78.4 | 673.7 | 1343.1 | 200 | 47 |
+| [1](https://vision.atrn.ai/timing.html?lang=ja&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 673.0 | 568.0 | 674.9 | 1344.9 | 276 | 78 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 43.9 | 204.4 | 518.4 | 1051.0 | 200 | 80 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 197.8 | 45.9 | 518.5 | 1039.8 | 225 | 65 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 346.9 | 391.1 | 520.2 | 1033.0 | 200 | 70 |
+| [2](https://vision.atrn.ai/timing.html?lang=ja&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 45.3 | 103.3 | 189.2 | 391.3 | 277 | 189 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 159.6 | 5.9 | 516.7 | 1061.9 | 200 | 74 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 317.5 | 340.0 | 515.3 | 1042.4 | 225 | 67 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 469.8 | 187.3 | 516.8 | 1028.7 | 200 | 64 |
+| [3](https://vision.atrn.ai/timing.html?lang=ja&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 152.5 | 91.0 | 188.5 | 380.0 | 277 | 193 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 火災 | 167.6 | 595.6 | 678.3 | 1371.6 | 200 | 63 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 車両 | 324.8 | 439.1 | 678.5 | 1350.4 | 225 | 62 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | ヘルメット | 478.7 | 287.2 | 678.1 | 1353.5 | 200 | 59 |
+| [4](https://vision.atrn.ai/timing.html?lang=ja&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 姿勢 | 658.1 | 112.3 | 678.5 | 1375.0 | 276 | 70 |
 
 ### 公開記録で検算する
 
@@ -85,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - 時刻の記録 SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- 集計結果 SHA-256　`cc504734bfda088fd246b62ab48983b75002763f15f2f386b1500802a9e0e227`
+- 集計結果 SHA-256　`ac3dc42d110f79324db18a47e03e6a7c090f83d98f31b2060fd511b944564287`
 
 ## 測定前に決めた試験方法
 <!-- /half-hour-workers -->

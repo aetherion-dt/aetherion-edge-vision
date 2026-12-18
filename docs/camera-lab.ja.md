@@ -2,11 +2,11 @@
 
 [English](camera-lab.md) · [한국어](camera-lab.ko.md) · **日本語**
 
-[姿勢推定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ja)　·　[計算済みの250コマを見る](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja)　·　[同じ範囲で実行](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ja)
+[姿勢推定を比較](https://vision.atrn.ai/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ja)　·　[計算済みの250コマを見る](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ja)　·　[同じ範囲で実行](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ja)
 
 > **研究用の公開版です。実際の安全判断や緊急通報には使用しないでください。**
 
-**[何度ずらしても同じ位置に出る関節は、正しいのか](pose-check.ja.md)** · [3種類を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=ja) · [検証グラフ](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ja)
+**[何度ずらしても同じ位置に出る関節は、正しいのか](pose-check.ja.md)** · [3種類を比較](https://vision.atrn.ai/browser.html?study=torso&layout=trio&detail=1&lang=ja) · [検証グラフ](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=ja)
 
 **まずは駅の通路で試します。** 上の比較画面で2.80秒の場面を実行し、一人の上で境界線を動かします。**2画面** にすると、その人に対する二つの推定を同時に見られます。画面の幅が狭いときは上下に並びます。追跡番号はAとBで別々に振り、実行の終了時に破棄します。
 
@@ -23,27 +23,27 @@
 
 **骨格のみ** では、映像と位置確認用の小画面の両方から元画像を隠します。推論には端末内の画素を使います。一時停止中も接続は続きます。四角い終了ボタンで接続を切り、画像・追跡番号・観測履歴を消去します。タブを隠した場合も、手元の動画やカメラの処理は終了します。共有できるのは公開サンプルの設定だけです。
 
-**別の解析も試せます。** [ヘルメット](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=newppe&clip=bridge&pair=1&lang=ja)、[車両](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=newcar&clip=tipper&pair=1&lang=ja)、[炎](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor&lang=ja)から選びます。ヘルメット・炎・煙を単一モデルで調べるときは、小さな領域にも同じモデルを適用できます。未着用の信号がなくても着用を確認したことにはなりません。炎や煙の候補も元の映像を見て確認してください。
+**別の解析も試せます。** [ヘルメット](https://vision.atrn.ai/browser.html?model=newppe&clip=bridge&pair=1&lang=ja)、[車両](https://vision.atrn.ai/browser.html?model=newcar&clip=tipper&pair=1&lang=ja)、[炎](https://vision.atrn.ai/browser.html?model=fire&clip=windsor&lang=ja)から選びます。ヘルメット・炎・煙を単一モデルで調べるときは、小さな領域にも同じモデルを適用できます。未着用の信号がなくても着用を確認したことにはなりません。炎や煙の候補も元の映像を見て確認してください。
 
 ## 推論結果の読み方
 
-ブラウザが取り込んだ1コマをワーカーが両モデルに順番に渡します。**水平姿勢** はその瞬間だけを見ます。**転倒候補** では、同じ追跡区間で直前に体を起こしていたか、腰が下がったか、水平姿勢が続いたかも確認します。両モデルで追跡と転倒の規則は共通ですが、関節の座標は別々に推定します。規則だけを変える場合は[同じ関節座標の系列](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?clip=forward&tick=20&lang=ja)を使ってください。
+ブラウザが取り込んだ1コマをワーカーが両モデルに順番に渡します。**水平姿勢** はその瞬間だけを見ます。**転倒候補** では、同じ追跡区間で直前に体を起こしていたか、腰が下がったか、水平姿勢が続いたかも確認します。両モデルで追跡と転倒の規則は共通ですが、関節の座標は別々に推定します。規則だけを変える場合は[同じ関節座標の系列](https://vision.atrn.ai/dropouts.html?clip=forward&tick=20&lang=ja)を使ってください。
 
-肩や腰のスコアが低ければ判定を保留します。見逃した人には枠自体が表示されないこともあります。再生に合わせるとコマを飛ばす場合があります。ファイルを0.2秒刻みで調べる設定は、結果を待ってから次の時刻に進みます。実時間で毎秒5回の更新を保証するものではありません。手動で時刻を変えると追跡をリセットします。[時間間隔の実験](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?study=elapsed&cam=24&pace=early&mask=1&step=3&lang=ja)で不規則な観測を比較できます。
+肩や腰のスコアが低ければ判定を保留します。見逃した人には枠自体が表示されないこともあります。再生に合わせるとコマを飛ばす場合があります。ファイルを0.2秒刻みで調べる設定は、結果を待ってから次の時刻に進みます。実時間で毎秒5回の更新を保証するものではありません。手動で時刻を変えると追跡をリセットします。[時間間隔の実験](https://vision.atrn.ai/bands.html?study=elapsed&cam=24&pace=early&mask=1&step=3&lang=ja)で不規則な観測を比較できます。
 
 ## 中央を拡大すると何が変わるか
 
 全景の960 × 540画素と、中央を切り出した320 × 180画素を、それぞれ640 × 640の入力に収めます。元の画像の細部は増えません。中央を切り出すと入力の中で作業員が大きくなり、周囲の情報が減ります。ミント色の枠は、両方で評価する同じ288 × 144画素の領域です。
 
-[![計算済みの実験で全景と拡大、共通の評価範囲、モデル別の時間軸を表示。](images/camera-lab/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja)
+[![計算済みの実験で全景と拡大、共通の評価範囲、モデル別の時間軸を表示。](images/camera-lab/study.ja.jpg)](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ja)
 
 **61番と149番のコマでは結果が入れ替わります。** 中央を拡大した2.447秒では、YOLO11nは4方向で一致し、YOLO26nには条件を満たす枠がありません。5.976秒ではYOLO26nが3方向で一致し、YOLO11nには該当する枠がありません。合計だけではこの違いを見落とします。
 
-[#61 · 2.447 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=61&metric=repeat&lang=ja)　·　[#101 · 4.051 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ja)　·　[#149 · 5.976 s](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=149&metric=repeat&lang=ja)
+[#61 · 2.447 s](https://vision.atrn.ai/browser.html?study=crop&frame=61&metric=repeat&lang=ja)　·　[#101 · 4.051 s](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ja)　·　[#149 · 5.976 s](https://vision.atrn.ai/browser.html?study=crop&frame=149&metric=repeat&lang=ja)
 
 保存した実験は全コマで両モデルを比べます。その下の実行ボタンを押すとブラウザで改めて計算します。再生位置にはコマの表示区間の中央を指定します。101番は **4.051秒** に始まるため、指定時刻は **4.071秒** となり、画面には4.07秒と表示されます。デコーダー、色変換、推論の実行環境によってスコアが変わることがあります。
 
-[![同じ中央の3倍表示でChromeが推論した画面。このコマではYOLO11nが4/4、YOLO26nが3/4。](images/camera-lab/shift.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ja)
+[![同じ中央の3倍表示でChromeが推論した画面。このコマではYOLO11nが4/4、YOLO26nが3/4。](images/camera-lab/shift.ja.jpg)](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&zoom=3&at=4.071&inspect=1&panes=both&lang=ja)
 
 <sub>工事現場の2枚の画面には[Arman Keresh、IITU v1](https://data.mendeley.com/datasets/ww7rt2rnk6/1)のS09を使用しました。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。374～623番を切り出して無音で再エンコードし、説明や解析結果を加えています。4方向への移動は人工的に加えたものです。</sub>
 

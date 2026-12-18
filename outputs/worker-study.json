@@ -5662,9 +5662,9 @@
     }
   ],
   "analysisSHA256": {
-    "research/verify_workers.py": "dc99aea73ffeb9fc131385a7bdce1a6a91634a8b478b6c8c53e33f7f969574f2",
+    "research/verify_workers.py": "28e8e451dce8654a8f68227803224c2644a41e03bd256bf1cc14381a7beba91f",
     "research/verify_frame_clock.py": "2648e348de9610d2555ea280d8f75ab82a3ca0b131db0acf072ae8fcfa197dd5",
-    "research/verify_slots.py": "323e618056e7ec3cdad4c262d693804b6a43266af4be87c2b0f019e07fafcf55",
+    "research/verify_slots.py": "692d162e22a7227a92eaf4fbe0a359fb9fe8a462bad43160bcd1ef7e754d03a3",
     "research/slot_windows.py": "10f8acdb54009caa09ebadc8d6cec6353e0b93f1e73122571bec8ba2f9af1543"
   },
   "traceSHA256": "9e4605ec1504f94dde5f05e198d3d1b50139b9e9e0a2b4a784061baf95abeec1"

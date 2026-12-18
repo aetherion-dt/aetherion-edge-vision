@@ -2,11 +2,11 @@
 
 [English](camera-check.md) · [한국어](camera-check.ko.md) · [日本語](camera-check.ja.md)
 
-[**웹캠 없이 직접 점검**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko) · [내 영상이나 카메라로 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko) · [프레임 시각 실험](frame-clock.ko.md)
+[**웹캠 없이 직접 점검**](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko) · [내 영상이나 카메라로 관제](https://vision.atrn.ai/dispatch.html?lang=ko) · [프레임 시각 실험](frame-clock.ko.md)
 
 **영상은 합성이고, AI는 시작 버튼을 누르면 브라우저에서 실제로 실행됩니다.** 화면에 보이는 눈금과 색상표는 이 기기에서 만듭니다. 점검 화면을 여는 것만으로 카메라를 찾거나 권한을 요청하지 않습니다.
 
-[![합성 신호를 재개한 뒤 첫 추론 결과가 들어온 한국어 화면. 아래 두 줄에서 입력과 출력의 빈 구간을 볼 수 있습니다.](images/camera-check/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko)
+[![합성 신호를 재개한 뒤 첫 추론 결과가 들어온 한국어 화면. 아래 두 줄에서 입력과 출력의 빈 구간을 볼 수 있습니다.](images/camera-check/live.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko)
 
 ## 직접 해 보기
 
@@ -15,7 +15,7 @@
 3. **입력 재개**를 누릅니다. 버튼을 누른 순간부터 재개한 입력의 첫 결과를 페이지에 쓸 때까지의 시간이 표시됩니다.
 4. **연결 해제**와 **다시 연결**을 차례로 누릅니다. 이번에는 기존 영상 트랙을 종료하고 새로 만듭니다. **종료 및 삭제**를 누르면 입력과 추론이 종료되고 기록이 지워집니다.
 
-[![입력을 중단한 밝은 테마 화면. 이전 판정은 지워지고 재개 버튼이 나타납니다.](images/camera-check/pause.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko)
+[![입력을 중단한 밝은 테마 화면. 이전 판정은 지워지고 재개 버튼이 나타납니다.](images/camera-check/pause.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko)
 
 ## 숫자 읽는 법
 
@@ -32,7 +32,7 @@
 
 ## 내 영상을 연결할 때
 
-[통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ko)에서 사용할 채널의 입력과 모델을 선택합니다. **메타데이터만 보관**을 켜면 이벤트 이미지가 남지 않습니다. 카메라 접근을 허용한 뒤 **AI 시작**을 누릅니다. 사용할 권한이 있는 영상만 열고 작업이 끝나면 **종료 및 삭제**를 누르세요. 필요한 검토 결과는 종료 전에 내보내세요.
+[통합 관제](https://vision.atrn.ai/dispatch.html?lang=ko)에서 사용할 채널의 입력과 모델을 선택합니다. **메타데이터만 보관**을 켜면 이벤트 이미지가 남지 않습니다. 카메라 접근을 허용한 뒤 **AI 시작**을 누릅니다. 사용할 권한이 있는 영상만 열고 작업이 끝나면 **종료 및 삭제**를 누르세요. 필요한 검토 결과는 종료 전에 내보내세요.
 
 - ‘카메라 권한 없음’이 뜨면 브라우저의 사이트 권한을 확인하고 입력을 다시 선택합니다. ‘카메라 연결 끊김’이 뜨면 장치를 다시 연결한 뒤 선택합니다.
 - 브라우저가 지원하면 영상 트랙에서 최신 프레임을 직접 읽습니다. 교체되거나 사용한 프레임은 해제합니다. 미리보기 영상을 사용하는 환경에서 입력이 멈추면 해당 채널을 화면 안으로 스크롤하세요.

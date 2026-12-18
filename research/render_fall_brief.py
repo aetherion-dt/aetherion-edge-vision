@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOST = "https://aetherion-dt.github.io/aetherion-edge-vision/"
+HOST = "https://vision.atrn.ai/"
 GIT = "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/"
 LOCALES = {"en": "", "ko": ".ko", "ja": ".ja"}
 LANGS = ["English", "한국어", "日本語"]
@@ -194,7 +194,7 @@ def page(lang):
         return (f'<footer><div>{left}</div><div>{right}</div><span>{i} / 2</span></footer>')
     a1 = f'<a href="{clips_url}">{follow} ↗</a>'
     a2 = f'<a href="{alerts_url}">{view_alerts} ↗</a>'
-    a3 = f'<a href="{canonical}">{online} ↗</a>'
+    a3 = f'<a href="{file}">{online} ↗</a>'
     a4 = f'<a href="{note}">{sources} ↗</a>'
     brand = f'<a class="name" href="./?lang={lang}"><span aria-hidden="true"></span>Aetherion Edge Vision</a>'
     return f'''<!doctype html>

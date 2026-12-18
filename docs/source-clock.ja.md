@@ -2,7 +2,7 @@
 
 # 20秒の映像が0.02秒と計算されたのはなぜ？
 
-[**時刻を比較 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg#source-clock)
+[**時刻を比較 ↗**](https://vision.atrn.ai/catalog.html?lang=ja&clock=walkway&using=avg#source-clock)　·　[間隔が延びた瞬間](https://vision.atrn.ai/catalog.html?lang=ja&clock=factory4&using=avg&packet=21#source-clock)　·　[除外したタイムラプス](https://vision.atrn.ai/catalog.html?lang=ja&clock=park&using=avg#source-clock)
 
 空港の映像では、ffprobe 8.1.1が返す`avg_frame_rate`は`30000/1`です。599区間をこの値で割ると0.01997秒です。実際に映像パケット600個の最初と最後の表示時刻（PTS）を引くと**19.987秒**になります。この映像では`r_frame_rate = 30000/1001`に切り替えると誤差は1ms未満です。一方、駅のコンコースの映像ではどちらを使っても同じ誤差が生じます。
 
@@ -27,15 +27,15 @@
 
 | ファイル | パケット数 | 記録時間（秒） | avg_frame_rate | 誤差（ms） | 24と仮定（ms） |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [工場01](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory1&using=avg&packet=322#source-clock) | 323 | 12.968184 | 2483/100 | 0 | +448.483 |
-| [工場02](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory2&using=avg&packet=299#source-clock) | 300 | 11.960000 | 25/1 | 0 | +498.333 |
-| [工場03](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory3&using=avg&packet=238#source-clock) | 239 | 9.585179 | 2483/100 | 0 | +331.487 |
-| [工場04](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=factory4&using=avg&packet=227#source-clock) | 228 | 9.108984 | 2918400/117107 | −0.127 | +349.349 |
-| [空港](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=walkway&using=avg&packet=599#source-clock) | 600 | 19.987000 | 30000/1 | −19967.033 | — |
-| [地下通路](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=tunnel&using=avg&packet=2448#source-clock) | 2449 | 97.920000 | 25/1 | 0 | — |
-| [駅構内](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=concourse&using=avg&packet=604#source-clock) | 605 | 10.209000 | 21902/339 | −860.265 | — |
-| [駐車場](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=parking&using=avg&packet=1909#source-clock) | 1910 | 63.633000 | 30/1 | +0.333 | — |
-| [タイムラプス](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&clock=park&using=avg&packet=920#source-clock) | 921 | 30.697000 | 2997/100 | +0.364 | — |
+| [工場01](https://vision.atrn.ai/catalog.html?lang=ja&clock=factory1&using=avg&packet=322#source-clock) | 323 | 12.968184 | 2483/100 | 0 | +448.483 |
+| [工場02](https://vision.atrn.ai/catalog.html?lang=ja&clock=factory2&using=avg&packet=299#source-clock) | 300 | 11.960000 | 25/1 | 0 | +498.333 |
+| [工場03](https://vision.atrn.ai/catalog.html?lang=ja&clock=factory3&using=avg&packet=238#source-clock) | 239 | 9.585179 | 2483/100 | 0 | +331.487 |
+| [工場04](https://vision.atrn.ai/catalog.html?lang=ja&clock=factory4&using=avg&packet=227#source-clock) | 228 | 9.108984 | 2918400/117107 | −0.127 | +349.349 |
+| [空港](https://vision.atrn.ai/catalog.html?lang=ja&clock=walkway&using=avg&packet=599#source-clock) | 600 | 19.987000 | 30000/1 | −19967.033 | — |
+| [地下通路](https://vision.atrn.ai/catalog.html?lang=ja&clock=tunnel&using=avg&packet=2448#source-clock) | 2449 | 97.920000 | 25/1 | 0 | — |
+| [駅構内](https://vision.atrn.ai/catalog.html?lang=ja&clock=concourse&using=avg&packet=604#source-clock) | 605 | 10.209000 | 21902/339 | −860.265 | — |
+| [駐車場](https://vision.atrn.ai/catalog.html?lang=ja&clock=parking&using=avg&packet=1909#source-clock) | 1910 | 63.633000 | 30/1 | +0.333 | — |
+| [タイムラプス](https://vision.atrn.ai/catalog.html?lang=ja&clock=park&using=avg&packet=920#source-clock) | 921 | 30.697000 | 2997/100 | +0.364 | — |
 
 ## どの時刻を基準にするか
 
@@ -49,7 +49,7 @@ FFmpeg · [AVPacket](https://ffmpeg.org/doxygen/trunk/structAVPacket.html) · [A
 
 生産現場の資料は、配布全体でSHA-256が一度しか出ない学習フォルダの項目に限りました。記録したシードで4分類ごとに並べ替え、先頭の各1本を選びました。4本とも配布元のハッシュと一致しています。1施設の少数例なので事象の頻度は推定できません。
 
-掘削工事の映像用圧縮ファイル4件で、最初にヘッダーだけを読んでMP4の項目を12、22、6、2件確認しました。後日、別の調査で42件をすべて展開して調べました。ここで扱った原本9件とは別に集計しています。 [パケットの検査と除外基準](field-streams.ja.md) · [合成例で表示順を確認 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams)
+掘削工事の映像用圧縮ファイル4件で、最初にヘッダーだけを読んでMP4の項目を12、22、6、2件確認しました。後日、別の調査で42件をすべて展開して調べました。ここで扱った原本9件とは別に集計しています。 [パケットの検査と除外基準](field-streams.ja.md) · [合成例で表示順を確認 ↗](https://vision.atrn.ai/catalog.html?lang=ja&archive=0&frame=4#field-streams)
 
 検証コードはApache-2.0です。モデルの重みは使用していません。相対間隔、計算結果、抽出規則を公開しました。映像、音声、絶対時刻、工場映像ごとのファイル識別子は含めていません。原本にはそれぞれの利用条件が適用されます。
 

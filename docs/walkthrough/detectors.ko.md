@@ -2,13 +2,13 @@
 
 [English](detectors.md) · **한국어** · [日本語](detectors.ja.md)
 
-[← 프로젝트 개요](../../README.ko.md)　·　[데모 찾기 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)　·　실험 안내 6 / 7
+[← 프로젝트 개요](../../README.ko.md)　·　[데모 찾기 ↗](https://vision.atrn.ai/explore.html?lang=ko)　·　실험 안내 6 / 7
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
 ## 어디를 확대할지 학습할 수 있을까요?
 
-[**두 방법 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko) · [새로 찾은 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&filter=gain#slStudy) · [RF-DETR이 놓친 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [검출기 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf) · [장면에 적용](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1)
+[**두 방법 비교**](https://vision.atrn.ai/selector.html?lang=ko) · [새로 찾은 경우](https://vision.atrn.ai/selector.html?lang=ko&filter=gain#slStudy) · [RF-DETR이 놓친 경우](https://vision.atrn.ai/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [검출기 바꾸기](https://vision.atrn.ai/selector.html?lang=ko&detector=rf) · [장면에 적용](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1)
 
 RF-DETR Seg Nano를 선택하고 새로 놓친 경우와 찾은 경우를 하나씩 고르세요. 위치도에서 구역을 바꾸고 A와 B를 전환해 보세요. 그런 다음 다른 장면에서 AI를 직접 실행하세요. 비교 화면은 저장한 예측으로 재집계하고, 실행 예시에서는 요청할 때 기기에서 검출기를 돌립니다.
 
@@ -16,7 +16,7 @@ RF-DETR Seg Nano를 선택하고 새로 놓친 경우와 찾은 경우를 하나
 
 ## 다른 장면 네 쌍에서 한 구역 더 보기
 
-[**비교 화면 열기**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1#zStudy) · [구역 선택 분포](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=maps#zStudy) · [CPU 소요 시간](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=times#zStudy) · [브라우저에서 검산](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&study=1&detail=verify#zStudy)
+[**비교 화면 열기**](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy) · [구역 선택 분포](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=maps#zStudy) · [CPU 소요 시간](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=times#zStudy) · [브라우저에서 검산](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=verify#zStudy)
 
 장면 한 쌍을 고르고 높이 구간을 바꿔 보세요. 자동으로 고른 결과와 15곳의 평균을 비교하세요. 두 번째 모델에서도 짝을 찾지 못한 예측이 같은 방향으로 변하는지 확인하세요. 재집계 단추를 누르면 시각별로 어떤 상자가 일치했는지 볼 수 있습니다.
 
@@ -42,9 +42,9 @@ RF-DETR Seg Nano를 선택하고 새로 놓친 경우와 찾은 경우를 하나
 
 ![Chrome으로 측정한 YOLO26s 결과. 작은 사람 적중이 190건에서 283건으로, 오탐은 96건에서 105건으로 늘었습니다. 왼쪽 그림은 세로 사진이 모델 입력에서 차지하는 영역입니다.](../images/guide/input.ko.jpg)
 
-[브라우저 측정값 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko#input-path) · [사진별 집계](../../outputs/browser-inputs.json) · [실험 설계](../../research/browser-input-plan.json)
+[브라우저 측정값 비교](https://vision.atrn.ai/evidence.html?lang=ko#input-path) · [사진별 집계](../../outputs/browser-inputs.json) · [실험 설계](../../research/browser-input-plan.json)
 
-**16:9 카메라에서도 그만큼 더 찾을까요?** YOLO26s의 적중 수가 총 93건 늘었고 그중 91건은 가로가 세로의 1.6배 미만인 사진에서 나왔습니다. 16:9와의 차이가 1% 이내인 사진은 8장뿐이었습니다. 이 사진에서 YOLO26s는 두 입력 방식 모두 작은 기준 상자 15개 중 5개를 찾았습니다. 가로로 넓은 영상에서의 개선 폭을 예측하기에는 표본이 적습니다. [화면 비율별 비교](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ko#frame-shape) · [집계](../../outputs/browser-aspects.json)
+**16:9 카메라에서도 그만큼 더 찾을까요?** YOLO26s의 적중 수가 총 93건 늘었고 그중 91건은 가로가 세로의 1.6배 미만인 사진에서 나왔습니다. 16:9와의 차이가 1% 이내인 사진은 8장뿐이었습니다. 이 사진에서 YOLO26s는 두 입력 방식 모두 작은 기준 상자 15개 중 5개를 찾았습니다. 가로로 넓은 영상에서의 개선 폭을 예측하기에는 표본이 적습니다. [화면 비율별 비교](https://vision.atrn.ai/evidence.html?lang=ko#frame-shape) · [집계](../../outputs/browser-aspects.json)
 
 로컬 연구 모드에서 **원본** 또는 **16:9**를 선택하고 두 모델을 실행하세요. 사람이 나오는 장면을 멈추고 B의 점수 기준을 0.35와 0.51 사이에서 바꿔 보세요. 다시 추론하지 않고 같은 프레임에서 상자가 달라집니다. 상자 수만으로 정답 여부를 알 수는 없습니다.
 
@@ -52,25 +52,25 @@ RF-DETR Seg Nano를 선택하고 새로 놓친 경우와 찾은 경우를 하나
 
 ## 영상을 줄이면 검출 결과도 달라질까요?
 
-[![런던 공사장 2초 지점. YOLO26s가 원본에서 찾은 사람 상자 3개와 공개본에서 찾은 1개를 같은 공개 영상 위에 표시한 화면입니다.](../images/cadence/video.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
+[![런던 공사장 2초 지점. YOLO26s가 원본에서 찾은 사람 상자 3개와 공개본에서 찾은 1개를 같은 공개 영상 위에 표시한 화면입니다.](../images/cadence/video.ko.jpg)](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
 
-**런던 공사장 2초 지점**에서 YOLO26s의 사람 상자는 압축하기 전 [960 × 540 캔버스를 거칠 때](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ko) 이미 3개에서 1개로 줄었습니다. [주차장 4초 지점](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ko)에서는 양쪽에 차량 상자가 27개씩 있었지만 짝을 이룬 건 26쌍이었습니다. 화면을 겹쳐 보거나 상자를 선택해 두 화면을 함께 확대해 보세요.
+**런던 공사장 2초 지점**에서 YOLO26s의 사람 상자는 압축하기 전 [960 × 540 캔버스를 거칠 때](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ko) 이미 3개에서 1개로 줄었습니다. [주차장 4초 지점](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ko)에서는 양쪽에 차량 상자가 27개씩 있었지만 짝을 이룬 건 26쌍이었습니다. 화면을 겹쳐 보거나 상자를 선택해 두 화면을 함께 확대해 보세요.
 
 영상 6편에서 시점을 두 곳씩 고정했습니다. 원본을 직접 입력했을 때와 공개본을 입력했을 때 상자 수가 달라진 프레임은 YOLO26s(0.35)에서 **12개 중 9개**, RT-DETRv4-S(0.51)에서 **12개 중 8개**였습니다. 어느 쪽이 맞았는지 판단할 정답 상자는 없습니다. 처음에는 저장된 결과를 보여 줍니다. **이 프레임 직접 실행**을 누르면 내 기기에서 YOLO26s를 실행하고 공개 영상의 저장된 결과와 비교합니다. RT-DETRv4-S 직접 실행은 로컬 연구 모드에서 지원합니다.
 
-[216개 비교 결과](../../outputs/video-agreement.json) · [측정 방법과 출처](../input-resolution.ko.md#video) · [영상 이력 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=works&lang=ko). 캡처는 Acabashi의 원본을 가공했으며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다.
+[216개 비교 결과](../../outputs/video-agreement.json) · [측정 방법과 출처](../input-resolution.ko.md#video) · [영상 이력 보기](https://vision.atrn.ai/catalog.html?origin=works&lang=ko). 캡처는 Acabashi의 원본을 가공했으며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다.
 
 ## 다른 실험
 
-[**웹 데모 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko)　/　[영상 자료실](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko)　/　[4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](../hardware.ko.md)　/　[실험 기록](../notebook.ko.md)　/　[네 처리 순서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#reserve)
+[**웹 데모 열기 ↗**](https://vision.atrn.ai/?clip=tipper&frame=112&lang=ko)　/　[영상 자료실](https://vision.atrn.ai/catalog.html?lang=ko)　/　[4채널 관제](https://vision.atrn.ai/dispatch.html?clip=windsor&lang=ko)　/　[설치와 장비](../hardware.ko.md)　/　[실험 기록](../notebook.ko.md)　/　[네 처리 순서 비교](https://vision.atrn.ai/timing.html?lang=ko#reserve)
 
-**프레임 누락**　[같은 낙상을 4.00초에서 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko&clip=forward&tick=20)　·　[126편과 여덟 시작 위치](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=ko#study)　·　[계산 검증](../dropouts.ko.md)
+**프레임 누락**　[같은 낙상을 4.00초에서 비교](https://vision.atrn.ai/dropouts.html?lang=ko&clip=forward&tick=20)　·　[126편과 여덟 시작 위치](https://vision.atrn.ai/dropouts.html?lang=ko#study)　·　[계산 검증](../dropouts.ko.md)
 
-**낙상 경보 비교**　[뒤로 넘어지는 3.80초 열기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76)　·　[영상 없이 스켈레톤만](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)　·　[경보 종료 시점 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
+**낙상 경보 비교**　[뒤로 넘어지는 3.80초 열기](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76)　·　[영상 없이 스켈레톤만](https://vision.atrn.ai/fall-review.html?lang=ko&clip=backward&frame=76&mode=pose)　·　[경보 종료 시점 바꿔 보기](https://vision.atrn.ai/fall-review.html?lang=ko&method=trend&iou=0.3&tail=plus800#analysis)
 
-[**세 실험 한눈에 보기**](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ko.html) · [두 쪽 PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko) · [원시 측정 데이터 v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
+[**세 실험 한눈에 보기**](https://vision.atrn.ai/?lang=ko#researchNow)　[움직임까지 보면 쓰러짐을 더 잘 구분할까요?](https://vision.atrn.ai/fall-study.ko.html) · [두 쪽 PDF](../research/Fall-Study-KO.pdf) · [낙상 알림 비교](https://vision.atrn.ai/inputs.html?view=alerts&lang=ko) · [4채널 측정 결과](https://vision.atrn.ai/timing.html?lang=ko) · [원시 측정 데이터 v1](https://github.com/aetherion-dt/aetherion-edge-vision/releases/tag/browser-timing-v1)
 
-**연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ko.html)　·　[PDF 내려받기](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](../detector-trial.ko.md)
+**연구 요약**　[사진을 다시 압축하면 사람 검출 결과가 어떻게 바뀔까?](https://vision.atrn.ai/findings.ko.html)　·　[PDF 내려받기](../research/Edge-Vision-Study-KO.pdf)　·　[실험 방법과 데이터](../detector-trial.ko.md)
 
 ---
 

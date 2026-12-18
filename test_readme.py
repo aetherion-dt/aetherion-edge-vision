@@ -38,10 +38,10 @@ class StartGuide(TestCase):
                 links = list(references(source))
                 for ref in links:
                     u = urlsplit(ref)
-                    if u.hostname in ("aetherion-dt.github.io", "127.0.0.1"):
+                    if u.hostname in ("vision.atrn.ai", "127.0.0.1"):
                         if u.hostname != "127.0.0.1":
-                            self.assertTrue(u.path.startswith("/aetherion-edge-vision/"))
-                            dest = u.path.removeprefix("/aetherion-edge-vision/")
+                            self.assertEqual(u.scheme, "https")
+                            dest = u.path.removeprefix("/")
                             self.assertTrue((ROOT / (dest or "index.html")).is_file(), ref)
                         if "lang" in parse_qs(u.query):
                             self.assertEqual(parse_qs(u.query)["lang"], [lang], ref)
@@ -143,7 +143,7 @@ class SearchEntries(TestCase):
         subprocess.run([sys.executable, "research/render_findings.py", "--check"],
                        cwd=ROOT, check=True)
         entries = ET.parse(ROOT / "sitemap.xml").getroot()
-        base = "https://aetherion-dt.github.io/aetherion-edge-vision/"
+        base = "https://vision.atrn.ai/"
         urls = [e[0].text for e in entries]
         self.assertEqual(len(urls), len(set(urls)))
         routes = {"", "dispatch.html?clip=inspect", "evidence.html"}
@@ -157,3 +157,39 @@ class SearchEntries(TestCase):
         self.assertLessEqual({"zoom.html", "fall-transfer.html", "explore.html",
                               "warehouse.html", "fall-review.html"}, routes)
         self.assertEqual(set(urls), {base + f for f in routes})
+
+        from research.render_findings import PageMetadata
+
+        class SocialMetadata(PageMetadata):
+            def __init__(self):
+                super().__init__()
+                self.share = []
+                self.alternates = []
+
+            def handle_starttag(self, tag, attrs):
+                super().handle_starttag(tag, attrs)
+                item = dict(attrs)
+                if tag == "meta" and item.get("property") == "og:url":
+                    self.share.append(item.get("content"))
+                if tag == "link" and "hreflang" in item:
+                    self.alternates.append(item.get("href"))
+
+        for url in urls:
+            with self.subTest(url=url):
+                filename = urlsplit(url).path.lstrip("/") or "index.html"
+                page = SocialMetadata()
+                page.feed((ROOT / filename).read_text(encoding="utf-8"))
+                page.close()
+                self.assertFalse(page.excluded)
+                self.assertEqual(page.canonical, [url])
+                self.assertEqual(page.share, [url])
+                for href in page.alternates:
+                    self.assertTrue(href and href.startswith(base), href)
+                    target = urlsplit(href).path.lstrip("/") or "index.html"
+                    self.assertTrue((ROOT / target).is_file(), href)
+
+    def test_links_use_the_public_demo_origin(self):
+        old = re.compile(r"https?://[^/\s]+\.github\.io/aetherion-edge-vision(?:/|\b)", re.I)
+        for mask in ("*.html", "*.md", "docs/**/*.md", "research/**/*.md", "media/*.md"):
+            for file in ROOT.glob(mask):
+                self.assertNotRegex(file.read_text(encoding="utf-8"), old, str(file))

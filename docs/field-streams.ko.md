@@ -2,11 +2,11 @@
 
 # 표시 시각이 뒤섞이면 영상이 손상된 걸까요?
 
-[**5개 화면의 순서를 따라가기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams) · [두 파일을 모두 제외한 이유](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=4&frame=4#field-streams) · [집계 자료](../outputs/field-streams.json) · [원본과 기준값](../research/pit-sources.json)
+[**5개 화면의 순서를 따라가기 ↗**](https://vision.atrn.ai/catalog.html?lang=ko&archive=0&frame=4#field-streams) · [두 파일을 모두 제외한 이유](https://vision.atrn.ai/catalog.html?lang=ko&archive=4&frame=4#field-streams) · [집계 자료](../outputs/field-streams.json) · [원본과 기준값](../research/pit-sources.json)
 
 **굴착 공사 영상 42편 중 38편이 기술 검사를 통과했습니다.** 그중 3편을 비공개 검토 대기 목록에 남겼습니다. 독립 평가에 등록한 영상은 0편이고, 검토가 끝난 무사건 시간도 0시간입니다. 화면 내용과 인원수를 살펴보거나 모델로 분석하지 않았습니다.
 
-[![집계와 합성 예시. 파일에서 두 번째로 읽은 화면을 다섯 번째로 표시합니다.](images/streams/order.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams)
+[![집계와 합성 예시. 파일에서 두 번째로 읽은 화면을 다섯 번째로 표시합니다.](images/streams/order.ko.jpg)](https://vision.atrn.ai/catalog.html?lang=ko&archive=0&frame=4#field-streams)
 
 웹의 5개 화면은 **합성 예시**입니다. 160 ms를 누르면 파일을 읽을 때 두 번째인 화면이 표시할 때는 다섯 번째가 됩니다. 앞 장면을 복원할 때 뒤에 표시할 장면을 먼저 읽을 수 있기 때문입니다. [FFmpeg의 디코딩 시각과 표시 시각](https://ffmpeg.org/doxygen/8.0/structAVPacket.html)을 구분해야 합니다.
 

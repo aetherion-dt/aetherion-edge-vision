@@ -2,7 +2,7 @@
 
 [English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
 
-**Research note**　[Read on the web](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html) · [Download the PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf) · [Compare the results](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=en#quality) · [Project home](../README.md)
+**Research note**　[Read on the web](https://vision.atrn.ai/findings.html) · [Download the PDF](research/Edge-Vision-Study-EN.pdf) · [Compare the results](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=en#quality) · [Project home](../README.md)
 
 We compared YOLO26s and RT-DETRv4-S (ECCV 2026) on small people. On the held-out sample, changing only the transformer score cutoff from 0.35 to 0.51 removed 322 false positives and 147 correct small-person detections. Pick a cutoff on separate data before judging a model.
 
@@ -120,7 +120,7 @@ For YOLO26s, 76 photos had more correct small detections with direct input, 4 ha
 
 ![Eight photos near 16:9, with matched counts and false positives shown separately for three settings](images/guide/aspect.jpg)
 
-[Compare frame shapes](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en#frame-shape) · [Counts](../outputs/browser-aspects.json) · [Plan](../research/aspect-plan.json) · [Run the audit](../research/aspect_audit.py)
+[Compare frame shapes](https://vision.atrn.ai/evidence.html?lang=en#frame-shape) · [Counts](../outputs/browser-aspects.json) · [Plan](../research/aspect-plan.json) · [Run the audit](../research/aspect_audit.py)
 
 ~~~sh
 python3 research/aspect_audit.py --metadata work/ab/val.json --check
@@ -200,4 +200,4 @@ This repository includes measurements and scripts. It does not distribute the ch
 
 [RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
 
-[Can two views help a detector find more people in a parking lot?](parking-aerial.md) · [Explore the 96 settings](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[Can two views help a detector find more people in a parking lot?](parking-aerial.md) · [Explore the 96 settings](https://vision.atrn.ai/parking.html?lang=en&model=vehicle&target=person&cut=0.35&view=squares&still=1)

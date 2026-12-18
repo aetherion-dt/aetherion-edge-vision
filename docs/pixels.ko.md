@@ -4,11 +4,11 @@
 
 > **연구 공개판입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.**
 
-**[색이 달라진 픽셀 보기](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko) · [296장 집계](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko#pxStudy) · [두 브라우저의 기본 설정 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko&path=cd-wd&inspectModel=rf#pxStudy)**
+**[색이 달라진 픽셀 보기](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko) · [296장 집계](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko#pxStudy) · [두 브라우저의 기본 설정 비교](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko&path=cd-wd&inspectModel=rf#pxStudy)**
 
 같은 JPEG를 읽을 때 브라우저 설정 하나만 바꿔도 자세 추정 결과가 달라질 수 있습니다. 역 사진을 Chrome에서 두 번 읽었을 때 빨강·초록·파랑 각 채널의 값은 최대 **1단계** 차이였습니다. 그런데 기준을 통과한 자세는 **9건과 11건**이었습니다. 한 사람에게 여러 상자가 생길 수 있어 이 숫자로 실제 승객 수를 알 수는 없습니다.
 
-[![왼쪽은 역 승강장, 오른쪽은 추론 전에 RGB 값이 달라진 픽셀을 민트색으로 표시한 화면입니다.](images/pixels/map.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko)
+[![왼쪽은 역 승강장, 오른쪽은 추론 전에 RGB 값이 달라진 픽셀을 민트색으로 표시한 화면입니다.](images/pixels/map.ko.jpg)](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko)
 
 ## 역 사진에서 직접 확인하기
 
@@ -37,10 +37,10 @@
 | YOLO26n Pose | 0 | 296 | 0 | 500 → 500 | 402 → 402 |
 | RF-DETR Keypoint Preview | 3 | 289 | 4 | 853 → 849 | 426 → 428 |
 
-[![RF-DETR의 후보 수가 줄어든 사진 3장, 그대로인 사진 289장, 늘어난 사진 4장을 보여 주는 집계입니다.](images/pixels/study.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko#pxStudy)
+[![RF-DETR의 후보 수가 줄어든 사진 3장, 그대로인 사진 289장, 늘어난 사진 4장을 보여 주는 집계입니다.](images/pixels/study.ko.jpg)](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko#pxStudy)
 
-- **후보 수만 보면 놓치는 차이가 있습니다.** [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko&inspectModel=fall#pxStudy)의 후보 수는 모든 사진에서 그대로였지만 정답에 맞은 상체는 하나 늘었습니다. RF-DETR은 7장에서 후보 수가 바뀌었습니다. 늘어난 사진이 4장으로 줄어든 사진 3장보다 많았지만 전체 후보 수는 4건 줄었습니다.
-- **다른 조합도 비교했습니다.** WebKit에서 읽기 설정을 바꾸자 55장에서 픽셀 값이, 10장에서 RF-DETR의 후보 수가 달라졌습니다. [두 브라우저의 기본 설정끼리](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ko&path=cd-wd&inspectModel=rf#pxStudy) 비교하면 각각 296장과 47장이었습니다. 주 비교에서 RF-DETR의 후보 수가 달라진 7장은 모두 ICC 색상 프로필이 있는 144장에 속합니다. 이 분포만으로 원인을 단정할 수 없습니다.
+- **후보 수만 보면 놓치는 차이가 있습니다.** [YOLO11n](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko&inspectModel=fall#pxStudy)의 후보 수는 모든 사진에서 그대로였지만 정답에 맞은 상체는 하나 늘었습니다. RF-DETR은 7장에서 후보 수가 바뀌었습니다. 늘어난 사진이 4장으로 줄어든 사진 3장보다 많았지만 전체 후보 수는 4건 줄었습니다.
+- **다른 조합도 비교했습니다.** WebKit에서 읽기 설정을 바꾸자 55장에서 픽셀 값이, 10장에서 RF-DETR의 후보 수가 달라졌습니다. [두 브라우저의 기본 설정끼리](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ko&path=cd-wd&inspectModel=rf#pxStudy) 비교하면 각각 296장과 47장이었습니다. 주 비교에서 RF-DETR의 후보 수가 달라진 7장은 모두 ICC 색상 프로필이 있는 144장에 속합니다. 이 분포만으로 원인을 단정할 수 없습니다.
 - **무손실 대조 실험도 했습니다.** OpenCV가 읽은 RGB 값으로 원래의 메타데이터가 없는 PNG를 만들었습니다. 두 브라우저의 두 설정 모두 296장 전체에서 원래 RGB 값을 그대로 복원했습니다. 이 PNG에는 모델을 실행하지 않았습니다.
 
 사람 점수가 0.25 이상이고 양쪽 어깨와 양쪽 골반 네 지점이 각각 0.30 이상이면 자세 후보에 포함했습니다. 표의 후보 수는 주석에 따라 일부 결과를 제외하기 전의 값입니다. 정답 상자와 IoU 0.50 이상으로 일대일 대응하고, 네 관절 거리의 제곱평균제곱근이 정답 상자의 긴 변 길이의 10% 이내이면 정답에 맞은 것으로 셌습니다. 이미 살펴본 표본에 자체 기준을 적용한 결과입니다. 모델의 우열, 현장 정확도, 긴급 상황 대응 시간을 판단할 근거로 쓸 수 없습니다.

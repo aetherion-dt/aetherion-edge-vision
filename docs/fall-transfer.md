@@ -2,7 +2,7 @@
 
 # The motion rule raised fewer false flags. How many falls did it miss?
 
-[Explore the pairs](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en) · [Staged falls](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&activity=Fall) · [Frozen plan](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json) · [Aggregate tables](../outputs/hare-results.json)
+[Explore the pairs](https://vision.atrn.ai/fall-transfer.html?lang=en) · [Staged falls](https://vision.atrn.ai/fall-transfer.html?lang=en&activity=Fall) · [Frozen plan](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json) · [Aggregate tables](../outputs/hare-results.json)
 
 > Research only. Do not use these results to make safety decisions. The page displays precomputed aggregate counts. It never loads the recordings.
 
@@ -35,10 +35,10 @@ Of the 40 daily clips flagged by a single pose, the motion rule cleared 33, kept
 
 | Activity | Clips | Single pose | Motion history | Whole clip |
 | --- | ---: | ---: | ---: | ---: |
-| [Getting down](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&activity=NGD) | 18 | 13 | 0 | 5 |
-| [Getting up](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&activity=NGU) | 18 | 16 | 2 | 2 |
-| [Sitting](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&activity=SIT) | 15 | 2 | 3 | 0 |
-| [Walking](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&activity=WALK) | 18 | 9 | 6 | 6 |
+| [Getting down](https://vision.atrn.ai/fall-transfer.html?lang=en&activity=NGD) | 18 | 13 | 0 | 5 |
+| [Getting up](https://vision.atrn.ai/fall-transfer.html?lang=en&activity=NGU) | 18 | 16 | 2 | 2 |
+| [Sitting](https://vision.atrn.ai/fall-transfer.html?lang=en&activity=SIT) | 15 | 2 | 3 | 0 |
+| [Walking](https://vision.atrn.ai/fall-transfer.html?lang=en&activity=WALK) | 18 | 9 | 6 | 6 |
 
 ## Do the results depend on who was in the sample?
 
@@ -46,9 +46,9 @@ Arrows run from the single-pose rule to the motion rule. The first two groups ar
 
 | Subset | Flagged falls | Flagged daily activities | Undecided |
 | --- | ---: | ---: | ---: |
-| [Bright](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&cohort=DAY) | 6 → 2 / 9 | 22 → 5 / 36 | 1 → 3 / 45 |
-| [Low light](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&cohort=NIGHT) | 7 → 3 / 9 | 18 → 6 / 33 | 0 → 3 / 42 |
-| [Complete set](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&cohort=complete) | 10 → 5 / 15 | 32 → 9 / 60 | 1 → 6 / 75 |
+| [Bright](https://vision.atrn.ai/fall-transfer.html?lang=en&cohort=DAY) | 6 → 2 / 9 | 22 → 5 / 36 | 1 → 3 / 45 |
+| [Low light](https://vision.atrn.ai/fall-transfer.html?lang=en&cohort=NIGHT) | 7 → 3 / 9 | 18 → 6 / 33 | 0 → 3 / 42 |
+| [Complete set](https://vision.atrn.ai/fall-transfer.html?lang=en&cohort=complete) | 10 → 5 / 15 | 32 → 9 / 60 | 1 → 6 / 75 |
 
 | Temporal minus single pose (pp) | All 6 | Minimum after omission | Maximum after omission |
 | --- | ---: | ---: | ---: |
@@ -62,18 +62,18 @@ Arrows run from the single-pose rule to the motion rule. The first two groups ar
 
 | Input | Hz | Torso available | Falls flagged / 18 | Daily clips flagged / 69 | Undecided / 87 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [11n · Intact](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=fall&input=intact&step=1#hRecord) | 5 | 2525 / 3290 | 13 → 5 | 40 → 11 | 1 → 6 |
-| [11n · Image](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=fall&input=blackout&step=1#hRecord) | 5 | 2129 / 3290 | 11 → 6 | 35 → 23 | 2 → 7 |
-| [11n · Joints](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=fall&input=censor&step=1#hRecord) | 5 | 2253 / 3290 | 13 → 6 | 37 → 26 | 4 → 11 |
-| [11n · Intact](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=fall&input=intact&step=2#hRecord) | 2.5 | 1268 / 1662 | 12 → 5 | 37 → 11 | 1 → 9 |
-| [11n · Image](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=fall&input=blackout&step=2#hRecord) | 2.5 | 1071 / 1662 | 10 → 5 | 31 → 13 | 2 → 13 |
-| [11n · Joints](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=fall&input=censor&step=2#hRecord) | 2.5 | 1131 / 1662 | 11 → 5 | 34 → 17 | 4 → 14 |
-| [26n · Intact](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=multi&input=intact&step=1#hRecord) | 5 | 2660 / 3290 | 14 → 5 | 45 → 15 | 2 → 5 |
-| [26n · Image](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=multi&input=blackout&step=1#hRecord) | 5 | 2237 / 3290 | 10 → 5 | 38 → 23 | 2 → 8 |
-| [26n · Joints](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=multi&input=censor&step=1#hRecord) | 5 | 2391 / 3290 | 14 → 5 | 42 → 20 | 5 → 8 |
-| [26n · Intact](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=multi&input=intact&step=2#hRecord) | 2.5 | 1336 / 1662 | 11 → 2 | 41 → 11 | 3 → 8 |
-| [26n · Image](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=multi&input=blackout&step=2#hRecord) | 2.5 | 1127 / 1662 | 10 → 5 | 35 → 17 | 3 → 15 |
-| [26n · Joints](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&model=multi&input=censor&step=2#hRecord) | 2.5 | 1198 / 1662 | 11 → 4 | 37 → 16 | 6 → 13 |
+| [11n · Intact](https://vision.atrn.ai/fall-transfer.html?lang=en&model=fall&input=intact&step=1#hRecord) | 5 | 2525 / 3290 | 13 → 5 | 40 → 11 | 1 → 6 |
+| [11n · Image](https://vision.atrn.ai/fall-transfer.html?lang=en&model=fall&input=blackout&step=1#hRecord) | 5 | 2129 / 3290 | 11 → 6 | 35 → 23 | 2 → 7 |
+| [11n · Joints](https://vision.atrn.ai/fall-transfer.html?lang=en&model=fall&input=censor&step=1#hRecord) | 5 | 2253 / 3290 | 13 → 6 | 37 → 26 | 4 → 11 |
+| [11n · Intact](https://vision.atrn.ai/fall-transfer.html?lang=en&model=fall&input=intact&step=2#hRecord) | 2.5 | 1268 / 1662 | 12 → 5 | 37 → 11 | 1 → 9 |
+| [11n · Image](https://vision.atrn.ai/fall-transfer.html?lang=en&model=fall&input=blackout&step=2#hRecord) | 2.5 | 1071 / 1662 | 10 → 5 | 31 → 13 | 2 → 13 |
+| [11n · Joints](https://vision.atrn.ai/fall-transfer.html?lang=en&model=fall&input=censor&step=2#hRecord) | 2.5 | 1131 / 1662 | 11 → 5 | 34 → 17 | 4 → 14 |
+| [26n · Intact](https://vision.atrn.ai/fall-transfer.html?lang=en&model=multi&input=intact&step=1#hRecord) | 5 | 2660 / 3290 | 14 → 5 | 45 → 15 | 2 → 5 |
+| [26n · Image](https://vision.atrn.ai/fall-transfer.html?lang=en&model=multi&input=blackout&step=1#hRecord) | 5 | 2237 / 3290 | 10 → 5 | 38 → 23 | 2 → 8 |
+| [26n · Joints](https://vision.atrn.ai/fall-transfer.html?lang=en&model=multi&input=censor&step=1#hRecord) | 5 | 2391 / 3290 | 14 → 5 | 42 → 20 | 5 → 8 |
+| [26n · Intact](https://vision.atrn.ai/fall-transfer.html?lang=en&model=multi&input=intact&step=2#hRecord) | 2.5 | 1336 / 1662 | 11 → 2 | 41 → 11 | 3 → 8 |
+| [26n · Image](https://vision.atrn.ai/fall-transfer.html?lang=en&model=multi&input=blackout&step=2#hRecord) | 2.5 | 1127 / 1662 | 10 → 5 | 35 → 17 | 3 → 15 |
+| [26n · Joints](https://vision.atrn.ai/fall-transfer.html?lang=en&model=multi&input=censor&step=2#hRecord) | 2.5 | 1198 / 1662 | 11 → 4 | 37 → 16 | 6 → 13 |
 
 **More usable poses did not guarantee more detected falls.** At 5 Hz without occlusion, YOLO26n-pose supplied 2,660 usable observations versus 2,525 for YOLO11n-pose. With the motion rule, each flagged 5 falls. With YOLO11n-pose, blacking out the bottom of the canvas increased the number of observations without a person detection from 430 to 752. Removing joints after pose estimation left that count at 430. Neither intervention is a substitute for testing real occlusion.
 
@@ -108,7 +108,7 @@ One box with a rounded score of at least 0.25 must remain. Frames with no box or
 
 ### Two different tests of missing information
 
-[Cover the image](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&input=blackout#hLayers) sets the bottom 35% of the 960 × 540 canvas to black before running the pose model again. The source keeps its aspect ratio with padding. [Hide lower joints](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en&input=censor#hLayers) removes coordinates in the same region after inference on the original. The first intervention can change whether a person is detected at all. The second preserves the original detections. At 2.5 Hz, only every other 5 Hz observation is used. Neither intervention measures a live network outage or real occlusion by another person.
+[Cover the image](https://vision.atrn.ai/fall-transfer.html?lang=en&input=blackout#hLayers) sets the bottom 35% of the 960 × 540 canvas to black before running the pose model again. The source keeps its aspect ratio with padding. [Hide lower joints](https://vision.atrn.ai/fall-transfer.html?lang=en&input=censor#hLayers) removes coordinates in the same region after inference on the original. The first intervention can change whether a person is detected at all. The second preserves the original detections. At 2.5 Hz, only every other 5 Hz observation is used. Neither intervention measures a live network outage or real occlusion by another person.
 
 ![The three clip rules are compared above the coverage of each intervention. Chrome in dark mode.](images/fall-transfer/coverage.jpg)
 

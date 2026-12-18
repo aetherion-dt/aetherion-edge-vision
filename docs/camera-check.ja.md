@@ -2,11 +2,11 @@
 
 [English](camera-check.md) · [한국어](camera-check.ko.md) · [日本語](camera-check.ja.md)
 
-[**カメラなしで試す**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja) · [手元の動画やカメラを使う](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ja) · [フレーム時刻を比較する](frame-clock.ja.md)
+[**カメラなしで試す**](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ja) · [手元の動画やカメラを使う](https://vision.atrn.ai/dispatch.html?lang=ja) · [フレーム時刻を比較する](frame-clock.ja.md)
 
 **映像にはテストパターンを使い、AIの推論はブラウザーで実行します。** 目盛りとカラーバーは端末上で描画します。動作確認の画面を開いても、カメラの一覧は取得せず、アクセス許可も求めません。
 
-[![入力再開後に最初の推論結果を受け取った画面。下の2段で入力と結果の更新が止まった区間を確認できます。](images/camera-check/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja)
+[![入力再開後に最初の推論結果を受け取った画面。下の2段で入力と結果の更新が止まった区間を確認できます。](images/camera-check/live.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ja)
 
 ## 操作手順
 
@@ -15,7 +15,7 @@
 3. **入力を再開**を押します。ボタンを押してから、再開後の最初の結果がページに反映されるまでの時間が表示されます。
 4. **接続を切る**を押してから**再接続**を選びます。今度は元の映像トラックを終了し、新しいトラックを作成します。**終了して消去**を押すと入力と推論が止まり、記録が消えます。
 
-[![ライトテーマで入力を一時停止した画面。直前の判定が消え、再開ボタンが表示されます。](images/camera-check/pause.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ja)
+[![ライトテーマで入力を一時停止した画面。直前の判定が消え、再開ボタンが表示されます。](images/camera-check/pause.ja.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ja)
 
 ## 表示の見方
 
@@ -32,7 +32,7 @@
 
 ## 手元の映像で試すには
 
-[モニター](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=ja)でチャンネルごとに入力とモデルを選びます。イベント画像を残したくない場合は**メタデータのみ保持・画像を破棄**を有効にします。必要に応じてカメラの使用を許可し、**AI 開始**を押します。使用許可のある映像を使い、必要な確認結果は**終了して消去**を押す前に書き出してください。
+[モニター](https://vision.atrn.ai/dispatch.html?lang=ja)でチャンネルごとに入力とモデルを選びます。イベント画像を残したくない場合は**メタデータのみ保持・画像を破棄**を有効にします。必要に応じてカメラの使用を許可し、**AI 開始**を押します。使用許可のある映像を使い、必要な確認結果は**終了して消去**を押す前に書き出してください。
 
 - カメラの使用が許可されていない場合はサイトの権限を確認し、カメラを選び直します。接続が切れた場合は機器をつなぎ直してから選択します。
 - 対応ブラウザーでは映像トラックから最新のフレームを直接取得し、読み取り後や次のフレームへの切り替え時に解放します。プレビュー経由で更新が止まったときは、その映像が画面内に入るようにスクロールしてください。

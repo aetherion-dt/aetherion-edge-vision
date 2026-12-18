@@ -3,11 +3,11 @@
 [English](site-trial.md)　·　**한국어**　·　[日本語](site-trial.ja.md)
 
 
-[사람은 보이는데, 안전모도 보일까요?](focus.ko.md) · [교량 공사 9초 지점 열기](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1)
+[사람은 보이는데, 안전모도 보일까요?](focus.ko.md) · [교량 공사 9초 지점 열기](https://vision.atrn.ai/focus.html?lang=ko&sample=bridge&at=9&slot=1)
 
 산업현장 사진에 사람이 작게 찍히면 어디까지 알 수 있을까요? 건설 현장 장면 8개와 작업장 장면 1개에서 사진을 한 장씩 골랐습니다. 사람 주석은 30개입니다. 안전모 항목은 장면 전체에 대해 적혀 있어 **개인별 착용 여부는 확인할 수 없습니다.**
 
-[비교 화면 열기](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) · [양쪽 모두 2회 추론 · 좌우 절반 → 중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [미리 공개한 선정 기준](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [두 카메라 비교](two-views.ko.md)
+[비교 화면 열기](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) · [양쪽 모두 2회 추론 · 좌우 절반 → 중앙 겹침](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0&baseline=halves) · [미리 공개한 선정 기준](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/site-trial-plan.json) · [두 카메라 비교](two-views.ko.md)
 
 ![산업현장 9개 장면의 사람 검출과 네 가지 안전모 신호 상태를 사전 측정 결과로 비교하는 화면](images/field-pair/worksite.ko.jpg)
 
@@ -41,24 +41,24 @@
 
 | 모델 | 분할 | 착용 신호만 | 미착용 신호만 | 신호 충돌 | 신호 없음 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n PPE | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
-| YOLO11n PPE | [좌우 절반](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=halves&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
-| YOLO11n PPE | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
-| YOLO11n PPE | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=grid&cut=0.35&scope=small&scene=0) | 2 | 0 | 0 | 19 |
-| YOLO26s PPE | [전체 화면](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
-| YOLO26s PPE | [좌우 절반](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=halves&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
-| YOLO26s PPE | [중앙 겹침](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
-| YOLO26s PPE | [9분할](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=grid&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO11n PPE | [전체 화면](https://vision.atrn.ai/worksite.html?lang=ko&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
+| YOLO11n PPE | [좌우 절반](https://vision.atrn.ai/worksite.html?lang=ko&view=halves&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
+| YOLO11n PPE | [중앙 겹침](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) | 3 | 0 | 0 | 18 |
+| YOLO11n PPE | [9분할](https://vision.atrn.ai/worksite.html?lang=ko&view=grid&cut=0.35&scope=small&scene=0) | 2 | 0 | 0 | 19 |
+| YOLO26s PPE | [전체 화면](https://vision.atrn.ai/worksite.html?lang=ko&view=full&cut=0.35&scope=small&scene=0) | 0 | 0 | 0 | 21 |
+| YOLO26s PPE | [좌우 절반](https://vision.atrn.ai/worksite.html?lang=ko&view=halves&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO26s PPE | [중앙 겹침](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
+| YOLO26s PPE | [9분할](https://vision.atrn.ai/worksite.html?lang=ko&view=grid&cut=0.35&scope=small&scene=0) | 1 | 0 | 0 | 20 |
 
 ### 주석이 모호한 세 장면을 빼면 무엇이 달라질까요?
 
 표본을 정한 뒤 원본 주석을 한 차례 검토했습니다. Video26에는 공사 표지판과 겹친 상자, Video29에는 앞사람 뒤쪽에서 겹친 두 상자, Video36에는 가까이 있는 사람의 머리와 상체 일부만 둘러싼 작은 상자가 있습니다. 원본 주석은 그대로 뒀습니다. 추론 전 추가 비교 방법을 공개했고, 나머지 여섯 장의 주석에도 모호한 부분이 남아 있을 수 있습니다.
 
-[추론 전 검토 기록](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bdcfb04616addfa72eea9be2bb914bcd7f1ac50e/research/site-labels.ko.md) · [84개 조합 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [site-sensitivity-plan.json](../research/site-sensitivity-plan.json) · [site_sensitivity.py](../research/site_sensitivity.py)
+[추론 전 검토 기록](https://github.com/aetherion-dt/aetherion-edge-vision/blob/bdcfb04616addfa72eea9be2bb914bcd7f1ac50e/research/site-labels.ko.md) · [84개 조합 살펴보기](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck) · [site-sensitivity-plan.json](../research/site-sensitivity-plan.json) · [site_sensitivity.py](../research/site_sensitivity.py)
 
 **안전모 신호는 추론 전에 표시한 장면에만 나왔습니다.** 점수 하한 0.35에서 중앙을 겹쳐 나누면 작은 상자 21개 중 착용 신호만 나온 상자는 YOLO11n PPE가 3개, YOLO26s PPE가 1개였습니다. 표시한 세 장면을 빼면 전체 화면과 중앙 겹침 모두에서 두 모델이 남은 15개 상자에 연결한 착용·미착용 신호는 0건이었습니다. 신호가 없을 때는 착용 여부를 판단할 수 없습니다.
 
-[![여섯 장을 고르는 84가지 조합의 일치 건수 변화와 주석 검토 후 남은 여섯 장의 안전모 신호](images/field-pair/worksite-review.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck)
+[![여섯 장을 고르는 84가지 조합의 일치 건수 변화와 주석 검토 후 남은 여섯 장의 안전모 신호](images/field-pair/worksite-review.ko.jpg)](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=0#ws-recheck)
 
 앞의 두 수치는 남긴 사진 6장의 작은 상자 15개를 기준으로 합니다. 뒤의 네 열에는 9장 중 6장을 고르는 84가지 조합의 결과를 담았습니다. 매번 같은 사진으로 전체 화면과 중앙 겹침을 비교합니다. 일치 건수가 증가·유지·감소한 조합 수와 변화량의 최솟값·최댓값을 표시합니다. 조합마다 주석 수가 다르고 같은 사진이 반복되므로 표본 선택의 영향만 살펴볼 수 있습니다.
 
@@ -78,7 +78,7 @@ python3 -m unittest -q test_site_sensitivity
 
 직접 실행하려면 아래 공사장 영상 링크에서 브라우저 AI를 시작해 두 모델을 차례로 살펴보세요. 내 동영상을 고르거나 카메라 사용을 허용할 수도 있습니다. 연구용 사진과 **다른 영상**이므로 위 집계를 검증하는 용도로 쓸 수는 없습니다.
 
-[YOLO11n PPE](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=ko&model=ppe&clip=works) · [YOLO26s PPE](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=ko&model=newppe&clip=works)
+[YOLO11n PPE](https://vision.atrn.ai/browser.html?lang=ko&model=ppe&clip=works) · [YOLO26s PPE](https://vision.atrn.ai/browser.html?lang=ko&model=newppe&clip=works)
 
 ## 사진을 보기 전에 정한 절차
 
@@ -88,15 +88,15 @@ python3 -m unittest -q test_site_sensitivity
 
 | 장면 | 원본 번호 | 원본 크기 | 후보 | 상자 | 작은 상자 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Video25](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=1) | 312 | 1920 × 1080 | 7 | 3 | 2 |
-| [Video26](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=2) | 287 | 1920 × 1080 | 2 | 2 | 2 |
-| [Video27](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=3) | 285 | 1920 × 1080 | 57 | 4 | 3 |
-| [Video29](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=4) | 345 | 1920 × 1080 | 1 | 3 | 2 |
-| [Video35](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=5) | 511 | 1920 × 1080 | 100 | 5 | 3 |
-| [Video36](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=6) | 242 | 1920 × 1080 | 1 | 3 | 2 |
-| [Video38](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=7) | 592 | 1920 × 1080 | 1 | 4 | 3 |
-| [Video47](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=8) | 538 | 1920 × 1080 | 4 | 3 | 2 |
-| [Video86](https://aetherion-dt.github.io/aetherion-edge-vision/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=9) | 2955 | 1920 × 1080 | 5 | 3 | 2 |
+| [Video25](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=1) | 312 | 1920 × 1080 | 7 | 3 | 2 |
+| [Video26](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=2) | 287 | 1920 × 1080 | 2 | 2 | 2 |
+| [Video27](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=3) | 285 | 1920 × 1080 | 57 | 4 | 3 |
+| [Video29](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=4) | 345 | 1920 × 1080 | 1 | 3 | 2 |
+| [Video35](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=5) | 511 | 1920 × 1080 | 100 | 5 | 3 |
+| [Video36](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=6) | 242 | 1920 × 1080 | 1 | 3 | 2 |
+| [Video38](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=7) | 592 | 1920 × 1080 | 1 | 4 | 3 |
+| [Video47](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=8) | 538 | 1920 × 1080 | 4 | 3 | 2 |
+| [Video86](https://vision.atrn.ai/worksite.html?lang=ko&view=squares&cut=0.35&scope=small&scene=9) | 2955 | 1920 × 1080 | 5 | 3 | 2 |
 
 사진 한 장당 추론 횟수는 전체 1회, 좌우 절반 2회, 중앙 겹침 2회, 바둑판 9회입니다. 겹침 조건은 각각 너비의 9/16을 쓰며 가운데 1/8을 공유합니다. 검출 상자를 잘라낸 화면 안으로 제한한 뒤, 상자 중심이 담당하는 쪽에 있을 때만 남깁니다. 정중앙은 오른쪽 몫입니다. 9분할은 겹치지 않습니다. 각 조각은 640 × 640으로 입력합니다.
 

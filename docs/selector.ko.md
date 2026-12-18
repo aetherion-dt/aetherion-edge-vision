@@ -2,13 +2,13 @@
 
 # 어디를 확대할지 학습할 수 있을까요?
 
-[**두 방법 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko) · [새로 찾은 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&filter=gain#slStudy) · [RF-DETR이 놓친 경우](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [검출기 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko&detector=rf) · [장면에 적용](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1)
+[**두 방법 비교**](https://vision.atrn.ai/selector.html?lang=ko) · [새로 찾은 경우](https://vision.atrn.ai/selector.html?lang=ko&filter=gain#slStudy) · [RF-DETR이 놓친 경우](https://vision.atrn.ai/selector.html?lang=ko&detector=rf&filter=loss#slStudy) · [검출기 바꾸기](https://vision.atrn.ai/selector.html?lang=ko&detector=rf) · [장면에 적용](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1)
 
 > 연구·교육용입니다. 실험에 쓴 이미지는 모두 합성입니다. 실제 안전 판정에 쓰지 마세요.
 
 **한 곳만 확대할 수 있다면 어디를 봐야 할까요?** 합성 영상의 작은 정답 상자 2,872개 중 YOLO26s가 양쪽 화면에서 모두 찾은 수는 움직임을 따라가면 **0개**, 다른 장면에서 학습한 모델로 고르면 **11개(0.38%)**였습니다. 여전히 **2,861개**는 한쪽 이상에서 놓쳤습니다. 모든 크기를 합치면 정답과 짝이 없는 예측은 이미지 100장당 **0.75개** 줄었습니다. RF-DETR Seg Nano의 합계는 **5개**로 같았습니다. 학습 모델이 고른 위치에서 4개를 새로 찾는 대신 앞서 찾았던 4개를 놓쳤습니다.
 
-[![추가로 찾은 상자와 놓친 상자, 같은 시각의 카메라 위치도](images/selector/compare.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko)
+[![추가로 찾은 상자와 놓친 상자, 같은 시각의 카메라 위치도](images/selector/compare.ko.jpg)](https://vision.atrn.ai/selector.html?lang=ko)
 
 **상자 높이에 따라 결과가 달랐습니다.** YOLO26s가 양쪽에서 찾은 수는 1~47픽셀에서 11개, 48~95픽셀에서 30개 늘고 96픽셀 이상에서는 27개 줄었습니다. 전체 7,260개를 기준으로 보면 **14개 더 찾았습니다**. RF-DETR Seg Nano의 변화는 같은 순서로 0개, 67개 증가, 36개 감소였습니다. 사전에 정한 주요 평가 대상은 작은 상자였습니다. 다른 크기에서는 무엇을 놓치는지도 확인했습니다.
 
@@ -18,7 +18,7 @@ YOLO26s가 새로 찾은 경우나 RF-DETR이 새로 놓친 경우를 열어 보
 
 <summary>휴대폰 화면</summary>
 
-[![휴대폰에서 15곳 중 한 곳 선택](images/selector/mobile.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko#slStudy)
+[![휴대폰에서 15곳 중 한 곳 선택](images/selector/mobile.ko.jpg)](https://vision.atrn.ai/selector.html?lang=ko#slStudy)
 
 </details>
 
@@ -69,7 +69,7 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 처음 세 수치는 각 높이 구간에서 양쪽 화면 모두 일치한 수입니다. 전체 정답은 순서대로 2,872개, 1,998개, 2,390개입니다. 남은 예측은 2,280장 전체에서 정답과 짝이 없는 예측 수이고, 다음 열은 그중 빈 화면 196장에 해당하는 값입니다. 마지막 두 열은 양쪽 화면에서 같은 위치를 고른 횟수와 움직임 규칙에서 바뀐 횟수입니다. 무작위 선택은 양쪽이 함께 고른 15가지 위치의 평균입니다. 학습 정답 이동은 15개 위치를 순환하며 일곱 칸씩 어긋나게 학습한 대조 조건입니다.
 
-[![구역 선택 분포와 놓친 이유, 대조군 수치](images/selector/folds.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=ko)
+[![구역 선택 분포와 놓친 이유, 대조군 수치](images/selector/folds.ko.jpg)](https://vision.atrn.ai/selector.html?lang=ko)
 
 ## 확대 위치를 바꾸면 찾을 수 있었을까요?
 
@@ -90,11 +90,11 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 ## 다른 장면에서 직접 실행하기
 
-[RF-DETR Seg Nano · WASM / WebGPU](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1) · [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=0&refs=1) · [내 동영상](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&view=local&input=file&start=learned&model=0) · [카메라](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&view=local&input=camera&start=learned&model=0) · [기존 실험](zoom.ko.md)
+[RF-DETR Seg Nano · WASM / WebGPU](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1) · [YOLO26s](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=0&refs=1) · [내 동영상](https://vision.atrn.ai/zoom.html?lang=ko&view=local&input=file&start=learned&model=0) · [카메라](https://vision.atrn.ai/zoom.html?lang=ko&view=local&input=camera&start=learned&model=0) · [기존 실험](zoom.ko.md)
 
 평가를 마친 뒤 네 쌍을 모두 써서 검출기별로 구역 선택 모델을 새로 학습했습니다. 이 계수는 별도 확대 데모에서만 사용합니다. 처음에는 020·021 예시에 저장해 둔 검출 결과를 보여줍니다. **AI 직접 실행**을 누르면 현재 기기에서 검출기를 돌립니다. 아래 캡처는 브라우저에서 WASM으로 실행한 화면입니다. 예시의 예측값은 위 표에 들어가지 않습니다.
 
-[![다른 합성 이미지에서 브라우저가 WASM으로 실행한 RF-DETR Seg Nano와 구역 선택 결과](images/selector/run.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=ko&policy=learned&model=1&refs=1)
+[![다른 합성 이미지에서 브라우저가 WASM으로 실행한 RF-DETR Seg Nano와 구역 선택 결과](images/selector/run.ko.jpg)](https://vision.atrn.ai/zoom.html?lang=ko&policy=learned&model=1&refs=1)
 
 로컬로 시험하려면 사용 권한이 있는 영상을 고르거나 직접 카메라 연결을 허용하세요. 이전 화면과 비교할 수 있도록 영상을 먼저 재생하세요. 이 선택 방식에는 움직임 값과 전체 화면 검출 결과가 필요합니다. 영상은 브라우저 안에서 처리합니다. 실행 파일과 모델 가중치를 받기 위해 네트워크에 연결할 수 있습니다. **사용 종료**를 누르면 카메라 연결을 끊습니다.
 
@@ -162,4 +162,4 @@ python3 research/zoom_choice_devices.py --check
 
 [DenseScout](https://arxiv.org/abs/2604.25300) · [ROI-Gated SAHI](https://arxiv.org/abs/2608.23923) · [When Does Sliced Inference Pay Off?](https://arxiv.org/abs/2611.12657)
 
-[전체 데모](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko) · [저장소](../README.ko.md)
+[전체 데모](https://vision.atrn.ai/explore.html?lang=ko) · [저장소](../README.ko.md)

@@ -2,11 +2,11 @@
 
 [English](incident.md)　·　**한국어**　·　[日本語](incident.ja.md)
 
-[**4채널 사건 검토 열기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko)　·　[브라우저에서 관제 시작하기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&view=monitor)　·　[사례별 수치](../outputs/review-moments.json)
+[**4채널 사건 검토 열기 ↗**](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko)　·　[브라우저에서 관제 시작하기](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&view=monitor)　·　[사례별 수치](../outputs/review-moments.json)
 
 네 영상은 촬영 장소와 시간이 다릅니다. 슬라이더 중앙은 **각 영상에서 고른 사건 시점**입니다. 앞뒤 1초를 움직여 보거나 원본으로 전환해 보세요. 채널을 열면 1프레임(50ms) 또는 0.5초씩 이동할 수 있습니다. 근거 표시는 계산한 시점에만 있습니다. 옆 프레임에서 상자가 사라져도 사건이 끝났다는 뜻은 아닙니다.
 
-[![교량 공사, 주차장 화재, 덤프트럭, 연출한 낙상 영상을 각각의 사건 시점에 맞춘 화면](images/incident/channels.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko)
+[![교량 공사, 주차장 화재, 덤프트럭, 연출한 낙상 영상을 각각의 사건 시점에 맞춘 화면](images/incident/channels.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko)
 
 <sub>Chrome · 사전 계산 사례 · Mikael Maffei / Sounds of Changes · Marius Nilsen · Ds02006 · Alam et al. · [각 영상의 출처·이용 조건·편집 내역](../media/SOURCES.ko.md#incident)</sub>
 
@@ -14,16 +14,16 @@
 
 | CH | 시점(초) | 확인할 점 |
 | --- | --- | --- |
-| [01 · 안전모](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=bridge) | 9.00 → 6.00 | 9초에 01번을 확대한 화면에서 안전모 신호가 나옵니다. 6초에는 두 방식 모두 보류합니다. 번호는 프레임마다 새로 매기며 개인별 정답은 없습니다. |
-| [02 · 불꽃](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=windsor) | 4.00 → 7.00 | 4초에는 불꽃과 가장 많이 겹치는 상자가 두 기준을 모두 넘습니다. 7초에는 겹치는 비율은 커지고, 점수는 기준 아래로 내려갑니다. |
-| [03 · 덤프트럭](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=tipper) | 5.60 | 겹침 기준을 0.50에서 0.49로 낮춰 보세요. YOLO26n의 겹침 비율은 반올림 전 0.49982473입니다. 검출 상자는 그대로이고 일치 여부만 바뀝니다. |
-| [04 · 연출한 낙상](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=backward) | 3.80 → 4.20 | 같은 자세 입력에서 움직임을 함께 본 규칙이 먼저 반응합니다. 0.40초 차이는 이 한 사례에 해당합니다. 자세 분석 간격은 0.20초입니다. |
+| [01 · 안전모](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&moment=bridge) | 9.00 → 6.00 | 9초에 01번을 확대한 화면에서 안전모 신호가 나옵니다. 6초에는 두 방식 모두 보류합니다. 번호는 프레임마다 새로 매기며 개인별 정답은 없습니다. |
+| [02 · 불꽃](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&moment=windsor) | 4.00 → 7.00 | 4초에는 불꽃과 가장 많이 겹치는 상자가 두 기준을 모두 넘습니다. 7초에는 겹치는 비율은 커지고, 점수는 기준 아래로 내려갑니다. |
+| [03 · 덤프트럭](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&moment=tipper) | 5.60 | 겹침 기준을 0.50에서 0.49로 낮춰 보세요. YOLO26n의 겹침 비율은 반올림 전 0.49982473입니다. 검출 상자는 그대로이고 일치 여부만 바뀝니다. |
+| [04 · 연출한 낙상](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&moment=backward) | 3.80 → 4.20 | 같은 자세 입력에서 움직임을 함께 본 규칙이 먼저 반응합니다. 0.40초 차이는 이 한 사례에 해당합니다. 자세 분석 간격은 0.20초입니다. |
 
 ## 불꽃을 제대로 짚었는데 왜 검출에서 빠졌을까요?
 
 **CH 02**에서 **4.00초**와 **7.00초**를 비교해 보세요. 7초에는 불꽃과 가장 많이 겹친 상자의 점수가 **0.247**로 기준 **0.25**에 못 미칩니다. 한 프레임만 앞으로 가도 저장된 상자가 사라집니다. 수치가 어느 장면에 해당하는지 직접 확인할 수 있습니다.
 
-[![7초 장면에서 점수 0.247, 겹침 비율 0.814](images/incident/fire.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=windsor)
+[![7초 장면에서 점수 0.247, 겹침 비율 0.814](images/incident/fire.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&moment=windsor)
 
 두 상자가 겹친 면적을 두 상자가 차지하는 전체 면적으로 나눈 값이 IoU입니다. 흰 점선은 240 × 135 미리보기 위에 손으로 표시한 불꽃 영역입니다. 점수 0.10 이상인 후보 중 가장 많이 겹친 상자를 보여줍니다. **한 상자가 두 기준을 동시에** 만족해야 일치로 셉니다. 점수는 화재의 심각도나 비상 상황일 확률을 뜻하지 않습니다.
 
@@ -42,7 +42,7 @@
 
 3. 내 파일과 웹캠에는 이 링크가 생기지 않습니다. 녹화하거나 업로드할 필요가 없습니다. 관제 목록은 탭 메모리에 최근 이벤트 40건까지 유지합니다. 메타데이터만 남기면 캡처와 저장된 상자 좌표를 지웁니다. 중지하면 목록도 지웁니다. 사건 링크로 공유할 수 있는 장면은 미리 준비한 네 사례뿐입니다.
 
-[![선택한 사람을 확대한 화면에서 나타난 안전모 신호](images/incident/closeup.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&lang=ko&moment=bridge)
+[![선택한 사람을 확대한 화면에서 나타난 안전모 신호](images/incident/closeup.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=inspect&lang=ko&moment=bridge)
 
 [안전모 확대 실험](focus.ko.md) · [낙상 시점 비교](fall-review.ko.md) · [휴대전화 화면](images/incident/phone.ko.jpg)
 

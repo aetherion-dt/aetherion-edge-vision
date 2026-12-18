@@ -2,11 +2,11 @@
 
 # 時刻が逆戻りする映像は壊れている？
 
-[**フレームを追ってみる ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams) · [04 の 2 件をどちらも除外した理由](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=4&frame=4#field-streams) · [集計データ](../outputs/field-streams.json) · [元データと基準値](../research/pit-sources.json)
+[**フレームを追ってみる ↗**](https://vision.atrn.ai/catalog.html?lang=ja&archive=0&frame=4#field-streams) · [04 の 2 件をどちらも除外した理由](https://vision.atrn.ai/catalog.html?lang=ja&archive=4&frame=4#field-streams) · [集計データ](../outputs/field-streams.json) · [元データと基準値](../research/pit-sources.json)
 
 **掘削工事の映像 42 件のうち、38 件が技術面の条件を満たしました。** このうち 3 件を非公開で確認用に残しました。独立評価に登録した映像は 0 件、異常なしと確認できた時間も 0 時間です。場面の確認や人数の集計、モデルによる推論は行っていません。
 
-[![集計と合成例。2 番目に読み出したフレームを 5 番目に表示します。](images/streams/order.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&archive=0&frame=4#field-streams)
+[![集計と合成例。2 番目に読み出したフレームを 5 番目に表示します。](images/streams/order.ja.jpg)](https://vision.atrn.ai/catalog.html?lang=ja&archive=0&frame=4#field-streams)
 
 5 フレームの合成例で **160 ms** を選んでください。ファイルからは 2 番目に読み出しても、画面に出るのは 5 番目です。前の場面を復元するため、後で表示する画像を先に読むことがあるためです。[FFmpeg が扱う復号時刻と表示時刻の違い](https://ffmpeg.org/doxygen/8.0/structAVPacket.html)もご覧ください。
 

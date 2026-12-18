@@ -4,16 +4,16 @@
 
 파일 이름을 기준으로 사진과 주석 12,135쌍을 대조했습니다. 모든 상자가 사진 안에 있고, 높이가 사진의 1/9 이하인 인물 상자가 두 개 이상인 후보는 **9개 장면의 사진 178장**이었습니다. 이 중 100장은 같은 장면입니다. 작은 좌표 오차를 허용하면 같은 9개 장면에서 201장이 남습니다. 사진을 받지 않고 주석만으로 재현할 수 있습니다.
 
-[경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) · [오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=tolerant#source-audit) · [JSON](../outputs/site-labels.json) · [장면표 분석](scene-audit.ko.md)
+[경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) · [오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=tolerant#source-audit) · [JSON](../outputs/site-labels.json) · [장면표 분석](scene-audit.ko.md)
 
 | 조건과 환경 | 파일 쌍 | 보류 | 공란 | 사용 | 상자 2개 이상 | 작은 상자 2개 이상 | 장면 수 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [전체 · 경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) | 12135 | 1251 | 35 | 10849 | 4288 | 178 | 9 |
-| [건설현장 · 경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=strict#source-audit) | 5835 | 827 | 7 | 5001 | 1971 | 173 | 8 |
-| [작업장 · 경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 6300 | 424 | 28 | 5848 | 2317 | 5 | 1 |
-| [전체 · 오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 12135 | 108 | 35 | 11992 | 4780 | 201 | 9 |
-| [건설현장 · 오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 5835 | 1 | 7 | 5827 | 2295 | 196 | 8 |
-| [작업장 · 오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 6300 | 107 | 28 | 6165 | 2485 | 5 | 1 |
+| [전체 · 경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) | 12135 | 1251 | 35 | 10849 | 4288 | 178 | 9 |
+| [건설현장 · 경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=strict#source-audit) | 5835 | 827 | 7 | 5001 | 1971 | 173 | 8 |
+| [작업장 · 경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 6300 | 424 | 28 | 5848 | 2317 | 5 | 1 |
+| [전체 · 오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 12135 | 108 | 35 | 11992 | 4780 | 201 | 9 |
+| [건설현장 · 오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 5835 | 1 | 7 | 5827 | 2295 | 196 | 8 |
+| [작업장 · 오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 6300 | 107 | 28 | 6165 | 2485 | 5 | 1 |
 
 장면 수를 제외한 수치는 파일 단위입니다. 마지막 열에는 작은 상자가 둘 이상인 후보 중 장면표의 서로 다른 영상 이름을 셌습니다. 영상 이름이 달라도 촬영 장소와 카메라, 참여자가 같을 수 있습니다. 독립 평가에 새로 넣은 자료는 없습니다.
 
@@ -21,12 +21,12 @@
 
 | 조건과 환경 | 사람 상자 | 작은 상자 | 후보 사진 · 안전모 예 | 후보 사진 · 안전모 아니요 |
 | --- | ---: | ---: | ---: | ---: |
-| [전체 · 경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) | 15766 | 999 | 6 | 172 |
-| [건설현장 · 경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=strict#source-audit) | 7590 | 772 | 6 | 167 |
-| [작업장 · 경계 이탈 없음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 8176 | 227 | 0 | 5 |
-| [전체 · 오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 17465 | 1091 | 8 | 193 |
-| [건설현장 · 오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 8804 | 856 | 8 | 188 |
-| [작업장 · 오차 허용](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 8661 | 235 | 0 | 5 |
+| [전체 · 경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit) | 15766 | 999 | 6 | 172 |
+| [건설현장 · 경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=strict#source-audit) | 7590 | 772 | 6 | 167 |
+| [작업장 · 경계 이탈 없음](https://vision.atrn.ai/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=strict#source-audit) | 8176 | 227 | 0 | 5 |
+| [전체 · 오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=tolerant#source-audit) | 17465 | 1091 | 8 | 193 |
+| [건설현장 · 오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=site&campus=all&limited=0&edge=tolerant#source-audit) | 8804 | 856 | 8 | 188 |
+| [작업장 · 오차 허용](https://vision.atrn.ai/catalog.html?lang=ko&place=workshop&campus=all&limited=0&edge=tolerant#source-audit) | 8661 | 235 | 0 | 5 |
 
 사람 상자와 작은 상자는 검사를 통과한 모든 비어 있지 않은 파일에서 셌습니다. 마지막 두 열만 작은 상자가 둘 이상인 사진으로 한정했습니다. 안전모 항목은 장면표의 값입니다. 특정 시점이나 개인의 착용 여부는 알 수 없으므로 위반 건수나 탐지 정밀도를 산출할 수 없습니다.
 

@@ -4,11 +4,11 @@
 
 > **研究用の公開版です。安全の判断や緊急通報には使わないでください。**
 
-**[色の違いを見る](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja) · [296枚の集計](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja#pxStudy) · [ブラウザの標準設定を比較](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja&path=cd-wd&inspectModel=rf#pxStudy)**
+**[色の違いを見る](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja) · [296枚の集計](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja#pxStudy) · [ブラウザの標準設定を比較](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja&path=cd-wd&inspectModel=rf#pxStudy)**
 
 同じJPEGでも、ブラウザの読み取り設定を変えると姿勢推定の結果が変わることがあります。この駅の写真をChromeで読み取ったとき、赤・緑・青の各成分の差は最大でも**1段階**でした。それでも、条件を満たした姿勢の候補は**9件と11件**に分かれました。1人に複数の枠が付くこともあるため、実際の乗客数はこの値からはわかりません。
 
-[![左は駅のホーム、右は推論前にRGB値の差が出た画素をミント色で示した図。](images/pixels/map.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja)
+[![左は駅のホーム、右は推論前にRGB値の差が出た画素をミント色で示した図。](images/pixels/map.ja.jpg)](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja)
 
 ## 駅の写真で試す
 
@@ -37,10 +37,10 @@
 | YOLO26n Pose | 0 | 296 | 0 | 500 → 500 | 402 → 402 |
 | RF-DETR Keypoint Preview | 3 | 289 | 4 | 853 → 849 | 426 → 428 |
 
-[![RF-DETRの候補数が減った写真は3枚、同数は289枚、増えた写真は4枚。](images/pixels/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja#pxStudy)
+[![RF-DETRの候補数が減った写真は3枚、同数は289枚、増えた写真は4枚。](images/pixels/study.ja.jpg)](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja#pxStudy)
 
-- **件数だけではわからない変化があります。** [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja&inspectModel=fall#pxStudy)はすべての写真で候補数が同じでしたが、正解に一致した上半身は1件増えました。RF-DETRで件数が変わったのは7枚です。増えた写真が4枚、減った写真が3枚で、合計すると候補は4件減りました。
-- **他の組み合わせも調べました。** WebKitで読み取り設定を変えると、55枚でRGB値が、10枚でRF-DETRの候補数が変わりました。[2つのブラウザの標準設定同士](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=ja&path=cd-wd&inspectModel=rf#pxStudy)では、それぞれ296枚と47枚でした。主な比較でRF-DETRの候補数が変わった7枚は、すべてICCプロファイルを持つ144枚に含まれます。この偏りだけで原因は判断できません。
+- **件数だけではわからない変化があります。** [YOLO11n](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja&inspectModel=fall#pxStudy)はすべての写真で候補数が同じでしたが、正解に一致した上半身は1件増えました。RF-DETRで件数が変わったのは7枚です。増えた写真が4枚、減った写真が3枚で、合計すると候補は4件減りました。
+- **他の組み合わせも調べました。** WebKitで読み取り設定を変えると、55枚でRGB値が、10枚でRF-DETRの候補数が変わりました。[2つのブラウザの標準設定同士](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=ja&path=cd-wd&inspectModel=rf#pxStudy)では、それぞれ296枚と47枚でした。主な比較でRF-DETRの候補数が変わった7枚は、すべてICCプロファイルを持つ144枚に含まれます。この偏りだけで原因は判断できません。
 - **可逆圧縮でも確かめました。** OpenCVで取得したRGB値を、元のメタデータを引き継がずにPNGに保存しました。両ブラウザの両設定で、296枚の全画素が元のRGB値と一致しました。PNGでは推論を行っていません。
 
 人物のスコアが0.25以上で、左右の肩と股関節の4点がいずれも0.30以上なら候補に数えます。表の候補数は、注釈に基づく除外処理の前の値です。正解の枠とIoU 0.50以上で1対1に対応し、4点の誤差距離の二乗平均平方根が正解枠の長辺の10%以内であれば正解に一致したと数えました。過去に検証した標本に独自の基準を適用した結果です。モデルの優劣や現場での精度、緊急時の対応時間は評価できません。

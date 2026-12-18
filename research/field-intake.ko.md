@@ -12,11 +12,11 @@
 `history` 명령과 비공개 등록 절차는 확장 목록을 씁니다. 과거 후보 보고서는 당시 기준을 유지합니다. 예전 등록 기록은 고정 당시 코드로 확인하고 고정 파일을 덮어쓰지 마세요. 로컬에 원본 압축 파일 4개와 원래의 사진 900장이 있을 때만 `python3.12 -S research/field_exposure.py --archives --coco`로 대조합니다. 인터넷에 연결하지 않습니다. 재인코딩본과 발췌본, 같은 장소나 참여자가 등장하는지는 별도 검토가 필요합니다.
 <!-- /clocks -->
 
-[**오프라인 검토 양식 만들기**](../docs/annotation.ko.md) · [공개 영상 8편으로 연습](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko) · [사건 기록 기준](annotation-policy.json). 연습 파일은 현장 검토에 넣을 수 없습니다. 오프라인 양식은 배정한 파일만 기기에서 열며 예측은 포함하지 않습니다.
+[**오프라인 검토 양식 만들기**](../docs/annotation.ko.md) · [공개 영상 8편으로 연습](https://vision.atrn.ai/annotation.html?lang=ko) · [사건 기록 기준](annotation-policy.json). 연습 파일은 현장 검토에 넣을 수 없습니다. 오프라인 양식은 배정한 파일만 기기에서 열며 예측은 포함하지 않습니다.
 
-[![한국어 데이터 목록을 Chrome에서 캡처한 화면. 고유 해시 544개와 123개 중 공통 9개를 빼면 658개가 됩니다.](../docs/images/field-intake/candidates.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check)
+[![한국어 데이터 목록을 Chrome에서 캡처한 화면. 고유 해시 544개와 123개 중 공통 9개를 빼면 658개가 됩니다.](../docs/images/field-intake/candidates.ko.jpg)](https://vision.atrn.ai/catalog.html?lang=ko#field-check)
 
-[직접 집계 방식 바꾸기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko#field-check) · [집계 결과](../outputs/field-candidates.json) · [기존 자료의 사용 이력](data-manifest.ko.md) · [수집 계획](field-intake-plan.json)
+[직접 집계 방식 바꾸기](https://vision.atrn.ai/catalog.html?lang=ko#field-check) · [집계 결과](../outputs/field-candidates.json) · [기존 자료의 사용 이력](data-manifest.ko.md) · [수집 계획](field-intake-plan.json)
 
 ## 실험실 기록과 현장 평가는 구분합니다
 
@@ -37,9 +37,9 @@
 
 해시 32개가 여러 행동 분류에 나타납니다. 한 장면에 여러 행동을 표시했을 수 있습니다. 같은 파일을 개발용과 평가용에 나누어 넣지 않으려면 공통 해시 9개를 먼저 확인해야 합니다. 해시가 달라도 같은 영상의 재인코딩본이거나 같은 장소·참여자를 담았을 수 있습니다.
 
-굴착 공사 자료 2판에는 RAR 21개와 TXT 1개가 있습니다. 영상 압축 파일 4개에서 MP4 파일 42개를 하나씩 검사했습니다. 38편이 기술 검사를 통과했고 3편만 비공개 검토용으로 남겼습니다. 촬영 거리와 인원수, 같은 촬영에서 파생된 영상의 중복 여부는 아직 알 수 없습니다. [패킷 검사와 제외 기준](../docs/field-streams.ko.md) · [합성 예시로 표시 순서 확인 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&archive=0&frame=4#field-streams)
+굴착 공사 자료 2판에는 RAR 21개와 TXT 1개가 있습니다. 영상 압축 파일 4개에서 MP4 파일 42개를 하나씩 검사했습니다. 38편이 기술 검사를 통과했고 3편만 비공개 검토용으로 남겼습니다. 촬영 거리와 인원수, 같은 촬영에서 파생된 영상의 중복 여부는 아직 알 수 없습니다. [패킷 검사와 제외 기준](../docs/field-streams.ko.md) · [합성 예시로 표시 순서 확인 ↗](https://vision.atrn.ai/catalog.html?lang=ko&archive=0&frame=4#field-streams)
 
-[시간 검증 · 원본 9개, 영상 비공개](../docs/source-clock.ko.md) · [**시각표 비교하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&clock=park&using=avg#source-clock)
+[시간 검증 · 원본 9개, 영상 비공개](../docs/source-clock.ko.md) · [**시각표 비교하기 ↗**](https://vision.atrn.ai/catalog.html?lang=ko&clock=walkway&using=avg#source-clock)　·　[간격이 길어진 순간](https://vision.atrn.ai/catalog.html?lang=ko&clock=factory4&using=avg&packet=21#source-clock)　·　[제외한 타임랩스](https://vision.atrn.ai/catalog.html?lang=ko&clock=park&using=avg#source-clock)
 
 ### 원본과 이용 조건
 
@@ -122,9 +122,9 @@ python3 research/field_intake.py audit pilot-a
 이 절차만으로 이용 허락, 검토자의 독립성, 변형 영상의 중복이나 주석의 정확성을 보증할 수 없습니다. 평가를 시작하기 전 모델과 가중치, 코드, 임계값, 채점 규칙을 별도로 고정합니다. `work/`와 검토 자료는 외부에 올리지 마세요. 로컬 데모는 `quickstart.py`로 실행하고 저장소 전체를 파일 서버로 열지 마세요.
 
 <!-- scene-audit -->
-[어떤 장면을 먼저 살펴볼까요?](scene-audit.ko.md) · [화면에서 직접 확인](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
+[어떤 장면을 먼저 살펴볼까요?](scene-audit.ko.md) · [화면에서 직접 확인](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0#source-audit)
 <!-- /scene-audit -->
 
 <!-- construction-labels -->
-[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
+[작게 찍힌 사람이 둘 이상으로 표시된 사진은 몇 장일까요?](site-labels.ko.md) · [경계 조건 바꿔 보기](https://vision.atrn.ai/catalog.html?lang=ko&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->

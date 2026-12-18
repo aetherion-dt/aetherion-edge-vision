@@ -2,17 +2,17 @@
 
 [English](frame-clock.md) · [한국어](frame-clock.ko.md) · [日本語](frame-clock.ja.md)
 
-[프레임 시각 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#frame-time) · [스크롤 위치 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test) · [브라우저에서 직접 측정](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko)
+[프레임 시각 비교](https://vision.atrn.ai/timing.html?lang=ko#frame-time) · [스크롤 위치 비교](https://vision.atrn.ai/timing.html?lang=ko#viewport-test) · [브라우저에서 직접 측정](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko)
 
 **한 대의 Mac에서 기록한 1,406번의 갱신 중 1,057번(75.2%)은 프레임 시각과 재생 위치가 25ms 이상 달랐습니다.** 카메라와 개인 파일은 측정 대상에서 제외했습니다. 이전에 공개한 [70회 실험](channel-cadence.ko.md)과는 별개입니다.
 
 ## 내 기기에서 확인하기
 
-1. [입력 간격 실험](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko)을 열고 **AI 시작**을 누릅니다. 첫 실행에서는 모델을 내려받습니다.
+1. [입력 간격 실험](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko)을 열고 **AI 시작**을 누릅니다. 첫 실행에서는 모델을 내려받습니다.
 2. 시각 측정 패널에서 CH 04를 선택합니다. 왼쪽은 같은 입력의 프레임 시각과 플레이어 위치입니다. 오른쪽은 입력을 가져온 뒤 AI 처리를 끝내고 페이지에 결과를 쓰기까지의 경과 시간입니다.
 3. 네 영상을 모두 보이게 스크롤해 본 뒤 채널을 바꿉니다. 패널을 접으면 측정값이 지워집니다. 프레임 시각을 읽지 못한 경우에는 대시(—)를 표시합니다. AI 판정의 시간 기준은 기존 재생 위치로 유지했습니다.
 
-[![실제 Chrome의 4번 채널에서 프레임 시각과 입력 후 경과 시간을 나란히 보여 주는 화면](images/frame-clock/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko)
+[![실제 Chrome의 4번 채널에서 프레임 시각과 입력 후 경과 시간을 나란히 보여 주는 화면](images/frame-clock/live.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=deadline&clock=1&lang=ko)
 
 프레임 시각은 추론용 캔버스에 복사한 바로 그 `VideoFrame`의 `timestamp`에서 읽습니다. 복사 직후 프레임을 해제합니다. 플레이어 위치는 복사 직전의 `video.currentTime`입니다. 이 두 값은 영상 속 위치입니다. 입력부터 처리 완료까지의 시간이나 모니터 자체의 표시 지연과 더하지 마세요.
 
@@ -22,7 +22,7 @@
 
 Chrome 159.0.8154.59에서 ONNX Runtime Web의 WASM으로 공개 영상 4편을 1배속으로 반복 재생했습니다. 창 크기는 1440×1024입니다. 순서는 화재 후보, 차량, 안전모, 자세입니다. 각 실행은 새 브라우저에서 채널마다 최소 3번의 갱신을 기다린 뒤 60초간 측정했습니다.
 
-[![처리 순서를 바꾼 네 번의 측정에서 채널별 갱신 횟수와 시각 차이를 비교하는 그래프](images/frame-clock/channels.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#frame-time)
+[![처리 순서를 바꾼 네 번의 측정에서 채널별 갱신 횟수와 시각 차이를 비교하는 그래프](images/frame-clock/channels.ko.jpg)](https://vision.atrn.ai/timing.html?lang=ko#frame-time)
 
 | 회차 | 처리 순서 | 화재 | 차량 | 안전모 | 자세 | 새 자세 점수 | 절대 차이 중앙값 | 95백분위수 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Chrome 159.0.8154.59에서 ONNX Runtime Web의 WASM으로 공개 영상 4편을 
 
 모든 조건에서 측정 패널의 높이를 최소 160픽셀로 유지하고 부드러운 스크롤과 자동 스크롤 위치 보정을 껐습니다. 화면을 옮기는 동안에도 재생을 이어 갔습니다.
 
-[![저장된 실측 결과로 화면 안의 두 채널과 화면 밖의 두 채널을 비교하는 대화형 도식. 실제 영상은 포함하지 않습니다.](images/frame-clock/viewport.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko#viewport-test)
+[![저장된 실측 결과로 화면 안의 두 채널과 화면 밖의 두 채널을 비교하는 대화형 도식. 실제 영상은 포함하지 않습니다.](images/frame-clock/viewport.ko.jpg)](https://vision.atrn.ai/timing.html?lang=ko#viewport-test)
 
 | 채널 | 한 줄만 보일 때 화면 안 | 네 채널 모두 표시 | 화면 밖 | 쌍별 차이 중앙값 |
 |---|---:|---:|---:|---:|

@@ -4,7 +4,7 @@
 
 同じ大学構内で演じてもらった場面を2台のカメラが撮影しました。小さな人物枠の多い15時点を選びました。該当する枠はカメラ17で37個、カメラ24で45個です。同じ人が繰り返し写ることも、両方に写ることもあります。82個は観測した枠の数です。カメラ間で人物を照合していません。
 
-[比較画面を開く](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) · [どちらも推論2回 · 左右に2分割 → 中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) · [事前に公開した選定条件](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/two-view-plan.json) · [作業現場の9シーン](site-trial.ja.md)
+[比較画面を開く](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) · [どちらも推論2回 · 左右に2分割 → 中央を重ねる](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) · [事前に公開した選定条件](https://github.com/aetherion-dt/aetherion-edge-vision/tree/44de55ffe5743698a5ca0de88e8ba4a010e7ca7f/research/two-view-plan.json) · [作業現場の9シーン](site-trial.ja.md)
 
 ![2台分の ToCaDa プレビュー、共通の時間軸、分割方法ごとの事前集計](images/field-pair/campus.ja.jpg)
 
@@ -16,12 +16,12 @@
 
 | カメラ · モデル | A / 注釈 | B / 注釈 | 両方 | Aのみ | Bのみ | 両方で不一致 | 増 / 同数 / 減 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 0/37 | 5/37 | 0 | 0 | 5 | 32 | 5 / 10 / 0 |
-| [17 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 4/37 | 8/37 | 3 | 1 | 5 | 28 | 5 / 9 / 1 |
-| [17 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 17/37 | 19/37 | 14 | 3 | 5 | 15 | 4 / 9 / 2 |
-| [24 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 5/45 | 19/45 | 5 | 0 | 14 | 26 | 9 / 6 / 0 |
-| [24 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 17/45 | 30/45 | 17 | 0 | 13 | 15 | 9 / 6 / 0 |
-| [24 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 27/45 | 37/45 | 27 | 0 | 10 | 8 | 9 / 6 / 0 |
+| [17 · YOLO11n](https://vision.atrn.ai/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 0/37 | 5/37 | 0 | 0 | 5 | 32 | 5 / 10 / 0 |
+| [17 · YOLO26s](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 4/37 | 8/37 | 3 | 1 | 5 | 28 | 5 / 9 / 1 |
+| [17 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 17/37 | 19/37 | 14 | 3 | 5 | 15 | 4 / 9 / 2 |
+| [24 · YOLO11n](https://vision.atrn.ai/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=full-squares&t=180) | 5/45 | 19/45 | 5 | 0 | 14 | 26 | 9 / 6 / 0 |
+| [24 · YOLO26s](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180) | 17/45 | 30/45 | 17 | 0 | 13 | 15 | 9 / 6 / 0 |
+| [24 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=full-squares&t=180) | 27/45 | 37/45 | 27 | 0 | 10 | 8 | 9 / 6 / 0 |
 
 F2C17　YOLO11n **+5** · YOLO26s **+4** · RT-DETRv4-S **+2**
 
@@ -33,12 +33,12 @@ F2C24　YOLO11n **+14** · YOLO26s **+13** · RT-DETRv4-S **+10**
 
 | カメラ · モデル | A / 注釈 | B / 注釈 | 両方 | Aのみ | Bのみ | 両方で不一致 | 増 / 同数 / 減 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [17 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 6/37 | 5/37 | 4 | 2 | 1 | 30 | 1 / 12 / 2 |
-| [17 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 7/37 | 8/37 | 6 | 1 | 2 | 28 | 2 / 12 / 1 |
-| [17 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 17/37 | 19/37 | 17 | 0 | 2 | 18 | 2 / 13 / 0 |
-| [24 · YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 18/45 | 19/45 | 17 | 1 | 2 | 25 | 2 / 12 / 1 |
-| [24 · YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 31/45 | 30/45 | 30 | 1 | 0 | 14 | 0 / 14 / 1 |
-| [24 · RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 37/45 | 37/45 | 34 | 3 | 3 | 5 | 3 / 9 / 3 |
+| [17 · YOLO11n](https://vision.atrn.ai/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 6/37 | 5/37 | 4 | 2 | 1 | 30 | 1 / 12 / 2 |
+| [17 · YOLO26s](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 7/37 | 8/37 | 6 | 1 | 2 | 28 | 2 / 12 / 1 |
+| [17 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 17/37 | 19/37 | 17 | 0 | 2 | 18 | 2 / 13 / 0 |
+| [24 · YOLO11n](https://vision.atrn.ai/campus.html?lang=ja&model=vehicle&cut=0.35&subset=small&pair=halves-squares&t=180) | 18/45 | 19/45 | 17 | 1 | 2 | 25 | 2 / 12 / 1 |
+| [24 · YOLO26s](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=halves-squares&t=180) | 31/45 | 30/45 | 30 | 1 | 0 | 14 | 0 / 14 / 1 |
+| [24 · RT-DETRv4-S](https://vision.atrn.ai/campus.html?lang=ja&model=rtv4&cut=0.35&subset=small&pair=halves-squares&t=180) | 37/45 | 37/45 | 34 | 3 | 3 | 5 | 3 / 9 / 3 |
 
 F2C17　YOLO11n **−1** · YOLO26s **+1** · RT-DETRv4-S **+2**
 
@@ -174,7 +174,7 @@ Thierry Malon, Geoffrey Roman-Jimenez, Patrice Guyot, Sylvie Chambon, Vincent Ch
 | F2C24 | 20 < h ≤ 40 | 19 | 0 → 11 → 13 | 10 → 19 → 19 | 18 → 19 → 19 |
 | F2C24 | 40 < h ≤ 60 | 7 | 5 → 6 → 6 | 7 → 7 → 7 | 6 → 6 → 6 |
 
-[![2台の映像で注釈の高さを3段階に分けた実際の比較画面](images/field-pair/campus-height.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
+[![2台の映像で注釈の高さを3段階に分けた実際の比較画面](images/field-pair/campus-height.ja.jpg)](https://vision.atrn.ai/campus.html?lang=ja&model=scale&cut=0.35&subset=small&pair=full-squares&t=180)
 
 追加実験では検証済みのフレームに対してさらに1,260回推論しました。大きな枠も含めて対応付けてから、小さな枠だけを分けました。3段階を合計するとスコア0.35の小さな枠の集計96セルをすべて復元できます。前処理と集計を別に実装し、3段階の全288セルでも一致を確認しました。CSVには3 × 3分割の結果と片方の方法だけで一致した件数も含みます。
 
@@ -193,5 +193,5 @@ python research/scale_strata.py --run campus-run
 
 **事前に測定した結果です。** 演出した場面の映像から、追跡器に渡す途中の観測だけを意図的に除きました。撮影は続いています。実際の遮蔽に対する性能を測るには別の映像が必要です。
 
-[1秒間の追跡を比較](https://aetherion-dt.github.io/aetherion-edge-vision/continuity.html?lang=ja&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [実験方法と集計を見る](one-second.ja.md)
+[1秒間の追跡を比較](https://vision.atrn.ai/continuity.html?lang=ja&view=17&model=scale&layout=squares&omit=3&policy=recovery&t=180) · [実験方法と集計を見る](one-second.ja.md)
 <!-- /one-second -->

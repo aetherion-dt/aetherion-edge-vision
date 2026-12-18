@@ -4,11 +4,11 @@
 
 > **Research release. Do not use it for safety decisions or emergency alerts.**
 
-**[Open the color map](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en) · [Check the 296 photos](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en#pxStudy) · [Compare the two browsers](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en&path=cd-wd&inspectModel=rf#pxStudy)**
+**[Open the color map](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en) · [Check the 296 photos](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en#pxStudy) · [Compare the two browsers](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en&path=cd-wd&inspectModel=rf#pxStudy)**
 
 A small change in the way a browser reads a photo can reach the pose model. At this station, two readings of the same JPEG differed by at most **one level** on any color channel. We counted **9 and 11 eligible poses** in Chrome. Two extra boxes may come from duplicate detections. The actual number of travelers is unknown.
 
-[![The station platform on the left and a mint map of changed RGB values on the right. No inference yet.](images/pixels/map.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en)
+[![The station platform on the left and a mint map of changed RGB values on the right. No inference yet.](images/pixels/map.jpg)](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en)
 
 ## Try the station scene
 
@@ -37,10 +37,10 @@ The chart shows **saved measurements**. The station photo is separate. We reused
 | YOLO26n Pose | 0 | 296 | 0 | 500 → 500 | 402 → 402 |
 | RF-DETR Keypoint Preview | 3 | 289 | 4 | 853 → 849 | 426 → 428 |
 
-[![The saved chart shows three decreases, 289 ties and four increases in RF-DETR counts.](images/pixels/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en#pxStudy)
+[![The saved chart shows three decreases, 289 ties and four increases in RF-DETR counts.](images/pixels/study.jpg)](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en#pxStudy)
 
-- **Counts can hide changes.** With [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en&inspectModel=fall#pxStudy), the total stayed the same in every photo, yet one additional labeled torso met the criterion. With RF-DETR, seven photos changed. Four increases and three decreases added up to a net loss of four candidates.
-- **Secondary checks.** In WebKit, switching the hint changed RGB values in 55 photos and RF-DETR counts in 10. Comparing [browser defaults](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en&path=cd-wd&inspectModel=rf#pxStudy) changed RGB values in all 296 photos and RF-DETR counts in 47. All seven primary RF-DETR changes fell within the 144 images carrying ICC data. The grouping is descriptive.
+- **Counts can hide changes.** With [YOLO11n](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en&inspectModel=fall#pxStudy), the total stayed the same in every photo, yet one additional labeled torso met the criterion. With RF-DETR, seven photos changed. Four increases and three decreases added up to a net loss of four candidates.
+- **Secondary checks.** In WebKit, switching the hint changed RGB values in 55 photos and RF-DETR counts in 10. Comparing [browser defaults](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en&path=cd-wd&inspectModel=rf#pxStudy) changed RGB values in all 296 photos and RF-DETR counts in 47. All seven primary RF-DETR changes fell within the 144 images carrying ICC data. The grouping is descriptive.
 - **Control.** We encoded the OpenCV RGB values as lossless PNGs without the JPEG metadata. All four browser paths reproduced every pixel of all 296 controls. We ran no models on these PNGs.
 
 A candidate needs a person score ≥ 0.25 and scores ≥ 0.30 for both shoulders and both hips. Eligible counts precede annotation exclusions. A correct target needs a one-to-one box match at IoU ≥ 0.50 and a root mean square distance over the four joints within 10% of the longer reference box side. This is a custom measure. These results on a previously studied sample cannot establish model superiority, field accuracy or emergency response times.

@@ -2,7 +2,7 @@
 
 [English](focus.md)　·　[한국어](focus.ko.md)　·　**日本語**
 
-[**橋の工事現場を9秒から見る ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [グラフを切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja#results) · [実行前に公開した計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/d7e9597b66ab66c8d2891d070f20770a97402d06/research/focus-plan.json) · [集計データ](../outputs/focus-study.json)
+[**橋の工事現場を9秒から見る ↗**](https://vision.atrn.ai/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [グラフを切り替える](https://vision.atrn.ai/focus.html?lang=ja#results) · [実行前に公開した計画](https://github.com/aetherion-dt/aetherion-edge-vision/blob/d7e9597b66ab66c8d2891d070f20770a97402d06/research/focus-plan.json) · [集計データ](../outputs/focus-study.json)
 
 別の検証用画像200枚では、YOLO26s PPEが正しく捉えた未着用のラベルは179件中 **30件から56件** に増えました。新たに33件を捉えた一方で、元の画像で捉えた7件を見失い、拡大後も計123件を見逃しました。現場写真9枚では、小さく写った人物のうち検出できた **14人全員** で拡大後も判定を保留しました。この写真には個人別の着用ラベルがありません。**研究用です。実際の安全判断には使わないでください。**
 
@@ -12,11 +12,11 @@
 
 橋の工事映像の6秒地点では、検出された4枠すべてで両方の判定が保留です。9秒に進むと、拡大した2枠にヘルメットの候補が現れます。番号は毎回スコア順に振り直すため、前後のコマで同じ人を示すとは限りません。計算済みの例は1秒ごとに1枚です。道路舗装と移動中の作業員は静止画です。
 
-[6 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=6&slot=1) → [9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [04](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=road&slot=4)
+[6 s](https://vision.atrn.ai/focus.html?lang=ja&sample=bridge&at=6&slot=1) → [9 s](https://vision.atrn.ai/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [04](https://vision.atrn.ai/focus.html?lang=ja&sample=road&slot=4)
 
 **道路の舗装 → 人物 04 → この端末で実行**を選びます。ブラウザはモデルのファイルを検証し、同じ画像を2通りに処理します。入力画像で人物が縦に何ピクセルを占めるか、判定と処理時間がどう変わるかを比べてください。拡大すると元の画像にある小さな手がかりを拾えますが、隠れた頭部を復元することはできません。下の暗い画面はChromeでWebGPUとWASMを使った実行結果、スマートフォンの画面は計算済みの結果です。
 
-[![ChromeでYOLO26s PPEを実行。左端の人物を拡大した場合にのみ、ヘルメットの候補が現れます。](images/focus/live.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=road&slot=4)
+[![ChromeでYOLO26s PPEを実行。左端の人物を拡大した場合にのみ、ヘルメットの候補が現れます。](images/focus/live.ja.jpg)](https://vision.atrn.ai/focus.html?lang=ja&sample=road&slot=4)
 
 <sub>Chrome · WebGPU + WASM · [ITB495](https://commons.wikimedia.org/wiki/File:I-69_Construction_Indiana_-_53263467569.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [3点の出典と利用条件](../media/SOURCES.ja.md#focus)</sub>
 
@@ -33,7 +33,7 @@ Chromeで撮影した計算済みの例。切り出しと検出枠を追加 · [
 
 ## どのラベルを新たに捉えたか
 
-[![検証用画像200枚の集計。全体で30件、人物の拡大で56件が一致。](images/focus/study.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja#results)
+[![検証用画像200枚の集計。全体で30件、人物の拡大で56件が一致。](images/focus/study.ja.jpg)](https://vision.atrn.ai/focus.html?lang=ja#results)
 
 | 入力範囲 | 保護具の検出回数 | 一致 / 179 | 未対応 | 見逃し | 保留 / 491 | 中央値・95%点 (ms) |
 |---|---:|---:|---:|---:|---:|---:|

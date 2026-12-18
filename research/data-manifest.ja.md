@@ -2,7 +2,7 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
-[集計方法を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](field-intake.ja.md)
+[集計方法を切り替える](https://vision.atrn.ai/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](field-intake.ja.md)
 
 
 **2026年12月17日 · 開発用の追加資料。** [ヘルメットの拡大比較](../docs/focus.ja.md)に橋の工事映像12秒と写真2枚を追加しました。従来のカタログと合わせて、映像は41本、元の記録は37本、関連グループは31組です。写真2枚と選定時に確認した別の原本4件も独立評価から外しました。新規に評価に登録した映像はありません。
@@ -15,7 +15,7 @@
 
 2026年12月15日確認 · [クリップごとの記録](../media/provenance.json) · [著作者と利用条件](../media/SOURCES.ja.md) · [評価手順](validation-protocol.ja.md)
 
-**公開中の40本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。
+**公開中の40本はすべて内容を確認済みです。** デモや再現実験に使い、未知の現場での性能を測る新たな評価からは除外します。[ライブラリ](https://vision.atrn.ai/catalog.html?lang=ja)では各クリップの出典と関連映像をたどれます。
 
 | 項目 | 確認した範囲 |
 |---|---|
@@ -28,9 +28,9 @@
 
 例えば `deck` と `platform` は同じ映像の別の区間です。同じ工事現場の `works`、`rig`、`crane` もこのグループに含めました。`roof` と `facade`、`crowd` と `crossing` も、それぞれ元ファイルが共通です。`paired` は同じ参加者が転倒と物を拾う動作を実演した映像を左右に並べた**合成映像**です。
 
-[![工事現場の映像5本のうち、同じ元ファイルからの抜粋2本と同じ現場の別の映像3本を示す画面](../docs/images/cadence/origins.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja)
+[![工事現場の映像5本のうち、同じ元ファイルからの抜粋2本と同じ現場の別の映像3本を示す画面](../docs/images/cadence/origins.ja.jpg)](https://vision.atrn.ai/catalog.html?origin=deck&lang=ja)
 
-ブラウザーの実際の画面です。サムネイルにはAcabashiが撮影した4本の映像からフレームを抜き出し、縮小して使用しています。画面のライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)です。 [デモで開く](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?origin=deck&lang=ja) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
+ブラウザーの実際の画面です。サムネイルにはAcabashiが撮影した4本の映像からフレームを抜き出し、縮小して使用しています。画面のライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)です。 [デモで開く](https://vision.atrn.ai/catalog.html?origin=deck&lang=ja) · Acabashi [13](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_13.webm) · [19](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [21](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_21.webm) · [92](https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm)
 
 ## データセットの版と公開範囲
 
@@ -64,11 +64,11 @@ python3 research/media_audit.py --remote --cauca
 最初の2つのコマンドはオフラインで実行できます。最後のコマンドはcurlで公開メタデータとCSVのみを取得して照合します。手元にある原本は `<origin-key>.src` という名前で保存し、`--originals` にフォルダーを指定すると検証できます。個人の映像やカメラの識別子を公開用の一覧に含めないでください。
 
 <!-- scene-audit -->
-[どの場面から確認するか](scene-audit.ja.md) · [画面で絞り込む](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
+[どの場面から確認するか](scene-audit.ja.md) · [画面で絞り込む](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0#source-audit)
 <!-- /scene-audit -->
 
 <!-- construction-labels -->
-[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
+[人物を囲む小さな枠が2つ以上ある画像は何枚か](site-labels.ja.md) · [境界条件を切り替える](https://vision.atrn.ai/catalog.html?lang=ja&place=both&campus=all&limited=0&edge=strict#source-audit)
 <!-- /construction-labels -->
 
 <!-- field-pair -->

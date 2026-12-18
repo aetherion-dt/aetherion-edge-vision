@@ -7,7 +7,7 @@ const H = require("../hare-core.js");
 const data = H.validate(require("../outputs/hare-results.json"));
 const root = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const live =
-  root.href === "https://aetherion-dt.github.io/aetherion-edge-vision/";
+  root.href === "https://vision.atrn.ai/";
 assert(live || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href));
 const kit = process.env.ENGINE === "webkit";
 const url = (q) => new URL("fall-transfer.html?" + q, root).href;

@@ -2,7 +2,7 @@
 
 # What does a one-second tracking score measure?
 
-[17 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=17&rate=3&mask=1)　·　[24 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1)　·　[Fixed comparison](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1#paired)　·　[JSON](../outputs/bands-study.json)
+[17 ↗](https://vision.atrn.ai/bands.html?lang=en&cam=17&rate=3&mask=1)　·　[24 ↗](https://vision.atrn.ai/bands.html?lang=en&cam=24&rate=3&mask=1)　·　[Fixed comparison](https://vision.atrn.ai/bands.html?lang=en&cam=24&rate=3&mask=1#paired)　·　[JSON](../outputs/bands-study.json)
 
 **A policy for starting new tracks can change the result.** In one view ARC-SORT linked 20 more pairs than OC-SORT. In the subset where both reported a starting track the gap was just 2. Only 125 of 279 pairs had a person detection at both ends. The other 154 never reached the association test.
 

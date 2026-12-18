@@ -2,15 +2,15 @@
 
 [English](browser.md) · **한국어** · [日本語](browser.ja.md)
 
-[← 프로젝트 개요](../../README.ko.md)　·　[데모 찾기 ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ko)　·　실험 안내 2 / 7
+[← 프로젝트 개요](../../README.ko.md)　·　[데모 찾기 ↗](https://vision.atrn.ai/explore.html?lang=ko)　·　실험 안내 2 / 7
 
 연구용으로 공개한 예시입니다. 실제 안전 판정에 사용하지 마세요. 명령어는 저장소 최상위에서 실행합니다.
 
 ## 같은 사람을 두 화면에서 비교하기
 
-[자세 모델 두 개 실행](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　**두 화면**을 선택하면 같은 시각의 결과를 나란히 봅니다. **뼈대만**을 누르면 원본이 가려집니다. 개인 입력을 끊으려면 사각형 종료 버튼을 누르세요.
+[자세 모델 두 개 실행](https://vision.atrn.ai/browser.html?model=multi&clip=hall&pair=1&at=2.8&line=59&lang=ko)　**두 화면**을 선택하면 같은 시각의 결과를 나란히 봅니다. **뼈대만**을 누르면 원본이 가려집니다. 개인 입력을 끊으려면 사각형 종료 버튼을 누르세요.
 
-[화면을 옮겨도 같은 자세가 나올까요?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　멀리서 찍은 공사 현장에서 미리 계산한 결과를 둘러보세요. 숫자가 달라지는 프레임을 찾아 그 자리에서 두 모델을 실행해 볼 수 있습니다.
+[화면을 옮겨도 같은 자세가 나올까요?](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko)　멀리서 찍은 공사 현장에서 미리 계산한 결과를 둘러보세요. 숫자가 달라지는 프레임을 찾아 그 자리에서 두 모델을 실행해 볼 수 있습니다.
 
 [사용법·집계·한계](../camera-lab.ko.md)
 
@@ -25,11 +25,11 @@
 
 ## 어디서부터 사건으로 볼까요?
 
-[**공개 영상에 직접 표시하기 ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor)　·　[도로 포장 0.40초](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anWorkspace)　·　[결과와 비공개 검토 방법](../annotation.ko.md)
+[**공개 영상에 직접 표시하기 ↗**](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor)　·　[도로 포장 0.40초](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anWorkspace)　·　[결과와 비공개 검토 방법](../annotation.ko.md)
 
 눈에 보이는 구간을 먼저 표시한 뒤 미리 계산한 두 신호를 비교하세요. 도로 포장 장면에서 안전모 신호가 나온 횟수는 **40번 중 8번과 0번**이었습니다. 확대 화면에서 17 × 17픽셀 상자를 확인해 보세요. 이 숫자만으로 어느 모델이 맞는지는 알 수 없습니다. 현장 검토에는 예측을 숨기고 검토자의 기기에서 원본을 확인하는 별도 양식을 씁니다.
 
-[![주차장 화재 2.80초에서 두 예측을 나란히 확대한 Chrome 실제 화면. Marius Nilsen, CC BY 3.0.](../images/annotation/scene.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)
+[![주차장 화재 2.80초에서 두 예측을 나란히 확대한 Chrome 실제 화면. Marius Nilsen, CC BY 3.0.](../images/annotation/scene.ko.jpg)](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)
 
 ## 30초 만에 판정 차이 확인하기
 
@@ -47,17 +47,17 @@
 
 | 해 보고 싶은 일 | 시작하는 곳 | 화면에서 확인할 내용 |
 |---|---|---|
-| 검출 상자 비교 | [비교 홈](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper&frame=112&lang=ko) | 경계선을 움직이고 **다음 차이**로 검출 수가 다른 시점을 찾습니다. 상자가 많다는 사실만으로 정답을 알 수 없습니다. |
-| 내 영상·웹캠 분석 | [비교 홈](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=ko) | 모델 조합과 사람·차량 중 대상을 고른 뒤 **동영상 선택** 또는 **웹캠 시작**을 누릅니다. |
-| 불꽃·안전모·자세 분석 | [브라우저 AI](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?lang=ko) | 대상을 고르고 샘플로 시작합니다. 후보가 표시된 시점의 원본을 검토하세요. |
-| 가림·프레임 저하 실험 | [자세 재생](https://aetherion-dt.github.io/aetherion-edge-vision/replay.html?lang=ko) | 같은 관절 좌표에서 순간 자세와 시계열 규칙, 판정 보류 구간을 비교합니다. |
-| 속도 측정 | [내 기기 테스트](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html?lang=ko) | 카메라 없이 기기에서 처리 시간을 재고 JSON으로 저장합니다. |
+| 검출 상자 비교 | [비교 홈](https://vision.atrn.ai/?clip=tipper&frame=112&lang=ko) | 경계선을 움직이고 **다음 차이**로 검출 수가 다른 시점을 찾습니다. 상자가 많다는 사실만으로 정답을 알 수 없습니다. |
+| 내 영상·웹캠 분석 | [비교 홈](https://vision.atrn.ai/?lang=ko) | 모델 조합과 사람·차량 중 대상을 고른 뒤 **동영상 선택** 또는 **웹캠 시작**을 누릅니다. |
+| 불꽃·안전모·자세 분석 | [브라우저 AI](https://vision.atrn.ai/browser.html?lang=ko) | 대상을 고르고 샘플로 시작합니다. 후보가 표시된 시점의 원본을 검토하세요. |
+| 가림·프레임 저하 실험 | [자세 재생](https://vision.atrn.ai/replay.html?lang=ko) | 같은 관절 좌표에서 순간 자세와 시계열 규칙, 판정 보류 구간을 비교합니다. |
+| 속도 측정 | [내 기기 테스트](https://vision.atrn.ai/devices.html?lang=ko) | 카메라 없이 기기에서 처리 시간을 재고 JSON으로 저장합니다. |
 
 홈의 **사전 계산**은 지정된 두 모델의 저장 결과입니다. **두 모델 동시 실행**을 누르면 선택한 모델이 브라우저에서 같은 프레임을 처리합니다. 첫 실행 시 모델과 실행 파일을 내려받습니다. 모델별 처리 시간과 영상 재생 속도는 다릅니다. [분할 화면 캡처](../images/guide/compare.ko.jpg)
 
 ## 네 채널에서 이벤트 검토하기
 
-[화재 원경 예시](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor&lang=ko)에서 **AI 시작**을 누릅니다. **채널 상태**에서 마지막 갱신과 지연을 확인하고, 유형별 건수를 누르면 목록을 좁힐 수 있습니다. 이벤트를 열어 확인·오경보·판단 유보 중 하나를 기록한 뒤, 중지 전에 CSV나 JSON으로 저장하세요.
+[화재 원경 예시](https://vision.atrn.ai/dispatch.html?clip=windsor&lang=ko)에서 **AI 시작**을 누릅니다. **채널 상태**에서 마지막 갱신과 지연을 확인하고, 유형별 건수를 누르면 목록을 좁힐 수 있습니다. 이벤트를 열어 확인·오경보·판단 유보 중 하나를 기록한 뒤, 중지 전에 CSV나 JSON으로 저장하세요.
 
 ![차량 화재, 야간 건물 화재, 창고 연기, 건물 사이 불꽃을 실제 브라우저 추론으로 분석하며 이벤트 목록을 표시하는 4채널 관제 화면](../images/guide/monitor.ko.jpg)
 
@@ -69,11 +69,11 @@
 
 ## 웹캠 없이 카메라 입력 중단과 복구 시험하기
 
-[![브라우저에서 만든 합성 시험 영상과 YOLO11n 실제 추론. 최근 12초 동안 프레임과 AI 결과의 갱신을 비교합니다.](../images/camera-check/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko)
+[![브라우저에서 만든 합성 시험 영상과 YOLO11n 실제 추론. 최근 12초 동안 프레임과 AI 결과의 갱신을 비교합니다.](../images/camera-check/live.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko)
 
 이 화면에서는 **영상은 합성이고 AI는 실제로 동작합니다.** 웹캠 권한이 필요 없습니다. **AI 시작 → 입력 일시 중단 → 입력 재개**를 눌러 두 줄이 함께 멈추는지 확인하세요. 재개 후 첫 결과까지 걸린 시간에는 처리 대기와 추론이 포함됩니다. 실물 장치와 탐지 정확도는 별도 시험이 필요합니다.
 
-[**합성 입력으로 점검하기**](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=signal&lang=ko) · [실물 카메라와 파일 연결 방법](../camera-check.ko.md)
+[**합성 입력으로 점검하기**](https://vision.atrn.ai/dispatch.html?clip=signal&lang=ko) · [실물 카메라와 파일 연결 방법](../camera-check.ko.md)
 
 ---
 

@@ -2,13 +2,13 @@
 
 # もう一度確認すると炎や煙の信号はどう変わるか
 
-[事前に決めた比較方法と入力資料](../research/plume-plan.json) · [重みの読み取り](../research/plume_parameters.py) · [必要に応じて使う変換ツール](../research/plume_export.py) · [公開映像で練習](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?lang=ja&clip=warehouse&reveal=1)
+[事前に決めた比較方法と入力資料](../research/plume-plan.json) · [重みの読み取り](../research/plume_parameters.py) · [必要に応じて使う変換ツール](../research/plume_export.py) · [公開映像で練習](https://vision.atrn.ai/annotation.html?lang=ja&clip=warehouse&reveal=1)
 
-**[実験室の映像6本とセンサー記録を見る](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=ja)** · [収録日を分けて評価した別の実験](indoor.ja.md)。以下のFIRESENSEの49本とは別に集計しました。
+**[実験室の映像6本とセンサー記録を見る](https://vision.atrn.ai/plume.html?view=indoor&lang=ja)** · [収録日を分けて評価した別の実験](indoor.ja.md)。以下のFIRESENSEの49本とは別に集計しました。
 
 ## 49 件の映像で何が変わったか
 
-[**炎の検出結果を並べて見る ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame) · [煙](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=smoke) · [入力サイズだけを変える](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame&a=viewer640&b=viewer) · [判定条件だけを変える](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=flame&a=viewer&b=viewer&rule=pair)
+[**炎の検出結果を並べて見る ↗**](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=flame) · [煙](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=smoke) · [入力サイズだけを変える](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=flame&a=viewer640&b=viewer) · [判定条件だけを変える](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=flame&a=viewer&b=viewer&rule=pair)
 
 最も大きな差が出たのは、**検出対象が映っていない映像**でした。炎のない 16 件のうち、両モデルが反応したのは同じ 2 件です。従来の 640 ピクセルのモデルだけが反応したのは 13 件で、残りの 1 件ではどちらも反応しませんでした。煙のない 9 件では、従来の 320 ピクセルのモデルだけが 3 件に反応し、残る 6 件ではどちらも信号を出しませんでした。
 
@@ -27,15 +27,15 @@
 
 **入力サイズの違いでどこまで説明できるか。** YOLO26s の重みを固定して、入力を 640 ピクセルから 928 ピクセルに変えると、炎のない映像での反応は 16 件中 3 件から 2 件になりました。煙のない映像ではどちらも 9 件中 0 件です。928 ピクセルのまま 1 回の反応で判定すると、炎のない 4 件で信号が出ました。2 回の反応を条件にすると 2 件に減りました。炎のある 11 件には、どちらの条件でも反応しました。2 回の枠の位置が異なっても信号として数えます。同じ物体を追跡したとは限りません。
 
-**毎秒 1 回に減らすとどうなるか。** [最初の観測時刻を 0.2 秒刻みでずらせます。](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=smoke&hz=1&phase=2) 5 通りの開始位置を試すと、従来の煙モデルが反応したのは、煙のある 13 件中 12〜13 件、煙のない 9 件中 0〜1 件でした。炎のない 16 件では、従来の炎モデルが 12〜15 件、YOLO26s 928 が 1〜2 件に反応しました。2 回の反応に許容される間隔は 5 Hz で最長 0.4 秒、1 Hz で最長 2 秒です。観測頻度と確認に使える時間が同時に変わります。5 通りとも同じ映像を使っています。
+**毎秒 1 回に減らすとどうなるか。** [最初の観測時刻を 0.2 秒刻みでずらせます。](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=smoke&hz=1&phase=2) 5 通りの開始位置を試すと、従来の煙モデルが反応したのは、煙のある 13 件中 12〜13 件、煙のない 9 件中 0〜1 件でした。炎のない 16 件では、従来の炎モデルが 12〜15 件、YOLO26s 928 が 1〜2 件に反応しました。2 回の反応に許容される間隔は 5 Hz で最長 0.4 秒、1 Hz で最長 2 秒です。観測頻度と確認に使える時間が同時に変わります。5 通りとも同じ映像を使っています。
 
 **結果を読む際の注意点**　正解ラベルは映像 1 件につき一つです。炎のある映像で別の物体や別の時刻に反応しても、検出できたと数えることがあります。訓練データとの重複や撮影場面どうしの関連もすべては確認できません。この少数の事例から、新しい現場での優劣、検出の遅れ、1 時間あたりの誤報数は判断できません。安全の判断や緊急通報には使わないでください。
 
 ## 画面で確かめる三つの方法
 
-1. [**8 件の映像例**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=scene&clip=windsor&tick=15)から駐車場の 3.00 秒を開き、煙に対する反応を比べます。**次の違い**を押すと判定が分かれた時点に移ります。片方の画像を押すと両方が拡大されます。スマートフォンでは **縦に並べる** をお試しください。棒は計算済みのスコア、点は選んだ条件で信号が出た時点です。最高スコアがしきい値以上のときに、その枠を表示します。拡大しても再推論はしません。
-2. [**49 件の検証**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=smoke&filter=gaps&row=S%2B02)では、ブラウザーが匿名化したスコアを読み込み、件数を再集計します。行を選ぶとスコアの推移を確認できます。新しいフレームがない時点も 1 枠を占めます。同じ画像を 2 回目の根拠にすることはできません。この画面では FIRESENSE の原映像を読み込みません。
-3. [**ブラウザーで実行**](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=local&task=smoke)で公開映像、手元の動画、カメラから入力を選び、**両方を実行** を押します。二つのモデルが同じ画像を 1 枚ずつ解析します。公開映像を一時停止すると、その時刻に CPU で計算したスコアと、このブラウザーで得たスコアを並べて確認できます。動画の復号や数値演算の違いで、値に差が出ることがあります。
+1. [**8 件の映像例**](https://vision.atrn.ai/plume.html?lang=ja&view=scene&clip=windsor&tick=15)から駐車場の 3.00 秒を開き、煙に対する反応を比べます。**次の違い**を押すと判定が分かれた時点に移ります。片方の画像を押すと両方が拡大されます。スマートフォンでは **縦に並べる** をお試しください。棒は計算済みのスコア、点は選んだ条件で信号が出た時点です。最高スコアがしきい値以上のときに、その枠を表示します。拡大しても再推論はしません。
+2. [**49 件の検証**](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=smoke&filter=gaps&row=S%2B02)では、ブラウザーが匿名化したスコアを読み込み、件数を再集計します。行を選ぶとスコアの推移を確認できます。新しいフレームがない時点も 1 枠を占めます。同じ画像を 2 回目の根拠にすることはできません。この画面では FIRESENSE の原映像を読み込みません。
+3. [**ブラウザーで実行**](https://vision.atrn.ai/plume.html?lang=ja&view=local&task=smoke)で公開映像、手元の動画、カメラから入力を選び、**両方を実行** を押します。二つのモデルが同じ画像を 1 枚ずつ解析します。公開映像を一時停止すると、その時刻に CPU で計算したスコアと、このブラウザーで得たスコアを並べて確認できます。動画の復号や数値演算の違いで、値に差が出ることがあります。
 
 <picture>
   <source media="(max-width: 600px)" srcset="images/plume/phone.ja.jpg">
@@ -54,7 +54,7 @@
 
 ## 集計と実行を検証する
 
-ファイルに記載されたフレーム数は合計 40,184 で、実際に復号できたのは 39,614 フレームでした。件数が異なった映像は 5 件です。[S−09](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=study&task=smoke&row=S-09) は記載が 748 に対し、復号できたのは 182 フレームでした。予定していた 8,783 時点のうち、S+02 の 34 時点には新しいフレームがありませんでした。CPU で 2 回、各 43,745 回の推論を行い、[スコアファイル](../outputs/plume.json)はバイト単位で一致しました。このファイルに 49 件の画像や位置を示す枠は含まれません。
+ファイルに記載されたフレーム数は合計 40,184 で、実際に復号できたのは 39,614 フレームでした。件数が異なった映像は 5 件です。[S−09](https://vision.atrn.ai/plume.html?lang=ja&view=study&task=smoke&row=S-09) は記載が 748 に対し、復号できたのは 182 フレームでした。予定していた 8,783 時点のうち、S+02 の 34 時点には新しいフレームがありませんでした。CPU で 2 回、各 43,745 回の推論を行い、[スコアファイル](../outputs/plume.json)はバイト単位で一致しました。このファイルに 49 件の画像や位置を示す枠は含まれません。
 
 [独立した再集計](../research/verify_plume.py) · [練習用スコア](../outputs/plume-scenes.json) · [回帰テスト](../test_plume_release.py) · [ブラウザーの検証](../research/check-plume.cjs) · [フレームの照合](../research/check-plume-sync.cjs) · [実行時の検証](../research/check-plume-live.cjs)
 
@@ -81,7 +81,7 @@ node research/check-plume-sync.cjs http://127.0.0.1:8846/
 node research/check-plume-live.cjs http://127.0.0.1:8846/
 ```
 
-[0.00秒から開く](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?lang=ja&view=scene&clip=windsor&tick=0)と、WebKitでは先頭フレームの表示通知が一度しか届かず、同じフレーム内に移動したときにタイムアウトすることがありました。再生画面でもブラウザーでの推論でも、いったん別の時刻へ進めてから先頭に戻し、表示時刻を確認します。途中の画像は画面に出さず、モデルにも渡しません。公開動画8本すべてで確認しました。時刻が同じでも[色の値がわずかに異なることがあります](ceiling-pixels.ja.md)。
+[0.00秒から開く](https://vision.atrn.ai/plume.html?lang=ja&view=scene&clip=windsor&tick=0)と、WebKitでは先頭フレームの表示通知が一度しか届かず、同じフレーム内に移動したときにタイムアウトすることがありました。再生画面でもブラウザーでの推論でも、いったん別の時刻へ進めてから先頭に戻し、表示時刻を確認します。途中の画像は画面に出さず、モデルにも渡しません。公開動画8本すべてで確認しました。時刻が同じでも[色の値がわずかに異なることがあります](ceiling-pixels.ja.md)。
 
 Mac 1 台で Chrome と WebKit を確認し、画面上のスコアはそれぞれ 3,300 個すべてが一致しました。各ブラウザーで 330 時点の表示時刻と画像を検証しました。画像を 96 × 54 ピクセルに縮小し、RGB 各チャンネルの輪郭を正規化して FFmpeg で復号したフレームと比べました。前後それぞれ最大 4 フレームを含めた比較で、毎回、指定した時点の画像が最も近くなりました。デコーダー間ですべての画素が一致するという意味ではありません。実際のモデルと模擬カメラを使い、権限の拒否、映像の停止、接続の遅れなど 13 条件も検証しました。現場でのカメラの信頼性はこの検証では評価できません。
 

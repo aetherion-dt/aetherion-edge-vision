@@ -2,7 +2,7 @@
 
 # Why does a 20-second video come out to 0.02 seconds?
 
-[**Compare the clocks ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=park&using=avg#source-clock)
+[**Compare the clocks ↗**](https://vision.atrn.ai/catalog.html?lang=en&clock=walkway&using=avg#source-clock)　·　[Inspect the long gap](https://vision.atrn.ai/catalog.html?lang=en&clock=factory4&using=avg&packet=21#source-clock)　·　[Excluded time-lapse](https://vision.atrn.ai/catalog.html?lang=en&clock=park&using=avg#source-clock)
 
 In the airport file, ffprobe 8.1.1 reports `avg_frame_rate = 30000/1`. Dividing 599 intervals by that number gives 0.01997 seconds. Its 600 video packets actually span **19.987 seconds** from the first presentation timestamp (PTS) to the last. Switch to `r_frame_rate = 30000/1001` and the error falls below 1 ms for this file. In the station concourse file both fields give the same misleading estimate.
 
@@ -27,15 +27,15 @@ Each link opens the final packet with the reported average selected. Error is th
 
 | File | Packets | PTS span (s) | avg_frame_rate | Error (ms) | At 24 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Factory 01](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory1&using=avg&packet=322#source-clock) | 323 | 12.968184 | 2483/100 | 0 | +448.483 |
-| [Factory 02](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory2&using=avg&packet=299#source-clock) | 300 | 11.960000 | 25/1 | 0 | +498.333 |
-| [Factory 03](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory3&using=avg&packet=238#source-clock) | 239 | 9.585179 | 2483/100 | 0 | +331.487 |
-| [Factory 04](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=factory4&using=avg&packet=227#source-clock) | 228 | 9.108984 | 2918400/117107 | −0.127 | +349.349 |
-| [Airport](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=walkway&using=avg&packet=599#source-clock) | 600 | 19.987000 | 30000/1 | −19967.033 | — |
-| [Underpass](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=tunnel&using=avg&packet=2448#source-clock) | 2449 | 97.920000 | 25/1 | 0 | — |
-| [Concourse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=concourse&using=avg&packet=604#source-clock) | 605 | 10.209000 | 21902/339 | −860.265 | — |
-| [Parking](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=parking&using=avg&packet=1909#source-clock) | 1910 | 63.633000 | 30/1 | +0.333 | — |
-| [Time-lapse](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&clock=park&using=avg&packet=920#source-clock) | 921 | 30.697000 | 2997/100 | +0.364 | — |
+| [Factory 01](https://vision.atrn.ai/catalog.html?lang=en&clock=factory1&using=avg&packet=322#source-clock) | 323 | 12.968184 | 2483/100 | 0 | +448.483 |
+| [Factory 02](https://vision.atrn.ai/catalog.html?lang=en&clock=factory2&using=avg&packet=299#source-clock) | 300 | 11.960000 | 25/1 | 0 | +498.333 |
+| [Factory 03](https://vision.atrn.ai/catalog.html?lang=en&clock=factory3&using=avg&packet=238#source-clock) | 239 | 9.585179 | 2483/100 | 0 | +331.487 |
+| [Factory 04](https://vision.atrn.ai/catalog.html?lang=en&clock=factory4&using=avg&packet=227#source-clock) | 228 | 9.108984 | 2918400/117107 | −0.127 | +349.349 |
+| [Airport](https://vision.atrn.ai/catalog.html?lang=en&clock=walkway&using=avg&packet=599#source-clock) | 600 | 19.987000 | 30000/1 | −19967.033 | — |
+| [Underpass](https://vision.atrn.ai/catalog.html?lang=en&clock=tunnel&using=avg&packet=2448#source-clock) | 2449 | 97.920000 | 25/1 | 0 | — |
+| [Concourse](https://vision.atrn.ai/catalog.html?lang=en&clock=concourse&using=avg&packet=604#source-clock) | 605 | 10.209000 | 21902/339 | −860.265 | — |
+| [Parking](https://vision.atrn.ai/catalog.html?lang=en&clock=parking&using=avg&packet=1909#source-clock) | 1910 | 63.633000 | 30/1 | +0.333 | — |
+| [Time-lapse](https://vision.atrn.ai/catalog.html?lang=en&clock=park&using=avg&packet=920#source-clock) | 921 | 30.697000 | 2997/100 | +0.364 | — |
 
 ## Which clock can we use?
 
@@ -49,7 +49,7 @@ FFmpeg · [AVPacket](https://ffmpeg.org/doxygen/trunk/structAVPacket.html) · [A
 
 For the production release, use only training-folder entries that occur once by SHA-256 across the whole release. Within each of four selected classes choose the first hash after deterministic ordering with the recorded seed. The four files agree with the publisher hashes. This descriptive sample is small and comes from the same facility. Its class mix does not estimate event frequency.
 
-The initial range check found 12, 22, 6 and 2 MP4 entries in the four excavation archives. In a subsequent study we verified all 42 extracted files. We keep that inventory separate from these nine recordings. [Packet checks and exclusions](field-streams.md) · [Follow the simulated frames ↗](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?lang=en&archive=0&frame=4#field-streams)
+The initial range check found 12, 22, 6 and 2 MP4 entries in the four excavation archives. In a subsequent study we verified all 42 extracted files. We keep that inventory separate from these nine recordings. [Packet checks and exclusions](field-streams.md) · [Follow the simulated frames ↗](https://vision.atrn.ai/catalog.html?lang=en&archive=0&frame=4#field-streams)
 
 The audit code is Apache-2.0. No model weights were used. We publish relative intervals, derived measures and a selection rule. No source clips, audio, absolute timestamps or individual factory file keys are included. The source terms below apply separately.
 

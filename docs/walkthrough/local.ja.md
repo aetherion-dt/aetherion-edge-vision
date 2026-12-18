@@ -2,7 +2,7 @@
 
 [English](local.md) · [한국어](local.ko.md) · **日本語**
 
-[← プロジェクト概要](../../README.ja.md)　·　[デモを探す ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)　·　デモガイド 7 / 7
+[← プロジェクト概要](../../README.ja.md)　·　[デモを探す ↗](https://vision.atrn.ai/explore.html?lang=ja)　·　デモガイド 7 / 7
 
 研究用に公開した例です。実際の安全判断には使用しないでください。コマンドはリポジトリのルートで実行します。
 
@@ -32,4 +32,4 @@ python3 quickstart.py --no-open --port 8787
 
 ---
 
-[← 入力条件を変えて検出器を比べる](detectors.ja.md)　·　[デモを探す ↗](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=ja)
+[← 入力条件を変えて検出器を比べる](detectors.ja.md)　·　[デモを探す ↗](https://vision.atrn.ai/explore.html?lang=ja)

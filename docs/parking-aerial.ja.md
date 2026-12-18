@@ -4,9 +4,9 @@
 
 同じ駐車場で撮影した11本の映像から、**冒頭の1枚をそれぞれ抽出し、計11枚**を3モデルで処理しました。正解枠は人177件、車679件です。同じ人や車が複数の画像に写る場合があります。ウェブ画面は事前計算した結果を表示し、写真の読み込みやブラウザでの推論は行いません。
 
-[![全体、左右2分割、中央に重なりのある2枚、9分割の再現率、適合率、誤検出、画像あたりの処理時間を比べる実際の画面](images/parking-aerial/compare.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[![全体、左右2分割、中央に重なりのある2枚、9分割の再現率、適合率、誤検出、画像あたりの処理時間を比べる実際の画面](images/parking-aerial/compare.ja.jpg)](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
-[96通りを比べる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [入力一覧](../outputs/aerial-inputs.json) · [計画](../research/aerial-plan.json) · [JSON](../outputs/aerial-study.json)
+[96通りを比べる](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) · [入力一覧](../outputs/aerial-inputs.json) · [計画](../research/aerial-plan.json) · [JSON](../outputs/aerial-study.json)
 
 ## 主解析
 
@@ -14,9 +14,9 @@
 
 | モデル | 正検出 / 177 | 再現率 | 誤検出 | 新規 / 喪失 | 増 / 同 / 減 | 1枚あたりのms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [YOLO11n](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
-| [YOLO26s](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
-| [RT-DETRv4-S](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
+| [YOLO11n](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 1 → 24 | 0.6% → 13.6% | 2 → 8 | 23 / 0 | 5 / 6 / 0 | 23.0 → 46.5 |
+| [YOLO26s](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=squares&still=1) | 18 → 51 | 10.2% → 28.8% | 9 → 24 | 34 / 1 | 8 / 3 / 0 | 44.0 → 88.9 |
+| [RT-DETRv4-S](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 51 → 81 | 28.8% → 45.8% | 44 → 51 | 33 / 3 | 11 / 0 / 0 | 78.3 → 157.2 |
 
 矢印の左側が全体、右側が中央を重ねた2枚です。新規と喪失は片方だけで検出した正解枠の数です。増・同・減は正検出数が増えた、同じ、減った画像の枚数です。画像の見た目や出力で選別せず、11枚すべてを含めています。
 
@@ -36,44 +36,44 @@
 
 比率は全画像の枠を合計して計算します。予測が1件もなく適合率を定義できない場合など、分母が0の値はダッシュで示します。ウェブとCSVには0.15、0.51、0.65も収録しました。0.51は以前のCOCO人物検出試験の設定で、今回のデータでは調整していません。モデルの優劣、別の現場での信頼性、事象検出や追跡性能はこの結果から判断できません。
 
-### [人 · 177](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+### [人 · 177](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
 | モデル | 分割 | 正検出 | 誤検出 | 見逃し | 適合率 | 再現率 | 中央線 | 1枚あたりのms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n | [画像全体](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=full&still=1) | 1 | 2 | 176 | 33.3% | 0.6% | 0/3 | 23.0 |
-| YOLO11n | [左右2分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=halves&still=1) | 25 | 9 | 152 | 73.5% | 14.1% | 0/3 | 46.1 |
-| YOLO11n | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 24 | 8 | 153 | 75.0% | 13.6% | 0/3 | 46.5 |
-| YOLO11n | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=grid&still=1) | 57 | 12 | 120 | 82.6% | 32.2% | 1/3 | 201.4 |
-| YOLO26s | [画像全体](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=full&still=1) | 18 | 9 | 159 | 66.7% | 10.2% | 0/3 | 44.0 |
-| YOLO26s | [左右2分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=halves&still=1) | 52 | 19 | 125 | 73.2% | 29.4% | 0/3 | 88.8 |
-| YOLO26s | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=squares&still=1) | 51 | 24 | 126 | 68.0% | 28.8% | 0/3 | 88.9 |
-| YOLO26s | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=grid&still=1) | 81 | 25 | 96 | 76.4% | 45.8% | 2/3 | 392.2 |
-| RT-DETRv4-S | [画像全体](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=full&still=1) | 51 | 44 | 126 | 53.7% | 28.8% | 1/3 | 78.3 |
-| RT-DETRv4-S | [左右2分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=halves&still=1) | 81 | 48 | 96 | 62.8% | 45.8% | 1/3 | 156.8 |
-| RT-DETRv4-S | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 81 | 51 | 96 | 61.4% | 45.8% | 2/3 | 157.2 |
-| RT-DETRv4-S | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=grid&still=1) | 112 | 55 | 65 | 67.1% | 63.3% | 3/3 | 703.8 |
+| YOLO11n | [画像全体](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=full&still=1) | 1 | 2 | 176 | 33.3% | 0.6% | 0/3 | 23.0 |
+| YOLO11n | [左右2分割](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=halves&still=1) | 25 | 9 | 152 | 73.5% | 14.1% | 0/3 | 46.1 |
+| YOLO11n | [中央を重ねる](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1) | 24 | 8 | 153 | 75.0% | 13.6% | 0/3 | 46.5 |
+| YOLO11n | [9分割](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=grid&still=1) | 57 | 12 | 120 | 82.6% | 32.2% | 1/3 | 201.4 |
+| YOLO26s | [画像全体](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=full&still=1) | 18 | 9 | 159 | 66.7% | 10.2% | 0/3 | 44.0 |
+| YOLO26s | [左右2分割](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=halves&still=1) | 52 | 19 | 125 | 73.2% | 29.4% | 0/3 | 88.8 |
+| YOLO26s | [中央を重ねる](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=squares&still=1) | 51 | 24 | 126 | 68.0% | 28.8% | 0/3 | 88.9 |
+| YOLO26s | [9分割](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=person&cut=0.35&view=grid&still=1) | 81 | 25 | 96 | 76.4% | 45.8% | 2/3 | 392.2 |
+| RT-DETRv4-S | [画像全体](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=full&still=1) | 51 | 44 | 126 | 53.7% | 28.8% | 1/3 | 78.3 |
+| RT-DETRv4-S | [左右2分割](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=halves&still=1) | 81 | 48 | 96 | 62.8% | 45.8% | 1/3 | 156.8 |
+| RT-DETRv4-S | [中央を重ねる](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=squares&still=1) | 81 | 51 | 96 | 61.4% | 45.8% | 2/3 | 157.2 |
+| RT-DETRv4-S | [9分割](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=person&cut=0.35&view=grid&still=1) | 112 | 55 | 65 | 67.1% | 63.3% | 3/3 | 703.8 |
 
-### [車 · 679](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=squares&still=1)
+### [車 · 679](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=squares&still=1)
 
 | モデル | 分割 | 正検出 | 誤検出 | 見逃し | 適合率 | 再現率 | 中央線 | 1枚あたりのms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLO11n | [画像全体](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=full&still=1) | 179 | 11 | 500 | 94.2% | 26.4% | 16/52 | 23.0 |
-| YOLO11n | [左右2分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=halves&still=1) | 325 | 44 | 354 | 88.1% | 47.9% | 15/52 | 46.1 |
-| YOLO11n | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=squares&still=1) | 328 | 24 | 351 | 93.2% | 48.3% | 27/52 | 46.5 |
-| YOLO11n | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=grid&still=1) | 363 | 52 | 316 | 87.5% | 53.5% | 30/52 | 201.4 |
-| YOLO26s | [画像全体](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=full&still=1) | 302 | 18 | 377 | 94.4% | 44.5% | 24/52 | 44.0 |
-| YOLO26s | [左右2分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=halves&still=1) | 431 | 51 | 248 | 89.4% | 63.5% | 21/52 | 88.8 |
-| YOLO26s | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=squares&still=1) | 442 | 23 | 237 | 95.1% | 65.1% | 35/52 | 88.9 |
-| YOLO26s | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=grid&still=1) | 489 | 84 | 190 | 85.3% | 72.0% | 41/52 | 392.2 |
-| RT-DETRv4-S | [画像全体](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=full&still=1) | 371 | 4 | 308 | 98.9% | 54.6% | 30/52 | 78.3 |
-| RT-DETRv4-S | [左右2分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=halves&still=1) | 469 | 48 | 210 | 90.7% | 69.1% | 23/52 | 156.8 |
-| RT-DETRv4-S | [中央を重ねる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=squares&still=1) | 469 | 22 | 210 | 95.5% | 69.1% | 34/52 | 157.2 |
-| RT-DETRv4-S | [9分割](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=grid&still=1) | 530 | 161 | 149 | 76.7% | 78.1% | 47/52 | 703.8 |
+| YOLO11n | [画像全体](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=full&still=1) | 179 | 11 | 500 | 94.2% | 26.4% | 16/52 | 23.0 |
+| YOLO11n | [左右2分割](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=halves&still=1) | 325 | 44 | 354 | 88.1% | 47.9% | 15/52 | 46.1 |
+| YOLO11n | [中央を重ねる](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=squares&still=1) | 328 | 24 | 351 | 93.2% | 48.3% | 27/52 | 46.5 |
+| YOLO11n | [9分割](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=car&cut=0.35&view=grid&still=1) | 363 | 52 | 316 | 87.5% | 53.5% | 30/52 | 201.4 |
+| YOLO26s | [画像全体](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=full&still=1) | 302 | 18 | 377 | 94.4% | 44.5% | 24/52 | 44.0 |
+| YOLO26s | [左右2分割](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=halves&still=1) | 431 | 51 | 248 | 89.4% | 63.5% | 21/52 | 88.8 |
+| YOLO26s | [中央を重ねる](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=squares&still=1) | 442 | 23 | 237 | 95.1% | 65.1% | 35/52 | 88.9 |
+| YOLO26s | [9分割](https://vision.atrn.ai/parking.html?lang=ja&model=scale&target=car&cut=0.35&view=grid&still=1) | 489 | 84 | 190 | 85.3% | 72.0% | 41/52 | 392.2 |
+| RT-DETRv4-S | [画像全体](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=full&still=1) | 371 | 4 | 308 | 98.9% | 54.6% | 30/52 | 78.3 |
+| RT-DETRv4-S | [左右2分割](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=halves&still=1) | 469 | 48 | 210 | 90.7% | 69.1% | 23/52 | 156.8 |
+| RT-DETRv4-S | [中央を重ねる](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=squares&still=1) | 469 | 22 | 210 | 95.5% | 69.1% | 34/52 | 157.2 |
+| RT-DETRv4-S | [9分割](https://vision.atrn.ai/parking.html?lang=ja&model=rtv4&target=car&cut=0.35&view=grid&still=1) | 530 | 161 | 149 | 76.7% | 78.1% | 47/52 | 703.8 |
 
 <details>
 <summary>デスクトップ画面全体のキャプチャ</summary>
 
-[![11枚の変化と3モデルの主解析を表示した実画面](images/parking-aerial/page.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[![11枚の変化と3モデルの主解析を表示した実画面](images/parking-aerial/page.ja.jpg)](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
 
 </details>
 

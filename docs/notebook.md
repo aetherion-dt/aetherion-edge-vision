@@ -9,9 +9,9 @@
 
 Compare computer vision models in your browser, review events from four video sources and reproduce the research locally. Start with one of 40 bundled samples. The six scenes on the home page support paired inference. This is an experimental tool for research and teaching.
 
-[**Start here**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [Video library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [Live monitor](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [Research results](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [Test your device](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [Setup](hardware.md) · [Licenses](../media/SOURCES.md)
+[**Start here**](https://vision.atrn.ai/) · [Video library](https://vision.atrn.ai/catalog.html) · [Live monitor](https://vision.atrn.ai/dispatch.html?clip=tipper) · [Research results](https://vision.atrn.ai/#trials) · [Test your device](https://vision.atrn.ai/devices.html) · [Setup](hardware.md) · [Licenses](../media/SOURCES.md)
 
-## [Compare models on your own video](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [Compare models on your own video](https://vision.atrn.ai/)
 
 Choose the model pair and target, then choose a local video or start the webcam. Both models receive the same image with its aspect ratio preserved. The tab releases the camera when hidden or stopped. No audio, video upload or recording. Allow downloads from Hugging Face and jsDelivr. The larger pair needs about 48 MB of weights. Sample replay always uses the original pair until you start inference.
 
@@ -19,7 +19,7 @@ Choose the model pair and target, then choose a local video or start the webcam.
 
 © Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.md#industrial) · [Playwright](../research/check-local.cjs)
 
-## [Review four channels and export decisions](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
+## [Review four channels and export decisions](https://vision.atrn.ai/dispatch.html?clip=tipper)
 
 Open **Channel health** after starting AI. Each channel retains the last 60 analyses. Hz uses video time. P95 includes image transfer and processing. Long gaps count intervals over one second between analyses. A loop or source change resets the window.
 
@@ -29,7 +29,7 @@ Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · Sounds of Changes · [CC
 
 Choose metadata only to discard event snapshots. Mark an event confirmed, false alarm or uncertain. Filter by channel and decision, then save CSV or JSON before stopping. Both omit images, filenames, camera IDs and wall-clock times. JSON includes channel metrics. Stop clears the list. Retention is limited to 40 events.
 
-## [Explore three offline studies](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
+## [Explore three offline studies](https://vision.atrn.ai/#trials)
 
 ![Explore three offline studies](images/studies.png)
 
@@ -56,7 +56,7 @@ python3 research/trajectory.py
 python3 research/frame_trial.py
 ```
 
-## [Benchmark your device and run offline](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+## [Benchmark your device and run offline](https://vision.atrn.ai/devices.html)
 
 Try **Run benchmark** on the device page. No camera or installation is needed for the online test. Each model processes three public images in a fixed order, one warm-up and 12 timed passes. Export the individual durations as JSON. P50 and P95 include transfer to the worker. They describe one stream in the browser.
 
@@ -74,7 +74,7 @@ The default pair profile downloads 93 MB for home comparisons, this benchmark an
 
 [ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](../research/ort-web.json) · [Playwright](../research/check-offline.cjs) · [Hardware](hardware.md) · [Licenses](../media/SOURCES.md)
 
-## [Run both models in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+## [Run both models in your browser](https://vision.atrn.ai/?clip=tipper)
 
 Choose one of six clips and select **Run both models**. The first run downloads about 21 MB of weights plus ONNX Runtime. Two WASM workers process the same image. The divider reveals each result once both are ready. Pause and seek to rerun a frame. The bars show elapsed worker time including preprocessing. Playback can skip samples on slower devices. Ending the comparison restores the 5 Hz replay.
 
@@ -82,26 +82,26 @@ Choose one of six clips and select **Run both models**. The first run downloads 
 
 Ds02006 · [Public domain](../media/SOURCES.md) · [Playwright](../research/check-dual.cjs)
 
-### [Distant fires](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=fires) · [4 CH](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor)
+### [Distant fires](https://vision.atrn.ai/catalog.html?set=fires) · [4 CH](https://vision.atrn.ai/dispatch.html?clip=windsor)
 
 Eight frames per clip at one-second intervals. We marked one region around all visible flames in each frame. The table counts frames with a box center inside that region and frames with a box matching its extent (IoU ≥ 0.50). Separate windows can produce several small boxes. Both scenes contain flames throughout, so this does not measure false alarms on ordinary footage.
 
 | Distant fires | Score ≥ | Center inside | IoU ≥ 0.50 |
 |---|---|---|---|
-| [Windsor](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
-| [Grozny](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
+| [Windsor](https://vision.atrn.ai/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
+| [Grozny](https://vision.atrn.ai/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
 
 [python3 research/fire_distance.py](../research/fire_distance.py) · [CC BY 3.0](../media/SOURCES.md#fire-distance)
 
-## [Compare two models on the same frame](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [Compare two models on the same frame](https://vision.atrn.ai/)
 
 Drag the divider, then scrub through six scenes. The overlays are precomputed at 5 Hz over 260 paired samples. Counts cover the full frame. Bars show median CPU processing time after warm-up. Choose **Run AI in your browser** for local inference with the scene’s browser preset.
 
 ![Compare two models on the same frame](images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.md#industrial) · [40 clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [4 road clips](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.md#industrial) · [40 clips](https://vision.atrn.ai/catalog.html) · [4 road clips](https://vision.atrn.ai/catalog.html?set=roads)
 
-### [One truck, ten frames](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+### [One truck, ten frames](https://vision.atrn.ai/?clip=tipper)
 
 A filled square means a truck detection matched the hand-drawn box (score ≥ 0.25, IoU ≥ 0.50). These are repeated views of one vehicle. False positives elsewhere are unscored. This pilot cannot establish overall accuracy.
 
@@ -112,19 +112,19 @@ A filled square means a truck detection matched the hand-drawn box (score ≥ 0.
 
 [python3 test_home.py](../test_home.py) · [ONNX](../research/home_compare.py) · [JSON](../outputs/home-compare.json)
 
-## [Review industrial footage with live TCN + SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
+## [Review industrial footage with live TCN + SigLIP](https://vision.atrn.ai/dispatch.html?clip=warehouse&compare=live)
 
 Select **Start AI**. Three real industrial clips play alongside a staged indoor fall. For your own file or webcam, choose **YOLO26n · Pose** on its channel. The optional vision model downloads about 99 MB on first use. Only the pose channel runs the combined check.
 
 ![Review industrial footage with live TCN + SigLIP](images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.md#industrial) · [3 / 40](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.md#industrial) · [3 / 40](https://vision.atrn.ai/catalog.html?set=industrial)
 
 The worker compares a crop of one tracked person against five descriptions. A joint signal requires a fresh TCN 48 score ≥0.50 and a positive SigLIP margin for lying on the floor over the other four descriptions. Both refer to the same media timestamp. No future frames are used. Busy workers skip frames, and results more than 1.5 seconds behind the analyzed frame are discarded. Scores are for review only. Crops stay in the browser.
 
 **Fixed 5 Hz replay** · Both models responded to the forward fall at 3.2 s and the seated fall at 2.8 s. Neither produced a joint signal in the backward fall, half-scale composite, pickup or sitting controls. These are video timestamps, not detection delays. Browser timing and resizing differ from this offline run.
 
-### [Compare crops in Mdina](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=mdina)
+### [Compare crops in Mdina](https://vision.atrn.ai/browser.html?model=ppe&clip=mdina)
 
 | Selected targets | Full | Full + 2 crops | Full + 6 crops |
 |---|---:|---:|---:|
@@ -148,11 +148,11 @@ node research/check-visual.cjs
 
 </details>
 
-## [Seven new clips for live inference](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
+## [Seven new clips for live inference](https://vision.atrn.ai/catalog.html?set=new)
 
 Open a clip and select **Run on sample**. The two fire excerpts show the same incident from a distance. Both construction clips show workers wearing helmets. Use them to examine missed helmets and false alarms. Three staged falls show a person falling forward, falling backward and falling from a seated position. These are demonstration clips, with no frame-level ground truth.
 
-[Open four cameras](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=roof) · [Flames between buildings](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=roof) · [Roof and wall](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=facade) · [Crane crew](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=crane) · [Work platform](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=platform) · [Walking forward](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=forward) · [Falling backward](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=backward) · [From a seated position](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=seated)
+[Open four cameras](https://vision.atrn.ai/dispatch.html?clip=roof) · [Flames between buildings](https://vision.atrn.ai/browser.html?model=fire&clip=roof) · [Roof and wall](https://vision.atrn.ai/browser.html?model=fire&clip=facade) · [Crane crew](https://vision.atrn.ai/browser.html?model=ppe&clip=crane) · [Work platform](https://vision.atrn.ai/browser.html?model=ppe&clip=platform) · [Walking forward](https://vision.atrn.ai/browser.html?model=fall&clip=forward) · [Falling backward](https://vision.atrn.ai/browser.html?model=fall&clip=backward) · [From a seated position](https://vision.atrn.ai/browser.html?model=fall&clip=seated)
 
 ![Seven new clips for live inference](images/scenes.png)
 
@@ -162,7 +162,7 @@ Open a clip and select **Run on sample**. The two fire excerpts show the same in
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.md#scenes) · [SHA-256](../media/scenes.json)
 
-## [Four-channel incident review](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=mixed)
+## [Four-channel incident review](https://vision.atrn.ai/dispatch.html?clip=mixed)
 
 Select **Start AI** to watch flames, smoke, helmet use and a staged fall in four separate feeds. Select a counter to filter the event list. Each channel runs one model. Enable WebGPU before starting, or leave it off for WASM. Turn on the TCN comparison for two live pose scores, trained on 16 and 48 clips respectively. Neither score raises an alert.
 
@@ -178,7 +178,7 @@ Select **Start AI** to watch flames, smoke, helmet use and a staged fall in four
 | TCN 48 | 6/12 | 5/12 | 54.5% |
 | TCN 48 + SigLIP | 6/12 | 4/12 | 60.0% |
 
-[TCN 16 / 48](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn) · [JSON](../expanded-report.json) · [SigLIP](../research/visual24.json)
+[TCN 16 / 48](https://vision.atrn.ai/dispatch.html?clip=paired&compare=tcn) · [JSON](../expanded-report.json) · [SigLIP](../research/visual24.json)
 
 **Tracking** · Optional reconnection retains a local track number for up to 0.95 s. It discards old pose history after 0.55 s. Suppressing three samples at 5 Hz produced 51 reconnections across 34 overlapping construction windows and 56 across 34 corridor windows. The parking sample had no eligible windows. These counts do not establish that identities were matched correctly.
 
@@ -223,7 +223,7 @@ python research/pose_external.py
 
 </details>
 
-## [Compare live pose scores and GPU inference](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
+## [Compare live pose scores and GPU inference](https://vision.atrn.ai/dispatch.html?clip=paired&compare=tcn)
 
 Enable **WebGPU** before starting and select **Fall samples at 1×** for normal playback. Each channel shows its execution provider. If WebGPU is unavailable the worker tries WASM. TCN scores use up to five observations per second per track. Missing joints, a new track or a gap over 0.55 s may interrupt scoring. The scores are uncalibrated and never trigger events.
 
@@ -256,7 +256,7 @@ python research/external_four.py /path/to/verified-avi-directory
 
 </details>
 
-## [Four-channel pose review](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
+## [Four-channel pose review](https://vision.atrn.ai/dispatch.html?clip=paired)
 
 Select **Start AI**. The four public pose clips play at 0.25× to preserve more observations. Local files and cameras run at normal speed. A gap over 0.55 s breaks pose history. Dashed boxes mark the last position after a sudden drop and loss of tracking. Review these separately from fall candidates. The paired clip combines two takes of one actor.
 
@@ -286,7 +286,7 @@ node research/scene_eval.cjs
 node research/check-scene.cjs
 ```
 
-## [Live camera desk](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
+## [Live camera desk](https://vision.atrn.ai/dispatch.html)
 
 Select **Start AI** to run four public clips. Use the source menu on each tile for a local video or an available camera. Grant access only to cameras you intend to use. Choose distinct device names after granting permission. HTTPS or localhost is required. The camera menu uses browser media devices. Network streams require the local edge service.
 
@@ -302,16 +302,16 @@ The two construction views are from the same site. The parking examples cover ni
 
 | 9 s × 5 Hz | YOLO11n · Person | RF-DETR Nano + ROI · Person | YOLO11n · Vehicle |
 |---|---:|---:|---:|
-| [Deck](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=deck) | 0 | 45 | 0 |
-| [Rig](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=rig) | 44 | 45 | 0 |
-| [Puri](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=puri) | 0 | 12 | 0 |
-| [Gate](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=gate) | 0 | 2 | 43 |
+| [Deck](https://vision.atrn.ai/dispatch.html?clip=deck) | 0 | 45 | 0 |
+| [Rig](https://vision.atrn.ai/dispatch.html?clip=rig) | 44 | 45 | 0 |
+| [Puri](https://vision.atrn.ai/dispatch.html?clip=puri) | 0 | 12 | 0 |
+| [Gate](https://vision.atrn.ai/dispatch.html?clip=gate) | 0 | 2 | 43 |
 
 [SHA-256](../media/dispatch.json) · [JSON](../outputs/dispatch.json) · [Python](../research/dispatch.py) · `python3 research/dispatch.py`
 
-## [21–30 · Motion and detection](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
+## [21–30 · Motion and detection](https://vision.atrn.ai/experiments.html)
 
-[RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.md)
+[RF-DETR Nano · ONNX Runtime Web](https://vision.atrn.ai/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://vision.atrn.ai/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.md)
 
 Choose English, 한국어 or 日本語 in the public demo. Selection stays in this browser. The catalogue links to 160 source clips by metadata. The 40 bundled samples include one synthetic clip.
 
@@ -319,7 +319,7 @@ Choose English, 한국어 or 日本語 in the public demo. Selection stays in th
 
 Zoom raised small-person hits from 82 to 132 of 276 and false positives from 70 to 96 on 100 COCO images. The temporal classifier detected 7 of 12 falls and flagged 9 of 12 daily activities on new clips of the same three test subjects. These are clip labels. Field alert latency and cross-site performance remain unverified. Tracking scores use synthetic inputs only.
 
-### [Fall evidence · TCN × SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/fusion.html)
+### [Fall evidence · TCN × SigLIP](https://vision.atrn.ai/fusion.html)
 
 Select a clip, load its original from GitHub on demand and scrub the 5 Hz graph. The browser verifies SHA-256. No additional RGB clips are bundled. TCN uses the mean of its three highest valid logits. SigLIP compares lying on the floor with standing or walking, sitting, lying on a bed and bending over. Keep a TCN alert if the highest visual margin exceeds the threshold. On the same 24 clips, a zero threshold left all decisions unchanged. Raising it to 1 reduced false alarms but doubled misses. These are exploratory clip decisions, with no event onset labels.
 
@@ -341,7 +341,7 @@ python3 research/search.py --install
 python3 research/fusion.py
 ```
 
-### [Missed falls and false alarms](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
+### [Missed falls and false alarms](https://vision.atrn.ai/experiments.html#paired-eval)
 
 GMDCSA-24 subjects 2–4, clips 09–12 per class. On 12 falls and 12 daily activities at 5 Hz without masking, the frozen TCN missed 3 falls and raised 6 false alarms. The torso-relative descent rule missed 9 and raised 1. This trade-off does not support changing the live default. The lower 20% mask removes keypoints after inference. The test reuses participants and rooms.
 
@@ -376,9 +376,9 @@ python3 research/cohort.py --extend
 python3 research/locked.py --extend
 ```
 
-## [13–20 · Research workspace](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [13–20 · Research workspace](https://vision.atrn.ai/)
 
-[Distance experiment](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [Video library](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [Device checks](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+[Distance experiment](https://vision.atrn.ai/range.html) · [D-FINE Nano](https://vision.atrn.ai/browser.html?model=dfine&clip=works) · [Video library](https://vision.atrn.ai/catalog.html) · [Device checks](https://vision.atrn.ai/devices.html)
 
 ![13–20 · Research workspace](images/overview.png)
 
@@ -430,9 +430,9 @@ python3 research/package_demo.py
 
 </details>
 
-## [Phases 6–12 · Validation lab](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
+## [Phases 6–12 · Validation lab](https://vision.atrn.ai/lab.html)
 
-[Scene retrieval](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [Recovery](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](../outputs/locked.json) · [SigLIP](../outputs/retrieval.json) · [SmolVLM](../outputs/captions.json)
+[Scene retrieval](https://vision.atrn.ai/lab.html#search) · [Recovery](https://vision.atrn.ai/lab.html#checks) · [ONNX](../outputs/locked.json) · [SigLIP](../outputs/retrieval.json) · [SmolVLM](../outputs/captions.json)
 
 On 24 held-out clips, the time-gap TCN found 9/12 falls but raised 6 false alarms in 12 daily activities. The rule found 6/12 with no false alarms. The live default is unchanged. Compare all four methods by participant, sampling rate and joint masking.
 
@@ -478,9 +478,9 @@ python research/pilot_report.py work/events.sqlite3 --days 7
 
 </details>
 
-## [Phase 5 · Field tracking](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
+## [Phase 5 · Field tracking](https://vision.atrn.ai/field.html)
 
-[Station walkway](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [Parking control](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [Composite fall](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [Run locally in your browser](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)
+[Station walkway](https://vision.atrn.ai/field.html?clip=hall) · [Parking control](https://vision.atrn.ai/field.html?clip=parking) · [Composite fall](https://vision.atrn.ai/field.html?clip=paired) · [Run locally in your browser](https://vision.atrn.ai/browser.html?model=multi)
 
 Use the shared menu to return home, go back or change themes. The synchronized videos use precomputed predictions. Live mode runs YOLO26n Pose and local tracking on a sample, webcam or file. Track numbers expire and may change after occlusion. The multi-model PPE experiment is replay only.
 
@@ -504,9 +504,9 @@ node research/check-field.cjs
 
 </details>
 
-## [Phase 4 · Model comparison](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
+## [Phase 4 · Model comparison](https://vision.atrn.ai/compare.html)
 
-[Distant pedestrians](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [Vehicles](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [PPE points](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
+[Distant pedestrians](https://vision.atrn.ai/compare.html?clip=crossing) · [3×3](https://vision.atrn.ai/compare.html?clip=crowd&tile=1) · [Vehicles](https://vision.atrn.ai/compare.html?clip=berlin) · [PPE points](https://vision.atrn.ai/compare.html?clip=site)
 
 Compare the same decoded frame. Try the distant pedestrians, change the score cutoff or switch B to nine tiles. The green button downloads both models and runs them locally in sequence, once after warm-up. The lower panel always shows offline CPU results. Candidate counts are not a crowd census.
 
@@ -537,7 +537,7 @@ done
 
 </details>
 
-## [Operations center](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
+## [Operations center](https://vision.atrn.ai/operations.html)
 
 Try three roles with simulated alerts. The public demo stores changes in memory. Start the Python server for actual channel permissions and a persistent alert inbox.
 
@@ -562,13 +562,13 @@ Viewers see assigned live channels and alerts. Reviewers also acknowledge alerts
 
 ## Ten public videos
 
-[site](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [helmet](https://aetherion-dt.github.io/aetherion-edge-vision/#helmet) · [burn](https://aetherion-dt.github.io/aetherion-edge-vision/#burn) · [night](https://aetherion-dt.github.io/aetherion-edge-vision/#night) · [junction](https://aetherion-dt.github.io/aetherion-edge-vision/#junction) · [pickup](https://aetherion-dt.github.io/aetherion-edge-vision/#pickup) · [sit](https://aetherion-dt.github.io/aetherion-edge-vision/#sit) · [fall](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [berlin](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire)
+[site](https://vision.atrn.ai/#site) · [helmet](https://vision.atrn.ai/#helmet) · [burn](https://vision.atrn.ai/#burn) · [night](https://vision.atrn.ai/#night) · [junction](https://vision.atrn.ai/#junction) · [pickup](https://vision.atrn.ai/#pickup) · [sit](https://vision.atrn.ai/#sit) · [fall](https://vision.atrn.ai/#fall) · [berlin](https://vision.atrn.ai/#berlin) · [fire](https://vision.atrn.ai/#fire)
 
 Compare helmet labels on a building site and in a training interview. Review false positives on the fire truck and background figures. Small distant vehicles are frequently missed. The seated control retains its original file name ppe.mp4. Counts show flagged frames, not accuracy.
 
 ![PPE · ONNX Runtime Web](images/field.png)
 
-## [Four-channel monitor](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
+## [Four-channel monitor](https://vision.atrn.ai/wall.html)
 
 Play four public clips on one clock. The recordings are unrelated and use precomputed outputs. Select a candidate to seek all clips, focus one view or hide overlays.
 
@@ -603,7 +603,7 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/r
 
 </details>
 
-[Evidence review](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS study](../research/review.md)
+[Evidence review](https://vision.atrn.ai/review.html) · [FPS study](../research/review.md)
 
 Search eleven cases, jump to a candidate and export your review. Green indicates a candidate, amber indicates insufficient joint confidence. Search uses keywords and reports use templates. No VLM runs here.
 
@@ -621,7 +621,7 @@ Boxes show model scores. The fall view uses YOLO11n Pose and a 1.5 s history of 
 
 **Reproduce locally.** Follow the shared command blocks below for USB camera 0, multiple detectors, pose extraction and training, in that order. The edge server exposes the latest 200 events at `/api/state`. Split by subject before training. The [pilot](../outputs/GMDCSA24-PILOT.md) covers one person and three clips. See the [protocol](../research/validation-protocol.md) before interpreting results.
 
-[PPE](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [Fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) · [Traffic](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [Pose](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [Simulation](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html) · [Pose Replay](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html)
+[Demo](https://vision.atrn.ai/) · [PPE](https://vision.atrn.ai/#site) · [Fire](https://vision.atrn.ai/#fire) · [Traffic](https://vision.atrn.ai/#berlin) · [Pose](https://vision.atrn.ai/#fall) · [Simulation](https://vision.atrn.ai/simulation.html) · [Pose Replay](https://vision.atrn.ai/pose.html) · [Pilot data](../outputs/gmdcsa24-pilot-results.jsonl)
 
 Positive samples at 20 Hz
 

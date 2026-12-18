@@ -6,7 +6,7 @@
 
 ## What we measured
 
-Extract the 2D joints once per input. Give both methods the same timestamps, joint scores, masks and selected person. Compare what a current pose tells us with what the previous 1.5 s add. Reserve a separate outcome for insufficient evidence. The [interactive pose illustration](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html?lang=en) uses synthetic poses to explain the rules. Only the two studies below contribute to the new counts.
+Extract the 2D joints once per input. Give both methods the same timestamps, joint scores, masks and selected person. Compare what a current pose tells us with what the previous 1.5 s add. Reserve a separate outcome for insufficient evidence. The [interactive pose illustration](https://vision.atrn.ai/pose.html?lang=en) uses synthetic poses to explain the rules. Only the two studies below contribute to the new counts.
 
 1. **Whole clips.** [Five-way classification](../outputs/action-study.json) uses CAUCAFall v5. Each of five folds trains on eight people and evaluates two. Hold out participants (1,6), (2,7), (3,8), (4,9), (5,10) in turn. Keep every clip and perturbation with its participant. Weights, normalization and fitting use the training fold only. Show falls, sitting, kneeling, pickup and other with a separate hold column. The primary score is the mean of the first four recalls. Pooling the best three scores per class requires the whole clip and cannot supply alert times.
 2. **Transfer.** Fit all 100 CAUCAFall clips and test a common binary task on GMDCSA-24 v2.0 participants 2–4, excluding the participant-1 pilot. Preserve holds. This evaluates transfer to previously examined recordings. Participants 2 and 3 shared a room. Earlier experiments trained on parts of both datasets.

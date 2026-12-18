@@ -2,15 +2,15 @@
 
 [English](pose-actions.md) · [한국어](pose-actions.ko.md) · [日本語](pose-actions.ja.md)
 
-[4動作を比較](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&lang=ja) · [転倒アラートを分析](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja) · [評価手順](../research/validation-protocol.ja.md) · [データの使用履歴](../research/data-manifest.ja.md)
+[4動作を比較](https://vision.atrn.ai/inputs.html?view=actions&lang=ja) · [転倒アラートを分析](https://vision.atrn.ai/inputs.html?view=alerts&lang=ja) · [評価手順](../research/validation-protocol.ja.md) · [データの使用履歴](../research/data-manifest.ja.md)
 
-[2ページの概要を読む](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.ja.html) · [PDF](research/Fall-Study-JA.pdf)
+[2ページの概要を読む](https://vision.atrn.ai/fall-study.ja.html) · [PDF](research/Fall-Study-JA.pdf)
 
 **動きを加えて正解に変わった動画もあれば、新たに間違えた動画もありました。** 動作を再現した動画100本で、4動作の平均再現率はその時点の姿勢で77%、動きの傾向を加えると73%でした。別のデータで時刻まで照合すると、両手法とも転倒61件のうち34件を検出しました。動きを加えた手法では、転倒と一致しないアラートが20件多く出ました。いずれも過去に使った小規模なデータで、現場での検出率までは分かりません。
 
 ## 1. 動画に映った動作を見分ける
 
-[![参加者を分けて評価した4動作の比較画面。実際のブラウザーから取得。](images/cadence/actions.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&method=trend&lang=ja)
+[![参加者を分けて評価した4動作の比較画面。実際のブラウザーから取得。](images/cadence/actions.ja.jpg)](https://vision.atrn.ai/inputs.html?view=actions&method=trend&lang=ja)
 
 [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)には1人につき10本の動画があります。8人分で学習し、残る2人分で評価する手順を5回繰り返し、全員が1回ずつ評価対象になるようにしました。5種類の転倒は1つにまとめ、座る、ひざまずく、物を拾う動作は区別しました。歩行と跳躍は5番目の「その他」です。主指標は最初の4動作の再現率の単純平均です。判定保留も各動作の分母に含めました。
 
@@ -26,13 +26,13 @@
 
 5Hzで取り出した5,006点のうち、品質基準を満たしたのは4,183点でした。画面下部35%の関節を隠すと3,162点に減り、平均再現率は表の順に32.5%、37.5%、40%まで下がりました。動きを見る手法では、マスクをかけると**転倒50本のうち14本**、**物を拾う動作10本のうち8本**を、ひざまずく動作と判定しました。1点おきに取り出して2.5Hzにすると、開始位置を1点ずらすだけで、マスクなしでは15本、ありでは22本の判定が変わりました。同じ動画から抽出した後の関節に対する操作です。実際にカメラの前が遮られると、姿勢の推定自体も変わり得ます。
 
-次に、マスクをかけていない100本すべてで再学習し、判定を転倒・日常動作・保留にまとめました。[GMDCSA-24 v2.0の参加者2〜4の動画128本](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=actions&dataset=gmd&lang=ja)で、姿勢と動きの2手法はいずれも84本に正解しました。両方が正解したのは74本、片方だけが正解したのは各10本です。下部を隠すと転倒63本の正解数は、姿勢で43本から10本、動きで45本から7本に減りました。予備実験に使った参加者1は除きました。このリッジ回帰の学習にはGMDCSAを使っていません。
+次に、マスクをかけていない100本すべてで再学習し、判定を転倒・日常動作・保留にまとめました。[GMDCSA-24 v2.0の参加者2〜4の動画128本](https://vision.atrn.ai/inputs.html?view=actions&dataset=gmd&lang=ja)で、姿勢と動きの2手法はいずれも84本に正解しました。両方が正解したのは74本、片方だけが正解したのは各10本です。下部を隠すと転倒63本の正解数は、姿勢で43本から10本、動きで45本から7本に減りました。予備実験に使った参加者1は除きました。このリッジ回帰の学習にはGMDCSAを使っていません。
 
 <a id="intervals"></a>
 
 ## 2. アラートは転倒の時間帯とどれだけ重なったか
 
-[![4手法の検出件数とアラートの長さを比較した実際のブラウザー画面](images/cadence/alerts.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&lang=ja)
+[![4手法の検出件数とアラートの長さを比較した実際のブラウザー画面](images/cadence/alerts.ja.jpg)](https://vision.atrn.ai/inputs.html?view=alerts&lang=ja)
 
 [GMDCSA-24 v2.1](https://zenodo.org/records/13354453)には時刻の情報が加わりました。動画160本のGitハッシュはv2.0と一致します。先ほどの128本から転倒の区間を確定できない2本を除き、**転倒61本と日常動作65本**を使いました。途中で方向が変わった1件は隣り合う2区間を結合し、終了時刻が観測範囲を超えた1件はその範囲に収めました。転倒動画1本につき正解区間は1つです。区間評価の対象は転倒だけです。残りの注釈では4動作を同じ条件で評価できません。
 
@@ -45,9 +45,9 @@
 
 **動きを見る手法では61本中54本でアラートが出たのに、検出が34件にとどまったのはなぜでしょうか。** 20本は注釈との重なりが足りず、7本ではアラートが出ませんでした。一致しなかった105件のうち55件は日常動作28本、残りの50件は転倒動画での余分なアラートや時間帯のずれです。姿勢だけの場合は85件のうち33件が日常動作18本で発生しました。短い動画から現場の1時間あたりの誤報数を推定することはできません。
 
-**TCNはアラートを出しましたが、主基準を満たす区間はありませんでした。** 学習には動画ごとに高い方から3つのスコアの平均を使い、転倒が終わる時刻は教えていません。結果を見てから長さを調べると、全アラートの中央値は0.6秒、注釈の中央値は3.6秒でした。転倒動画で出た55件のうち48件は、正解区間の内側に収まっても0.3に届かない長さでした。基準を[0.1](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.1&lang=ja)にすると10件、[0.5](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&method=tcn16&iou=0.5&lang=ja)にすると0件が一致しました。注釈には倒れた後に横たわる時間が含まれる場合があります。今後は倒れ始めた時刻と横たわっていた時間を分けて評価する必要があります。
+**TCNはアラートを出しましたが、主基準を満たす区間はありませんでした。** 学習には動画ごとに高い方から3つのスコアの平均を使い、転倒が終わる時刻は教えていません。結果を見てから長さを調べると、全アラートの中央値は0.6秒、注釈の中央値は3.6秒でした。転倒動画で出た55件のうち48件は、正解区間の内側に収まっても0.3に届かない長さでした。基準を[0.1](https://vision.atrn.ai/inputs.html?view=alerts&method=tcn16&iou=0.1&lang=ja)にすると10件、[0.5](https://vision.atrn.ai/inputs.html?view=alerts&method=tcn16&iou=0.5&lang=ja)にすると0件が一致しました。注釈には倒れた後に横たわる時間が含まれる場合があります。今後は倒れ始めた時刻と横たわっていた時間を分けて評価する必要があります。
 
-**遅れの解釈には注意が必要です。** 一致したアラートの開始時刻から注釈の開始時刻を引きました。元のフレームの表示時刻は保存されていないため、標本番号に200ミリ秒を掛けて近似しました。注釈より早く始まった姿勢の6件と動きの4件を除くと、中央値はどちらも0.7秒です。早期分を含む90パーセンタイルはいずれも1.17秒です。標本間を補間するため、計算値には標本間隔より細かい桁が現れます。中央値の50ミリ秒差から端末の推論速度は比較できません。5Hzで[下部を隠す](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=alerts&mask=35&lang=ja)と、両手法とも検出は61件中4件に減りました。
+**遅れの解釈には注意が必要です。** 一致したアラートの開始時刻から注釈の開始時刻を引きました。元のフレームの表示時刻は保存されていないため、標本番号に200ミリ秒を掛けて近似しました。注釈より早く始まった姿勢の6件と動きの4件を除くと、中央値はどちらも0.7秒です。早期分を含む90パーセンタイルはいずれも1.17秒です。標本間を補間するため、計算値には標本間隔より細かい桁が現れます。中央値の50ミリ秒差から端末の推論速度は比較できません。5Hzで[下部を隠す](https://vision.atrn.ai/inputs.html?view=alerts&mask=35&lang=ja)と、両手法とも検出は61件中4件に減りました。
 
 ## 手法と評価の範囲
 

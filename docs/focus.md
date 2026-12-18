@@ -2,7 +2,7 @@
 
 **English**　·　[한국어](focus.ko.md)　·　[日本語](focus.ja.md)
 
-[**Open the bridge at 9 s ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1) · [Try the chart](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en#results) · [Plan published before the run](https://github.com/aetherion-dt/aetherion-edge-vision/blob/d7e9597b66ab66c8d2891d070f20770a97402d06/research/focus-plan.json) · [View data](../outputs/focus-study.json)
+[**Open the bridge at 9 s ↗**](https://vision.atrn.ai/focus.html?lang=en&sample=bridge&at=9&slot=1) · [Try the chart](https://vision.atrn.ai/focus.html?lang=en#results) · [Plan published before the run](https://github.com/aetherion-dt/aetherion-edge-vision/blob/d7e9597b66ab66c8d2891d070f20770a97402d06/research/focus-plan.json) · [View data](../outputs/focus-study.json)
 
 In a separate pilot on 200 images, YOLO26s PPE matched **30 → 56 of 179** visible no-helmet labels. The crop gained 33 matches, lost 7 and still missed 123. On nine worksite images, the same model held its decision on **all 14** small people it located, even with a crop. No individual helmet labels exist there. **For research only. Never use these outputs for safety decisions.**
 
@@ -12,11 +12,11 @@ This is an exploratory comparison on data we had used before. We fixed the views
 
 On the bridge at 6 s, all four proposals are on hold in both views. Advance to 9 s. Two crop signals appear. The numbers follow score order and start over on each frame. Do not use them to track a worker. Replay samples one frame per second. The road and crew images are stills.
 
-[6 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=6&slot=1) → [9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1) · [04](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=road&slot=4)
+[6 s](https://vision.atrn.ai/focus.html?lang=en&sample=bridge&at=6&slot=1) → [9 s](https://vision.atrn.ai/focus.html?lang=en&sample=bridge&at=9&slot=1) · [04](https://vision.atrn.ai/focus.html?lang=en&sample=road&slot=4)
 
 Choose **Road paving → Person 04 → Run AI here**. The browser checks the model files, then runs the detector on the same decoded pixels. Compare the input height in pixels, the signal and the elapsed time. The larger input can expose detail already in the image. It cannot reconstruct a hidden head. The dark capture below shows a real WebGPU + WASM run in Chrome. The phone layout shows the saved result.
 
-[![Chrome running YOLO26s PPE on the road photo. The helmet on the far left appears only in the person crop.](images/focus/live.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=road&slot=4)
+[![Chrome running YOLO26s PPE on the road photo. The helmet on the far left appears only in the person crop.](images/focus/live.jpg)](https://vision.atrn.ai/focus.html?lang=en&sample=road&slot=4)
 
 <sub>Chrome · WebGPU + WASM · [ITB495](https://commons.wikimedia.org/wiki/File:I-69_Construction_Indiana_-_53263467569.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [All three source credits](../media/SOURCES.md#focus)</sub>
 
@@ -33,7 +33,7 @@ Files and camera frames stay in memory. No audio capture, frame upload, face mat
 
 ## What matched the labels?
 
-[![Precomputed results for four views of 200 images. Full frame 30 matches. Person crop 56.](images/focus/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en#results)
+[![Precomputed results for four views of 200 images. Full frame 30 matches. Person crop 56.](images/focus/study.jpg)](https://vision.atrn.ai/focus.html?lang=en#results)
 
 | Input | PPE calls | Matches / 179 | Unmatched | Missed | Held / 491 | Median · p95 (ms) |
 |---|---:|---:|---:|---:|---:|---:|

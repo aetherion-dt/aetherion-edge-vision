@@ -4,9 +4,9 @@
 
 [Fixed comparison plan](../research/offsets-plan.json) · [Clip table](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/meva-clip-camera-and-time-table.txt) · [Offset equation](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/metadata/clip-table-readme.md) · [Evaluation list](https://gitlab.kitware.com/meva/meva-data-repo/-/blob/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware/list-of-annotated-meva-clips.txt)
 
-[Open both views](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename) · [Inspect the study](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=study) · [Use two local videos](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=local)
+[Open both views](https://vision.atrn.ai/offsets.html?lang=en&view=pair&at=36.0&clock=filename) · [Inspect the study](https://vision.atrn.ai/offsets.html?lang=en&view=study) · [Use two local videos](https://vision.atrn.ai/offsets.html?lang=en&view=local)
 
-[![Camera A at 36 s and B at 30 s with the two pixel change traces](images/offsets/turn.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
+[![Camera A at 36 s and B at 30 s with the two pixel change traces](images/offsets/turn.jpg)](https://vision.atrn.ai/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
 
 ## Try the comparison
 
@@ -15,11 +15,11 @@
 - Select **Try vehicle AI**, choose YOLO11n, YOLO26s or both, then select **Run on both views**. The browser pauses playback and runs real inference on the displayed pair. Seeking or resuming clears the boxes. Zoom affects only the display. First use downloads the runtime and selected weights. Images and filenames stay on the device.
 - Under **My videos**, select two supported local files and shift B by up to 60 s in either direction. Playback covers the common interval. Local seek times are approximate. The app does not save the files or include them in a link.
 
-[![The two frames after running both models in Chrome, with YOLO26s selected](images/offsets/direct.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
+[![The two frames after running both models in Chrome, with YOLO26s selected](images/offsets/direct.jpg)](https://vision.atrn.ai/offsets.html?lang=en&view=pair&at=36.0&clock=filename)
 
 We show cars, buses and trucks scoring at least 0.35 and suppress same-class overlaps above 0.50 IoU. YOLO26s also filters proposals inside its graph. Browser decoding can change the boxes at the same timestamp. Counts cannot establish accuracy or rank the detectors. Research only. Never use this for safety decisions.
 
-[![Matched start counts under three clocks with a breakdown by clip pair](images/offsets/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?lang=en&view=study)
+[![Matched start counts under three clocks with a breakdown by clip pair](images/offsets/study.jpg)](https://vision.atrn.ai/offsets.html?lang=en&view=study)
 
 ## Three ways to find the same moment
 

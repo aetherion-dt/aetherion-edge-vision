@@ -2,7 +2,7 @@
 
 # 시계열 판정으로 오탐이 줄었을 때 놓친 낙상은 몇 편일까요?
 
-[판정 변화 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko) · [낙상만 보기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&activity=Fall) · [사전 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json) · [집계 자료](../outputs/hare-results.json)
+[판정 변화 보기](https://vision.atrn.ai/fall-transfer.html?lang=ko) · [낙상만 보기](https://vision.atrn.ai/fall-transfer.html?lang=ko&activity=Fall) · [사전 계획](https://github.com/aetherion-dt/aetherion-edge-vision/blob/f85bf6bf8e7579071ff2afc9f9a30f36cbad9f10/research/hare-plan.json) · [집계 자료](../outputs/hare-results.json)
 
 > 연구용입니다. 실제 안전 판정에 사용하지 마세요. 화면은 사전 계산한 집계만 읽고 사람 영상은 불러오지 않습니다.
 
@@ -35,10 +35,10 @@
 
 | 동작 | 영상 수 | 순간 자세 | 시계열 | 전체 궤적 |
 | --- | ---: | ---: | ---: | ---: |
-| [몸 낮추기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&activity=NGD) | 18 | 13 | 0 | 5 |
-| [일어나기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&activity=NGU) | 18 | 16 | 2 | 2 |
-| [앉기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&activity=SIT) | 15 | 2 | 3 | 0 |
-| [걷기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&activity=WALK) | 18 | 9 | 6 | 6 |
+| [몸 낮추기](https://vision.atrn.ai/fall-transfer.html?lang=ko&activity=NGD) | 18 | 13 | 0 | 5 |
+| [일어나기](https://vision.atrn.ai/fall-transfer.html?lang=ko&activity=NGU) | 18 | 16 | 2 | 2 |
+| [앉기](https://vision.atrn.ai/fall-transfer.html?lang=ko&activity=SIT) | 15 | 2 | 3 | 0 |
+| [걷기](https://vision.atrn.ai/fall-transfer.html?lang=ko&activity=WALK) | 18 | 9 | 6 | 6 |
 
 ## 누가 표본에 포함되는지에 따라 결과가 달라질까요?
 
@@ -46,9 +46,9 @@
 
 | 표본 | 낙상 검출 | 일상 오탐 | 판정 보류 |
 | --- | ---: | ---: | ---: |
-| [밝은 환경](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&cohort=DAY) | 6 → 2 / 9 | 22 → 5 / 36 | 1 → 3 / 45 |
-| [어두운 환경](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&cohort=NIGHT) | 7 → 3 / 9 | 18 → 6 / 33 | 0 → 3 / 42 |
-| [다섯 동작 모두](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&cohort=complete) | 10 → 5 / 15 | 32 → 9 / 60 | 1 → 6 / 75 |
+| [밝은 환경](https://vision.atrn.ai/fall-transfer.html?lang=ko&cohort=DAY) | 6 → 2 / 9 | 22 → 5 / 36 | 1 → 3 / 45 |
+| [어두운 환경](https://vision.atrn.ai/fall-transfer.html?lang=ko&cohort=NIGHT) | 7 → 3 / 9 | 18 → 6 / 33 | 0 → 3 / 42 |
+| [다섯 동작 모두](https://vision.atrn.ai/fall-transfer.html?lang=ko&cohort=complete) | 10 → 5 / 15 | 32 → 9 / 60 | 1 → 6 / 75 |
 
 | 시계열 − 순간 자세 (%p) | 6명 전체 | 한 명 제외 최솟값 | 한 명 제외 최댓값 |
 | --- | ---: | ---: | ---: |
@@ -62,18 +62,18 @@
 
 | 입력 | Hz | 사용 가능한 자세 | 낙상 검출 / 18 | 일상 오탐 / 69 | 판정 보류 / 87 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [11n · 가림 없음](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=fall&input=intact&step=1#hRecord) | 5 | 2525 / 3290 | 13 → 5 | 40 → 11 | 1 → 6 |
-| [11n · 영상 가림](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=fall&input=blackout&step=1#hRecord) | 5 | 2129 / 3290 | 11 → 6 | 35 → 23 | 2 → 7 |
-| [11n · 관절 제외](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=fall&input=censor&step=1#hRecord) | 5 | 2253 / 3290 | 13 → 6 | 37 → 26 | 4 → 11 |
-| [11n · 가림 없음](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=fall&input=intact&step=2#hRecord) | 2.5 | 1268 / 1662 | 12 → 5 | 37 → 11 | 1 → 9 |
-| [11n · 영상 가림](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=fall&input=blackout&step=2#hRecord) | 2.5 | 1071 / 1662 | 10 → 5 | 31 → 13 | 2 → 13 |
-| [11n · 관절 제외](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=fall&input=censor&step=2#hRecord) | 2.5 | 1131 / 1662 | 11 → 5 | 34 → 17 | 4 → 14 |
-| [26n · 가림 없음](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=multi&input=intact&step=1#hRecord) | 5 | 2660 / 3290 | 14 → 5 | 45 → 15 | 2 → 5 |
-| [26n · 영상 가림](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=multi&input=blackout&step=1#hRecord) | 5 | 2237 / 3290 | 10 → 5 | 38 → 23 | 2 → 8 |
-| [26n · 관절 제외](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=multi&input=censor&step=1#hRecord) | 5 | 2391 / 3290 | 14 → 5 | 42 → 20 | 5 → 8 |
-| [26n · 가림 없음](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=multi&input=intact&step=2#hRecord) | 2.5 | 1336 / 1662 | 11 → 2 | 41 → 11 | 3 → 8 |
-| [26n · 영상 가림](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=multi&input=blackout&step=2#hRecord) | 2.5 | 1127 / 1662 | 10 → 5 | 35 → 17 | 3 → 15 |
-| [26n · 관절 제외](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&model=multi&input=censor&step=2#hRecord) | 2.5 | 1198 / 1662 | 11 → 4 | 37 → 16 | 6 → 13 |
+| [11n · 가림 없음](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=fall&input=intact&step=1#hRecord) | 5 | 2525 / 3290 | 13 → 5 | 40 → 11 | 1 → 6 |
+| [11n · 영상 가림](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=fall&input=blackout&step=1#hRecord) | 5 | 2129 / 3290 | 11 → 6 | 35 → 23 | 2 → 7 |
+| [11n · 관절 제외](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=fall&input=censor&step=1#hRecord) | 5 | 2253 / 3290 | 13 → 6 | 37 → 26 | 4 → 11 |
+| [11n · 가림 없음](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=fall&input=intact&step=2#hRecord) | 2.5 | 1268 / 1662 | 12 → 5 | 37 → 11 | 1 → 9 |
+| [11n · 영상 가림](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=fall&input=blackout&step=2#hRecord) | 2.5 | 1071 / 1662 | 10 → 5 | 31 → 13 | 2 → 13 |
+| [11n · 관절 제외](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=fall&input=censor&step=2#hRecord) | 2.5 | 1131 / 1662 | 11 → 5 | 34 → 17 | 4 → 14 |
+| [26n · 가림 없음](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=multi&input=intact&step=1#hRecord) | 5 | 2660 / 3290 | 14 → 5 | 45 → 15 | 2 → 5 |
+| [26n · 영상 가림](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=multi&input=blackout&step=1#hRecord) | 5 | 2237 / 3290 | 10 → 5 | 38 → 23 | 2 → 8 |
+| [26n · 관절 제외](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=multi&input=censor&step=1#hRecord) | 5 | 2391 / 3290 | 14 → 5 | 42 → 20 | 5 → 8 |
+| [26n · 가림 없음](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=multi&input=intact&step=2#hRecord) | 2.5 | 1336 / 1662 | 11 → 2 | 41 → 11 | 3 → 8 |
+| [26n · 영상 가림](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=multi&input=blackout&step=2#hRecord) | 2.5 | 1127 / 1662 | 10 → 5 | 35 → 17 | 3 → 15 |
+| [26n · 관절 제외](https://vision.atrn.ai/fall-transfer.html?lang=ko&model=multi&input=censor&step=2#hRecord) | 2.5 | 1198 / 1662 | 11 → 4 | 37 → 16 | 6 → 13 |
 
 **판정에 쓸 수 있는 자세가 늘어도 낙상을 더 찾지는 못했습니다.** 가림 없는 5Hz 조건에서 YOLO26n-pose가 제공한 유효 자세는 2,660개로 YOLO11n-pose의 2,525개보다 많았습니다. 시계열로 찾은 낙상은 두 모델 모두 5편입니다. YOLO11n-pose에 넣기 전 화면 하단을 가리자 사람을 찾지 못한 관측은 430회에서 752회로 늘었습니다. 자세를 추정한 뒤 하단 관절만 지우면 430회 그대로입니다.
 
@@ -108,7 +108,7 @@
 
 ### 무엇을 가리는지가 중요한 이유
 
-[영상 하단 가리기](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&input=blackout#hLayers)는 원본 비율을 유지해 여백을 넣은 960 × 540 화면의 아래 35%를 검게 칠한 뒤 자세를 다시 추정합니다. [하단 관절 제외](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=ko&input=censor#hLayers)는 원본에서 추정한 관절 중 그 영역의 좌표만 지웁니다. 전자는 사람 자체를 못 찾게 될 수도 있고 후자는 원래의 사람 검출 결과를 유지합니다. 2.5Hz에서는 5Hz로 뽑은 관측값을 하나씩 건너뜁니다. 실제로 다른 사람이 앞을 가리거나 통신이 끊긴 상황을 측정한 것은 아닙니다.
+[영상 하단 가리기](https://vision.atrn.ai/fall-transfer.html?lang=ko&input=blackout#hLayers)는 원본 비율을 유지해 여백을 넣은 960 × 540 화면의 아래 35%를 검게 칠한 뒤 자세를 다시 추정합니다. [하단 관절 제외](https://vision.atrn.ai/fall-transfer.html?lang=ko&input=censor#hLayers)는 원본에서 추정한 관절 중 그 영역의 좌표만 지웁니다. 전자는 사람 자체를 못 찾게 될 수도 있고 후자는 원래의 사람 검출 결과를 유지합니다. 2.5Hz에서는 5Hz로 뽑은 관측값을 하나씩 건너뜁니다. 실제로 다른 사람이 앞을 가리거나 통신이 끊긴 상황을 측정한 것은 아닙니다.
 
 ![세 방식의 판정 결과 아래에는 가림 조건별로 판정에 사용할 수 있는 자세 수가 나옵니다. Chrome 다크 모드.](images/fall-transfer/coverage.ko.jpg)
 

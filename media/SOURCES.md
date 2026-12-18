@@ -258,7 +258,7 @@ The project code uses [Apache-2.0](../LICENSE). The linked YOLO model cards iden
 
 ## Hard hat close-up
 
-[Open the bridge at 9 s](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=bridge&at=9&slot=1) · [Method, limits and reproduction](../docs/focus.md) · [SHA-256](focus-sources.json)
+[Open the bridge at 9 s](https://vision.atrn.ai/focus.html?lang=en&sample=bridge&at=9&slot=1) · [Method, limits and reproduction](../docs/focus.md) · [SHA-256](focus-sources.json)
 
 The three samples below are separate from the research datasets. Both photos were resized, re-encoded and stripped of metadata. All three have new thumbnails. The demo and captures add crops, boxes and status indicators. The bridge clip uses the reviewed YouTube CC BY 3.0 grant on Commons. The description also mentions CC BY 4.0.
 

@@ -2,7 +2,7 @@
 
 [English](input-resolution.md) · [한국어](input-resolution.ko.md) · [日本語](input-resolution.ja.md)
 
-[물체 크기 계산](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=scale&width=640&lang=ko) · [검출 상자 비교](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&lang=ko) · [프로젝트 소개](../README.ko.md)
+[물체 크기 계산](https://vision.atrn.ai/inputs.html?view=scale&width=640&lang=ko) · [검출 상자 비교](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&lang=ko) · [프로젝트 소개](../README.ko.md)
 
 사람의 윤곽이 선명해도 머리 부분은 몇 픽셀에 불과할 수 있습니다. 영상을 줄이면 안전모의 높이는 얼마나 남을까요? 같은 장면도 입력 처리 방식에 따라 검출 위치가 달라질까요? 두 질문은 **서로 다른 자료**로 살펴봤습니다. 두 실험 모두 실제 안전모 착용 여부를 판정하지 않습니다.
 
@@ -49,21 +49,21 @@
 
 두 번째 실험에는 별도 이용 조건을 확인한 영상 6편을 썼습니다. 발췌본의 2초와 4초 지점에서 모델과 점수 기준을 고정하고 입력 과정만 바꿨습니다. 공사장 두 곳과 역 통로, 창고 주변은 **사람**, 주차장 두 곳은 **차량**을 대상으로 삼았습니다. 차량에는 승용차, 버스, 트럭, 이륜차가 포함됩니다. 연기가 보이는 두 영상에서도 화재 감지 성능은 평가하지 않았습니다. 12개 관측은 이전에 살펴본 원본 6편에서 골랐고, 이번 비교를 위한 정답 주석은 없습니다.
 
-[![런던 공사장 2초 지점에서 원본과 공개본을 입력했을 때 검출한 상자를 대조하는 화면. 두 배경 모두 같은 공개본 프레임입니다.](images/cadence/video.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
+[![런던 공사장 2초 지점에서 원본과 공개본을 입력했을 때 검출한 상자를 대조하는 화면. 두 배경 모두 같은 공개본 프레임입니다.](images/cadence/video.ko.jpg)](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
 
 *Chrome에서 직접 캡처했습니다. [Acabashi의 원본](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm)을 줄이고 검출 상자를 표시했습니다. 이 캡처에는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)이 적용됩니다.*
 
-**압축하기 전에도 상자 수가 바뀝니다.** 런던 공사장 2초 지점에서 [YOLO26s, 기준 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ko)는 960 × 540 캔버스를 거치면서 사람 상자가 3개에서 1개로 줄었습니다. 그 뒤 각 단계에서도 1개씩 나왔습니다. 같은 프레임에서 [RT-DETRv4-S, 기준 0.51](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=fit-replica&lang=ko)은 축소한 뒤에도 2개가 나왔고, H.264로 압축했다가 복원했을 때 1개로 줄었습니다. 모두 한 프레임의 예측값입니다. 이 장면의 실제 인원수에는 정답 주석이 없습니다.
+**압축하기 전에도 상자 수가 바뀝니다.** 런던 공사장 2초 지점에서 [YOLO26s, 기준 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-viewport&lang=ko)는 960 × 540 캔버스를 거치면서 사람 상자가 3개에서 1개로 줄었습니다. 그 뒤 각 단계에서도 1개씩 나왔습니다. 같은 프레임에서 [RT-DETRv4-S, 기준 0.51](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=fit-replica&lang=ko)은 축소한 뒤에도 2개가 나왔고, H.264로 압축했다가 복원했을 때 1개로 줄었습니다. 모두 한 프레임의 예측값입니다. 이 장면의 실제 인원수에는 정답 주석이 없습니다.
 
-**개수가 같아도 같은 물체를 찾았다고 볼 수 없습니다.** [주차장 4초 지점](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ko)을 열어 보세요. YOLO26s의 차량 상자는 양쪽에 27개씩이지만 종류와 겹침 기준을 모두 충족한 쌍은 26개입니다. 원본 직접 입력과 공개본의 검출 수가 달라진 프레임은 12개 중 YOLO26s(0.35)에서 9개, RT-DETRv4-S(0.51)에서 8개였습니다. 창고 영상의 두 시점에서는 두 입력 방식 모두 시험한 모든 점수 기준에서 사람 상자가 없었습니다. 상자 수가 같다는 사실만으로 맞게 검출했는지는 판정할 수 없습니다.
+**개수가 같아도 같은 물체를 찾았다고 볼 수 없습니다.** [주차장 4초 지점](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=80&net=scale35&pair=direct-viewport&lang=ko)을 열어 보세요. YOLO26s의 차량 상자는 양쪽에 27개씩이지만 종류와 겹침 기준을 모두 충족한 쌍은 26개입니다. 원본 직접 입력과 공개본의 검출 수가 달라진 프레임은 12개 중 YOLO26s(0.35)에서 9개, RT-DETRv4-S(0.51)에서 8개였습니다. 창고 영상의 두 시점에서는 두 입력 방식 모두 시험한 모든 점수 기준에서 사람 상자가 없었습니다. 상자 수가 같다는 사실만으로 맞게 검출했는지는 판정할 수 없습니다.
 
-**입력 검증** · Chrome 159.0.8154.59, ONNX Runtime Web 1.22.0, WASM, FFmpeg 8.1.1을 사용했습니다. 입력을 기록한 워커의 추론 144회(12프레임 × 6경로 × 2모델)는 수정하지 않은 워커의 대조 결과와 모두 일치했습니다. RT-DETRv4-S의 두 번째 점수 기준은 같은 예측에 적용합니다. 6편 모두 재인코딩 후 복원한 YUV 값이 모든 프레임에서 공개본과 일치했습니다. 밝기 차이가 지정한 시점에서만 가장 작았던 경우는 12개 중 11개였습니다. [주차장 2초 지점](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=parking&tick=40&net=rtv435&pair=direct-shipped&lang=ko)은 다음 프레임(+50ms)의 차이가 0.954201로 지정 시점의 0.955608보다 조금 작았습니다. 원래 시점을 유지하고 주의 표시를 붙였습니다.
+**입력 검증** · Chrome 159.0.8154.59, ONNX Runtime Web 1.22.0, WASM, FFmpeg 8.1.1을 사용했습니다. 입력을 기록한 워커의 추론 144회(12프레임 × 6경로 × 2모델)는 수정하지 않은 워커의 대조 결과와 모두 일치했습니다. RT-DETRv4-S의 두 번째 점수 기준은 같은 예측에 적용합니다. 6편 모두 재인코딩 후 복원한 YUV 값이 모든 프레임에서 공개본과 일치했습니다. 밝기 차이가 지정한 시점에서만 가장 작았던 경우는 12개 중 11개였습니다. [주차장 2초 지점](https://vision.atrn.ai/inputs.html?view=video&clip=parking&tick=40&net=rtv435&pair=direct-shipped&lang=ko)은 다음 프레임(+50ms)의 차이가 0.954201로 지정 시점의 0.955608보다 조금 작았습니다. 원래 시점을 유지하고 주의 표시를 붙였습니다.
 
 ### 입력 단계별 비교 결과
 
 숫자 열의 처음 네 칸은 **프레임 수**입니다. 가로로 더하면 12가 됩니다. 그다음 칸은 12프레임에서 짝을 이룬 상자 쌍과 각 쪽에만 남은 상자 수입니다. 마지막 열은 640 × 640 RGB 입력 전체에서 채널별 값(0~255)의 절대 차이를 평균한 값입니다. 각 모델 안에서만 비교했습니다.
 
-#### [YOLO26s · 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
+#### [YOLO26s · 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=scale35&pair=direct-shipped&lang=ko)
 
 | A → B | 전부 대응 | 양쪽 없음 | 같은 수, 짝 누락 | 개수 다름 | 쌍 / A만 / B만 | RGB 평균 절대 차이 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -74,7 +74,7 @@
 | direct → shipped | 1 | 2 | 0 | 9 | 106 / 11 / 2 | 13.666 |
 | direct → crop | 1 | 4 | 2 | 5 | 39 / 5 / 30 | — |
 
-#### [RT-DETRv4-S · 0.51](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=direct-shipped&lang=ko)
+#### [RT-DETRv4-S · 0.51](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv451&pair=direct-shipped&lang=ko)
 
 | A → B | 전부 대응 | 양쪽 없음 | 같은 수, 짝 누락 | 개수 다름 | 쌍 / A만 / B만 | RGB 평균 절대 차이 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@
 | direct → shipped | 2 | 2 | 0 | 8 | 85 / 6 / 12 | 20.439 |
 | direct → crop | 1 | 4 | 0 | 7 | 37 / 2 / 30 | — |
 
-#### [RT-DETRv4-S · 0.35](https://aetherion-dt.github.io/aetherion-edge-vision/inputs.html?view=video&clip=works&tick=40&net=rtv435&pair=direct-shipped&lang=ko)
+#### [RT-DETRv4-S · 0.35](https://vision.atrn.ai/inputs.html?view=video&clip=works&tick=40&net=rtv435&pair=direct-shipped&lang=ko)
 
 | A → B | 전부 대응 | 양쪽 없음 | 같은 수, 짝 누락 | 개수 다름 | 쌍 / A만 / B만 | RGB 평균 절대 차이 |
 |---|---:|---:|---:|---:|---:|---:|

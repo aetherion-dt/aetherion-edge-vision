@@ -2,17 +2,17 @@
 
 # 得点を補正すると、見つかる人は増えるか
 
-[**カメラ8台で比較**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=audit) · [なぜ0.00893が128.86に？](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score) · [事前計画](../research/support-plan.json) · [JSON](../outputs/tiles-support.json) · [Python](../research/support_report.py)
+[**カメラ8台で比較**](https://vision.atrn.ai/tiles.html?lang=ja&view=audit) · [なぜ0.00893が128.86に？](https://vision.atrn.ai/tiles.html?lang=ja&view=score) · [事前計画](../research/support-plan.json) · [JSON](../outputs/tiles-support.json) · [Python](../research/support_report.py)
 
 検出後に枠の得点を計算する式だけを変えました。先に調べた MEVA の3台では、YOLO26s が注釈を **18件新たに拾い、1件を取りこぼしました**。キャンパスの5台では **新しく拾えた注釈はなく、1件を取りこぼしました**。得点に上限を設けても、対応する注釈が一貫して増えるわけではありません。デモの既定値は変えていません。
 
-[![カメラ8台で比較](images/tiles/audit.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=audit)
+[![カメラ8台で比較](images/tiles/audit.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=audit)
 
 ## きっかけは1枚の画像
 
 G424 の113秒の画像で、入力の最高点が0.00893の候補群が、統合後は **128.86** で首位になりました。補正後は **37件中27位** です。最大12枠、IoU 0.50以上の条件で、補正前後とも **7件のうち同じ5件** が注釈に対応しました。対応のない枠に人がいないとは判断できません。
 
-[![なぜ0.00893が128.86に？](images/tiles/score.ja.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ja&view=score)
+[![なぜ0.00893が128.86に？](images/tiles/score.ja.jpg)](https://vision.atrn.ai/tiles.html?lang=ja&view=score)
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 拡大・枠を追加](../media/SOURCES.ja.md#tiles-credits)
 

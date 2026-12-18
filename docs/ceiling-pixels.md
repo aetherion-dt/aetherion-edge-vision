@@ -2,7 +2,7 @@
 
 # Why did two runs at the same second give different decisions?
 
-[**Try the bridge at 4 seconds**](https://aetherion-dt.github.io/aetherion-edge-vision/ceiling.html?lang=en&view=local&sample=bridge&at=4&model=ppe) · [Warehouse study and assignment rules](ceiling.md) · [Measured results](../outputs/ceiling-agreement.json) · [Comparison protocol](../research/ceiling-decode-plan.json)
+[**Try the bridge at 4 seconds**](https://vision.atrn.ai/ceiling.html?lang=en&view=local&sample=bridge&at=4&model=ppe) · [Warehouse study and assignment rules](ceiling.md) · [Measured results](../outputs/ceiling-agreement.json) · [Comparison protocol](../research/ceiling-decode-plan.json)
 
 1. Select **Load and run**. The browser reads a video frame, finds people, estimates their poses and looks for protective equipment. The first run includes model downloads.
 2. For box 1, choose **Run with reference pixels**. This time, the browser reads a lossless PNG of the frame used in the CPU run. The page verifies the [file and decoded RGBA bytes](../outputs/ceiling-reference.json) before running the same models. This control is available only at 4 s in the public bridge excerpt.

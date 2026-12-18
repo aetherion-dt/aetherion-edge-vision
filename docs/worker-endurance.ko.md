@@ -7,18 +7,18 @@
 
 16개 조건을 모두 충족한 구간은 워커 1개에서 **60분 중 0분**, 2개에서 **60분 중 60분**이었습니다. 30분 내내 충족한 실행은 각각 **0/2회**, **2/2회**입니다. 두 번 모두 통과해야 지속 기준을 만족합니다. Mac 한 대에서 같은 공개 영상 네 편을 반복 재생했습니다.
 
-[![30분씩 네 번의 실행과 같은 구간의 워커별 점수 및 기준을 비교하는 실제 브라우저 화면](images/browser-workers/long.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
+[![30분씩 네 번의 실행과 같은 구간의 워커별 점수 및 기준을 비교하는 실제 브라우저 화면](images/browser-workers/long.ko.jpg)](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes)
 
-[120개 구간 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [마지막 1분의 처리 시간](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=30&longMeasure=delay#worker-minutes)
+[120개 구간 비교](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) · [마지막 1분의 처리 시간](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=30&longMeasure=delay#worker-minutes)
 
 점수를 표시할 수 있는 자세 갱신 중 실제로 표시한 비율은 워커 1개에서 0/5,251 (0.0%), 2개에서 17,582/19,798 (88.8%)였습니다. 처리 속도에 따라 갱신 횟수와 분모가 달라집니다. 전체 표시율이 높더라도 미달한 1분의 판정은 그대로 유지합니다. 탐지 정확도는 별도로 검증해야 합니다.
 
 | 실행 | 워커 수 | 모두 충족한 분 | 최장 연속 충족(분) | 최저 표시율 | 표시율 중앙값 | 화면 갱신 | 입력부터 갱신 P95(ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,577 | 182.8 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.7% | 89.1% | 20,559 | 187.2 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.8% | 89.1% | 20,586 | 186.4 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,533 | 183.5 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,577 | 182.8 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.7% | 89.1% | 20,559 | 187.2 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=shown#worker-minutes) | 2 | 30/30 | 30 | 87.8% | 89.1% | 20,586 | 186.4 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=shown#worker-minutes) | 1 | 0/30 | 0 | 0.0% | 0.0% | 10,533 | 183.5 |
 
 실행 번호를 누르면 처음 미달한 구간이 열립니다. 전부 충족했을 때는 첫 1분이 열립니다. 최저 표시율과 중앙값은 각 실행의 1분별 표시율 30개로 계산했습니다. 입력부터 갱신까지는 브라우저가 화면 요소를 바꿀 때까지의 시간입니다.
 
@@ -28,10 +28,10 @@
 
 | 실행 | 워커 수 | 자세 간격 | 점수 표시율 | 새 점수 | 다른 채널 간격 | 관측 조건 한 개 이상 | 비교 불가 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=fresh#worker-minutes) | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=fresh#worker-minutes) | 1 | 30 | 30 | 30 | 0 | 0 | 0 |
 
 ### 처음과 마지막 5분
 
@@ -39,10 +39,10 @@
 
 | 실행 | 워커 수 | 초반 표시율 | 후반 표시율 | 차이(%p) | 초반 갱신 | 후반 갱신 | 차이 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 353.0 | 353.0 | 0.00 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.7% | 88.8% | +0.11 | 682.4 | 685.6 | +3.20 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.8% | 88.9% | +0.09 | 685.2 | 687.4 | +2.20 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 350.2 | 352.8 | +2.60 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 353.0 | 353.0 | 0.00 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.7% | 88.8% | +0.11 | 682.4 | 685.6 | +3.20 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=update#worker-minutes) | 2 | 88.8% | 88.9% | +0.09 | 685.2 | 687.4 | +2.20 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=update#worker-minutes) | 1 | 0.0% | 0.0% | 0.00 | 350.2 | 352.8 | +2.60 |
 
 ### 실제 화면 갱신 사이의 간격
 
@@ -50,22 +50,22 @@
 
 | 실행 | 채널 | 시작 여백(ms) | 종료 여백(ms) | 간격 P95(ms) | 최장 간격(ms) | 반복 경계 | 폐기 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 193.1 | 385.4 | 673.6 | 1345.3 | 200 | 53 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 348.7 | 230.9 | 673.6 | 1350.7 | 225 | 60 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 500.2 | 78.4 | 673.7 | 1343.1 | 200 | 47 |
-| [1](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 673.0 | 568.0 | 674.9 | 1344.9 | 276 | 78 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 43.9 | 204.4 | 518.4 | 1051.0 | 200 | 80 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 197.8 | 45.9 | 518.5 | 1039.8 | 225 | 65 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 346.9 | 391.1 | 520.2 | 1033.0 | 200 | 70 |
-| [2](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 45.3 | 103.3 | 189.2 | 391.3 | 277 | 189 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 159.6 | 5.9 | 516.7 | 1061.9 | 200 | 74 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 317.5 | 340.0 | 515.3 | 1042.4 | 225 | 67 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 469.8 | 187.3 | 516.8 | 1028.7 | 200 | 64 |
-| [3](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 152.5 | 91.0 | 188.5 | 380.0 | 277 | 193 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 167.6 | 595.6 | 678.3 | 1371.6 | 200 | 63 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 324.8 | 439.1 | 678.5 | 1350.4 | 225 | 62 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 478.7 | 287.2 | 678.1 | 1353.5 | 200 | 59 |
-| [4](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 658.1 | 112.3 | 678.5 | 1375.0 | 276 | 70 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 193.1 | 385.4 | 673.6 | 1345.3 | 200 | 53 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 348.7 | 230.9 | 673.6 | 1350.7 | 225 | 60 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 500.2 | 78.4 | 673.7 | 1343.1 | 200 | 47 |
+| [1](https://vision.atrn.ai/timing.html?lang=ko&longRun=1&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 673.0 | 568.0 | 674.9 | 1344.9 | 276 | 78 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 43.9 | 204.4 | 518.4 | 1051.0 | 200 | 80 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 197.8 | 45.9 | 518.5 | 1039.8 | 225 | 65 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 346.9 | 391.1 | 520.2 | 1033.0 | 200 | 70 |
+| [2](https://vision.atrn.ai/timing.html?lang=ko&longRun=2&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 45.3 | 103.3 | 189.2 | 391.3 | 277 | 189 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 159.6 | 5.9 | 516.7 | 1061.9 | 200 | 74 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 317.5 | 340.0 | 515.3 | 1042.4 | 225 | 67 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 469.8 | 187.3 | 516.8 | 1028.7 | 200 | 64 |
+| [3](https://vision.atrn.ai/timing.html?lang=ko&longRun=3&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 152.5 | 91.0 | 188.5 | 380.0 | 277 | 193 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 화재 | 167.6 | 595.6 | 678.3 | 1371.6 | 200 | 63 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 차량 | 324.8 | 439.1 | 678.5 | 1350.4 | 225 | 62 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 안전모 | 478.7 | 287.2 | 678.1 | 1353.5 | 200 | 59 |
+| [4](https://vision.atrn.ai/timing.html?lang=ko&longRun=4&longMinute=1&longMeasure=delay#worker-minutes) | 자세 | 658.1 | 112.3 | 678.5 | 1375.0 | 276 | 70 |
 
 ### 공개 기록으로 검산하기
 
@@ -85,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - 시각 기록 SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- 집계 결과 SHA-256　`cc504734bfda088fd246b62ab48983b75002763f15f2f386b1500802a9e0e227`
+- 집계 결과 SHA-256　`ac3dc42d110f79324db18a47e03e6a7c090f83d98f31b2060fd511b944564287`
 
 ## 측정 전에 확정한 실험 방법
 <!-- /half-hour-workers -->

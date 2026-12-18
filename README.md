@@ -4,9 +4,9 @@
 
 **Can you find the four workers behind the pallets?** Aetherion Edge Vision is an open-source video AI lab for browsers and edge devices. Choose one region in this synthetic warehouse, then run the same person detector twice, once on the full image and once on your crop.
 
-[**Explore this scene ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en)　·　[Try a local file](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&view=local&input=file)　·　[All demos](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)
+[**Explore this scene ↗**](https://vision.atrn.ai/zoom.html?lang=en)　·　[Try a local file](https://vision.atrn.ai/zoom.html?lang=en&view=local&input=file)　·　[All demos](https://vision.atrn.ai/explore.html?lang=en)
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en">
+<a href="https://vision.atrn.ai/zoom.html?lang=en">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.jpg">
     <img src="docs/images/zoom/scene.jpg" alt="In a synthetic warehouse, RF-DETR Seg Nano matches three reference boxes in the full frame and seven after looking at region 04. Four new outlines are highlighted." width="100%">
@@ -15,14 +15,14 @@
 
 On camera 03 at 2.50 s, the full image yields **3 matches out of 19**. Another look at region 04 raises that to **7**. We picked this example after seeing the scores. Try another region, show the missed locations, or choose **Run AI** to replace the saved results with your own browser run.
 
-<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [Method, credits and model checks](docs/zoom.md) · [Explore the motion map](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&cam=16&frame=225&policy=residual&motion=1)</sub>
+<sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [Method, credits and model checks](docs/zoom.md) · [Explore the motion map](https://vision.atrn.ai/zoom.html?lang=en&cam=16&frame=225&policy=residual&motion=1)</sub>
 
-**One extra crop across 76 camera views.** In four other synthetic scene pairs, YOLO26s followed motion outside boxes it had already found. It matched **0 of 2,872** small boxes in both renders. A random region averaged **1.73** matches. Following motion lowered paired recall by **0.06 percentage points** and added **2.09 unmatched predictions per 100 images** across all sizes. [**Compare all 8 choices**](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy) · [Recount 80 settings](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1&detail=verify#zStudy) · [Raw counts](outputs/zoom-results.json)
+**One extra crop across 76 camera views.** In four other synthetic scene pairs, YOLO26s followed motion outside boxes it had already found. It matched **0 of 2,872** small boxes in both renders. A random region averaged **1.73** matches. Following motion lowered paired recall by **0.06 percentage points** and added **2.09 unmatched predictions per 100 images** across all sizes. [**Compare all 8 choices**](https://vision.atrn.ai/zoom.html?lang=en&study=1#zStudy) · [Recount 80 settings](https://vision.atrn.ai/zoom.html?lang=en&study=1&detail=verify#zStudy) · [Raw counts](outputs/zoom-results.json)
 
 <details>
 <summary>Inspect the paired results and timing</summary>
 
-[![Measured matches from both renders, gains and losses for the prespecified rule](docs/images/zoom/study.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&study=1#zStudy)
+[![Measured matches from both renders, gains and losses for the prespecified rule](docs/images/zoom/study.jpg)](https://vision.atrn.ai/zoom.html?lang=en&study=1#zStudy)
 
 [Two CPU runs and the method](docs/zoom.md)
 
@@ -30,13 +30,13 @@ On camera 03 at 2.50 s, the full image yields **3 matches out of 19**. Another l
 
 **Can a model learn where to zoom?** With one extra crop and YOLO26s, the motion rule matched **0** small boxes in both synthetic views. Learning from the other scenes raised that to **11 of 2,872 (0.38%)**. For RF-DETR Seg Nano the count stayed at **5**. Four gains canceled out four losses. YOLO26s added 30 paired matches at 48–95 px and lost 27 at 96 px and above.
 
-[**Learned selection**](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en) · [RF-DETR losses](https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Run on device](https://aetherion-dt.github.io/aetherion-edge-vision/zoom.html?lang=en&policy=learned&model=1&refs=1) · [Method and weights](docs/selector.md)
+[**Learned selection**](https://vision.atrn.ai/selector.html?lang=en) · [RF-DETR losses](https://vision.atrn.ai/selector.html?lang=en&detector=rf&filter=loss#slStudy) · [Run on device](https://vision.atrn.ai/zoom.html?lang=en&policy=learned&model=1&refs=1) · [Method and weights](docs/selector.md)
 
 <details>
 
 <summary>See the choices, including missed boxes</summary>
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/selector.html?lang=en">
+<a href="https://vision.atrn.ai/selector.html?lang=en">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.jpg">
     <img src="docs/images/selector/compare.jpg" alt="How the learned choice and motion rule change which small boxes are matched in synthetic warehouse images" width="100%">
@@ -56,9 +56,9 @@ Location alone matched **2** of the small references with YOLO26s. Using only mo
 
 **Can you spot the worker in red?** Run a detector on this construction photo, zoom in on the same worker and compare how two methods combine the boxes. Aetherion Edge Vision is an open-source computer vision lab for browsers and edge devices.
 
-[**Run on this scene ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&still=s09-3&lang=en)　·　[Explore all demos](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en)
+[**Run on this scene ↗**](https://vision.atrn.ai/tiles.html?view=local&still=s09-3&lang=en)　·　[Explore all demos](https://vision.atrn.ai/explore.html?lang=en)
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?view=local&amp;still=s09-3&amp;lang=en">
+<a href="https://vision.atrn.ai/tiles.html?view=local&amp;still=s09-3&amp;lang=en">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/clocks/worker-phone.jpg">
     <img src="docs/images/clocks/inference.jpg" alt="Chrome running YOLO26s on the device. The wide view shows the selected area. Two crops show the same worker after NMS and SCAHI F2." width="100%">
@@ -67,24 +67,24 @@ Location alone matched **2** of the small references with YOLO26s. Using only mo
 
 Choose **Analyze this frame**. One model processes the whole image and four overlapping crops. Select a box to find its closest match in the other view. **The box count cannot tell you how many people are present.** This photo has no reference annotations.
 
-<sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [Excerpt, crop and overlays](docs/clocks.md) · [Inspect the timestamps](https://aetherion-dt.github.io/aetherion-edge-vision/clocks.html?view=read&sample=S09&step=4&lang=en)</sub>
+<sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [Excerpt, crop and overlays](docs/clocks.md) · [Inspect the timestamps](https://vision.atrn.ai/clocks.html?view=read&sample=S09&step=4&lang=en)</sub>
 
 </details>
 
-**Does a four-pixel shift matter?** In one distant construction clip, we looked for a single pose that matched in at least three directions. Out of 250 frames, the marked area in the full view yielded 0 for both models. A 3× crop yielded **39 for YOLO11n and 8 for YOLO26n**. A repeatable pose can still be wrong. [Explore the saved frames](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=crop&frame=101&metric=repeat&lang=en) · [Run on the crop](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=en) · [Method and counts](docs/camera-lab.md)
+**Does a four-pixel shift matter?** In one distant construction clip, we looked for a single pose that matched in at least three directions. Out of 250 frames, the marked area in the full view yielded 0 for both models. A 3× crop yielded **39 for YOLO11n and 8 for YOLO26n**. A repeatable pose can still be wrong. [Explore the saved frames](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=en) · [Run on the crop](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=en) · [Method and counts](docs/camera-lab.md)
 
 ## Three boxes on each side. Which ones match?
 
 YOLO11n finds three boxes on each side of this synthetic warehouse scene. **Two line up with the same references.** Select the worker next to the shelving and lower the cutoff from 0.35 to 0.15. The score changes between renders even though the reference coordinates are identical.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
+<a href="https://vision.atrn.ai/warehouse.html?lang=en&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/warehouse/phone.jpg">
     <img src="docs/images/warehouse/pair.jpg" alt="Synthetic warehouse, camera 16. At the selected location the score is 0.206 in one render and 0.500 in the other." width="100%">
   </picture>
 </a>
 
-[**Compare in your browser ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)　·　[Results from 16 cameras](https://aetherion-dt.github.io/aetherion-edge-vision/warehouse.html?lang=en&chart=scale#whStudy)　·　[Methods and limitations](docs/warehouse.md)
+[**Compare in your browser ↗**](https://vision.atrn.ai/warehouse.html?lang=en&cam=16&frame=225&model=vehicle&box=2)　·　[Results from 16 cameras](https://vision.atrn.ai/warehouse.html?lang=en&chart=scale#whStudy)　·　[Methods and limitations](docs/warehouse.md)
 
 This is one synthetic site. The 7,754 boxes include repeated observations. Switch between saved results and on-device inference for three YOLO models. RT-DETRv4-S runs with a separate local export.
 
@@ -92,39 +92,39 @@ This is one synthetic site. The 7,754 boxes include repeated observations. Switc
 
 ## Choose a scene or bring a video
 
-The hosted demos need no installation. [Filter by local file](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=file&mode=run) or [camera](https://aetherion-dt.github.io/aetherion-edge-vision/explore.html?lang=en&input=camera&mode=run). Open a task, select the input and start the model. First use may download model weights and the runtime. The language menu and search work in English, Korean and Japanese.
+The hosted demos need no installation. [Filter by local file](https://vision.atrn.ai/explore.html?lang=en&input=file&mode=run) or [camera](https://vision.atrn.ai/explore.html?lang=en&input=camera&mode=run). Open a task, select the input and start the model. First use may download model weights and the runtime. The language menu and search work in English, Korean and Japanese.
 
-**[Can a pose be stable and still be wrong?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=en)** · Three pose models<br>
-Slide the divider across the travelers in the background. Compare RF-DETR Keypoint Preview with two YOLO models. On 296 labeled and control photos, five passes gave no clear advantage over ranking by score at the same count. [See the counts](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=en) · [Try it and check the method](docs/pose-check.md) · [Results](outputs/torso-check.json)
+**[Can a pose be stable and still be wrong?](https://vision.atrn.ai/browser.html?study=torso&detail=1&lang=en)** · Three pose models<br>
+Slide the divider across the travelers in the background. Compare RF-DETR Keypoint Preview with two YOLO models. On 296 labeled and control photos, five passes gave no clear advantage over ranking by score at the same count. [See the counts](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=en) · [Try it and check the method](docs/pose-check.md) · [Results](outputs/torso-check.json)
 
-**[Why does the same photo give 9 poses, then 11?](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en)** · Browser inference<br>
-Slide across a station photo to reveal tiny changes in color. Run RF-DETR on both readings and inspect each box left without a match. We saw 9 and 11 in Chrome, 9 and 9 in WebKit. [Check 296 photos](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=pixels&lang=en#pxStudy) · [Reproduce the test](docs/pixels.md)
+**[Why does the same photo give 9 poses, then 11?](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en)** · Browser inference<br>
+Slide across a station photo to reveal tiny changes in color. Run RF-DETR on both readings and inspect each box left without a match. We saw 9 and 11 in Chrome, 9 and 9 in WebKit. [Check 296 photos](https://vision.atrn.ai/browser.html?study=torso&panel=pixels&lang=en#pxStudy) · [Reproduce the test](docs/pixels.md)
 
-**[Compare two pose models at the station](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=en)** · Browser inference<br>
+**[Compare two pose models at the station](https://vision.atrn.ai/browser.html?model=multi&clip=hall&at=2.8&pair=1&line=59&lang=en)** · Browser inference<br>
 Run YOLO11n and YOLO26n together. Drag the divider or switch to **Two views**. On your own video, select **Skeleton only** to hide the original.
 
-**[Can a smoke detector mistake dry ice for smoke?](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R15&models=1)** · Browser inference and sensor logs<br>
-Select **Run AI** and switch between 1× and 2× on the same frame. Then [watch a flame during a gap in the sensor log](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&take=R22&frame=275). [Results and limits across 33 lab sessions](docs/indoor.md)
+**[Can a smoke detector mistake dry ice for smoke?](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R15&models=1)** · Browser inference and sensor logs<br>
+Select **Run AI** and switch between 1× and 2× on the same frame. Then [watch a flame during a gap in the sensor log](https://vision.atrn.ai/plume.html?view=indoor&lang=en&take=R22&frame=275). [Results and limits across 33 lab sessions](docs/indoor.md)
 
-**[Smoke over a parking lot](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=local&task=smoke&lang=en)** · Browser inference<br>
+**[Smoke over a parking lot](https://vision.atrn.ai/plume.html?view=local&task=smoke&lang=en)** · Browser inference<br>
 Run two smoke models, pause and compare the same frame.
 
-**[A hard hat at a distance](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?sample=bridge&at=9&slot=1&lang=en)** · Saved results<br>
-Pick a worker on the bridge and switch from the full view to a crop. [Run it yourself](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=en&sample=road&slot=4).
+**[A hard hat at a distance](https://vision.atrn.ai/focus.html?sample=bridge&at=9&slot=1&lang=en)** · Saved results<br>
+Pick a worker on the bridge and switch from the full view to a crop. [Run it yourself](https://vision.atrn.ai/focus.html?lang=en&sample=road&slot=4).
 
-**[A staged fall](https://aetherion-dt.github.io/aetherion-edge-vision/fall-review.html?clip=backward&frame=76&mode=pose&lang=en)** · Saved results<br>
-Replay only the skeleton. Compare first alerts, then [remove observations](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?lang=en&clip=forward&tick=20).
+**[A staged fall](https://vision.atrn.ai/fall-review.html?clip=backward&frame=76&mode=pose&lang=en)** · Saved results<br>
+Replay only the skeleton. Compare first alerts, then [remove observations](https://vision.atrn.ai/dropouts.html?lang=en&clip=forward&tick=20).
 
-**[People crossing paths](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall&lang=en)** · Saved results<br>
-Inspect short tracks in a corridor and [try an occlusion](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&cam=24&rate=3&mask=1#paired). · [Move the longest gap](https://aetherion-dt.github.io/aetherion-edge-vision/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3) ([study](docs/elapsed.md))
+**[People crossing paths](https://vision.atrn.ai/field.html?clip=hall&lang=en)** · Saved results<br>
+Inspect short tracks in a corridor and [try an occlusion](https://vision.atrn.ai/bands.html?lang=en&cam=24&rate=3&mask=1#paired). · [Move the longest gap](https://vision.atrn.ai/bands.html?lang=en&study=elapsed&cam=24&pace=early&mask=1&step=3) ([study](docs/elapsed.md))
 
-**[Vehicles on two cameras](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&at=36.0&clock=filename&lang=en)** · Browser inference<br>
+**[Vehicles on two cameras](https://vision.atrn.ai/offsets.html?view=pair&at=36.0&clock=filename&lang=en)** · Browser inference<br>
 Align two views of a parking lot and run vehicle detection on both.
 
-**[Four channels](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=inspect&view=monitor&lang=en)** · Browser inference<br>
-Start AI, open an event and review the frame. [Replay four examples](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?lang=en&clip=inspect) without downloading weights.
+**[Four channels](https://vision.atrn.ai/dispatch.html?clip=inspect&view=monitor&lang=en)** · Browser inference<br>
+Start AI, open an event and review the frame. [Replay four examples](https://vision.atrn.ai/dispatch.html?lang=en&clip=inspect) without downloading weights.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&amp;detail=1&amp;lang=en">
+<a href="https://vision.atrn.ai/browser.html?study=torso&amp;detail=1&amp;lang=en">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/pose-check/phone.jpg">
     <img src="docs/images/pose-check/live.jpg" alt="Station close-up in Chrome. The wide screen shows live results on the same still. The phone layout shows saved skeletons." width="100%">
@@ -135,9 +135,9 @@ Start AI, open an event and review the frame. [Replay four examples](https://aet
 
 ## How the live comparison works
 
-On the [comparison page](https://aetherion-dt.github.io/aetherion-edge-vision/?lang=en&clip=mdina&frame=20), start **Run both models**. The page sends the same frame to two workers and waits for both results before updating. The default pair uses ONNX Runtime Web with WASM. Other experiments offer WebGPU with a WASM fallback.
+On the [comparison page](https://vision.atrn.ai/?lang=en&clip=mdina&frame=20), start **Run both models**. The page sends the same frame to two workers and waits for both results before updating. The default pair uses ONNX Runtime Web with WASM. Other experiments offer WebGPU with a WASM fallback.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/?clip=mdina&amp;frame=20&amp;lang=en">
+<a href="https://vision.atrn.ai/?clip=mdina&amp;frame=20&amp;lang=en">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/pipeline-narrow.svg">
     <img src="docs/images/guide/pipeline.svg" alt="One frame goes to YOLO11n and YOLO26n in separate browser workers. The split view updates when both finish." width="100%">
@@ -148,9 +148,9 @@ Your files and webcam frames are processed in the tab. The four-channel monitor 
 
 ## One truck, two boxes, ten frames
 
-Open [frame 112](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=en&frame=112) at 5.60 s. Both detectors found the truck. YOLO26n’s box overlaps a hand-drawn reference by **0.4998** IoU, rounded to four decimal places. Lower the threshold from **0.50 to 0.49**. The box stays in place and now qualifies.
+Open [frame 112](https://vision.atrn.ai/evidence.html?lang=en&frame=112) at 5.60 s. Both detectors found the truck. YOLO26n’s box overlaps a hand-drawn reference by **0.4998** IoU, rounded to four decimal places. Lower the threshold from **0.50 to 0.49**. The box stays in place and now qualifies.
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?frame=112&amp;lang=en">
+<a href="https://vision.atrn.ai/evidence.html?frame=112&amp;lang=en">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/frames-narrow.svg">
     <img src="docs/images/guide/frames.svg" alt="With IoU at least 0.50, YOLO11n matches in 10 of 10 frames and YOLO26n in 7. The three differences are at frames 48, 112 and 144." width="100%">
@@ -159,11 +159,11 @@ Open [frame 112](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.h
 
 At IoU ≥ 0.50, YOLO11n matched **10/10** and YOLO26n **7/10**. All ten observations follow the same vehicle. They cannot establish which detector performs better on other roads.
 
-[**See the boxes ↗**](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?frame=112&lang=en)　·　[Hand-drawn references](outputs/truck-reference.json)　·　Ds02006 · NewAsphaltToleBi · [Public domain](media/SOURCES.md)
+[**See the boxes ↗**](https://vision.atrn.ai/evidence.html?frame=112&lang=en)　·　[Hand-drawn references](outputs/truck-reference.json)　·　Ds02006 · NewAsphaltToleBi · [Public domain](media/SOURCES.md)
 
 ## What changes the result?
 
-<a href="https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&amp;lang=en#quality">
+<a href="https://vision.atrn.ai/evidence.html?condition=jpeg&amp;lang=en#quality">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/compression-narrow.svg">
     <img src="docs/images/guide/compression.svg" alt="The count of correctly detected small people fell after JPEG quality 30, from 284 to 145 for YOLO26s and from 259 to 170 for RT-DETRv4-S. The order reversed." width="100%">
@@ -180,31 +180,31 @@ On 200 images, YOLO26s PPE matched **30 of 179** visible bare-head labels on ful
 On FIRESENSE, Flame 640 and Fire Viewer YOLO26s 928 both signalled on **11/11** positive clips. On negative clips the counts were **15/16 and 2/16**. One count per clip at 5 Hz, threshold 0.25 and two hits in up to three sampling positions. The labels cannot establish detection delay.
 
 **[Why a score rose when every pair tied](docs/indoor-windows.md)**<br>
-For the first 175 seconds, replacing camera scores below 0.25 with zero made all 30 pairs on 10 August tie. The two-day ranking rose from **68.3% to 75.0%**. A tie earns half a point. [Try the change](https://aetherion-dt.github.io/aetherion-edge-vision/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart)
+For the first 175 seconds, replacing camera scores below 0.25 with zero made all 30 pairs on 10 August tie. The two-day ranking rose from **68.3% to 75.0%**. A tie earns half a point. [Try the change](https://vision.atrn.ai/plume.html?view=indoor&lang=en&rank=C&precision=cut#iwChart)
 
 **[A staged fall](docs/fall-review.md)**<br>
 The temporal rule first flagged one backward fall at **3.80 s**. The single-frame rule first flagged it at **4.20 s** using the same joints. One staged backward fall. These are positions in the video. A delay measurement needs a defined onset.
 
 **[Fewer false flags, more missed falls](docs/fall-transfer.md)**<br>
-On 87 staged indoor clips, adding motion cut false flags on daily activities from **40 to 11 of 69**. Falls flagged also fell from **13 to 5 of 18**. Undecided clips rose from 1 to 6. Both rules used the same YOLO11n-pose observations at 5 Hz. This small external study reports clip counts only. [Trace the paired decisions](https://aetherion-dt.github.io/aetherion-edge-vision/fall-transfer.html?lang=en)
+On 87 staged indoor clips, adding motion cut false flags on daily activities from **40 to 11 of 69**. Falls flagged also fell from **13 to 5 of 18**. Undecided clips rose from 1 to 6. Both rules used the same YOLO11n-pose observations at 5 Hz. This small external study reports clip counts only. [Trace the paired decisions](https://vision.atrn.ai/fall-transfer.html?lang=en)
 
 **Result files**　[JPEG](outputs/detector-stress.json)　·　[PPE](outputs/focus-study.json)　·　[FIRESENSE](outputs/plume.json)　·　[Pose signals](outputs/alert-playback.json)
 
-[Read the research note](https://aetherion-dt.github.io/aetherion-edge-vision/findings.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-EN.pdf)　·　[Study of falls](https://aetherion-dt.github.io/aetherion-edge-vision/fall-study.html)　·　[PDF](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Fall-Study-EN.pdf)
+[Read the research note](https://vision.atrn.ai/findings.html)　·　[PDF](docs/research/Edge-Vision-Study-EN.pdf)　·　[Study of falls](https://vision.atrn.ai/fall-study.html)　·　[PDF](docs/research/Fall-Study-EN.pdf)
 
 ## Go deeper
 
 | Field guide | Open in your browser |
 | --- | --- |
-| [What can a distant camera show?](docs/walkthrough/views.md) | [Check camera clocks](https://aetherion-dt.github.io/aetherion-edge-vision/offsets.html?view=pair&clock=filename&at=36.0&lang=en) |
-| [Run a model and review the evidence](docs/walkthrough/browser.md) | [Mark an event](https://aetherion-dt.github.io/aetherion-edge-vision/annotation.html?clip=paver&tick=8&lang=en#anWorkspace) |
-| [Follow the timing of a fall](docs/walkthrough/falls.md) | [Try lower frame rates](https://aetherion-dt.github.io/aetherion-edge-vision/dropouts.html?clip=forward&tick=20&lang=en) |
-| [Follow people across gaps and camera views](docs/walkthrough/tracking.md) | [Compare six trackers](https://aetherion-dt.github.io/aetherion-edge-vision/tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180&lang=en) |
-| [Measure updates across four feeds](docs/walkthrough/channels.md) | [Inspect a half-hour run](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?longRun=2&longMinute=1&longMeasure=shown&lang=en#worker-minutes) |
-| [Compare detectors under changing input conditions](docs/walkthrough/detectors.md) | [Change the JPEG quality](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=en#quality) |
-| [Run, verify and package the demo](docs/walkthrough/local.md) | [Check this device](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html?lang=en) |
+| [What can a distant camera show?](docs/walkthrough/views.md) | [Check camera clocks](https://vision.atrn.ai/offsets.html?view=pair&clock=filename&at=36.0&lang=en) |
+| [Run a model and review the evidence](docs/walkthrough/browser.md) | [Mark an event](https://vision.atrn.ai/annotation.html?clip=paver&tick=8&lang=en#anWorkspace) |
+| [Follow the timing of a fall](docs/walkthrough/falls.md) | [Try lower frame rates](https://vision.atrn.ai/dropouts.html?clip=forward&tick=20&lang=en) |
+| [Follow people across gaps and camera views](docs/walkthrough/tracking.md) | [Compare six trackers](https://vision.atrn.ai/tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180&lang=en) |
+| [Measure updates across four feeds](docs/walkthrough/channels.md) | [Inspect a half-hour run](https://vision.atrn.ai/timing.html?longRun=2&longMinute=1&longMeasure=shown&lang=en#worker-minutes) |
+| [Compare detectors under changing input conditions](docs/walkthrough/detectors.md) | [Change the JPEG quality](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=en#quality) |
+| [Run, verify and package the demo](docs/walkthrough/local.md) | [Check this device](https://vision.atrn.ai/devices.html?lang=en) |
 
-[Navigation and shortcuts](docs/explore.md)　·　[Try multi-person tracking](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi&lang=en)　·　[Subjects, events and evaluation protocol](research/validation-protocol.md)　·　[Experiment notebook](docs/notebook.md)
+[Navigation and shortcuts](docs/explore.md)　·　[Try multi-person tracking](https://vision.atrn.ai/browser.html?model=multi&lang=en)　·　[Subjects, events and evaluation protocol](research/validation-protocol.md)　·　[Experiment notebook](docs/notebook.md)
 
 ## Run a local copy
 

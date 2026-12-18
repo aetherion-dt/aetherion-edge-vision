@@ -2,7 +2,7 @@
 
 [English](detector-trial.md) · [한국어](detector-trial.ko.md) · [日本語](detector-trial.ja.md)
 
-**研究概要**　[ウェブで読む](https://aetherion-dt.github.io/aetherion-edge-vision/findings.ja.html) · [PDFをダウンロード](https://aetherion-dt.github.io/aetherion-edge-vision/docs/research/Edge-Vision-Study-JA.pdf) · [デモで比較](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?condition=jpeg&lang=ja#quality) · [プロジェクトのトップ](../README.ja.md)
+**研究概要**　[ウェブで読む](https://vision.atrn.ai/findings.ja.html) · [PDFをダウンロード](research/Edge-Vision-Study-JA.pdf) · [デモで比較](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=ja#quality) · [プロジェクトのトップ](../README.ja.md)
 
 YOLO26sとECCV 2026採択のRT-DETRv4-Sを比較しました。評価用の画像でRT-DETRv4-Sのしきい値を0.35から0.51に上げると、誤検出が322件減りました。その一方で、小さく写った人物を正しく検出できた数も147件減りました。しきい値の調整と評価には別々の画像を使います。
 
@@ -120,7 +120,7 @@ YOLO26sに元画像を直接渡すと、小さく写る人物の正解数が増�
 
 ![16:9に近い写真8枚について、しきい値とモデルの3通りの組み合わせで正解数と誤検出数を比較した画面](images/guide/aspect.ja.jpg)
 
-[縦横比別に比較](https://aetherion-dt.github.io/aetherion-edge-vision/evidence.html?lang=ja#frame-shape) · [集計](../outputs/browser-aspects.json) · [分析計画](../research/aspect-plan.json) · [再現コード](../research/aspect_audit.py)
+[縦横比別に比較](https://vision.atrn.ai/evidence.html?lang=ja#frame-shape) · [集計](../outputs/browser-aspects.json) · [分析計画](../research/aspect-plan.json) · [再現コード](../research/aspect_audit.py)
 
 ~~~sh
 python3 research/aspect_audit.py --metadata work/ab/val.json --check
@@ -200,4 +200,4 @@ node research/check-findings.cjs http://127.0.0.1:8787/
 
 [RT-DETRv4 · paper](https://arxiv.org/abs/2510.25257) · [AIMIA-PKU · checkpoint and source](https://github.com/AIMIA-PKU/RT-DETRv4/tree/55fefaaed7efe2a5f72d0a18fd4e05965e35c292) · [Apache-2.0 · upstream code](https://github.com/AIMIA-PKU/RT-DETRv4/blob/55fefaaed7efe2a5f72d0a18fd4e05965e35c292/LICENSE) · [YOLO26s ONNX · AGPL-3.0](https://huggingface.co/qtpose/yolo26s-detect-onnx/tree/364a200d049804c4b0f5c9e3f995fdcfc6d2f8b5) · [COCO](https://cocodataset.org/#termsofuse)
 
-[駐車場の写真を2分割すると、より多くの人を検出できるか](parking-aerial.ja.md) · [96通りを比べる](https://aetherion-dt.github.io/aetherion-edge-vision/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)
+[駐車場の写真を2分割すると、より多くの人を検出できるか](parking-aerial.ja.md) · [96通りを比べる](https://vision.atrn.ai/parking.html?lang=ja&model=vehicle&target=person&cut=0.35&view=squares&still=1)

@@ -9,9 +9,9 @@
 
 브라우저에서 두 모델을 비교하고 네 개 영상의 이벤트를 검토하는 오픈소스 연구 도구입니다. 설치 없이 샘플 40개를 둘러볼 수 있으며 첫 화면의 6개 장면에서는 두 모델을 직접 실행할 수 있습니다. 연구와 실습에 사용하세요.
 
-[**데모 시작**](https://aetherion-dt.github.io/aetherion-edge-vision/) · [영상 모음](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper) · [연구 결과](https://aetherion-dt.github.io/aetherion-edge-vision/#trials) · [기기 측정](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html) · [설치](hardware.ko.md) · [라이선스](../media/SOURCES.ko.md)
+[**데모 시작**](https://vision.atrn.ai/) · [영상 모음](https://vision.atrn.ai/catalog.html) · [통합 관제](https://vision.atrn.ai/dispatch.html?clip=tipper) · [연구 결과](https://vision.atrn.ai/#trials) · [기기 측정](https://vision.atrn.ai/devices.html) · [설치](hardware.ko.md) · [라이선스](../media/SOURCES.ko.md)
 
-## [내 영상과 웹캠으로 모델 비교](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [내 영상과 웹캠으로 모델 비교](https://vision.atrn.ai/)
 
 실시간 비교 모델과 검출 대상(사람 또는 차량)을 고른 뒤 동영상을 선택하거나 웹캠을 시작하세요. 화면 비율을 유지한 같은 이미지가 두 모델에 전달됩니다. 탭을 숨기거나 비교를 종료하면 카메라가 해제됩니다. 음성 수집, 영상 업로드, 녹화는 없습니다. 모델과 실행 환경은 Hugging Face와 jsDelivr에서 받습니다. 큰 모델 조합은 가중치 약 48 MB를 받습니다. 실행 전 샘플에는 기존 모델의 사전 결과가 표시됩니다.
 
@@ -19,7 +19,7 @@
 
 © Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.ko.md#industrial) · [Playwright](../research/check-local.cjs)
 
-## [4채널 관제와 검토 결과 저장](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=tipper)
+## [4채널 관제와 검토 결과 저장](https://vision.atrn.ai/dispatch.html?clip=tipper)
 
 AI를 시작한 뒤 **채널 상태**를 펼치세요. 채널별 최근 60회 분석에서 영상 시간 기준 처리 빈도와 캡처부터 결과 수신까지의 지연 P95를 표시합니다. 분석 사이가 1초를 넘으면 간격 횟수가 올라갑니다. 반복 재생이나 소스 변경 시 초기화됩니다.
 
@@ -29,7 +29,7 @@ Ds02006 · Rameshng · Alexis Jazz · Antti Makkonen · Sounds of Changes · [CC
 
 이미지를 남기지 않으려면 메타데이터만 보관을 켜세요. 기존 이벤트 캡처도 삭제됩니다. 확인됨·오경보·판단 유보를 선택하고 채널과 결과로 필터링한 뒤 중지 전에 CSV 또는 JSON으로 저장하세요. 이미지, 파일명, 카메라 ID와 실제 시각은 제외합니다. JSON은 채널 지표를 포함합니다. 최대 40건을 보관하고 중지 시 삭제합니다.
 
-## [세 가지 실험 결과 살펴보기](https://aetherion-dt.github.io/aetherion-edge-vision/#trials)
+## [세 가지 실험 결과 살펴보기](https://vision.atrn.ai/#trials)
 
 ![세 가지 실험 결과 살펴보기](images/studies.png)
 
@@ -56,7 +56,7 @@ python3 research/trajectory.py
 python3 research/frame_trial.py
 ```
 
-## [내 기기 속도 측정과 오프라인 실행](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+## [내 기기 속도 측정과 오프라인 실행](https://vision.atrn.ai/devices.html)
 
 장치 페이지에서 **측정 시작**을 누르세요. 온라인 측정에는 설치나 카메라가 필요 없습니다. 공개 이미지 3장을 정해진 순서로 사용해 모델별로 한 번 예열한 뒤 12회 측정합니다. 개별 측정값은 JSON으로 받을 수 있습니다. P50과 P95는 작업 스레드로 전송하는 시간을 포함한 브라우저 단일 스트림 결과입니다.
 
@@ -74,7 +74,7 @@ python3 offline.py serve
 
 [ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) · [SHA-256](../research/ort-web.json) · [Playwright](../research/check-offline.cjs) · [Hardware](hardware.ko.md) · [Licenses](../media/SOURCES.ko.md)
 
-## [브라우저에서 두 모델 동시 실행](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+## [브라우저에서 두 모델 동시 실행](https://vision.atrn.ai/?clip=tipper)
 
 여섯 영상 중 하나를 골라 **두 모델 동시 실행**을 누르세요. 처음에는 가중치 약 21 MB와 ONNX Runtime을 내려받습니다. 두 WASM 작업자가 같은 이미지를 처리하고 두 결과가 모두 준비되면 화면을 갱신합니다. 멈춘 뒤 재생 위치를 옮기면 해당 프레임을 다시 분석합니다. 막대는 전처리를 포함한 처리 시간입니다. 기기 속도에 따라 일부 프레임을 건너뜁니다. 종료하면 초당 5장으로 계산한 사전 결과로 돌아갑니다.
 
@@ -82,26 +82,26 @@ python3 offline.py serve
 
 Ds02006 · [Public domain](../media/SOURCES.ko.md) · [Playwright](../research/check-dual.cjs)
 
-### [원거리 화재](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=fires) · [4 CH](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=windsor)
+### [원거리 화재](https://vision.atrn.ai/catalog.html?set=fires) · [4 CH](https://vision.atrn.ai/dispatch.html?clip=windsor)
 
 영상별로 1초 간격의 8개 프레임에 보이는 불꽃 전체를 한 영역으로 표시했습니다. 표에는 검출 중심이 영역에 들어온 프레임 수와 박스 크기·위치까지 일치한 프레임 수(IoU ≥ 0.50)를 구분했습니다. 창문마다 따로 잡힌 작은 박스는 전체 영역과 잘 겹치지 않을 수 있습니다. 두 영상 모두 불꽃이 계속 보여 평상시 오경보율을 평가할 수 없습니다.
 
 | 원거리 화재 | 점수 ≥ | 중심 포함 | IoU ≥ 0.50 |
 |---|---|---|---|
-| [Windsor](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
-| [Grozny](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
+| [Windsor](https://vision.atrn.ai/browser.html?model=fire&clip=windsor) | 0.10 / 0.25 | 8 / 8 | 5 / 3 |
+| [Grozny](https://vision.atrn.ai/browser.html?model=fire&clip=grozny) | 0.10 / 0.25 | 8 / 8 | 0 / 0 |
 
 [python3 research/fire_distance.py](../research/fire_distance.py) · [CC BY 3.0](../media/SOURCES.ko.md#fire-distance)
 
-## [같은 프레임에서 두 모델 비교하기](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [같은 프레임에서 두 모델 비교하기](https://vision.atrn.ai/)
 
 경계를 끌고 재생 위치를 옮겨 여섯 장면을 비교하세요. 두 모델에 같은 프레임 260장을 초당 5장 간격으로 입력해 미리 계산했습니다. 숫자는 화면 전체의 검출 수이고 막대는 예열 후 CPU 처리 시간의 중앙값입니다. **브라우저에서 AI 실행**을 누르면 장면별 기본 모델을 직접 실행할 수 있습니다.
 
 ![같은 프레임에서 두 모델 비교하기](images/home-v2.png)
 
-© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.ko.md#industrial) · [영상 40편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [도로 영상 4편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=roads)
+© Frank Vincentz · [Mdina · CC BY-SA 3.0](../media/SOURCES.ko.md#industrial) · [영상 40편](https://vision.atrn.ai/catalog.html) · [도로 영상 4편](https://vision.atrn.ai/catalog.html?set=roads)
 
-### [덤프트럭 한 대를 10개 프레임에서 확인](https://aetherion-dt.github.io/aetherion-edge-vision/?clip=tipper)
+### [덤프트럭 한 대를 10개 프레임에서 확인](https://vision.atrn.ai/?clip=tipper)
 
 채운 칸은 트럭 검출 박스가 수동으로 표시한 영역과 일치한 경우입니다(점수 ≥ 0.25, IoU ≥ 0.50). 같은 차량을 반복 관찰했고 다른 위치의 오탐은 집계하지 않았습니다. 이 결과만으로 전체 정확도를 판단할 수 없습니다.
 
@@ -112,19 +112,19 @@ Ds02006 · [Public domain](../media/SOURCES.ko.md) · [Playwright](../research/c
 
 [python3 test_home.py](../test_home.py) · [ONNX](../research/home_compare.py) · [JSON](../outputs/home-compare.json)
 
-## [산업현장 영상과 실시간 TCN·SigLIP 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=warehouse&compare=live)
+## [산업현장 영상과 실시간 TCN·SigLIP 비교](https://vision.atrn.ai/dispatch.html?clip=warehouse&compare=live)
 
 **AI 시작**을 누르면 실제 산업현장 영상 3편과 실내에서 연출한 낙상 영상 1편이 재생됩니다. 내 영상이나 웹캠으로 시험하려면 해당 채널에서 **YOLO26n · Pose**를 선택하세요. 영상 모델은 처음 사용할 때 약 99MB를 내려받습니다. 결합 분석은 자세 채널에만 적용됩니다.
 
 ![산업현장 영상과 실시간 TCN·SigLIP 비교](images/visual.png)
 
-© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.ko.md#industrial) · [3 / 40](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=industrial)
+© Huangdan2060 · Frank Vincentz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.ko.md#industrial) · [3 / 40](https://vision.atrn.ai/catalog.html?set=industrial)
 
 브라우저에서 추적 중인 한 사람의 영역을 잘라 다섯 가지 동작 설명과 비교합니다. 같은 프레임에서 TCN 48 점수가 0.50 이상이고, SigLIP이 다른 네 동작보다 바닥에 누운 모습을 더 높게 평가할 때만 두 방식이 모두 양성으로 표시됩니다. 미래 프레임은 사용하지 않습니다. 처리 중에는 새 입력을 건너뛰고 분석 중인 시점보다 1.5초 이상 뒤처진 결과는 버립니다. 점수는 검토용입니다. 사람 영역은 브라우저 밖으로 보내지 않습니다.
 
 **초당 5장 사전 평가** · 전방 낙상은 영상 3.2초, 앉은 상태에서의 낙상은 2.8초에 두 방식이 함께 반응했습니다. 후방 낙상과 절반 크기로 줄인 합성 낙상은 놓쳤습니다. 물건 줍기와 앉기에서는 동시 양성이 없었습니다. 시간은 영상 내 위치이며 탐지 지연이 아닙니다. 브라우저는 처리 속도와 영상 크기 조절 방식에 따라 결과가 달라집니다.
 
-### [몰타 공사장 확대 비교](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=mdina)
+### [몰타 공사장 확대 비교](https://vision.atrn.ai/browser.html?model=ppe&clip=mdina)
 
 | 선택한 관측 지점 | 전체 화면 | 전체 + 2영역 | 전체 + 6영역 |
 |---|---:|---:|---:|
@@ -148,11 +148,11 @@ node research/check-visual.cjs
 
 </details>
 
-## [브라우저에서 분석하는 새 영상 7편](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html?set=new)
+## [브라우저에서 분석하는 새 영상 7편](https://vision.atrn.ai/catalog.html?set=new)
 
 영상을 열고 **공개 영상으로 실행**을 누르세요. 화재 두 편은 같은 현장을 멀리서 촬영한 서로 다른 구간입니다. 건설 현장 두 편은 안전모를 착용한 작업자가 등장해 헬멧을 놓치거나 미착용으로 오인하는지 확인할 수 있습니다. 연출한 쓰러짐 세 편은 걷다가 앞으로 넘어지는 동작, 뒤로 넘어지는 동작, 침대에 앉아 있다가 넘어지는 동작입니다. 프레임별 정답이 없는 시연용 영상입니다.
 
-[4채널 관제 열기](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=roof) · [건물 사이 불꽃](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=roof) · [지붕과 외벽](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fire&clip=facade) · [크레인 작업자](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=crane) · [작업 발판](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=ppe&clip=platform) · [걷다가 앞으로](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=forward) · [뒤로 넘어짐](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=backward) · [앉은 자세에서 넘어짐](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=fall&clip=seated)
+[4채널 관제 열기](https://vision.atrn.ai/dispatch.html?clip=roof) · [건물 사이 불꽃](https://vision.atrn.ai/browser.html?model=fire&clip=roof) · [지붕과 외벽](https://vision.atrn.ai/browser.html?model=fire&clip=facade) · [크레인 작업자](https://vision.atrn.ai/browser.html?model=ppe&clip=crane) · [작업 발판](https://vision.atrn.ai/browser.html?model=ppe&clip=platform) · [걷다가 앞으로](https://vision.atrn.ai/browser.html?model=fall&clip=forward) · [뒤로 넘어짐](https://vision.atrn.ai/browser.html?model=fall&clip=backward) · [앉은 자세에서 넘어짐](https://vision.atrn.ai/browser.html?model=fall&clip=seated)
 
 ![브라우저에서 분석하는 새 영상 7편](images/scenes.ko.png)
 
@@ -162,7 +162,7 @@ node research/check-visual.cjs
 
 © Local Black Biz · Acabashi · Alam et al. · [CC BY-SA 4.0 / Credits](../media/SOURCES.ko.md#scenes) · [SHA-256](../media/scenes.json)
 
-## [위험 유형 4종 통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=mixed)
+## [위험 유형 4종 통합 관제](https://vision.atrn.ai/dispatch.html?clip=mixed)
 
 **AI 시작**을 누르면 불꽃, 연기, 안전모 미착용, 연출된 낙상을 서로 다른 채널에서 분석합니다. 상단 숫자를 누르면 해당 유형만 모아 볼 수 있습니다. 한 채널에는 모델 하나가 실행됩니다. WebGPU는 시작 전에 선택하세요. 기본값은 WASM입니다. TCN 비교를 켜면 16편과 48편으로 학습한 모델의 점수가 순서대로 표시됩니다. 두 점수는 경보에 사용하지 않습니다.
 
@@ -178,7 +178,7 @@ node research/check-visual.cjs
 | TCN 48 | 6/12 | 5/12 | 54.5% |
 | TCN 48 + SigLIP | 6/12 | 4/12 | 60.0% |
 
-[TCN 16 / 48](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn) · [JSON](../expanded-report.json) · [SigLIP](../research/visual24.json)
+[TCN 16 / 48](https://vision.atrn.ai/dispatch.html?clip=paired&compare=tcn) · [JSON](../expanded-report.json) · [SigLIP](../research/visual24.json)
 
 **추적 복구** · 선택 기능을 켜면 최대 0.95초 동안 화면 안의 추적 번호를 다시 연결합니다. 0.55초 이상 긴 공백에서는 이전 자세 기록을 이어 쓰지 않습니다. 초당 5장 중 연속 3장의 검출을 지운 실험에서 공사장 34구간에 51번, 복도 34구간에 56번 연결됐습니다. 주차장은 평가 조건을 만족하는 구간이 없었습니다. 구간은 서로 겹치고 여러 사람이 포함됩니다. 연결 횟수만으로 같은 사람을 정확히 찾았는지는 알 수 없습니다.
 
@@ -223,7 +223,7 @@ python research/pose_external.py
 
 </details>
 
-## [실시간 자세 점수와 GPU 추론 비교](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired&compare=tcn)
+## [실시간 자세 점수와 GPU 추론 비교](https://vision.atrn.ai/dispatch.html?clip=paired&compare=tcn)
 
 시작 전에 **WebGPU 우선 사용**을 켜고 **낙상 샘플 원속도**를 선택하세요. 각 채널에 실행 방식이 표시됩니다. WebGPU를 사용할 수 없으면 WASM으로 재시도합니다. 시간 간격을 반영하는 합성곱 신경망(TCN)이 사람마다 초당 최대 5회 자세를 분석합니다. 관절이 가려지거나 추적 대상이 바뀌거나 분석 간격이 0.55초를 넘으면 점수 표시가 중단될 수 있습니다. 점수는 사고 확률을 뜻하지 않으며 경보로 사용하지 않습니다.
 
@@ -256,7 +256,7 @@ python research/external_four.py /path/to/verified-avi-directory
 
 </details>
 
-## [4채널 낙상 검토](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=paired)
+## [4채널 낙상 검토](https://vision.atrn.ai/dispatch.html?clip=paired)
 
 **AI 시작**을 누르세요. 공개 낙상 예제 4편은 자세 변화를 더 자주 관찰하도록 0.25배속으로 재생합니다. 로컬 파일과 카메라는 원속도를 유지합니다. 분석 간격이 0.55초를 넘으면 자세 기록을 끊습니다. 점선은 급격히 내려간 뒤 추적이 끊긴 마지막 위치입니다. 낙상 후보와 따로 검토하세요. 합성 영상은 같은 사람이 두 동작을 한 장면을 좌우로 붙였습니다.
 
@@ -286,7 +286,7 @@ node research/scene_eval.cjs
 node research/check-scene.cjs
 ```
 
-## [실시간 통합 관제](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html)
+## [실시간 통합 관제](https://vision.atrn.ai/dispatch.html)
 
 **AI 시작**을 누르면 공개 영상 4편을 분석합니다. 각 화면의 입력 메뉴에서 로컬 영상이나 카메라를 선택하세요. 사용 권한이 있는 카메라만 연결하고, 접근을 허용한 뒤 장치 이름을 서로 다르게 지정하세요. HTTPS 또는 localhost 환경에서 브라우저가 인식하는 장치를 사용합니다. 네트워크 스트림은 로컬 엣지 서비스를 이용하세요.
 
@@ -302,16 +302,16 @@ node research/check-scene.cjs
 
 | 9 s × 5 Hz | YOLO11n · Person | RF-DETR Nano + ROI · Person | YOLO11n · Vehicle |
 |---|---:|---:|---:|
-| [Deck](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=deck) | 0 | 45 | 0 |
-| [Rig](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=rig) | 44 | 45 | 0 |
-| [Puri](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=puri) | 0 | 12 | 0 |
-| [Gate](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=gate) | 0 | 2 | 43 |
+| [Deck](https://vision.atrn.ai/dispatch.html?clip=deck) | 0 | 45 | 0 |
+| [Rig](https://vision.atrn.ai/dispatch.html?clip=rig) | 44 | 45 | 0 |
+| [Puri](https://vision.atrn.ai/dispatch.html?clip=puri) | 0 | 12 | 0 |
+| [Gate](https://vision.atrn.ai/dispatch.html?clip=gate) | 0 | 2 | 43 |
 
 [SHA-256](../media/dispatch.json) · [JSON](../outputs/dispatch.json) · [Python](../research/dispatch.py) · `python3 research/dispatch.py`
 
-## [21–30 · 동작과 검출 실험](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html)
+## [21–30 · 동작과 검출 실험](https://vision.atrn.ai/experiments.html)
 
-[RF-DETR Nano · ONNX Runtime Web](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.ko.md)
+[RF-DETR Nano · ONNX Runtime Web](https://vision.atrn.ai/browser.html?model=rf&clip=works) · [A/B · 5 Hz](https://vision.atrn.ai/range.html) · [JSON](../outputs/extension.json) · [CC BY 4.0](../media/SOURCES.ko.md)
 
 공개 데모의 언어 메뉴에서 English, 한국어, 日本語를 선택하세요. 브라우저에 선택을 저장합니다. 메타데이터 검색은 원본 160편으로 연결됩니다. 내장 샘플 40편 중 1편은 합성입니다.
 
@@ -319,7 +319,7 @@ node research/check-scene.cjs
 
 COCO 100장에서 확대를 추가하면 작은 사람 276명 중 정탐은 82건에서 132건, 오탐은 70건에서 96건으로 늘었습니다. 기존 평가 대상 3명의 새 영상에서 시계열 모델은 쓰러짐 12편 중 7편을 찾았고 일상 동작 12편 중 9편을 오탐했습니다. 영상 단위 결과입니다. 현장 경보 지연과 다른 시설에서의 성능은 미검증입니다. 추적 점수는 합성 입력으로만 측정했습니다.
 
-### [쓰러짐 판정 근거 · TCN × SigLIP](https://aetherion-dt.github.io/aetherion-edge-vision/fusion.html)
+### [쓰러짐 판정 근거 · TCN × SigLIP](https://vision.atrn.ai/fusion.html)
 
 영상을 선택한 뒤 GitHub에서 원본 한 편을 불러오면 SHA-256을 검증하고 5 Hz 그래프와 함께 재생합니다. 원본은 추가로 배포하지 않습니다. TCN은 유효한 시점의 상위 로짓 3개를 평균합니다. SigLIP은 바닥에 누운 자세를 서기·걷기, 앉기, 침대에 눕기, 몸을 숙여 줍기와 비교합니다. 영상 전체에서 가장 높은 점수 차이가 기준을 넘을 때만 TCN 경보 후보를 유지합니다. 같은 24편에서 기준 0은 판정을 바꾸지 않았고 1은 오탐을 줄였지만 미탐이 두 배로 늘었습니다. 실제 발생 시각 라벨이 없는 영상 단위 탐색 실험입니다.
 
@@ -341,7 +341,7 @@ python3 research/search.py --install
 python3 research/fusion.py
 ```
 
-### [쓰러짐 미탐과 오탐](https://aetherion-dt.github.io/aetherion-edge-vision/experiments.html#paired-eval)
+### [쓰러짐 미탐과 오탐](https://vision.atrn.ai/experiments.html#paired-eval)
 
 GMDCSA-24 대상자 2~4의 각 동작 09~12번 영상입니다. 가림 없는 5 Hz 조건에서 쓰러짐과 일상 동작 각 12편을 평가했습니다. 기존 TCN은 미탐 3건과 오탐 6건, 몸통 길이를 기준으로 한 하강 규칙은 미탐 9건과 오탐 1건이었습니다. 실시간 기본 설정은 유지했습니다. 하단 20% 가림은 추론 후 관절점을 제거한 조건입니다. 이전 평가와 대상자와 방이 같습니다.
 
@@ -376,9 +376,9 @@ python3 research/cohort.py --extend
 python3 research/locked.py --extend
 ```
 
-## [13~20 · 영상 연구 워크스페이스](https://aetherion-dt.github.io/aetherion-edge-vision/)
+## [13~20 · 영상 연구 워크스페이스](https://vision.atrn.ai/)
 
-[원거리 비교](https://aetherion-dt.github.io/aetherion-edge-vision/range.html) · [D-FINE Nano](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=dfine&clip=works) · [영상 라이브러리](https://aetherion-dt.github.io/aetherion-edge-vision/catalog.html) · [장치 확인](https://aetherion-dt.github.io/aetherion-edge-vision/devices.html)
+[원거리 비교](https://vision.atrn.ai/range.html) · [D-FINE Nano](https://vision.atrn.ai/browser.html?model=dfine&clip=works) · [영상 라이브러리](https://vision.atrn.ai/catalog.html) · [장치 확인](https://vision.atrn.ai/devices.html)
 
 ![13~20 · 영상 연구 워크스페이스](images/overview.png)
 
@@ -430,9 +430,9 @@ python3 research/package_demo.py
 
 </details>
 
-## [6~12단계 · 연구 검증실](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html)
+## [6~12단계 · 연구 검증실](https://vision.atrn.ai/lab.html)
 
-[영상 검색](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#search) · [복구 시험](https://aetherion-dt.github.io/aetherion-edge-vision/lab.html#checks) · [ONNX](../outputs/locked.json) · [SigLIP](../outputs/retrieval.json) · [SmolVLM](../outputs/captions.json)
+[영상 검색](https://vision.atrn.ai/lab.html#search) · [복구 시험](https://vision.atrn.ai/lab.html#checks) · [ONNX](../outputs/locked.json) · [SigLIP](../outputs/retrieval.json) · [SmolVLM](../outputs/captions.json)
 
 평가 영상 24편에서 시간 간격 TCN은 쓰러짐 12건 중 9건을 찾았고 일상 동작 12건 중 6건을 오탐했습니다. 자세 규칙은 6건을 찾았고 오탐은 없었습니다. 실시간 기본 모델은 유지했습니다. 검증실에서 대상자·샘플링 속도·관절 가림에 따라 네 방식을 비교할 수 있습니다.
 
@@ -478,9 +478,9 @@ python research/pilot_report.py work/events.sqlite3 --days 7
 
 </details>
 
-## [5단계 · 현장 다중 추적](https://aetherion-dt.github.io/aetherion-edge-vision/field.html)
+## [5단계 · 현장 다중 추적](https://vision.atrn.ai/field.html)
 
-[역 통로](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=hall) · [주차장 대조군](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=parking) · [합성 쓰러짐](https://aetherion-dt.github.io/aetherion-edge-vision/field.html?clip=paired) · [브라우저 실시간 추적](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?model=multi)
+[역 통로](https://vision.atrn.ai/field.html?clip=hall) · [주차장 대조군](https://vision.atrn.ai/field.html?clip=parking) · [합성 쓰러짐](https://vision.atrn.ai/field.html?clip=paired) · [브라우저 실시간 추적](https://vision.atrn.ai/browser.html?model=multi)
 
 공통 메뉴에서 홈과 이전 화면으로 이동하고 테마를 바꿀 수 있습니다. 동기 재생은 사전 추론 결과입니다. 실시간 모드는 샘플·웹캠·로컬 파일에서 YOLO26n Pose와 추적을 실행합니다. 임시 번호는 가림 뒤에 바뀔 수 있으며 저장하지 않습니다. 여러 모델을 결합한 안전모 비교는 사전 재생 전용입니다.
 
@@ -504,9 +504,9 @@ node research/check-field.cjs
 
 </details>
 
-## [4단계 · 모델 비교 실험실](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html)
+## [4단계 · 모델 비교 실험실](https://vision.atrn.ai/compare.html)
 
-[원거리 보행](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crossing) · [3×3](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=crowd&tile=1) · [차량](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=berlin) · [안전모 기준점](https://aetherion-dt.github.io/aetherion-edge-vision/compare.html?clip=site)
+[원거리 보행](https://vision.atrn.ai/compare.html?clip=crossing) · [3×3](https://vision.atrn.ai/compare.html?clip=crowd&tile=1) · [차량](https://vision.atrn.ai/compare.html?clip=berlin) · [안전모 기준점](https://vision.atrn.ai/compare.html?clip=site)
 
 원거리 보행 장면에서 점수 기준을 바꾸거나 B를 9분할로 전환해 보세요. 초록색 버튼을 누르면 두 모델을 내려받고 예열 후 같은 프레임에서 한 번씩 순차 실행합니다. 아래 표는 항상 CPU 사전 평가값입니다. 후보 수로 실제 인원을 추정할 수 없습니다.
 
@@ -537,7 +537,7 @@ done
 
 </details>
 
-## [운영 센터](https://aetherion-dt.github.io/aetherion-edge-vision/operations.html)
+## [운영 센터](https://vision.atrn.ai/operations.html)
 
 관찰자·검토자·관리자 역할을 모의 알림으로 체험합니다. 공개 데모는 변경 사항을 메모리에만 보관하며 실제 채널 권한과 알림 기록은 로컬 서버에서 사용합니다.
 
@@ -562,13 +562,13 @@ python operations.py lobby viewer 1
 
 ## 공개 영상 10편
 
-[site](https://aetherion-dt.github.io/aetherion-edge-vision/#site) · [helmet](https://aetherion-dt.github.io/aetherion-edge-vision/#helmet) · [burn](https://aetherion-dt.github.io/aetherion-edge-vision/#burn) · [night](https://aetherion-dt.github.io/aetherion-edge-vision/#night) · [junction](https://aetherion-dt.github.io/aetherion-edge-vision/#junction) · [pickup](https://aetherion-dt.github.io/aetherion-edge-vision/#pickup) · [sit](https://aetherion-dt.github.io/aetherion-edge-vision/#sit) · [fall](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) · [berlin](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) · [fire](https://aetherion-dt.github.io/aetherion-edge-vision/#fire)
+[site](https://vision.atrn.ai/#site) · [helmet](https://vision.atrn.ai/#helmet) · [burn](https://vision.atrn.ai/#burn) · [night](https://vision.atrn.ai/#night) · [junction](https://vision.atrn.ai/#junction) · [pickup](https://vision.atrn.ai/#pickup) · [sit](https://vision.atrn.ai/#sit) · [fall](https://vision.atrn.ai/#fall) · [berlin](https://vision.atrn.ai/#berlin) · [fire](https://vision.atrn.ai/#fire)
 
 건설 작업과 교육 영상에서 안전모 라벨을 비교하세요. 소방차와 배경 인물의 오탐, 원거리 차량의 누락도 확인할 수 있습니다. 기존 ppe.mp4는 앉기 대조군으로 사용합니다. 수치는 후보가 표시된 프레임 수이며 정확도는 별도 평가가 필요합니다.
 
 ![PPE · ONNX Runtime Web](images/field.png)
 
-## [4채널 관제](https://aetherion-dt.github.io/aetherion-edge-vision/wall.html)
+## [4채널 관제](https://vision.atrn.ai/wall.html)
 
 서로 다른 공개 영상 네 편을 시작점 기준으로 맞춰 사전 추론 결과와 함께 재생합니다. 후보 구간을 눌러 동시 이동하고, 채널 확대와 분석 표시 전환을 시험하세요.
 
@@ -603,7 +603,7 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 research/r
 
 </details>
 
-[이벤트 검토실](https://aetherion-dt.github.io/aetherion-edge-vision/review.html) · [FPS 연구](../research/review.ko.md)
+[이벤트 검토실](https://vision.atrn.ai/review.html) · [FPS 연구](../research/review.ko.md)
 
 11개 조건을 검색하고 첫 후보로 이동해 검토 일지를 내보내세요. 민트는 후보, 주황은 관절 신뢰도 부족입니다. 키워드 검색과 정형 보고서를 사용하며 VLM은 실행하지 않습니다.
 
@@ -617,7 +617,7 @@ HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치�
 
 쓰러짐은 YOLO11n Pose의 어깨·골반 변화와 과거 1.5초를 사용합니다. 박스 수치는 사람 검출 점수입니다. 다인·가림은 보류될 수 있고 앉기나 촬영 각도에 따라 오판할 수 있습니다. 낙상은 녹화본만 사용하고 긴급 경보용으로 사용하지 마세요.
 
-[웹 데모](https://aetherion-dt.github.io/aetherion-edge-vision/) · [포즈 리플레이](https://aetherion-dt.github.io/aetherion-edge-vision/pose.html) · [파일럿 데이터](../outputs/gmdcsa24-pilot-results.jsonl)
+[웹 데모](https://vision.atrn.ai/) · [안전장비](https://vision.atrn.ai/#site) · [포즈 리플레이](https://vision.atrn.ai/pose.html) · [파일럿 데이터](../outputs/gmdcsa24-pilot-results.jsonl)
 
 **설치 없이 영상 열 편을 재생**하고, 타임라인의 색상 구간을 눌러 감지 순간을 확인하세요. 분석 표시를 끄면 같은 프레임의 원본과 대조할 수 있습니다. 객체 검출에서는 최소 점수를 올려 남는 후보를 비교할 수 있습니다.
 
@@ -632,9 +632,9 @@ HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치�
 | junction | COCO | 1 / 160 |
 | pickup | RTMPose-s | 0 / 143 |
 | sit | RTMPose-s | 0 / 126 |
-| [불꽃](https://aetherion-dt.github.io/aetherion-edge-vision/#fire) | fire_detection ONNX | 140 / 160 |
-| [차량](https://aetherion-dt.github.io/aetherion-edge-vision/#berlin) | YOLO11n COCO | 152 / 160 |
-| [쓰러짐](https://aetherion-dt.github.io/aetherion-edge-vision/#fall) | RTMPose-s + 과거 1.5초 규칙 | 12 / 117 |
+| [불꽃](https://vision.atrn.ai/#fire) | fire_detection ONNX | 140 / 160 |
+| [차량](https://vision.atrn.ai/#berlin) | YOLO11n COCO | 152 / 160 |
+| [쓰러짐](https://vision.atrn.ai/#fall) | RTMPose-s + 과거 1.5초 규칙 | 12 / 117 |
 
 영상당 20 FPS로 추론했습니다. 표는 기본 점수 0.35에서 후보가 한 개 이상 표시된 프레임 수입니다. 정확도와 재현율은 측정하지 않았습니다. 웹은 저장된 박스와 포즈를 재생하며 쓰러짐 규칙은 브라우저에서 실행합니다. [영상 저작자, 라이선스와 재현 명령](../media/SOURCES.ko.md)
 
@@ -644,7 +644,7 @@ HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치�
 
 ## 합성 물류 시뮬레이션
 
-[물류센터 열기](https://aetherion-dt.github.io/aetherion-edge-vision/simulation.html)에서 이벤트를 찾아 해당 시점으로 이동하고 라벨을 검토한 뒤 JSON으로 내보낼 수 있습니다.
+[물류센터 열기](https://vision.atrn.ai/simulation.html)에서 이벤트를 찾아 해당 시점으로 이동하고 라벨을 검토한 뒤 JSON으로 내보낼 수 있습니다.
 
 ![합성 물류센터와 이벤트 검토 화면](images/console.jpg)
 

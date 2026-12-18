@@ -259,7 +259,7 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 
 ## ヘルメットの拡大比較
 
-[橋の工事現場を9秒から見る](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [検証方法・限界・再現手順](../docs/focus.ja.md) · [SHA-256](focus-sources.json)
+[橋の工事現場を9秒から見る](https://vision.atrn.ai/focus.html?lang=ja&sample=bridge&at=9&slot=1) · [検証方法・限界・再現手順](../docs/focus.ja.md) · [SHA-256](focus-sources.json)
 
 以下の3点は集計用の研究データとは別の公開サンプルです。写真2枚は縮小し、メタデータを除いて再保存しました。3点ともサムネイルを作成し、デモと画面キャプチャには切り出し、検出枠、判定の表示を加えました。橋の映像にはCommonsで確認済みのYouTubeのCC BY 3.0を適用しています。説明欄にはCC BY 4.0の記載もあります。
 

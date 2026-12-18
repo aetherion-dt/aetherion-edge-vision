@@ -2,17 +2,17 @@
 
 # 점수를 바로잡으면 사람을 더 찾을 수 있을까?
 
-[**8개 카메라 비교**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=audit) · [0.00893이 128.86이 된 이유](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score) · [사전 계획](../research/support-plan.json) · [JSON](../outputs/tiles-support.json) · [Python](../research/support_report.py)
+[**8개 카메라 비교**](https://vision.atrn.ai/tiles.html?lang=ko&view=audit) · [0.00893이 128.86이 된 이유](https://vision.atrn.ai/tiles.html?lang=ko&view=score) · [사전 계획](../research/support-plan.json) · [JSON](../outputs/tiles-support.json) · [Python](../research/support_report.py)
 
 검출기를 실행한 뒤 상자에 점수를 매기는 계산식 하나만 바꿨습니다. 기존 MEVA 카메라 세 대에서 YOLO26s는 주석 **18개를 더 찾고 한 개를 놓쳤습니다.** 캠퍼스 카메라 다섯 대에서는 **새로 찾은 주석이 없고 한 개를 놓쳤습니다.** 점수가 일정 범위를 벗어나지 않게 만들 수는 있지만, 일치 수가 늘어난다는 보장은 없습니다. 데모의 기본값은 유지합니다.
 
-[![8개 카메라 비교](images/tiles/audit.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=audit)
+[![8개 카메라 비교](images/tiles/audit.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=audit)
 
 ## 하나의 장면에서 출발한 질문
 
 G424의 113초 장면에선 묶음 안에서 가장 높은 검출 점수가 0.00893인데 합친 점수가 **128.86**으로 1위였습니다. 보정 후에는 **37개 중 27위**로 내려갔습니다. 최대 12개, IoU 0.50 이상에서 두 방식은 **주석 7개 중 같은 5개**를 찾았습니다. 주석과 연결되지 않은 상자 안에 사람이 없는지는 알 수 없습니다.
 
-[![0.00893이 128.86이 된 이유](images/tiles/score.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=ko&view=score)
+[![0.00893이 128.86이 된 이유](images/tiles/score.ko.jpg)](https://vision.atrn.ai/tiles.html?lang=ko&view=score)
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · 화면 확대와 상자 표시](../media/SOURCES.ko.md#tiles-credits)
 

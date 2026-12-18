@@ -2,7 +2,7 @@
 
 [English](pose-check.md) · [한국어](pose-check.ko.md) · **日本語**
 
-[境界線を動かす](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=ja)　·　[3種類を並べる](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=ja)　·　[検証グラフ](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=ja)　·　[動画で試す](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&clip=hall&lang=ja)
+[境界線を動かす](https://vision.atrn.ai/browser.html?study=torso&detail=1&lang=ja)　·　[3種類を並べる](https://vision.atrn.ai/browser.html?study=torso&layout=trio&detail=1&lang=ja)　·　[検証グラフ](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=ja)　·　[動画で試す](https://vision.atrn.ai/browser.html?study=torso&clip=hall&lang=ja)
 
 > **研究用の公開版です。安全の判断や緊急通報には使わないでください。**
 
@@ -19,7 +19,7 @@
 
 ## 手元の端末で試す
 
-1. **計算済み** はChromeのWASMで保存した例です。[建築現場](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=site&lang=ja)、[遠くの工事現場](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=slab&lang=ja)、[転倒の再現](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=forward&lang=ja)でも試せます。何も表示されなくても、人がいないとは限りません。
+1. **計算済み** はChromeのWASMで保存した例です。[建築現場](https://vision.atrn.ai/browser.html?study=torso&photo=site&lang=ja)、[遠くの工事現場](https://vision.atrn.ai/browser.html?study=torso&photo=slab&lang=ja)、[転倒の再現](https://vision.atrn.ai/browser.html?study=torso&photo=forward&lang=ja)でも試せます。何も表示されなくても、人がいないとは限りません。
 2. 実行設定でモデルを選び、**選んだモデルを実行** を押します。RFの重みだけで約163 MBあります。メモリに余裕がない場合はYOLOを1つ選び、WASMで試してください。上の画面では4画素ずらす検証を有効にし、同じ写真を各モデルで5回、計15回解析しました。
 3. **手元の動画** と **カメラ** では、利用権限のある映像だけを使ってください。最初は骨格のみを表示します。顔の特徴点は表示せず、人物ごとのIDも保持しません。映像はタブ内で処理し、モデルと実行環境はHugging FaceとjsDelivrから取得する場合があります。停止すると入力を切り、結果を消去します。タブを隠すと個人の映像入力も終了します。
 

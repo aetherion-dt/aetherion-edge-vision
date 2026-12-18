@@ -8,7 +8,7 @@ const root = new URL(process.argv[2] || "http://127.0.0.1:8787/");
 const webkit = process.env.ENGINE === "webkit";
 const visitAll = process.env.EXPLORE_ROUTES === "1";
 const languages = ["ko", "en", "ja"];
-const project = "https://aetherion-dt.github.io/aetherion-edge-vision/";
+const project = "https://vision.atrn.ai/";
 assert(
   root.href === project || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href),
 );

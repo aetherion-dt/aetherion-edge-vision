@@ -2,13 +2,13 @@
 
 [English](reserved-turns.md) · [한국어](reserved-turns.ko.md) · [日本語](reserved-turns.ja.md)
 
-[사전 측정 16회 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve) · [브라우저에서 직접 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ko) · [프레임 시각 계측 방법](frame-clock.ko.md)
+[사전 측정 16회 비교](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve) · [브라우저에서 직접 실행](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ko) · [프레임 시각 계측 방법](frame-clock.ko.md)
 
 Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예약은 네 묶음 모두에서 여섯 기준을 충족했습니다.** 차량 영상에서 1초 안에 서로 다른 프레임을 두 번 이상 볼 기회는 순번 예약이 45.1~45.4%, 순환이 46.8~47.5%였습니다. 순번 예약에서는 매회 판독 가능한 자세 갱신 173건 중 155건(89.6%)에 점수가 표시됐습니다. 이번 순환 방식 네 차례에서는 자세 점수가 한 번도 표시되지 않았습니다.
 
 반복 재생한 영상에는 차량 사건의 정답 구간이 없어 실제로 놓친 사건 수를 알 수 없습니다. 기본값은 순환으로 유지합니다.
 
-[![네 처리 방식과 네 묶음의 결과, 선택한 실행의 여섯 기준 충족 여부](images/reserved-turns/matrix.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)
+[![네 처리 방식과 네 묶음의 결과, 선택한 실행의 여섯 기준 충족 여부](images/reserved-turns/matrix.ko.jpg)](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)
 
 ## 결과를 보는 법
 
@@ -16,28 +16,28 @@ Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예�
 2. **입력 프레임 시각**과 **재생 위치**를 바꿔 보세요. AI에 복사한 프레임의 영상 시각과 복사 직전의 플레이어 위치입니다. 표의 백분율이 바뀌어도 여섯 기준은 두 시각을 모두 적용합니다.
 3. 관측 내역을 열면 1초 구간을 시작할 수 있었던 시간이 나옵니다. 직접 실행 화면에서 **AI 시작**을 누르면 처음에 실행 파일과 가중치를 받습니다. 실시간 수치는 준비 구간을 포함한 최근 최대 60초를 재생 위치로 계산하므로 실험값과 달라질 수 있습니다.
 
-[![브라우저에서 실제 추론 중인 최근 여덟 번의 갱신과 두 비율](images/reserved-turns/live.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ko)
+[![브라우저에서 실제 추론 중인 최근 여덟 번의 갱신과 두 비율](images/reserved-turns/live.ko.jpg)](https://vision.atrn.ai/dispatch.html?clip=cadence&policy=reserve&study=slots&lang=ko)
 
 ## 실행별 처리 간격과 관측 기회
 
 |묶음|실행|방식|자세 P95, ms|표시율, %|새 점수/초|다른 채널 최대 P95, ms|차량 재생 위치, %|차량 프레임, %|충족|
 |---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
-|1|1|[순환](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=round&group=1&basis=frame#reserve)|670.9|0.0|0.00|670.4|47.2|46.8|3/6|
-|1|2|[자세 우선](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=pose&group=1&basis=frame#reserve)|360.9|89.3|2.50|1032.3|2.1|2.1|4/6|
-|1|3|[순번 예약](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)|361.3|89.6|2.58|1364.0|45.0|45.1|6/6|
-|1|4|[간격 자동 조정](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=deadline&group=1&basis=frame#reserve)|361.7|89.7|2.60|1030.2|0.0|0.0|4/6|
-|2|5|[자세 우선](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=pose&group=2&basis=frame#reserve)|362.0|89.3|2.50|1031.0|0.8|0.9|4/6|
-|2|6|[간격 자동 조정](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=deadline&group=2&basis=frame#reserve)|359.6|89.5|2.57|1026.7|0.0|0.1|4/6|
-|2|7|[순환](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=round&group=2&basis=frame#reserve)|675.5|0.0|0.00|676.3|46.9|47.1|3/6|
-|2|8|[순번 예약](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=2&basis=frame#reserve)|359.1|89.6|2.58|1363.8|45.2|45.3|6/6|
-|3|9|[간격 자동 조정](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=deadline&group=3&basis=frame#reserve)|358.4|89.6|2.58|1023.5|0.0|0.0|4/6|
-|3|10|[순번 예약](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=3&basis=frame#reserve)|359.9|89.6|2.58|1360.3|45.1|45.4|6/6|
-|3|11|[자세 우선](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=pose&group=3&basis=frame#reserve)|361.4|89.3|2.50|1033.4|0.4|0.4|4/6|
-|3|12|[순환](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=round&group=3&basis=frame#reserve)|672.1|0.0|0.00|673.9|47.1|47.5|3/6|
-|4|13|[순번 예약](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=4&basis=frame#reserve)|359.6|89.6|2.58|1356.8|45.2|45.4|6/6|
-|4|14|[순환](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=round&group=4&basis=frame#reserve)|675.3|0.0|0.00|676.3|47.3|47.5|3/6|
-|4|15|[간격 자동 조정](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=deadline&group=4&basis=frame#reserve)|359.3|89.6|2.58|1023.4|0.0|0.0|4/6|
-|4|16|[자세 우선](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=pose&group=4&basis=frame#reserve)|360.0|89.5|2.55|1024.0|0.0|0.5|4/6|
+|1|1|[순환](https://vision.atrn.ai/timing.html?lang=ko&order=round&group=1&basis=frame#reserve)|670.9|0.0|0.00|670.4|47.2|46.8|3/6|
+|1|2|[자세 우선](https://vision.atrn.ai/timing.html?lang=ko&order=pose&group=1&basis=frame#reserve)|360.9|89.3|2.50|1032.3|2.1|2.1|4/6|
+|1|3|[순번 예약](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=1&basis=frame#reserve)|361.3|89.6|2.58|1364.0|45.0|45.1|6/6|
+|1|4|[간격 자동 조정](https://vision.atrn.ai/timing.html?lang=ko&order=deadline&group=1&basis=frame#reserve)|361.7|89.7|2.60|1030.2|0.0|0.0|4/6|
+|2|5|[자세 우선](https://vision.atrn.ai/timing.html?lang=ko&order=pose&group=2&basis=frame#reserve)|362.0|89.3|2.50|1031.0|0.8|0.9|4/6|
+|2|6|[간격 자동 조정](https://vision.atrn.ai/timing.html?lang=ko&order=deadline&group=2&basis=frame#reserve)|359.6|89.5|2.57|1026.7|0.0|0.1|4/6|
+|2|7|[순환](https://vision.atrn.ai/timing.html?lang=ko&order=round&group=2&basis=frame#reserve)|675.5|0.0|0.00|676.3|46.9|47.1|3/6|
+|2|8|[순번 예약](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=2&basis=frame#reserve)|359.1|89.6|2.58|1363.8|45.2|45.3|6/6|
+|3|9|[간격 자동 조정](https://vision.atrn.ai/timing.html?lang=ko&order=deadline&group=3&basis=frame#reserve)|358.4|89.6|2.58|1023.5|0.0|0.0|4/6|
+|3|10|[순번 예약](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=3&basis=frame#reserve)|359.9|89.6|2.58|1360.3|45.1|45.4|6/6|
+|3|11|[자세 우선](https://vision.atrn.ai/timing.html?lang=ko&order=pose&group=3&basis=frame#reserve)|361.4|89.3|2.50|1033.4|0.4|0.4|4/6|
+|3|12|[순환](https://vision.atrn.ai/timing.html?lang=ko&order=round&group=3&basis=frame#reserve)|672.1|0.0|0.00|673.9|47.1|47.5|3/6|
+|4|13|[순번 예약](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=4&basis=frame#reserve)|359.6|89.6|2.58|1356.8|45.2|45.4|6/6|
+|4|14|[순환](https://vision.atrn.ai/timing.html?lang=ko&order=round&group=4&basis=frame#reserve)|675.3|0.0|0.00|676.3|47.3|47.5|3/6|
+|4|15|[간격 자동 조정](https://vision.atrn.ai/timing.html?lang=ko&order=deadline&group=4&basis=frame#reserve)|359.3|89.6|2.58|1023.4|0.0|0.0|4/6|
+|4|16|[자세 우선](https://vision.atrn.ai/timing.html?lang=ko&order=pose&group=4&basis=frame#reserve)|360.0|89.5|2.55|1024.0|0.0|0.5|4/6|
 
 ## 화재·안전모 채널에서는 어떤 차이가 있었을까요?
 
@@ -49,9 +49,9 @@ Mac 한 대에서 네 가지 처리 순서를 비교했습니다. **순번 예�
 
 **1초에 두 번 볼 기회가 0%여도 분석은 계속됐습니다.** 순번 예약 네 차례에서 입력 프레임 시각으로 계산하니, 1초 안에 한 번 이상 관측할 기회는 화재 69.6~69.8%, 차량 100%, 안전모 69.7~70.3%였습니다. 기준이 되는 시작 가능 시간은 영상마다 다릅니다.
 
-[0.25~2초 구간 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [실시간으로 확인](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&lang=ko&study=slots&policy=reserve&windowMs=1000) · [전체 480개 조합](../outputs/slot-windows.json) · [계산 코드](../research/slot_windows.py)
+[0.25~2초 구간 비교](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling) · [실시간으로 확인](https://vision.atrn.ai/dispatch.html?clip=cadence&lang=ko&study=slots&policy=reserve&windowMs=1000) · [전체 480개 조합](../outputs/slot-windows.json) · [계산 코드](../research/slot_windows.py)
 
-[![화재·차량·안전모별로 한 번 이상과 두 번 이상 관측할 기회를 나란히 보여주는 화면](images/reserved-turns/windows.ko.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
+[![화재·차량·안전모별로 한 번 이상과 두 번 이상 관측할 기회를 나란히 보여주는 화면](images/reserved-turns/windows.ko.jpg)](https://vision.atrn.ai/timing.html?lang=ko&order=reserve&group=1&basis=frame&windowMs=1000#sampling)
 
 아래 표는 순번 예약 첫 묶음의 3번째 실행입니다. 각 칸은 1회 이상과 2회 이상을 이 순서로 표시합니다. 실시간 관제에서는 최근 최대 60초의 재생 위치를 사용합니다. 구간 길이를 바꾸면 모델을 다시 시작하지 않고 막대만 다시 계산합니다.
 
@@ -125,4 +125,4 @@ python3 research/verify_slots.py --run local-slots
 python3 research/clock_replay.py --slots
 ~~~
 
-[자세 추론을 전용 워커에 맡기면 어떨까요?](browser-workers.ko.md) · [28쌍 비교](https://aetherion-dt.github.io/aetherion-edge-vision/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://aetherion-dt.github.io/aetherion-edge-vision/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko)
+[자세 추론을 전용 워커에 맡기면 어떨까요?](browser-workers.ko.md) · [28쌍 비교](https://vision.atrn.ai/timing.html?lang=ko&feeds=1234&workers=2&block=1&basis=frame#workers) · [내 기기에서 실행](https://vision.atrn.ai/dispatch.html?clip=cadence&study=workers&workers=2&feeds=1234&basis=frame&block=1&lang=ko)

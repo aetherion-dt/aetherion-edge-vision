@@ -2,7 +2,7 @@
 
 **English** · [한국어](pose-check.ko.md) · [日本語](pose-check.ja.md)
 
-[Move the divider](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&detail=1&lang=en)　·　[See all three](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&layout=trio&detail=1&lang=en)　·　[See the counts](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&panel=labels&lang=en)　·　[Use video](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&clip=hall&lang=en)
+[Move the divider](https://vision.atrn.ai/browser.html?study=torso&detail=1&lang=en)　·　[See all three](https://vision.atrn.ai/browser.html?study=torso&layout=trio&detail=1&lang=en)　·　[See the counts](https://vision.atrn.ai/browser.html?study=torso&panel=labels&lang=en)　·　[Use video](https://vision.atrn.ai/browser.html?study=torso&clip=hall&lang=en)
 
 > **Research release. Do not use it for safety decisions or emergency alerts.**
 
@@ -19,7 +19,7 @@
 
 ## Run it on this device
 
-1. **Precomputed** opens a saved Chrome WASM example. Try the [construction crew](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=site&lang=en), [distant worksite](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=slab&lang=en), [staged fall](https://aetherion-dt.github.io/aetherion-edge-vision/browser.html?study=torso&photo=forward&lang=en). An empty frame means no pose cleared the thresholds. There may still be people in view.
+1. **Precomputed** opens a saved Chrome WASM example. Try the [construction crew](https://vision.atrn.ai/browser.html?study=torso&photo=site&lang=en), [distant worksite](https://vision.atrn.ai/browser.html?study=torso&photo=slab&lang=en), [staged fall](https://vision.atrn.ai/browser.html?study=torso&photo=forward&lang=en). An empty frame means no pose cleared the thresholds. There may still be people in view.
 2. Open the settings, choose one or more models and select **Run selected models**. The RF weights alone are about 163 MB. Try a single YOLO model and WASM on a smaller device. For the screenshot we enabled the four-pixel test and used all three models on the same still, for 15 passes.
 3. Under **My video** or **Webcam**, only use footage you can process. The page starts private sources in skeleton view, omits facial points from the display and keeps no person IDs. Pixels stay in the tab. Downloads can contact Hugging Face and jsDelivr. Stop to release the source and clear results. Hiding the tab also closes private sources.
 

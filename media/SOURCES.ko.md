@@ -259,7 +259,7 @@ Volker Waurich, Julian Täsch, Georg Siedel, Franziska Wolny (2025). [Person Det
 
 ## 안전모 확대 비교
 
-[교량 공사 9초 지점 열기](https://aetherion-dt.github.io/aetherion-edge-vision/focus.html?lang=ko&sample=bridge&at=9&slot=1) · [실험 방법·한계·재현 절차](../docs/focus.ko.md) · [SHA-256](focus-sources.json)
+[교량 공사 9초 지점 열기](https://vision.atrn.ai/focus.html?lang=ko&sample=bridge&at=9&slot=1) · [실험 방법·한계·재현 절차](../docs/focus.ko.md) · [SHA-256](focus-sources.json)
 
 아래 공개 예시 3개는 집계에 사용한 연구 자료와 별개입니다. 두 사진은 크기를 줄이고 메타데이터를 제거해 다시 저장했습니다. 모두 썸네일을 제작했고 데모와 캡처에는 확대 영역, 검출 상자와 상태를 표시했습니다. 교량 영상은 Commons에서 확인한 YouTube CC BY 3.0 허락을 적용했습니다. 원문 설명에는 CC BY 4.0도 적혀 있습니다.
 

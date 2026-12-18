@@ -2,17 +2,17 @@
 
 # Does fixing a ranking score help find people?
 
-[**Compare all eight cameras**](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=audit) · [Why did 0.00893 become 128.86?](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score) · [Protocol](../research/support-plan.json) · [JSON](../outputs/tiles-support.json) · [Python](../research/support_report.py)
+[**Compare all eight cameras**](https://vision.atrn.ai/tiles.html?lang=en&view=audit) · [Why did 0.00893 become 128.86?](https://vision.atrn.ai/tiles.html?lang=en&view=score) · [Protocol](../research/support-plan.json) · [JSON](../outputs/tiles-support.json) · [Python](../research/support_report.py)
 
 We changed one calculation after the detector had finished. On the original three MEVA views, the adjusted YOLO26s ranking gained **18 matches** and lost **one**. On five campus views it gained **none** and lost **one**. The formula now bounds the score. This did not give a consistent improvement in label matches. The demo keeps the original methods.
 
-[![Compare all eight cameras](images/tiles/audit.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=audit)
+[![Compare all eight cameras](images/tiles/audit.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=audit)
 
 ## One frame prompted the test
 
 In a teaching frame from G424 at 113 s, a cluster whose strongest input was 0.00893 ranked first at **128.86**. The adjusted score moved that box to **27th of 37**. At up to 12 boxes and IoU ≥ 0.50, both orders matched the same **5 of 7** labels. Nothing tells us whether an unmatched box really contained a person.
 
-[![Why did 0.00893 become 128.86?](images/tiles/score.jpg)](https://aetherion-dt.github.io/aetherion-edge-vision/tiles.html?lang=en&view=score)
+[![Why did 0.00893 become 128.86?](images/tiles/score.jpg)](https://vision.atrn.ai/tiles.html?lang=en&view=score)
 
 [MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · Crops and overlays](../media/SOURCES.md#tiles-credits)
 
