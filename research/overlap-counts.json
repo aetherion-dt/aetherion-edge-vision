@@ -1,0 +1,187 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.3697806",
+  "version": "2.0.0",
+  "license": "CC BY 4.0",
+  "credit": "Malon et al., Toulouse Campus Surveillance Dataset",
+  "scenario": 2,
+  "windows": {
+    "17": [
+      92,
+      102
+    ],
+    "24": [
+      177,
+      187
+    ]
+  },
+  "selection": "Ten seconds centered on the largest pairwise human annotation IoU at an integer second per view. Selected development examples, not a test set.",
+  "input": "Full frame at 5 Hz, including both endpoints. One stream per view and model. No artificial gaps. Modes share identical detections.",
+  "evaluation": "Each whole second, match outputs in descending score order to unused fully visible human boxes at IoU >= 0.50. Count adjacent seconds per reference. Counts are correlated.",
+  "fields": {
+    "reference": "eligible pairs",
+    "paired": "matched at both endpoints",
+    "kept": "same number at both endpoints",
+    "changed": "different numbers",
+    "elsewhere": "changed and previous number assigned to another match at the later endpoint",
+    "matched_subset": "[kept, total] on the intersection of paired references across all modes for this model and view"
+  },
+  "limits": "Endpoint agreement cannot prove uninterrupted tracking. Overlapping boxes can cause ambiguous reference assignments. No identity inference.",
+  "results": {
+    "17-YOLO26s-single": {
+      "totals": {
+        "reference": 28,
+        "paired": 8,
+        "kept": 3,
+        "changed": 5,
+        "elsewhere": 2
+      },
+      "matched_subset": [
+        3,
+        8
+      ]
+    },
+    "17-YOLO26s-bands": {
+      "totals": {
+        "reference": 28,
+        "paired": 11,
+        "kept": 6,
+        "changed": 5,
+        "elsewhere": 1
+      },
+      "matched_subset": [
+        5,
+        8
+      ]
+    },
+    "17-YOLO26s-recovery": {
+      "totals": {
+        "reference": 28,
+        "paired": 11,
+        "kept": 6,
+        "changed": 5,
+        "elsewhere": 1
+      },
+      "matched_subset": [
+        5,
+        8
+      ]
+    },
+    "17-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 28,
+        "paired": 15,
+        "kept": 7,
+        "changed": 8,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        7,
+        15
+      ]
+    },
+    "17-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 28,
+        "paired": 17,
+        "kept": 12,
+        "changed": 5,
+        "elsewhere": 1
+      },
+      "matched_subset": [
+        11,
+        15
+      ]
+    },
+    "17-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 28,
+        "paired": 17,
+        "kept": 11,
+        "changed": 6,
+        "elsewhere": 1
+      },
+      "matched_subset": [
+        10,
+        15
+      ]
+    },
+    "24-YOLO26s-single": {
+      "totals": {
+        "reference": 24,
+        "paired": 7,
+        "kept": 3,
+        "changed": 4,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        7
+      ]
+    },
+    "24-YOLO26s-bands": {
+      "totals": {
+        "reference": 24,
+        "paired": 11,
+        "kept": 7,
+        "changed": 4,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        7
+      ]
+    },
+    "24-YOLO26s-recovery": {
+      "totals": {
+        "reference": 24,
+        "paired": 11,
+        "kept": 9,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        5,
+        7
+      ]
+    },
+    "24-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 24,
+        "paired": 12,
+        "kept": 7,
+        "changed": 5,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        7,
+        12
+      ]
+    },
+    "24-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 24,
+        "paired": 16,
+        "kept": 6,
+        "changed": 10,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        5,
+        12
+      ]
+    },
+    "24-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 24,
+        "paired": 16,
+        "kept": 6,
+        "changed": 10,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        5,
+        12
+      ]
+    }
+  }
+}
