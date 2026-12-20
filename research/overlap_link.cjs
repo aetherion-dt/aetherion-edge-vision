@@ -15,4 +15,7 @@ for (const [mode, flags] of Object.entries(modes)) {
     ]);
   });
 }
+if (process.argv.includes("--motion")) {
+  output.motion = require("./motion_link.cjs")(frames);
+}
 process.stdout.write(JSON.stringify(output));

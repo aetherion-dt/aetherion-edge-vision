@@ -36,6 +36,21 @@
 
 </details>
 
+## One walker, five tracking numbers
+
+In a selected four-second clip, one pedestrian received five different numbers at five one-second samples. Predicting where the box would move kept one number across all five. This offline experiment uses the same detections for both methods. The live demo still uses its existing tracker.
+
+| Six additional windows | Previous box | Motion prediction | Comparable pairs / eligible pairs |
+|---|---:|---:|---:|
+| RT-DETRv4-S | 27/39 | **32/39** | 39/110 |
+| YOLO26s | 17/19 | **18/19** | 19/110 |
+
+Each count measures whether the same local number appears one second later for a matched pedestrian. Most reference pairs could not be matched at both ends. One RT-DETRv4-S window fell from 3/5 to 2/5. These are correlated observations in one staged scenario. They cannot establish uninterrupted tracking or performance on new people.
+
+[Run the comparison](research/overlap_trial.py) with `python -m research.overlap_trial --motion` · [Linking code](research/motion_link.cjs) · [Counts by window](research/motion-counts.json)
+
+<sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
+
 ## Try the synthetic warehouse
 
 **Can you find the four workers behind the pallets?** Choose one region in this synthetic warehouse, then run the same person detector twice, once on the full image and once on your crop.

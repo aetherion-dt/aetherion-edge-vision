@@ -1,0 +1,1035 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.3697806",
+  "version": "2.0.0",
+  "license": "CC BY 4.0",
+  "credit": "Malon et al., Toulouse Campus Surveillance Dataset",
+  "scenario": 2,
+  "windows": {
+    "17@92": [
+      92,
+      102
+    ],
+    "24@177": [
+      177,
+      187
+    ],
+    "17@140": [
+      140,
+      150
+    ],
+    "24@140": [
+      140,
+      150
+    ],
+    "17@210": [
+      210,
+      220
+    ],
+    "24@210": [
+      210,
+      220
+    ],
+    "17@320": [
+      320,
+      330
+    ],
+    "24@320": [
+      320,
+      330
+    ]
+  },
+  "selection": "17@92 and 24@177 are development windows. Additional windows at 140, 210 and 320 seconds in both views were selected by annotation density before checking motion results. Same scenario, no subject split.",
+  "input": "Full frame at 5 Hz, including both endpoints. One stream per view and model. No artificial gaps. Modes share identical detections.",
+  "evaluation": "Each whole second, match outputs in descending score order to unused fully visible human boxes at IoU >= 0.50. Count adjacent seconds per reference. Counts are correlated.",
+  "fields": {
+    "reference": "eligible pairs",
+    "paired": "matched at both endpoints",
+    "kept": "same number at both endpoints",
+    "changed": "different numbers",
+    "elsewhere": "changed and previous number assigned to another match at the later endpoint",
+    "matched_subset": "[kept, total] on the intersection of paired references across all modes for this model and view",
+    "vs_bands_common": "[kept, total] on shared matches for bands and motion only"
+  },
+  "limits": "Endpoint agreement cannot prove uninterrupted tracking. Overlapping boxes can cause ambiguous reference assignments. No identity inference.",
+  "results": {
+    "17@92-YOLO26s-single": {
+      "totals": {
+        "reference": 28,
+        "paired": 8,
+        "kept": 3,
+        "changed": 5,
+        "elsewhere": 2
+      },
+      "matched_subset": [
+        3,
+        8
+      ]
+    },
+    "17@92-YOLO26s-bands": {
+      "totals": {
+        "reference": 28,
+        "paired": 11,
+        "kept": 6,
+        "changed": 5,
+        "elsewhere": 1
+      },
+      "vs_bands_common": [
+        6,
+        11
+      ],
+      "matched_subset": [
+        5,
+        8
+      ]
+    },
+    "17@92-YOLO26s-recovery": {
+      "totals": {
+        "reference": 28,
+        "paired": 11,
+        "kept": 6,
+        "changed": 5,
+        "elsewhere": 1
+      },
+      "matched_subset": [
+        5,
+        8
+      ]
+    },
+    "17@92-YOLO26s-motion": {
+      "totals": {
+        "reference": 28,
+        "paired": 11,
+        "kept": 9,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        9,
+        11
+      ],
+      "matched_subset": [
+        8,
+        8
+      ]
+    },
+    "17@92-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 28,
+        "paired": 15,
+        "kept": 7,
+        "changed": 8,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        7,
+        15
+      ]
+    },
+    "17@92-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 28,
+        "paired": 17,
+        "kept": 12,
+        "changed": 5,
+        "elsewhere": 1
+      },
+      "vs_bands_common": [
+        12,
+        17
+      ],
+      "matched_subset": [
+        11,
+        15
+      ]
+    },
+    "17@92-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 28,
+        "paired": 17,
+        "kept": 11,
+        "changed": 6,
+        "elsewhere": 1
+      },
+      "matched_subset": [
+        10,
+        15
+      ]
+    },
+    "17@92-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 28,
+        "paired": 18,
+        "kept": 10,
+        "changed": 8,
+        "elsewhere": 1
+      },
+      "vs_bands_common": [
+        10,
+        17
+      ],
+      "matched_subset": [
+        9,
+        15
+      ]
+    },
+    "24@177-YOLO26s-single": {
+      "totals": {
+        "reference": 24,
+        "paired": 7,
+        "kept": 3,
+        "changed": 4,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        7
+      ]
+    },
+    "24@177-YOLO26s-bands": {
+      "totals": {
+        "reference": 24,
+        "paired": 11,
+        "kept": 7,
+        "changed": 4,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        7,
+        11
+      ],
+      "matched_subset": [
+        3,
+        7
+      ]
+    },
+    "24@177-YOLO26s-recovery": {
+      "totals": {
+        "reference": 24,
+        "paired": 11,
+        "kept": 9,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        5,
+        7
+      ]
+    },
+    "24@177-YOLO26s-motion": {
+      "totals": {
+        "reference": 24,
+        "paired": 11,
+        "kept": 11,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        11,
+        11
+      ],
+      "matched_subset": [
+        7,
+        7
+      ]
+    },
+    "24@177-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 24,
+        "paired": 12,
+        "kept": 7,
+        "changed": 5,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        7,
+        12
+      ]
+    },
+    "24@177-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 24,
+        "paired": 16,
+        "kept": 6,
+        "changed": 10,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        6,
+        16
+      ],
+      "matched_subset": [
+        5,
+        12
+      ]
+    },
+    "24@177-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 24,
+        "paired": 16,
+        "kept": 6,
+        "changed": 10,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        5,
+        12
+      ]
+    },
+    "24@177-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 24,
+        "paired": 16,
+        "kept": 9,
+        "changed": 7,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        9,
+        16
+      ],
+      "matched_subset": [
+        7,
+        12
+      ]
+    },
+    "17@140-YOLO26s-single": {
+      "totals": {
+        "reference": 16,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@140-YOLO26s-bands": {
+      "totals": {
+        "reference": 16,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        0,
+        0
+      ],
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@140-YOLO26s-recovery": {
+      "totals": {
+        "reference": 16,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@140-YOLO26s-motion": {
+      "totals": {
+        "reference": 16,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        0,
+        0
+      ],
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@140-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 16,
+        "paired": 5,
+        "kept": 2,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        2,
+        5
+      ]
+    },
+    "17@140-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 16,
+        "paired": 5,
+        "kept": 2,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        2,
+        5
+      ],
+      "matched_subset": [
+        2,
+        5
+      ]
+    },
+    "17@140-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 16,
+        "paired": 5,
+        "kept": 2,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        2,
+        5
+      ]
+    },
+    "17@140-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 16,
+        "paired": 5,
+        "kept": 4,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        4,
+        5
+      ],
+      "matched_subset": [
+        4,
+        5
+      ]
+    },
+    "24@140-YOLO26s-single": {
+      "totals": {
+        "reference": 17,
+        "paired": 3,
+        "kept": 2,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        2,
+        3
+      ]
+    },
+    "24@140-YOLO26s-bands": {
+      "totals": {
+        "reference": 17,
+        "paired": 4,
+        "kept": 3,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        3,
+        4
+      ],
+      "matched_subset": [
+        2,
+        3
+      ]
+    },
+    "24@140-YOLO26s-recovery": {
+      "totals": {
+        "reference": 17,
+        "paired": 4,
+        "kept": 4,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        3
+      ]
+    },
+    "24@140-YOLO26s-motion": {
+      "totals": {
+        "reference": 17,
+        "paired": 4,
+        "kept": 3,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        3,
+        4
+      ],
+      "matched_subset": [
+        2,
+        3
+      ]
+    },
+    "24@140-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 17,
+        "paired": 5,
+        "kept": 2,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        2,
+        5
+      ]
+    },
+    "24@140-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 17,
+        "paired": 5,
+        "kept": 3,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        3,
+        5
+      ],
+      "matched_subset": [
+        3,
+        5
+      ]
+    },
+    "24@140-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 17,
+        "paired": 5,
+        "kept": 3,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        5
+      ]
+    },
+    "24@140-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 17,
+        "paired": 5,
+        "kept": 2,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        2,
+        5
+      ],
+      "matched_subset": [
+        2,
+        5
+      ]
+    },
+    "17@210-YOLO26s-single": {
+      "totals": {
+        "reference": 18,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@210-YOLO26s-bands": {
+      "totals": {
+        "reference": 18,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        0,
+        0
+      ],
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@210-YOLO26s-recovery": {
+      "totals": {
+        "reference": 18,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@210-YOLO26s-motion": {
+      "totals": {
+        "reference": 18,
+        "paired": 0,
+        "kept": 0,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        0,
+        0
+      ],
+      "matched_subset": [
+        0,
+        0
+      ]
+    },
+    "17@210-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 18,
+        "paired": 2,
+        "kept": 1,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        1,
+        2
+      ]
+    },
+    "17@210-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 18,
+        "paired": 7,
+        "kept": 6,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        6,
+        7
+      ],
+      "matched_subset": [
+        2,
+        2
+      ]
+    },
+    "17@210-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 18,
+        "paired": 7,
+        "kept": 6,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        2,
+        2
+      ]
+    },
+    "17@210-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 18,
+        "paired": 7,
+        "kept": 6,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        6,
+        7
+      ],
+      "matched_subset": [
+        2,
+        2
+      ]
+    },
+    "24@210-YOLO26s-single": {
+      "totals": {
+        "reference": 28,
+        "paired": 8,
+        "kept": 8,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        8,
+        8
+      ]
+    },
+    "24@210-YOLO26s-bands": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 10,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        10,
+        10
+      ],
+      "matched_subset": [
+        8,
+        8
+      ]
+    },
+    "24@210-YOLO26s-recovery": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 10,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        8,
+        8
+      ]
+    },
+    "24@210-YOLO26s-motion": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 10,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        10,
+        10
+      ],
+      "matched_subset": [
+        8,
+        8
+      ]
+    },
+    "24@210-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 9,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        9,
+        10
+      ]
+    },
+    "24@210-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 8,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        8,
+        10
+      ],
+      "matched_subset": [
+        8,
+        10
+      ]
+    },
+    "24@210-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 8,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        8,
+        10
+      ]
+    },
+    "24@210-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 28,
+        "paired": 10,
+        "kept": 10,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        10,
+        10
+      ],
+      "matched_subset": [
+        10,
+        10
+      ]
+    },
+    "17@320-YOLO26s-single": {
+      "totals": {
+        "reference": 15,
+        "paired": 4,
+        "kept": 1,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        1,
+        4
+      ]
+    },
+    "17@320-YOLO26s-bands": {
+      "totals": {
+        "reference": 15,
+        "paired": 4,
+        "kept": 4,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        4,
+        4
+      ],
+      "matched_subset": [
+        4,
+        4
+      ]
+    },
+    "17@320-YOLO26s-recovery": {
+      "totals": {
+        "reference": 15,
+        "paired": 4,
+        "kept": 4,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        4,
+        4
+      ]
+    },
+    "17@320-YOLO26s-motion": {
+      "totals": {
+        "reference": 15,
+        "paired": 4,
+        "kept": 4,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        4,
+        4
+      ],
+      "matched_subset": [
+        4,
+        4
+      ]
+    },
+    "17@320-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 15,
+        "paired": 4,
+        "kept": 3,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        4
+      ]
+    },
+    "17@320-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 15,
+        "paired": 8,
+        "kept": 5,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        5,
+        8
+      ],
+      "matched_subset": [
+        4,
+        4
+      ]
+    },
+    "17@320-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 15,
+        "paired": 8,
+        "kept": 5,
+        "changed": 3,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        4,
+        4
+      ]
+    },
+    "17@320-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 15,
+        "paired": 8,
+        "kept": 7,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        7,
+        8
+      ],
+      "matched_subset": [
+        4,
+        4
+      ]
+    },
+    "24@320-YOLO26s-single": {
+      "totals": {
+        "reference": 16,
+        "paired": 1,
+        "kept": 0,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        0,
+        1
+      ]
+    },
+    "24@320-YOLO26s-bands": {
+      "totals": {
+        "reference": 16,
+        "paired": 1,
+        "kept": 0,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        0,
+        1
+      ],
+      "matched_subset": [
+        0,
+        1
+      ]
+    },
+    "24@320-YOLO26s-recovery": {
+      "totals": {
+        "reference": 16,
+        "paired": 1,
+        "kept": 1,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        1,
+        1
+      ]
+    },
+    "24@320-YOLO26s-motion": {
+      "totals": {
+        "reference": 16,
+        "paired": 1,
+        "kept": 1,
+        "changed": 0,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        1,
+        1
+      ],
+      "matched_subset": [
+        1,
+        1
+      ]
+    },
+    "24@320-RT-DETRv4-S-single": {
+      "totals": {
+        "reference": 16,
+        "paired": 4,
+        "kept": 2,
+        "changed": 2,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        2,
+        4
+      ]
+    },
+    "24@320-RT-DETRv4-S-bands": {
+      "totals": {
+        "reference": 16,
+        "paired": 4,
+        "kept": 3,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        3,
+        4
+      ],
+      "matched_subset": [
+        3,
+        4
+      ]
+    },
+    "24@320-RT-DETRv4-S-recovery": {
+      "totals": {
+        "reference": 16,
+        "paired": 4,
+        "kept": 3,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "matched_subset": [
+        3,
+        4
+      ]
+    },
+    "24@320-RT-DETRv4-S-motion": {
+      "totals": {
+        "reference": 16,
+        "paired": 4,
+        "kept": 3,
+        "changed": 1,
+        "elsewhere": 0
+      },
+      "vs_bands_common": [
+        3,
+        4
+      ],
+      "matched_subset": [
+        3,
+        4
+      ]
+    }
+  },
+  "illustration": {
+    "view": 24,
+    "start": 177,
+    "model": "YOLO26s",
+    "seconds": [
+      183,
+      184,
+      185,
+      186,
+      187
+    ],
+    "selection": "Development example selected after review. One row per reference matched by both methods at all five samples.",
+    "distinct_local_numbers": [
+      {
+        "bands": 5,
+        "motion": 1
+      }
+    ]
+  }
+}
