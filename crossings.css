@@ -403,3 +403,72 @@
   font-size: 13px;
   margin-top: 4px;
 }
+#outages {
+  scroll-margin-block: 20px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#locationFilter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#locationFilter button {
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+#locationFilter [aria-pressed="true"] {
+  background: var(--chip);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+#outages table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+  margin: 10px 0;
+}
+#outages th,
+#outages td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+#outages th:first-child {
+  text-align: left;
+}
+#outageRows td:nth-child(n + 3) {
+  background: linear-gradient(
+      to right,
+      var(--accent) var(--share, 0%),
+      var(--line) 0
+    )
+    left bottom/100% 3px no-repeat;
+}
+#outageRows td:nth-child(3) {
+  background-image: linear-gradient(
+    to right,
+    var(--gold) var(--share, 0%),
+    var(--line) 0
+  );
+}
+#outageNote {
+  color: var(--dim);
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  #outages table,
+  #locationFilter button {
+    font-size: 12px;
+  }
+  #outages th,
+  #outages td {
+    padding: 8px 1px;
+  }
+}

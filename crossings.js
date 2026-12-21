@@ -7,6 +7,7 @@ import {
   boundedChange,
   reviewMagnitude,
   reviewDifferences,
+  durationStudy,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -78,14 +79,79 @@ function explain(i, clock) {
   );
 }
 let scenario;
-let cachedCutoff, study;
+let cachedCutoff, study, durations;
+let positionFilter = "all";
+function showDurations() {
+  const labels = {
+    all: pick("All", "전체", "すべて"),
+    within: pick("One half", "한 구간 안", "片側のみ"),
+    across: pick("Both halves", "경계 걸침", "境界をまたぐ"),
+  };
+  text(
+    "outageTitle",
+    pick("Consecutive gaps", "연속 결측 비교", "連続欠測の比較") +
+      " · |Δ| ≥ " +
+      cachedCutoff,
+  );
+  text("length", pick("Minutes", "분", "分"));
+  text("trialCount", pick("Trials", "조합", "試行"));
+  text("lost", pick("Missed", "검토 누락", "見逃し"));
+  text("added", pick("Added", "추가 검토", "追加確認"));
+  text(
+    "outageNote",
+    pick(
+      "Shares of all trials in each row. A gap can fall within one five-minute period or span both. A dash means no such trial. Overlapping simulations do not measure outage frequency.",
+      "각 행의 전체 조합 대비 비율입니다. 결측이 한쪽 5분 안에 있거나 두 구간에 걸친 경우를 나눠 봅니다. 해당 조합이 없으면 —로 표시합니다. 실제 장애 발생률은 아닙니다.",
+      "割合の分母は各行の試行数です。欠測が片方の5分間に収まる場合と境界をまたぐ場合を比較できます。該当なしは「—」です。実際の障害発生率ではありません。",
+    ),
+  );
+  for (const [id, label] of Object.entries(labels)) {
+    text(id, label);
+    el(id).setAttribute("aria-pressed", String(positionFilter === id));
+    el(id).onclick = () => {
+      positionFilter = id;
+      showDurations();
+      revealOutages();
+    };
+  }
+  el("outageRows").replaceChildren(
+    ...durations.map((row) => {
+      const data = row[positionFilter];
+      const tr = document.createElement("tr");
+      const duration = document.createElement("th");
+      duration.scope = "row";
+      duration.textContent = row.duration;
+      tr.append(duration);
+      const trials = tr.insertCell();
+      trials.textContent = data.trials;
+      for (const key of ["missed", "extra"]) {
+        const cell = tr.insertCell();
+        if (!data.trials) {
+          cell.textContent = "—";
+          continue;
+        }
+        const share = (data[key] * 100) / data.trials;
+        cell.textContent = data[key] + " (" + share.toFixed(1) + "%)";
+        cell.style.setProperty("--share", share + "%");
+      }
+      return tr;
+    }),
+  );
+}
+function revealOutages() {
+  if (el("outages").open)
+    el("outages").scrollIntoView({ block: "center", behavior: "instant" });
+}
+el("outages").addEventListener("toggle",revealOutages);
 function showImpact(cutoff) {
   el("impact").hidden = cutoff === null;
   if (cutoff === null) return;
   if (cachedCutoff !== cutoff) {
     study = reviewDifferences(counts, cutoff);
+    durations = durationStudy(counts, cutoff);
     cachedCutoff = cutoff;
   }
+  showDurations();
   const end = Number(el("cursor").value);
   const labels = {
     missed: pick("Missed", "검토 누락", "見逃し"),

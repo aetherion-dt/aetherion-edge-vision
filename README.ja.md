@@ -69,7 +69,9 @@
 
 **見逃し**と**追加確認**を押すと、実測とゼロ補完で判定が異なる次の例に移動します。確認基準が10回の場合、欠測を模擬した510通りのうち66通りが確認対象から外れ、138通りが新たに対象となり、306通りは判定が変わりませんでした。例えば31回の増加が4回の減少に変わると、基準を下回ります。重なる区間での判定を比較したもので、実際の事象の件数ではありません。全体の比較に使うのは確認基準だけで、入力した上下限は適用しません。
 
-[![31回の増加がゼロ補完で4回の減少に変わり、確認基準の10回を下回る例](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
+**連続欠測の比較**では、1〜5分の連続欠測をゼロで埋めたときの判定を比較できます。基準を10回とした場合、2分の欠測が片方の5分間に収まると408通り中5通り（1.2%）、境界をまたぐと51通り中9通り（17.6%）が確認対象から外れました。分母は元々対象外だった場合も含む各行の試行数です。1時間分の記録で区間をずらしながら行った模擬試験の結果です。
+
+[![境界をまたぐ2分の欠測51通りで見逃し9件、追加確認7件](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 地点3・毎分の双方向の合計を時刻順に整理・欠測を模擬 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
 

@@ -69,7 +69,9 @@
 
 **검토 누락**과 **추가 검토**를 누르면 원본과 0 대입 결과가 다른 다음 사례로 이동합니다. 검토 기준 10회에서 결측을 모의한 510개 조합 중 66개는 검토 대상에서 빠졌고 138개는 새로 포함됐습니다. 306개는 판정이 같았습니다. 예를 들어 31회 증가가 4회 감소로 바뀌면 검토 기준에 미달합니다. 이 수치는 서로 겹치는 구간의 판정 비교이며 실제 사건 건수가 아닙니다. 전체 비교에는 가정한 최소·최대 횟수를 사용하지 않고 검토 기준만 적용합니다.
 
-[![31회 증가가 0 대입 후 4회 감소로 바뀌어 검토 기준 10회에 미달하는 사례](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
+**연속 결측 비교**에서 1~5분 연속으로 가린 값을 0으로 채웠을 때 검토 대상이 어떻게 달라지는지 확인하세요. 기준 10회에서 2분 결측이 한쪽 5분 구간 안에 있으면 408개 조합 중 5개(1.2%), 경계에 걸치면 51개 중 9개(17.6%)가 검토 대상에서 빠졌습니다. 비율의 분모는 원래 검토 대상이 아니었던 경우도 포함한 각 행의 전체 조합 수입니다. 한 시간의 기록에서 구간을 겹쳐 계산한 모의 결과입니다.
+
+[![2분 결측이 경계에 걸친 51개 조합에서 검토 누락 9개, 추가 검토 7개](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
 

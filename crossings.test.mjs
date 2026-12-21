@@ -10,6 +10,7 @@ import {
   boundedChange,
   reviewMagnitude,
   reviewDifferences,
+  durationStudy,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -381,4 +382,48 @@ test("opposite signs alone do not change review status and incomplete windows ar
   assert.equal(reviewDifferences(Array(10).fill(0), 10).unchanged, 10);
   for (const n of [0, -1, 1.5, NaN])
     assert.throws(() => reviewDifferences(crossings, n), RangeError);
+});
+
+test("every gap length and position agrees with direct zero replacement, including midpoint crossings", () => {
+  for (const cutoff of [1, 10, 30, 1000]) {
+    for (const row of durationStudy(crossings, cutoff)) {
+      const d = row.duration;
+      const fresh = () => ({ trials: 0, missed: 0, extra: 0 });
+      const expected = {
+        all: fresh(),
+        across: fresh(),
+        within: fresh(),
+        duration: d,
+      };
+      for (let i = 0; i <= 50; i++) {
+        const v = crossings.slice(i, i + 10);
+        const review = (a) =>
+          Math.abs(a.reduce((s, x, j) => s + (j < 5 ? -x : x), 0)) >= cutoff;
+        const base = review(v);
+        for (let j = 0; j <= 10 - d; j++) {
+          const filled = review(v.slice().fill(0, j, j + d));
+          const subset =
+            j <= 4 && j + d - 1 >= 5 ? expected.across : expected.within;
+          for (const counts of [expected.all, subset]) {
+            counts.trials++;
+            if (base !== filled) counts[base ? "missed" : "extra"]++;
+          }
+        }
+      }
+      assert.deepEqual(row, expected);
+    }
+  }
+});
+test("a missing baseline is excluded for all lengths and impossible strata have zero trials", () => {
+  const rows = durationStudy(crossings.with(20, null), 10);
+  assert.equal(rows[0].across.trials, 0);
+  assert.equal(rows[4].all.trials, 41 * 6);
+  assert.equal(rows[4].within.trials, 41 * 2);
+  assert.deepEqual(durationStudy(crossings, 10)[1].across, {
+    trials: 51,
+    missed: 9,
+    extra: 7,
+  });
+  for (const d of [0, 6, 1.5])
+    assert.throws(() => reviewDifferences(crossings, 10, d), RangeError);
 });

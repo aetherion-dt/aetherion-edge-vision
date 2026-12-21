@@ -160,7 +160,9 @@ export function reviewMagnitude(change, cutoff) {
 
 // Compare review decisions, not counts of people or independent incidents.
 // One trial is a (window end, omitted position) pair.
-export function reviewDifferences(values, cutoff) {
+export function reviewDifferences(values, cutoff, duration = 1) {
+  if (!Number.isInteger(duration) || duration < 1 || duration > 5)
+    throw new RangeError("Select a gap of one to five minutes");
   if (!Number.isSafeInteger(cutoff) || cutoff < 1)
     throw new RangeError("Use a positive crossing count");
   const result = { missed: [], extra: [], unchanged: 0, trials: 0 };
@@ -168,8 +170,13 @@ export function reviewDifferences(values, cutoff) {
     const original = compareMinutes(values, end).complete;
     if (original === null) continue;
     const review = Math.abs(original) >= cutoff;
-    for (let offset = 0; offset < 10; offset++) {
-      const filled = compareMinutes(values, end, true, offset).filled;
+    for (let offset = 0; offset + duration <= 10; offset++) {
+      // Removing a count from the earlier half increases the measured
+      // difference. Removing it from the later half decreases it.
+      let filled = original;
+      for (let k = offset; k < offset + duration; k++) {
+        filled += (k < 5 ? 1 : -1) * values[end - 9 + k];
+      }
       result.trials++;
       if (Math.abs(filled) >= cutoff === review) result.unchanged++;
       else
@@ -182,4 +189,33 @@ export function reviewDifferences(values, cutoff) {
     }
   }
   return result;
+}
+
+// Subsets partition the same trials. No padding at either end of the window.
+export function durationStudy(values, cutoff) {
+  return Array.from({ length: 5 }, (_, i) => {
+    const duration = i + 1;
+    const { trials, missed, extra } = reviewDifferences(
+      values,
+      cutoff,
+      duration,
+    );
+    const crossing = ({ offset }) => offset < 5 && offset + duration > 5;
+    const counts = (n, m, a) => ({ trials: n, missed: m, extra: a });
+    const across = counts(
+      (trials / (11 - duration)) * (duration - 1),
+      missed.filter(crossing).length,
+      extra.filter(crossing).length,
+    );
+    return {
+      duration,
+      all: counts(trials, missed.length, extra.length),
+      across,
+      within: counts(
+        trials - across.trials,
+        missed.length - across.missed,
+        extra.length - across.extra,
+      ),
+    };
+  });
 }

@@ -104,6 +104,30 @@
               aria-live="polite"
             ></output>
             <small id="impactHint"></small>
+            <details id="outages">
+              <summary id="outageTitle"></summary>
+              <div
+                id="locationFilter"
+                role="group"
+                aria-labelledby="outageTitle"
+              >
+                <button id="all" aria-pressed="true"></button>
+                <button id="within" aria-pressed="false"></button>
+                <button id="across" aria-pressed="false"></button>
+              </div>
+              <table aria-labelledby="outageTitle">
+                <thead>
+                  <tr>
+                    <th id="length"></th>
+                    <th id="trialCount"></th>
+                    <th id="lost"></th>
+                    <th id="added"></th>
+                  </tr>
+                </thead>
+                <tbody id="outageRows"></tbody>
+              </table>
+              <small id="outageNote"></small>
+            </details>
           </div>
         </details>
         <details id="audit">

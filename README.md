@@ -69,7 +69,9 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Missed** and **Added** jump to the next disagreement between recorded and zero-filled decisions. At a cutoff of 10 crossings, zero filling removed 66 reviews, added 138 and left 306 decisions unchanged across 510 simulated omissions. For example, a rise of 31 became a drop of 4, below the cutoff. These overlapping comparisons count review decisions, not incidents. The sweep uses the cutoff alone, independently of any assumed count range.
 
-[![Zero filling turns a rise of 31 into a drop of 4, missing the review cutoff of 10.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
+**Consecutive gaps** compares zero filling for one to five consecutive missing minutes. At a cutoff of 10, a two-minute gap removed a review in 5 of 408 trials (1.2%) within one five-minute period and 9 of 51 (17.6%) spanning the boundary. Each percentage uses all eligible placements in its row, including trials below the original cutoff. The windows overlap and cover a single recorded hour. These shares describe this simulation only.
+
+[![A two-minute gap spanning both periods removes 9 reviews and adds 7 in 51 simulations.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · Site 3 · Combined minute totals in time order · Simulated gap · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
 
