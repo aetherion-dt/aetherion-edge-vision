@@ -65,6 +65,8 @@
 
 **누락값 범위로 판단하기**에서 확인한 값만 입력하세요. 17시 14분의 통행 횟수가 최소 43회라면 5분 합계는 적어도 1회 증가합니다. 최대 41회라면 감소합니다. 최소 42회라는 정보만으로는 두 구간이 같을 수도 있어 추가 확인이 필요합니다. 최소를 비우면 0부터, 최대를 비우면 상한 없이 계산합니다. 43~55회를 입력하면 1~13회 증가로 범위가 좁아집니다. 시점을 바꾸면 입력이 초기화되고 원본 집계는 그대로 유지됩니다.
 
+**검토 기준**에는 두 5분 구간 사이의 증감 폭을 입력합니다. 누락값을 43~55회로 가정하면 1~13회 증가합니다. 기준이 1회면 모든 경우가 검토 대상이고, 10회면 일부만 해당해 원자료 확인이 필요합니다. 14회면 모두 기준 미만입니다. 기준과 같은 값은 포함하고 감소도 같은 방식으로 판단합니다. 기본값 10회는 연구용 예시이며 안전 판단에는 사용할 수 없습니다.
+
 [![원본은 13회 증가, 0을 넣으면 42회 감소, 모든 관측이 필요하면 판정 보류](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

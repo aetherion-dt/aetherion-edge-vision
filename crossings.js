@@ -5,6 +5,7 @@ import {
   explainChange,
   recoveryRanges,
   boundedChange,
+  reviewMagnitude,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -76,7 +77,49 @@ function explain(i, clock) {
   );
 }
 let scenario;
+function updatePriority(change) {
+  const raw = el("cutoff").value.trim();
+  const cutoff = Number(raw);
+  const valid = /^\d+$/.test(raw) && Number.isSafeInteger(cutoff) && cutoff > 0;
+  const state = valid
+    ? (reviewMagnitude(change, cutoff) ?? "empty")
+    : "invalid";
+  const messages = {
+    all: pick(
+      "Review · every case meets the cutoff",
+      "검토 대상 · 모든 경우 기준 충족",
+      "要確認・全ケースで基準以上",
+    ),
+    some: pick(
+      "Check the source · only some cases qualify",
+      "원자료 확인 · 일부만 기준 충족",
+      "原記録を確認・一部のみ基準以上",
+    ),
+    none: pick(
+      "Below cutoff in every case",
+      "모든 경우 기준 미만",
+      "全ケースで基準未満",
+    ),
+    empty: pick(
+      "Enter a valid count range above.",
+      "위에 유효한 횟수 범위를 입력하세요.",
+      "上で有効な回数の範囲を入力してください。",
+    ),
+    invalid: pick(
+      "Enter a positive whole number.",
+      "1 이상의 정수를 입력하세요.",
+      "1以上の整数を入力してください。",
+    ),
+  };
+  el("priority").dataset.state = state;
+  el("cutoff").setAttribute("aria-invalid", String(!valid));
+  text("priority", messages[state]);
+}
 function bindLimits(sample, stamp, labels) {
+  text(
+    "cutoffLabel",
+    pick("Review if |Δ| ≥", "검토 기준 · 증감 폭 ≥", "確認基準・増減幅 ≥"),
+  );
   text(
     "limitTitle",
     pick("Try a count range", "누락값 범위로 판단하기", "欠測値の範囲を試す") +
@@ -94,6 +137,7 @@ function bindLimits(sample, stamp, labels) {
     const out = el("decision");
     out.dataset.state = "empty";
     if (raw.every((v) => !v)) {
+      updatePriority(null);
       text(
         "decision",
         pick(
@@ -115,6 +159,7 @@ function bindLimits(sample, stamp, labels) {
       if (!(error instanceof RangeError)) throw error;
     }
     if (!answer) {
+      updatePriority(null);
       out.dataset.state = "invalid";
       text(
         "decision",
@@ -126,6 +171,7 @@ function bindLimits(sample, stamp, labels) {
       );
       return;
     }
+    updatePriority(answer);
     const { min, max, direction } = answer;
     out.dataset.state = direction;
     const span =
@@ -152,8 +198,10 @@ function bindLimits(sample, stamp, labels) {
         (labels[direction] ?? advice),
     );
   };
+  el("cutoff").oninput = evaluate;
   fields.forEach((f) => (f.oninput = evaluate));
   el("clearLimits").onclick = () => {
+    el("cutoff").value = el("cutoff").defaultValue;
     fields.forEach((f) => (f.value = ""));
     evaluate();
     fields[0].focus();
@@ -383,6 +431,10 @@ function render() {
   );
   draw();
 }
+el("limits").addEventListener("toggle", () => {
+  if (el("limits").open)
+    el("limits").scrollIntoView({ block: "nearest", behavior: "instant" });
+});
 el("cursor").oninput = draw;
 el("mask").onclick = () => {
   masked = !masked;

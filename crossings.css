@@ -317,3 +317,47 @@
 #decision:is([data-state="invalid"], [data-state="hold"]) {
   color: var(--gold);
 }
+#reviewRule {
+  display: grid;
+  grid-template-columns: auto 6em 1fr;
+  align-items: center;
+  gap: 6px 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  font-size: 14px;
+}
+#cutoff {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--dim);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+#priority {
+  font-weight: 650;
+}
+#priority:is([data-state="some"], [data-state="invalid"]) {
+  color: var(--gold);
+}
+#priority[data-state="all"] {
+  color: var(--accent);
+}
+#priority[data-state="empty"] {
+  color: var(--dim);
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  #reviewRule {
+    grid-template-columns: 1fr 6em;
+  }
+  #priority {
+    grid-column: 1/-1;
+  }
+}
+#limits {
+  scroll-margin-block: 24px;
+}

@@ -77,6 +77,21 @@
             <button id="clearLimits"></button>
           </div>
           <output id="decision" for="low high" aria-live="polite"></output>
+          <div id="reviewRule">
+            <label for="cutoff" id="cutoffLabel"></label>
+            <input
+              id="cutoff"
+              inputmode="numeric"
+              autocomplete="off"
+              value="10"
+              aria-describedby="priority"
+            />
+            <output
+              id="priority"
+              for="low high cutoff"
+              aria-live="polite"
+            ></output>
+          </div>
         </details>
         <details id="audit">
           <summary id="breakdown"></summary>

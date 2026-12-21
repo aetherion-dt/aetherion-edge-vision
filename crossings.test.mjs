@@ -8,6 +8,7 @@ import {
   explainChange,
   recoveryRanges,
   boundedChange,
+  reviewMagnitude,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -302,6 +303,45 @@ test("all one-sided decisions match independent endpoint checks for every omissi
               ? "equal"
               : "hold";
         assert.equal(boundedChange(window, a, b).direction, direction);
+      }
+    }
+});
+
+test("review magnitude separates direction from action at inclusive limits", () => {
+  for (const [min, max, expected] of [
+    [10, null, "all"],
+    [null, -10, "all"],
+    [-10, -10, "all"],
+    [1, 10, "some"],
+    [-10, 9, "some"],
+    [-9, 9, "none"],
+    [0, 0, "none"],
+    [-80, 80, "some"],
+    [null, 0, "some"],
+    [0, null, "some"],
+  ])
+    assert.equal(reviewMagnitude({ min, max }, 10), expected);
+  assert.equal(reviewMagnitude(null, 10), null);
+  for (const cutoff of [0, -1, 0.1, NaN, Infinity, "10"])
+    assert.throws(
+      () => reviewMagnitude({ min: 1, max: 2 }, cutoff),
+      RangeError,
+    );
+});
+test("priority agrees with all explicit completions for 510 simulated gaps", () => {
+  for (let end = 9; end < 60; end++)
+    for (let k = 0; k < 10; k++) {
+      const sample = crossings.slice(end - 9, end + 1);
+      sample[k] = null;
+      const changes = Array.from({ length: 31 }, (_, n) =>
+        Math.abs(compareMinutes(sample.with(k, n + 20), 9).complete),
+      );
+      for (const cutoff of [1, 10, 30, 60]) {
+        const hits = changes.filter((v) => v >= cutoff).length;
+        assert.equal(
+          reviewMagnitude(boundedChange(sample, 20, 50), cutoff),
+          hits === 0 ? "none" : hits === changes.length ? "all" : "some",
+        );
       }
     }
 });

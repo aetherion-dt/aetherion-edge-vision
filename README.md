@@ -65,6 +65,8 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Try a count range** with just the information you have. At 17:14 a minimum of 43 guarantees an increase of at least one crossing. A maximum of 41 guarantees a decrease. A minimum of 42 still allows a tie, so check the source. A blank minimum allows zero and a blank maximum leaves the count uncapped. With both limits set to 43–55, the change is +1 to +13. Changing minutes clears the fields. These scenarios leave the recording untouched.
 
+**Set a review cutoff** for the absolute change between the two five-minute totals. For a missing count of 43–55, the increase ranges from 1 to 13. At a cutoff of 1 every case qualifies. At 10 only some qualify, so check the source. At 14 none qualify. The cutoff is inclusive and applies to drops too. The default of 10 is an example for research, not a safety rule.
+
 [![The original increase of 13 becomes an apparent drop of 42. The complete-window rule withholds the result.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · Site 3 · Combined minute totals in time order · Simulated gap · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

@@ -144,3 +144,16 @@ export function boundedChange(sample, low, high) {
           : "hold";
   return { min, max, direction };
 }
+
+// Inclusive review cutoff on the magnitude of the five-minute change.
+// Null endpoints represent an open-ended scenario, not a zero.
+export function reviewMagnitude(change, cutoff) {
+  if (!Number.isSafeInteger(cutoff) || cutoff < 1)
+    throw new RangeError("Use a positive crossing count");
+  if (!change) return null;
+  const lo = change.min ?? -Infinity,
+    hi = change.max ?? Infinity;
+  if (lo >= cutoff || hi <= -cutoff) return "all";
+  if (lo > -cutoff && hi < cutoff) return "none";
+  return "some";
+}
