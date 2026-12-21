@@ -252,6 +252,228 @@
   const links = Object.fromEntries(
     pages.flatMap((group) => group.slice(1).map((item) => [item[0], item])),
   );
+  const firstSteps = {
+    "index": [
+      "Play a scene → compare detection boxes",
+      "재생 → 두 모델의 검출 상자 비교",
+      "再生 → 2モデルの検出枠を比較"
+    ],
+    "field": [
+      "Pick a clip and play → compare tracks in A and B",
+      "장면 선택 후 재생 → A·B의 인물 추적 비교",
+      "映像を選んで再生 → A・Bの人物追跡を比較"
+    ],
+    "explore": [
+      "Pick a topic → open a matching demo",
+      "주제 선택 → 해당 데모 열기",
+      "テーマを選択 → 該当デモを開く"
+    ],
+    "watch": [
+      "Play a clip → inspect marked moments",
+      "재생 → 표시된 시각의 사건 후보 확인",
+      "再生 → 印のある時刻で候補を確認"
+    ],
+    "browser": [
+      "Pick a task and load a clip → inspect detections",
+      "분석 항목과 영상 선택 → 검출 결과 확인",
+      "分析項目と動画を選択 → 検出結果を確認"
+    ],
+    "dispatch": [
+      "Start monitoring → compare channel updates",
+      "관제 시작 → 채널별 갱신 간격 비교",
+      "監視開始 → 各映像の更新間隔を比較"
+    ],
+    "catalog": [
+      "Search for a scene → open a matching clip",
+      "장면 검색 → 조건에 맞는 영상 확인",
+      "場面を検索 → 該当する映像を確認"
+    ],
+    "devices": [
+      "Run benchmark → compare model latency in ms",
+      "측정 시작 → 모델별 처리 시간(ms) 비교",
+      "測定開始 → モデル別の処理時間を比較"
+    ],
+    "transfer": [
+      "Switch cameras → compare zoom regions",
+      "카메라 전환 → 확대 영역 비교",
+      "カメラを切り替え → 拡大範囲を比較"
+    ],
+    "zoom": [
+      "Pick a sample → inspect the suggested crop",
+      "예시 선택 → 추천 확대 위치 확인",
+      "例を選択 → 推奨拡大位置を確認"
+    ],
+    "selector": [
+      "Switch models → compare selected regions",
+      "모델 전환 → 선택된 확대 영역 비교",
+      "モデルを切り替え → 選択領域を比較"
+    ],
+    "parking": [
+      "Switch models → compare vehicle boxes",
+      "모델 전환 → 차량 검출 상자 비교",
+      "モデルを切り替え → 車両の検出枠を比較"
+    ],
+    "campus": [
+      "Pick a model → compare both camera views",
+      "모델 선택 → 두 카메라의 검출 결과 비교",
+      "モデル選択 → 2台のカメラで検出結果を比較"
+    ],
+    "tiles": [
+      "Choose detection or tracking → inspect distant people",
+      "검출·추적 선택 → 원거리 인물 표시 확인",
+      "検出か追跡を選択 → 遠くの人物を確認"
+    ],
+    "warehouse": [
+      "Pick a scene → check where boxes disagree",
+      "장면 선택 → 검출 위치가 다른 곳 확인",
+      "場面を選択 → 検出位置のずれを確認"
+    ],
+    "bands": [
+      "Switch views → check tracks after occlusion",
+      "시점 전환 → 가림 뒤 추적 연결 확인",
+      "視点を切り替え → 遮蔽後の追跡を確認"
+    ],
+    "continuity": [
+      "Change the view → check which tracks reconnect",
+      "시점 변경 → 끊긴 뒤 다시 연결된 추적 확인",
+      "視点を変更 → 途切れた追跡の再接続を確認"
+    ],
+    "tracker": [
+      "Select a view → compare tracker results",
+      "시점 선택 → 추적기별 연결 결과 비교",
+      "視点選択 → 追跡器ごとの結果を比較"
+    ],
+    "prefix": [
+      "Select a view → compare with the earlier frame",
+      "시점 선택 → 직전 프레임 유무에 따른 차이 확인",
+      "視点選択 → 前のフレームの有無で結果を比較"
+    ],
+    "focus": [
+      "Pick a scene → compare helmet visibility",
+      "장면 선택 → 확대 전후 안전모 표시 비교",
+      "場面選択 → 拡大前後のヘルメット表示を比較"
+    ],
+    "ceiling": [
+      "Open a scene → check helmet assignments",
+      "장면 열기 → 사람별 안전모 연결 확인",
+      "場面を開く → 人物とヘルメットの対応を確認"
+    ],
+    "worksite": [
+      "Change the split → compare worker detections",
+      "화면 분할 변경 → 작업자 검출 비교",
+      "分割を変更 → 作業者の検出を比較"
+    ],
+    "plume": [
+      "Open a clip → inspect flame and smoke candidates",
+      "예시 영상 선택 → 불꽃·연기 후보 확인",
+      "映像を選択 → 炎と煙の候補を確認"
+    ],
+    "fall-review": [
+      "Pick a clip → compare alert timing",
+      "영상 선택 → 낙상 후보 시각 비교",
+      "映像選択 → 転倒の検出時刻を比較"
+    ],
+    "fall-transfer": [
+      "Choose a result → compare fall decisions",
+      "결과 선택 → 같은 영상의 낙상 판정 비교",
+      "結果を選択 → 同じ映像で転倒判定を比較"
+    ],
+    "dropouts": [
+      "Change frame loss → check missed falls",
+      "프레임 누락 조건 변경 → 낙상 검출 누락 확인",
+      "欠落条件を変更 → 転倒の見逃しを確認"
+    ],
+    "pose": [
+      "Pick a scenario → compare pose rules",
+      "시나리오 선택 → 두 자세 판정 비교",
+      "シナリオを選択 → 2種類の姿勢判定を比較"
+    ],
+    "fusion": [
+      "Choose a clip → compare motion and image signals",
+      "영상 선택 → 동작·영상 신호 비교",
+      "映像を選択 → 動作と画像の信号を比較"
+    ],
+    "wall": [
+      "Select a channel → inspect its overlay",
+      "채널 선택 → 분석 표시 확인",
+      "チャンネル選択 → 分析表示を確認"
+    ],
+    "operations": [
+      "Filter event types → inspect matching alerts",
+      "유형 선택 → 해당 알림 확인",
+      "種類で絞り込み → 該当通知を確認"
+    ],
+    "review": [
+      "Choose an event → inspect the candidate frame",
+      "이벤트 선택 → 후보 프레임 확인",
+      "イベント選択 → 候補フレームを確認"
+    ],
+    "annotation": [
+      "Select a scene → mark the event interval",
+      "장면 선택 → 사건 구간 표시 확인",
+      "場面を選択 → イベント区間に印を付ける"
+    ],
+    "replay": [
+      "Jump to first detection → inspect the frame",
+      "첫 감지로 이동 → 해당 장면 확인",
+      "最初の検出へ移動 → 該当場面を確認"
+    ],
+    "crossings": [
+      "Select a bar → compare changes after zero fill",
+      "막대 선택 → 0 대입 전후 증감 비교",
+      "棒を選択 → ゼロ補完前後の増減を比較"
+    ],
+    "clocks": [
+      "Select a clip → compare frame timestamps",
+      "영상 선택 → 프레임별 시각 차이 확인",
+      "映像を選択 → フレームの時刻差を確認"
+    ],
+    "offsets": [
+      "Open the replay → check camera time offsets",
+      "재생 화면 선택 → 카메라 간 시간차 확인",
+      "再生画面を選択 → カメラ間の時刻差を確認"
+    ],
+    "inputs": [
+      "Select a target → compare detection boxes",
+      "검출 대상 선택 → 입력별 검출 상자 비교",
+      "対象を選択 → 入力ごとの検出枠を比較"
+    ],
+    "timing": [
+      "Switch backend → compare channel update gaps",
+      "실행 방식 전환 → 채널 갱신 간격 비교",
+      "実行方式を変更 → 更新間隔を比較"
+    ],
+    "evidence": [
+      "Pick two results → inspect box overlap",
+      "두 결과 선택 → 검출 상자 겹침 확인",
+      "2つの結果を選択 → 検出枠の重なりを確認"
+    ],
+    "compare": [
+      "Adjust the score → compare detections",
+      "점수 기준 조절 → 모델별 검출 차이 확인",
+      "スコア基準を変更 → 検出の違いを確認"
+    ],
+    "lab": [
+      "Select a condition → compare evaluation results",
+      "실험 조건 선택 → 평가 결과 비교",
+      "条件を選択 → 評価結果を比較"
+    ],
+    "experiments": [
+      "Choose a test → inspect the measured changes",
+      "실험 선택 → 측정값 변화 확인",
+      "実験を選択 → 測定値の変化を確認"
+    ],
+    "simulation": [
+      "Move through time → inspect simulated events",
+      "시각 이동 → 모의 사건 위치 확인",
+      "時刻を変更 → 模擬イベントの位置を確認"
+    ],
+    "range": [
+      "Choose people or flames → compare detections",
+      "사람·불꽃 선택 → 원거리 검출 비교",
+      "人物か炎を選択 → 遠距離の検出を比較"
+    ]
+  };
   const current = location.pathname.split("/").pop().split(".")[0] || "index",
     dir = new URL("./", location.href).href;
   // Other scripts can paint a loading message before the dictionaries arrive.
@@ -329,6 +551,13 @@
   @media(max-width:380px){.top .discover .short{display:none}.top .discover{min-width:34px}.top #locale{width:66px;font-size:12px;padding:3px}.top #more,.top .returnHome{min-width:33px}.top #theme{padding-inline:4px}}
   @media(max-width:330px){.top{gap:3px}.top #back{padding-inline:3px}.top{flex-wrap:wrap}}
   @media(max-width:1100px){nav{width:min(288px,87vw)}nav a,nav summary{min-height:43px}.top{flex-wrap:wrap}.top #locale,.top #theme,.top .discover,.top .returnHome,.top #more,.top #back{min-height:39px}}
+  .top{margin-bottom:0}
+  .guide{display:flex;align-items:center;gap:9px;margin:0 0 10px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--fg)}
+  .guide a{font-weight:700;color:var(--brand);min-height:42px;padding:5px 6px}
+  .guide a:focus-visible{outline:3px solid var(--brand);outline-offset:-2px}
+  .guide span{color:var(--muted)}
+  #firstStep{border-left:1px solid var(--line);padding:3px 0 3px 12px;overflow-wrap:anywhere}
+  @media(max-width:600px){.guide{gap:3px;font-size:12px;margin-bottom:6px}.guide a{padding:4px;min-height:44px}#firstStep{padding-left:8px;word-break:keep-all}}
   </style><div class="top" translate="no">
     <button id="more" type="button" aria-controls="demo-nav" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button>
     <button type="button" id="back"></button>
@@ -337,6 +566,12 @@
     ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon(links.explore[2]) + '<span class="short"></span><span class="full"></span></a>'}
     <select id="locale" disabled aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
     <button type="button" id="theme"></button></div>
+    <div class="guide" translate="no">
+      <a id="labs" href="https://labs.atrn.ai/">← Labs</a>
+      <span aria-hidden="true">›</span>
+      <a id="parent" href="${current === "index" ? "https://atrn.ai/" : "./"}">${current === "index" ? "atrn.ai" : "Vision"}</a>
+      <div id="firstStep"></div>
+    </div>
     <button id="veil" type="button" tabindex="-1" translate="no"></button>
     <nav id="demo-nav" translate="no">
       <a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
@@ -370,6 +605,8 @@
   }
   function label() {
     const locale = ["en", "ko", "ja"][language()];
+    get("firstStep").textContent = firstSteps[current]?.[language()] || "";
+    get("parent").ariaLabel = current === "index" ? "atrn.ai" : t("Vision home", "Vision 홈", "Vision ホーム");
     const home = t("Home", "홈", "ホーム");
     const route = links.explore[1][language()];
     get("more").ariaLabel = t("All demos", "전체 메뉴", "メニューを開く");
@@ -396,7 +633,7 @@
       for (const [file, labels] of items)
         get(file + "-link").lastElementChild.textContent = labels[language()];
     });
-    for (const a of root.querySelectorAll("a:not(.git)")) {
+    for (const a of root.querySelectorAll('a:not(.git):not([href^="https:"])')) {
       const start = a.getAttribute("href").split("?")[0];
       const target = start + "?lang=" + locale;
       if (a.getAttribute("href") !== target) a.setAttribute("href", target);
