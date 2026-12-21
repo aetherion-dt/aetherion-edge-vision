@@ -14,6 +14,7 @@ import {
   gapTimeline,
   priorityWindow,
   recoveryPlan,
+  rankGapStarts,
   correctionQueue,
 } from "./crossings-core.mjs";
 
@@ -598,4 +599,47 @@ test("replay correction decisions independently for every gap and delay", () => 
       assert.ok(q.every((r) => r.ageMinutes === m + delay - r.end));
     }
   }
+});
+
+test("compare equal recovery horizons, then break ties by added reviews and start", () => {
+  const ranked = rankGapStarts(crossings, 30, 5);
+  assert.equal(ranked.length, 47);
+  assert.deepEqual(ranked.slice(0, 4), [
+    { minute: 52, missed: 3, extra: 2 },
+    { minute: 54, missed: 3, extra: 1 },
+    { minute: 55, missed: 3, extra: 0 },
+    { minute: 48, missed: 2, extra: 3 },
+  ]);
+  assert.deepEqual(
+    rankGapStarts(Array(14).fill(0), 30, 4).map((r) => r.minute),
+    [9, 10],
+  );
+  assert.throws(() => rankGapStarts([], 30, 0), RangeError);
+  assert.throws(() => rankGapStarts([], 0, 5), RangeError);
+});
+test("compare every start against independent zero-filled slices, excluding incomplete histories", () => {
+  const values = crossings.slice();
+  values[32] = null;
+  for (const d of [1, 5, 10]) {
+    const result = rankGapStarts(values, 30, d);
+    const expected = [];
+    for (let m = 9; m + d <= values.length; m++) {
+      if (values.slice(m - 9, m + d).includes(null)) continue;
+      const filled = values.slice();
+      filled[m] = 0;
+      let missed = 0,
+        extra = 0;
+      for (let e = m; e < m + d; e++) {
+        const review = (a) => Math.abs(compareMinutes(a, e).complete) >= 30;
+        if (review(values) && !review(filled)) missed++;
+        if (!review(values) && review(filled)) extra++;
+      }
+      expected.push({ minute: m, missed, extra });
+    }
+    assert.deepEqual(
+      result.sort((a, b) => a.minute - b.minute),
+      expected,
+    );
+  }
+  assert.deepEqual(rankGapStarts(Array(60).fill(null), 30, 5), []);
 });

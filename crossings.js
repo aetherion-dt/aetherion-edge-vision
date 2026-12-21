@@ -11,6 +11,7 @@ import {
   gapTimeline,
   priorityWindow,
   recoveryPlan,
+  rankGapStarts,
   correctionQueue,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
@@ -152,7 +153,90 @@ el("arrival").addEventListener("toggle", () => {
     el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
 });
 let delay = 5;
-function showRecovery(rows, stamp, cutoff, clock) {
+let ranking;
+function showStarts(minute, cutoff, clock) {
+  if (ranking?.cutoff !== cutoff || ranking.delay !== delay) {
+    ranking = { cutoff, delay, list: rankGapStarts(counts, cutoff, delay) };
+  }
+  const list = ranking.list;
+  const index = list.findIndex((r) => r.minute === minute);
+  text(
+    "compareTitle",
+    pick("Compare gap starts", "결측 시작 시각 비교", "欠測開始時刻の比較") +
+      " · " +
+      list.length +
+      " / " +
+      counts.length,
+  );
+  text(
+    "compareRule",
+    pick(
+      "One simulated gap at a time. Only complete pre-recovery windows count. Sort by missed reviews, then added reviews, then earliest start. Selecting a time clears count limits.",
+      "한 번에 한 시각만 가립니다. 복구 전 구간이 모두 있는 시각만 검토 누락 수, 추가 검토 수가 많은 순으로 비교합니다. 동률이면 이른 시각이 먼저입니다. 시각을 바꾸면 입력한 범위가 초기화됩니다.",
+      "毎回1分だけを隠し、復旧前の全区間が揃う時刻を比較します。見逃し、追加確認の多い順で、同数なら早い時刻を優先します。時刻を変えると入力した上下限は消えます。",
+    ),
+  );
+  const label = (r, i) =>
+    i +
+    1 +
+    ". " +
+    clock(r.minute) +
+    " · " +
+    pick("Missed ", "누락 ", "見逃し ") +
+    r.missed +
+    " · " +
+    pick("Added ", "추가 ", "追加 ") +
+    r.extra;
+  const select = el("startChoice");
+  text("startLabel", pick("Selected start", "선택한 시각", "選択した時刻"));
+  select.disabled = !list.length;
+  select.replaceChildren(
+    ...list.map((r, i) => new Option(label(r, i), r.minute)),
+  );
+  if (index < 0) {
+    const excluded = new Option(
+      clock(minute) +
+        " · " +
+        pick("Incomplete coverage", "구간 부족으로 제외", "記録不足で除外"),
+      "",
+    );
+    excluded.disabled = true;
+    select.prepend(excluded);
+  }
+  select.value = index < 0 ? "" : String(minute);
+  function choose(m) {
+    offset = 9;
+    el("cursor").value = m;
+    draw();
+    select.focus({ preventScroll: true });
+    el("startComparison").scrollIntoView({
+      block: "nearest",
+      behavior: "instant",
+    });
+  }
+  select.onchange = () => {
+    if (select.value) choose(Number(select.value));
+  };
+  el("leaders").replaceChildren(
+    ...list.slice(0, 3).map((r, i) => {
+      const b = document.createElement("button");
+      b.textContent = label(r, i);
+      b.setAttribute("aria-pressed", String(i === index));
+      b.onclick = () => choose(r.minute);
+      return b;
+    }),
+  );
+}
+el("startComparison").addEventListener("toggle", () => {
+  if (el("startComparison").open)
+    el("startComparison").scrollIntoView({
+      block: "center",
+      behavior: "instant",
+    });
+});
+function showRecovery(rows, minute, cutoff, clock) {
+  const stamp = clock(minute);
+  showStarts(minute, cutoff, clock);
   text(
     "arrivalTitle",
     pick(
@@ -171,7 +255,7 @@ function showRecovery(rows, stamp, cutoff, clock) {
     button.setAttribute("aria-pressed", String(minutes === delay));
     button.onclick = () => {
       delay = minutes;
-      showRecovery(rows, stamp, cutoff, clock);
+      showRecovery(rows, minute, cutoff, clock);
       el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
     };
   }
@@ -290,7 +374,7 @@ function showTimeline(selected, minute, cutoff, clock) {
     no: pick("Both no", "모두 미달", "両方未満"),
   };
   const rows = gapTimeline(counts, minute, cutoff);
-  showRecovery(rows, clock(minute), cutoff, clock);
+  showRecovery(rows, minute, cutoff, clock);
   const top = priorityWindow(rows);
   const jump = el("topChange");
   jump.disabled = !top;

@@ -305,3 +305,18 @@ export function recoveryPlan(rows, delay) {
   }
   return result;
 }
+
+// Each scenario delays exactly one count. Compare equal exposure only.
+export function rankGapStarts(values, cutoff, delay) {
+  recoveryPlan([], delay);
+  reviewMagnitude(null, cutoff);
+  const ranked = [];
+  for (let minute = 9; minute + delay <= values.length; minute++) {
+    const plan = recoveryPlan(gapTimeline(values, minute, cutoff), delay);
+    if (plan.windows === delay)
+      ranked.push({ minute, missed: plan.missed, extra: plan.extra });
+  }
+  return ranked.sort(
+    (a, b) => b.missed - a.missed || b.extra - a.extra || a.minute - b.minute,
+  );
+}

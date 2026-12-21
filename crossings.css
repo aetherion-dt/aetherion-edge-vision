@@ -607,3 +607,42 @@
   color: var(--dim);
   cursor: default;
 }
+#startComparison {
+  border-block: 1px solid var(--line);
+  margin: 10px 0;
+  padding-bottom: 6px;
+}
+#compareRule,
+#startLabel {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}
+#leaders {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0;
+}
+#leaders button,
+#startChoice {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--dim);
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+#leaders button[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 700;
+}
+#startChoice {
+  font-size: 16px;
+  padding-inline: 5px;
+  margin-top: 4px;
+}
