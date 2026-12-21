@@ -15,6 +15,7 @@ import {
   priorityWindow,
   recoveryPlan,
   rankGapStarts,
+  compareRecoveryWindows,
   correctionQueue,
 } from "./crossings-core.mjs";
 
@@ -676,4 +677,46 @@ test("recovery gains match the changed interval with identical eligible starts",
         assert.equal(r[key], changed.filter((row) => row.state === key).length);
     }
   }
+});
+
+test("one-minute recovery retains the first miss but restores subsequent decisions", () => {
+  const rows = compareRecoveryWindows(gapTimeline(crossings, 52, 30), 5, 1);
+  assert.deepEqual(
+    rows.map((r) => [r.end, r.before, r.after, r.from, r.to]),
+    [
+      [52, "missed", "missed", -3, -3],
+      [53, "extra", "same", -56, -11],
+      [54, "extra", "same", -58, -13],
+      [55, "missed", "same", -8, 37],
+      [56, "missed", "same", -12, 33],
+    ],
+  );
+});
+test("per-window decisions reconcile with both totals and withhold incomplete comparisons", () => {
+  for (const [delay, target] of [
+    [10, 5],
+    [5, 1],
+  ]) {
+    for (const r of rankGapStarts(crossings, 30, delay, target)) {
+      const rows = compareRecoveryWindows(
+        gapTimeline(crossings, r.minute, 30),
+        delay,
+        target,
+      );
+      for (const stage of ["before", "after"])
+        for (const state of ["missed", "extra"])
+          assert.equal(
+            rows.filter((w) => w[stage] === state).length,
+            r[stage][state],
+          );
+    }
+  }
+  const sparse = crossings.slice();
+  sparse[53] = null;
+  assert.equal(compareRecoveryWindows(gapTimeline(sparse, 52, 30), 5, 1), null);
+  assert.equal(
+    compareRecoveryWindows(gapTimeline(crossings, 59, 30), 5, 1),
+    null,
+  );
+  assert.throws(() => compareRecoveryWindows([], 5, null), RangeError);
 });

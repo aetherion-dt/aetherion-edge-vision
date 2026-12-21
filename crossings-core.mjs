@@ -308,11 +308,7 @@ export function recoveryPlan(rows, delay) {
 
 // Each scenario delays exactly one count. Compare equal exposure only.
 export function rankGapStarts(values, cutoff, delay, target = null) {
-  if (
-    target !== null &&
-    (!Number.isInteger(target) || target < 1 || target >= delay)
-  )
-    throw new RangeError("Expected a shorter recovery delay");
+  if (target !== null) checkTarget(delay, target);
   recoveryPlan([], delay);
   reviewMagnitude(null, cutoff);
   const ranked = [];
@@ -337,4 +333,28 @@ export function rankGapStarts(values, cutoff, delay, target = null) {
   return ranked.sort(
     (a, b) => b.missed - a.missed || b.extra - a.extra || a.minute - b.minute,
   );
+}
+
+function checkTarget(delay, target) {
+  if (!Number.isInteger(target) || target < 1 || target >= delay)
+    throw new RangeError("Expected a shorter recovery delay");
+}
+
+// Assess each decision at issue time, before any retrospective correction.
+export function compareRecoveryWindows(rows, delay, target) {
+  checkTarget(delay, target);
+  const original = beforeRecovery(rows, delay);
+  if (original.length !== delay || original.some((r) => r.state === "unknown"))
+    return null;
+  return original.map(({ end, offset, state, filled, original }) => {
+    const restored = 9 - offset >= target;
+    const after = restored ? "same" : state;
+    return {
+      end,
+      before: state,
+      after,
+      from: filled,
+      to: restored ? original : filled,
+    };
+  });
 }

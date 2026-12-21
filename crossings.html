@@ -155,6 +155,20 @@
                   aria-describedby="compareRule"
                 ></select>
                 <output id="gainDetail" aria-live="polite"></output>
+                <details id="decisions" hidden>
+                  <summary id="decisionTitle"></summary>
+                  <small id="decisionNote"></small>
+                  <table aria-labelledby="decisionTitle">
+                    <thead>
+                      <tr>
+                        <th id="issueTime"></th>
+                        <th id="slow"></th>
+                        <th id="fast"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="issued"></tbody>
+                  </table>
+                </details>
               </details>
               <small id="arrivalNote"></small>
             </details>

@@ -678,3 +678,28 @@
   color: var(--accent);
   font-weight: 700;
 }
+#decisions table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+#decisions th:first-child {
+  text-align: left;
+}
+#decisions th,
+#decisions td {
+  padding: 6px 3px;
+  border-bottom: 1px solid var(--line);
+}
+#issued td:not([data-state="same"]) {
+  color: var(--accent);
+  background: var(--chip);
+  font-weight: 700;
+}
+#decisionNote {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}

@@ -12,6 +12,7 @@ import {
   priorityWindow,
   recoveryPlan,
   rankGapStarts,
+  compareRecoveryWindows,
   correctionQueue,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
@@ -155,6 +156,63 @@ el("arrival").addEventListener("toggle", () => {
 let delay = 5;
 let ranking,
   rankGain = false;
+function showDecisions(rows, clock, target) {
+  const panel = el("decisions");
+  panel.hidden = !rows;
+  el("issued").replaceChildren();
+  if (!rows) {
+    panel.open = false;
+    return;
+  }
+  const remaining = rows.filter((r) => r.after !== "same").length;
+  text(
+    "decisionTitle",
+    pick(
+      "Window decisions · still different ",
+      "구간별 판정 · 남은 불일치 ",
+      "区間別判定・不一致の残り ",
+    ) +
+      remaining +
+      " / " +
+      rows.length,
+  );
+  text(
+    "decisionNote",
+    pick(
+      "Each cell compares the review decision at issue time with the complete record. A match can still have a different Δ.",
+      "각 구간 종료 시점의 검토 여부를 원본과 대조합니다. 검토 여부가 일치해도 증감 수치는 다를 수 있습니다.",
+      "各区間の終了時点で確認の要否を実測と照合します。判定が一致しても増減値が異なる場合があります。",
+    ),
+  );
+  text("issueTime", pick("End", "종료", "終了"));
+  const unit = pick(" min", "분", "分");
+  text("slow", delay + unit);
+  text("fast", target + unit);
+  const labels = {
+    same: pick("Match", "일치", "一致"),
+    missed: pick("Missed", "누락", "見逃し"),
+    extra: pick("Added", "추가", "追加"),
+  };
+  for (const r of rows) {
+    const tr = el("issued").insertRow();
+    const head = document.createElement("th");
+    head.scope = "row";
+    head.textContent = clock(r.end);
+    tr.append(head);
+    for (const [state, delta] of [
+      [r.before, r.from],
+      [r.after, r.to],
+    ]) {
+      const cell = tr.insertCell();
+      cell.textContent = labels[state] + " " + signed(delta);
+      cell.dataset.state = state;
+    }
+  }
+}
+el("decisions").addEventListener("toggle", () => {
+  if (el("decisions").open)
+    el("decisions").scrollIntoView({ block: "center", behavior: "instant" });
+});
 function showStarts(minute, cutoff, clock) {
   if (delay === 1) rankGain = false;
   const faster = delay === 10 ? 5 : 1;
@@ -215,6 +273,17 @@ function showStarts(minute, cutoff, clock) {
     ),
   );
   const current = list[index];
+  showDecisions(
+    rankGain && current
+      ? compareRecoveryWindows(
+          gapTimeline(counts, minute, cutoff),
+          delay,
+          faster,
+        )
+      : null,
+    clock,
+    faster,
+  );
   text("gainDetail", "");
   if (rankGain) {
     text(
