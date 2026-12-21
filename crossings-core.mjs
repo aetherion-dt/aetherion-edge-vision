@@ -112,3 +112,30 @@ export function recoveryRanges(sample) {
     increase: inPrior ? below : above,
   };
 }
+
+// A conditional range, never an imputation. Only the missing minute varies.
+export function boundedChange(sample, low, high) {
+  if (
+    !Number.isSafeInteger(low) ||
+    !Number.isSafeInteger(high) ||
+    low < 0 ||
+    high < low
+  )
+    throw new RangeError("Invalid bounds");
+  if (!recoveryRanges(sample)) return null;
+  const { prior, recent } = compareMinutes(sample, 9);
+  const earlier = sample.indexOf(null) < 5;
+  if (!Number.isSafeInteger((earlier ? prior : recent) + high))
+    throw new RangeError("Unsafe count");
+  const min = recent - prior + (earlier ? -high : low);
+  const max = recent - prior + (earlier ? -low : high);
+  const direction =
+    min > 0
+      ? "increase"
+      : max < 0
+        ? "decrease"
+        : min === 0 && max === 0
+          ? "equal"
+          : "hold";
+  return { min, max, direction };
+}

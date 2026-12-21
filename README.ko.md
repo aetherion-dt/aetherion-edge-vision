@@ -63,6 +63,8 @@
 
 **누락된 1분을 복구해야 방향을 알 수 있을까요?** 나머지 9분만 사용해 판단 기준을 계산합니다. 17시 14분의 통행 횟수가 0~41회면 감소, 42회면 동일, 43회 이상이면 증가입니다. 510개 조합 중 41개는 누락값이 0 이상인 한 방향이 바뀌지 않았습니다. 나머지 469개는 결과를 확정하려면 원자료를 확인해야 합니다. 표시한 범위는 누락값의 추정치가 아닙니다.
 
+**누락값 범위로 판단하기**에서 다른 자료로 확인한 최소·최대 통행 횟수를 입력할 수 있습니다. 17시 14분에 43~55회를 가정하면 5분 합계는 1~13회 증가합니다. 범위를 40~55회로 넓히면 2회 감소부터 13회 증가까지 가능하므로 원자료를 확인해야 합니다. 양 끝값을 포함하며, 시점을 바꾸면 입력이 초기화됩니다. 가정한 값은 원본 집계에 반영되지 않습니다.
+
 [![원본은 13회 증가, 0을 넣으면 42회 감소, 모든 관측이 필요하면 판정 보류](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

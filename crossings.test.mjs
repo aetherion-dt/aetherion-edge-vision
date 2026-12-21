@@ -7,6 +7,7 @@ import {
   sensitivity,
   explainChange,
   recoveryRanges,
+  boundedChange,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -174,4 +175,59 @@ test("threshold includes a possible tie at zero and rejects incomplete evidence"
   assert.equal(recoveryRanges(sample), null);
   assert.equal(recoveryRanges(crossings.slice(0, 10)), null);
   assert.throws(() => recoveryRanges([null]), RangeError);
+});
+
+test("conditional changes respect ties, reversed halves, invalid limits and incomplete evidence", () => {
+  const sample = crossings.slice(39, 49);
+  sample[9] = null;
+  for (const [lo, hi, min, max, direction] of [
+    [0, 41, -42, -1, "decrease"],
+    [42, 42, 0, 0, "equal"],
+    [43, 55, 1, 13, "increase"],
+    [42, 43, 0, 1, "hold"],
+    [41, 42, -1, 0, "hold"],
+    [40, 55, -2, 13, "hold"],
+  ])
+    assert.deepEqual(boundedChange(sample, lo, hi), { min, max, direction });
+  for (const [lo, hi] of [
+    [-1, 1],
+    [1, 0],
+    [1, 1.5],
+    [0, Infinity],
+    [0, Number.MAX_SAFE_INTEGER],
+  ])
+    assert.throws(() => boundedChange(sample, lo, hi), RangeError);
+  sample[0] = null;
+  assert.equal(boundedChange(sample, 0, 1), null);
+  sample[9] = 55;
+  assert.deepEqual(boundedChange(sample, 40, 50), {
+    min: 4,
+    max: 14,
+    direction: "increase",
+  });
+});
+test("interval decisions match explicit completion across all 510 omissions", () => {
+  for (let i = 9; i < 60; i++)
+    for (let k = 0; k < 10; k++) {
+      const window = crossings.slice(i - 9, i + 1);
+      window[k] = null;
+      const results = Array.from(
+        { length: 31 },
+        (_, n) => compareMinutes(window.with(k, n + 20), 9).complete,
+      );
+      const signs = new Set(results.map(Math.sign));
+      const direction =
+        signs.size > 1
+          ? "hold"
+          : results[0] > 0
+            ? "increase"
+            : results[0] < 0
+              ? "decrease"
+              : "equal";
+      assert.deepEqual(boundedChange(window, 20, 50), {
+        min: Math.min(...results),
+        max: Math.max(...results),
+        direction,
+      });
+    }
 });

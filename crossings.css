@@ -273,3 +273,47 @@
     font-size: 12px;
   }
 }
+#limits summary {
+  color: var(--accent);
+  min-height: 44px;
+}
+#limitControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+#limitControls label {
+  min-width: 0;
+  font-size: 14px;
+}
+#limitControls input,
+#clearLimits {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+  padding: 6px 9px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--dim);
+  border-radius: 9px;
+}
+#clearLimits {
+  cursor: pointer;
+}
+#decision {
+  display: block;
+  color: var(--accent);
+  margin: 7px 0;
+  font-weight: 650;
+}
+#decision[data-state="empty"] {
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 400;
+}
+#decision:is([data-state="invalid"], [data-state="hold"]) {
+  color: var(--gold);
+}

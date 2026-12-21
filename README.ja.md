@@ -63,6 +63,8 @@
 
 **欠測した1分を復元しなくても増減がわかるでしょうか。** 残る9分の記録だけから判定の境界を求めます。17時14分の通過回数が0〜41回なら減少、42回なら同数、43回以上なら増加です。510通りのうち41通りは、欠測値がゼロ以上であれば方向が変わりませんでした。残る469通りでは判定を確定するために元の記録を確認する必要があります。表示した範囲は欠測値の推定ではありません。
 
+**欠測値の範囲を試す**では、別の資料で確認できた最小回数と最大回数を入力できます。17時14分の通過回数を43〜55回と仮定すると、5分間の合計は1〜13回増えます。40〜55回に広げると、2回の減少から13回の増加まであり得るため、元の記録を確認してください。範囲は両端を含み、時刻を変更すると入力値は消えます。仮定した値で実測値を置き換えることはありません。
+
 [![実測では13回増加、ゼロ補完では42回減少、全件必須では判定保留](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 地点3・毎分の双方向の合計を時刻順に整理・欠測を模擬 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

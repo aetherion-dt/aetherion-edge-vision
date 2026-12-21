@@ -4,6 +4,7 @@ import {
   sensitivity,
   explainChange,
   recoveryRanges,
+  boundedChange,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -74,7 +75,79 @@ function explain(i, clock) {
     ),
   );
 }
+let scenario;
+function bindLimits(sample, stamp, labels) {
+  text(
+    "limitTitle",
+    pick("Try a count range", "누락값 범위로 판단하기", "欠測値の範囲を試す") +
+      " · " +
+      stamp,
+  );
+  text("lowLabel", pick("Minimum", "최소 횟수", "最小回数"));
+  text("highLabel", pick("Maximum", "최대 횟수", "最大回数"));
+  text("clearLimits", pick("Clear", "초기화", "クリア"));
+  const fields = [el("low"), el("high")];
+  const evaluate = () => {
+    const raw = fields.map((f) => f.value.trim());
+    const out = el("decision");
+    out.dataset.state = "empty";
+    if (raw.some((v) => !v)) {
+      text(
+        "decision",
+        pick(
+          "Enter both limits for this minute. Changing the selected minute clears them.",
+          "해당 1분의 하한과 상한을 입력하세요. 시점을 바꾸면 입력값이 초기화됩니다.",
+          "この1分間の下限と上限を入力します。時刻を変えると入力値は消えます。",
+        ),
+      );
+      return;
+    }
+    let answer;
+    try {
+      if (raw.every((v) => /^\d+$/.test(v)))
+        answer = boundedChange(sample, Number(raw[0]), Number(raw[1]));
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+    }
+    if (!answer) {
+      out.dataset.state = "invalid";
+      text(
+        "decision",
+        pick(
+          "Use whole numbers with 0 ≤ minimum ≤ maximum.",
+          "0 이상의 정수를 최소, 최대 순서로 입력하세요.",
+          "0以上の整数を最小、最大の順に入力してください。",
+        ),
+      );
+      return;
+    }
+    const { min, max, direction } = answer;
+    out.dataset.state = direction;
+    const span = min === max ? signed(min) : signed(min) + " … " + signed(max);
+    text(
+      "decision",
+      pick("Scenario Δ ", "가정한 증감 ", "仮定した差 ") +
+        span +
+        " · " +
+        (labels[direction] ??
+          pick("Check source", "원자료 확인 필요", "原記録を要確認")),
+    );
+  };
+  fields.forEach((f) => (f.oninput = evaluate));
+  el("clearLimits").onclick = () => {
+    fields.forEach((f) => (f.value = ""));
+    evaluate();
+    fields[0].focus();
+  };
+  evaluate();
+}
 function showRanges(end, stamp) {
+  const key = masked ? end + ":" + offset : null;
+  if (scenario !== key) {
+    el("low").value = el("high").value = "";
+    scenario = key;
+  }
+  el("limits").hidden = !masked;
   el("bounds").hidden = !masked;
   if (!masked) return;
   const sample = counts.slice(end - 9, end + 1);
@@ -85,6 +158,7 @@ function showRanges(end, stamp) {
     equal: pick("Tie", "동일", "同数"),
     increase: pick("Increase", "증가", "増加"),
   };
+  bindLimits(sample, stamp, labels);
   const stable = Object.values(ranges).filter(Boolean).length === 1;
   text(
     "boundTitle",
