@@ -51,6 +51,16 @@
 
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
+## [1분이 빠지면 증가가 감소로 보일까요?](https://vision.atrn.ai/crossings.html?lang=ko)
+
+멜버른 현지 시각 17시 14분에 끝나는 두 5분 구간에서 통행 횟수는 **157회에서 170회**로 늘었습니다. 마지막 1분의 55회를 가리고 빈칸에 0을 넣으면 **13회 증가가 42회 감소**로 바뀝니다. 가린 값을 복원하거나 다음 역전 사례로 이동해 보세요.
+
+실외 센서의 한 시간 기록을 1분씩 옮겨 가며 같은 실험을 반복했습니다. 10분 구간 51개 중 25개에서 증가가 감소로 바뀌었습니다. 각 구간은 서로 겹칩니다. 영상 추론과 별개인 집계 실험으로, 같은 사람의 반복 통행이 포함될 수 있습니다. 재실 인원이나 검출 정확도를 판단할 수 없습니다.
+
+[![원본은 13회 증가, 0을 넣으면 42회 감소, 모든 관측이 필요하면 판정 보류](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
+
+<sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
+
 ## 합성 창고에서도 실험하기
 
 **팔레트 너머 작업자 네 명이 보이시나요?** 합성 창고에서 한 구역을 골라 전체 화면과 확대 화면에 같은 모델을 실행해 보세요.

@@ -195,6 +195,11 @@
     [
       ["Clocks & inputs", "시각과 입력 조건", "時刻と入力条件"],
       [
+        "crossings",
+        ["Pedestrian counts", "보행량과 결측", "通過回数と欠測"],
+        "M4 20V9h3v11z M11 20V4h3v16z M18 20V12h3v8z",
+      ],
+      [
         "clocks",
         ["Three clocks", "세 가지 시각", "三つの時刻"],
         "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2",

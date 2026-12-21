@@ -51,6 +51,16 @@ Each count measures whether the same local number appears one second later for a
 
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
+## [Can one missing minute reverse the trend?](https://vision.atrn.ai/crossings.html?lang=en)
+
+At 17:14 in Melbourne, crossings rose from **157 to 170** across two five-minute windows. Hide the final 55 crossings and fill the gap with zero. The apparent change flips from **+13 to −42**. Restore the minute or jump to the next reversal.
+
+We repeated the same intervention in all 51 overlapping ten-minute windows. An increase became a decrease in 25. These windows share observations. This is a sensitivity check on one recorded hour of outdoor sensor totals, independent of video inference. Repeat crossings count. The data cannot establish occupancy or detector accuracy.
+
+[![The original increase of 13 becomes an apparent drop of 42. The complete-window rule withholds the result.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
+
+<sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · Site 3 · Combined minute totals in time order · Simulated gap · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
+
 ## Try the synthetic warehouse
 
 **Can you find the four workers behind the pallets?** Choose one region in this synthetic warehouse, then run the same person detector twice, once on the full image and once on your crop.

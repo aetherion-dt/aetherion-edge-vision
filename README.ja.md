@@ -51,6 +51,16 @@
 
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
+## [1分の欠測で増加が減少に見える？](https://vision.atrn.ai/crossings.html?lang=ja)
+
+メルボルン現地時間17時14分までの10分間を前後半に分けると、通過回数は**157回から170回**に増えました。最後の1分間の55回を隠し、欠測をゼロで埋めると、**13回の増加が42回の減少**に変わります。元の値に戻すか、次の逆転例に移動できます。
+
+屋外センサーの1時間分の記録で、10分間の区間を1分ずつずらして調べました。重なり合う51区間のうち25区間で増加が減少に転じました。映像推論とは別の集計実験です。同じ人の再通過を含むため、在室人数や検出精度の評価には使えません。
+
+[![実測では13回増加、ゼロ補完では42回減少、全件必須では判定保留](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
+
+<sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 地点3・毎分の双方向の合計を時刻順に整理・欠測を模擬 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
+
 ## 合成した倉庫でも試す
 
 **パレットの向こうにいる4人が見えますか？** 合成した倉庫の映像から1区画を選び、画面全体と拡大した部分に同じ人物検出モデルをかけてみてください。

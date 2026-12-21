@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Hide one minute in a recorded public pedestrian count. Compare zero filling and withholding a five-minute trend in Aetherion Edge Vision."
+    />
+    <title>Missing pedestrian counts · Aetherion Edge Vision</title>
+    <link rel="canonical" href="https://vision.atrn.ai/crossings.html" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="crossings.css" />
+  </head>
+  <body>
+    <main id="crossings" translate="no">
+      <div class="pair">
+        <a id="home" href="./">← Aetherion Edge Vision</a
+        ><small id="record"></small>
+      </div>
+      <h1 id="question"></h1>
+      <p id="context"></p>
+      <section id="experiment" hidden>
+        <div class="pair">
+          <strong id="clock"></strong><span id="coverage"></span>
+        </div>
+        <div id="plot" role="img"></div>
+        <div class="pair"><span id="left"></span><span id="right"></span></div>
+        <label for="cursor" id="minuteLabel"></label>
+        <input
+          type="range"
+          id="cursor"
+          min="9"
+          max="59"
+          value="48"
+          aria-describedby="outcome"
+        />
+        <div id="cards">
+          <div><span id="observed"></span><b id="reference"></b></div>
+          <div><span id="fill"></span><b id="biased"></b></div>
+          <div><span id="strict"></span><b id="result"></b></div>
+        </div>
+        <div id="actions">
+          <button id="mask" aria-pressed="true"></button
+          ><button id="jump"></button>
+        </div>
+        <p id="outcome" role="status"></p>
+      </section>
+      <p id="error" role="alert"></p>
+      <details>
+        <summary id="method"></summary>
+        <p id="explain"></p>
+        <p id="sweep"></p>
+      </details>
+      <footer>
+        <a
+          href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/"
+          >City of Melbourne · Pedestrian Counting System – Past Hour (counts
+          per minute)</a
+        >
+        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+        <a href="outputs/crossings.json">JSON</a>
+        <p id="credit"></p>
+      </footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script type="module" src="crossings.js"></script>
+  </body>
+</html>
