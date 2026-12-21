@@ -8,6 +8,7 @@ import {
   reviewMagnitude,
   reviewDifferences,
   durationStudy,
+  gapTimeline,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -142,7 +143,75 @@ function revealOutages() {
   if (el("outages").open)
     el("outages").scrollIntoView({ block: "center", behavior: "instant" });
 }
-el("outages").addEventListener("toggle",revealOutages);
+el("outages").addEventListener("toggle", revealOutages);
+function showTimeline(selected, minute, cutoff, clock) {
+  text(
+    "timelineTitle",
+    pick("Follow one gap", "결측 1분 추적", "欠測した1分を追う") +
+      " · " +
+      clock(minute) +
+      " · |Δ| ≥ " +
+      cutoff,
+  );
+  text(
+    "timelineNote",
+    pick(
+      "Choose an end time to keep the same simulated gap and slide the window. Only recorded windows are shown. The last row marks exit if observed.",
+      "종료 시각을 누르면 같은 1분을 가린 채 비교 구간이 이동합니다. 저장 범위 안에서만 표시하며 결측이 구간을 벗어나면 마지막 행에 표시합니다.",
+      "終了時刻を選ぶと、同じ1分を隠したまま比較区間が移ります。記録がある範囲で、欠測が区間から外れた時点まで表示します。",
+    ),
+  );
+  text("endTime", pick("End", "종료", "終了"));
+  text("realDelta", pick("Recorded", "원본", "実測"));
+  text("zeroDelta", pick("Zero fill", "0 대입", "ゼロ補完"));
+  text("stepResult", pick("Review", "검토 결과", "確認結果"));
+  const labels = {
+    unknown: pick("Unknown", "보류", "保留"),
+    outside: pick("Gap out", "구간 이탈", "区間外"),
+    missed: pick("Missed", "누락", "見逃し"),
+    extra: pick("Added", "추가", "追加"),
+    yes: pick("Both yes", "모두 대상", "両方対象"),
+    no: pick("Both no", "모두 미달", "両方未満"),
+  };
+  el("steps").replaceChildren(
+    ...gapTimeline(counts, minute, cutoff).map((row) => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      tr.append(th);
+      th.scope = "row";
+      tr.dataset.state = row.state;
+      if (row.offset >= 0 && row.original !== null) {
+        const button = document.createElement("button");
+        button.textContent = clock(row.end);
+        if (row.end === selected) button.setAttribute("aria-current", "time");
+        button.onclick = () => {
+          offset = row.offset;
+          el("cursor").value = row.end;
+          draw();
+          el("steps")
+            .querySelector("[aria-current]")
+            .focus({ preventScroll: true });
+        };
+        th.append(button);
+      } else th.textContent = clock(row.end);
+      for (const value of [row.original, row.filled])
+        tr.insertCell().textContent = value === null ? "—" : signed(value);
+      tr.insertCell().textContent =
+        labels[
+          row.state === "same"
+            ? Math.abs(row.original) >= cutoff
+              ? "yes"
+              : "no"
+            : row.state
+        ];
+      return tr;
+    }),
+  );
+}
+el("timeline").addEventListener("toggle", () => {
+  if (el("timeline").open)
+    el("timeline").scrollIntoView({ block: "nearest", behavior: "instant" });
+});
 function showImpact(cutoff) {
   el("impact").hidden = cutoff === null;
   if (cutoff === null) return;
@@ -158,6 +227,7 @@ function showImpact(cutoff) {
     extra: pick("Added", "추가 검토", "追加確認"),
   };
   const minutes = (k) => time.format(start + k * 60000);
+  showTimeline(end, end - 9 + offset, cutoff, minutes);
   text(
     "impactTitle",
     pick("Zero-fill trials", "0 대입 모의 실험", "ゼロ補完試験") +

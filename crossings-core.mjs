@@ -219,3 +219,39 @@ export function durationStudy(values, cutoff) {
     };
   });
 }
+
+// Keep one missing timestamp fixed as the two five-minute periods slide.
+// Include the first window after it leaves, if recorded. Never pad the hour.
+export function gapTimeline(values, minute, cutoff) {
+  if (!Number.isInteger(minute) || minute < 0 || minute >= values.length)
+    throw new RangeError("Invalid minute");
+  if (!Number.isSafeInteger(cutoff) || cutoff < 1)
+    throw new RangeError("Invalid cutoff");
+  const rows = [];
+  for (
+    let end = Math.max(9, minute);
+    end <= Math.min(values.length - 1, minute + 10);
+    end++
+  ) {
+    const offset = minute + 9 - end;
+    const original = compareMinutes(values, end).complete;
+    const filled =
+      original === null
+        ? null
+        : offset < 0
+          ? original
+          : compareMinutes(values, end, true, offset).filled;
+    const state =
+      original === null
+        ? "unknown"
+        : offset < 0
+          ? "outside"
+          : Math.abs(original) >= cutoff === Math.abs(filled) >= cutoff
+            ? "same"
+            : Math.abs(original) >= cutoff
+              ? "missed"
+              : "extra";
+    rows.push({ end, offset, original, filled, state });
+  }
+  return rows;
+}

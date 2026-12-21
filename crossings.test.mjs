@@ -11,6 +11,7 @@ import {
   reviewMagnitude,
   reviewDifferences,
   durationStudy,
+  gapTimeline,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -426,4 +427,66 @@ test("a missing baseline is excluded for all lengths and impossible strata have 
   });
   for (const d of [0, 6, 1.5])
     assert.throws(() => reviewDifferences(crossings, 10, d), RangeError);
+});
+
+test("one fixed gap switches from missed to extra before leaving the window", () => {
+  const rows = gapTimeline(crossings, 48, 30);
+  assert.deepEqual(
+    rows.slice(1, 3).map((r) => [r.original, r.filled, r.state]),
+    [
+      [31, -24, "missed"],
+      [12, -43, "extra"],
+    ],
+  );
+  assert.deepEqual(rows.at(-1), {
+    end: 58,
+    offset: -1,
+    original: 39,
+    filled: 39,
+    state: "outside",
+  });
+});
+test("each fixed minute follows an independent rolling sum through both halves", () => {
+  for (let i = 0; i < crossings.length; i++) {
+    const rows = gapTimeline(crossings, i, 10);
+    assert.equal(rows[0].end, Math.max(9, i));
+    assert.equal(rows.at(-1).end, Math.min(i + 10, 59));
+    const copy = crossings.slice();
+    copy[i] = 0;
+    for (const [k, r] of rows.entries()) {
+      assert.equal(r.end, rows[0].end + k);
+      const diff = (a) =>
+        a
+          .slice(r.end - 9, r.end + 1)
+          .reduce((v, n, j) => v + (j < 5 ? -n : n), 0);
+      assert.equal(r.original, diff(crossings));
+      assert.equal(r.filled, diff(copy));
+      assert.equal(r.end - 9 + r.offset, i);
+      const review = Math.abs(r.original) >= 10,
+        simulated = Math.abs(r.filled) >= 10;
+      assert.equal(
+        r.state,
+        r.end === i + 10
+          ? "outside"
+          : review === simulated
+            ? "same"
+            : review
+              ? "missed"
+              : "extra",
+      );
+    }
+  }
+});
+test("source gaps withhold decisions, observed zero remains valid and inputs are checked", () => {
+  const data = Array(20).fill(0);
+  data[9] = null;
+  const rows = gapTimeline(data, 9, 10);
+  assert.ok(
+    rows.slice(0, 10).every((r) => r.state === "unknown" && r.filled === null),
+  );
+  assert.equal(rows.at(-1).state, "outside");
+  data[9] = 0;
+  assert.equal(gapTimeline(data, 9, 10)[0].state, "same");
+  assert.throws(() => gapTimeline(data, 20, 10), RangeError);
+  assert.throws(() => gapTimeline(data, 0, 0), RangeError);
 });

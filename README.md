@@ -69,6 +69,8 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Missed** and **Added** jump to the next disagreement between recorded and zero-filled decisions. At a cutoff of 10 crossings, zero filling removed 66 reviews, added 138 and left 306 decisions unchanged across 510 simulated omissions. For example, a rise of 31 became a drop of 4, below the cutoff. These overlapping comparisons count review decisions, not incidents. The sweep uses the cutoff alone, independently of any assumed count range.
 
+**Follow one gap** keeps the simulated omission at 17:14 as you select successive window ends. Set the cutoff to 30. At 17:15, +31 becomes −24 and a review is missed. At 17:16, +12 becomes −43 and a review is added. At 17:24 the missing minute leaves the window and both changes are +39.
+
 **Consecutive gaps** compares zero filling for one to five consecutive missing minutes. At a cutoff of 10, a two-minute gap removed a review in 5 of 408 trials (1.2%) within one five-minute period and 9 of 51 (17.6%) spanning the boundary. Each percentage uses all eligible placements in its row, including trials below the original cutoff. The windows overlap and cover a single recorded hour. These shares describe this simulation only.
 
 [![A two-minute gap spanning both periods removes 9 reviews and adds 7 in 51 simulations.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)

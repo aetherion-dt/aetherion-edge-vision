@@ -472,3 +472,49 @@
     padding: 8px 1px;
   }
 }
+#timeline {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  scroll-margin-block: 12px;
+}
+#timelineNote {
+  display: block;
+  font-size: 13px;
+  color: var(--dim);
+}
+#timeline table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#timeline th:first-child {
+  text-align: center;
+}
+#timeline th,
+#timeline td {
+  padding: 2px;
+  border-bottom: 1px solid var(--line);
+}
+#steps button {
+  min-height: 44px;
+  min-width: 60px;
+  font: inherit;
+  background: transparent;
+  color: var(--accent);
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  border-radius: 8px;
+}
+#steps button[aria-current] {
+  background: var(--chip);
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+#steps tr:is([data-state="missed"], [data-state="extra"]) td:last-child {
+  font-weight: 750;
+  color: var(--accent);
+  background: var(--chip);
+}

@@ -104,6 +104,21 @@
               aria-live="polite"
             ></output>
             <small id="impactHint"></small>
+            <details id="timeline">
+              <summary id="timelineTitle"></summary>
+              <small id="timelineNote"></small>
+              <table aria-labelledby="timelineTitle">
+                <thead>
+                  <tr>
+                    <th id="endTime"></th>
+                    <th id="realDelta"></th>
+                    <th id="zeroDelta"></th>
+                    <th id="stepResult"></th>
+                  </tr>
+                </thead>
+                <tbody id="steps"></tbody>
+              </table>
+            </details>
             <details id="outages">
               <summary id="outageTitle"></summary>
               <div
