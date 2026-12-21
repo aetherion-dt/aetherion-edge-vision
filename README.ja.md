@@ -57,6 +57,8 @@
 
 屋外センサーの1時間分の記録で、10分間の区間を1分ずつずらして調べました。重なり合う51区間のうち25区間で増加が減少に転じました。映像推論とは別の集計実験です。同じ人の再通過を含むため、在室人数や検出精度の評価には使えません。
 
+**棒を選ぶと欠測の位置が変わります。** 最初の画面の実測値は13回の増加です。最初の1分をゼロで埋めると54回の増加、最後の1分なら42回の減少になります。各区間で10か所を1か所ずつ隠したところ、**510通りのうち210通り**で増減が逆転しました。差がゼロの場合は逆転に含めていません。欠測位置の影響を調べたもので、実際の障害発生率を示すものではありません。
+
 [![実測では13回増加、ゼロ補完では42回減少、全件必須では判定保留](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 地点3・毎分の双方向の合計を時刻順に整理・欠測を模擬 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

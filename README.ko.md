@@ -57,6 +57,8 @@
 
 실외 센서의 한 시간 기록을 1분씩 옮겨 가며 같은 실험을 반복했습니다. 10분 구간 51개 중 25개에서 증가가 감소로 바뀌었습니다. 각 구간은 서로 겹칩니다. 영상 추론과 별개인 집계 실험으로, 같은 사람의 반복 통행이 포함될 수 있습니다. 재실 인원이나 검출 정확도를 판단할 수 없습니다.
 
+**막대를 선택하면 결측 위치가 바뀝니다.** 첫 화면의 원본은 13회 증가입니다. 첫 1분을 0으로 채우면 54회 증가, 마지막 1분을 0으로 채우면 42회 감소로 나타납니다. 구간마다 열 위치를 한 번씩 가려 본 **510개 조합 중 210개**에서 증감 방향이 뒤집혔습니다. 변화량이 0인 경우는 역전에서 제외했습니다. 이 수치는 결측 위치에 따른 민감도를 보여줍니다. 실제 장애 발생률을 추정한 값은 아닙니다.
+
 [![원본은 13회 증가, 0을 넣으면 42회 감소, 모든 관측이 필요하면 판정 보류](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

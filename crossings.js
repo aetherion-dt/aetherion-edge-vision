@@ -1,4 +1,4 @@
-import { compareMinutes, reversals } from "./crossings-core.mjs";
+import { compareMinutes, reversals, sensitivity } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
 const pick = (en, ko, ja) =>
@@ -12,12 +12,28 @@ const time = new Intl.DateTimeFormat("en-GB", {
 let counts,
   start,
   cases,
+  offset = 9,
   masked = true;
 function draw() {
   const i = Number(el("cursor").value);
   const clock = (k) => time.format(start + 60000 * k);
   const base = compareMinutes(counts, i),
-    trial = compareMinutes(counts, i, masked);
+    trial = compareMinutes(counts, i, masked, offset);
+  const omitted = i - 9 + offset;
+  const { low, high, flips } = sensitivity(counts, i);
+  const span = signed(low) + " … " + signed(high);
+  text(
+    "sensitivity",
+    pick(
+      "One zero at each position · " +
+        span +
+        " · " +
+        flips +
+        "/10 reverse direction",
+      "1분씩 0 대입 · 증감 " + span + "회 · 10곳 중 " + flips + "곳에서 역전",
+      "1分ずつゼロ補完 · 差 " + span + "回 · 10か所中" + flips + "か所で逆転",
+    ),
+  );
   text(
     "clock",
     clock(i - 9) +
@@ -41,52 +57,60 @@ function draw() {
       : signed(trial.complete),
   );
   const bars = counts.slice(i - 9, i + 1);
-  const labels = [];
-  el("plot").replaceChildren(
-    ...bars.map((n, k) => {
-      const bar = document.createElement("div"),
-        label = document.createElement("span");
-      if (k === 9 && masked) bar.className = "gap";
-      label.textContent = n;
-      labels.push(clock(i - 9 + k) + " " + n);
-      bar.style.height = (80 * n) / Math.max(...bars, 1) + "%";
-      bar.append(label);
-      return bar;
-    }),
-  );
-  el("plot").setAttribute("aria-label", labels.join(", "));
+  bars.forEach((n, k) => {
+    let bar = el("plot").children[k];
+    if (!bar) {
+      bar = document.createElement("button");
+      bar.append(document.createElement("span"));
+      bar.onclick = () => {
+        offset = k;
+        masked = true;
+        draw();
+      };
+      el("plot").append(bar);
+    }
+    const selected = masked && offset === k;
+    bar.classList.toggle("gap", selected);
+    bar.setAttribute("aria-pressed", String(selected));
+    bar.setAttribute(
+      "aria-label",
+      pick("Hide ", "가리기 ", "隠す ") + clock(i - 9 + k) + " · " + n,
+    );
+    bar.firstChild.textContent = n;
+    bar.style.setProperty("--height", (80 * n) / Math.max(...bars, 1) + "%");
+  });
   el("cursor").setAttribute("aria-valuetext", clock(i));
   el("mask").setAttribute("aria-pressed", String(masked));
   text(
     "mask",
     masked
       ? pick("Restore minute", "1분 복원", "1分を戻す")
-      : pick("Hide last minute", "마지막 1분 가리기", "最後の1分を隠す"),
+      : pick("Hide minute", "1분 가리기", "1分を隠す"),
   );
   text(
     "outcome",
     masked
       ? pick(
           "Simulated gap at " +
-            clock(i) +
+            clock(omitted) +
             ". Replacing " +
-            counts[i] +
+            counts[omitted] +
             " crossings with zero shifts the change from " +
             signed(base.complete) +
             " to " +
             signed(trial.filled) +
             ".",
-          clock(i) +
+          clock(omitted) +
             " 모의 결측 · 통행 " +
-            counts[i] +
+            counts[omitted] +
             "회를 0으로 채우면 증감이 " +
             signed(base.complete) +
             "회에서 " +
             signed(trial.filled) +
             "회로 바뀝니다.",
-          clock(i) +
+          clock(omitted) +
             "の模擬欠測。通過" +
-            counts[i] +
+            counts[omitted] +
             "回をゼロで埋めると、増減は" +
             signed(base.complete) +
             "回から" +
@@ -117,9 +141,9 @@ function render() {
   text(
     "context",
     pick(
-      "Compare two five-minute totals. The bars show measured crossings, including the striped minute hidden in the test.",
-      "5분씩 두 구간을 비교합니다. 막대는 원래 통행 횟수이고 빗금은 실험에서 가린 1분입니다.",
-      "5分ずつの合計を比較します。棒は実際の通過回数、斜線は実験で隠した1分です。",
+      "Select a bar to hide one minute. Stripes mark the simulated gap. Labels show the recorded totals.",
+      "막대를 눌러 가릴 1분을 선택하세요. 빗금은 모의 결측이고 숫자는 원래 통행 횟수입니다.",
+      "棒を選んで1分間の欠測を試せます。斜線は模擬欠測、数値は元の通過回数です。",
     ),
   );
   text("minuteLabel", pick("Window end", "비교 종료 시각", "比較終了時刻"));
@@ -172,6 +196,7 @@ el("mask").onclick = () => {
 el("jump").onclick = () => {
   el("cursor").value =
     cases.find((n) => n > Number(el("cursor").value)) ?? cases[0];
+  offset = 9;
   masked = true;
   draw();
 };

@@ -1,8 +1,10 @@
-// Each array position is one full minute. The last position in the selected
-// window is the only sample removed in the counterfactual.
-export function compareMinutes(values, end, hideLast = false) {
+// Each array position is one full minute. Default to the original last-minute test.
+export function compareMinutes(values, end, hide = false, offset = 9) {
   if (
     !Array.isArray(values) ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    offset > 9 ||
     !Number.isInteger(end) ||
     end < 9 ||
     end >= values.length
@@ -13,7 +15,7 @@ export function compareMinutes(values, end, hideLast = false) {
     if (n !== null && (!Number.isSafeInteger(n) || n < 0))
       throw new TypeError("Expected a count or null");
   }
-  if (hideLast) sample[9] = null;
+  if (hide) sample[offset] = null;
   const total = (part) => part.reduce((a, v) => a + (v ?? 0), 0);
   const prior = total(sample.slice(0, 5));
   const recent = total(sample.slice(5));
@@ -35,4 +37,19 @@ export function reversals(values) {
     if (recorded > 0 && masked < 0) ends.push(i);
   }
   return ends;
+}
+
+// Independently omit each minute once. Ties do not count as reversals.
+export function sensitivity(values, end) {
+  const base = compareMinutes(values, end).complete;
+  if (base === null) return null;
+  const changes = Array.from(
+    { length: 10 },
+    (_, k) => compareMinutes(values, end, true, k).filled,
+  );
+  return {
+    low: Math.min(...changes),
+    high: Math.max(...changes),
+    flips: changes.filter((d) => base * d < 0).length,
+  };
 }

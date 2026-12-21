@@ -46,7 +46,14 @@
     transparent 50.1%
   );
 }
-#plot div {
+#plot button {
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
   flex: 1;
   position: relative;
   text-align: center;
@@ -54,26 +61,27 @@
 }
 #plot span {
   position: absolute;
-  bottom: 100%;
+  bottom: var(--height);
   left: 0;
   right: 0;
   font-size: 13px;
   font-weight: 700;
 }
-#plot div:nth-child(5) {
+#plot button:nth-child(5) {
   margin-right: 2%;
 }
-#plot div:before {
+#plot button:before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
+  height: var(--height);
   border-radius: 6px 6px 0 0;
   background: var(--violet);
 }
-#plot div:nth-child(n + 6):before {
+#plot button:nth-child(n + 6):before {
   background: var(--accent);
 }
-#plot div.gap:before {
+#plot button.gap:before {
   background: repeating-linear-gradient(
     135deg,
     transparent 0 5px,
@@ -179,4 +187,17 @@
   #plot span {
     font-size: 12px;
   }
+}
+
+#plot button:hover,
+#plot button:focus-visible {
+  background: var(--chip);
+}
+#plot button.gap span,
+#crossings #sensitivity {
+  color: var(--gold);
+}
+#crossings #sensitivity {
+  font-size: 14px;
+  margin: 8px 0;
 }

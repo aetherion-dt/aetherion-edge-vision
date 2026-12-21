@@ -57,6 +57,8 @@ At 17:14 in Melbourne, crossings rose from **157 to 170** across two five-minute
 
 We repeated the same intervention in all 51 overlapping ten-minute windows. An increase became a decrease in 25. These windows share observations. This is a sensitivity check on one recorded hour of outdoor sensor totals, independent of video inference. Repeat crossings count. The data cannot establish occupancy or detector accuracy.
 
+**Select any bar** to move the simulated gap. In the opening example the recorded change is +13. Zeroing the first minute gives +54, while zeroing the last gives −42. We tried each of ten positions separately in each window. In **210 of 510 trials** the sign flipped. Ties were excluded from the reversal count. This measures sensitivity to the position of one omission, not the frequency of real outages.
+
 [![The original increase of 13 becomes an apparent drop of 42. The complete-window rule withholds the result.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · Site 3 · Combined minute totals in time order · Simulated gap · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

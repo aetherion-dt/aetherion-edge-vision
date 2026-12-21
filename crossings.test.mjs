@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { compareMinutes, reversals } from "./crossings-core.mjs";
+import { compareMinutes, reversals, sensitivity } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
   readFileSync(new URL("outputs/crossings.json", import.meta.url), "utf8"),
@@ -50,4 +50,37 @@ test("zeros remain valid, ties do not reverse, missing values block comparisons"
   assert.throws(() => compareMinutes(ten, 8));
   ten[3] = -1;
   assert.throws(() => compareMinutes(ten, 9));
+});
+
+test("all 510 position trials match direct subtraction without altering the recording", () => {
+  const frozen = Object.freeze([...crossings]);
+  let flips = 0;
+  for (let end = 9; end < 60; end++) {
+    const raw = compareMinutes(frozen, end).complete;
+    const expected = [];
+    for (let k = 0; k < 10; k++) {
+      const masked = compareMinutes(frozen, end, true, k);
+      const delta = raw + (k < 5 ? 1 : -1) * frozen[end - 9 + k];
+      assert.equal(masked.filled, delta);
+      assert.equal(masked.complete, null);
+      expected.push(delta);
+    }
+    const count = expected.filter((d) => raw * d < 0).length;
+    assert.deepEqual(sensitivity(frozen, end), {
+      low: Math.min(...expected),
+      high: Math.max(...expected),
+      flips: count,
+    });
+    flips += count;
+  }
+  assert.equal(flips, 210);
+  assert.deepEqual(sensitivity(frozen, 48), { low: -42, high: 54, flips: 5 });
+});
+test("position sweep excludes ties and requires a complete baseline", () => {
+  const flat = Array(10).fill(3);
+  assert.equal(sensitivity(flat, 9).flips, 0);
+  for (const pos of [-1, 10, 2.5])
+    assert.throws(() => compareMinutes(flat, 9, true, pos), RangeError);
+  flat[1] = null;
+  assert.equal(sensitivity(flat, 9), null);
 });
