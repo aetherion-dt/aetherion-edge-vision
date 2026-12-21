@@ -293,6 +293,8 @@ FIRESENSEで炎のある **11本すべて** にFlame 640とFire Viewer YOLO26s 9
 | [入力条件を変えて検出器を比べる](docs/walkthrough/detectors.ja.md) | [圧縮条件を切り替える](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=ja#quality) |
 | [ローカル実行、検証、配布ファイルの作成](docs/walkthrough/local.ja.md) | [端末で測定](https://vision.atrn.ai/devices.html?lang=ja) |
 
+**端末の遅延測定**は公開画像3枚を繰り返し使用します。各モデル12回では順位法のP95は最大値と一致します。120回を選ぶとP95（昇順の114番目）と遅い方の6回の平均を別々に表示します。比較画面で120回の測定ファイルを開くと、12回の参考値は非表示になります。
+
 [画面の移動とショートカット](docs/explore.ja.md)　·　[複数人を追跡](https://vision.atrn.ai/browser.html?model=multi&lang=ja)　·　[被験者の分割とイベント単位の評価](research/validation-protocol.ja.md)　·　[実験ノート](docs/notebook.ja.md)
 
 ## ローカルで動かす

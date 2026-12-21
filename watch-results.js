@@ -23,12 +23,16 @@
         if (
           r?.model !== ["YOLO26n", "YOLO26s"][i] ||
           !Array.isArray(r.ms) ||
-          r.ms.length !== 12 ||
+          ![12, 120].includes(r.ms.length) ||
+          r.ms.length !== d.rows[0].ms.length ||
           !r.ms.every((v) => Number.isFinite(v) && v >= 0 && v < 90000)
         )
           return false;
         const timings = r.ms.slice().sort((x, y) => x - y);
-        return r.p50 === timings[5] && r.p95 === timings[11];
+        return (
+          r.p50 === timings[timings.length / 2 - 1] &&
+          r.p95 === timings[Math.ceil(timings.length * 0.95) - 1]
+        );
       })
     );
   }
@@ -100,15 +104,15 @@
       body = elem("div", null, "deviceBars");
     function update() {
       const a = sample.runs[names2[selected]];
+      const extended = local?.n === 120;
+      const visible = extended ? [null, local] : [a, local];
       const key = tail ? "p95" : "p50",
         max = Math.max(
           1,
-          ...[a, local]
-            .filter(Boolean)
-            .flatMap((r) => r.rows.map((x) => x[key])),
+          ...visible.filter(Boolean).flatMap((r) => r.rows.map((x) => x[key])),
         );
       body.replaceChildren();
-      for (const [ix, r] of [a, local].entries()) {
+      for (const [ix, r] of visible.entries()) {
         if (!r) continue;
         body.append(
           elem(
@@ -122,6 +126,25 @@
           body.append(bar(model, row[key], max, row[key] + " ms", i)),
         );
       }
+      body.append(
+        elem(
+          "p",
+          extended
+            ? t(
+                "n = 120 · Local only. The 12-run reference is hidden.",
+                "120회 측정 · 표본 수가 다른 12회 기준값은 숨겼습니다.",
+                "120回の測定結果のみ表示。標本数が異なる12回の参考値は非表示です。",
+              )
+            : t(
+                "n = 12 · P95 is the maximum. Too few samples to resolve the slowest 5%.",
+                "12회 측정 · P95는 최댓값입니다. 가장 느린 5%를 구분하기에는 표본이 부족합니다.",
+                "12回の測定ではP95は最大値です。遅い方の5%を区別するには標本不足です。",
+              ),
+        ),
+      );
+      [...switches.children]
+        .slice(0, 2)
+        .forEach((b) => (b.disabled = extended));
       [...switches.children].forEach((b, i) =>
         b.setAttribute(
           "aria-pressed",
@@ -166,6 +189,7 @@
         const d = JSON.parse(await f.text());
         if (!valid(d)) throw Error();
         local = {
+          n: d.rows[0].ms.length,
           rows: d.rows.map(({ model, p50, p95 }) => ({ model, p50, p95 })),
         };
         message.textContent = t(
@@ -198,9 +222,9 @@
       elem(
         "p",
         t(
-          "One warm-up and 12 samples per model, including image transfer. These smaller models use a separate test. Open the benchmark in a new tab, save JSON, then compare here. Files stay in this tab.",
-          "상단 실험과 별개로 모델별 1회 예열 뒤 이미지 전달을 포함해 12번 측정했습니다. 새 탭에서 측정하고 JSON을 저장해 여기서 비교하세요. 파일은 이 탭에서만 처리합니다.",
-          "上の実験とは別に、各モデルで予備実行1回の後に画像転送を含め12回測定しました。新しいタブで測定して JSON を保存し、ここで比較できます。ファイルはこのタブ内で処理します。",
+          "Reference runs use one warm-up and 12 samples per model, including image transfer. These smaller models use a separate test. Open the benchmark in a new tab, save JSON, then compare here. Files stay in this tab.",
+          "기준값은 모델별 1회 예열 뒤 이미지 전달을 포함해 12번 측정했습니다. 새 탭에서 측정하고 JSON을 저장해 여기서 비교하세요. 파일은 이 탭에서만 처리합니다.",
+          "参考値は各モデルで予備実行1回の後に画像転送を含め12回測定しました。新しいタブで測定して JSON を保存し、ここで比較できます。ファイルはこのタブ内で処理します。",
         ),
       ),
       run,

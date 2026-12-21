@@ -293,6 +293,8 @@ On 87 staged indoor clips, adding motion cut false flags on daily activities fro
 | [Compare detectors under changing input conditions](docs/walkthrough/detectors.md) | [Change the JPEG quality](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=en#quality) |
 | [Run, verify and package the demo](docs/walkthrough/local.md) | [Check this device](https://vision.atrn.ai/devices.html?lang=en) |
 
+**Device latency** uses three public images, not a live stream. With 12 runs per model, nearest-rank P95 equals the maximum. Select 120 runs to see P95 (rank 114) and the average of the slowest six measurements separately. The comparison view hides its 12-run reference when importing 120 runs.
+
 [Navigation and shortcuts](docs/explore.md)　·　[Try multi-person tracking](https://vision.atrn.ai/browser.html?model=multi&lang=en)　·　[Subjects, events and evaluation protocol](research/validation-protocol.md)　·　[Experiment notebook](docs/notebook.md)
 
 ## Run a local copy

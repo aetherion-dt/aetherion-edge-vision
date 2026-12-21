@@ -1,4 +1,25 @@
 // A repeatable single-stream latency probe. Public images only, no camera or device IDs.
+function summarizeProbe(ms) {
+  if (
+    !Array.isArray(ms) ||
+    ![12, 120].includes(ms.length) ||
+    !Array.from(ms).every((v) => Number.isFinite(v) && v >= 0 && v < 90000)
+  )
+    throw new RangeError("Invalid latency sample");
+  const sorted = [...ms].sort((a, b) => a - b);
+  const n = sorted.length;
+  const tail = sorted.slice(Math.ceil(n * 0.95));
+  return {
+    n,
+    p50: sorted[Math.ceil(n * 0.5) - 1],
+    p95: sorted[Math.ceil(n * 0.95) - 1],
+    max: sorted[n - 1],
+    tailCount: tail.length,
+    tailMean: tail.length
+      ? Math.round((tail.reduce((a, b) => a + b, 0) * 10) / tail.length) / 10
+      : null,
+  };
+}
 function mountProbe(parent) {
   const host = document.createElement("section");
   host.className = "card2 pad";
@@ -6,7 +27,7 @@ function mountProbe(parent) {
   parent.firstElementChild.after(host);
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   host.innerHTML =
-    '<div class="flex"><h2></h2><button id="benchRun" class="primary"></button><button id="benchSave" disabled>JSON ↓</button></div><p id="benchHelp"></p><progress id="benchProgress" value="0" max="24" style="accent-color:#0fa98e;width:100%"></progress><p role="status" id="benchStatus"></p><div style="overflow:auto"><table id="benchOutput"></table></div><details><summary id="offlineLabel"></summary><p id="offlineHelp"></p><pre style="white-space:pre-wrap">python3 offline.py prepare\npython3 offline.py check\npython3 offline.py serve</pre></details>';
+    '<div class="flex"><h2></h2><button id="benchRun" class="primary"></button><button id="benchSave" disabled>JSON ↓</button></div><label><input id="benchLong" type="checkbox" style="min-height:24px;vertical-align:middle"> <span id="benchMode"></span></label><p id="benchHelp"></p><progress id="benchProgress" value="0" max="24" style="accent-color:#0fa98e;width:100%"></progress><p role="status" id="benchStatus"></p><div style="overflow:auto"><table id="benchOutput"></table></div><p id="benchTail"></p><details><summary id="offlineLabel"></summary><p id="offlineHelp"></p><pre style="white-space:pre-wrap">python3 offline.py prepare\npython3 offline.py check\npython3 offline.py serve</pre></details>';
   const el = (id) => host.querySelector("#" + id);
   const models = [
     ["newperson", "YOLO26n"],
@@ -25,10 +46,33 @@ function mountProbe(parent) {
       ? t("Cancel", "취소", "キャンセル")
       : t("Run benchmark", "측정 시작", "測定開始");
     el("benchSave").disabled = !!active || rows.length !== 2;
-    el("benchHelp").textContent = t(
-      "WASM · 3 public images · about 48 MB of weights. One warm-up per model, then 12 sequential measurements including image transfer. Camera access is not needed.",
-      "WASM · 공개 이미지 3장 · 가중치 약 48 MB입니다. 모델별로 한 번 예열하고 이미지 전달을 포함해 12회씩 순차 측정합니다. 카메라를 사용하지 않습니다.",
-      "WASM、公開画像3枚、重み約48 MB。モデルごとに1回準備運転を行い、画像転送を含む処理時間を順に12回ずつ測定します。カメラは使用しません。",
+    const extended = el("benchLong").checked;
+    el("benchLong").disabled = !!active;
+    el("benchMode").textContent = t(
+      "Extended · 120 runs per model",
+      "확장 측정 · 모델당 120회",
+      "詳細測定・各モデル120回",
+    );
+    el("benchHelp").textContent =
+      t(
+        "WASM · 3 public images · about 48 MB. One warm-up per model. Includes image transfer. No camera. ",
+        "WASM · 공개 이미지 3장 · 약 48 MB. 모델별 1회 예열 후 이미지 전달을 포함해 측정합니다. 카메라는 사용하지 않습니다. ",
+        "WASM・公開画像3枚・約48 MB。各モデルで予備実行1回の後、画像転送を含めて測定します。カメラは使用しません。 ",
+      ) +
+      (extended
+        ? t(
+            "P95 is observation 114 in sorted order. The slowest 5% mean uses ranks 115–120.",
+            "오름차순 114번째가 P95입니다. 가장 느린 5%의 평균은 115~120번째 6회로 계산합니다.",
+            "昇順の114番目がP95です。遅い方の5%の平均は115〜120番目の6回から求めます。",
+          )
+        : t(
+            "12 runs per model. Too few for the slowest 5% mean. Nearest-rank P95 equals the maximum.",
+            "모델당 12회로는 가장 느린 5%의 평균을 계산할 표본이 부족합니다. 순위 방식의 P95는 최댓값과 같습니다.",
+            "各モデル12回では遅い方の5%の平均を求めるには標本不足です。順位法のP95は最大値と一致します。",
+          ));
+    el("benchProgress").setAttribute(
+      "aria-label",
+      t("Measured runs", "측정 횟수", "測定回数"),
     );
     el("offlineLabel").textContent = t(
       "Prepare for offline use",
@@ -56,15 +100,34 @@ function mountProbe(parent) {
       cancelled: t("Cancelled", "취소됨", "キャンセル済み"),
     }[state];
     el("benchOutput").innerHTML = rows.length
-      ? "<tr><th>ONNX · WASM</th><th>P50</th><th>P95</th></tr>" +
+      ? "<tr><th>WASM</th><th>n</th><th>P50</th><th>" +
+        (extended ? "P95" : "Max") +
+        "</th></tr>" +
         rows
           .map(
             (r) =>
-              `<tr><td>${r.model}</td><td>${r.p50} ms</td><td>${r.p95} ms</td></tr>`,
+              `<tr><td>${r.model}</td><td>${r.n}</td><td>${r.p50} ms</td><td>${r.p95} ms</td></tr>`,
           )
           .join("")
       : "";
+    el("benchTail").textContent =
+      extended && rows.length
+        ? t(
+            "Slowest 5% mean (6 runs)",
+            "가장 느린 5% 평균 (6회)",
+            "遅い方の5%の平均（6回）",
+          ) +
+          " · " +
+          rows.map((r) => r.model + " " + r.tailMean + " ms").join(" / ")
+        : "";
   }
+  el("benchLong").onchange = () => {
+    rows = [];
+    state = "idle";
+    el("benchProgress").value = 0;
+    el("benchProgress").max = el("benchLong").checked ? 240 : 24;
+    render();
+  };
   function stop(status) {
     const r = active;
     active = null;
@@ -77,8 +140,15 @@ function mountProbe(parent) {
     render();
   }
   async function start() {
-    const r = (active = { images: [], i: 0, n: -1, times: [] });
+    const r = (active = {
+      limit: el("benchLong").checked ? 120 : 12,
+      images: [],
+      i: 0,
+      n: -1,
+      times: [],
+    });
     rows = [];
+    el("benchProgress").max = r.limit * models.length;
     el("benchProgress").value = 0;
     state = "running";
     render();
@@ -104,17 +174,19 @@ function mountProbe(parent) {
               return;
             }
             if (r.n >= 0) {
-              r.times.push(Math.round((performance.now() - r.start) * 10) / 10);
+              const elapsed =
+                Math.round((performance.now() - r.start) * 10) / 10;
+              if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 90000)
+                return fail();
+              r.times.push(elapsed);
               el("benchProgress").value++;
             }
             r.n++;
-            if (r.n === 12) {
-              const sorted = [...r.times].sort((a, b) => a - b);
+            if (r.n === r.limit) {
               rows.push({
                 model: models[r.i][1],
                 ms: r.times,
-                p50: sorted[5],
-                p95: sorted[11],
+                ...summarizeProbe(r.times),
               });
               r.i++;
               r.n = -1;

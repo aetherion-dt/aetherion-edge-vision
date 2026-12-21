@@ -293,6 +293,8 @@ FIRESENSE에서 Flame 640과 Fire Viewer YOLO26s 928 모두 불꽃이 있는 **1
 | [입력 조건별 검출기 비교](docs/walkthrough/detectors.ko.md) | [압축 조건 전환](https://vision.atrn.ai/evidence.html?condition=jpeg&lang=ko#quality) |
 | [로컬 실행과 검증, 배포 파일 만들기](docs/walkthrough/local.ko.md) | [내 기기에서 측정](https://vision.atrn.ai/devices.html?lang=ko) |
 
+**기기 지연 측정**에는 공개 이미지 3장을 반복 사용합니다. 모델당 12회에서는 순위 방식의 P95가 최댓값과 같습니다. 120회를 선택하면 P95(오름차순 114번째)와 가장 느린 6회의 평균을 따로 표시합니다. 비교 화면에서 120회 측정 파일을 열면 12회 기준값은 숨깁니다.
+
 [화면 이동과 단축키](docs/explore.ko.md)　·　[여러 사람을 직접 추적](https://vision.atrn.ai/browser.html?model=multi&lang=ko)　·　[대상자 분할과 사건 단위 평가](research/validation-protocol.ko.md)　·　[실험 기록](docs/notebook.ko.md)
 
 ## 내 컴퓨터에서 실행하기
