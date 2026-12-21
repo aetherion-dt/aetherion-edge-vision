@@ -201,3 +201,52 @@
   font-size: 14px;
   margin: 8px 0;
 }
+#audit {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#audit summary {
+  color: var(--accent);
+  min-height: 46px;
+}
+#audit table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+}
+#audit th:first-child {
+  text-align: left;
+}
+#audit th,
+#audit td {
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--line);
+}
+#audit tbody th {
+  font-weight: 500;
+}
+#audit .peak {
+  background: var(--chip);
+  color: var(--accent);
+  font-weight: 750;
+}
+#audit .altered {
+  color: var(--gold);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#crossings #pairNote {
+  font-size: 13px;
+  margin: 10px 0;
+}
+@media (max-width: 500px) {
+  #audit table {
+    font-size: 12px;
+  }
+  #audit th,
+  #audit td {
+    padding: 7px 1px;
+  }
+}

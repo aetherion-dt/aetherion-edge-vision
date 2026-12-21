@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { compareMinutes, reversals, sensitivity } from "./crossings-core.mjs";
+import {
+  compareMinutes,
+  reversals,
+  sensitivity,
+  explainChange,
+} from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
   readFileSync(new URL("outputs/crossings.json", import.meta.url), "utf8"),
@@ -83,4 +88,41 @@ test("position sweep excludes ties and requires a complete baseline", () => {
     assert.throws(() => compareMinutes(flat, 9, true, pos), RangeError);
   flat[1] = null;
   assert.equal(sensitivity(flat, 9), null);
+});
+
+test("minute pairs explain the recorded change and zero-fill error for every window", () => {
+  for (let i = 9; i < crossings.length; i++) {
+    const base = compareMinutes(crossings, i);
+    for (const hidden of [null, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+      const { pairs, effect } = explainChange(crossings, i, hidden);
+      const trial = compareMinutes(crossings, i, hidden !== null, hidden ?? 9);
+      assert.equal(
+        pairs.reduce((a, p) => a + p.recorded, 0),
+        base.complete,
+      );
+      assert.equal(
+        pairs.reduce((a, p) => a + p.filled, 0),
+        trial.filled,
+      );
+      assert.equal(effect, trial.filled - base.complete);
+      assert.equal(
+        pairs.filter((p) => p.affected).length,
+        hidden === null ? 0 : 1,
+      );
+    }
+  }
+});
+
+test("the simulated error is distinct from the largest recorded change", () => {
+  const { pairs, largest, effect } = explainChange(crossings, 48, 9);
+  assert.deepEqual(
+    pairs.map((p) => p.recorded),
+    [-13, 1, 5, -10, 30],
+  );
+  assert.equal(largest, 30);
+  assert.equal(effect, -55);
+  assert.equal(pairs[4].filled, -25);
+  assert.equal(explainChange(crossings, 48, 0).effect, 41);
+  assert.equal(explainChange(Array(10).fill(null), 9), null);
+  assert.throws(() => explainChange(crossings, 48, 10), RangeError);
 });

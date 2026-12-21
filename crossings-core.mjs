@@ -53,3 +53,38 @@ export function sensitivity(values, end) {
     flips: changes.filter((d) => base * d < 0).length,
   };
 }
+
+// Pair minute k in the first window with minute k in the second.
+// The five signed differences must add up to the change between totals.
+export function explainChange(values, end, hidden = null) {
+  const source = compareMinutes(values, end);
+  if (
+    hidden !== null &&
+    (!Number.isInteger(hidden) || hidden < 0 || hidden > 9)
+  )
+    throw new RangeError("Invalid minute");
+  if (source.complete === null) return null;
+  const start = end - 9;
+  const pairs = Array.from({ length: 5 }, (_, k) => {
+    const before = values[start + k],
+      after = values[start + k + 5];
+    const recorded = after - before;
+    const effect = hidden === k ? before : hidden === k + 5 ? -after : 0;
+    return {
+      before,
+      after,
+      recorded,
+      filled: recorded + effect,
+      affected: hidden !== null && hidden % 5 === k,
+    };
+  });
+  const largest = Math.max(...pairs.map((pair) => Math.abs(pair.recorded)));
+  return {
+    pairs,
+    largest,
+    effect: pairs.reduce(
+      (total, pair) => total + pair.filled - pair.recorded,
+      0,
+    ),
+  };
+}

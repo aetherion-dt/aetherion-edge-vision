@@ -48,6 +48,21 @@
           ><button id="jump"></button>
         </div>
         <p id="outcome" role="status"></p>
+        <details id="audit">
+          <summary id="breakdown"></summary>
+          <table aria-labelledby="breakdown">
+            <thead>
+              <tr>
+                <th id="minutes"></th>
+                <th id="raw"></th>
+                <th id="change"></th>
+                <th id="afterFill"></th>
+              </tr>
+            </thead>
+            <tbody id="pairs"></tbody>
+          </table>
+          <p id="pairNote"></p>
+        </details>
       </section>
       <p id="error" role="alert"></p>
       <details>

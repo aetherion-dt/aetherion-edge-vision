@@ -59,6 +59,8 @@ We repeated the same intervention in all 51 overlapping ten-minute windows. An i
 
 **Select any bar** to move the simulated gap. In the opening example the recorded change is +13. Zeroing the first minute gives +54, while zeroing the last gives −42. We tried each of ten positions separately in each window. In **210 of 510 trials** the sign flipped. Ties were excluded from the reversal count. This measures sensitivity to the position of one omission, not the frequency of real outages.
 
+Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorded 25 and 55 crossings. This pair contributes +30 to the total change. Replacing 55 with zero makes its contribution −25. The other four pairs stay unchanged, so the error is −55. This explains the arithmetic, not why street traffic changed.
+
 [![The original increase of 13 becomes an apparent drop of 42. The complete-window rule withholds the result.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · Site 3 · Combined minute totals in time order · Simulated gap · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

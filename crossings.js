@@ -1,4 +1,9 @@
-import { compareMinutes, reversals, sensitivity } from "./crossings-core.mjs";
+import {
+  compareMinutes,
+  reversals,
+  sensitivity,
+  explainChange,
+} from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
 const pick = (en, ko, ja) =>
@@ -14,9 +19,64 @@ let counts,
   cases,
   offset = 9,
   masked = true;
+function explain(i, clock) {
+  const { pairs, largest, effect } = explainChange(
+    counts,
+    i,
+    masked ? offset : null,
+  );
+  text(
+    "breakdown",
+    pick(
+      "Minute pairs · Bias from zero filling ",
+      "분별 증감 상세 · 0 대입 오차 ",
+      "分ごとの内訳・ゼロ補完の誤差 ",
+    ) + signed(effect),
+  );
+  text("minutes", pick("Time pair", "시각 쌍", "時刻"));
+  text("raw", pick("Counts", "통행 횟수", "通過回数"));
+  text("change", pick("Δ", "증감", "差"));
+  text("afterFill", pick("Filled Δ", "0 대입 후", "補完後"));
+  el("pairs").replaceChildren(
+    ...pairs.map((pair, k) => {
+      const tr = document.createElement("tr");
+      const values = [
+        clock(i - 9 + k) + " → " + clock(i - 4 + k),
+        pair.before + " → " + pair.after,
+        signed(pair.recorded),
+        signed(pair.filled),
+      ];
+      values.forEach((content, col) => {
+        const cell = document.createElement(col === 0 ? "th" : "td");
+        if (col === 0) cell.scope = "row";
+        if (col === 2 && largest > 0 && Math.abs(pair.recorded) === largest)
+          cell.className = "peak";
+        if (col === 3 && pair.affected) cell.className = "altered";
+        cell.textContent = content;
+        tr.append(cell);
+      });
+      return tr;
+    }),
+  );
+  text(
+    "pairNote",
+    pick(
+      "Each row compares counts five minutes apart. Sum the changes to reconstruct the totals. The largest absolute recorded difference is " +
+        largest +
+        ".",
+      "5분 간격으로 짝지은 두 시각의 통행 횟수를 비교합니다. 각 열의 증감 5개를 더하면 전체 증감이 됩니다. 원본의 최대 변화 폭은 " +
+        largest +
+        "회입니다.",
+      "5分間隔の通過回数を比較します。各列の差を足すと全体の増減になります。実測で最も大きな変化幅は" +
+        largest +
+        "回です。",
+    ),
+  );
+}
 function draw() {
   const i = Number(el("cursor").value);
   const clock = (k) => time.format(start + 60000 * k);
+  explain(i, clock);
   const base = compareMinutes(counts, i),
     trial = compareMinutes(counts, i, masked, offset);
   const omitted = i - 9 + offset;
