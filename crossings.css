@@ -250,3 +250,26 @@
     padding: 7px 1px;
   }
 }
+#bounds {
+  margin-top: 9px;
+  background: var(--chip);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#ranges {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 3px;
+}
+#ranges .impossible {
+  color: var(--dim);
+}
+@media (max-width: 600px) {
+  #bounds {
+    padding: 7px;
+    font-size: 12px;
+  }
+}

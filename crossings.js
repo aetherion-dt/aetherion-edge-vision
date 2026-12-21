@@ -3,6 +3,7 @@ import {
   reversals,
   sensitivity,
   explainChange,
+  recoveryRanges,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -73,6 +74,46 @@ function explain(i, clock) {
     ),
   );
 }
+function showRanges(end, stamp) {
+  el("bounds").hidden = !masked;
+  if (!masked) return;
+  const sample = counts.slice(end - 9, end + 1);
+  sample[offset] = null;
+  const ranges = recoveryRanges(sample);
+  const labels = {
+    decrease: pick("Decrease", "감소", "減少"),
+    equal: pick("Tie", "동일", "同数"),
+    increase: pick("Increase", "증가", "増加"),
+  };
+  const stable = Object.values(ranges).filter(Boolean).length === 1;
+  text(
+    "boundTitle",
+    stamp +
+      " · " +
+      (stable
+        ? pick(
+            "Missing count cannot change direction",
+            "누락값과 무관하게 방향 유지",
+            "欠測値によらず方向は一定",
+          )
+        : pick(
+            "Verify the missing count",
+            "누락된 통행 횟수 확인 필요",
+            "欠測分の通過回数を要確認",
+          )),
+  );
+  for (const [id, range] of Object.entries(ranges)) {
+    const label = !range
+      ? pick("Impossible", "불가", "該当なし")
+      : range[1] === null
+        ? "≥ " + range[0]
+        : range[0] === range[1]
+          ? String(range[0])
+          : range.join("–");
+    text(id, labels[id] + " " + label);
+    el(id).classList.toggle("impossible", !range);
+  }
+}
 function draw() {
   const i = Number(el("cursor").value);
   const clock = (k) => time.format(start + 60000 * k);
@@ -80,6 +121,7 @@ function draw() {
   const base = compareMinutes(counts, i),
     trial = compareMinutes(counts, i, masked, offset);
   const omitted = i - 9 + offset;
+  showRanges(i, clock(omitted));
   const { low, high, flips } = sensitivity(counts, i);
   const span = signed(low) + " … " + signed(high);
   text(

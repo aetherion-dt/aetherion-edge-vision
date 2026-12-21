@@ -61,6 +61,8 @@
 
 **분별 증감 상세**를 열면 전체 증감에 영향을 준 시점을 찾을 수 있습니다. 17시 9분과 17시 14분의 통행 횟수는 25회와 55회로, 이 두 시각의 차이는 +30회입니다. 55회를 0으로 바꾸면 차이는 −25회가 됩니다. 나머지 네 쌍은 그대로여서 전체 오차는 −55회입니다. 이 분석으로 실제 거리의 통행량이 변한 이유까지 알 수는 없습니다.
 
+**누락된 1분을 복구해야 방향을 알 수 있을까요?** 나머지 9분만 사용해 판단 기준을 계산합니다. 17시 14분의 통행 횟수가 0~41회면 감소, 42회면 동일, 43회 이상이면 증가입니다. 510개 조합 중 41개는 누락값이 0 이상인 한 방향이 바뀌지 않았습니다. 나머지 469개는 결과를 확정하려면 원자료를 확인해야 합니다. 표시한 범위는 누락값의 추정치가 아닙니다.
+
 [![원본은 13회 증가, 0을 넣으면 42회 감소, 모든 관측이 필요하면 판정 보류](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>

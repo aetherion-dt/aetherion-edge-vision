@@ -6,6 +6,7 @@ import {
   reversals,
   sensitivity,
   explainChange,
+  recoveryRanges,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -125,4 +126,52 @@ test("the simulated error is distinct from the largest recorded change", () => {
   assert.equal(explainChange(crossings, 48, 0).effect, 41);
   assert.equal(explainChange(Array(10).fill(null), 9), null);
   assert.throws(() => explainChange(crossings, 48, 10), RangeError);
+});
+
+test("one unknown minute: every candidate count has exactly one outcome without reading the hidden observation", () => {
+  const outcomes = [0, 0, 0, 0];
+  for (let end = 9; end < 60; end++)
+    for (let k = 0; k < 10; k++) {
+      const sample = crossings.slice(end - 9, end + 1);
+      sample[k] = null;
+      const result = recoveryRanges(sample);
+      outcomes[Object.values(result).filter(Boolean).length]++;
+      for (let count = 0; count <= 300; count++) {
+        const matches = Object.entries(result).filter(
+          ([, range]) =>
+            range &&
+            range[0] <= count &&
+            (range[1] === null || count <= range[1]),
+        );
+        const recovered = sample.with(k, count);
+        const delta = recovered.reduce(
+          (sum, n, i) => sum + (i < 5 ? -n : n),
+          0,
+        );
+        assert.equal(matches.length, 1);
+        assert.equal(
+          matches[0][0],
+          delta < 0 ? "decrease" : delta > 0 ? "increase" : "equal",
+        );
+      }
+    }
+  assert.deepEqual(outcomes, [0, 41, 4, 465]);
+});
+test("threshold includes a possible tie at zero and rejects incomplete evidence", () => {
+  const sample = crossings.slice(39, 49);
+  sample[9] = null;
+  assert.deepEqual(recoveryRanges(sample), {
+    decrease: [0, 41],
+    equal: [42, 42],
+    increase: [43, null],
+  });
+  assert.deepEqual(recoveryRanges([...Array(9).fill(0), null]), {
+    decrease: null,
+    equal: [0, 0],
+    increase: [1, null],
+  });
+  sample[1] = null;
+  assert.equal(recoveryRanges(sample), null);
+  assert.equal(recoveryRanges(crossings.slice(0, 10)), null);
+  assert.throws(() => recoveryRanges([null]), RangeError);
 });

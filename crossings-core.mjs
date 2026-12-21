@@ -88,3 +88,27 @@ export function explainChange(values, end, hidden = null) {
     ),
   };
 }
+
+// Solve recent - prior = 0 using only nine observed counts. The unknown
+// count is a nonnegative integer and may belong to either five-minute half.
+export function recoveryRanges(sample) {
+  if (!Array.isArray(sample) || sample.length !== 10)
+    throw new RangeError("Expected a ten-minute window");
+  const { valid, prior, recent } = compareMinutes(sample, 9);
+  if (valid !== 9) return null;
+  const inPrior = sample.indexOf(null) < 5;
+  const tie = inPrior ? recent - prior : prior - recent;
+  if (
+    !Number.isSafeInteger(prior) ||
+    !Number.isSafeInteger(recent) ||
+    !Number.isSafeInteger(tie + 1)
+  )
+    throw new RangeError("Count outside safe range");
+  const below = tie > 0 ? [0, tie - 1] : null;
+  const above = [Math.max(0, tie + 1), null];
+  return {
+    decrease: inPrior ? above : below,
+    equal: tie >= 0 ? [tie, tie] : null,
+    increase: inPrior ? below : above,
+  };
+}
