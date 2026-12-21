@@ -67,7 +67,9 @@
 
 **確認基準**には、前後5分間の合計の差を絶対値で指定します。欠測分を43〜55回とすると増加幅は1〜13回です。基準が1回なら全ケースが対象、10回なら一部のみが対象となるため元の記録を確認します。14回なら全ケースが基準未満です。基準と同じ値も含め、減少にも適用します。初期値の10回は研究用の例で、安全判断には使えません。
 
-[![実測では13回増加、ゼロ補完では42回減少、全件必須では判定保留](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
+**見逃し**と**追加確認**を押すと、実測とゼロ補完で判定が異なる次の例に移動します。確認基準が10回の場合、欠測を模擬した510通りのうち66通りが確認対象から外れ、138通りが新たに対象となり、306通りは判定が変わりませんでした。例えば31回の増加が4回の減少に変わると、基準を下回ります。重なる区間での判定を比較したもので、実際の事象の件数ではありません。全体の比較に使うのは確認基準だけで、入力した上下限は適用しません。
+
+[![31回の増加がゼロ補完で4回の減少に変わり、確認基準の10回を下回る例](docs/images/crossings.ja.jpg)](https://vision.atrn.ai/crossings.html?lang=ja)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 地点3・毎分の双方向の合計を時刻順に整理・欠測を模擬 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
 

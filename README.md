@@ -67,7 +67,9 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Set a review cutoff** for the absolute change between the two five-minute totals. For a missing count of 43–55, the increase ranges from 1 to 13. At a cutoff of 1 every case qualifies. At 10 only some qualify, so check the source. At 14 none qualify. The cutoff is inclusive and applies to drops too. The default of 10 is an example for research, not a safety rule.
 
-[![The original increase of 13 becomes an apparent drop of 42. The complete-window rule withholds the result.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
+**Missed** and **Added** jump to the next disagreement between recorded and zero-filled decisions. At a cutoff of 10 crossings, zero filling removed 66 reviews, added 138 and left 306 decisions unchanged across 510 simulated omissions. For example, a rise of 31 became a drop of 4, below the cutoff. These overlapping comparisons count review decisions, not incidents. The sweep uses the cutoff alone, independently of any assumed count range.
+
+[![Zero filling turns a rise of 31 into a drop of 4, missing the review cutoff of 10.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · Site 3 · Combined minute totals in time order · Simulated gap · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
 

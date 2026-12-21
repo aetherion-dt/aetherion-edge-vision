@@ -67,7 +67,9 @@
 
 **검토 기준**에는 두 5분 구간 사이의 증감 폭을 입력합니다. 누락값을 43~55회로 가정하면 1~13회 증가합니다. 기준이 1회면 모든 경우가 검토 대상이고, 10회면 일부만 해당해 원자료 확인이 필요합니다. 14회면 모두 기준 미만입니다. 기준과 같은 값은 포함하고 감소도 같은 방식으로 판단합니다. 기본값 10회는 연구용 예시이며 안전 판단에는 사용할 수 없습니다.
 
-[![원본은 13회 증가, 0을 넣으면 42회 감소, 모든 관측이 필요하면 판정 보류](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
+**검토 누락**과 **추가 검토**를 누르면 원본과 0 대입 결과가 다른 다음 사례로 이동합니다. 검토 기준 10회에서 결측을 모의한 510개 조합 중 66개는 검토 대상에서 빠졌고 138개는 새로 포함됐습니다. 306개는 판정이 같았습니다. 예를 들어 31회 증가가 4회 감소로 바뀌면 검토 기준에 미달합니다. 이 수치는 서로 겹치는 구간의 판정 비교이며 실제 사건 건수가 아닙니다. 전체 비교에는 가정한 최소·최대 횟수를 사용하지 않고 검토 기준만 적용합니다.
+
+[![31회 증가가 0 대입 후 4회 감소로 바뀌어 검토 기준 10회에 미달하는 사례](docs/images/crossings.ko.jpg)](https://vision.atrn.ai/crossings.html?lang=ko)
 
 <sub>[City of Melbourne · Pedestrian Counting System – Past Hour (counts per minute)](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-past-hour-counts-per-minute/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 2026-12-21 · 3번 지점 · 분당 양방향 합계를 시각순으로 정렬 · 결측 모의 · [JSON](outputs/crossings.json) · [`node --test crossings.test.mjs`](crossings.test.mjs)</sub>
 

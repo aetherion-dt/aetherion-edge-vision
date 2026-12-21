@@ -6,6 +6,7 @@ import {
   recoveryRanges,
   boundedChange,
   reviewMagnitude,
+  reviewDifferences,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -77,6 +78,71 @@ function explain(i, clock) {
   );
 }
 let scenario;
+let cachedCutoff, study;
+function showImpact(cutoff) {
+  el("impact").hidden = cutoff === null;
+  if (cutoff === null) return;
+  if (cachedCutoff !== cutoff) {
+    study = reviewDifferences(counts, cutoff);
+    cachedCutoff = cutoff;
+  }
+  const end = Number(el("cursor").value);
+  const labels = {
+    missed: pick("Missed", "검토 누락", "見逃し"),
+    extra: pick("Added", "추가 검토", "追加確認"),
+  };
+  const minutes = (k) => time.format(start + k * 60000);
+  text(
+    "impactTitle",
+    pick("Zero-fill trials", "0 대입 모의 실험", "ゼロ補完試験") +
+      " · " +
+      study.trials +
+      " · " +
+      pick("Unchanged", "판정 유지", "判定維持") +
+      " " +
+      study.unchanged,
+  );
+  let selected = pick("Same decision", "판정 유지", "判定維持");
+  for (const [key, label] of Object.entries(labels)) {
+    const group = study[key];
+    const active = group.findIndex((r) => r.end === end && r.offset === offset);
+    if (active >= 0) selected = label + " " + (active + 1) + "/" + group.length;
+    const next =
+      group.find((r) => r.end > end || (r.end === end && r.offset > offset)) ??
+      group[0];
+    const button = el(key);
+    button.disabled = !next || (group.length === 1 && active === 0);
+    button.classList.toggle("selectedCase", active >= 0);
+    text(key, label + " " + group.length + (group.length ? " →" : ""));
+    button.onclick = () => {
+      if (!next) return;
+      el("cursor").value = next.end;
+      offset = next.offset;
+      draw();
+      el("impact").scrollIntoView({ block: "nearest", behavior: "instant" });
+    };
+  }
+  const original = compareMinutes(counts, end).complete;
+  const filled = compareMinutes(counts, end, true, offset).filled;
+  text(
+    "impactResult",
+    selected +
+      " · " +
+      minutes(end - 9 + offset) +
+      " · Δ " +
+      signed(original) +
+      " → " +
+      signed(filled),
+  );
+  text(
+    "impactHint",
+    pick(
+      "Browse the next mismatch. Only the cutoff applies to these overlapping trials. Changing minutes clears count limits.",
+      "버튼으로 다음 사례를 확인하세요. 겹치는 구간에 검토 기준만 적용합니다. 시점 이동 시 최소·최대 입력은 지워집니다.",
+      "ボタンで次の例へ移動します。重なる区間に確認基準だけを適用します。時刻を変えると上下限の入力は消えます。",
+    ),
+  );
+}
 function updatePriority(change) {
   const raw = el("cutoff").value.trim();
   const cutoff = Number(raw);
@@ -111,6 +177,7 @@ function updatePriority(change) {
       "1以上の整数を入力してください。",
     ),
   };
+  showImpact(valid ? cutoff : null);
   el("priority").dataset.state = state;
   el("cutoff").setAttribute("aria-invalid", String(!valid));
   text("priority", messages[state]);

@@ -361,3 +361,45 @@
 #limits {
   scroll-margin-block: 24px;
 }
+#impact {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin: 12px 0;
+  scroll-margin-block: 24px;
+  font-size: 14px;
+}
+#impactActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 7px 0;
+}
+#impactActions button {
+  color: var(--ink);
+  border: 1px solid var(--dim);
+  background: var(--surface);
+  min-height: 46px;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+#impactActions .selectedCase {
+  background: var(--chip);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+#impactActions button:disabled {
+  cursor: default;
+  color: var(--dim);
+}
+#impactResult {
+  display: block;
+  font-weight: 650;
+}
+#impactHint {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 4px;
+}

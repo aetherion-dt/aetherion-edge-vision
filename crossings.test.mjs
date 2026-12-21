@@ -9,6 +9,7 @@ import {
   recoveryRanges,
   boundedChange,
   reviewMagnitude,
+  reviewDifferences,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -344,4 +345,40 @@ test("priority agrees with all explicit completions for 510 simulated gaps", () 
         );
       }
     }
+});
+
+test("review differences classify omissions against the recorded magnitude, including equal cutoffs", () => {
+  for (const cutoff of [1, 10, 14, 30, 1000]) {
+    const expected = { missed: [], extra: [], unchanged: 0, trials: 510 };
+    for (let end = 9; end < 60; end++) {
+      const v = crossings.slice(end - 9, end + 1);
+      const diff = (values) =>
+        values.reduce((s, n, k) => s + (k < 5 ? -n : n), 0);
+      const original = diff(v);
+      for (let offset = 0; offset < 10; offset++) {
+        const filled = diff(v.with(offset, 0));
+        if (Math.abs(original) < cutoff && Math.abs(filled) >= cutoff)
+          expected.extra.push({ end, offset, original, filled });
+        else if (Math.abs(original) >= cutoff && Math.abs(filled) < cutoff)
+          expected.missed.push({ end, offset, original, filled });
+        else expected.unchanged++;
+      }
+    }
+    assert.deepEqual(reviewDifferences(crossings, cutoff), expected);
+  }
+  const r = reviewDifferences(crossings, 10);
+  assert.deepEqual(
+    [r.missed.length, r.extra.length, r.unchanged],
+    [66, 138, 306],
+  );
+});
+test("opposite signs alone do not change review status and incomplete windows are excluded", () => {
+  const r = reviewDifferences(crossings, 10);
+  assert.ok(
+    ![...r.missed, ...r.extra].some((x) => x.end === 48 && x.offset === 9),
+  );
+  assert.equal(reviewDifferences(crossings.with(20, null), 10).trials, 410);
+  assert.equal(reviewDifferences(Array(10).fill(0), 10).unchanged, 10);
+  for (const n of [0, -1, 1.5, NaN])
+    assert.throws(() => reviewDifferences(crossings, n), RangeError);
 });

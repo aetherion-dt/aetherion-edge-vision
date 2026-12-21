@@ -157,3 +157,29 @@ export function reviewMagnitude(change, cutoff) {
   if (lo > -cutoff && hi < cutoff) return "none";
   return "some";
 }
+
+// Compare review decisions, not counts of people or independent incidents.
+// One trial is a (window end, omitted position) pair.
+export function reviewDifferences(values, cutoff) {
+  if (!Number.isSafeInteger(cutoff) || cutoff < 1)
+    throw new RangeError("Use a positive crossing count");
+  const result = { missed: [], extra: [], unchanged: 0, trials: 0 };
+  for (let end = 9; end < values.length; end++) {
+    const original = compareMinutes(values, end).complete;
+    if (original === null) continue;
+    const review = Math.abs(original) >= cutoff;
+    for (let offset = 0; offset < 10; offset++) {
+      const filled = compareMinutes(values, end, true, offset).filled;
+      result.trials++;
+      if (Math.abs(filled) >= cutoff === review) result.unchanged++;
+      else
+        result[review ? "missed" : "extra"].push({
+          end,
+          offset,
+          original,
+          filled,
+        });
+    }
+  }
+  return result;
+}
