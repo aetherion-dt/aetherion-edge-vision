@@ -643,3 +643,37 @@ test("compare every start against independent zero-filled slices, excluding inco
   }
   assert.deepEqual(rankGapStarts(Array(60).fill(null), 30, 5), []);
 });
+
+test("the largest current impact need not offer the most recoverable reviews", () => {
+  const ranked = rankGapStarts(crossings, 30, 5, 1);
+  assert.deepEqual(ranked[0], {
+    minute: 54,
+    missed: 3,
+    extra: 0,
+    before: { missed: 3, extra: 1 },
+    after: { missed: 0, extra: 1 },
+  });
+  assert.equal(ranked.find((r) => r.minute === 52).missed, 2);
+  assert.equal(rankGapStarts(crossings, 30, 10, 5)[0].minute, 27);
+  for (const bad of [0, 1.5, 5, 10])
+    assert.throws(() => rankGapStarts(crossings, 30, 5, bad), RangeError);
+});
+test("recovery gains match the changed interval with identical eligible starts", () => {
+  const data = crossings.slice();
+  data[31] = null;
+  for (const [delay, target] of [
+    [10, 5],
+    [5, 1],
+  ]) {
+    const ranked = rankGapStarts(data, 30, delay, target);
+    const starts = (rs) => rs.map((r) => r.minute).sort((a, b) => a - b);
+    assert.deepEqual(starts(ranked), starts(rankGapStarts(data, 30, delay)));
+    for (const r of ranked) {
+      const changed = gapTimeline(data, r.minute, 30).filter(
+        (row) => row.end >= r.minute + target && row.end < r.minute + delay,
+      );
+      for (const key of ["missed", "extra"])
+        assert.equal(r[key], changed.filter((row) => row.state === key).length);
+    }
+  }
+});

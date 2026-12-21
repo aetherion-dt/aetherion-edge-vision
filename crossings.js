@@ -153,10 +153,48 @@ el("arrival").addEventListener("toggle", () => {
     el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
 });
 let delay = 5;
-let ranking;
+let ranking,
+  rankGain = false;
 function showStarts(minute, cutoff, clock) {
-  if (ranking?.cutoff !== cutoff || ranking.delay !== delay) {
-    ranking = { cutoff, delay, list: rankGapStarts(counts, cutoff, delay) };
+  if (delay === 1) rankGain = false;
+  const faster = delay === 10 ? 5 : 1;
+  text("impactOrder", pick("Current impact", "현재 영향", "現在の影響"));
+  text(
+    "gainOrder",
+    delay === 1
+      ? pick("Shortest delay", "최단 지연", "最短の遅延")
+      : pick("Avoided · ", "감소량 · ", "削減数 · ") +
+          delay +
+          " → " +
+          faster +
+          pick(" min", "분", "分"),
+  );
+  el("gainOrder").disabled = delay === 1;
+  for (const id of ["impactOrder", "gainOrder"]) {
+    el(id).setAttribute(
+      "aria-pressed",
+      String((id === "gainOrder") === rankGain),
+    );
+    el(id).onclick = () => {
+      rankGain = id === "gainOrder";
+      showStarts(minute, cutoff, clock);
+      el("startComparison").scrollIntoView({
+        block: "center",
+        behavior: "instant",
+      });
+    };
+  }
+  if (
+    ranking?.cutoff !== cutoff ||
+    ranking.delay !== delay ||
+    ranking.rankGain !== rankGain
+  ) {
+    ranking = {
+      cutoff,
+      delay,
+      rankGain,
+      list: rankGapStarts(counts, cutoff, delay, rankGain ? faster : null),
+    };
   }
   const list = ranking.list;
   const index = list.findIndex((r) => r.minute === minute);
@@ -176,6 +214,40 @@ function showStarts(minute, cutoff, clock) {
       "毎回1分だけを隠し、復旧前の全区間が揃う時刻を比較します。見逃し、追加確認の多い順で、同数なら早い時刻を優先します。時刻を変えると入力した上下限は消えます。",
     ),
   );
+  const current = list[index];
+  text("gainDetail", "");
+  if (rankGain) {
+    text(
+      "compareRule",
+      pick(
+        "Same starts and cutoff. Rank by missed reviews avoided, then added reviews avoided, then earlier starts. Selecting a time clears count limits.",
+        "같은 시각과 기준에서 복구를 앞당겼을 때 줄어드는 검토 누락 수, 추가 검토 수 순입니다. 동률이면 이른 시각이 먼저입니다. 시각 변경 시 범위 입력은 초기화됩니다.",
+        "同じ開始時刻と基準で復旧を早めた場合に減らせる見逃し、追加確認の順に並べます。同数なら早い時刻を優先します。時刻を変えると上下限は消えます。",
+      ),
+    );
+    if (current) {
+      const { before, after } = current;
+      text(
+        "gainDetail",
+        clock(minute) +
+          " · " +
+          delay +
+          " → " +
+          faster +
+          pick(" min", "분", "分") +
+          "\n" +
+          pick("Missed ", "누락 ", "見逃し ") +
+          before.missed +
+          " → " +
+          after.missed +
+          " · " +
+          pick("Added ", "추가 ", "追加 ") +
+          before.extra +
+          " → " +
+          after.extra,
+      );
+    }
+  }
   const label = (r, i) =>
     i +
     1 +

@@ -79,6 +79,8 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Compare gap starts** replays each missing minute separately. With a five-minute delay and a cutoff of 30, 47 of 60 starts have all five windows. Zero filling at 17:18 misses three reviews and adds two, compared with two missed and three added at 17:14. Select any eligible start to inspect its corrections. The order prioritizes missed reviews, then added reviews, then earlier starts. It does not estimate outage probability.
 
+**Avoided** ranks the change from 10 to 5 minutes or from 5 to 1 minute for the same eligible starts. At a cutoff of 30, 17:18 has the highest five-minute impact, but faster recovery avoids more missed reviews at 17:20 (3 → 0) than at 17:18 (3 → 1). The earlier result is simulated, not a measured service improvement.
+
 **Consecutive gaps** compares zero filling for one to five consecutive missing minutes. At a cutoff of 10, a two-minute gap removed a review in 5 of 408 trials (1.2%) within one five-minute period and 9 of 51 (17.6%) spanning the boundary. Each percentage uses all eligible placements in its row, including trials below the original cutoff. The windows overlap and cover a single recorded hour. These shares describe this simulation only.
 
 [![A two-minute gap spanning both periods removes 9 reviews and adds 7 in 51 simulations.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)

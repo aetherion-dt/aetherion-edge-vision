@@ -646,3 +646,35 @@
   padding-inline: 5px;
   margin-top: 4px;
 }
+#rankBy {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#rankBy button {
+  flex: 1;
+  min-height: 46px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--dim);
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+#rankBy button[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 700;
+}
+#rankBy button:disabled {
+  color: var(--dim);
+  cursor: default;
+}
+#gainDetail:not(:empty) {
+  display: block;
+  margin-block: 8px;
+  white-space: pre-line;
+  color: var(--accent);
+  font-weight: 700;
+}

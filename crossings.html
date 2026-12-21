@@ -143,6 +143,10 @@
               </section>
               <details id="startComparison">
                 <summary id="compareTitle"></summary>
+                <div id="rankBy" role="group" aria-labelledby="compareTitle">
+                  <button id="impactOrder"></button>
+                  <button id="gainOrder"></button>
+                </div>
                 <small id="compareRule"></small>
                 <div id="leaders"></div>
                 <label id="startLabel" for="startChoice"></label>
@@ -150,6 +154,7 @@
                   id="startChoice"
                   aria-describedby="compareRule"
                 ></select>
+                <output id="gainDetail" aria-live="polite"></output>
               </details>
               <small id="arrivalNote"></small>
             </details>
