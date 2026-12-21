@@ -269,3 +269,29 @@ export function priorityWindow(rows) {
   }
   return null;
 }
+
+// The restored count arrives before the window ending at minute + delay.
+// Restrict both policies to observed windows still waiting for that count.
+export function recoveryPlan(rows, delay) {
+  if (!Number.isInteger(delay) || delay < 1 || delay > 10)
+    throw new RangeError("Expected a delay from one to ten minutes");
+  const result = {
+    windows: 0,
+    unknown: 0,
+    missed: 0,
+    extra: 0,
+    waitMinutes: 0,
+  };
+  for (const row of rows) {
+    const age = 9 - row.offset;
+    if (age >= delay || row.offset < 0) continue;
+    if (row.state === "unknown") {
+      result.unknown++;
+      continue;
+    }
+    result.windows++;
+    result.waitMinutes += delay - age;
+    if (row.state === "missed" || row.state === "extra") result[row.state]++;
+  }
+  return result;
+}

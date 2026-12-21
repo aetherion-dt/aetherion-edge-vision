@@ -125,6 +125,16 @@
                 <tbody id="steps"></tbody>
               </table>
             </details>
+            <details id="arrival">
+              <summary id="arrivalTitle"></summary>
+              <div id="delays" role="group" aria-labelledby="arrivalTitle">
+                <button data-delay="1"></button>
+                <button data-delay="5" aria-pressed="true"></button>
+                <button data-delay="10"></button>
+              </div>
+              <output id="tradeoff" aria-live="polite"></output>
+              <small id="arrivalNote"></small>
+            </details>
             <details id="outages">
               <summary id="outageTitle"></summary>
               <div

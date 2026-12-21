@@ -541,3 +541,38 @@
   color: var(--dim);
   font-size: 13px;
 }
+#arrival {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+#delays {
+  display: flex;
+  gap: 8px;
+}
+#delays button {
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid var(--dim);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+#delays button[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 750;
+}
+#tradeoff {
+  display: block;
+  white-space: pre-line;
+  font-weight: 650;
+  margin: 10px 0;
+}
+#arrivalNote {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}

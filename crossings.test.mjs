@@ -13,6 +13,7 @@ import {
   durationStudy,
   gapTimeline,
   priorityWindow,
+  recoveryPlan,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -521,4 +522,41 @@ test("rank negative changes by magnitude and break ties by earliest end", () => 
     null,
   );
   assert.equal(priorityWindow([]), null);
+});
+
+test("a five-minute delay excludes the recovery minute and measures waiting per window", () => {
+  const rows = gapTimeline(crossings, 48, 30);
+  assert.deepEqual(recoveryPlan(rows, 5), {
+    windows: 5,
+    missed: 2,
+    extra: 3,
+    unknown: 0,
+    waitMinutes: 15,
+  });
+  assert.deepEqual(recoveryPlan(rows, 10), {
+    windows: 10,
+    missed: 2,
+    extra: 6,
+    unknown: 0,
+    waitMinutes: 55,
+  });
+  for (const invalid of [0, 1.5, 11])
+    assert.throws(() => recoveryPlan(rows, invalid), RangeError);
+});
+test("use elapsed time at recording edges, excluding unknown baselines", () => {
+  assert.equal(recoveryPlan(gapTimeline(crossings, 0, 30), 5).windows, 0);
+  assert.equal(recoveryPlan(gapTimeline(crossings, 0, 30), 10).waitMinutes, 1);
+  assert.equal(
+    recoveryPlan(gapTimeline(crossings, 59, 30), 10).waitMinutes,
+    10,
+  );
+  const data = crossings.slice();
+  data[48] = null;
+  assert.deepEqual(recoveryPlan(gapTimeline(data, 48, 30), 5), {
+    windows: 0,
+    missed: 0,
+    extra: 0,
+    unknown: 5,
+    waitMinutes: 0,
+  });
 });

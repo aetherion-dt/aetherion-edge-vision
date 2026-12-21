@@ -10,6 +10,7 @@ import {
   durationStudy,
   gapTimeline,
   priorityWindow,
+  recoveryPlan,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -145,6 +146,61 @@ function revealOutages() {
     el("outages").scrollIntoView({ block: "center", behavior: "instant" });
 }
 el("outages").addEventListener("toggle", revealOutages);
+el("arrival").addEventListener("toggle", () => {
+  if (el("arrival").open)
+    el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
+});
+let delay = 5;
+function showRecovery(rows, stamp, cutoff) {
+  text(
+    "arrivalTitle",
+    pick(
+      "Wait or fill with zero?",
+      "복구 대기와 0 대입 비교",
+      "復旧待ちとゼロ補完の比較",
+    ) +
+      " · " +
+      stamp +
+      " · |Δ| ≥ " +
+      cutoff,
+  );
+  for (const button of el("delays").children) {
+    const minutes = Number(button.dataset.delay);
+    button.textContent = minutes + pick(" min", "분", "分");
+    button.setAttribute("aria-pressed", String(minutes === delay));
+    button.onclick = () => {
+      delay = minutes;
+      showRecovery(rows, stamp, cutoff);
+      el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
+    };
+  }
+  const { windows, missed, extra, unknown, waitMinutes } = recoveryPlan(
+    rows,
+    delay,
+  );
+  const mean = windows ? (waitMinutes / windows).toFixed(1) : null;
+  text(
+    "tradeoff",
+    windows
+      ? pick(
+          `Zero fill · ${missed} missed, ${extra} added.
+Wait · ${windows} windows deferred, ${mean} min on average.`,
+          `즉시 0 대입 · 검토 누락 ${missed}건, 추가 ${extra}건
+복구 대기 · ${windows}개 구간 보류, 평균 ${mean}분 지연`,
+          `ゼロ補完 · 見逃し${missed}件、追加確認${extra}件
+復旧待ち · ${windows}区間を保留、平均${mean}分の遅れ`,
+        )
+      : pick("No comparable windows", "비교할 구간 없음", "比較可能な区間なし"),
+  );
+  text(
+    "arrivalNote",
+    pick(
+      "Simulated delay for one count. Waiting uses the restored original. Only complete recorded windows ending before recovery are compared. Excluded incomplete windows: ",
+      "한 시각의 통행 횟수가 선택한 시간만큼 늦게 도착한다고 가정합니다. 대기 후 원본으로 판정합니다. 복구 전 종료된 저장 구간만 비교합니다. 원본 불완전으로 제외한 구간 수 ",
+      "選択した時間だけ1分間の記録が遅れて届く想定です。待つ場合は復旧した実測値で判定します。復旧前に終了した記録区間のみを比較します。記録不足で除外した区間数 ",
+    ) + unknown,
+  );
+}
 function showTimeline(selected, minute, cutoff, clock) {
   text(
     "timelineTitle",
@@ -175,6 +231,7 @@ function showTimeline(selected, minute, cutoff, clock) {
     no: pick("Both no", "모두 미달", "両方未満"),
   };
   const rows = gapTimeline(counts, minute, cutoff);
+  showRecovery(rows, clock(minute), cutoff);
   const top = priorityWindow(rows);
   const jump = el("topChange");
   jump.disabled = !top;
@@ -255,7 +312,10 @@ el("timeline").addEventListener("toggle", () => {
   if (el("timeline").open)
     el("timeline").scrollIntoView({ block: "nearest", behavior: "instant" });
   else if (el("limits").open)
-    el("limitControls").scrollIntoView({ block: "center", behavior: "instant" });
+    el("limitControls").scrollIntoView({
+      block: "center",
+      behavior: "instant",
+    });
 });
 function showImpact(cutoff) {
   el("impact").hidden = cutoff === null;
