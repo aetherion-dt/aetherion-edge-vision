@@ -115,24 +115,29 @@ export function recoveryRanges(sample) {
 
 // A conditional range, never an imputation. Only the missing minute varies.
 export function boundedChange(sample, low, high) {
+  // null means no additional evidence on that side. Counts are nonnegative.
+  if (low === null && high === null) return null;
+  if (low === null) low = 0;
   if (
     !Number.isSafeInteger(low) ||
-    !Number.isSafeInteger(high) ||
+    (high !== null && !Number.isSafeInteger(high)) ||
     low < 0 ||
-    high < low
+    (high !== null && high < low)
   )
     throw new RangeError("Invalid bounds");
   if (!recoveryRanges(sample)) return null;
   const { prior, recent } = compareMinutes(sample, 9);
   const earlier = sample.indexOf(null) < 5;
-  if (!Number.isSafeInteger((earlier ? prior : recent) + high))
+  if (!Number.isSafeInteger((earlier ? prior : recent) + (high ?? low)))
     throw new RangeError("Unsafe count");
-  const min = recent - prior + (earlier ? -high : low);
-  const max = recent - prior + (earlier ? -low : high);
+  const min =
+    earlier && high === null ? null : recent - prior + (earlier ? -high : low);
+  const max =
+    !earlier && high === null ? null : recent - prior + (earlier ? -low : high);
   const direction =
-    min > 0
+    min !== null && min > 0
       ? "increase"
-      : max < 0
+      : max !== null && max < 0
         ? "decrease"
         : min === 0 && max === 0
           ? "equal"

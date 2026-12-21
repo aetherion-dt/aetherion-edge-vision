@@ -86,26 +86,31 @@ function bindLimits(sample, stamp, labels) {
   text("lowLabel", pick("Minimum", "최소 횟수", "最小回数"));
   text("highLabel", pick("Maximum", "최대 횟수", "最大回数"));
   text("clearLimits", pick("Clear", "초기화", "クリア"));
+  el("low").placeholder = pick("0 if blank", "기본 0", "未入力は0");
+  el("high").placeholder = pick("No cap", "상한 없음", "上限なし");
   const fields = [el("low"), el("high")];
   const evaluate = () => {
     const raw = fields.map((f) => f.value.trim());
     const out = el("decision");
     out.dataset.state = "empty";
-    if (raw.some((v) => !v)) {
+    if (raw.every((v) => !v)) {
       text(
         "decision",
         pick(
-          "Enter both limits for this minute. Changing the selected minute clears them.",
-          "해당 1분의 하한과 상한을 입력하세요. 시점을 바꾸면 입력값이 초기화됩니다.",
-          "この1分間の下限と上限を入力します。時刻を変えると入力値は消えます。",
+          "Enter one or both limits. A blank minimum means zero. A blank maximum leaves the count uncapped. Changing minutes clears both.",
+          "확인된 값만 입력하세요. 최소를 비우면 0부터, 최대를 비우면 상한 없이 계산합니다. 시점을 바꾸면 초기화됩니다.",
+          "片方だけでも入力できます。下限が空欄なら0から、上限が空欄なら上限なしで計算します。時刻を変えると入力値は消えます。",
         ),
       );
       return;
     }
     let answer;
     try {
-      if (raw.every((v) => /^\d+$/.test(v)))
-        answer = boundedChange(sample, Number(raw[0]), Number(raw[1]));
+      if (raw.every((v) => !v || /^\d+$/.test(v)))
+        answer = boundedChange(
+          sample,
+          ...raw.map((v) => (v ? Number(v) : null)),
+        );
     } catch (error) {
       if (!(error instanceof RangeError)) throw error;
     }
@@ -123,14 +128,28 @@ function bindLimits(sample, stamp, labels) {
     }
     const { min, max, direction } = answer;
     out.dataset.state = direction;
-    const span = min === max ? signed(min) : signed(min) + " … " + signed(max);
+    const span =
+      min === null
+        ? "≤ " + signed(max)
+        : max === null
+          ? "≥ " + signed(min)
+          : min === max
+            ? signed(min)
+            : signed(min) + " … " + signed(max);
+    const advice =
+      direction !== "hold"
+        ? ""
+        : !raw[1]
+          ? pick("Check the maximum", "최대 횟수 확인 필요", "上限を要確認")
+          : !raw[0]
+            ? pick("Check the minimum", "최소 횟수 확인 필요", "下限を要確認")
+            : pick("Check source", "원자료 확인 필요", "原記録を要確認");
     text(
       "decision",
       pick("Scenario Δ ", "가정한 증감 ", "仮定した差 ") +
         span +
         " · " +
-        (labels[direction] ??
-          pick("Check source", "원자료 확인 필요", "原記録を要確認")),
+        (labels[direction] ?? advice),
     );
   };
   fields.forEach((f) => (f.oninput = evaluate));

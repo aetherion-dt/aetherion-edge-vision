@@ -63,7 +63,7 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Would you need to recover the missing minute?** The ranges use only the other nine counts. For 17:14, a missing count of 0–41 means a decrease, 42 means no change and 43 or more means an increase. Across the 510 simulated omissions, 41 had the same direction for every nonnegative count. The remaining 469 require checking the source to distinguish all possible outcomes. The ranges do not estimate the missing count.
 
-**Try a count range** if a second source gives lower and upper limits. For 17:14, enter 43 and 55 to get a conditional increase of 1–13 crossings. Widen the interval to 40–55 and the change spans −2 to +13. Check the source before assigning a direction. Both bounds are inclusive. Changing the selected minute clears the inputs. These assumptions never replace the recorded count.
+**Try a count range** with just the information you have. At 17:14 a minimum of 43 guarantees an increase of at least one crossing. A maximum of 41 guarantees a decrease. A minimum of 42 still allows a tie, so check the source. A blank minimum allows zero and a blank maximum leaves the count uncapped. With both limits set to 43–55, the change is +1 to +13. Changing minutes clears the fields. These scenarios leave the recording untouched.
 
 [![The original increase of 13 becomes an apparent drop of 42. The complete-window rule withholds the result.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)
 

@@ -231,3 +231,77 @@ test("interval decisions match explicit completion across all 510 omissions", ()
       });
     }
 });
+
+test("one-sided evidence distinguishes missing limits from zero, including ties", () => {
+  const recent = crossings.slice(39, 49);
+  recent[9] = null;
+  assert.deepEqual(boundedChange(recent, 43, null), {
+    min: 1,
+    max: null,
+    direction: "increase",
+  });
+  assert.deepEqual(boundedChange(recent, 42, null), {
+    min: 0,
+    max: null,
+    direction: "hold",
+  });
+  assert.deepEqual(boundedChange(recent, null, 41), {
+    min: -42,
+    max: -1,
+    direction: "decrease",
+  });
+  assert.deepEqual(boundedChange(recent, null, 0), {
+    min: -42,
+    max: -42,
+    direction: "decrease",
+  });
+  assert.deepEqual(boundedChange(recent, 0, null), {
+    min: -42,
+    max: null,
+    direction: "hold",
+  });
+  assert.equal(boundedChange(recent, null, null), null);
+  const prior = crossings.slice(39, 49);
+  prior[0] = null;
+  assert.deepEqual(boundedChange(prior, 55, null), {
+    min: null,
+    max: -1,
+    direction: "decrease",
+  });
+  assert.deepEqual(boundedChange(prior, null, 53), {
+    min: 1,
+    max: 54,
+    direction: "increase",
+  });
+  for (const [a, b] of [
+    [null, -1],
+    [1.1, null],
+    [null, Infinity],
+    [NaN, null],
+  ])
+    assert.throws(() => boundedChange(prior, a, b), RangeError);
+});
+test("all one-sided decisions match independent endpoint checks for every omission", () => {
+  for (let i = 9; i < 60; i++)
+    for (let k = 0; k < 10; k++) {
+      const window = crossings.slice(i - 9, i + 1);
+      window[k] = null;
+      const complete = (n) => compareMinutes(window.with(k, n), 9).complete;
+      for (const [a, b] of [
+        [0, null],
+        [35, null],
+        [null, 35],
+        [null, 0],
+      ]) {
+        const ends = [complete(a ?? 0), complete(b ?? 10000)];
+        const direction = ends.every((x) => x > 0)
+          ? "increase"
+          : ends.every((x) => x < 0)
+            ? "decrease"
+            : ends.every((x) => x === 0)
+              ? "equal"
+              : "hold";
+        assert.equal(boundedChange(window, a, b).direction, direction);
+      }
+    }
+});
