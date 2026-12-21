@@ -576,3 +576,34 @@
   color: var(--dim);
   font-size: 13px;
 }
+#corrections {
+  background: var(--chip);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+#correction {
+  display: block;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+}
+#queueControls:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+#queueControls button {
+  flex: 1;
+  min-height: 46px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+}
+#queueControls button:disabled {
+  color: var(--dim);
+  cursor: default;
+}

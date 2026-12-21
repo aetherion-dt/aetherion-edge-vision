@@ -75,6 +75,8 @@ Open **Minute pairs** to trace the change. At 17:09 and 17:14 the sensor recorde
 
 **Wait or fill with zero?** Simulate the 17:14 count arriving five minutes late with a cutoff of 30. Zero filling misses two reviews and adds three. Waiting for the original count defers five overlapping windows by 5, 4, 3, 2 and 1 minutes (mean 3). The 17:19 window already has the count. Delays are hypothetical.
 
+**After zero fill** lists only decisions that change when the original arrives. Step through missed reviews first, then added reviews, in the order used by **Check first**. With the same five-minute delay, the first correction is 17:18 (−13 → +42), one minute before recovery. These are simulated changes to overlapping windows.
+
 **Consecutive gaps** compares zero filling for one to five consecutive missing minutes. At a cutoff of 10, a two-minute gap removed a review in 5 of 408 trials (1.2%) within one five-minute period and 9 of 51 (17.6%) spanning the boundary. Each percentage uses all eligible placements in its row, including trials below the original cutoff. The windows overlap and cover a single recorded hour. These shares describe this simulation only.
 
 [![A two-minute gap spanning both periods removes 9 reviews and adds 7 in 51 simulations.](docs/images/crossings.jpg)](https://vision.atrn.ai/crossings.html?lang=en)

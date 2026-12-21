@@ -14,6 +14,7 @@ import {
   gapTimeline,
   priorityWindow,
   recoveryPlan,
+  correctionQueue,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -559,4 +560,42 @@ test("use elapsed time at recording edges, excluding unknown baselines", () => {
     unknown: 5,
     waitMinutes: 0,
   });
+});
+
+test("only affected decisions before recovery enter the correction queue", () => {
+  const rows = gapTimeline(crossings, 48, 30);
+  assert.deepEqual(
+    correctionQueue(rows, 5).map((r) => [r.end, r.ageMinutes, r.state]),
+    [
+      [52, 1, "missed"],
+      [49, 4, "missed"],
+      [50, 3, "extra"],
+      [51, 2, "extra"],
+      [48, 5, "extra"],
+    ],
+  );
+  assert.equal(correctionQueue(rows, 1)[0].end, 48);
+  assert.deepEqual(correctionQueue(gapTimeline(crossings, 48, 10), 10), []);
+  assert.throws(() => correctionQueue(rows, 0), RangeError);
+});
+test("replay correction decisions independently for every gap and delay", () => {
+  const data = crossings.slice();
+  data[24] = null;
+  for (let m = 0; m < data.length; m++) {
+    const rows = gapTimeline(data, m, 30);
+    for (let delay = 1; delay <= 10; delay++) {
+      const q = correctionQueue(rows, delay);
+      const expected = rows.filter(
+        (r) =>
+          r.original !== null &&
+          r.end < m + delay &&
+          Math.abs(r.original) >= 30 !== Math.abs(r.filled) >= 30,
+      );
+      assert.deepEqual(
+        q.map((r) => r.end).sort((a, b) => a - b),
+        expected.map((r) => r.end),
+      );
+      assert.ok(q.every((r) => r.ageMinutes === m + delay - r.end));
+    }
+  }
 });

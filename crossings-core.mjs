@@ -258,23 +258,34 @@ export function gapTimeline(values, minute, cutoff) {
 
 // Prefer missed reviews, then extra reviews. Rank by the magnitude that
 // triggered review on the relevant side, with the earliest end as tie-break.
-export function priorityWindow(rows) {
-  for (const state of ["missed", "extra"]) {
+function rankedChanges(rows) {
+  return ["missed", "extra"].flatMap((state) => {
     const key = state === "missed" ? "original" : "filled";
-    const candidates = rows.filter((row) => row.state === state);
-    if (candidates.length)
-      return candidates.sort(
-        (a, b) => Math.abs(b[key]) - Math.abs(a[key]) || a.end - b.end,
-      )[0];
-  }
-  return null;
+    return rows
+      .filter((r) => r.state === state)
+      .sort((a, b) => Math.abs(b[key]) - Math.abs(a[key]) || a.end - b.end);
+  });
+}
+export function priorityWindow(rows) {
+  return rankedChanges(rows)[0] ?? null;
 }
 
 // The restored count arrives before the window ending at minute + delay.
-// Restrict both policies to observed windows still waiting for that count.
-export function recoveryPlan(rows, delay) {
+function beforeRecovery(rows, delay) {
   if (!Number.isInteger(delay) || delay < 1 || delay > 10)
     throw new RangeError("Expected a delay from one to ten minutes");
+  return rows.filter((row) => row.offset >= 0 && 9 - row.offset < delay);
+}
+
+// Only decisions issued with zero filling that change after backfill.
+export function correctionQueue(rows, delay) {
+  return rankedChanges(beforeRecovery(rows, delay)).map((row) => ({
+    ...row,
+    ageMinutes: delay - (9 - row.offset),
+  }));
+}
+
+export function recoveryPlan(rows, delay) {
   const result = {
     windows: 0,
     unknown: 0,
@@ -282,9 +293,8 @@ export function recoveryPlan(rows, delay) {
     extra: 0,
     waitMinutes: 0,
   };
-  for (const row of rows) {
+  for (const row of beforeRecovery(rows, delay)) {
     const age = 9 - row.offset;
-    if (age >= delay || row.offset < 0) continue;
     if (row.state === "unknown") {
       result.unknown++;
       continue;

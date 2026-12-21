@@ -11,6 +11,7 @@ import {
   gapTimeline,
   priorityWindow,
   recoveryPlan,
+  correctionQueue,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -151,7 +152,7 @@ el("arrival").addEventListener("toggle", () => {
     el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
 });
 let delay = 5;
-function showRecovery(rows, stamp, cutoff) {
+function showRecovery(rows, stamp, cutoff, clock) {
   text(
     "arrivalTitle",
     pick(
@@ -170,7 +171,7 @@ function showRecovery(rows, stamp, cutoff) {
     button.setAttribute("aria-pressed", String(minutes === delay));
     button.onclick = () => {
       delay = minutes;
-      showRecovery(rows, stamp, cutoff);
+      showRecovery(rows, stamp, cutoff, clock);
       el("arrival").scrollIntoView({ block: "center", behavior: "instant" });
     };
   }
@@ -178,6 +179,64 @@ function showRecovery(rows, stamp, cutoff) {
     rows,
     delay,
   );
+  const queue = correctionQueue(rows, delay);
+  const unchanged = windows - queue.length;
+  el("corrections").hidden = !windows;
+  text(
+    "correctionTitle",
+    pick(
+      `After zero fill · ${queue.length} changes, ${unchanged} unchanged`,
+      `0 대입 후 복구 · 정정 ${queue.length}건, 유지 ${unchanged}건`,
+      `ゼロ補完後の復旧 · 訂正${queue.length}件、変更なし${unchanged}件`,
+    ),
+  );
+  el("queueControls").hidden = queue.length < 2;
+  text("earlierCase", pick("← Previous", "← 이전", "← 前へ"));
+  text("laterCase", pick("Next →", "다음 →", "次へ →"));
+  function showCase(index) {
+    const item = queue[index];
+    if (!item) {
+      text(
+        "correction",
+        pick(
+          "No review decisions to revise.",
+          "검토 여부를 바꿀 구간이 없습니다.",
+          "確認対象の変更はありません。",
+        ),
+      );
+      return;
+    }
+    const action =
+      item.state === "missed"
+        ? pick("Add review", "검토 추가", "確認に追加")
+        : pick("Recheck extra review", "추가 검토 재확인", "追加確認を再点検");
+    text(
+      "correction",
+      index +
+        1 +
+        "/" +
+        queue.length +
+        " · " +
+        clock(item.end) +
+        " · " +
+        action +
+        "\nΔ " +
+        signed(item.filled) +
+        " → " +
+        signed(item.original) +
+        " · " +
+        pick(
+          item.ageMinutes + " min until recovery",
+          "복구까지 " + item.ageMinutes + "분",
+          "復旧まで" + item.ageMinutes + "分",
+        ),
+    );
+    el("earlierCase").disabled = index === 0;
+    el("laterCase").disabled = index === queue.length - 1;
+    el("earlierCase").onclick = () => showCase(index - 1);
+    el("laterCase").onclick = () => showCase(index + 1);
+  }
+  showCase(0);
   const mean = windows ? (waitMinutes / windows).toFixed(1) : null;
   text(
     "tradeoff",
@@ -231,7 +290,7 @@ function showTimeline(selected, minute, cutoff, clock) {
     no: pick("Both no", "모두 미달", "両方未満"),
   };
   const rows = gapTimeline(counts, minute, cutoff);
-  showRecovery(rows, clock(minute), cutoff);
+  showRecovery(rows, clock(minute), cutoff, clock);
   const top = priorityWindow(rows);
   const jump = el("topChange");
   jump.disabled = !top;
