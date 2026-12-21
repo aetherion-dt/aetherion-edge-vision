@@ -9,6 +9,7 @@ import {
   reviewDifferences,
   durationStudy,
   gapTimeline,
+  priorityWindow,
 } from "./crossings-core.mjs";
 const el = (id) => document.getElementById(id);
 const text = (id, value) => (el(id).textContent = value);
@@ -173,13 +174,55 @@ function showTimeline(selected, minute, cutoff, clock) {
     yes: pick("Both yes", "모두 대상", "両方対象"),
     no: pick("Both no", "모두 미달", "両方未満"),
   };
+  const rows = gapTimeline(counts, minute, cutoff);
+  const top = priorityWindow(rows);
+  const jump = el("topChange");
+  jump.disabled = !top;
+  text(
+    "rankRule",
+    pick(
+      "For this gap, check the largest missed |Δ| first. If none, check the largest added |Δ| after zero filling. Earliest tie wins.",
+      "같은 결측에서 원본 변화 폭이 가장 큰 검토 누락을 먼저 봅니다. 누락이 없으면 0 대입 후 변화 폭이 가장 큰 추가 검토를 봅니다. 동률이면 이른 시각을 선택합니다.",
+      "同じ欠測で見逃した実測の変化幅が最大の時刻を優先します。見逃しがなければ、追加確認のうちゼロ補完後の変化幅が最大の時刻を選びます。同じ幅なら早い方を優先します。",
+    ),
+  );
+  text(
+    "topChange",
+    top
+      ? pick("Check first", "우선 확인", "優先確認") +
+          " · " +
+          labels[top.state] +
+          " " +
+          clock(top.end) +
+          " · " +
+          signed(top.original) +
+          " → " +
+          signed(top.filled)
+      : pick(
+          "No review changes for this gap",
+          "이 결측에서 검토 변동 없음",
+          "この欠測では確認対象の変更なし",
+        ),
+  );
+  jump.onclick = top
+    ? () => {
+        el("timeline").open = true;
+        el("steps")
+          .querySelector('[data-end="' + top.end + '"] button')
+          .click();
+        el("steps")
+          .querySelector("[aria-current]")
+          .scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    : null;
   el("steps").replaceChildren(
-    ...gapTimeline(counts, minute, cutoff).map((row) => {
+    ...rows.map((row) => {
       const tr = document.createElement("tr");
       const th = document.createElement("th");
       tr.append(th);
       th.scope = "row";
       tr.dataset.state = row.state;
+      tr.dataset.end = row.end;
       if (row.offset >= 0 && row.original !== null) {
         const button = document.createElement("button");
         button.textContent = clock(row.end);
@@ -211,6 +254,8 @@ function showTimeline(selected, minute, cutoff, clock) {
 el("timeline").addEventListener("toggle", () => {
   if (el("timeline").open)
     el("timeline").scrollIntoView({ block: "nearest", behavior: "instant" });
+  else if (el("limits").open)
+    el("limitControls").scrollIntoView({ block: "center", behavior: "instant" });
 });
 function showImpact(cutoff) {
   el("impact").hidden = cutoff === null;

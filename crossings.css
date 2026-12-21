@@ -518,3 +518,26 @@
   color: var(--accent);
   background: var(--chip);
 }
+#topChange {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 12px 0 4px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  color: var(--accent);
+  background: var(--chip);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#topChange:disabled {
+  color: var(--dim);
+  background: transparent;
+  cursor: default;
+}
+#rankRule {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}

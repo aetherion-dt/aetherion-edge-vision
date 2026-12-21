@@ -255,3 +255,17 @@ export function gapTimeline(values, minute, cutoff) {
   }
   return rows;
 }
+
+// Prefer missed reviews, then extra reviews. Rank by the magnitude that
+// triggered review on the relevant side, with the earliest end as tie-break.
+export function priorityWindow(rows) {
+  for (const state of ["missed", "extra"]) {
+    const key = state === "missed" ? "original" : "filled";
+    const candidates = rows.filter((row) => row.state === state);
+    if (candidates.length)
+      return candidates.sort(
+        (a, b) => Math.abs(b[key]) - Math.abs(a[key]) || a.end - b.end,
+      )[0];
+  }
+  return null;
+}

@@ -12,6 +12,7 @@ import {
   reviewDifferences,
   durationStudy,
   gapTimeline,
+  priorityWindow,
 } from "./crossings-core.mjs";
 
 const { crossings } = JSON.parse(
@@ -489,4 +490,35 @@ test("source gaps withhold decisions, observed zero remains valid and inputs are
   assert.equal(gapTimeline(data, 9, 10)[0].state, "same");
   assert.throws(() => gapTimeline(data, 20, 10), RangeError);
   assert.throws(() => gapTimeline(data, 0, 0), RangeError);
+});
+
+test("prioritize missed reviews over larger added changes at a fixed timestamp", () => {
+  const rows = gapTimeline(crossings, 48, 30);
+  const snapshot = structuredClone(rows);
+  assert.deepEqual(priorityWindow(rows), {
+    end: 52,
+    offset: 5,
+    original: 42,
+    filled: -13,
+    state: "missed",
+  });
+  assert.deepEqual(rows, snapshot);
+  assert.equal(priorityWindow(gapTimeline(crossings, 48, 10)), null);
+  assert.equal(priorityWindow(gapTimeline(crossings, 48, 80)).end, 55);
+});
+test("rank negative changes by magnitude and break ties by earliest end", () => {
+  for (const state of ["extra", "missed"]) {
+    const key = state === "extra" ? "filled" : "original";
+    const rows = [-25, 25, 15].map((n, i) => ({
+      state,
+      end: 10 + i,
+      [key]: n,
+    }));
+    assert.equal(priorityWindow(rows.reverse()).end, 10);
+  }
+  assert.equal(
+    priorityWindow([{ state: "unknown" }, { state: "outside" }]),
+    null,
+  );
+  assert.equal(priorityWindow([]), null);
 });
