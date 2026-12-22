@@ -156,6 +156,14 @@
           flex-basis: 100%;
         }
       }
+      @media (max-width: 480px) {
+        main > .line { row-gap: 3px; }
+        #context { margin-block: 3px; }
+        .grid { margin: 5px 0; gap: 5px; }
+        .cap { padding-block: 3px; }
+        #seek { min-height: 28px; margin-block: 0; }
+        #play, #jump { min-height: 40px; }
+      }
     </style>
   </head>
   <body>
