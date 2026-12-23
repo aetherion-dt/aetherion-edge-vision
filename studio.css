@@ -562,3 +562,56 @@ summary {
     font-size: 18px;
   }
 }
+
+.deviceProbe #benchCount {
+  color: inherit;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.deviceProbe #benchSave:disabled {
+  opacity: .52;
+  cursor: not-allowed;
+}
+.deviceProbe button, .deviceProbe summary {
+  min-height: 44px;
+}
+.deviceProbe label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.deviceProbe input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+.deviceProbe #benchOutput th:first-child { width: 26%; }
+.deviceProbe #benchOutput th:nth-child(2) { width: 13%; }
+.deviceProbe #benchOutput {
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.deviceProbe #benchOutput caption {
+  color: var(--dim);
+  text-align: left;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.deviceProbe #benchOutput .duration {
+  position: relative;
+  padding-bottom: 16px;
+}
+.deviceProbe #benchOutput .duration::after {
+  content: "";
+  position: absolute;
+  inset: auto 6px 6px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent) var(--share), var(--line) var(--share));
+}
+@media (max-width: 480px) {
+  .deviceProbe #benchOutput { font-size: 13px; }
+  .deviceProbe #benchOutput :is(td, th) { padding-inline: 4px; }
+}

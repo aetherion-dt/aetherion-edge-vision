@@ -16,7 +16,7 @@
   root.hidden = true;
   root.innerHTML = `<div class="intro hero"><div><div class="brandLine"><strong>EDGE VISION　 /　 <span id="modeBadge"></span></strong><a id="researchJump" href="#researchNow"></a></div><h1 id="headline"></h1></div><div class="heroActions"><a id="tour" href="evidence.html?frame=112"></a><a id="launchAI"></a></div></div>
 <div class="pair"><section><div id="view"><video id="film" muted playsinline preload="auto"></video><canvas id="marks" width="960" height="540"></canvas><b>A　YOLO11n</b><b>B　YOLO26n</b><input id="split" type="range" value="50"></div>
-<div id="lostClip" role="alert" hidden><span></span> <button id="reloadClip"></button></div><div id="difference" hidden><div class="gapHead"><span id="gapText"></span><button id="gapNext" type="button"></button></div><div id="gapMap" aria-hidden="true"></div></div>
+<div id="lostClip" role="alert" hidden><span></span> <button id="reloadClip"></button></div><div id="difference" hidden><div class="gapHead"><div class="gapRead"><span id="gapText"></span><div id="gapKey"><span id="countA"></span><span id="countB"></span><span id="tieKey"></span></div></div><div class="gapActions"><button id="gapPrev" type="button">←</button><button id="gapNext" type="button"></button></div></div><div id="gapMap" aria-hidden="true"></div></div>
 <div id="transport"><button id="play"></button><input type="range" id="seek" min="0" value="5"><output id="clock"></output></div><div id="own"><b id="localTitle"></b><select id="target"><option value="person"></option><option value="vehicle"></option></select><button id="openLocal"></button><button id="openCam"></button><input type="file" accept="video/*" id="localFile" hidden><small id="privacy"></small><span id="issue" role="alert"></span></div></section>
 <aside id="details"><label id="planLabel" for="plan"></label><select id="plan"><option value="base">YOLO11n / YOLO26n</option><option value="scale">YOLO26n / YOLO26s</option><option value="focus">YOLO26n / YOLO26s + ROI</option></select><button id="dual"></button><small id="progressPair" role="status"></small><strong id="method"></strong><h2 id="name"></h2><div id="scope"></div><div id="metrics"></div><p id="note"></p><a id="desk"></a></aside></div>
 <a id="trialSpot" href="evidence.html#holdout"><span class="runTag">ECCV 2026</span><span><b id="trialText"></b><small id="trialDesc"></small></span><span aria-hidden="true">→</span></a>
@@ -95,7 +95,9 @@
       "다음 차이 →",
       "次の差分へ →",
     );
-    $("gapNext").disabled = gaps.length === 0;
+    $("gapPrev").ariaLabel = $("gapPrev").title = t("Previous difference","이전 차이","前の差分へ");
+
+    $("gapPrev").disabled = $("gapNext").disabled = !gaps.length;
     $("gapMap").innerHTML = signal
       .map(
         (delta) =>
@@ -107,6 +109,11 @@
       )
       .join("");
   }
+  $("gapPrev").onclick = () => {
+    if (run || local || !gaps.length) return;
+    seek.value = gaps.slice().reverse().find(n=>n<idx) ?? gaps.at(-1);
+    seek.oninput();
+  };
   $("gapNext").onclick = () => {
     if (run || local || !gaps.length) return;
     seek.value = gaps.find((n) => n > idx) ?? gaps[0];
@@ -575,6 +582,13 @@
     if (!data || !key) return;
     if (!$("lostClip").hidden) return;
     if (!local && !run) {
+      const [left,right]=data[key].frames[idx];
+      $("countA").textContent="A "+left.length;
+      $("countB").textContent="B "+right.length;
+      const delta=left.length-right.length;
+      $("tieKey").textContent=delta===0?t("Same count","동수","同数"):"A−B "+(delta>0?"+":"")+delta;
+      $("tieKey").className=delta===0?"equal":"";
+
       const selected = $("gapMap").children[idx];
       const old = $("gapMap").querySelector(".current");
       if (old !== selected) {

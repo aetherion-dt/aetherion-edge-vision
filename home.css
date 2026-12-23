@@ -496,7 +496,7 @@ footer,
   justify-content: space-between;
   font-size: 13px;
 }
-#studio #gapNext {
+#studio :is(#gapPrev, #gapNext) {
   color: #87f5dd !important;
   background: #143c49 !important;
   border: 1px solid #326063 !important;
@@ -508,7 +508,7 @@ footer,
 #studio #gapNext:not(:disabled):hover {
   background: #225965 !important;
 }
-#studio #gapNext:disabled {
+#studio :is(#gapPrev, #gapNext):disabled {
   opacity: 0.55;
 }
 #gapMap {
@@ -625,7 +625,7 @@ footer,
     font-size: 12px;
     gap: 6px;
   }
-  #studio #gapNext {
+  #studio :is(#gapPrev, #gapNext) {
     font-size: 12px;
     padding: 7px 9px;
   }
@@ -1012,3 +1012,24 @@ html.day #studyPair #incidentStudyLink { background: #e9f3ff; color: #154a78; bo
 .day #fieldDesk{background:#d9f5f1;border-color:#95cec6;color:#103947}
 .day #fieldDesk :is(i,small){color:#006055}
 @media(max-width:560px){#fieldDesk{gap:10px;padding:8px 12px 8px 8px;font-size:13px}#fieldDesk img{width:76px;height:58px}}
+
+#gapKey, .gapActions {display:flex;align-items:center;gap:6px}
+.gapActions {flex:none}
+#gapKey {font-size:12px;font-variant-numeric:tabular-nums;line-height:1.5}
+#gapKey span {display:inline-flex;align-items:center;gap:4px;color:#eef4fa}
+#gapKey span::before {content:"";display:block;width:8px;height:8px;border-radius:2px;background:#5b768d}
+#gapKey #countA::before {background:#5de9d0}
+#gapKey #countB::before {background:#ffbb56}
+#studio #gapPrev {min-width:40px}
+#studio .gapActions button {min-height:38px}
+@media(max-width:1100px){
+  #studio .gapActions button,#studio #play {min-height:44px}
+  #studio #gapPrev {min-width:44px}
+  #studio #seek {min-height:32px}
+}
+@media(max-width:380px){
+  #studio .gapHead {flex-wrap:wrap}
+  #studio .gapActions {margin-left:auto}
+}
+#gapKey #tieKey:not(.equal)::before { display: none; }
+#gapKey #tieKey:not(.equal) { color: #c7d9ef; }

@@ -22,12 +22,12 @@ function summarizeProbe(ms) {
 }
 function mountProbe(parent) {
   const host = document.createElement("section");
-  host.className = "card2 pad";
+  host.className = "card2 pad deviceProbe";
   host.setAttribute("translate", "no");
   parent.firstElementChild.after(host);
   const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
   host.innerHTML =
-    '<div class="flex"><h2></h2><button id="benchRun" class="primary"></button><button id="benchSave" disabled>JSON ↓</button></div><label><input id="benchLong" type="checkbox" style="min-height:24px;vertical-align:middle"> <span id="benchMode"></span></label><p id="benchHelp"></p><progress id="benchProgress" value="0" max="24" style="accent-color:#0fa98e;width:100%"></progress><p role="status" id="benchStatus"></p><div style="overflow:auto"><table id="benchOutput"></table></div><p id="benchTail"></p><details><summary id="offlineLabel"></summary><p id="offlineHelp"></p><pre style="white-space:pre-wrap">python3 offline.py prepare\npython3 offline.py check\npython3 offline.py serve</pre></details>';
+    '<div class="flex"><h2></h2><button id="benchRun" class="primary"></button><button id="benchSave" disabled>JSON ↓</button></div><label><input id="benchLong" type="checkbox" style="min-height:24px;vertical-align:middle"> <span id="benchMode"></span></label><p id="benchHelp"></p><div id="benchCount"></div><progress id="benchProgress" value="0" max="24" style="accent-color:#0fa98e;width:100%"></progress><p role="status" id="benchStatus"></p><div style="overflow:auto"><table id="benchOutput"></table></div><p id="benchTail"></p><details><summary id="offlineLabel"></summary><p id="offlineHelp"></p><pre style="white-space:pre-wrap">python3 offline.py prepare\npython3 offline.py check\npython3 offline.py serve</pre></details>';
   const el = (id) => host.querySelector("#" + id);
   const models = [
     ["newperson", "YOLO26n"],
@@ -36,7 +36,14 @@ function mountProbe(parent) {
   let rows = [],
     active = null,
     state = "idle";
+  function updateProgress() {
+    const progress = el("benchProgress");
+    const label = active ? models[active.i][1] + " · " : "";
+    el("benchCount").textContent =
+      state === "idle" ? "" : label + progress.value + " / " + progress.max;
+  }
   function render() {
+    updateProgress();
     host.querySelector("h2").textContent = t(
       "Test this device",
       "이 기기에서 속도 측정",
@@ -99,14 +106,24 @@ function mountProbe(parent) {
       ),
       cancelled: t("Cancelled", "취소됨", "キャンセル済み"),
     }[state];
+    // A shared zero baseline keeps both model rows comparable.
+    const maxMS = Math.max(1, ...rows.map((row) => row.p95));
+    const cell = (ms) =>
+      `<td class="duration" style="--share:${(100 * ms) / maxMS}%">${ms} ms</td>`;
     el("benchOutput").innerHTML = rows.length
-      ? "<tr><th>WASM</th><th>n</th><th>P50</th><th>" +
+      ? "<caption>" +
+        t(
+          "Time in ms · shared scale, shorter is faster",
+          "처리 시간(ms) · 같은 눈금에서 짧을수록 빠름",
+          "処理時間（ms）・同じ目盛りで短いほど高速",
+        ) +
+        "</caption><tr><th>WASM</th><th>n</th><th>P50</th><th>" +
         (extended ? "P95" : "Max") +
         "</th></tr>" +
         rows
           .map(
             (r) =>
-              `<tr><td>${r.model}</td><td>${r.n}</td><td>${r.p50} ms</td><td>${r.p95} ms</td></tr>`,
+              `<tr><td>${r.model}</td><td>${r.n}</td>${cell(r.p50)}${cell(r.p95)}</tr>`,
           )
           .join("")
       : "";
@@ -136,6 +153,7 @@ function mountProbe(parent) {
       r.worker?.terminate();
       r.images.forEach((b) => b.close());
     }
+    if (status !== "done") rows = [];
     state = status;
     render();
   }
@@ -180,6 +198,7 @@ function mountProbe(parent) {
                 return fail();
               r.times.push(elapsed);
               el("benchProgress").value++;
+              updateProgress();
             }
             r.n++;
             if (r.n === r.limit) {

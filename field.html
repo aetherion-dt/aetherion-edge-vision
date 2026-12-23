@@ -164,6 +164,23 @@
         #seek { min-height: 28px; margin-block: 0; }
         #play, #jump { min-height: 40px; }
       }
+      [hidden] { display: none !important; }
+      #transport label { display: inline-flex; align-items: center; min-height: 40px; }
+      #transport input[type="checkbox"] { width: 17px; height: 17px; }
+      #transport :disabled, #hitControls :disabled { opacity: .58; cursor: default; }
+      #retryScene, #hitControls button { min-height: 44px; }
+      #hitControls { justify-content: space-between; gap: 5px; margin-top: 9px; }
+      #hitPosition { font-variant-numeric: tabular-nums; font-size: 13px; }
+      #alerts { gap: 2px; }
+      #alerts button { min-width: 0; height: 22px; }
+      html.day #alerts button:not(.hit) { background: #ccd9e7 !important; }
+      #alerts .here { outline: 2px solid currentColor; outline-offset: 1px; }
+      #alerts button:focus-visible { outline: 3px solid #498cf6; }
+      @media (max-width: 480px) {
+        #transport { column-gap: 5px; }
+        #transport label { font-size: 13px; }
+        #seek { min-height: 32px; }
+      }
     </style>
   </head>
   <body>
@@ -183,8 +200,9 @@
         </select>
         <a href="browser.html?model=multi">실시간 추적 실행 ↗</a>
       </div>
-      <p id="context"></p>
-      <div class="grid">
+      <p id="context" role="status">불러오는 중…</p>
+      <button id="retryScene" type="button" hidden>다시 시도</button>
+      <div class="grid" id="comparison" hidden>
         <article>
           <div class="cap">
             <b>A　YOLO11n Pose</b><span>단일 인원 판정</span>
@@ -200,8 +218,8 @@
           <div class="cap" id="bc"></div>
         </article>
       </div>
-      <div class="line">
-        <button id="play">▶ 재생</button><output id="clock"></output
+      <div class="line" id="transport">
+        <button disabled id="play">▶ 재생</button><output id="clock"></output
         ><input
           type="range"
           min="0"
@@ -216,9 +234,14 @@
           안전모</label
         ><button id="jump">다음 후보 ›</button>
       </div>
-      <section>
+      <section id="results" hidden>
         <div class="line">
           <strong>후보 타임라인</strong><small id="legend"></small>
+        </div>
+        <div class="line" id="hitControls" translate="no">
+          <button id="backHit" type="button"></button>
+          <output id="hitPosition"></output>
+          <button id="forwardHit" type="button"></button>
         </div>
         <div id="alerts"></div>
         <div id="summary"></div>
