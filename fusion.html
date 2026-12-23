@@ -12,6 +12,11 @@
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
       }
+      .grid[hidden], #loadState[hidden], #retryData[hidden] {
+        display: none;
+      }
+      #loadState { padding-block: 1.5rem; }
+      #retryData { min-height: 44px; }
       section,
       .grid > * {
         min-width: 0;
@@ -167,7 +172,11 @@
         </div>
         <a href="experiments.html#paired-eval" data-msg="back"></a>
       </div>
-      <div class="grid">
+      <div id="loadState" class="card2">
+        <p role="status" id="loadMessage"></p>
+        <button type="button" id="retryData" class="primary" hidden></button>
+      </div>
+      <div class="grid" hidden>
         <section class="card2">
           <div id="screen">
             <div id="prompt">

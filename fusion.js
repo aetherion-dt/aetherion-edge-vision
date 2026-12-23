@@ -2,6 +2,17 @@
   const $ = (id) => document.getElementById(id),
     video = document.querySelector("video");
   const messages = {
+    loading: [
+      "Loading clip scores and reference labels…",
+      "영상별 점수와 기준 데이터를 불러오는 중입니다…",
+      "各映像のスコアと参照データを読み込んでいます…",
+    ],
+    unavailable: [
+      "The comparison data could not be loaded. Check your connection and try again.",
+      "비교 데이터를 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도하세요.",
+      "比較データを読み込めませんでした。接続を確認して再試行してください。",
+    ],
+    retry: ["Try again", "다시 시도", "再試行"],
     sweep: [
       "Threshold presets · orange: missed falls, purple: false alarms (out of 12 each).",
       "기준값별 결과 · 주황은 미탐, 보라는 오탐입니다. 각 12편 기준입니다.",
@@ -67,16 +78,48 @@
   };
   const t = (k) =>
     messages[k][{ en: 0, ko: 1, ja: 2 }[document.documentElement.lang] ?? 0];
-  const [db, old] = await Promise.all(
-    ["fusion", "drop-eval"].map(async (k) =>
-      (await fetch("outputs/" + k + ".json")).json(),
-    ),
-  );
-  const rows = db.rows.map((r, i) => {
-    const ref = old.test[i];
-    if (ref.id !== r.id) throw Error("Manifest mismatch");
-    return { ...r, ref, base: old.conditions[0].predictions[i][0] };
-  });
+  const grid = document.querySelector("main .grid");
+  const retry = $("retryData");
+  function showStatus() {
+    for (const el of document.querySelectorAll("[data-msg]"))
+      el.textContent = t(el.dataset.msg);
+    $("loadMessage").textContent = t(retry.hidden ? "loading" : "unavailable");
+    retry.textContent = t("retry");
+  }
+  showStatus();
+  window.addEventListener("visionlanguage", showStatus);
+  retry.onclick = () => location.reload();
+  async function loadScores() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      return await Promise.all(
+        ["fusion", "drop-eval"].map(async (k) => {
+          const response = await fetch("outputs/" + k + ".json", {
+            signal: controller.signal,
+          });
+          if (!response.ok) throw Error("Data unavailable");
+          return response.json();
+        }),
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  let db, old, rows;
+  try {
+    [db, old] = await loadScores();
+    rows = db.rows.map((r, i) => {
+      const ref = old.test[i];
+      if (ref.id !== r.id) throw Error("Manifest mismatch");
+      return { ...r, ref, base: old.conditions[0].predictions[i][0] };
+    });
+    if (!rows.length) throw Error("No clips");
+  } catch {
+    retry.hidden = false;
+    showStatus();
+    return;
+  }
   let current,
     frame = 0,
     controller,
@@ -340,6 +383,8 @@
     refresh();
   }
   $("clip").replaceChildren(...rows.map((r) => new Option(r.id, r.id)));
+  $("loadState").hidden = true;
+  grid.hidden = false;
   choose(
     rows.find(
       (r) => r.id === new URLSearchParams(location.search).get("clip"),
@@ -348,13 +393,10 @@
       rows[0],
   );
   language();
+  window.removeEventListener("visionlanguage", showStatus);
   window.addEventListener("visionlanguage", language);
   new MutationObserver(graph).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],
   });
-})().catch(
-  (e) =>
-    (document.querySelector("main").textContent =
-      "Data unavailable · " + e.message),
-);
+})();
