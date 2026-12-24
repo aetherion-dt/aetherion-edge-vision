@@ -1,3 +1,9 @@
+html.day {
+  --ink: #152840; --muted: #4a6179; --line: #cbd7e5;
+  --cyan: #006b5d; --amber: #8a4b00; --blue: #1f5f9e;
+}
+html.day .stage { --amber: #ffb454; }
+html.day :is(.intro, .viewer-grid, .notes, .notes article) { background: none !important; }
 .intro input[type=file] { max-width: 100%; margin: .15rem 0 .45rem; }
 .intro label { display: block; }
 .timeline .track { display: grid; grid-template: 1fr 1fr / 1fr; gap: 3px; cursor: crosshair; }

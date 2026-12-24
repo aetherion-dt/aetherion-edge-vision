@@ -2,6 +2,9 @@
   display: grid;
   gap: 16px;
 }
+html.day #pr-panel {
+  background: none !important;
+}
 #pr-panel header {
   padding-bottom: 0;
 }

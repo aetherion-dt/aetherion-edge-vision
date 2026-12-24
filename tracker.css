@@ -2,6 +2,9 @@
   display: grid;
   gap: 16px;
 }
+html.day #tr-panel {
+  background: none !important;
+}
 #tr-panel header {
   padding-bottom: 2px;
 }

@@ -524,7 +524,7 @@
   .crumbs{display:flex;align-items:center;flex:none;max-width:100%;font-size:13px;color:var(--muted);white-space:nowrap}
   .crumbs :is(a,b){padding:8px 6px;font-weight:600}
   .crumbs b{color:var(--fg)}
-  .crumbs i{font-style:normal;opacity:.75}
+  .crumbs i{font-style:normal}
   #firstStep{flex:1 1 0;min-width:0;padding:3px 0 3px 12px;border-left:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
   #firstStep:empty{border:0}
   :host(:lang(ko)) #firstStep{word-break:keep-all}
@@ -749,6 +749,7 @@ html.day :is(section,article,aside,.card,.panel,.box,.metric,.tile,.stats){borde
 html.day :is(button,select,input,textarea){color:#17314d!important;background:#f7faff!important;border-color:#adbfd3!important}
 html.day :is(a,small,p,label,footer,output,summary,h1,h2,h3,em,strong){color:#33506d}
 html.day :is(button:hover,button.selected,button.active,button.now,#run,#play){background:#006b5d!important;color:white!important}
+html.day :is(button:hover,button.selected,button.active,button.now) :is(small,p,span,time,b,strong,em){color:inherit!important}
 html.day :is(#status,#state,#a,#b,#heading,#table b){color:#106458!important}
 html.day #table .bar{background:#e8edf8}
 html.day #table .bar i{filter:brightness(.72)}

@@ -248,6 +248,11 @@ html.day .ix .ix-accent:hover:not(:disabled) {
     display: none;
   }
 }
+/* The shared light theme repaints buttons. A camera stays dark until its video is ready. */
+html.day .ix .ix-tile {
+  background: #060e1b !important;
+  color: white !important;
+}
 .ix .ix-tile.ix-hot {
   border-color: var(--ix-active);
   box-shadow: 0 0 0 2px var(--ix-active);

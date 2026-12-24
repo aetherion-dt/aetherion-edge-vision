@@ -183,6 +183,9 @@ html.day #inputsLab {
 .separateMedia {
   margin: 16px 0;
 }
+html.day .separateMedia {
+  background: none !important;
+}
 #inputsLab .labControls {
   display: flex;
   align-items: end;

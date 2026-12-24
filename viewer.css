@@ -54,6 +54,9 @@ a:hover,
 #model {
   color: #67e9c0;
 }
+html.day :is(.top span, #model) {
+  color: #006b5d;
+}
 h1 {
   font-size: 27px;
   letter-spacing: -1px;

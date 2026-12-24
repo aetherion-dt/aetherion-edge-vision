@@ -506,7 +506,7 @@ html.day #selector {
   position: relative;
 }
 #selector .sl-grid button.sl-bright {
-  color: #072032;
+  color: #000;
 }
 #selector .sl-grid button.sl-high {
   outline: 2px solid #a3fff0;
