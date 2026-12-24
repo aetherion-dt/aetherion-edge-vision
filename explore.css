@@ -434,7 +434,7 @@ html:lang(ko) .xChip {
 .xPick .xCaption {
   font-size: 15px;
 }
-html:lang(ko) :is(.xCaption, .xName, .xNote) {
+html:lang(ko) :is(.xCaption, .xName, .xName strong, .xNote) {
   word-break: keep-all;
 }
 .xLine {

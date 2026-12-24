@@ -82,7 +82,7 @@
       "建設現場・樹木の遮蔽",
     ],
     puri: [
-      "Two-wheeler parking · night",
+      "Bike parking · night",
       "이륜차 주차장 · 야간",
       "二輪車駐車場・夜間",
     ],

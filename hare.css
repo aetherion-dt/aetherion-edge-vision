@@ -589,7 +589,9 @@ html[lang="ko"] #ht {
     font-size: 12px;
   }
   #hGrid th:first-child {
-    width: 22%;
+    width: 25%;
+    overflow-wrap: normal;
+    letter-spacing: -0.01em;
   }
   #hGrid button b {
     font-size: 21px;
@@ -834,5 +836,14 @@ html[lang="ko"] #ht {
 @media (max-width: 500px) {
   #hQuick small::before {
     content: none;
+  }
+}
+@media (max-width: 345px) {
+  #hGrid thead th:first-child {
+    width: 27%;
+  }
+  #hGrid th {
+    overflow-wrap: normal;
+    letter-spacing: -0.03em;
   }
 }

@@ -736,6 +736,8 @@
   const style = document.createElement("style");
   style.textContent = `
 html.menuShown{overflow:hidden;overscroll-behavior:none}body{min-width:0;box-sizing:border-box}
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:345px){select{font-size:12px!important;letter-spacing:-.045em!important}}
 @media(min-width:1101px){html{padding-left:216px;box-sizing:border-box}}
 @media(min-width:1101px) and (max-width:1240px){main,.layout,.lab{min-width:0}main{max-width:100%}}
 

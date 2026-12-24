@@ -1281,3 +1281,9 @@ body {
     flex: 0 0 15%;
   }
 }
+@media (max-width: 345px) {
+  #camLab .reportNumbers {
+    gap: 4px;
+    letter-spacing: -0.03em;
+  }
+}

@@ -379,7 +379,7 @@ window.FocusWords = {
     "민감도 확인 6장",
     "感度分析 6枚",
   ],
-  tBare: ["Visible no-helmet labels", "미착용 정답", "未着用の正解ラベル"],
+  tBare: ["No-helmet labels", "미착용 정답", "未着用の正解ラベル"],
   tHat: ["Hard hat labels", "안전모 정답", "ヘルメットの正解ラベル"],
   tSignal: [
     "Small boxes · signals only",

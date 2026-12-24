@@ -1285,3 +1285,10 @@ html.day #ceiling #cAnalysis {
     padding: 6px 3px;
   }
 }
+@media (max-width: 345px) {
+  #ceiling #cTabs button {
+    padding-inline: 1px;
+    font-size: 12px;
+    letter-spacing: -0.03em;
+  }
+}

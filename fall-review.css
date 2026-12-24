@@ -1412,7 +1412,8 @@ html:has(.fr-dialog[open]) {
     padding: 9px 8px;
   }
   .fr .fr-overflow tr :first-child {
-    min-width: 80px;
+    min-width: 96px;
+    overflow-wrap: normal;
     max-width: 120px;
   }
   .fr-dialoghead h2 {
