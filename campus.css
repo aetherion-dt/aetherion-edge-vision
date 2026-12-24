@@ -1255,9 +1255,14 @@ html.day #campus {
   font-size: 13px;
   min-height: 34px;
   line-height: 1.55;
-  padding: 7px 0 2px;
+  padding: 7px 12px 8px;
 }
 #campus .cp-continuity span {
   font-size: 12px;
   font-weight: 500;
+}
+@container campus (max-width:510px) {
+  #campus a.cp-continuity {
+    padding-inline: 9px;
+  }
 }

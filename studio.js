@@ -637,12 +637,14 @@
           .querySelectorAll("[data-id]")
           .forEach((b) => b.classList.toggle("selected", b.dataset.id === k));
         $("compare").href = "range.html?clip=" + k;
-      } else
-        history.replaceState(
-          null,
-          "",
-          "?clip=" + k + (flames ? "&task=fire" : ""),
-        );
+      } else {
+        // Keep the language in the address. The translations read it a moment later.
+        const here = new URL(location.href);
+        here.searchParams.set("clip", k);
+        if (flames) here.searchParams.set("task", "fire");
+        else here.searchParams.delete("task");
+        history.replaceState(null, "", here);
+      }
       const res = await fetch("media/" + k + ".mp4");
       if (!res.ok) throw Error();
       const blob = await res.blob();

@@ -615,3 +615,57 @@ summary {
   .deviceProbe #benchOutput { font-size: 13px; }
   .deviceProbe #benchOutput :is(td, th) { padding-inline: 4px; }
 }
+
+/* All six columns of the comparison fit a phone, so nothing waits behind a sideways scroll. */
+@media (max-width: 480px) {
+  #analysis .scroll table {
+    font-size: 12.5px;
+  }
+  #analysis .scroll :is(td, th) {
+    padding: 9px 5px 9px 0;
+  }
+  #analysis .scroll :is(td, th):last-child {
+    padding-right: 0;
+  }
+  #analysis .scroll th {
+    font-size: 12px;
+    line-height: 1.35;
+    vertical-align: bottom;
+  }
+  #analysis .scroll td:first-child {
+    white-space: normal;
+  }
+}
+@media (max-width: 480px) {
+  /* English heads are longer. The count goes below its share. */
+  :lang(en) #analysis .scroll td:nth-child(2) {
+    white-space: normal;
+  }
+}
+@media (max-width: 385px) {
+  :lang(en) #analysis .scroll table {
+    font-size: 12px;
+  }
+  :lang(en) #analysis .scroll :is(td, th) {
+    padding-right: 3px;
+  }
+  :lang(en) #analysis .scroll th {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 350px) {
+  #analysis .scroll table {
+    font-size: 12px;
+  }
+  #analysis .scroll :is(td, th) {
+    padding-right: 3px;
+  }
+  #analysis .scroll th {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+  #analysis .scroll td:nth-child(2) {
+    white-space: normal;
+  }
+}
