@@ -129,7 +129,6 @@
     );
     const query = "?lang=" + locale();
     for (const [key, path] of Object.entries({
-      Home: "./",
       Meet: "offsets.html",
       Cover: "bands.html",
       Helmets: "focus.html",

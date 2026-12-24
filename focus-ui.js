@@ -54,7 +54,7 @@ window.FocusUI = (() => {
       icon(el, el.dataset.icon);
     document.title = t("title") + " · Aetherion Edge Vision";
     for (const [key, name] of [
-      ["Gallery", "./"],
+      ["Gallery", "explore.html"],
       ["Return", "worksite.html"],
       ["Wall", "dispatch.html"],
     ])

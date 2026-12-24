@@ -63,7 +63,6 @@
       e.setAttribute("aria-label", t(e.dataset.label)),
     );
     document.title = t("title") + " · Aetherion Edge Vision";
-    $("Home").href = "./?lang=" + lang();
     $("Pair").href = "offsets.html?lang=" + lang();
     $("Catalog").href = "catalog.html?lang=" + lang() + "#source-clock";
     $("Methods").href =

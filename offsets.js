@@ -176,7 +176,6 @@
       (lang() === "en" ? "" : "." + lang()) +
       ".md#offsets-credits";
     for (const [id, file] of [
-      ["Home", "./"],
       ["Compare", "campus.html"],
       ["Band", "bands.html"],
     ]) {

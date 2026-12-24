@@ -1,6 +1,5 @@
 // Each entry is English, Korean, then Japanese.
 window.CeilingWords = {
-  home: ["All demos", "전체 데모", "デモ一覧"],
   warning: [
     "Research only. Do not use for safety decisions.",
     "연구용입니다. 실제 안전 판단에 쓰지 마세요.",

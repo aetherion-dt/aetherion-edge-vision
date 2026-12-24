@@ -263,15 +263,10 @@
       "장면 선택 후 재생 → A·B의 인물 추적 비교",
       "映像を選んで再生 → A・Bの人物追跡を比較"
     ],
-    "explore": [
-      "Pick a topic → open a matching demo",
-      "주제 선택 → 해당 데모 열기",
-      "テーマを選択 → 該当デモを開く"
-    ],
     "watch": [
-      "Play a clip → inspect marked moments",
-      "재생 → 표시된 시각의 사건 후보 확인",
-      "再生 → 印のある時刻で候補を確認"
+      "Go to the next difference → compare what A and B found",
+      "다음 차이로 이동 → A·B가 찾은 사람 비교",
+      "次の違いへ移動 → AとBが見つけた人物を比較"
     ],
     "browser": [
       "Pick a task and load a clip → inspect detections",
@@ -495,12 +490,6 @@
     current === "compare" ? "body>nav" : "body>header",
   );
   if (original) original.style.display = "none";
-  const ref = document.referrer && new URL(document.referrer);
-  const back =
-    ref &&
-    history.length > 1 &&
-    new URL("./", ref).href === dir &&
-    ref.pathname !== location.pathname;
   const area = document.createElement("div");
   area.id = "demo-menu";
   const root = area.attachShadow({ mode: "open" });
@@ -510,22 +499,12 @@
  :host{--bg:#0d1521;--fg:#e6edf8;--muted:#a0aec2;--line:#223043;--brand:#66e3c5;--hover:#152538;--sel:#153833;display:block;font:14px/1.4 system-ui,sans-serif;color:var(--fg);text-align:left}
  :host([light]){--bg:#fff;--fg:#172941;--muted:#51617a;--line:#d6deea;--brand:#046d5d;--hover:#edf2f8;--sel:#d8f5eb}
  *{box-sizing:border-box}svg{width:18px;height:18px;flex:none}a,button{font:inherit;cursor:pointer;color:var(--muted);text-decoration:none;display:flex;gap:11px;align-items:center;padding:8px 12px;border:0;background:none;border-radius:8px;white-space:nowrap}
- button:hover,a:hover{background:var(--hover);color:var(--fg)}[aria-current]{color:var(--brand);background:var(--sel);font-weight:650}
+ button:hover,a:hover{background:var(--hover);color:var(--fg)}nav [aria-current]{color:var(--brand);background:var(--sel);font-weight:650}
  nav{position:fixed;z-index:1001;inset:0 auto 0 0;background:var(--bg);width:216px;border-right:1px solid var(--line);padding:16px 13px;overflow:auto;display:flex;flex-direction:column;gap:2px}
  h3{font-size:10px;margin:18px 12px 6px;letter-spacing:1.6px;color:var(--muted)}.brand{font-size:17px;font-weight:700;color:var(--fg);letter-spacing:-.4px;margin-bottom:3px}.brand svg{width:26px;height:26px;color:var(--brand)}
  .brand small{display:block;font:10px/1.4 system-ui;letter-spacing:2px;color:var(--muted)}
- .top{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:58px;padding:5px 0;margin-bottom:20px}.top b{margin-right:auto}.top button{border:1px solid var(--line);padding:7px 10px}.top span{font-size:12px;color:var(--muted)}
- .git{margin-top:auto;padding-top:18px;font-size:13px}#more,#veil{display:none}
- @media(max-width:1100px){nav{display:none}:host([open]) nav{display:flex}:host([open]) #veil{display:block;background:#050c18a6;position:fixed;inset:0;z-index:1000;border-radius:0}#more{display:flex}.top{margin-bottom:12px;gap:6px}.top b{font-size:13px}.top span{display:none}.top button{font-size:13px;padding:7px}}
- .returnHome{border:1px solid var(--line);padding:8px;display:flex;color:var(--fg)}
- .top a:focus-visible,.top button:focus-visible,nav a:focus-visible{outline:3px solid #3586fa;outline-offset:1px}
- @media(max-width:430px){.top{gap:4px}.top button,.top a{padding:6px;font-size:12px}.top svg{width:16px;height:16px}}
- @media(max-width:355px){.top button,.top a{padding:5px}.top #locale{width:68px;font-size:12px;padding:4px}}
- #locale{background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;border-radius:8px;padding:6px;max-width:100px}@media(max-width:550px){.top b{display:none}#locale{margin-left:auto;max-width:82px}}
-  #locale{-webkit-appearance:none;appearance:none;background-color:var(--bg);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 51%),linear-gradient(135deg,var(--muted) 51%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%;background-size:4px 4px;background-repeat:no-repeat}
-  .top #locale{width:91px;max-width:91px;padding-right:22px;height:37px}
-  @media(max-width:550px){.top #locale{padding-right:19px;width:83px;max-width:83px}}
-  @media(max-width:380px){.top #locale{width:71px;max-width:71px;padding-right:16px;background-position:calc(100% - 9px) 52%,calc(100% - 5px) 52%}}
+ .git{margin-top:auto;padding-top:18px;font-size:13px}.git+.git{margin-top:0;padding-top:8px}#veil{display:none}
+ @media(max-width:1100px){nav{display:none}:host([open]) nav{display:flex}:host([open]) #veil{display:block;background:#050c18a6;position:fixed;inset:0;z-index:1000;border-radius:0}}
   nav{gap:3px;scrollbar-width:thin;overscroll-behavior:contain;padding:13px 11px calc(16px + env(safe-area-inset-bottom))}
   nav a,nav summary{white-space:normal;overflow-wrap:anywhere;min-height:38px;flex-shrink:0}
   nav a{padding:8px 10px;gap:9px}
@@ -539,39 +518,37 @@
   details[open] summary::after{transform:rotate(225deg);margin-top:6px}
   summary:hover{background:var(--hover)}
   summary:focus-visible,select:focus-visible{outline:3px solid #3586fa;outline-offset:1px}
-  .top .discover{color:var(--brand);border:1px solid var(--line);font-weight:650;gap:6px;padding:7px 10px}
-  .top #back,.top #more,.top #theme,.top .returnHome,.top .discover,.top select{min-height:36px;justify-content:center}
-  .top #more,.top .returnHome{min-width:36px}
-  .top .discover .short{display:block;color:inherit;font:inherit}
-  .top .discover .full{display:none}
-  .top a.discover:hover{background:var(--sel)}
-  @media(min-width:780px){.top .discover .short{display:none}.top .discover .full{display:block;color:inherit;font:inherit}}
-  @media(max-width:700px){.top b{display:none}#locale{margin-left:auto}}
-  @media(max-width:550px){.top .discover,.top button,.top a{padding:6px;font-size:12px}.top #locale{font-size:13px;padding-inline:4px;max-width:78px}.top .discover{gap:4px}.top #back{font-weight:580}}
-  @media(max-width:380px){.top .discover .short{display:none}.top .discover{min-width:34px}.top #locale{width:66px;font-size:12px;padding:3px}.top #more,.top .returnHome{min-width:33px}.top #theme{padding-inline:4px}}
-  @media(max-width:330px){.top{gap:3px}.top #back{padding-inline:3px}.top{flex-wrap:wrap}}
-  @media(max-width:1100px){nav{width:min(288px,87vw)}nav a,nav summary{min-height:43px}.top{flex-wrap:wrap}.top #locale,.top #theme,.top .discover,.top .returnHome,.top #more,.top #back{min-height:39px}}
-  .top{margin-bottom:0}
-  .guide{display:flex;align-items:center;gap:9px;margin:0 0 10px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--fg)}
-  .guide a{font-weight:700;color:var(--brand);min-height:42px;padding:5px 6px}
-  .guide a:focus-visible{outline:3px solid var(--brand);outline-offset:-2px}
-  .guide span{color:var(--muted)}
-  #firstStep{border-left:1px solid var(--line);padding:3px 0 3px 12px;overflow-wrap:anywhere}
-  @media(max-width:600px){.guide{gap:3px;font-size:12px;margin-bottom:6px}.guide a{padding:4px;min-height:44px}#firstStep{padding-left:8px;word-break:keep-all}}
+  @media(max-width:1100px){nav{width:min(288px,87vw)}nav a,nav summary{min-height:43px}}
+  :is(.top,nav) :is(a,button):focus-visible{outline:3px solid #3586fa;outline-offset:1px}
+  .top{display:flex;align-items:center;gap:0 8px;padding:6px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .top :is(a,button,select){min-height:40px}
+  .top :is(button,select,.discover){border:1px solid var(--line);color:var(--fg);flex:none}
+  .top #more{display:none;width:40px;padding:0;justify-content:center}
+  .top .discover{color:var(--brand);font-weight:680;gap:6px;padding:8px 13px 8px 9px}
+  .top .discover:hover{background:var(--sel)}
+  .crumbs{display:flex;align-items:center;flex:none;max-width:100%;font-size:13px;color:var(--muted);white-space:nowrap}
+  .crumbs :is(a,b){padding:8px 6px;font-weight:600}
+  .crumbs b{color:var(--fg)}
+  .crumbs i{font-style:normal;opacity:.75}
+  #firstStep{flex:1 1 0;min-width:0;padding:3px 0 3px 12px;border-left:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+  #firstStep:empty{border:0}
+  :host(:lang(ko)) #firstStep{word-break:keep-all}
+  .top #locale{-webkit-appearance:none;appearance:none;width:94px;padding:6px 22px 6px 10px;border-radius:8px;font:inherit;cursor:pointer;background-color:var(--bg);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 51%),linear-gradient(135deg,var(--muted) 51%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+  .top #theme{gap:6px;padding:8px 11px}
+  @media(min-width:1101px) and (max-width:1330px){.crumbs .here{display:none}}
+  @media(max-width:1100px){.top{flex-wrap:wrap}.top #more{display:flex}.top :is(#locale,#theme){order:1}.top #locale{margin-left:auto}#firstStep{order:3;flex:1 0 100%;padding:0 6px 5px;border:0}}
+  @media(max-width:700px){.top{gap:0 6px;margin-bottom:6px}.crumbs{order:2;flex:1 0 100%;margin:-4px 0 -4px -6px}.crumbs .here{display:none}#firstStep{padding-inline:0}.top #theme{width:40px;padding:0;justify-content:center}.top #theme .word{display:none}.top #locale{width:92px;font-size:16px;padding:4px 18px 4px 8px}}
+  @media(max-width:350px){.top{column-gap:4px}.top .discover{padding-inline:4px 6px;gap:2px;font-size:13px}.top .discover svg{width:16px}.top #locale{width:74px;padding:4px 12px 4px 6px;background-position:calc(100% - 7px) 52%,calc(100% - 3px) 52%}}
   </style><div class="top" translate="no">
     <button id="more" type="button" aria-controls="demo-nav" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button>
-    <button type="button" id="back"></button>
-    ${back ? '<a class="returnHome" href="./">' + icon("M3 11l9-8 9 8v10h-6v-7H9v7H3z") + "</a>" : ""}
-    <span>Edge Vision　/</span><b></b>
-    ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon(links.explore[2]) + '<span class="short"></span><span class="full"></span></a>'}
-    <select id="locale" disabled aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
-    <button type="button" id="theme"></button></div>
-    <div class="guide" translate="no">
-      <a id="labs" href="https://labs.atrn.ai/">← Labs</a>
-      <span aria-hidden="true">›</span>
-      <a id="parent" href="${current === "index" ? "https://atrn.ai/" : "./"}">${current === "index" ? "atrn.ai" : "Vision"}</a>
-      <div id="firstStep"></div>
+    ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon("M19 12H5m6-6-6 6 6 6") + "<span></span></a>"}
+    <div class="crumbs">
+      <a id="labs" href="https://labs.atrn.ai/"></a><i aria-hidden="true">›</i>
+      ${current === "index" ? '<b aria-current="page">Vision</b>' : '<a id="parent" href="./">Vision</a><i class="here" aria-hidden="true">›</i><b class="here" aria-current="page"></b>'}
     </div>
+    <div id="firstStep"></div>
+    <select id="locale" disabled aria-label="Language" translate="no"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
+    <button type="button" id="theme"><span aria-hidden="true"></span><span class="word"></span></button></div>
     <button id="veil" type="button" tabindex="-1" translate="no"></button>
     <nav id="demo-nav" translate="no">
       <a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
@@ -589,6 +566,7 @@
         })
         .join("")}
       <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a>
+      <a class="git" href="https://atrn.ai/">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} atrn.ai</a>
     </nav>`;
   document.body.prepend(area);
   const get = (id) => root.getElementById(id);
@@ -597,35 +575,51 @@
   languageSelect.value = document.documentElement.lang;
   const nav = get("demo-nav");
   const language = () => ({ ko: 1, ja: 2 })[document.documentElement.lang] || 0;
+  // The list leaves the address of its own filters and card for this tab.
+  // Typed searches are not part of it; they stay in the list's history entry.
+  const list = root.querySelector(".discover");
+  function listAddress(locale) {
+    const target = new URL("explore.html", dir);
+    try {
+      const left = new URL(sessionStorage.getItem(dir + "list"), dir);
+      if (left.origin + left.pathname === target.href) {
+        for (const key of ["topic", "input", "mode"])
+          if (left.searchParams.has(key))
+            target.searchParams.set(key, left.searchParams.get(key));
+        target.hash = left.hash;
+      }
+    } catch {}
+    target.searchParams.set("lang", locale);
+    return "explore.html" + target.search + target.hash;
+  }
   const t = (en, ko, ja) => [en, ko, ja][language()];
   function themeLabel(light) {
-    get("theme").textContent = light
-      ? t("☾ Dark", "☾ 다크", "☾ ダーク")
-      : t("☀ Light", "☀ 라이트", "☀ ライト");
+    const [sign, word] = get("theme").children;
+    sign.textContent = light ? "☾" : "☀";
+    word.textContent = light
+      ? t("Dark", "다크", "ダーク")
+      : t("Light", "라이트", "ライト");
+    get("theme").ariaLabel = light
+      ? t("Dark theme", "어두운 화면", "ダークテーマ")
+      : t("Light theme", "밝은 화면", "ライトテーマ");
   }
   function label() {
     const locale = ["en", "ko", "ja"][language()];
     get("firstStep").textContent = firstSteps[current]?.[language()] || "";
-    get("parent").ariaLabel = current === "index" ? "atrn.ai" : t("Vision home", "Vision 홈", "Vision ホーム");
-    const home = t("Home", "홈", "ホーム");
-    const route = links.explore[1][language()];
+    get("labs").textContent = t(
+      "Aetherion Open Source",
+      "에테리온 오픈소스",
+      "エテリオンのオープンソース",
+    );
     get("more").ariaLabel = t("All demos", "전체 메뉴", "メニューを開く");
     get("veil").ariaLabel = t("Close menu", "메뉴 닫기", "メニューを閉じる");
     nav.ariaLabel = t("Demo navigation", "데모 이동", "デモの移動");
     get("locale").ariaLabel = t("Language", "언어", "言語");
-    get("back").textContent = back
-      ? t("← Back", "← 이전", "← 戻る")
-      : "⌂ " + home;
-    if (back) {
-      const link = root.querySelector(".returnHome");
-      link.ariaLabel = link.title = home;
-    }
-    root.querySelector(".top b").textContent = name?.[language()] || brand;
-    const search = root.querySelector(".top .discover");
-    if (search) {
-      search.ariaLabel = search.title = route;
-      search.querySelector(".short").textContent = t("Demos", "데모", "デモ");
-      search.querySelector(".full").textContent = route;
+    if (current !== "index")
+      root.querySelector(".top b").textContent = name?.[language()] || brand;
+    if (list) {
+      list.lastElementChild.textContent = links.explore[1][language()];
+      list.setAttribute("href", listAddress(locale));
     }
     const groups = nav.querySelectorAll("summary");
     pages.forEach(([group, ...items], i) => {
@@ -633,7 +627,7 @@
       for (const [file, labels] of items)
         get(file + "-link").lastElementChild.textContent = labels[language()];
     });
-    for (const a of root.querySelectorAll('a:not(.git):not([href^="https:"])')) {
+    for (const a of root.querySelectorAll('a:not(.git,.discover):not([href^="https:"])')) {
       const start = a.getAttribute("href").split("?")[0];
       const target = start + "?lang=" + locale;
       if (a.getAttribute("href") !== target) a.setAttribute("href", target);
@@ -688,17 +682,66 @@
       }
     }
   });
-  get("back").onclick = () => {
-    if (back && history.length > 1) history.back();
-    else
-      location.assign(
-        "./?lang=" + encodeURIComponent(document.documentElement.lang),
+  // Go back to the list entry this visitor came from, with its search, filters
+  // and scroll position. The plain link still works without that entry.
+  const openedAt = history.length,
+    finder = dir + "explore.html";
+  function returnToList(event) {
+    if (
+      event.defaultPrevented ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const lang = document.documentElement.lang;
+    const same = (address) => {
+      const url = new URL(address);
+      return (
+        url.origin + url.pathname === finder &&
+        (url.searchParams.get("lang") || lang) === lang
       );
-  };
+    };
+    event.preventDefault();
+    // Some engines hide the address of an earlier page. Do not look past it.
+    const now = window.navigation?.currentEntry?.index;
+    const entry = (window.navigation?.entries?.() || [])
+      .slice(0, now)
+      .reverse()
+      .find((item) => !item.url || same(item.url));
+    const steps = entry?.url
+      ? entry.index - now
+      : document.referrer &&
+          same(document.referrer) &&
+          history.length > 1 &&
+          history.length === openedAt
+        ? -1
+        : 0;
+    const open = () => location.assign(listAddress(lang));
+    if (!steps) return open();
+    const timer = setTimeout(open, 2500);
+    addEventListener("pagehide", () => clearTimeout(timer), { once: true });
+    history.go(steps);
+  }
+  list?.addEventListener("click", returnToList);
+  // Links to the whole list inside a demo return the same way.
+  if (list && current !== "index")
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest?.("a[href]");
+      if (!link || link.target === "_blank" || link.hash) return;
+      const url = new URL(link.href);
+      if (
+        url.origin + url.pathname === finder &&
+        !["topic", "input", "mode"].some((key) => url.searchParams.has(key))
+      )
+        returnToList(event);
+    });
   const style = document.createElement("style");
   style.textContent = `
-html.menuShown{overflow:hidden;overscroll-behavior:none}body{min-width:0}#demo-menu{width:96%;margin:0 auto}
-@media(min-width:1101px){html{padding-left:216px;box-sizing:border-box}body{max-width:100%;box-sizing:border-box}}
+html.menuShown{overflow:hidden;overscroll-behavior:none}body{min-width:0;box-sizing:border-box}
+@media(min-width:1101px){html{padding-left:216px;box-sizing:border-box}}
 @media(min-width:1101px) and (max-width:1240px){main,.layout,.lab{min-width:0}main{max-width:100%}}
 
 html.day{background:#edf3fa;color-scheme:light}

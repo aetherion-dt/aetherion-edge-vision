@@ -744,7 +744,6 @@
       "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/ceiling" +
       (lang() === "en" ? "" : "." + lang()) +
       ".md";
-    $("Home").href = "./?lang=" + lang();
     $("Audit").href = "annotation.html?lang=" + lang();
     $("Credits").replaceChildren(
       ...samples.map((key) => {

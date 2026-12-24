@@ -628,7 +628,6 @@
     for (const el of all("[data-label]"))
       el.setAttribute("aria-label", t(el.dataset.label));
     $("Guide").href = repo + ext + ".md";
-    $("Return").href = "./?lang=" + l;
     $("Review").href =
       "annotation.html?lang=" +
       l +
@@ -916,7 +915,6 @@
     const base = () => {
       for (const el of all("[data-t]")) el.textContent = t(el.dataset.t);
       $("Tabs").setAttribute("aria-label", t("chooseMode"));
-      $("Return").href = "./?lang=" + lang();
       $("Guide").href =
         repo.replace(/plume$/, "indoor") +
         (lang() === "en" ? "" : "." + lang()) +

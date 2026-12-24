@@ -1,5 +1,4 @@
 window.OffsetsWords = {
-  home: ["All demos", "데모 모아보기", "デモ一覧"],
   warning: [
     "Research only. Never use for safety decisions.",
     "연구용입니다. 실제 안전 판정에 사용하지 마세요.",

@@ -115,7 +115,7 @@ assert.equal(base.hostname, "127.0.0.1");
     await p.selectOption("#locale", "ja");
     await lang("ja");
     assert((await credit.getAttribute("href")).endsWith("/SOURCES.ja.md"));
-    await p.locator("#demo-menu .returnHome").click();
+    await p.locator("#demo-menu #parent").click();
     await lang("ja");
     assert.equal(new URL(p.url()).pathname, base.pathname);
     await p.goto(new URL("catalog.html", base).href);

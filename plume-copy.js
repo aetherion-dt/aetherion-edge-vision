@@ -1,5 +1,4 @@
 window.PlumeWords = {
-  home: ["All demos", "데모 홈", "デモ一覧"],
   warning: [
     "Research only. Never use for safety decisions or emergency alerts.",
     "연구용입니다. 실제 안전 판정이나 긴급 경보에 사용하지 마세요.",
