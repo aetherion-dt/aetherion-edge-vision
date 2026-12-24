@@ -16,6 +16,13 @@ const base = process.argv[2] || "http://127.0.0.1:8787/";
         errors.push([new URL(r.url()).pathname, r.status()]);
     });
     p.setDefaultTimeout(10000);
+    // The browser asks for reduced motion, so replays wait for Play.
+    await p.goto(base + "pose.html");
+    await p.waitForTimeout(500);
+    assert.equal(await p.innerText("#timecode"), "0.000 s");
+    await p.goto(base + "replay.html");
+    await p.waitForFunction(() => document.querySelector("#video").readyState > 1);
+    assert.equal(await p.locator("#video").evaluate((v) => v.paused), true);
     for (const lang of ["ko", "ja", "en"]) {
       await p.goto(base + "dispatch.html?clip=tipper&lang=" + lang);
       await p.waitForSelector(".src");

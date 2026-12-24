@@ -10,7 +10,7 @@ const targets = {fall:[.32,1.35,.12],sit:[.15,.18,.10],
 let clip = null;
 let time = 0;
 let last = performance.now();
-let playing = true;
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let original = false;
 let url;
 let timelineKey;
@@ -152,6 +152,8 @@ function render(now) {
   $('#seek').value = time/end*1000;
   requestAnimationFrame(render);
 }
+
+$('#play').textContent = playing ? '일시정지' : '재생';
 
 function updateView() {
   canvas.style.display = original ? 'none' : 'block';

@@ -118,7 +118,8 @@ async function openClip(i) {
       };
       if (video.readyState >= 1) go();
       else video.addEventListener("loadedmetadata", go, { once: true });
-    } else video.play().catch(() => {});
+    } else if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      video.play().catch(() => {});
   } catch {
     if (token === generation) $("result").textContent = "데이터 로드 실패";
   }
