@@ -24,9 +24,7 @@
   --amber: #ffbf65;
   --slate: #91a6be;
   container: lab / inline-size;
-  width: 95%;
-  margin: 0 auto;
-  padding: 18px 0 42px;
+  padding: 14px 0 42px;
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: -0.007em;

@@ -14,6 +14,10 @@ const pages = [
     ),
   ),
 ];
+// Demos that open on another page's address, such as browser.html?study=torso.
+global.window = {};
+require("../explore-tasks.js");
+const demos = window.demoTasks.map(({ to }) => to).filter((to) => to.includes("?"));
 const project = {
   en: "Aetherion Open Source",
   ko: "에테리온 오픈소스",
@@ -31,7 +35,8 @@ const views = [
   const b = await (webkit
     ? pw.webkit.launch()
     : pw.chromium.launch({ channel: "chrome" }));
-  const errors = [];
+  const errors = [],
+    empty = new Set();
   let looked = 0;
   try {
     await Promise.all(
@@ -46,11 +51,12 @@ const views = [
         for (const [width, height, lang] of half) {
           await p.setViewportSize({ width, height });
           let margin;
-          for (const file of pages) {
-            const at = file + " " + width + " " + lang;
-            await p.goto(new URL(file + "?lang=" + lang, base).href, {
-              waitUntil: "domcontentloaded",
-            });
+          for (const to of [...pages, ...(width === 390 || width === 1440 ? demos : [])]) {
+            const url = new URL(to, base),
+              file = url.pathname.slice(1) || "index.html",
+              at = to + " " + width + " " + lang;
+            url.searchParams.set("lang", lang);
+            await p.goto(url.href, { waitUntil: "domcontentloaded" });
             await p.waitForFunction(
               (lang) =>
                 window.visionText &&
@@ -59,6 +65,27 @@ const views = [
                   ?.textContent,
               lang,
             );
+            // Demos are built after their data arrives. A few wait for the video,
+            // which is not loaded here, and show nothing below the header.
+            const start = await p
+              .waitForFunction(
+                () => {
+                  const from = document.querySelector("#demo-menu").getBoundingClientRect().left;
+                  const seen = [...document.querySelectorAll("body > :not(#demo-menu) *")]
+                    .filter(
+                      (n) =>
+                        n.offsetWidth > 200 &&
+                        n.offsetHeight > 30 &&
+                        getComputedStyle(n).position !== "fixed",
+                    )
+                    .map((n) => n.getBoundingClientRect().left - from);
+                  return seen.length && { edge: Math.round(Math.min(...seen)) };
+                },
+                undefined,
+                { timeout: 3000 },
+              )
+              .then((v) => v.jsonValue())
+              .catch(() => empty.add(file) && undefined);
             const got = await p.evaluate(() => {
               const area = document.querySelector("#demo-menu"),
                 top = area.shadowRoot.querySelector(".top"),
@@ -101,6 +128,8 @@ const views = [
             assert(margin >= 14, at);
             for (const [left, right] of got.main)
               assert(Math.abs(left) <= 1 && Math.abs(right) <= 1, at + " " + JSON.stringify(got.main));
+            // Nothing adds a second margin of its own.
+            if (start) assert(start.edge <= 1, at + " starts " + start.edge + " px inside the header");
             const limit = { 320: 130, 390: 116, 820: 84, 1440: 64 }[width];
             assert(got.height <= limit, at + " header " + got.height);
             for (const [name, w, h, left, right] of got.targets)
@@ -116,7 +145,8 @@ const views = [
       }),
     );
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ browser: b.version(), pages: pages.length, looked }));
+    assert(empty.size <= 3, [...empty].join());
+    console.log(JSON.stringify({ browser: b.version(), pages: pages.length, looked, empty: [...empty] }));
   } finally {
     await b.close();
   }

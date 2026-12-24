@@ -212,7 +212,7 @@ async function checkPendingExplanation(p) {
     await p.click("#trialSpot");
     await p.waitForSelector("#curve path", { state: "attached" });
     assert.equal(new URL(p.url()).hash, "#holdout");
-    await p.click("#back");
+    await p.goBack();
     await p.waitForSelector("#gapMap .current");
     assert.equal(await p.inputValue("#seek"), String(index));
     assert.equal(await p.inputValue("#split"), "51");
