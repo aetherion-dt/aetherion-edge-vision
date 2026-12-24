@@ -19,7 +19,7 @@ fs.mkdirSync(target, { mode: 0o700 });
     for (const language of ["en", "ko", "ja"])
       for (const [name, width, theme, suffix, anchor] of [
         ["gallery", 1480, "light", "", "#xGrid .xShowcase"],
-        ["phone", 390, "light", "", "#xGrid .xTile"],
+        ["phone", 390, "light", "", "#xTopics"],
         [
           "camera",
           1240,

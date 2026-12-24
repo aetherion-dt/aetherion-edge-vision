@@ -13,7 +13,13 @@ assert(
   root.href === project || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href),
 );
 
-function staticChecks(tasks) {
+// The shared header may use two rows on a phone, one on a wide screen.
+const headerLimit = (width) => (width <= 700 ? 116 : width <= 1100 ? 84 : 64);
+
+function staticChecks(tasks, questions) {
+  const known = new Map(tasks.map((task) => [task.key, task]));
+  const listed = questions.flatMap(({ picks }) => picks);
+  assert.deepEqual(new Set(listed), new Set(known.keys()));
   const ids = new Set(),
     urls = new Set(),
     destinations = new Set();
@@ -147,14 +153,28 @@ async function test() {
   const route = (p, lang) =>
     p.goto(new URL("explore.html?lang=" + lang, root).href);
   const count = (p) => p.locator("#xGrid a").count();
+  const keys = (p) =>
+    p.locator("#xGrid a").evaluateAll((all) => all.map((a) => a.dataset.key));
+  const inView = (p, key, reach = 0) =>
+    p.waitForFunction(
+      ([key, reach]) => {
+        const r = document.getElementById("demo-" + key)?.getBoundingClientRect();
+        return r && r.top >= -1 - reach && r.bottom <= innerHeight + 1 + reach;
+      },
+      [key, reach],
+    );
   try {
     const p = await make(true);
     await route(p, "ko");
     await ready(p, "ko");
     await p.waitForSelector("#xGrid a");
-    const tasks = await p.evaluate(() => window.demoTasks);
-    staticChecks(tasks);
-    assert.equal(await count(p), tasks.length);
+    const { tasks, questions } = await p.evaluate(() => ({
+      tasks: window.demoTasks,
+      questions: window.demoQuestions,
+    }));
+    staticChecks(tasks, questions);
+    const every = tasks.map((task) => task.key).sort();
+    assert.deepEqual((await keys(p)).sort(), every);
     const looks = async () => {
       const data = await p.evaluate(() => {
         const menu = document.querySelector("#demo-menu").shadowRoot;
@@ -181,9 +201,13 @@ async function test() {
           controls: title.offsetHeight,
           size: Math.min(
             ...[
-              ...document.querySelectorAll("#xDesk select"),
-              menu.querySelector("#locale"),
-            ].map((n) => n.getBoundingClientRect().height),
+              ...document.querySelectorAll(
+                "#xDesk :is(select,input,button,.xChip,.xFoot a,.xGo,#xList)",
+              ),
+              ...title.querySelectorAll("select,button,.discover"),
+            ]
+              .map((n) => n.getBoundingClientRect().height)
+              .filter(Boolean),
           ),
           spills,
           words:
@@ -204,8 +228,8 @@ async function test() {
       });
       assert(
         data.body <= 1 &&
-          data.controls <= 64 &&
-          data.size >= 36 &&
+          data.controls <= headerLimit(data.width) &&
+          data.size >= 40 &&
           !data.spills.length &&
           !data.words,
         JSON.stringify(data),
@@ -226,7 +250,7 @@ async function test() {
         await p.click("#demo-menu #theme");
       }
       const refs = await p
-        .locator("#demo-menu nav a:not(.git),#xGrid a")
+        .locator("#demo-menu nav a:not(.git),#xGrid a,#xTopics a")
         .evaluateAll((items) => items.map((n) => n.href));
       for (const ref of refs)
         assert.equal(new URL(ref).searchParams.get("lang"), lang, ref);
@@ -240,7 +264,7 @@ async function test() {
     await p.waitForFunction(() =>
       [...document.images].every((x) => x.complete && x.naturalWidth),
     );
-    assert.equal(await p.locator("#xGrid .xSeconds").count(), 3);
+    assert.equal(await p.locator("#xGrid .xTile .xSeconds").count(), 3);
     await p.click("#xScale");
     assert.equal(await p.locator(".xSequence").isVisible(), false);
     await p.click("#xScale");
@@ -254,8 +278,8 @@ async function test() {
         (x) => value === "all" || x.sources.includes(value[0]),
       );
       assert.deepEqual(
-        cards.map((x) => x[0]),
-        expected.map((x) => x.key),
+        cards.map((x) => x[0]).sort(),
+        expected.map((x) => x.key).sort(),
       );
       if (value === "camera" || value === "file") {
         const target = new URL(cards.find((x) => x[0] === "crew")[1]);
@@ -268,6 +292,19 @@ async function test() {
       }
     }
     await p.selectOption("#demo-menu #locale", "ko");
+    // Every question opens on its recommended demo and lists the whole subject.
+    for (const { key, ask, picks } of questions) {
+      await p.click('[data-tag="' + key + '"]');
+      assert.equal(await p.innerText("#xAsk"), ask[1]);
+      assert.equal(new URL(p.url()).searchParams.get("topic"), key);
+      const shown = await keys(p);
+      assert.deepEqual(shown.slice(0, picks.length), picks, key);
+      assert.equal(new Set(shown).size, shown.length, key);
+      for (const task of tasks)
+        if (task.tags.includes(key)) assert(shown.includes(task.key), key);
+      assert.equal(await p.locator("#xGrid .xPick").count(), 1);
+      assert.match(await p.innerText("#xSummary"), new RegExp("\\b" + shown.length));
+    }
     await p.click('[data-tag="fall"]');
     await p.selectOption("#xInput", "camera");
     assert.equal(
@@ -314,7 +351,7 @@ async function test() {
     await p.click('#xGrid [data-key="smoke"]');
     await ready(p, "ja");
     assert.equal(new URL(p.url()).searchParams.get("view"), "local");
-    await p.click("#demo-menu #back");
+    await p.click("#demo-menu .discover");
     await p.waitForSelector("#xGrid a");
     await ready(p, "ja");
     assert.equal(await p.inputValue("#xQuery"), "연기");
@@ -325,6 +362,11 @@ async function test() {
     await p.keyboard.press("/");
     assert.equal(await p.evaluate(() => document.activeElement.id), "xQuery");
     await p.setViewportSize({ width: 390, height: 840 });
+    // On a phone the page opens on the questions. The whole list is one tap away.
+    await p.waitForFunction(() => !xGrid.querySelector("a"));
+    await p.click('[data-tag="all"]');
+    assert.deepEqual((await keys(p)).sort(), every);
+    assert.equal(await p.locator("#xGrid img").count(), 0);
     await p.click("#demo-menu #more");
     assert.equal(
       await p.locator("#demo-menu #more").getAttribute("aria-expanded"),
@@ -339,7 +381,7 @@ async function test() {
     );
     await p.click('#xGrid [data-key="kit"]');
     await ready(p, "ja");
-    await p.click("#demo-menu #back");
+    await p.click("#demo-menu .discover");
     await p.waitForSelector('#xGrid [data-key="kit"]', { state: "attached" });
     await p.waitForFunction(() => {
       const r = document
@@ -349,6 +391,116 @@ async function test() {
     });
     assert(!(await p.evaluate(() => window.unexpectedMedia)));
     await p.close();
+
+    // One visit on a phone: ask, open, read, come back to the same place.
+    const phone = await make(false);
+    const at = () => phone.evaluate(() => Math.round(scrollY));
+    const back = async (lang) => {
+      await phone.click("#demo-menu .discover");
+      await phone.waitForURL(/explore\.html/);
+      await phone.waitForSelector("#xGrid a");
+      await ready(phone, lang);
+    };
+    for (const [width, height] of [
+      [390, 844],
+      [320, 640],
+    ]) {
+      await phone.setViewportSize({ width, height });
+      await route(phone, "en");
+      await ready(phone, "en");
+      assert.equal(await count(phone), 0);
+      const ask = await phone.evaluate(() => ({
+        page: document.documentElement.scrollHeight,
+        rows: [...document.querySelectorAll("#xTopics a")].map((a) => {
+          const r = a.getBoundingClientRect();
+          return [Math.round(r.height), Math.round(r.bottom)];
+        }),
+      }));
+      assert.equal(ask.rows.length, questions.length + 1);
+      assert(ask.rows.every(([size]) => size >= 44));
+      if (height === 844)
+        assert(ask.rows.at(-1)[1] <= height, JSON.stringify(ask));
+      assert(ask.page < 1500, JSON.stringify(ask));
+
+      await phone.evaluate(() => scrollTo(0, 120));
+      await phone.click('[data-tag="people"]');
+      assert.equal(await at(), 0);
+      assert.equal(
+        await phone.evaluate(() => document.activeElement.id),
+        "xAsk",
+      );
+      assert(await phone.locator("#xList").isVisible());
+      assert.equal(await phone.locator("#xQuery").isVisible(), false);
+      assert.equal((await keys(phone))[0], "split");
+      if (height === 844) await inView(phone, "split");
+      // Back from the answer returns to the questions where they were left.
+      await phone.goBack();
+      await phone.waitForFunction(() => !xGrid.querySelector("a"));
+      assert(Math.abs((await at()) - 120) <= 1, String(await at()));
+      await phone.goForward();
+      await phone.waitForSelector("#demo-crew");
+
+      await phone.locator("#demo-distance").scrollIntoViewIfNeeded();
+      const left = await at();
+      assert(left > 200);
+      const open = async () => {
+        await phone.click("#demo-distance");
+        await phone.waitForURL((u) => !u.pathname.endsWith("/explore.html"));
+        await ready(phone, "en");
+      };
+      await open();
+      await back("en");
+      assert.equal(new URL(phone.url()).searchParams.get("topic"), "people");
+      await inView(phone, "distance");
+      assert(Math.abs((await at()) - left) <= 2, left + " " + (await at()));
+
+      // A second demo in between does not lose the place.
+      await open();
+      await phone.goto(new URL("tiles.html?lang=en", root).href);
+      await ready(phone, "en");
+      await back("en");
+      assert.equal(new URL(phone.url()).searchParams.get("topic"), "people");
+      await inView(phone, "distance");
+
+      // Neither does another language.
+      await open();
+      await phone.selectOption("#demo-menu #locale", "ko");
+      await ready(phone, "ko");
+      await back("ko");
+      assert.equal(new URL(phone.url()).searchParams.get("topic"), "people");
+      assert.equal(await phone.innerText("#xAsk"), questions[1].ask[1]);
+      await inView(phone, "distance");
+      await phone.click("#xList");
+      await phone.waitForFunction(() => !xGrid.querySelector("a"));
+      assert(!new URL(phone.url()).searchParams.has("topic"));
+      await phone.selectOption("#demo-menu #locale", "en");
+      await ready(phone, "en");
+    }
+    // Typing keeps the field in place and never leaves the page.
+    const field = () =>
+      phone.evaluate(() => Math.round(xQuery.getBoundingClientRect().top));
+    const before = await field();
+    await phone.fill("#xQuery", "smoke or steam");
+    assert.equal(await field(), before);
+    assert.equal((await keys(phone))[0], "indoor");
+    await phone.click("#demo-indoor");
+    await phone.waitForURL((u) => !u.pathname.endsWith("/explore.html"));
+    await ready(phone, "en");
+    assert(
+      !(await phone.evaluate(() =>
+        JSON.stringify([
+          location.href,
+          Object.entries(sessionStorage),
+          Object.entries(localStorage),
+        ]).includes("steam"),
+      )),
+    );
+    await back("en");
+    assert.equal(await phone.inputValue("#xQuery"), "smoke or steam");
+    assert.equal((await keys(phone))[0], "indoor");
+    await phone.fill("#xQuery", "");
+    assert(await phone.locator("#xTopics").isVisible());
+    await phone.close();
 
     const themePage = await make(false);
     await themePage.emulateMedia({ colorScheme: "dark" });
@@ -415,7 +567,9 @@ async function test() {
     };
     for (const [i, lang] of languages.entries()) {
       await q.setViewportSize({ width: [390, 1101, 320][i], height: 835 });
-      await route(q, lang);
+      await q.goto(
+        new URL("explore.html?topic=all&lang=" + lang, root).href,
+      );
       await ready(q, lang);
       const links = await q
         .locator("#xGrid a")
@@ -470,6 +624,7 @@ async function test() {
             lang: document.documentElement.lang,
             blocked: !!window.unexpectedMedia,
             header: header.offsetHeight,
+            width: innerWidth,
             spill: document.documentElement.scrollWidth - innerWidth,
             wrong: labels.match(/[가-힣]+/g)?.slice(0, 4),
           };
@@ -480,7 +635,7 @@ async function test() {
         assert(
           !data.blocked &&
             data.spill <= 1 &&
-            data.header <= 64 &&
+            data.header <= headerLimit(data.width) &&
             (lang === "ko" || !data.wrong),
           key + " " + JSON.stringify(data),
         );

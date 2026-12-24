@@ -2,65 +2,21 @@
 (() => {
   "use strict";
   const rows = window.demoTasks,
+    questions = window.demoQuestions,
+    { tags, inputs, kinds, find } = window.demoFinder,
+    dir = new URL("./", location.href).href,
     $ = (id) => document.getElementById("x" + id);
   const locale = () =>
     ["en", "ko", "ja"].indexOf(document.documentElement.lang);
   const tr = (en, ko, ja) => [en, ko, ja][locale()] || en;
   const a11y = (element, label) => element.setAttribute("aria-label", label);
-  const tags = {
-    all: ["All", "전체", "すべて"],
-    people: ["People", "사람", "人物"],
-    tracking: ["Tracking", "추적", "追跡"],
-    fall: ["Falls", "쓰러짐", "転倒"],
-    ppe: ["Hard hats", "안전모", "ヘルメット"],
-    fire: ["Fire & smoke", "화재·연기", "火災・煙"],
-    vehicle: ["Vehicles", "차량", "車両"],
-    channels: ["Cameras", "관제", "複数映像"],
-  };
-  const inputs = {
-    all: ["All inputs", "모든 입력", "すべての入力"],
-    public: ["Public samples", "공개 자료", "公開サンプル"],
-    file: ["My files", "내 파일", "手元のファイル"],
-    camera: ["Webcam", "웹캠", "ウェブカメラ"],
-    synthetic: ["Synthetic", "합성 입력", "合成データ"],
-  };
-  const kinds = {
-    all: ["All modes", "모든 방식", "すべての方式"],
-    run: ["Run AI here", "브라우저 추론", "ブラウザで推論"],
-    saved: ["Replay results", "결과 재생", "結果を再生"],
-    study: ["Study results", "연구 결과", "研究結果"],
-    tool: ["Tools & guides", "도구·안내", "ツール・手順"],
-  };
-  const words = {
-    fall: "falling fallen fall-down fall detection stumble 낙상 넘어짐 넘어지다 쓰러지다 넘어지는 転ぶ 転倒検出",
-    fire: "fire flame smoke flames burn 불 불길 연기 화재 불꽃 火災 炎 煙",
-    ppe: "helmet hardhat hard hat ppe protective gear safety 개인보호구 안전 장비 미착용 保護帽 未着用",
-    people:
-      "person people human pedestrians worker 사람 보행자 작업자 人物 歩行者",
-    channels:
-      "4 ch feeds camera monitor 4채널 모니터링 통합 관제 카메라 カメラ チャンネル",
-    vehicle: "vehicle car truck automobile 차량 자동차 차 車両 自動車",
-    tracking:
-      "tracking tracker motion pose multi id 추적 다중 인원 트래킹 追跡 トラッキング",
-    run: "live onnx ai WASM browser model inference local realtime 실시간 브라우저 추론 모델 AI 실행 リアルタイム 推論",
-    saved:
-      "precomputed predictions recorded replay 사전 추론 미리 계산 재생 녹화 事前計算 再生",
-    study:
-      "research evidence results evaluation metrics 연구 분석 실험 평가 검증 研究 検証",
-    tool: "tutorial guide guidebook hands-on 도구 안내 도구 사용 手順 ガイド",
-  };
   const illustrations = {
-    zoom: [
-      "zoom-preview.jpg",
-      "C03",
-      "NVIDIA · Physical AI Smart Spaces 2026 · CC BY 4.0",
+    watch: [
+      "watch/G424.jpg",
+      "G424",
+      "MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0",
     ],
-    warehouse: [
-      "warehouse/c16.jpg",
-      "C16",
-      "NVIDIA · Physical AI Smart Spaces 2026 · CC BY 4.0",
-    ],
-    crew: ["clock-s09-3.jpg", "S09", "Arman Keresh · IITU v1 · CC BY 4.0"],
+    field: ["hall.jpg", "Kwasa Damansara Station", "Slleong · CC0"],
     smoke: ["windsor.jpg", "Windsor", "Marius Nilsen · CC BY 3.0"],
     pose: [
       "alert-pose-backward.png",
@@ -74,6 +30,9 @@
     ],
     truck: ["tipper.jpg", "NewAsphaltToleBi", "Ds02006 · Public domain"],
   };
+  // These demos use the same camera or recording.
+  illustrations.flame = illustrations.smoke;
+  illustrations.split = illustrations.watch;
   const icons = {
     people:
       "M7 19v-2a5 5 0 0 1 10 0v2M8.8 8a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0-6.4 0M6 3H3v4M18 3h3v4M6 21H3v-4M18 21h3v-4",
@@ -83,31 +42,15 @@
     fire: "M12 2c0 5-7 7-7 13a7 7 0 0 0 14 0c0-3-2-6-4-8 0 3-.4 4-1.3 4.5C15 7 13 4 12 2z",
     vehicle: "M4 12l2-6h12l2 6m-17 0h18v6H3zM6 15h1m10 0h1M6 18v2m12-2v2",
     channels: "M3 4h18v14H3zM12 4v14M3 11h18M8 21h8",
+    compare: "M3 5h18v14H3zM12 3v18M6 10h3v5H6zM15 8h3v7h-3z",
+    own: "M3 6h12v12H3zM15 10l6-4v12l-6-4zM9 15V9m-2.500 2.500L9 9l2.500 2.500",
+    trust: "M4 20h16M6 16v-5m4 5V6m4 10v-7m4 7V4",
+    start: "M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4",
+    all: "M4 6h16M4 12h16M4 18h16",
     arrow: "M4 12h16m-7-7 7 7-7 7",
+    back: "M20 12H4m7 7-7-7 7-7",
+    next: "m9 5 7 7-7 7",
   };
-  const fold = (x) =>
-    x
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/[\s\p{P}\p{S}]+/gu, "");
-  const index = new Map(
-    rows.map((row) => {
-      const list = [
-        row.key,
-        row.to.split(/[?#]/)[0],
-        row.aliases,
-        ...row.text.flat(),
-        ...(row.own || []).flat(),
-        words[row.kind],
-        ...kinds[row.kind],
-      ];
-      if (row.kind === "run") list.push("WebGPU");
-      for (const tag of row.tags) list.push(...tags[tag], words[tag]);
-      for (const [id, labels] of Object.entries(inputs))
-        if (id !== "all" && row.sources.includes(id[0])) list.push(...labels);
-      return [row, list.map(fold)];
-    }),
-  );
   function el(name, cs, txt) {
     const n = document.createElement(name);
     if (cs) n.className = cs;
@@ -141,9 +84,9 @@
     frame.append(img);
     return frame;
   }
-  const featured = new Set([...Object.keys(illustrations), "desk"]);
+  const pictured = (key) => key === "desk" || Object.hasOwn(illustrations, key);
   const coverCache = new Map();
-  function cover(key) {
+  function cover(key, subject) {
     if (coverCache.has(key)) return coverCache.get(key);
     const image = el("span", "xArt");
     image.setAttribute("aria-hidden", "true");
@@ -173,76 +116,61 @@
         series.append(window);
       }
       image.append(series, photo("pose"));
-    } else image.append(photo(key));
+    } else if (illustrations[key]) image.append(photo(key));
+    else {
+      image.classList.add("xPlain");
+      image.dataset.subject = subject;
+      image.append(icon(subject));
+    }
     coverCache.set(key, image);
     return image;
   }
-  function card(row, large) {
-    const personal = input === "camera" || input === "file";
-    const copy = personal && row.own ? row.own : row.text;
-    const [title, desc] = copy[locale()] || copy[0];
-    const path = personal && row.ownPath ? row.ownPath : row.to;
-    const link = el("a", large ? "xTile" : "xRow");
-    link.dataset.key = row.key;
-    link.dataset.kind = row.kind;
-    const dest = new URL(path, document.baseURI);
-    if (personal && row.key === "zoom") dest.searchParams.set("input", input);
-    dest.searchParams.set("lang", document.documentElement.lang);
-    link.href = path.split(/[?#]/)[0] + dest.search + dest.hash;
-    const tag = el("span", "xMark", tr(...kinds[row.kind]));
-    const info = el("span", "xInfo");
-    const details = el("span", "xLine");
-    details.append(tag);
-    const sources = Object.entries(inputs)
-      .filter(([key]) => key !== "all" && row.sources.includes(key[0]))
-      .map(([, labels]) => tr(...labels));
-    if (!row.sources.includes("p") || row.sources.length > 1) {
-      const marks =
-        row.sources === "d"
-          ? []
-          : input === "all"
-            ? sources
-            : [tr(...inputs[input])];
-      if (marks.length)
-        details.append(el("span", "xFormats", marks.join(" · ")));
-    }
-    info.append(details);
-    const main = el("span", "xName");
-    main.append(el("strong", "", title), icon("arrow"));
-    info.append(main, el("span", "xCaption", desc));
-    if (!personal && featured.has(row.key)) link.append(cover(row.key));
-    else {
-      const symbol = el("span", "xSymbol");
-      symbol.dataset.subject = row.tags[0];
-      symbol.append(icon(row.tags[0]));
-      link.append(symbol);
-    }
-    link.append(info);
-    return link;
-  }
+  // The first sentence is enough to choose from a list.
+  const brief = (text) =>
+    text.match(/^.+?(?:[.!?](?=\s|$)|[。？！])/u)?.[0] || text;
+
   const query = $("Query"),
+    desk = $("Desk"),
     grid = $("Grid"),
-    topicBar = $("Topics"),
+    menu = $("Topics"),
     source = $("Input"),
     mode = $("Kind");
-  const snapshot = history.state?.explore;
-  const params = new URL(location.href).searchParams;
-  function choice(key, menu) {
-    const pick = params.get(key);
-    return Object.hasOwn(menu, pick) && pick !== "all" ? pick : "all";
+  // Below this width the questions and their answer take turns on the screen.
+  const narrow = matchMedia("(max-width:759px)");
+  const topics = Object.fromEntries(questions.map((item) => [item.key, item]));
+  topics.all = null;
+  let topic, input, kind;
+  function read() {
+    const params = new URL(location.href).searchParams;
+    const choice = (key, menu, none) => {
+      const pick = params.get(key);
+      return pick !== null && Object.hasOwn(menu, pick) ? pick : none;
+    };
+    topic = choice("topic", topics, "");
+    input = choice("input", inputs, "all");
+    kind = choice("mode", kinds, "all");
   }
-  let topic = choice("topic", tags),
-    input = choice("input", inputs),
-    kind = choice("mode", kinds);
+  read();
+  const snapshot = history.state?.explore,
+    mark = location.hash.match(/^#demo-([a-zA-Z]+)$/)?.[1];
   if (snapshot?.zoom === false)
     $("Scale").setAttribute("aria-pressed", "false");
   if (typeof snapshot?.filter === "string")
     query.value = snapshot.filter.slice(0, 80);
+  // A link to one card needs a list to show it in.
+  if (mark && narrow.matches && !query.value && !topic)
+    if (input === "all" && kind === "all") topic = "all";
+
   function url() {
     const u = new URL(location.href);
-    for (const [key, value] of Object.entries({ topic, input, mode: kind })) {
-      if (value === "all") u.searchParams.delete(key);
-      else u.searchParams.set(key, value);
+    u.hash = "";
+    for (const [key, value] of Object.entries({
+      topic,
+      input: input === "all" ? "" : input,
+      mode: kind === "all" ? "" : kind,
+    })) {
+      if (value) u.searchParams.set(key, value);
+      else u.searchParams.delete(key);
     }
     u.searchParams.set("lang", document.documentElement.lang);
     return u;
@@ -252,71 +180,226 @@
   function remember(node) {
     const visible = !!node && grid.contains(node);
     const state = {
-      zoom: grid.classList.contains("zoom"),
+      zoom: $("Scale").getAttribute("aria-pressed") === "true",
       filter: query.value.slice(0, 80),
       key: visible ? node.dataset.key : null,
       top: visible ? node.getBoundingClientRect().top : null,
+      fromList: history.state?.explore?.fromList,
     };
+    const here = url();
     try {
-      history.replaceState({ ...history.state, explore: state }, "", url());
+      history.replaceState({ ...history.state, explore: state }, "", here);
+    } catch {}
+    if (!visible) return;
+    // The shared header reads this address to open the list at the same card.
+    here.hash = "demo-" + node.dataset.key;
+    try {
+      sessionStorage.setItem(dir + "list", here.href);
     } catch {}
   }
-  function render(resetURL) {
-    const words = query.value.trim().split(/\s+/u).map(fold).filter(Boolean);
-    const filtered =
-      words.length || topic !== "all" || input !== "all" || kind !== "all";
-    const hits = rows.filter(
+
+  const personal = () =>
+    input === "camera" || input === "file" || topic === "own";
+  function card(row, style, note, subject) {
+    const mine = personal() && !!row.own;
+    const copy = mine ? row.own : row.text;
+    const [title, text] = copy[locale()] || copy[0];
+    const path = personal() && row.ownPath ? row.ownPath : row.to;
+    const link = el("a", style);
+    link.id = "demo-" + row.key;
+    link.dataset.key = row.key;
+    link.dataset.kind = row.kind;
+    const dest = new URL(path, document.baseURI);
+    if (personal() && row.key === "zoom")
+      dest.searchParams.set("input", input === "camera" ? "camera" : "file");
+    dest.searchParams.set("lang", document.documentElement.lang);
+    link.href = path.split(/[?#]/)[0] + dest.search + dest.hash;
+    const info = el("span", "xInfo");
+    if (note) info.append(el("span", "xNote", note));
+    const name = el("span", "xName");
+    name.append(el("strong", "", title));
+    if (style !== "xPick") name.append(icon("arrow"));
+    info.append(name);
+    if (style === "xPick" || style === "xRow")
+      info.append(
+        el("span", "xCaption", style === "xPick" ? text : brief(text)),
+      );
+    const line = el("span", "xLine");
+    line.append(el("span", "xMark", tr(...kinds[row.kind])));
+    const sources = Object.entries(inputs).filter(
+      ([key]) => key !== "all" && row.sources.includes(key[0]),
+    );
+    const marks =
+      row.sources === "d" || row.sources === "p"
+        ? []
+        : input !== "all"
+          ? [inputs[input]]
+          : sources
+              .filter(([key]) => !personal() || key === "file" || key === "camera")
+              .map(([, labels]) => labels);
+    if (marks.length)
+      line.append(
+        el("span", "xFormats", marks.map((labels) => tr(...labels)).join(" · ")),
+      );
+    info.append(line);
+    if (style === "xPick") {
+      const go = el("span", "xGo", tr("Open", "데모 열기", "デモを開く"));
+      go.append(icon("arrow"));
+      info.append(go);
+    }
+    if (style === "xPick" && !mine && pictured(row.key))
+      link.append(cover(row.key));
+    if (style === "xTile") link.append(cover(row.key, subject));
+    link.append(info);
+    return link;
+  }
+  // The first question that recommends a demo. It decides the group in the full list.
+  const home = new Map();
+  for (const { key, picks } of questions)
+    for (const pick of picks) if (!home.has(pick)) home.set(pick, key);
+  const byKey = new Map(rows.map((row) => [row.key, row]));
+  function answers({ key, picks }) {
+    const first = picks.map((pick) => byKey.get(pick));
+    return [
+      ...first,
+      ...rows.filter(
+        (row) =>
+          !first.includes(row) &&
+          (row.tags.includes(key) ||
+            (key === "own" && /[cf]/.test(row.sources))),
+      ),
+    ];
+  }
+  const count = (n) =>
+    tr(n === 1 ? "1 demo" : n + " demos", "데모 " + n + "개", "デモ " + n + "件");
+
+  let shown;
+  function render() {
+    const typed = query.value.trim();
+    const question = typed ? null : topics[topic];
+    const filtered = input !== "all" || kind !== "all";
+    const everything = !typed && !question && !filtered;
+    const result = typed ? find(typed) : null;
+    const hits = (
+      typed ? result.rows : question ? answers(question) : rows
+    ).filter(
       (row) =>
-        (topic === "all" || row.tags.includes(topic)) &&
         (input === "all" || row.sources.includes(input[0])) &&
-        (kind === "all" || kind === row.kind) &&
-        words.every((word) => index.get(row).some((s) => s.includes(word))),
+        (kind === "all" || kind === row.kind),
     );
-    for (const btn of topicBar.children)
-      btn.setAttribute("aria-pressed", String(btn.dataset.tag === topic));
     const n = hits.length;
-    $("Summary").textContent = tr(
-      n === 1 ? "1 activity" : n + " activities",
-      "실험·도구 " + n + "개",
-      n + "件",
-    );
+    shown = everything && topic !== "all" ? "ask" : "list";
+    desk.dataset.view = shown;
+    desk.dataset.scope = question ? "question" : everything ? "all" : "some";
+    desk.toggleAttribute("data-filtered", filtered);
+    desk.toggleAttribute("data-empty", !n);
+    for (const link of menu.children) {
+      const on =
+        shown === "list" || !narrow.matches
+          ? !typed && link.dataset.tag === (topic || (filtered ? "" : "all"))
+          : false;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    $("Ask").textContent = typed
+      ? tr("Search results", "검색 결과", "検索結果")
+      : question
+        ? tr(...question.ask)
+        : filtered
+          ? [input, kind]
+              .map((key, i) => (key === "all" ? "" : tr(...[inputs, kinds][i][key])))
+              .filter(Boolean)
+              .join(" · ")
+          : tr("All demos", "전체 데모", "すべてのデモ");
+    $("Summary").textContent = count(n);
+    $("Near").hidden = !(result?.close && n);
+    $("List").hidden = !topic && !filtered;
     $("Empty").hidden = n !== 0;
-    $("Reset").hidden = !filtered && !query.value;
-    $("Scale").hidden = !!filtered;
+    $("Reset").hidden = !filtered && !typed;
+    $("Scale").hidden = !everything || narrow.matches;
     $("Scale").textContent = tr("Zoom previews", "미리보기 확대", "拡大表示");
     grid.classList.toggle(
       "zoom",
       $("Scale").getAttribute("aria-pressed") === "true",
     );
-    $("Hint").textContent = tr(
-      "Research only. Never use for safety decisions.",
-      "연구용입니다. 실제 안전 판정에 사용하지 마세요.",
-      "研究用です。実際の安全判断には使用しないでください。",
-    );
-    const showcase = el("div", "xShowcase"),
-      list = el("div", "xList");
-    for (const row of hits) {
-      const large = !filtered && featured.has(row.key);
-      (large ? showcase : list).append(card(row, large));
-    }
-    const pieces = [];
-    if (showcase.childElementCount)
-      pieces.push(
-        showcase,
-        el(
-          "h2",
-          "xMore",
-          tr(
-            "More ways to explore",
-            "다른 실험과 도구",
-            "その他の実験とツール",
-          ),
+    grid.replaceChildren(...(everything ? full() : some(hits, typed, question)));
+    float();
+  }
+  function some(hits, typed, question) {
+    const parts = [];
+    let rest = hits;
+    if ((typed || question) && hits.length) {
+      parts.push(
+        card(
+          hits[0],
+          "xPick",
+          typed
+            ? tr("Closest match", "가장 가까운 데모", "いちばん近いデモ")
+            : tr("Start here", "먼저 볼 데모", "最初に見るデモ"),
         ),
       );
-    pieces.push(list);
-    grid.replaceChildren(...pieces);
-    if (resetURL) remember();
-    float();
+      rest = hits.slice(1);
+    }
+    // Demos chosen for the question first, then others on the same subject.
+    const next = question
+      ? rest.filter((row) => question.picks.includes(row.key))
+      : rest;
+    const others = rest.filter((row) => !next.includes(row));
+    const group = (list, style, title) => {
+      if (!list.length) return;
+      const box = el("div", "xList");
+      box.append(...list.map((row) => card(row, style)));
+      if (title) parts.push(el("h3", "xMore", title));
+      parts.push(box);
+    };
+    group(
+      next,
+      "xRow",
+      parts.length &&
+        tr(
+          next.length + " more to try",
+          "이어서 볼 데모 " + next.length + "개",
+          "続けて見る " + next.length + "件",
+        ),
+    );
+    group(
+      others,
+      "xRow xShort",
+      tr(
+        others.length + " more on this subject",
+        "같은 주제의 다른 데모 " + others.length + "개",
+        "同じテーマのほかのデモ " + others.length + "件",
+      ),
+    );
+    return parts;
+  }
+  function full() {
+    // A phone shows the questions first and the whole list as short rows.
+    if (narrow.matches && topic !== "all") return [];
+    const parts = [],
+      tiles = narrow.matches
+        ? []
+        : questions.filter(({ key, picks }) => key === "own" || pictured(picks[0])),
+      first = tiles.map(({ picks }) => picks[0]);
+    if (tiles.length) {
+      const showcase = el("div", "xShowcase");
+      showcase.append(
+        ...tiles.map(({ key, ask, picks }) =>
+          card(byKey.get(picks[0]), "xTile", tr(...ask), key),
+        ),
+      );
+      parts.push(showcase);
+    }
+    for (const { key, ask } of questions) {
+      const others = rows.filter(
+        (row) => home.get(row.key) === key && !first.includes(row.key),
+      );
+      if (!others.length) continue;
+      const list = el("div", "xList");
+      list.append(...others.map((row) => card(row, "xRow xShort")));
+      parts.push(el("h3", "xMore", tr(...ask)), list);
+    }
+    return parts;
   }
 
   function populate() {
@@ -328,48 +411,66 @@
       title +
       " · Aetherion Edge Vision";
     $("Title").textContent = tr(
-      "What would you like to try?",
-      "무엇을 실험해 볼까요?",
-      "試したいデモを探す",
+      "What would you like to find out?",
+      "무엇이 궁금한가요?",
+      "何を確かめたいですか？",
     );
     const description = tr(
-      "Explore browser AI, recorded model outputs and open research on distant people, hard hats, smoke, falls, traffic and multi-camera timing.",
-      "원거리 사람, 안전모, 화재, 낙상, 차량, 다중 카메라를 주제로 브라우저 AI와 저장된 검출 결과, 연구 자료를 찾아보세요.",
-      "遠景の人物、ヘルメット、火災、転倒、車両、複数カメラの時刻を対象に、ブラウザ推論、保存済みの結果、研究資料を探せます。",
+      "Pick a question to find a demo. Browser AI, recorded model outputs and open research on distant people, hard hats, smoke, falls, traffic and multi-camera timing.",
+      "질문을 고르면 먼저 볼 데모를 알려 드립니다. 원거리 사람, 안전모, 화재, 낙상, 차량, 다중 카메라를 주제로 브라우저 AI와 저장된 검출 결과, 연구 자료를 찾아보세요.",
+      "質問を選ぶと、最初に見るデモが分かります。遠景の人物、ヘルメット、火災、転倒、車両、複数カメラの時刻を対象に、ブラウザ推論、保存済みの結果、研究資料を探せます。",
     );
     document.querySelector('meta[name="description"]').content = description;
     a11y(query, tr("Search the demos", "데모 검색", "デモを検索"));
     query.placeholder = tr(
-      "Search, e.g. smoke or WebGPU",
-      "연기, 안전모, WebGPU 등으로 검색",
-      "煙、ヘルメット、WebGPU などで検索",
+      "Or type: smoke, webcam…",
+      "직접 입력: 안전모, 연기, 웹캠…",
+      "入力して検索：煙、カメラ…",
     );
-    a11y(topicBar, tr("Choose a topic", "주제 선택", "テーマを選ぶ"));
-    const chips = Object.entries(tags).map(([key, labels]) => {
-      const b = el("button", "xChip", tr(...labels));
-      b.type = "button";
-      b.dataset.tag = key;
-      b.setAttribute("aria-controls", "xGrid");
-      return b;
-    });
-    topicBar.replaceChildren(...chips);
-    for (const [menu, options, selected, name] of [
+    a11y(menu, tr("Choose a question", "질문 선택", "質問を選ぶ"));
+    menu.replaceChildren(
+      ...[...questions, { key: "all" }].map(({ key, ask }) => {
+        const link = el("a", "xChip");
+        link.dataset.tag = key;
+        link.href = "explore.html?topic=" + key + "&lang=" + lang;
+        const label = ask
+          ? tr(...ask)
+          : tr(
+              "See all " + rows.length + " demos",
+              "전체 데모 " + rows.length + "개 보기",
+              "全" + rows.length + "件を見る",
+            );
+        link.append(icon(key), el("span", "", label), icon("next"));
+        return link;
+      }),
+    );
+    for (const [select, options, selected, name] of [
       [source, inputs, input, tr("Input source", "입력 선택", "入力の種類")],
       [mode, kinds, kind, tr("How it works", "실행 방식", "実行方法")],
     ]) {
-      a11y(menu, name);
-      menu.replaceChildren(
+      a11y(select, name);
+      select.replaceChildren(
         ...Object.entries(options).map(
           ([key, labels]) => new Option(tr(...labels), key),
         ),
       );
-      menu.value = selected;
+      select.value = selected;
     }
-    $("Reset").textContent = tr("Clear filters", "조건 지우기", "条件をクリア");
+    $("List").replaceChildren(
+      icon("back"),
+      tr("All questions", "질문 목록", "質問一覧"),
+    );
+    $("List").href = "explore.html?lang=" + lang;
+    $("Reset").textContent = tr("Clear", "조건 지우기", "条件をクリア");
     $("Restart").textContent = tr(
       "Show all demos",
       "전체 데모 보기",
       "すべて表示",
+    );
+    $("Near").textContent = tr(
+      "No demo matches every word. These are the closest.",
+      "모든 낱말에 맞는 데모는 없어 가까운 순서로 보여 드립니다.",
+      "すべての語に合うデモはないため、近い順に表示しています。",
     );
     $("Miss").textContent = tr(
       "No demos match",
@@ -377,24 +478,25 @@
       "一致するデモがありません",
     );
     $("Suggest").textContent = tr(
-      "Try another term or remove an input filter.",
-      "검색어를 바꾸거나 입력 조건을 지워 보세요.",
-      "検索語を変えるか、入力の条件を外してください。",
+      "Try another word, remove a filter or pick a question.",
+      "다른 말로 바꾸거나 조건을 지우고, 질문에서 골라 보세요.",
+      "別の語にするか、条件を外すか、質問から選んでください。",
     );
-    $("Up").lastElementChild.textContent = tr(
-      "Filters",
-      "검색 조건",
-      "絞り込み",
+    $("Up").lastElementChild.textContent = tr("Top", "맨 위로", "上へ");
+    $("Hint").textContent = tr(
+      "Research only. Never use for safety decisions.",
+      "연구용입니다. 실제 안전 판정에 사용하지 마세요.",
+      "研究用です。実際の安全判断には使用しないでください。",
     );
     $("Use").textContent = tr(
-      "Search runs in this tab. A replay uses saved results. To run AI, open a demo and start the model. Its first download may require a network connection. Choose only media you have permission to use.",
-      "검색은 이 탭 안에서만 처리합니다. 결과 재생은 미리 계산한 자료를 씁니다. 브라우저 추론은 데모를 열고 직접 시작하세요. 첫 모델 다운로드에는 인터넷 연결이 필요할 수 있습니다. 사용 권한이 있는 영상만 선택하세요.",
-      "検索はこのタブの中で行います。結果の再生には計算済みのデータを使います。ブラウザ推論はデモを開いてから開始してください。初回はモデルの取得に通信が必要な場合があります。使用許可のある映像だけを選んでください。",
+      "Search runs in this tab. Saved results open without running a model. To run AI, open a demo and start the model. Its first download may require a network connection. Choose only media you have permission to use.",
+      "검색은 이 탭 안에서만 처리합니다. 저장된 결과는 모델을 실행하지 않고 바로 열립니다. AI는 데모를 열고 직접 시작하세요. 첫 모델 다운로드에는 인터넷 연결이 필요할 수 있습니다. 사용 권한이 있는 영상만 선택하세요.",
+      "検索はこのタブの中で行います。保存済みの結果はモデルを動かさずに開きます。AIはデモを開いてから開始してください。初回はモデルの取得に通信が必要な場合があります。使用許可のある映像だけを選んでください。",
     );
     $("Source").textContent =
       tr("Preview credits", "미리보기 출처", "プレビューの出典") +
       " · " +
-      Object.values(illustrations)
+      [...new Set(Object.values(illustrations))]
         .map(([, label, by]) => label + " — " + by)
         .join(" / ");
     const repo =
@@ -419,44 +521,103 @@
       $(key).textContent = label + " ↗";
       $(key).href = repo + file + suffix + ".md";
     }
-    $("Fallback").hidden = true;
     $("Browse").hidden = false;
-    render(false);
+    render();
+  }
+
+  // A chosen question replaces the list on a phone, so Back returns to the list.
+  function choose(next) {
+    const leaving = shown === "ask" && narrow.matches;
+    query.value = "";
+    if (leaving) {
+      remember();
+      topic = next;
+      try {
+        history.pushState({ explore: { fromList: true } }, "", url());
+      } catch {}
+    } else {
+      topic = next;
+      remember();
+    }
+    render();
+    if (narrow.matches) scrollTo(0, 0);
+    else if (desk.querySelector(".xAnswer").getBoundingClientRect().top < 0)
+      desk.querySelector(".xBody").scrollIntoView({ block: "start" });
+    $("Ask").focus({ preventScroll: true });
+  }
+  function questionList() {
+    if (history.state?.explore?.fromList) return history.back();
+    topic = "";
+    input = kind = source.value = mode.value = "all";
+    query.value = "";
+    remember();
+    render();
+    scrollTo(0, 0);
   }
   function reset() {
-    topic = kind = input = mode.value = source.value = "all";
+    if (!topics[topic]) topic = narrow.matches ? "all" : "";
+    kind = input = mode.value = source.value = "all";
     query.value = "";
-    render(true);
-    query.focus();
+    remember();
+    render();
   }
   function float() {
-    $("Up").hidden = scrollY < Math.max(390, innerHeight * 0.75);
+    $("Up").hidden = scrollY < Math.max(700, innerHeight);
   }
   function top() {
     document.documentElement.scrollTo(0, 0);
-    query.focus({ preventScroll: true });
+    // Focusing the field on a phone would open the keyboard over the list.
+    if (matchMedia("(pointer:fine)").matches)
+      query.focus({ preventScroll: true });
   }
-  topicBar.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-tag]");
-    if (!chip) return;
-    topic = chip.dataset.tag;
-    render(true);
+  menu.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-tag]");
+    if (
+      !link ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    choose(link.dataset.tag);
+  });
+  $("List").addEventListener("click", (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    questionList();
   });
   source.addEventListener("change", () => {
     input = source.value;
-    render(true);
+    remember();
+    render();
   });
   mode.addEventListener("change", () => {
     kind = mode.value;
-    render(true);
+    remember();
+    render();
   });
-  query.addEventListener("input", () => render(false));
+  query.addEventListener("input", () => {
+    // Typing asks a new question across every demo.
+    if (query.value.trim() && topics[topic]) topic = "";
+    render();
+  });
   $("Scale").addEventListener("click", () => {
     const zoom = grid.classList.toggle("zoom");
     $("Scale").setAttribute("aria-pressed", String(zoom));
   });
-  $("Reset").addEventListener("click", reset);
-  $("Restart").addEventListener("click", reset);
+  $("Reset").addEventListener("click", () => {
+    reset();
+    if (!narrow.matches) query.focus();
+  });
+  $("Restart").addEventListener("click", () => {
+    topic = "all";
+    reset();
+    scrollTo(0, 0);
+    $("Ask").focus({ preventScroll: true });
+  });
   $("Up").addEventListener("click", (event) => {
     event.preventDefault();
     top();
@@ -478,7 +639,8 @@
       } else if (event.key === "Escape" && query.value) {
         event.preventDefault();
         query.value = "";
-        render(true);
+        remember();
+        render();
       }
       return;
     }
@@ -489,7 +651,8 @@
       event.target.id !== "demo-menu"
     ) {
       event.preventDefault();
-      top();
+      document.documentElement.scrollTo(0, 0);
+      query.focus({ preventScroll: true });
     }
   });
   document.addEventListener("click", (event) => {
@@ -505,21 +668,34 @@
     if (a && a.origin === location.origin) remember(a);
   });
   window.addEventListener("scroll", float, { passive: true });
-  window.addEventListener("visionlanguage", populate);
+  narrow.addEventListener("change", () => render());
+  let language;
+  window.addEventListener("visionlanguage", () => {
+    if (language === document.documentElement.lang) return;
+    language = document.documentElement.lang;
+    populate();
+  });
+  window.addEventListener("popstate", () => {
+    const state = history.state?.explore;
+    read();
+    source.value = input;
+    mode.value = kind;
+    query.value = typeof state?.filter === "string" ? state.filter : "";
+    render();
+  });
   // A return without a page cache has to recreate the filtered grid before
   // native scroll restoration. Restore the chosen card even after a resize.
   function restore() {
-    if (
-      performance.getEntriesByType("navigation")[0]?.type !== "back_forward" ||
-      !snapshot?.key ||
-      !Number.isFinite(snapshot.top)
-    )
-      return;
-    const card = Array.from(grid.querySelectorAll("a")).find(
-      (n) => n.dataset.key === snapshot.key,
-    );
+    const type = performance.getEntriesByType("navigation")[0]?.type;
+    const back = type === "back_forward" && Number.isFinite(snapshot?.top);
+    const key = back ? snapshot.key : mark;
+    const card =
+      key &&
+      Array.from(grid.querySelectorAll("a")).find((n) => n.dataset.key === key);
     if (!card) return;
-    const y = Math.max(12, Math.min(snapshot.top, innerHeight - 90));
+    const y = back
+      ? Math.max(12, Math.min(snapshot.top, innerHeight - 90))
+      : Math.max(12, (innerHeight - card.offsetHeight) / 2);
     card.focus({ preventScroll: true });
     window.scrollBy(0, card.getBoundingClientRect().top - y);
   }
@@ -527,5 +703,6 @@
     if (!e.persisted) requestAnimationFrame(restore);
     float();
   });
-  if (window.visionText) populate();
+  language = document.documentElement.lang;
+  populate();
 })();

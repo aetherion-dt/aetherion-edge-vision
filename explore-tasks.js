@@ -6,8 +6,8 @@ window.demoTasks = [
     to: "watch.html",
     tags: ["people"],
     kind: "saved",
-    sources: "s",
-    aliases: "field desk parking hallway bridge YOLO26s RT-DETRv4-S 주차장 복도 교량 駐車場 廊下 橋",
+    sources: "p",
+    aliases: "field desk parking hallway bridge YOLO26s RT-DETRv4-S 주차장 복도 교량 駐車場 廊下 橋 count counting how many people number difference disagree two models 인원 인원수 세기 세는 몇 명 차이 다르게 人数 数える 違い",
     text: [
       ["Field desk", "Jump to a frame where two models count different numbers of people."],
       ["현장 영상 분석", "두 모델이 사람 수를 다르게 센 장면으로 바로 이동합니다."],
@@ -21,7 +21,7 @@ window.demoTasks = [
     kind: "run",
     sources: "scf",
     aliases:
-      "zoom warehouse synthetic people onnx local browser segmentation mask RF-DETR Seg Nano YOLO26s crop motion tiling 15 regions WebGPU WASM 사람 탐지 멀리 창고 합성 마스크 영역 움직임 확대 원거리 분할 遠景 人物 倉庫 合成 マスク 拡大 動き 領域 分割",
+      "zoom warehouse synthetic people onnx local browser segmentation mask RF-DETR Seg Nano YOLO26s crop motion tiling 15 regions WebGPU WASM 사람 탐지 멀리 창고 합성 마스크 영역 움직임 확대 원거리 분할 遠景 人物 倉庫 合成 マスク 拡大 動き 領域 分割 far away distant 먼 遠く 遠い",
     text: [
       [
         "Where would you zoom in?",
@@ -82,7 +82,7 @@ window.demoTasks = [
     kind: "run",
     sources: "pcf",
     aliases:
-      "CCTV S09 IITU YOLO26s YOLO11n 원거리 현장 멀리 작게 アルマトイ 遠景",
+      "CCTV S09 IITU YOLO26s YOLO11n 원거리 현장 멀리 작게 アルマトイ 遠景 far away distant tiny small 먼 작은 遠く 遠い 小さい",
     text: [
       [
         "Spot the crew in a wide shot",
@@ -248,7 +248,7 @@ window.demoTasks = [
     kind: "run",
     sources: "p",
     aliases:
-      "small person parking cameras corridor MEVA staged field distant learned motion location zoom RF-DETR YOLO26s crop WebGPU WASM 주차장 통로 복도 원거리 작은 사람 구역 확대 학습 駐車場 遠景 人物 通路 拡大 学習",
+      "small person parking cameras corridor MEVA staged field distant learned motion location zoom RF-DETR YOLO26s crop WebGPU WASM 주차장 통로 복도 원거리 작은 사람 구역 확대 학습 駐車場 遠景 人物 通路 拡大 学習 far away 멀리 遠く 遠い",
     text: [
       [
         "From warehouses to a parking lot",
@@ -293,7 +293,7 @@ window.demoTasks = [
     tags: ["fall"],
     kind: "study",
     sources: "p",
-    aliases: "HARE 87 abstention motion low light posture indoor transfer lighting hold blackout censor 가림 저조도 판정 보류 자세 실내 오탐 低照度 遮蔽 誤検出 保留",
+    aliases: "HARE 87 abstention motion low light posture indoor transfer lighting hold blackout censor 가림 저조도 판정 보류 자세 실내 오탐 低照度 遮蔽 誤検出 保留 night dark false alarm wrong 야간 밤 어두운 오경보 夜 夜間 暗い 誤報",
     text: [
       [
         "When does the fall decision change?",
@@ -316,7 +316,7 @@ window.demoTasks = [
     kind: "run",
     sources: "p",
     aliases:
-      "MmodalFire fire steam smoke mist sensor detector fusion day room 물안개 수증기 연기 화재 센서 가습기 드라이아이스 센서 융합 霧 煙 加湿器 ドライアイス 火災 センサー",
+      "MmodalFire fire steam smoke mist sensor detector fusion day room 물안개 수증기 연기 화재 센서 가습기 드라이아이스 센서 융합 霧 煙 加湿器 ドライアイス 火災 センサー false alarm steam vapour vapor mist fog 안개 김 水蒸気 蒸気 오탐 오경보 誤報 誤検出 湯気",
     text: [
       [
         "Smoke or mist?",
@@ -399,7 +399,7 @@ window.demoTasks = [
     kind: "study",
     sources: "p",
     aliases:
-      "landmark calibration COCO visibility pose abstention labels score 정답 주석 가림 관절 정확도 검증 위치 誤差 遮蔽 検証",
+      "landmark calibration COCO visibility pose abstention labels score 정답 주석 가림 관절 정확도 검증 위치 誤差 遮蔽 検証 accuracy accurate 精度",
     text: [
       [
         "Can a repeatable pose be wrong?",
@@ -600,7 +600,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "slider split screen YOLO11n YOLO26n 마스크 경계선 공사장 건설 スライダー",
+      "slider split screen YOLO11n YOLO26n 마스크 경계선 공사장 건설 スライダー compare difference better 차이 비교 더 나은 比較 違い",
     text: [
       [
         "Slide between two detectors",
@@ -683,7 +683,7 @@ window.demoTasks = [
     kind: "study",
     sources: "p",
     aliases:
-      "FIRESENSE firesense false positive frames data smoke 불꽃 연기 오탐 불 화재 火炎 誤検出",
+      "FIRESENSE firesense false positive frames data smoke 불꽃 연기 오탐 불 화재 火炎 誤検出 false alarm wrong 오경보 誤報",
     text: [
       [
         "Which fires passed the rule?",
@@ -706,7 +706,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "GMDCSA occlusion missing FPS 프레임 누락 가림 앉기 줍기 フレーム 欠落 間引き",
+      "GMDCSA occlusion missing FPS 프레임 누락 가림 앉기 줍기 フレーム 欠落 間引き late delay skip 늦게 늦은 놓친 遅れ",
     text: [
       [
         "What if a frame goes missing?",
@@ -797,7 +797,7 @@ window.demoTasks = [
     tags: ["people"],
     kind: "saved",
     sources: "p",
-    aliases: "MEVA SAHI tiling SCAHI cones 원거리 분할 타일 遠景 分割",
+    aliases: "MEVA SAHI tiling SCAHI cones 원거리 분할 타일 遠景 分割 far away distant tiny small 멀리 먼 작은 遠く 遠い 小さい",
     text: [
       [
         "Find the person beside the cones",
@@ -843,7 +843,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "ToCaDa tracking occlusion FPS mask gap 추적 가림 누락 트래킹 遮蔽 追跡",
+      "ToCaDa tracking occlusion FPS mask gap 추적 가림 누락 트래킹 遮蔽 追跡 lost lose behind hidden cover same person 가려진 가려지면 가리면 숨은 놓치면 끊기면 같은 사람 隠れ 見失 途切れ 同じ人",
     text: [
       [
         "Hide part of the scene",
@@ -934,7 +934,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "gap loss dropout recovery tracking ToCaDa 누락 복구 1초 追跡 中断",
+      "gap loss dropout recovery tracking ToCaDa 누락 복구 1초 追跡 中断 lost lose missing reconnect same person 끊긴 끊기면 사라진 사라지면 다시 나타나면 놓치면 같은 사람 見失 途切れ 同じ人",
     text: [
       [
         "Follow a track across a gap",
@@ -1072,7 +1072,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "site station crossing corridor pedestrians construction parking hall crowd 통로 복도 주차장 보행자 군중 공사장 駅 通路 群衆",
+      "site station crossing corridor pedestrians construction parking hall crowd 통로 복도 주차장 보행자 군중 공사장 駅 通路 群衆 same person follow walk overlap 스쳐 겹치는 따라가기 같은 사람 同じ人 すれ違い",
     text: [
       [
         "Follow pedestrians through a crossing",
@@ -1164,7 +1164,7 @@ window.demoTasks = [
     kind: "study",
     sources: "p",
     aliases:
-      "worker latency fps 4 performance speed 30 min overhead 시간 지연 벤치마크 속도 프레임 갱신 処理 遅延",
+      "worker latency fps 4 performance speed 30 min overhead 시간 지연 벤치마크 속도 프레임 갱신 処理 遅延 slow fast delay 느린 끊김 遅い 速度",
     text: [
       [
         "Inspect a half-hour run",
@@ -1210,7 +1210,7 @@ window.demoTasks = [
     kind: "tool",
     sources: "p",
     aliases:
-      "dataset library samples clips media credits CCTV footage source download hardware 라이선스 공개 샘플 영상 데이터셋 자료 출처 クリップ 素材 出典",
+      "dataset library samples clips media credits CCTV footage source download hardware 라이선스 공개 샘플 영상 데이터셋 자료 출처 クリップ 素材 出典 night dark license licence 야간 밤 어두운 저작권 夜 夜間 ライセンス",
     text: [
       [
         "Find a recording and its source",
@@ -1233,7 +1233,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "distant samples wide small objects model scale 원거리 영상 멀리 산업현장 遠景 遠距離",
+      "distant samples wide small objects model scale 원거리 영상 멀리 산업현장 遠景 遠距離 far away 먼 遠く 遠い",
     text: [
       [
         "Compare distant scenes",
@@ -1256,7 +1256,7 @@ window.demoTasks = [
     kind: "saved",
     sources: "p",
     aliases:
-      "models algorithms comparison public benchmarks 성능 비교 모델별 정확도 アルゴリズム 比較",
+      "models algorithms comparison public benchmarks 성능 비교 모델별 정확도 アルゴリズム 比較 better best compare difference accuracy 더 좋은 나은 좋나요 차이 精度 性能 違い",
     text: [
       [
         "Compare detectors side by side",
@@ -1279,7 +1279,7 @@ window.demoTasks = [
     kind: "study",
     sources: "p",
     aliases:
-      "COCO YOLO26s RT-DETRv4-S transformer JPEG ECCV ranking false positives compression 화질 압축 오탐 최신 화질 성능 모델 圧縮 画質",
+      "COCO YOLO26s RT-DETRv4-S transformer JPEG ECCV ranking false positives compression 화질 압축 오탐 최신 화질 성능 모델 圧縮 画質 accuracy accurate better best precision recall 정확도 정확한 정밀도 재현율 더 좋은 나은 좋나요 精度 正確 誤検出",
     text: [
       [
         "When JPEG changes the result",
@@ -1302,7 +1302,7 @@ window.demoTasks = [
     kind: "tool",
     sources: "sf",
     aliases:
-      "JSON synthetic skeleton causal posture temporal FPS pose 좌표 규칙 시계열 앉기 무릎 줍기 뼈대 합성 骨格 時系列 しゃがむ",
+      "JSON synthetic skeleton causal posture temporal FPS pose 좌표 규칙 시계열 앉기 무릎 줍기 뼈대 합성 骨格 時系列 しゃがむ rule 넘어짐 転倒",
     text: [
       [
         "Change only the pose rule",
@@ -1394,7 +1394,7 @@ window.demoTasks = [
     kind: "study",
     sources: "p",
     aliases:
-      "validation evidence research cross domain environment room reliability benchmark 연구 평가 성능 검증 환경 복구 検証 実験",
+      "validation evidence research cross domain environment room reliability benchmark 연구 평가 성능 검증 환경 복구 検証 実験 accuracy precision recall 정확도 정밀도 재현율 精度",
     text: [
       [
         "Read the validation results",
@@ -1463,7 +1463,7 @@ window.demoTasks = [
     kind: "tool",
     sources: "d",
     aliases:
-      "installation setup hardware camera edge offline GPU WebGPU WASM CPU buy quickstart 미니PC 하드웨어 구매 설치 오프라인 엣지 장비 購入 機器 導入",
+      "installation setup hardware camera edge offline GPU WebGPU WASM CPU buy quickstart 미니PC 하드웨어 구매 설치 오프라인 엣지 장비 購入 機器 導入 speed fast slow latency benchmark performance measure my device 속도 느린 빠른 빠르기 측정 벤치마크 성능 내 기기 速度 速い 遅い 計測 性能",
     text: [
       [
         "Choose a device and get started",
@@ -1478,5 +1478,77 @@ window.demoTasks = [
         "ブラウザで試す場合やローカル環境を用意する場合の機器と導入手順を確認できます。",
       ],
     ],
+  },
+];
+
+// Questions a visitor arrives with. The first demo answers without a download or
+// a camera; the others follow in the order they build on it. Subject keys that
+// match a tag also list every other demo with that tag.
+window.demoQuestions = [
+  {
+    key: "compare",
+    ask: ["Where do two models disagree?", "두 모델은 어디서 다르게 볼까요?", "2つのモデルはどこで違う？"],
+    picks: ["watch", "compare", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
+    words: "compare comparison versus vs difference differ disagree better best which two both side by side 비교 차이 다른 다르게 다른점 더 좋은 나은 좋나요 두개 比較 違い 差 比べる",
+  },
+  {
+    key: "people",
+    ask: ["Can it find people far away?", "멀리 있는 사람도 찾을까요?", "遠くの人も見つけられる？"],
+    picks: ["split", "crew", "cameraZoom", "zoom", "distance", "park", "pair", "warehouse", "selector", "score"],
+    words: "far away distant distance small tiny zoom crop 멀리 먼 원거리 작은 작게 확대 遠く 遠い 遠景 小さい 拡大",
+  },
+  {
+    key: "tracking",
+    ask: ["Does it follow the same person?", "가려졌다 나와도 같은 사람으로 볼까요?", "隠れた後も同じ人を追える？"],
+    picks: ["field", "occlusion", "after", "motion", "trackers", "before", "intervals", "pair"],
+    words: "",
+  },
+  {
+    key: "fall",
+    ask: ["When does it notice a fall?", "넘어진 순간을 언제 알아챌까요?", "転倒にいつ気づく？"],
+    picks: ["pose", "drop", "livefall", "transfer", "poseRules", "input", "fusion", "extra"],
+    words: "",
+  },
+  {
+    key: "ppe",
+    ask: ["Is that person wearing a hard hat?", "안전모를 썼는지 알 수 있을까요?", "ヘルメットの有無が分かる？"],
+    picks: ["hat", "helmet", "site", "heads"],
+    words: "",
+  },
+  {
+    key: "fire",
+    ask: ["Can it spot fire or smoke?", "불이나 연기를 알아볼까요?", "炎や煙を見つけられる？"],
+    picks: ["flame", "smoke", "indoor", "labfire"],
+    words: "",
+  },
+  {
+    key: "vehicle",
+    ask: ["How well does it find vehicles?", "차량은 얼마나 잘 찾을까요?", "車両はどこまで見つかる？"],
+    picks: ["truck", "cars", "park", "cameras", "dual"],
+    words: "",
+  },
+  {
+    key: "channels",
+    ask: ["Can I watch several cameras?", "카메라 여러 대를 함께 볼 수 있나요?", "複数のカメラを一緒に見られる？"],
+    picks: ["desk", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
+    words: "",
+  },
+  {
+    key: "own",
+    ask: ["Can I use my own video or webcam?", "내 영상이나 웹캠으로 해볼 수 있나요?", "自分の動画やカメラで試せる？"],
+    picks: ["motion", "crew", "livefall", "helmet", "smoke", "cars", "zoom", "monitor", "dual", "pairpose", "triopose", "heads", "poseRules"],
+    words: "my own mine video file upload webcam camera live try test 내 영상 동영상 파일 사진 웹캠 노트북 테스트 직접 自分 手元 動画 ウェブカメラ 試す",
+  },
+  {
+    key: "trust",
+    ask: ["How were the results tested?", "결과는 어떻게 확인했나요?", "結果はどう確かめた？"],
+    picks: ["quality", "score", "torsoaudit", "posecrop", "labfire", "input", "transfer", "selector", "lab", "extra", "clock", "gap"],
+    words: "accuracy accurate precision recall false alarm alarms wrong reliable trust evaluation test 정확도 정확한 정밀도 재현율 오탐 오경보 신뢰 믿을 검증 평가 精度 正確 誤検出 誤報 検証 評価 信頼",
+  },
+  {
+    key: "start",
+    ask: ["Need sample clips or setup help?", "예시 영상과 설치 방법은 어디 있나요?", "サンプル映像と導入手順は？"],
+    picks: ["sets", "kit", "scene", "stamp", "review", "ops", "sim"],
+    words: "install setup download source license licence hardware device guide speed benchmark 설치 준비 자료 출처 라이선스 저작권 장치 기기 하드웨어 속도 導入 設定 出典 機器 速度",
   },
 ];
