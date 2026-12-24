@@ -216,7 +216,9 @@ def page(lang):
 <meta property="og:image:alt" content="{title} {caption} · 77% / 73%">
 <meta property="og:url" content="{canonical}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fall-study.css">
 <script type="application/ld+json">{json.dumps(info, ensure_ascii=False, indent=2)}</script>
 </head>

@@ -602,9 +602,9 @@
     const locale = ["en", "ko", "ja"][language()];
     get("firstStep").textContent = firstSteps[current]?.[language()] || "";
     get("labs").textContent = t(
-      "Aetherion Open Source",
-      "에테리온 오픈소스",
-      "エテリオンのオープンソース",
+      "← Aetherion Open Source",
+      "← 에테리온 오픈소스",
+      "← エテリオンのオープンソース",
     );
     get("more").ariaLabel = t("All demos", "전체 메뉴", "メニューを開く");
     get("veil").ariaLabel = t("Close menu", "메뉴 닫기", "メニューを閉じる");

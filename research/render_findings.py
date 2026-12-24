@@ -401,7 +401,9 @@ def render(lang):
 <meta name="citation_language" content="{lang}">
 <meta name="citation_pdf_url" content="{HOST}{pdf}">
 <link rel="alternate" type="application/pdf" href="{HOST}{pdf}" title="{pdf_label}">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="{url}">
 {related}<link rel="alternate" hreflang="x-default" href="{HOST}findings.html">
 <link rel="stylesheet" href="findings.css">

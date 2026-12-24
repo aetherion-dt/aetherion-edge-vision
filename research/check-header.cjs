@@ -1,5 +1,5 @@
-// Every page starts the same way: one name for the project, one way back to the
-// demo list, equal margins and controls large enough to touch. Opens public
+// Every page starts the same way: one tab icon, one name for the project, one way
+// back to the demo list, equal margins and controls large enough to touch. Opens public
 // pages only. No camera, file picker or model download.
 "use strict";
 const assert = require("node:assert/strict");
@@ -19,10 +19,11 @@ global.window = {};
 require("../explore-tasks.js");
 const demos = window.demoTasks.map(({ to }) => to).filter((to) => to.includes("?"));
 const project = {
-  en: "Aetherion Open Source",
-  ko: "에테리온 오픈소스",
-  ja: "エテリオンのオープンソース",
+  en: "← Aetherion Open Source",
+  ko: "← 에테리온 오픈소스",
+  ja: "← エテリオンのオープンソース",
 };
+const icons = ["favicon.ico", "favicon.svg", "apple-touch-icon.png"];
 const label = { en: "Explore demos", ko: "데모 찾기", ja: "デモを探す" };
 const views = [
   [320, 640, "en"],
@@ -38,6 +39,7 @@ const views = [
   const errors = [],
     empty = new Set();
   let looked = 0;
+  for (const file of icons) assert((await fetch(new URL(file, base))).ok, file);
   try {
     await Promise.all(
       [views.slice(0, 2), views.slice(2)].map(async (half) => {
@@ -98,6 +100,9 @@ const views = [
                 hub: [hub.textContent, hub.href],
                 parent: top.querySelector("#parent")?.getAttribute("href"),
                 back: back && [back.textContent.trim(), back.pathname.split("/").pop()],
+                icons: [...document.querySelectorAll("link[rel~=icon],link[rel=apple-touch-icon]")].map(
+                  (n) => n.getAttribute("href"),
+                ),
                 text: top.innerText + " " + document.title,
                 left: Math.round(box.left - Math.max(0, nav.right)),
                 right: Math.round(document.documentElement.clientWidth - box.right),
@@ -117,6 +122,7 @@ const views = [
               };
             });
             assert.deepEqual(got.hub, [project[lang], "https://labs.atrn.ai/"], at);
+            assert.deepEqual(got.icons, icons, at);
             assert.doesNotMatch(got.text, /\bLabs\b/, at);
             if (file === "explore.html") assert.equal(got.back, null, at);
             else assert.deepEqual(got.back, [label[lang], "explore.html"], at);

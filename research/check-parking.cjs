@@ -202,7 +202,7 @@ async function local() {
       if (
         u.origin !== addr.origin ||
         r.request().method() !== "GET" ||
-        !/\.(?:css|js|html)$/.test(u.pathname)
+        !/(?:\.(?:css|js|html)|\/favicon\.(?:ico|svg))$/.test(u.pathname)
       ) {
         errors.push(u.pathname);
         return r.abort();

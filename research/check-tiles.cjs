@@ -277,7 +277,8 @@ async function browser(url) {
         errors.push("Unexpected network request");
         return r.abort();
       }
-      reqs.push(u.pathname);
+      // The browser asks for the tab icon whenever it likes.
+      if (u.pathname !== "/favicon.svg") reqs.push(u.pathname);
       return r.continue();
     });
     const click = (q) => p.locator(q).click(),
