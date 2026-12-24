@@ -148,6 +148,11 @@
       "モデルエラー・再試行",
     ],
     empty: ["No matching events", "해당 이벤트 없음", "該当イベントなし"],
+    unlooked: [
+      "Not analysed. Choose a model for this on a channel and start AI.",
+      "분석하지 않은 항목입니다. 채널에서 해당 모델을 고르고 AI를 시작하세요.",
+      "未解析の項目です。チャンネルで対応するモデルを選び、AIを開始してください。",
+    ],
     done: ["Reviewed", "검토 완료", "確認済み"],
     mark: ["Mark reviewed", "검토 완료 처리", "確認済みにする"],
     undo: ["Reopen", "다시 열기", "再確認"],
@@ -421,6 +426,7 @@
   const clips = Object.keys(meta),
     inputs = [],
     events = [],
+    looked = new Set(), // event types that a model has searched for
     models = {
       rf: "RF-DETR + ROI",
       person: "YOLO11n · Person",
@@ -1322,7 +1328,15 @@
         button.textContent = t(id || "allEvents");
         button.dataset.type = id;
         button.setAttribute("aria-pressed", String(id === category));
-        n.textContent = events.filter((e) => !id || id === e.type).length;
+        // Zero is a result. A type no model has searched for has none.
+        const known = id ? looked.has(id) : looked.size;
+        n.textContent = known
+          ? events.filter((e) => !id || id === e.type).length
+          : "—";
+        if (!known) {
+          button.title = t("unlooked");
+          button.ariaLabel = t(id || "allEvents") + ". " + t("unlooked");
+        }
         button.append(n);
         button.onclick = () => {
           category = id === category ? "" : id;
@@ -1379,7 +1393,10 @@
         return b;
       }),
     );
-    if (!visible.length) $("events").textContent = t("empty");
+    if (!visible.length)
+      $("events").textContent = t(
+        category && !looked.has(category) ? "unlooked" : "empty",
+      );
     if (!visible.includes(selected)) selected = null;
     $("reviewPanel").hidden = !selected;
     incident?.select(selected && clips.includes(selected.source) ? selected : null);
@@ -1530,6 +1547,11 @@
       : key === "vehicle"
         ? "vehicles"
         : key;
+    const covers = pose ? ["multi", "lost"] : [type];
+    if (!covers.every((k) => looked.has(k))) {
+      covers.forEach((k) => looked.add(k));
+      review();
+    }
     const limit = ["rf", "person"].includes(key)
       ? cutoff("people")
       : key === "vehicle"
@@ -1933,6 +1955,7 @@
       sources(c);
     });
     category = "";
+    looked.clear();
     $("wipe").click();
     mode = "ready";
     detail = "";

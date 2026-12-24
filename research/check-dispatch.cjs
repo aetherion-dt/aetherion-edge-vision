@@ -23,6 +23,9 @@ const { chromium } = require("playwright-core"),
     const base = process.argv[2] || "http://127.0.0.1:8787/";
     assert.equal(new URL(base).hostname, "127.0.0.1");
     await p.goto(base + "dispatch.html");
+    // A type that no model has searched for shows a dash, never a zero.
+    const counts = () => p.locator("#riskGrid b").allTextContents();
+    assert.deepEqual(await counts(), Array(6).fill("—"));
     await p.click("#start");
     await p.waitForFunction(
       () =>
@@ -35,6 +38,8 @@ const { chromium } = require("playwright-core"),
     await p.waitForSelector("#events button");
     await p.waitForTimeout(3200);
     await p.locator("#events button").first().click();
+    assert(+(await counts())[0] > 0);
+    assert.deepEqual((await counts()).slice(1), Array(5).fill("—"));
 
     await p.check("#raw");
     assert(await p.locator(".view canvas").first().isHidden());
