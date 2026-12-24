@@ -96,6 +96,7 @@ async function differences(b) {
     assert(whole.includes(String(frames)) && (!equalCounts || whole.includes(String(equalCounts))), whole);
     // Every press goes to the next moment worth looking at, then starts over.
     const stops = core.stops(pairs[cam]);
+    if (stops.length < frames) assert(whole.includes(String(stops.length)), whole);
     let at = 30;
     for (let n = 0; n < Math.min(4, stops.length); n++) {
       const next = stops.find((f) => f > at) ?? stops[0];
@@ -152,6 +153,25 @@ async function controls(b) {
     return px > s.x && px < s.right && py > s.y && py < s.bottom && c.width > s.width * 1.9;
   }, person);
   assert(inside);
+  // The magnifier stays off the picture and opens on somebody only one marked.
+  await p.fill("#time", "23");
+  await agrees(p, "G424", 23);
+  if ((await p.getAttribute("#zoom", "aria-pressed")) === "true") await p.click("#zoom");
+  await p.click("#zoom");
+  const [stage, zoom] = [await box(p, "#stage"), await box(p, "#zoom")];
+  assert(zoom[1] >= stage[1] + stage[3], "the magnifier covers the picture");
+  const alone = data.cases.G424.boxes[0][23].filter((_, i) => pairs.G424[23].only[0].includes(i));
+  const shown = await p.evaluate((people) => {
+    const s = document.querySelector("#stage").getBoundingClientRect(),
+      c = document.querySelector("#map").getBoundingClientRect();
+    return people.filter(([l, t, r, bottom]) => {
+      const px = c.x + ((l + r) / 2) * c.width,
+        py = c.y + ((t + bottom) / 2) * c.height;
+      return px > s.x && px < s.right && py > s.y && py < s.bottom;
+    }).length;
+  }, alone);
+  assert(shown > 0, "2x shows nobody only one model marked");
+  await p.click("#zoom");
   // Another language keeps the clip, the moment and what is open.
   await p.click("#rule summary");
   await p.click("#paths summary");

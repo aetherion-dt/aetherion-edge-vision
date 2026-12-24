@@ -174,19 +174,6 @@ video,
   width: 100%;
   height: 100%;
 }
-#zoom {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 44px;
-  padding: 0;
-  background: #06141fd6;
-  color: #fff;
-}
-#zoom[aria-pressed="true"] {
-  background: #77e8ce;
-  color: #092924;
-}
 #status:not(:empty) {
   position: absolute;
   bottom: 10px;
@@ -325,8 +312,18 @@ video,
 #play {
   min-width: 96px;
 }
-#jump {
+/* Beside the picture's other buttons, never on the people in it. */
+#zoom {
+  flex: none;
+  width: 44px;
   margin-left: auto;
+  padding: 0;
+}
+#zoom[aria-pressed="true"] {
+  background: var(--go);
+  color: var(--on-go);
+}
+#jump {
   min-width: 150px;
 }
 output {
@@ -739,6 +736,9 @@ footer {
   }
   #jump {
     min-width: 0;
+    padding-inline: 12px;
+    line-height: 1.2;
+    white-space: normal;
   }
   aside {
     display: flex;
@@ -800,12 +800,19 @@ footer {
     font-size: 13px;
   }
   .row {
-    gap: 8px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  #zoom {
+    width: 40px;
   }
   #play {
     min-width: 46px;
   }
   #play span + span {
     display: none;
+  }
+  #jump {
+    padding-inline: 4px;
   }
 }

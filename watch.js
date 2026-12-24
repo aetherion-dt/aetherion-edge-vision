@@ -427,6 +427,15 @@
             `うち${sum.equalCounts}場面は人数が同じでした。`,
           )
         : "");
+    const peaks = core.stops(pairs).length;
+    if (peaks && peaks < sum.frames)
+      $("whole").textContent +=
+        " " +
+        t(
+          `“Next difference” stops only at the ${peaks} frames where the difference peaks.`,
+          `‘다음 차이’는 차이가 커지는 ${peaks}장면에서만 멈춥니다.`,
+          `「次の違い」は、違いが大きくなる${peaks}場面だけで止まります。`,
+        );
     $("rule").firstElementChild.textContent = t(
       "How are they compared?",
       "어떻게 비교했나요?",
@@ -492,6 +501,15 @@
   $("zoom").onclick = () => {
     zoom = !zoom;
     if (!zoom) aim = undefined;
+    else {
+      // Start from somebody only one model marked, when this frame has one.
+      const { only } = pairs[index],
+        m = [0, 1].find((n) => layer & (1 << n) && only[n].length);
+      if (m != null) {
+        const [x, y, r, b] = rows.boxes[m][index][only[m][0]];
+        aim = [(x + r) / 2, (y + b) / 2];
+      }
+    }
     controls();
     draw();
   };
