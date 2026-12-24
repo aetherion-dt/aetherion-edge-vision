@@ -183,7 +183,7 @@ html.day #inputsLab {
 .separateMedia {
   margin: 16px 0;
 }
-html.day .separateMedia {
+html.day section.separateMedia {
   background: none !important;
 }
 #inputsLab .labControls {
