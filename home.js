@@ -1092,7 +1092,7 @@
     entry.textContent = {
       en: "Four scenes. Where do the two models disagree?",
       ko: "네 현장에서 두 모델이 다르게 본 순간 찾기",
-      ja: "4つの現場で、2つのモデルの検出数が違う瞬間を探す",
+      ja: "4つの現場で、2つのモデルの検出が分かれる瞬間を探す",
     }[document.documentElement.lang];
   }
   label();

@@ -7,11 +7,11 @@ window.demoTasks = [
     tags: ["people"],
     kind: "saved",
     sources: "p",
-    aliases: "field desk parking hallway bridge YOLO26s RT-DETRv4-S 주차장 복도 교량 駐車場 廊下 橋 count counting how many people number difference disagree two models 인원 인원수 세기 세는 몇 명 차이 다르게 人数 数える 違い",
+    aliases: "field desk 현장 영상 분석 現場映像の分析 parking hallway bridge YOLO26s RT-DETRv4-S 주차장 복도 교량 駐車場 廊下 橋 count counting how many people number difference disagree two models 인원 인원수 세기 세는 몇 명 차이 다르게 人数 数える 違い",
     text: [
-      ["Field desk", "Jump to a frame where two models count different numbers of people."],
-      ["현장 영상 분석", "두 모델이 사람 수를 다르게 센 장면으로 바로 이동합니다."],
-      ["現場映像の分析", "2つのモデルで人物の検出数が異なる場面へ移動します。"],
+      ["Where do two models disagree?", "Step through four videos and enlarge each person only one of two models marked."],
+      ["두 모델은 어디서 다르게 볼까요?", "영상 네 편에서 두 모델 중 한쪽만 표시한 사람을 장면마다 확대해 봅니다."],
+      ["2つのモデルはどこで違う？", "4本の映像で、片方のモデルだけが検出した人物を場面ごとに拡大して見ます。"],
     ],
   },
   {

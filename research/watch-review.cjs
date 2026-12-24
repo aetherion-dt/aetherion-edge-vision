@@ -7,6 +7,12 @@ const c = require("../watch-core.js"),
   text = require("../outputs/watch-search.json");
 const results = { schema: 1, scenes: {}, pose: [], queries: [] };
 const sum = (v) => v.reduce((n, x) => n + x, 0);
+const share = (a, b) => {
+  const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]),
+    h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]),
+    size = (r) => (r[2] - r[0]) * (r[3] - r[1]);
+  return w > 0 && h > 0 ? (w * h) / (size(a) + size(b) - w * h) : 0;
+};
 for (const [k, r] of Object.entries(data.cases)) {
   assert.equal(
     crypto
@@ -43,12 +49,36 @@ for (const [k, r] of Object.entries(data.cases)) {
     }
     paths.push({ drop, consecutive: counts[0], motion: counts[1] });
   }
+  // Who did only one model mark? Every box is counted once, and nobody left
+  // over on one side overlaps a leftover on the other by half or more.
+  const frames = r.boxes[0].map((x, i) => c.compare(x, r.boxes[1][i]));
+  frames.forEach(({ both, only }, i) => {
+    for (const m of [0, 1]) assert.equal(both + only[m].length, r.boxes[m][i].length);
+    for (const x of only[0])
+      for (const y of only[1])
+        assert(share(r.boxes[0][i][x], r.boxes[1][i][y]) < 0.5);
+  });
+  const stops = c.stops(frames);
+  assert(stops.every((i) => c.apart(frames[i]) > 0));
   results.scenes[k] = {
+    differences: { ...c.disagreement(frames), stops: stops.length },
     labels: r.labels ? sum(r.labels) : null,
     matches: r.matched?.map(sum) ?? null,
     paths,
   };
 }
+// Equal counts can hide different people.
+const near = [0.1, 0.1, 0.2, 0.4, 0.9],
+  shifted = [0.12, 0.1, 0.22, 0.4, 0.9],
+  far = [0.6, 0.1, 0.7, 0.4, 0.9];
+assert.deepEqual(c.compare([near], [shifted]), { both: 1, only: [[], []] });
+assert.deepEqual(c.compare([near], [far]), { both: 0, only: [[0], [0]] });
+assert.deepEqual(c.compare([near, shifted], [near]), { both: 1, only: [[1], []] });
+assert.deepEqual(c.compare([], [far]), { both: 0, only: [[], [0]] });
+assert.deepEqual(
+  c.disagreement([c.compare([near], [far]), c.compare([near], [near]), c.compare([], [far])]),
+  { frames: 2, equalCounts: 1, both: 1, only: [1, 2] },
+);
 const b = [0.5, 0.5, 0.6, 0.8, 0.9],
   a = Array.from({ length: 6 }, () => [b]);
 assert.equal(c.zone(c.series(a), 0.4).at(-1).events.length, 1);

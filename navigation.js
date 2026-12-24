@@ -263,11 +263,6 @@
       "장면 선택 후 재생 → A·B의 인물 추적 비교",
       "映像を選んで再生 → A・Bの人物追跡を比較"
     ],
-    "watch": [
-      "Go to the next difference → compare what A and B found",
-      "다음 차이로 이동 → A·B가 찾은 사람 비교",
-      "次の違いへ移動 → AとBが見つけた人物を比較"
-    ],
     "browser": [
       "Pick a task and load a clip → inspect detections",
       "분석 항목과 영상 선택 → 검출 결과 확인",

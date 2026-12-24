@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Field desk · Aetherion Edge Vision</title>
+    <title>Where do two models disagree? · Aetherion Edge Vision</title>
     <meta
       name="description"
-      content="Review four video excerpts. Compare person detections from YOLO26s and RT-DETRv4-S on the same frame."
+      content="Four short videos, two person detectors. See the people only YOLO26s or only RT-DETRv4-S marked, frame by frame."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Inspect two sets of person detections, follow paths through gaps and replay saved SigLIP 2 searches in four short videos."
+      content="See the people only one of two detectors marked, follow paths through gaps and replay saved SigLIP 2 searches in four short videos."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -70,47 +70,48 @@
   <body data-page="watch">
     <main translate="no">
       <div class="head">
-        <div>
-          <small>EDGE VISION　 /　 01 — 04</small>
-          <h1 id="title">Field desk</h1>
-        </div>
-        <a class="accent" id="live" href="dispatch.html"></a>
+        <h1 id="title">Where do two models disagree?</h1>
+        <p id="lead"></p>
       </div>
       <div id="cams"></div>
       <div class="desk">
         <section class="card">
-          <div class="row">
-            <b id="label"></b>
-            <div class="switch" id="layers"></div>
-          </div>
           <div id="stage">
             <video muted playsinline preload="metadata" id="video"></video
             ><canvas width="1280" height="720" id="map"></canvas
+            ><button type="button" id="zoom">2×</button
             ><span id="status" role="status"></span>
           </div>
+          <div id="layers" role="group"></div>
+          <div id="strip">
+            <span id="sides" aria-hidden="true"><i></i><i></i></span>
+            <div id="track">
+              <svg viewBox="0 0 250 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <i id="cursor"></i>
+              <input type="range" id="time" min="0" max="49" step="1" value="30" />
+            </div>
+          </div>
           <div class="row">
-            <button class="accent" id="play"></button
-            ><input
-              type="range"
-              id="time"
-              min="0"
-              max="49"
-              step="1"
-              value="30"
-            /><output id="stamp"></output><button id="zoom">2×</button>
+            <button type="button" id="play"></button><output id="stamp"></output
+            ><button type="button" class="accent" id="jump"></button>
           </div>
         </section>
         <aside class="card">
-          <small id="replay"></small>
           <h2 id="compare"></h2>
-          <div id="readout"></div>
-          <p id="explain"></p>
-          <button id="jump"></button>
-          <div id="extra"></div>
+          <dl id="tally"></dl>
+          <div id="only"></div>
+          <p id="whole"></p>
+          <details id="rule">
+            <summary></summary>
+            <p id="explain"></p>
+          </details>
         </aside>
       </div>
-      <div id="tools"></div>
-      <div id="results"></div>
+      <section class="card" id="experiments">
+        <h2 id="others"></h2>
+        <div id="tools"></div>
+        <div id="results"></div>
+      </section>
       <div id="routes"></div>
       <footer>
         <p id="credit"></p>

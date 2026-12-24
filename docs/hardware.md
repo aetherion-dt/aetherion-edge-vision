@@ -6,7 +6,7 @@ Before buying a camera, [pause and resume a synthetic input](https://vision.atrn
 
 ## [Compare your device](https://vision.atrn.ai/watch.html?lang=en#results)
 
-On the device page, run the test and save JSON. Open Field desk, scroll to the device panel and select the file. The browser checks the 12 samples and recomputes both percentiles for validation. Select P50 for a typical response or P95 for the slowest sample in this small run. No files leave the tab.
+On the device page, run the test and save JSON. In Field desk, open Compare your device and select the file. The browser checks the 12 samples and recomputes both percentiles for validation. Select P50 for a typical response or P95 for the slowest sample in this small run. No files leave the tab.
 
 | Apple M4 Pro · WASM | YOLO26n P50 / P95 | YOLO26s P50 / P95 |
 |---|---:|---:|

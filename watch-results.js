@@ -41,7 +41,7 @@
       rail = elem("div"),
       fill = elem("i");
     fill.style.width = (100 * value) / max + "%";
-    fill.style.background = m ? "var(--b)" : "var(--a)";
+    fill.style.background = ["var(--a)", "var(--b)", "var(--soft)"][m];
     rail.append(fill);
     row.append(elem("span", text), elem("b", caption), rail);
     return row;
@@ -50,26 +50,46 @@
     if (!study || !sample) return;
     const lang = document.documentElement.lang;
     const results = $("results"),
-      hardware = elem("section", null, "card module"),
-      chart = elem("section", null, "card module");
+      panel = (key, small, title) => {
+        const card = elem("details"),
+          head = elem("summary"),
+          body = elem("div");
+        // Links from the guides open the device comparison they talk about.
+        card.open =
+          $(key)?.open ?? (key === "device" && location.hash === "#results");
+        card.id = key;
+        head.append(elem("h3", title));
+        body.append(elem("small", small));
+        card.append(head, body);
+        return [card, body];
+      };
+    const [chartCard, chart] = panel(
+      "labels",
+      "MEVA · IoU ≥ 0.50",
+      t("Which boxes matched?", "표기와 일치한 상자", "ラベルと一致した枠"),
+    );
+    const [hardwareCard, hardware] = panel(
+      "device",
+      "ONNX · WASM",
+      t("Compare your device", "내 기기와 비교", "手元の端末と比較"),
+    );
     const link = (text, path) => {
       const a = elem("a", text + " ↗");
       a.href = path;
       return a;
     };
-    chart.append(
-      elem("small", "MEVA  /  IoU ≥ 0.50"),
-      elem(
-        "h2",
-        t("Which boxes matched?", "표기와 일치한 상자", "ラベルと一致した枠"),
-      ),
-    );
-    const names = ["G424", "G423", "G340"];
-    for (const name of names) {
+    // The same names and colors as the four clips and two models above.
+    for (const [name, scene] of [
+      ["G424", t("Parking lot", "주차장", "駐車場")],
+      ["G423", t("Hallway", "복도", "廊下")],
+      ["G340", t("Far lot", "주차장 원경", "遠い駐車場")],
+    ]) {
       const item = study.cases[name],
         total = item.labels.reduce((a, b) => a + b);
       const group = elem("div", null, "barGroup");
-      group.append(link(name, "watch.html?cam=" + name + "&lang=" + lang));
+      group.append(
+        elem("h4", scene + " · " + name),
+      );
       item.matched.forEach((a, i) => {
         const n = a.reduce((a, b) => a + b);
         group.append(bar(study.models[i], n, total, n + " / " + total, i));
@@ -90,13 +110,6 @@
         "https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/watch" +
           (lang === "en" ? "" : "." + lang) +
           ".md",
-      ),
-    );
-    hardware.append(
-      elem("small", "ONNX  /  WASM"),
-      elem(
-        "h2",
-        t("Compare your device", "내 기기와 비교", "手元の端末と比較"),
       ),
     );
     const names2 = Object.keys(sample.runs),
@@ -122,8 +135,8 @@
               : "Apple M4 Pro · " + names2[selected],
           ),
         );
-        r.rows.forEach(({ model, ...row }, i) =>
-          body.append(bar(model, row[key], max, row[key] + " ms", i)),
+        r.rows.forEach(({ model, ...row }) =>
+          body.append(bar(model, row[key], max, row[key] + " ms", 2)),
         );
       }
       body.append(
@@ -216,9 +229,14 @@
     );
     run.target = "_blank";
     run.rel = "noopener";
+    const half = (...kids) => {
+      const side = elem("div", null, "half");
+      side.append(...kids);
+      return side;
+    };
     hardware.append(
-      switches,
-      body,
+      half(switches, body),
+      half(
       elem(
         "p",
         t(
@@ -231,9 +249,10 @@
       controls,
       message,
       link("Apple M4 Pro · JSON", "outputs/watch-device.json"),
+      ),
     );
     update();
-    results.replaceChildren(chart, hardware);
+    results.replaceChildren(chartCard, hardwareCard);
   }
   // Keep a deep link in view when fonts or the pose module load late in WebKit.
   // Release immediately on user input, including keyboard navigation.

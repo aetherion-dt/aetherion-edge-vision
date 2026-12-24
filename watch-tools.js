@@ -3,10 +3,8 @@
   const core = window.WatchCore;
   let ext,
     rows,
-    cam,
-    track = false,
     loss = false,
-    zone = 55,
+    zone = 0.55,
     sets,
     stats,
     reconnect = true,
@@ -39,11 +37,25 @@
     e.append(...kids);
     return e;
   };
-  const card = (title, ...kids) => {
-    const a = el("section");
-    a.className = "card module";
-    a.append(el("h2", title), ...kids);
+  // Closed until asked for. A choice or another language keeps it open.
+  const card = (key, title, ...kids) => {
+    const a = el("details"),
+      head = el("summary"),
+      body = el("div");
+    a.id = key;
+    a.open = !!document.getElementById(key)?.open;
+    a.addEventListener("toggle", () => ext.draw());
+    head.append(el("h3", title));
+    body.append(...kids);
+    a.append(head, body);
     return a;
+  };
+  // Picture and its time control on one side, what changes them on the other.
+  const half = (...kids) => {
+    const e = el("div");
+    e.className = "half";
+    e.append(...kids);
+    return e;
   };
   function slider(key, min, max, step, value, action) {
     const input = id("input", key);
@@ -51,156 +63,187 @@
     input.oninput = () => action(+input.value);
     return input;
   }
-  function updateTrack() {
-    const { $, t, video } = ext;
+  function measure() {
+    const { t, $ } = ext;
     sets = core.series(rows.boxes[0], reconnect, loss);
-    const count = (samples) => new Set(samples.flat().map((p) => p.id)).size;
-    $("segments").textContent =
-      t(
-        "Paths · adjacent / motion",
-        "동선 수 · 인접 / 이동 예측",
-        "軌跡数 · 隣接 / 移動予測",
-      ) +
-      "  " +
-      [false, true]
-        .map((m) => count(core.series(rows.boxes[0], m, loss)))
-        .join(" / ");
-    stats = core.zone(sets, zone / 100);
-    $("links").textContent = rows.links?.pairs
-      ? t(
-          "Links across a skipped tick · adjacent / motion",
-          "한 표본 누락 전후 일치 · 인접 / 이동 예측",
-          "1回欠測時の一致 · 隣接 / 移動予測",
-        ) +
-        " " +
-        rows.links.correct.map((n) => n + "／" + rows.links.pairs).join(" · ")
-      : t(
-          "No labeled pairs across the test gaps",
-          "누락 구간 양쪽에 대응하는 표기 없음",
-          "欠測の前後で照合できるペアなし",
-        );
-    $("links").hidden = !loss;
-    const events = stats.at(-1).events;
-    const button = $("event");
-    button.disabled = !events.length;
-    button.textContent = events.length
-      ? t("Next 1 s stay", "다음 1초 체류", "次の1秒滞在") +
-        " (" +
-        events.length +
-        ") →"
+    stats = core.zone(sets, zone);
+    const links = $("links"),
+      pairs = rows.links?.pairs;
+    links.hidden = !loss || !pairs;
+    if (pairs) {
+      const n = rows.links.correct[+reconnect];
+      links.textContent = t(
+        `Of ${pairs} people labeled on both sides of a skipped frame, ${n} kept their number.`,
+        `생략한 장면 양쪽에 표기된 ${pairs}쌍 중 ${n}쌍의 번호가 이어졌습니다.`,
+        `除外した場面の前後にラベルがある${pairs}組のうち${n}組で番号が続きました。`,
+      );
+    }
+    const n = stats.at(-1).events.length,
+      button = $("event");
+    button.disabled = !n;
+    button.textContent = n
+      ? t("Next 1 s stay", "다음 1초 체류", "次の1秒滞在") + " (" + n + ") →"
       : t("No 1 s stays", "1초 체류 없음", "1秒の滞在なし");
-    button.onclick = () => {
-      const found =
-        events.find((e) => e.i > Math.floor(video.currentTime * 5 + 0.0001)) ||
-        events[0];
-      ext.seek(found.i);
-      $("stage").scrollIntoView({ block: "center" });
-    };
-    $("trackOptions").hidden = !track;
     ext.draw();
   }
-  function tracking() {
-    const { button, t, $ } = ext;
-    const toggle = button(
-      t("Paths & zone", "동선·구역", "軌跡とエリア"),
-      () => {
-        track = !track;
-        toggle.setAttribute("aria-pressed", track);
-        updateTrack();
-      },
-      track,
-    );
-    toggle.id = "paths";
+  function paths() {
+    const { button, t, video, seek, drag, play } = ext;
+    const field = id("div", "field"),
+      bar = slider("zone", 0, 76, 1, Math.round(zone * 100), (v) => {
+        zone = v / 100;
+        measure();
+      });
+    bar.ariaLabel = t("Move the zone", "구역 옮기기", "エリアを動かす");
+    field.append(id("canvas", "pathView"), bar);
+    drag(field, bar, (v) => {
+      bar.value = 100 * (v - 0.12);
+      bar.oninput();
+    });
+    const go = button("", play);
+    go.id = "pathPlay";
+    const time = slider("pathTime", 0, 49, 1, 0, seek);
+    time.ariaLabel = t("Time", "시각", "時刻");
     const drop = button(
-      t("Skip 1 in 5", "5회 중 1회 생략", "5回に1回除外"),
+      t("Skip 1 frame in 5", "5장면 중 1장면 생략", "5場面に1場面を除外"),
       () => {
         loss = !loss;
         drop.setAttribute("aria-pressed", loss);
-        updateTrack();
+        measure();
       },
       loss,
     );
-    const options = id("div", "trackOptions"),
-      event = id("button", "event");
-    const sliderEl = slider("zone", 0, 76, 1, zone, (v) => {
-      zone = v;
-      updateTrack();
-    });
+    drop.id = "drop";
     const join = button(
-      t("Predict motion", "이동 예측", "移動予測"),
+      t("Predict motion", "이동 예측", "移動を予測"),
       () => {
         reconnect = !reconnect;
         join.setAttribute("aria-pressed", reconnect);
-        updateTrack();
+        measure();
       },
       reconnect,
     );
     join.id = "motion";
-    drop.id = "drop";
-    options.append(
-      label(t("Move zone", "구역 이동", "エリアを移動"), sliderEl),
-      group(join, drop, event),
-      id("p", "segments"),
-      id("p", "links"),
-      id("p", "occupancy"),
-      el(
-        "p",
-        t(
-          "A only. Counts use box bottom centers. Gaps reset dwell time. Motion can bridge two missing samples. Fewer paths may also mean false joins.",
-          "A 모델의 상자 하단 중앙을 셉니다. 누락 시 체류 시간은 초기화합니다. 최대 두 표본을 건너 연결할 수 있지만 다른 사람을 잘못 이을 수도 있습니다.",
-          "A の枠の底辺中央を数えます。欠測時は滞在時間をリセットし、最大2回の欠測までつなぎます。別人をつなぐ場合もあります。",
+    const event = button("", () => {
+      const all = stats.at(-1).events,
+        now = Math.floor(video.currentTime * 5 + 0.0001);
+      seek((all.find((e) => e.i > now) || all[0]).i);
+    });
+    event.id = "event";
+    const facts = id("dl", "pathFacts");
+    facts.className = "facts";
+    for (const name of [
+      t("Paths", "동선 수", "軌跡数"),
+      t("In the zone", "구역 안", "エリア内"),
+      t("Longest stay", "최장 체류", "最長の滞在"),
+    ]) {
+      const cell = el("div");
+      cell.append(el("dt", name), el("dd"));
+      facts.append(cell);
+    }
+    return card(
+      "paths",
+      t(
+        "Does a missing frame break a path?",
+        "한 장면이 빠지면 동선이 끊길까요?",
+        "1場面抜けると軌跡は切れる？",
+      ),
+      half(field, group(go, time)),
+      half(
+        group(drop, join),
+        facts,
+        event,
+        id("p", "links"),
+        el(
+          "p",
+          t(
+            "Uses model A and the bottom center of each box. Drag the zone sideways. A skipped frame resets the stay. Motion prediction joins across at most two missing frames and can join two different people.",
+            "A 모델 상자의 하단 중앙으로 셉니다. 구역은 좌우로 끌어 옮깁니다. 장면이 빠지면 체류 시간을 다시 잽니다. 이동 예측은 최대 두 장면을 건너 잇고, 다른 사람을 이을 수도 있습니다.",
+            "モデルAの枠の下辺中央で数えます。エリアは左右に動かせます。場面が抜けると滞在時間を測り直します。移動予測は最大2場面をまたいでつなぎ、別人をつなぐ場合もあります。",
+          ),
         ),
       ),
     );
-    $("extra").replaceChildren(toggle, options);
-    updateTrack();
   }
-  function paint(ctx, c, i, layer) {
-    if (!track || !stats || c !== cam) return;
-    const { $, t } = ext;
-    const out = $("occupancy");
-    if (!(layer & 1)) {
-      out.textContent = t(
-        "Select A or Both",
-        "A 또는 겹쳐 보기를 선택하세요",
-        "A または重ねるを選択",
-      );
-      return;
+  function paint(i) {
+    const view = document.getElementById("pathView"),
+      w = view?.clientWidth;
+    if (!w || !stats) return;
+    const { video, $, t } = ext,
+      ratio = window.devicePixelRatio || 1,
+      h = (w * 9) / 16,
+      c = view.getContext("2d");
+    if (view.width !== Math.round(w * ratio)) {
+      view.width = Math.round(w * ratio);
+      view.height = Math.round(h * ratio);
     }
-    const x = zone * 12.8;
-    ctx.save();
-    ctx.fillStyle = "#71ffdb26";
-    ctx.fillRect(x, 0, 307.2, 720);
-    ctx.strokeStyle = "#a5ffe9";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(x, 0, 307.2, 720);
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.fillStyle = "#060c14";
+    c.fillRect(0, 0, w, h);
+    if (video.readyState > 1) c.drawImage(video, 0, 0, w, h);
+    // Everything outside the zone is dimmed. The grip shows it can be moved.
+    const left = zone * w,
+      right = (zone + 0.24) * w,
+      middle = (left + right) / 2;
+    c.fillStyle = "#040b139c";
+    c.fillRect(0, 0, left, h);
+    c.fillRect(right, 0, w - right, h);
+    c.strokeStyle = c.fillStyle = "#fff";
+    c.lineWidth = 2;
+    c.beginPath();
+    for (const x of [left, right]) {
+      c.moveTo(x, 0);
+      c.lineTo(x, h);
+    }
+    c.stroke();
+    c.beginPath();
+    c.roundRect(middle - 22, h - 26, 44, 20, 10);
+    c.fill();
+    c.fillStyle = "#06141f";
+    c.beginPath();
+    for (const side of [-1, 1]) {
+      c.moveTo(middle + side * 15, h - 16);
+      c.lineTo(middle + side * 7, h - 21);
+      c.lineTo(middle + side * 7, h - 11);
+    }
+    c.fill();
+    c.lineJoin = "round";
+    c.font = "700 12px system-ui, sans-serif";
+    c.textBaseline = "middle";
+    const taken = [];
     for (const { path, id, b, gap } of sets[i]) {
-      ctx.beginPath();
-      ctx.strokeStyle = gap ? "#ffe096" : "#5bffea";
-      ctx.lineWidth = 4;
-      path.forEach(([x, y]) => ctx.lineTo(x * 1280, y * 720));
-      ctx.stroke();
-      const left = Math.min(b[0] * 1280, 1210),
-        top = Math.max(0, b[1] * 720 - 30);
-      ctx.fillStyle = "#031922";
-      ctx.fillRect(left, top, 66, 29);
-      ctx.fillStyle = "#c7fff6";
-      ctx.font = "bold 21px monospace";
-      ctx.fillText("#" + id, left + 3, top + 22);
+      c.strokeStyle = gap ? "#ffe096" : "#5bffea";
+      c.lineWidth = 2;
+      c.beginPath();
+      path.forEach(([x, y]) => c.lineTo(x * w, y * h));
+      c.stroke();
+      c.strokeRect(b[0] * w, b[1] * h, (b[2] - b[0]) * w, (b[3] - b[1]) * h);
+      // Numbers never cover each other. A crowded one moves up a line.
+      const text = "#" + id,
+        wide = c.measureText(text).width + 8;
+      const x = Math.max(0, Math.min(w - wide, b[0] * w - 1));
+      let y = b[1] * h - 19;
+      while (taken.some(([a, d, r]) => Math.abs(y - d) < 18 && x < r && a < x + wide))
+        y -= 18;
+      if (y < 0) y = b[3] * h + 2;
+      taken.push([x, y, x + wide]);
+      c.fillStyle = "#031922e6";
+      c.fillRect(x, y, wide, 17);
+      c.fillStyle = c.strokeStyle;
+      c.fillText(text, x + 4, y + 9);
     }
-    ctx.restore();
-    const s = stats[i];
-    out.textContent =
-      loss && i % 5 === 2
-        ? t("Skipped for tracking", "추적 표본 생략", "追跡対象外")
-        : t("In zone", "구역 내", "エリア内") +
-          " " +
-          s.count +
-          " · " +
-          t("Longest current stay", "현재 최장 체류", "現在の最長滞在") +
-          " " +
-          s.seconds.toFixed(1) +
-          " s";
+    const skipped = loss && i % 5 === 2;
+    if (skipped) {
+      const text = t("Skipped", "생략한 장면", "除外した場面");
+      c.fillStyle = "#031922e6";
+      c.fillRect(8, 8, c.measureText(text).width + 16, 24);
+      c.fillStyle = "#ffe096";
+      c.fillText(text, 16, 21);
+    }
+    $("pathTime").value = i;
+    const [all, count, stay] = $("pathFacts").querySelectorAll("dd");
+    all.textContent = new Set(sets.flat().map((p) => p.id)).size;
+    count.textContent = skipped ? "—" : stats[i].count;
+    stay.textContent = skipped ? "—" : stats[i].seconds.toFixed(1) + " s";
   }
   function search() {
     const { t, L, button, keys, names, $, choose } = ext;
@@ -219,7 +262,8 @@
         ...ranked.map(({ i, s, score }, rank) => {
           const b = button("", () => {
             choose(i, s * 5);
-            $("stage").scrollIntoView({ block: "center" });
+            $("cams").scrollIntoView({ block: "start" });
+            $("time").focus({ preventScroll: true });
           });
           const img = new Image();
           img.alt = "";
@@ -242,8 +286,9 @@
     };
     render();
     return card(
+      "search",
       t("Find a scene", "문장으로 장면 찾기", "文章から場面を探す"),
-      label("SigLIP 2", e),
+      label(t("Sentence", "문장", "文章") + " · SigLIP 2", e),
       results,
       el(
         "p",
@@ -437,18 +482,19 @@
     update();
     seek.ariaLabel = t("Pose time", "자세 시각", "姿勢の時刻");
     return card(
+      "pose",
       t(
         "A fall or a bend?",
         "넘어진 걸까요, 숙인 걸까요?",
         "転倒か、前かがみか",
       ),
-      group(...choices),
-      canvas,
-      group(play, seek),
-      outs,
-      group(slow, hide),
-      summary,
-      el(
+      half(canvas, group(play, seek)),
+      half(
+        group(...choices),
+        group(slow, hide),
+        outs,
+        summary,
+        el(
         "p",
         t(
           "One staged subject. Saved poses, local rules. The sequence requires a sustained tilt and hip drop. Masking removes pose samples only.",
@@ -456,19 +502,20 @@
           "1人が演じた動作です。保存済みの姿勢から端末で判定します。時系列では傾きの持続と腰の下降を確認します。遮蔽は姿勢データのみを除きます。",
         ),
       ),
-      source,
+        source,
+      ),
     );
   }
   function modules() {
     if (!ext || !queries || !poses) return;
     stop();
-    ext.$("tools").replaceChildren(search(), poseCard());
+    ext.$("tools").replaceChildren(paths(), search(), poseCard());
+    ext.controls();
+    measure();
   }
-  function render(api, r, c) {
+  function render(api, r) {
     ext = api;
     rows = r;
-    cam = c;
-    tracking();
     modules();
   }
   Promise.all(

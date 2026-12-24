@@ -4,6 +4,7 @@
     lang = () => document.documentElement.lang,
     L = () => ["en", "ko", "ja"].indexOf(lang()),
     t = (...a) => a[L()] || a[0],
+    core = window.WatchCore,
     video = $("video"),
     canvas = $("map"),
     ctx = canvas.getContext("2d"),
@@ -11,77 +12,279 @@
     keys = ["G424", "bridge", "G423", "G340"],
     names = () => [
       t("Parking lot", "주차장", "駐車場"),
-      t("Bridge works", "교량 공사", "橋の工事"),
+      t("Bridge", "교량 공사", "橋の工事"),
       t("Hallway", "복도", "廊下"),
-      t("Far lot", "주차장 원경", "駐車場の遠景"),
-    ];
+      t("Far lot", "주차장 원경", "遠い駐車場"),
+    ],
+    solo = () => [
+      t("Only A", "A만", "Aのみ"),
+      t("Only B", "B만", "Bのみ"),
+    ],
+    inks = ["#22ffce", "#ffb561"];
   let cam = Math.max(0, keys.indexOf(url.searchParams.get("cam"))),
     layer = 3,
     zoom = false,
+    aim,
+    goal,
     index = Math.max(
       0,
       Math.min(49, Math.floor(Number(url.searchParams.get("f") ?? 30) || 0)),
     ),
     data,
-    rows;
+    rows,
+    pairs,
+    shown;
+  const el = (tag, text, style) => {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (style) e.className = style;
+    return e;
+  };
   const button = (text, action, pressed) => {
-    let b = document.createElement("button");
-    b.textContent = text;
+    let b = el("button", text);
+    b.type = "button";
     b.onclick = action;
     if (pressed != null) b.setAttribute("aria-pressed", pressed);
     return b;
   };
   const link = (href, label) => {
-    let a = document.createElement("a");
+    let a = el("a", label);
     a.href = href + "?lang=" + lang();
-    a.textContent = label;
     return a;
   };
-  const sum = (a) => a.reduce((x, y) => x + y, 0);
   const state = () => {
     let u = new URL(location.href);
     u.searchParams.set("cam", keys[cam]);
     u.searchParams.set("f", index);
     history.replaceState(null, "", u);
   };
-  const ext = { button, t, L, $, link, keys, names, seek, choose, video, draw };
+  // Press or drag on a strip or a picture. Its hidden slider serves the keyboard.
+  // A finger that moves up or down scrolls the page and changes nothing.
+  function drag(area, input, at) {
+    let from;
+    const go = (e) => {
+      const r = area.getBoundingClientRect();
+      at(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)));
+    };
+    area.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      area.setPointerCapture(e.pointerId);
+      input.focus({ preventScroll: true });
+      from = e.pointerType === "touch" ? e.clientX : undefined;
+      if (from === undefined) go(e);
+      e.preventDefault();
+    });
+    // Keep the slider focused, so the arrow keys continue from here.
+    area.addEventListener("mousedown", (e) => e.preventDefault());
+    area.addEventListener("pointermove", (e) => {
+      if (!area.hasPointerCapture(e.pointerId)) return;
+      if (from !== undefined && Math.abs(e.clientX - from) < 5) return;
+      from = undefined;
+      go(e);
+    });
+    area.addEventListener("pointerup", (e) => {
+      if (from !== undefined) go(e);
+      from = undefined;
+    });
+  }
+  const ext = {
+    button,
+    t,
+    L,
+    $,
+    link,
+    keys,
+    names,
+    seek,
+    choose,
+    video,
+    draw,
+    drag,
+    play,
+    controls,
+  };
+
+  // Boxes both models drew stay thin. A box only one model drew gets a heavier
+  // line and its letter, at a size that stays visible on a phone.
   function draw() {
     if (!rows) return;
-    index = Math.min(49, Math.floor(video.currentTime * 5 + 0.0001));
-    $("time").value = index;
-    $("stamp").textContent = video.currentTime.toFixed(1) + " / 10 s";
+    // While it plays the video leads. After a jump the chosen moment does, also
+    // before the video has arrived there.
+    index =
+      goal ?? Math.min(49, Math.floor(video.currentTime * 5 + 0.0001));
+    const unit = 1280 / (canvas.clientWidth || 1280) / (zoom ? 2 : 1);
     ctx.clearRect(0, 0, 1280, 720);
     for (const m of [0, 1]) {
-      const frame = rows.boxes[m][index];
-      $("count" + m).textContent = frame.length;
-      $("cursor" + m).setAttribute("x", index * 5 + 2);
       if (!(layer & (1 << m))) continue;
-      for (const [x, y, r, b] of frame) {
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = m ? "#ffb561" : "#22ffce";
-        ctx.setLineDash(m ? [8, 4] : []);
-        ctx.strokeRect(
-          x * 1280 - m * 3,
-          y * 720 - m * 3,
-          (r - x) * 1280 + 6 * m,
-          (b - y) * 720 + 6 * m,
-        );
-      }
+      rows.boxes[m][index].forEach(([x, y, r, b], i) => {
+        const alone = layer === 3 && pairs[index].only[m].includes(i);
+        const grow = (size, least) => Math.max(0, (least * unit - size) / 2),
+          pad = m && !alone ? 2 * unit : 0;
+        const w = (r - x) * 1280,
+          h = (b - y) * 720,
+          dx = alone ? grow(w, 13) : pad,
+          dy = alone ? grow(h, 20) : pad;
+        ctx.strokeStyle = ctx.fillStyle = inks[m];
+        ctx.lineWidth = (alone ? 2.4 : 1.4) * unit;
+        ctx.setLineDash(m ? [5 * unit, 3 * unit] : []);
+        const left = x * 1280 - dx,
+          top = y * 720 - dy;
+        ctx.strokeRect(left, top, w + 2 * dx, h + 2 * dy);
+        if (!alone) return;
+        ctx.setLineDash([]);
+        const size = 14 * unit,
+          up = top > size + 2 * unit ? top - size : top + h + 2 * dy;
+        ctx.fillRect(left - 1.2 * unit, up, size, size);
+        ctx.fillStyle = "#06141f";
+        ctx.font = "800 " + 11 * unit + "px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("AB"[m], left - 1.2 * unit + size / 2, up + size * 0.54);
+      });
     }
+    ctx.textAlign = "start";
+    ctx.textBaseline = "alphabetic";
     ctx.setLineDash([]);
-    window.watchTools?.paint(ctx, cam, index, layer);
+    if (shown !== index) tell();
+    window.watchTools?.paint(index);
+    closeUps();
+  }
+  // Numbers and marks for the saved result shown. The video moves between them.
+  function tell() {
+    shown = index;
+    const now = pairs[index],
+      seconds = (index / 5).toFixed(1);
+    $("time").value = index;
+    $("stamp").textContent = seconds + " / 10 s";
+    $("cursor").style.left = index * 2 + 1 + "%";
+    for (const m of [0, 1])
+      $("count" + m).textContent = rows.boxes[m][index].length;
+    const [both, a, b] = $("tally").querySelectorAll("dd");
+    both.textContent = now.both;
+    a.textContent = now.only[0].length;
+    b.textContent = now.only[1].length;
+    $("tally").children[1].toggleAttribute("data-on", now.only[0].length);
+    $("tally").children[2].toggleAttribute("data-on", now.only[1].length);
+    $("time").setAttribute(
+      "aria-valuetext",
+      seconds +
+        " s · " +
+        [
+          t("Both", "둘 다", "両方") + " " + now.both,
+          ...solo().map((label, m) => label + " " + now.only[m].length),
+        ].join(" · "),
+    );
+    const people = [0, 1].flatMap((m) => now.only[m].map((i) => [m, i]));
+    const box = $("only");
+    box.style.setProperty("--n", people.length);
+    box.replaceChildren(
+      ...people.map(([m, i]) => {
+        const [x, y, r, b, score] = rows.boxes[m][index][i];
+        const close = button("", () => {
+          aim = [(x + r) / 2, (y + b) / 2];
+          zoom = true;
+          controls();
+          draw();
+        });
+        close.dataset.model = "AB"[m];
+        close.box = [x, y, r, b, m];
+        close.append(
+          el("canvas"),
+          el(
+            "span",
+            "AB"[m] + " · " + t("score", "점수", "スコア") + " " + score.toFixed(2),
+          ),
+        );
+        close.setAttribute(
+          "aria-label",
+          solo()[m] +
+            ", " +
+            t("score", "점수", "スコア") +
+            " " +
+            score.toFixed(2) +
+            ". " +
+            t("Enlarge here", "이 사람 확대", "この人物を拡大"),
+        );
+        return close;
+      }),
+    );
+    if (!people.length)
+      box.append(
+        el(
+          "p",
+          now.both
+            ? t(
+                "Both models marked the same people here.",
+                "이 장면에서는 두 모델이 같은 사람을 표시했습니다.",
+                "この場面では両モデルが同じ人物を検出しました。",
+              )
+            : t(
+                "Neither model marked anyone here.",
+                "이 장면에서는 두 모델 모두 아무도 표시하지 않았습니다.",
+                "この場面ではどちらのモデルも検出しませんでした。",
+              ),
+        ),
+      );
+  }
+  // Cut each disputed person out of the frame on screen.
+  function closeUps() {
+    if (video.readyState < 2) return;
+    for (const close of $("only").querySelectorAll("button")) {
+      const view = close.firstChild,
+        [x, y, r, b, m] = close.box,
+        ratio = window.devicePixelRatio || 1,
+        w = Math.round(view.clientWidth * ratio),
+        h = Math.round(view.clientHeight * ratio);
+      if (!w || !h) continue;
+      if (view.width !== w || view.height !== h) {
+        view.width = w;
+        view.height = h;
+      }
+      const tall = Math.max(44, (b - y) * 720 * 1.55),
+        wide = (tall * w) / h,
+        left = ((x + r) / 2) * 1280 - wide / 2,
+        top = ((y + b) / 2) * 720 - tall / 2,
+        scale = h / tall,
+        c = view.getContext("2d");
+      c.fillStyle = "#060c14";
+      c.fillRect(0, 0, w, h);
+      const fit = video.videoWidth / 1280;
+      c.drawImage(
+        video,
+        left * fit,
+        top * fit,
+        wide * fit,
+        tall * fit,
+        0,
+        0,
+        w,
+        h,
+      );
+      c.strokeStyle = inks[m];
+      c.lineWidth = 2 * ratio;
+      c.setLineDash(m ? [5 * ratio, 3 * ratio] : []);
+      c.strokeRect(
+        (x * 1280 - left) * scale,
+        (y * 720 - top) * scale,
+        (r - x) * 1280 * scale,
+        (b - y) * 720 * scale,
+      );
+    }
   }
   function seek(f) {
     video.pause();
-    index = f;
-    video.currentTime = f / 5;
+    goal = f;
+    video.currentTime = f / 5 + 0.001;
     draw();
     state();
   }
   function choose(i, f = 30) {
     cam = i;
-    index = f;
+    index = goal = f;
+    aim = undefined;
+    zoom = false;
     rows = data.cases[keys[i]];
+    pairs = rows.boxes[0].map((a, n) => core.compare(a, rows.boxes[1][n]));
     video.pause();
     video.poster = "media/watch/" + keys[i] + ".jpg";
     video.src = "media/watch/" + keys[i] + ".mp4";
@@ -91,29 +294,49 @@
     render();
   }
   function controls() {
-    $("play").textContent = video.paused
-      ? "▶ " + t("Play", "재생", "再生")
-      : "Ⅱ " + t("Pause", "정지", "停止");
+    const word = video.paused
+      ? t("Play", "재생", "再生")
+      : t("Pause", "정지", "停止");
+    for (const b of document.querySelectorAll("#play, #pathPlay")) {
+      b.ariaLabel = word;
+      b.replaceChildren(
+        el("span", video.paused ? "▶" : "Ⅱ"),
+        el("span", word),
+      );
+    }
+    // Read the time aloud after a jump, not five times a second.
+    $("stamp").ariaLive = video.paused ? "polite" : "off";
     $("zoom").setAttribute("aria-pressed", zoom);
-    for (const el of [canvas, video]) {
-      el.style.transformOrigin = ["62% 48%", "48% 52%", "51% 36%", "72% 9%"][
-        cam
-      ];
-      el.style.transform = zoom ? "scale(2)" : "";
+    // Keep the chosen person near the middle without leaving the frame.
+    const [x, y] = aim || [
+      [0.62, 0.48],
+      [0.48, 0.52],
+      [0.51, 0.36],
+      [0.72, 0.09],
+    ][cam];
+    const pin = (v) => Math.max(0, Math.min(1, 2 * v - 0.5));
+    for (const e of [canvas, video]) {
+      e.style.transformOrigin = 100 * pin(x) + "% " + 100 * pin(y) + "%";
+      e.style.transform = zoom ? "scale(2)" : "";
     }
   }
   function render() {
+    shown = undefined;
     $("title").textContent = t(
-      "Field desk",
-      "현장 영상 분석",
-      "現場映像の分析",
+      "Where do two models disagree?",
+      "두 모델은 어디서 다르게 볼까요?",
+      "2つのモデルはどこで違う？",
     );
-    $("live").textContent =
-      t("Live monitor", "실시간 관제", "ライブ監視") + " ↗";
+    document.title = $("title").textContent + " · Aetherion Edge Vision";
+    $("lead").textContent = t(
+      "Saved results of two person detectors.",
+      "사람을 찾는 두 모델의 저장된 결과입니다.",
+      "人物を検出する2モデルの保存済みの結果です。",
+    );
     $("cams").replaceChildren(
       ...keys.map((k, i) => {
         const b = button(
-          names()[i],
+          "",
           () => {
             choose(i);
             $("cams").children[i].focus({ preventScroll: true });
@@ -123,95 +346,103 @@
         const img = new Image();
         img.alt = "";
         img.src = "media/watch/" + k + ".jpg";
-        const code = document.createElement("small");
-        code.textContent = "0" + (i + 1) + " / " + k.toUpperCase();
-        b.prepend(img, code);
+        b.append(img, el("span", names()[i]));
         return b;
       }),
     );
-    $("label").textContent = names()[cam];
+    $("layers").setAttribute(
+      "aria-label",
+      t("Boxes to show", "표시할 상자", "表示する枠"),
+    );
     $("layers").replaceChildren(
-      ...[
-        t("Video", "원본", "原画"),
-        "A",
-        "B",
-        t("Both", "겹쳐 보기", "重ねる"),
-      ].map((s, i) =>
-        button(
-          s,
+      ...[0, 1].map((m) => {
+        const b = button(
+          "",
           () => {
-            layer = i;
-            [...$("layers").children].forEach((b, k) =>
-              b.setAttribute("aria-pressed", k === i),
-            );
+            layer ^= 1 << m;
+            b.setAttribute("aria-pressed", !!(layer & (1 << m)));
             draw();
           },
-          i === layer,
-        ),
-      ),
+          !!(layer & (1 << m)),
+        );
+        const n = el("b");
+        n.id = "count" + m;
+        b.dataset.model = "AB"[m];
+        b.append(el("i", "AB"[m]), el("span", data.models[m]), n);
+        return b;
+      }),
     );
-    $("replay").textContent =
-      t("PRECOMPUTED", "사전 추론 재생", "推論済み映像") + "  /  5 Hz";
-    $("compare").textContent = t(
-      "Person detections",
-      "사람 검출 수",
-      "人物の検出数",
+    // Above the line: people only A marked. Below: people only B marked.
+    const most = Math.max(
+      3,
+      ...pairs.flatMap(({ only }) => only.map((v) => v.length)),
     );
-    $("readout").replaceChildren();
-    for (let m = 0; m < 2; m++) {
-      const article = document.createElement("article");
-      article.style.setProperty("--tone", m ? "var(--b)" : "var(--a)");
-      const cap = Math.max(1, ...rows.boxes.flat().map((x) => x.length));
-      const bars = rows.boxes[m]
-        .map(
-          (r, i) =>
-            '<rect x="' +
-            i * 5 +
-            '" y="' +
-            (38 - (35 * r.length) / cap) +
-            '" width="4" height="' +
-            (1 + (35 * r.length) / cap) +
-            '"/>',
-        )
+    const bars = (m) =>
+      pairs
+        .map(({ only }, i) => {
+          const h = (21 * only[m].length) / most;
+          return h
+            ? '<rect x="' +
+                (i * 5 + 0.5) +
+                '" y="' +
+                (m ? 25 : 23 - h) +
+                '" width="4" height="' +
+                h +
+                '"/>'
+            : "";
+        })
         .join("");
-      article.innerHTML =
-        "<div>" +
-        "AB"[m] +
-        " · " +
-        data.models[m] +
-        '<b id="count' +
-        m +
-        '"></b></div><svg viewBox="0 0 250 40" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor" opacity=".62">' +
-        bars +
-        '</g><rect id="cursor' +
-        m +
-        '" width="2" height="40" fill="var(--ink)"/></svg><span></span>';
-      article.querySelector("span").textContent =
-        (rows.labels
-          ? t("Matches", "일치", "一致") +
-            " " +
-            sum(rows.matched[m]) +
-            " / " +
-            sum(rows.labels)
-          : t("No labels", "정답 표기 없음", "正解ラベルなし")) +
-        " · ≥ " +
-        data.cuts[m];
-      $("readout").append(article);
-    }
+    $("track").querySelector("svg").innerHTML =
+      '<rect y="23.500" width="250" height="1" fill="currentColor" opacity=".45"/><g fill="var(--a)">' +
+      bars(0) +
+      '</g><g fill="var(--b)">' +
+      bars(1) +
+      "</g>";
+    [...$("sides").children].forEach((e, m) => (e.textContent = solo()[m]));
+    $("compare").textContent = t(
+      "People marked in this frame",
+      "이 장면에서 표시한 사람",
+      "この場面で検出した人物",
+    );
+    $("tally").replaceChildren(
+      ...[t("Both", "둘 다", "両方"), ...solo()].map((label, i) => {
+        const cell = el("div");
+        if (i) cell.dataset.model = "AB"[i - 1];
+        cell.append(el("dt", label), el("dd"));
+        return cell;
+      }),
+    );
+    const sum = core.disagreement(pairs);
+    $("whole").textContent =
+      t(
+        `They marked different people in ${sum.frames} of the 50 frames checked over 10 s.`,
+        `10초 동안 확인한 50장면 중 ${sum.frames}장면에서 표시한 사람이 달랐습니다.`,
+        `10秒間に調べた50場面のうち${sum.frames}場面で、検出した人物が違いました。`,
+      ) +
+      (sum.equalCounts
+        ? " " +
+          t(
+            `In ${sum.equalCounts} of those the counts were equal.`,
+            `그중 ${sum.equalCounts}장면은 사람 수가 같았습니다.`,
+            `うち${sum.equalCounts}場面は人数が同じでした。`,
+          )
+        : "");
+    $("rule").firstElementChild.textContent = t(
+      "How are they compared?",
+      "어떻게 비교했나요?",
+      "比較の方法",
+    );
     $("explain").textContent = t(
-      "Bars show detections every 0.2 s. Matches count distinct boxes per frame with partial labels over 10 s at IoU ≥ 0.5.",
-      "막대는 0.2초마다 검출한 수입니다. 일치 수는 10초간 일부 인물의 표기와 IoU 0.5 이상으로 겹친 횟수입니다. 프레임별 중복 표기는 제외합니다.",
-      "棒は0.2秒ごとの検出数です。一致数は10秒間の延べ件数で、一部の人物に付いた正解ラベルとIoU 0.5以上で照合しました。同じフレーム内の重複は除外しました。",
+      `Each model checked one frame every 0.2 s. Boxes that overlap by at least half (IoU 0.50) count as the same person. A keeps scores from ${data.cuts[0]}, B from ${data.cuts[1]}. A box can be wrong, so this does not show which model is right.`,
+      `두 모델이 0.2초마다 한 장면씩 확인했습니다. 상자가 절반 이상 겹치면(IoU 0.50) 같은 사람으로 봅니다. 점수 기준은 A ${data.cuts[0]}, B ${data.cuts[1]} 이상입니다. 상자가 틀릴 수도 있어 어느 쪽이 맞는지는 알 수 없습니다.`,
+      `両モデルが0.2秒ごとに1場面を調べました。枠が半分以上重なれば（IoU 0.50）同じ人物とみなします。スコアの基準はAが${data.cuts[0]}以上、Bが${data.cuts[1]}以上です。枠が誤っている場合もあり、どちらが正しいかは判定していません。`,
     );
     $("jump").textContent =
-      t(
-        "Next count difference",
-        "검출 수가 다른 다음 장면",
-        "次に検出数が異なる場面",
-      ) + " →";
+      t("Next difference", "다음 차이", "次の違い") + " →";
     $("time").ariaLabel = t("Time", "시각", "時刻");
     $("zoom").ariaLabel = t("Double magnification", "두 배 확대", "2倍に拡大");
     $("routes").replaceChildren(
+      link("dispatch.html", t("Live monitor", "실시간 관제", "ライブ監視")),
       link(
         "browser.html",
         t("Camera or file", "웹캠·영상 불러오기", "カメラ・動画入力"),
@@ -244,35 +475,39 @@
       ".md";
     $("sources").textContent =
       t("Sources and licenses", "출처와 라이선스", "出典とライセンス") + " ↗";
+    $("others").textContent = t("More experiments", "다른 실험", "ほかの実験");
+    window.watchTools?.render(ext, rows);
     controls();
-    window.watchTools?.render(ext, rows, cam);
     draw();
   }
   $("jump").onclick = () => {
-    for (let d = 1; d <= 50; d++) {
-      const i = (index + d) % 50;
-      if (rows.boxes[0][i].length !== rows.boxes[1][i].length) {
-        seek(i);
-        break;
-      }
-    }
+    const all = core.stops(pairs);
+    aim = undefined;
+    zoom = false;
+    controls();
+    if (all.length) seek(all.find((i) => i > index) ?? all[0]);
   };
   $("time").oninput = (e) => seek(+e.target.value);
+  drag($("track"), $("time"), (v) => seek(Math.min(49, Math.floor(v * 50))));
   $("zoom").onclick = () => {
     zoom = !zoom;
+    if (!zoom) aim = undefined;
     controls();
+    draw();
   };
-  $("play").onclick = () => {
+  function play() {
     if (video.paused) {
       if (video.ended) video.currentTime = 0;
       video.play().catch(() => {});
     } else video.pause();
-  };
+  }
+  $("play").onclick = play;
   function tick() {
     draw();
     if (!video.paused) requestAnimationFrame(tick);
   }
   video.onplay = () => {
+    goal = undefined;
     controls();
     tick();
   };
@@ -282,6 +517,7 @@
   };
   video.onseeked = draw;
   video.onended = draw;
+  addEventListener("resize", draw);
   video.onerror = () => {
     $("status").textContent = t(
       "Video unavailable",
@@ -291,6 +527,7 @@
   };
   video.onloadeddata = () => {
     $("status").textContent = "";
+    draw();
   };
   try {
     data = await (await fetch("outputs/watch.json")).json();
