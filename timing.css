@@ -10,7 +10,6 @@
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   position: relative;
   margin: 25px auto 0;
-  max-width: 1340px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   line-break: strict;

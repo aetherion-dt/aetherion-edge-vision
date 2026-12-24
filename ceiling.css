@@ -9,7 +9,6 @@
   --edge: color-mix(in srgb, var(--surface), var(--ink) 44%);
   --gap: clamp(10px, 1.4cqi, 22px);
   --text: var(--ink);
-  max-width: 1460px;
   margin: 0 auto;
   container: ceiling/inline-size;
   overflow-wrap: anywhere;
@@ -137,9 +136,6 @@ html.day #ceiling {
   margin: 6px 0 14px;
   color: var(--muted);
   gap: 6px;
-}
-#ceiling .c-small a {
-  font-weight: 680;
 }
 #ceiling .c-small span[data-t="warning"] {
   color: var(--b);

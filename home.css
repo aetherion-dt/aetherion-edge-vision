@@ -2,8 +2,9 @@
   box-sizing: border-box;
 }
 body {
-  margin: auto;
-  padding: 0 3% 32px;
+  margin: 0 auto;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px) 32px;
   background: #091523;
   color: #ebf4ff;
   font:
@@ -19,11 +20,6 @@ body {
   --line: #d2dfeb;
   --muted: #506680;
   --green: #006c63;
-}
-#studio,
-footer {
-  max-width: 1450px;
-  margin: auto;
 }
 #studio a,
 footer a,
@@ -309,8 +305,7 @@ footer,
   font-size: 13px;
 }
 #trials {
-  max-width: 1450px;
-  margin: 0 auto 32px;
+  margin: 0 0 32px;
 }
 /* Leave room below the anchor before the three trial requests finish.
    Otherwise scrollIntoView stops at the temporary bottom of the page. */
@@ -710,8 +705,7 @@ footer,
 }
 #researchNow {
   scroll-margin-top: 18px;
-  max-width: 1450px;
-  margin: 28px auto 36px;
+  margin: 28px 0 36px;
   container-type: inline-size;
   --sample-fill: #344c63;
 }
@@ -976,8 +970,7 @@ html.day #studyPair #incidentStudyLink { background: #e9f3ff; color: #154a78; bo
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-  max-width: 1450px;
-  margin: 24px auto;
+  margin: 24px 0;
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }

@@ -16,8 +16,9 @@ body {
   --axis: #a8bad1;
   background: #091523;
   color: var(--ink);
-  margin: 0;
-  padding: 0 3% 36px;
+  margin: 0 auto;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px) 36px;
   font:
     15px/1.57 system-ui,
     sans-serif;
@@ -38,10 +39,6 @@ body {
 }
 :lang(ja) body {
   word-break: normal;
-}
-main {
-  max-width: 1400px;
-  margin: 0 auto;
 }
 main a {
   font-weight: 640;
@@ -796,7 +793,7 @@ main footer {
 }
 @media (max-width: 620px) {
   body {
-    padding: 0 12px 24px;
+    padding-bottom: 24px;
   }
   #frames.theatre {
     padding: 12px;

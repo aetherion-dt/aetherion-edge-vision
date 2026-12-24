@@ -13,7 +13,6 @@
   font-size: 15px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  max-width: 1490px;
   margin: 0 auto;
   container: plume / inline-size;
   overflow-wrap: anywhere;
@@ -181,10 +180,6 @@ html.day #plume button:hover:not(.pl-primary) {
   font-size: 13px;
   color: var(--dim);
   margin: 4px 0 8px;
-}
-#plume .pl-upper a {
-  padding: 4px 0;
-  text-decoration: none;
 }
 #plume .pl-head-actions {
   gap: 12px;

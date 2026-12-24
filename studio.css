@@ -3,7 +3,7 @@
 }
 body {
   margin: 0 auto;
-  max-width: 1640px;
+  max-width: 1484px;
   padding: 0 clamp(14px, 2.4vw, 42px) 40px;
   background: #080f19;
   color: #edf3fc;

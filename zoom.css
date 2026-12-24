@@ -13,7 +13,6 @@ html {
   color: var(--ink);
   font-size: 14px;
   line-height: 1.5;
-  max-width: 1410px;
   min-width: 0;
   margin: auto;
   font-variant-numeric: tabular-nums;

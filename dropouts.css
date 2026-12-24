@@ -12,7 +12,6 @@
   --x: #a291ca;
   --hair: color-mix(in srgb, var(--ink) 12%, transparent);
   margin: 0 auto;
-  max-width: 1480px;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -846,9 +845,6 @@ html.day #dropLab {
   }
 }
 @media (max-width: 845px) {
-  #dropLab {
-    max-width: 700px;
-  }
   #dropLab .dl-hero,
   #dropLab .dl-charts,
   #dropLab .dl-columns {

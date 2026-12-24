@@ -8,7 +8,9 @@ html.day {
   color-scheme: light;
 }
 body {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px);
   background: transparent;
   color: #eff6ff;
   font-family:
@@ -32,9 +34,7 @@ body {
   --h-open: #8fccff;
   --h-wait: #ffcc77;
   --h-danger: #ff999f;
-  width: min(1320px, 94%);
-  margin: 0 auto;
-  padding: 26px 0 36px;
+  padding: 20px 0 36px;
   font-size: 14px;
   line-height: 1.55;
   color: var(--h-fg);
@@ -486,9 +486,6 @@ html[lang="ko"] #ht {
 }
 @media (min-width: 1101px) and (max-width: 1300px),
   (min-width: 840px) and (max-width: 1020px) {
-  #ht {
-    width: 96%;
-  }
   #ht .hPanel {
     padding: 15px;
   }

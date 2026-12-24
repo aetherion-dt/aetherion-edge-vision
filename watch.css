@@ -24,7 +24,9 @@ html.day {
   --b: #a04b08;
 }
 body {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px);
   background: var(--paper);
   color: var(--ink);
   font:
@@ -32,10 +34,7 @@ body {
     sans-serif;
 }
 main {
-  width: 94%;
-  max-width: 1420px;
-  margin: auto;
-  padding: 28px 0 56px;
+  padding: 20px 0 56px;
 }
 h1,
 h2,
@@ -301,8 +300,7 @@ footer a {
 }
 @media (max-width: 660px) {
   main {
-    padding-top: 14px;
-    width: 93%;
+    padding-top: 10px;
   }
   #cams {
     grid-template-columns: repeat(2, 1fr);

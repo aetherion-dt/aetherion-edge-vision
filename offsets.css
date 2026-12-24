@@ -5,7 +5,6 @@
   --muted: color-mix(in srgb, var(--surface) 94%, var(--ink));
   --active: color-mix(in srgb, var(--accent) 11%, var(--surface));
   --note: var(--dim);
-  max-width: 1260px;
   margin: 16px auto 0;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -806,9 +805,6 @@ html.day #offsets input[type="range"] {
   }
   .o-note {
     font-size: 12px;
-  }
-  .o-note span {
-    max-width: 72%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

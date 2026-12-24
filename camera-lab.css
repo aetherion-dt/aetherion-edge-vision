@@ -37,7 +37,9 @@
   --cam-shadow: 0 3px 12px #18386207;
 }
 body {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px);
   background: var(--cam-page);
   font:
     16px/1.5 system-ui,
@@ -52,10 +54,7 @@ body {
   box-sizing: border-box;
 }
 #camLab {
-  max-width: 1470px;
-  width: 95%;
-  margin: 0 auto;
-  padding: 19px 0 46px;
+  padding: 14px 0 46px;
   color: var(--cam-ink);
   font-size: 15px;
   line-height: 1.5;
@@ -876,9 +875,6 @@ body {
   text-align: center;
 }
 @media (min-width: 1101px) and (max-width: 1350px), (max-width: 1100px) {
-  #camLab {
-    width: 96%;
-  }
   #camLab .camCard:not(#viewer) {
     padding: 15px;
   }
@@ -946,8 +942,7 @@ body {
 }
 @media (max-width: 899px) {
   #camLab {
-    width: min(95%, 780px);
-    padding-top: 12px;
+    padding-top: 10px;
   }
   #workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -1020,7 +1015,6 @@ body {
 }
 @media (max-width: 610px) {
   #camLab {
-    width: 94%;
     padding-top: 6px;
   }
   #camLab .camHops {

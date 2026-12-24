@@ -2,7 +2,6 @@ html {
   scroll-padding-top: 16px;
 }
 #selector {
-  max-width: 1416px;
   margin: 0 auto;
   --sub: #aec2d8;
   --mix: #17283e;

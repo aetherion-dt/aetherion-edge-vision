@@ -10,9 +10,9 @@
       box-sizing: border-box;
     }
     body {
-      margin: auto;
-      max-width: 1320px;
-      padding: 22px;
+      margin: 0 auto;
+      max-width: 1484px;
+      padding: 0 clamp(14px, 2.4vw, 42px) 22px;
       background: #090e17;
       color: #eef4ff;
       font:
@@ -185,8 +185,7 @@
     }
     @media (max-width: 740px) {
       body {
-        padding: 12px;
-        font-size: 13px;
+        font-size: 14px;
       }
       .grid {
         grid-template-columns: 1fr;

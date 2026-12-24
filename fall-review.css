@@ -42,7 +42,6 @@ html.day .fr {
 }
 .fr-page {
   margin: 20px auto 48px;
-  max-width: 1390px;
 }
 .fr [hidden] {
   display: none !important;

@@ -2,17 +2,14 @@
   box-sizing: border-box;
 }
 body {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px);
   background: #090f16;
   color: #edf2f6;
   font:
     16px/1.5 system-ui,
     sans-serif;
-}
-header,
-main {
-  width: min(94%, 1440px);
-  margin: auto;
 }
 header,
 nav,

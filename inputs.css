@@ -12,7 +12,6 @@
   --bar: #5088b6;
   --dot: rgba(140, 170, 202, 0.24);
   --code: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  max-width: 1300px;
   margin: 22px auto 44px;
   color: var(--ink);
   line-break: strict;
