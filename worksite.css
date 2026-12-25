@@ -176,8 +176,10 @@ html.day #worksite {
   font-size: 14px;
 }
 #ws-output input {
-  width: min(400px, 95%);
-  margin-inline-start: 8px;
+  display: block;
+  box-sizing: border-box;
+  width: min(400px, 100%);
+  margin-top: 6px;
   padding: 6px;
 }
 #worksite .ws-sheet {

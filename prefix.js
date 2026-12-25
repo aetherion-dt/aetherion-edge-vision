@@ -429,19 +429,20 @@
     a.download = "prior-history-35100.csv";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1800);
-    document.querySelector("#cn-msg").textContent = t("saved");
+    brief(document.querySelector("#cn-msg"), t("saved"), $("csv"));
   }
   async function share() {
     const href = link(),
       where = document.getElementById("cn-msg");
     try {
       await navigator.clipboard.writeText(href);
-      where.textContent = t("copied");
+      brief(where, t("copied"), $("share"));
     } catch {
       const field = document.createElement("input");
       field.value = href;
       field.readOnly = true;
       field.setAttribute("aria-label", t("link"));
+      brief(where, "");
       where.textContent = t("link");
       where.append(field);
       field.select();

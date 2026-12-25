@@ -71,7 +71,6 @@
     device,
     playTimer,
     load,
-    copyTimer,
     nonce = 0,
     sceneCache,
     requested = 0,
@@ -323,10 +322,8 @@
       $(side + "Sub").textContent = s.view === "local" ? "" : t(pickRule(i));
     });
   }
-  function notice(k) {
-    clearTimeout(copyTimer);
-    set("Message", k ? t(k) : "");
-    if (k) copyTimer = setTimeout(() => set("Message", ""), 4500);
+  function notice(k, control) {
+    brief($("Message"), k ? t(k) : "", control);
   }
   function modelChanged(index, event) {
     const key = event.target.value;
@@ -772,7 +769,7 @@
         if ((sceneCache[0].marks[q] === 2) !== (sceneCache[1].marks[q] === 2))
           return move(q);
       }
-      notice("sameTicks");
+      notice("sameTicks", $("Disagree"));
     };
     $("Overlay").onclick = () => {
       s.overlay = !s.overlay;
@@ -803,9 +800,9 @@
       remember();
       try {
         await navigator.clipboard.writeText(url());
-        notice("copied");
+        notice("copied", $("Share"));
       } catch {
-        notice("copyFailed");
+        notice("copyFailed", $("Share"));
       }
     };
     window.addEventListener("popstate", () => {

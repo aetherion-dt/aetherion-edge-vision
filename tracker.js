@@ -344,19 +344,20 @@
     a.href = URL.createObjectURL(blob);
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1300);
-    document.querySelector("#cn-msg").textContent = t("saved");
+    brief(document.querySelector("#cn-msg"), t("saved"), $("csv"));
   }
   async function copy() {
     const text = url().href;
     const msg = document.querySelector("#cn-msg");
     try {
       await navigator.clipboard.writeText(text);
-      msg.textContent = t("copied");
+      brief(msg, t("copied"), $("share"));
     } catch {
       const input = document.createElement("input");
       input.readOnly = true;
       input.value = text;
       input.setAttribute("aria-label", t("link"));
+      brief(msg, "");
       msg.textContent = t("link");
       msg.append(input);
       input.select();

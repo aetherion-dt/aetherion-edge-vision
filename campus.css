@@ -186,9 +186,11 @@ html.day #campus {
   font-size: 14px;
 }
 #cp-msg input {
+  display: block;
+  box-sizing: border-box;
   width: min(400px, 100%);
+  margin-top: 6px;
   padding: 6px 8px;
-  margin-inline-start: 10px;
 }
 .cp-form {
   display: grid;

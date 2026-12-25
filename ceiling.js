@@ -950,8 +950,9 @@
       const url = new URL(href(), location.href).href;
       try {
         await navigator.clipboard.writeText(url);
-        set("Status", t("copied"));
+        brief($("Status"), t("copied"), $("Share"));
       } catch {
+        brief($("Status"), "");
         set("Status", url);
       }
       sharing = setTimeout(() => set("Status", ""), 9000);

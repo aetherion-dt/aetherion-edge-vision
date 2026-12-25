@@ -41,7 +41,6 @@
     controller = null,
     serial = 0,
     pictureTask = null,
-    shareTimer = 0,
     urlTimer = 0;
   const canv = $("Picture"),
     ctx = canv.getContext("2d");
@@ -474,9 +473,7 @@
       key = "copyError";
     }
     if (href !== location.href) return;
-    clearTimeout(shareTimer);
-    set("Feedback", t(key));
-    shareTimer = setTimeout(() => set("Feedback", ""), 3500);
+    brief($("Feedback"), t(key), $("Share"));
   };
   addEventListener("visionlanguage", () => {
     set("Feedback", "");
@@ -492,7 +489,6 @@
   });
   addEventListener("pagehide", () => {
     clearTimeout(urlTimer);
-    clearTimeout(shareTimer);
     controller?.abort();
     serial++;
     dropPicture();

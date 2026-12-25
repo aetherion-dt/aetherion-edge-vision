@@ -11,6 +11,36 @@ window.showResult = (result, control) => {
   if (c && by < 0) by = Math.max(by, Math.min(0, c.bottom + gap - innerHeight));
   scrollBy({ top: by, behavior: "instant" });
 };
+// A button that says "Copied" for a moment keeps its width, and its row its height.
+window.relabel = (button, text) => {
+  button.style.minWidth = button.offsetWidth + "px";
+  button.textContent = text;
+};
+// Shows a short message right under the pressed control and takes it away again.
+// It lies over the page, so nothing moves. Without a text it only clears.
+const passing = new WeakMap();
+window.brief = (node, text, control) => {
+  clearTimeout(passing.get(node));
+  node.style.translate = "";
+  node.textContent = text;
+  node.toggleAttribute("data-brief", Boolean(text));
+  if (!text) return;
+  // Where the window or a card that cuts its content ends, there is room above.
+  let floor = innerHeight;
+  for (let p = node.parentElement; p !== document.body; p = p.parentElement)
+    if (getComputedStyle(p).overflowY !== "visible")
+      floor = Math.min(floor, p.getBoundingClientRect().bottom);
+  const c = control.getBoundingClientRect(),
+    r = node.getBoundingClientRect(),
+    left = Math.max(12, Math.min(c.left, innerWidth - r.width - 12)),
+    under = c.bottom + 8 + r.height <= floor,
+    top = under ? c.bottom + 8 : c.top - 8 - r.height;
+  node.style.translate = `${left - r.left}px ${top - r.top}px`;
+  passing.set(
+    node,
+    setTimeout(() => window.brief(node, ""), 4500),
+  );
+};
 (() => {
   if (document.documentElement.hasAttribute("data-edge")) return;
   const brand = "Aetherion",
@@ -748,6 +778,8 @@ window.showResult = (result, control) => {
     });
   const style = document.createElement("style");
   style.textContent = `
+[data-brief]{position:absolute!important;z-index:40;display:block!important;box-sizing:border-box;width:max-content!important;max-width:min(420px,calc(100vw - 24px))!important;margin:0!important;padding:9px 13px!important;border:1px solid #2f5a55!important;border-radius:9px;background:#13242f!important;color:#7df0d0!important;font-size:14px!important;font-weight:600;line-height:1.45;box-shadow:0 8px 24px #0006}
+html.day [data-brief]{border-color:#9cc7bd!important;background:#fff!important;color:#096c58!important;box-shadow:0 8px 24px #0f2b4026}
 html.menuShown{overflow:hidden;overscroll-behavior:none}body{min-width:0;box-sizing:border-box}
 html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:345px){select{font-size:12px!important;letter-spacing:-.045em!important}}

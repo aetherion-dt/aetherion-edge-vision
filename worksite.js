@@ -790,9 +790,10 @@
     const text = url().href;
     try {
       await navigator.clipboard.writeText(text);
-      $("output").textContent = t("shared");
+      brief($("output"), t("shared"), $("share"));
     } catch {
       const el = document.createElement("input");
+      brief($("output"), "");
       $("output").textContent = t("manual");
       el.readOnly = true;
       el.value = text;
@@ -838,7 +839,7 @@
     a.href = path;
     a.click();
     setTimeout(() => URL.revokeObjectURL(path), 1200);
-    $("output").textContent = t("saved");
+    brief($("output"), t("saved"), $("csv"));
   }
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button");

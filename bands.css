@@ -155,7 +155,10 @@ html.day #bandLab {
   gap: 10px 20px;
   position: relative;
 }
-#btToast:not(:empty) {
+#btToast:empty {
+  display: none;
+}
+#btToast {
   position: absolute;
   top: calc(100% + 5px);
   right: 0;

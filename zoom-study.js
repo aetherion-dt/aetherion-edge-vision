@@ -263,7 +263,7 @@
     const url = studyURL().href;
     try {
       await navigator.clipboard.writeText(url);
-      if ($(id)) $(id).textContent = t("copied");
+      if ($(id)) relabel($(id), t("copied"));
       clearTimeout(shareReset);
       const other = id === "Copy" ? "CopyMap" : "Copy";
       if ($(other))

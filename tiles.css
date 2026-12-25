@@ -1820,3 +1820,6 @@ html.day #tiles select:hover {
   margin-top: 17px;
   scroll-margin-top: 16px;
 }
+#tShared:empty {
+  display: none;
+}

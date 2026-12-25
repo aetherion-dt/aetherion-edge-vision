@@ -504,12 +504,6 @@ body {
   background: var(--cam-soft) !important;
   border-color: transparent !important;
 }
-#feedback {
-  padding: 8px 14px;
-  background: var(--cam-soft);
-  color: var(--cam-mint);
-}
-
 #camLab :is(.panelTitle, .reportTitle, .chartHead) {
   justify-content: space-between;
   flex-wrap: wrap;

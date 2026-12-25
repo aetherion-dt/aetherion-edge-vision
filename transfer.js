@@ -148,7 +148,7 @@
       for (const x of ["Link", "LinkStudy", "LinkTime", "LinkPair"]) {
         $(x).textContent = t($(x).dataset.tf);
       }
-      button.textContent = t("copied");
+      relabel(button, t("copied"));
       copyTimer = setTimeout(
         () => (button.textContent = t(button.dataset.tf)),
         1600,

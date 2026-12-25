@@ -90,8 +90,7 @@
     let generation = 0,
       controller = null,
       previewImage = null,
-      linkTimer,
-      noticeTimer;
+      linkTimer;
     function discard() {
       generation++;
       controller?.close();
@@ -101,9 +100,7 @@
         previewImage.removeAttribute("src");
         previewImage = null;
       }
-      clearTimeout(noticeTimer);
-      $("feedback").hidden = true;
-      $("feedback").textContent = "";
+      brief($("feedback"), "");
       $("file").value = "";
       Object.assign(v, {
         input: "sample",
@@ -421,10 +418,7 @@
         ok = true;
       } catch {}
       if (ticket !== generation) return;
-      clearTimeout(noticeTimer);
-      $("feedback").textContent = word(ok ? "copied" : "copyFailed");
-      $("feedback").hidden = false;
-      noticeTimer = setTimeout(() => ($("feedback").hidden = true), 4200);
+      brief($("feedback"), word(ok ? "copied" : "copyFailed"), $("share"));
     };
     $("camGuide").onclick = () => {
       $("camRead").open = true;

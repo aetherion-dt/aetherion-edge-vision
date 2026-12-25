@@ -527,7 +527,7 @@ const SlotResults = (() => {
         const value = selectedLink().href;
         try {
           await navigator.clipboard.writeText(value);
-          b.textContent = t("copied");
+          relabel(b, t("copied"));
         } catch {
           let f = $("sr-url");
           if (!f) {

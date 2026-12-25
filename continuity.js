@@ -184,18 +184,19 @@
     link.download = "one-second-6300.csv";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1200);
-    $("msg").textContent = t("saved");
+    brief($("msg"), t("saved"), $("export"));
   }
   async function copy() {
     const value = url().href;
     try {
       await navigator.clipboard.writeText(value);
-      $("msg").textContent = t("copied");
+      brief($("msg"), t("copied"), $("share"));
     } catch {
       const field = document.createElement("input");
       field.value = value;
       field.readOnly = true;
       field.setAttribute("aria-label", t("link"));
+      brief($("msg"), "");
       $("msg").textContent = t("link");
       $("msg").append(field);
       field.select();

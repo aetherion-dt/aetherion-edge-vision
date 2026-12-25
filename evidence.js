@@ -1251,16 +1251,20 @@
     url.hash = "frames";
     try {
       await navigator.clipboard.writeText(url.href);
-      $("shareState").textContent = ["127.0.0.1", "localhost"].includes(
-        location.hostname,
-      )
-        ? t(
-            "Local link copied · use on this device",
-            "이 기기에서 열 수 있는 로컬 링크를 복사했습니다",
-            "この端末で開けるローカルリンクをコピーしました",
-          )
-        : t("Link copied", "링크를 복사했습니다", "リンクをコピーしました");
+      const local = ["127.0.0.1", "localhost"].includes(location.hostname);
+      brief(
+        $("shareState"),
+        local
+          ? t(
+              "Local link copied · use on this device",
+              "이 기기에서 열 수 있는 로컬 링크를 복사했습니다",
+              "この端末で開けるローカルリンクをコピーしました",
+            )
+          : t("Link copied", "링크를 복사했습니다", "リンクをコピーしました"),
+        $("share"),
+      );
     } catch {
+      brief($("shareState"), "");
       const x = document.createElement("input");
       x.readOnly = true;
       x.ariaLabel = t("Frame link", "현재 프레임 링크", "フレームのリンク");
@@ -1272,6 +1276,9 @@
   for (const k of ["shared", "calibrated"])
     $(k).onclick = () => {
       calibrated = k === "calibrated";
+      // The two sentences keep the height of the longer version.
+      for (const id of ["interpret", "interval"])
+        $(id).style.minHeight = $(id).offsetHeight + "px";
       drawStudy();
       writeState();
     };

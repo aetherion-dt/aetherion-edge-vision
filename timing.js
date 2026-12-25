@@ -104,7 +104,7 @@
     updateURL();
     try {
       await navigator.clipboard.writeText(location.href);
-      $("copyRun").textContent = t("copied");
+      relabel($("copyRun"), t("copied"));
     } catch {
       const field = document.createElement("input");
       field.id = "copyText";

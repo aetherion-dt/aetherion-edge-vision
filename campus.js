@@ -788,12 +788,13 @@
     const value = String(address());
     try {
       await navigator.clipboard.writeText(value);
-      $("msg").textContent = t("copied");
+      brief($("msg"), t("copied"), $("copy"));
     } catch {
       const field = document.createElement("input");
       field.readOnly = true;
       field.value = value;
       field.setAttribute("aria-label", t("manual"));
+      brief($("msg"), "");
       $("msg").textContent = t("manual");
       $("msg").append(field);
       field.select();
@@ -842,7 +843,11 @@
     link.download = heights ? "scale-strata-36.csv" : "two-views-4320.csv";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1200);
-    $("msg").textContent = t(heights ? "heightDone" : "saved");
+    brief(
+      $("msg"),
+      t(heights ? "heightDone" : "saved"),
+      $(heights ? "height-csv" : "export"),
+    );
   }
   function divider(value) {
     split = Math.min(100, Math.max(0, Math.round(value)));

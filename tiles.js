@@ -69,7 +69,6 @@
     change = 0,
     localIndex = 0;
   let hrefTimer = 0,
-    feedback = 0,
     resize = 0;
   const local = () => s.view === "local";
   const modelContext = () => ({
@@ -530,12 +529,10 @@
       await navigator.clipboard.writeText(
         new URL(locationForView(), location.href).href,
       );
-      set("Share", t("copied"));
+      brief($("Shared"), t("copied"), $("Share"));
     } catch {
-      set("Share", t("blocked"));
+      brief($("Shared"), t("blocked"), $("Share"));
     }
-    clearTimeout(feedback);
-    feedback = setTimeout(() => set("Share", t("share")), 2400);
   };
   addEventListener("visionlanguage", () => {
     words();
