@@ -299,9 +299,9 @@
       "モデルを切り替え → 選択領域を比較"
     ],
     "parking": [
-      "Switch models → compare vehicle boxes",
-      "모델 전환 → 차량 검출 상자 비교",
-      "モデルを切り替え → 車両の検出枠を比較"
+      "Pick people or cars → compare counts by image split",
+      "사람·차량 선택 → 분할 방식별 검출 수 비교",
+      "人か車両を選択 → 分割方式ごとの検出数を比較"
     ],
     "campus": [
       "Pick a model → compare both camera views",
