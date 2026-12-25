@@ -180,7 +180,7 @@ window.CeilingWords = {
   ],
   fallback: [
     "{why}. Using the top 40% instead.",
-    "{why} · 상단 40% 적용",
+    "{why} · 상단 40%를 씁니다.",
     "{why}。上部40%を使用します。",
   ],
   fallbackNote: [

@@ -1302,3 +1302,83 @@ html.day #ceiling #cAnalysis {
     letter-spacing: -0.03em;
   }
 }
+/* While the clip plays, the reasons change every second. Keep room for the longest of them. */
+#ceiling:has(#cTransport:not([hidden])) {
+  --room-a: 2lh;
+  --room-b: 3lh;
+  #cReasonA {
+    min-height: var(--room-a);
+  }
+  #cReasonB {
+    min-height: var(--room-b);
+  }
+  &:lang(en) {
+    --room-a: 3lh;
+    --room-b: 4lh;
+  }
+}
+@media (max-width: 960px) {
+  #ceiling:has(#cTransport:not([hidden])) {
+    --room-b: 4lh;
+    &:lang(ja) {
+      --room-a: 3lh;
+    }
+    &:lang(en) {
+      --room-b: 5lh;
+    }
+    #cStatusBox {
+      min-height: 2lh;
+    }
+  }
+}
+@media (max-width: 480px) {
+  #ceiling:has(#cTransport:not([hidden])) {
+    --room-a: 3lh;
+    &:lang(ja) {
+      --room-b: 5lh;
+    }
+    &:lang(en) {
+      --room-a: 4lh;
+      --room-b: 7lh;
+    }
+    #cStatusBox {
+      min-height: 0;
+    }
+    &:not(:lang(ko)) .c-strap {
+      min-height: 61px;
+    }
+  }
+}
+@media (max-width: 375px) {
+  #ceiling:has(#cTransport:not([hidden])) .c-strap {
+    min-height: 61px;
+  }
+  #ceiling:has(#cTransport:not([hidden])):lang(en) {
+    --room-a: 5lh;
+    #cRead strong {
+      display: block;
+      min-height: 2lh;
+    }
+  }
+}
+@media (max-width: 345px) {
+  #ceiling:has(#cTransport:not([hidden])) {
+    --room-a: 4lh;
+    --room-b: 6lh;
+    &:lang(ja) {
+      --room-a: 4lh;
+      --room-b: 6lh;
+    }
+    &:lang(en) {
+      --room-b: 8lh;
+      :is(#cStatusBox, #cStateA, #cStateB) {
+        min-height: 2lh;
+      }
+    }
+  }
+}
+@media (min-width: 346px) and (max-width: 400px) {
+  #ceiling:has(#cTransport:not([hidden])):lang(ko) {
+    --room-b: 5lh;
+  }
+}

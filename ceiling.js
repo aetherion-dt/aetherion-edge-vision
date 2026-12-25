@@ -320,11 +320,17 @@
       do {
         const tick = run.goal;
         pending = "loadingFrame";
-        clear(Boolean(row && s.sample === "bridge"));
-        empty();
+        // The picture on screen and its results stay together until the next picture is
+        // ready. Emptying the page first would make it collapse once a second.
+        const held = Boolean(row && s.sample === "bridge");
+        if (!held) {
+          clear();
+          empty();
+        }
         const frame = await publicImage(s.sample, tick, load.signal);
         if (token !== mark) return;
         if (tick !== run.goal) continue;
+        if (held) clear(true);
         s.tick = tick;
         pending = "";
         display(
@@ -656,8 +662,10 @@
     );
     $("Try").hidden = !scene || s.model === "rf";
     timeline();
+    const circle = sides.some((k) => ["axis", "upright"].includes(s[k]));
+    // In the clip this sentence would come and go every second and move the page.
     const fallback =
-      area && !area[1] && sides.some((k) => ["axis", "upright"].includes(s[k]));
+      circle && ((scene && s.sample === "bridge") || (area && !area[1]));
     const text = !area
       ? "noPerson"
       : s.A === s.B
