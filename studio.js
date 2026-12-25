@@ -591,6 +591,7 @@
     $("play").onclick = async () => {
       if (playing) return stop();
       if (video.readyState < 2) return;
+      if (index >= rows.length - 1) video.currentTime = 0;
       await video.play();
       playing = true;
       $("play").textContent = "Ⅱ 정지";

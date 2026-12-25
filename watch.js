@@ -515,7 +515,7 @@
   };
   function play() {
     if (video.paused) {
-      if (video.ended) video.currentTime = 0;
+      if (video.ended || index >= 49) video.currentTime = 0;
       video.play().catch(() => {});
     } else video.pause();
   }

@@ -1008,8 +1008,12 @@
     state();
     savePosition();
   };
-  $("play").onclick = () =>
-    v.paused ? v.play().catch(() => state()) : v.pause();
+  $("play").onclick = () => {
+    if (!v.paused) return v.pause();
+    // From the last mark the clip starts over.
+    if (v.duration - v.currentTime < 0.25) v.currentTime = 0;
+    v.play().catch(() => state());
+  };
   seek.oninput = () => {
     if (run) run.manual = true;
     v.pause();
