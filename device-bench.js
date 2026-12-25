@@ -40,7 +40,7 @@ function mountProbe(parent) {
     const progress = el("benchProgress");
     const label = active ? models[active.i][1] + " · " : "";
     el("benchCount").textContent =
-      state === "idle" ? "" : label + progress.value + " / " + progress.max;
+      label + progress.value + " / " + progress.max;
   }
   function render() {
     updateProgress();

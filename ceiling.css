@@ -144,6 +144,15 @@ html.day #ceiling {
   margin-bottom: 17px;
   gap: 12px;
 }
+/* The title and the button keep their places when a tab has a longer text or no link. */
+#ceiling .c-head > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#ceiling #cShare[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
 #ceiling #cSubtitle {
   margin-top: 6px;
   font-size: clamp(14px, 1.35cqi, 17px);
@@ -650,6 +659,7 @@ html.day #ceiling {
   #ceiling #cSubtitle {
     grid-column: 1/-1;
     grid-row: 2;
+    min-height: 3.1em;
     margin: 0;
   }
   #ceiling .c-links {

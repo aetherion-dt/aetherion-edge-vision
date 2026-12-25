@@ -571,6 +571,9 @@ summary {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
+.deviceProbe #benchStatus {
+  min-height: 1.6em;
+}
 .deviceProbe #benchSave:disabled {
   opacity: .52;
   cursor: not-allowed;
