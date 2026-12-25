@@ -164,6 +164,16 @@
         #seek { min-height: 28px; margin-block: 0; }
         #play, #jump { min-height: 40px; }
       }
+      /* The number of deferred small boxes comes and goes: keep its line where it needs one. */
+      #comparison article { container-type: inline-size; }
+      @media (min-width: 751px) {
+        @container (max-width: 500px) { html:lang(en) #bc { min-height: 65px; } }
+        @container (max-width: 390px) { html:lang(ja) #bc { min-height: 65px; } }
+      }
+      @media (max-width: 480px) {
+        @container (max-width: 425px) { html:lang(en) #bc { min-height: 44px; } }
+        @container (max-width: 300px) { html:lang(ja) #bc { min-height: 44px; } }
+      }
       [hidden] { display: none !important; }
       #transport label { display: inline-flex; align-items: center; min-height: 40px; }
       #transport input[type="checkbox"] { width: 17px; height: 17px; }

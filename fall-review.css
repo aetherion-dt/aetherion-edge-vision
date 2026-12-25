@@ -1324,6 +1324,7 @@ html:has(.fr-dialog[open]) {
   }
   .fr p.fr-context {
     font-size: 11.5px;
+    min-height: 36px;
   }
   .fr-timeline {
     --fr-label: 86px;

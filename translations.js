@@ -716,7 +716,7 @@ window.visionLabels = {
     "Pose history · last 1.5 s",
     "姿勢の推移・直近1.5秒",
   ],
-  "전이 관찰 중": ["Watching for a change in posture", "姿勢の変化を観察中"],
+  "전이 관찰 중": ["Changing posture", "姿勢が変化中"],
   "자세 지속과 골반 하강량": [
     "Time in pose and drop in hip height",
     "姿勢の持続時間と腰の下降量",
