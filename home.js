@@ -635,7 +635,7 @@
     $("metrics").innerHTML = pair
       .map(
         (boxes, i) =>
-          `<div><b>${models()[i]}</b><em>${boxes.length}</em><div><i style="width:${(median[i] / Math.max(1, ...median)) * 100}%"></i></div>${run ? "WASM" : "CPU p50"}　${median[i]} ms</div>`,
+          `<div><b>${models()[i]}</b><em>${boxes.length}</em><span>${run ? "WASM" : "CPU p50"}　${median[i]} ms</span><div><i style="width:${(median[i] / Math.max(1, ...median)) * 100}%"></i></div></div>`,
       )
       .join("");
   }
@@ -1032,6 +1032,7 @@
       $("strip")
         .querySelector("[aria-pressed=true]")
         .focus({ preventScroll: true });
+      window.showResult?.($("view"));
     }
   };
   addEventListener("visionlanguage", label);

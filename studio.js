@@ -115,12 +115,16 @@
     if (args.get("set") === "roads") $("group").value = "도로와 주차장";
     if (args.get("set") === "fires") $("group").value = "원거리 화재";
     if (args.get("set") === "industrial") $("group").value = "산업현장";
+    const every = () => $("group").value === "전체";
+    panel.hidden =
+      !every() && ["new", "distance", "industrial"].includes(args.get("set"));
     function update() {
       const latest = $("group").value === "새 연구 영상 7편";
       guide.hidden = $("group").value !== "원거리 현장";
       $("cards").classList.toggle("distanceSet", !guide.hidden);
-      panel.hidden = !guide.hidden || latest || $("group").value === "산업현장";
-      if (panel.hidden) $("resultVideo")?.pause();
+      // A chosen type puts its clips right below the list.
+      if (every()) main.append($("cards"));
+      else guide.after($("cards"));
       const list = library.filter(
         (a) =>
           (latest
@@ -187,7 +191,18 @@
         url.searchParams.set("set", "fires");
       else url.searchParams.delete("set");
       history.replaceState(null, "", url);
+      const top = $("group").getBoundingClientRect().top;
+      if (every()) panel.hidden = false;
       update();
+      scrollBy({
+        top: $("group").getBoundingClientRect().top - top,
+        behavior: "instant",
+      });
+      // Wait for the translated card titles, they can take another line.
+      if (!every())
+        requestAnimationFrame(() =>
+          window.showResult?.($("cards").firstElementChild, $("group")),
+        );
     };
     $("q").oninput = update;
     update();

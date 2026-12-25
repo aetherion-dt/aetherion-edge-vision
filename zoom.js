@@ -710,6 +710,10 @@
       tile = j;
     });
   }
+  // The pictures stand above these controls on a narrow screen.
+  function reveal(part, control) {
+    window.showResult?.(document.querySelector("#zoom " + part), control);
+  }
   async function mode(value) {
     if (source === value) return;
     if (value === "sample") waitingForMotion = false;
@@ -784,6 +788,7 @@
             policy = next;
             if (next === "center") tile = 7;
           });
+        reveal(".z-sides > section + section", el);
       };
     for (const el of all("[data-sec]"))
       el.onclick = () => {
@@ -791,6 +796,7 @@
           frame = +el.dataset.sec;
           after = true;
           sampleImage();
+          reveal(".z-sides");
         }
       };
     const strip = document.querySelector("#zoom .z-filmstrip");
@@ -814,6 +820,7 @@
           v = r;
           after = true;
           sampleImage();
+          reveal(".z-sides");
         };
         strip.append(btn);
       }
@@ -838,9 +845,13 @@
       $("Picker").append(btn);
       $("Region").add(new Option(code(j + 1), String(j)));
     }
-    $("Region").onchange = (e) => pick(Number(e.target.value), false);
-    $("Previous").onclick = () => pick((tile + 14) % 15, false);
-    $("NextTile").onclick = () => pick((tile + 1) % 15, false);
+    const step = (j) => {
+      pick(j, false);
+      reveal(".z-sides > section + section", $("Region"));
+    };
+    $("Region").onchange = (e) => step(Number(e.target.value));
+    $("Previous").onclick = () => step((tile + 14) % 15);
+    $("NextTile").onclick = () => step((tile + 1) % 15);
     $("Model").onchange = () =>
       change(() => {
         m = Number($("Model").value);

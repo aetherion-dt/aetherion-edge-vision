@@ -179,10 +179,15 @@ footer,
   float: right;
   font: bold 21px system-ui;
 }
+#metrics span {
+  display: block;
+  clear: both;
+  padding-top: 6px;
+}
 #metrics i {
   display: block;
   height: 7px;
-  margin: 10px 0 5px;
+  margin: 6px 0 5px;
   border-radius: 5px;
   background: #14ac98;
 }
