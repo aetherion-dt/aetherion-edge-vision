@@ -142,11 +142,21 @@ async function gestures(p) {
       layer,
     );
   }
+  const place = () =>
+    p.evaluate(() =>
+      ["whCounts", "whFrame", "whStudy"].map((id) =>
+        Math.round(
+          document.getElementById(id).getBoundingClientRect().top + scrollY,
+        ),
+      ),
+    );
+  const before = await place();
   await p.click("#whPlay");
   await p.waitForFunction(
     () => document.getElementById("whFilm").currentTime > 0.35,
   );
-  assert(await p.isHidden("#whCounts"));
+  assert.deepEqual(await place(), before);
+  assert(await p.evaluate(() => document.getElementById("whCounts").inert));
   assert(await p.isDisabled("#whRun"));
   await p.click('[data-cam="3"]');
   await waitForFrame(p);
@@ -157,7 +167,7 @@ async function gestures(p) {
   );
   await p.click("#whPlay");
   await waitForFrame(p);
-  assert(await p.isVisible("#whCounts"));
+  assert(!(await p.evaluate(() => document.getElementById("whCounts").inert)));
 }
 async function cutoffs(p, report) {
   const example = report.examples.find((x) => x[0] === 16 && x[1] === 225);

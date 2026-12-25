@@ -585,7 +585,11 @@
       t("standard") + " " + report.models[model].score.toFixed(2);
     $("Cut").value = String(override);
     $("Cut").disabled = playing || !imagePair;
-    $("Frame").hidden = playing || !imagePair;
+    $("Frame").hidden = !imagePair;
+    for (const el of [$("Frame"), $("Counts"), $("Changed")]) {
+      el.inert = playing;
+      el.classList.toggle("wh-paused", playing);
+    }
     $("Frame").dataset.playing = String(playing);
     marks();
     displayStatus();
@@ -643,8 +647,6 @@
       : t("bounding", box[2] - box[0], box[3] - box[1]);
     $("Outcome").textContent = playing ? "" : t("state" + state);
     $("Outcome").dataset.state = String(state);
-    $("Counts").hidden = playing;
-    $("Changed").hidden = playing;
     $("Counts").replaceChildren(
       ...result.totals.slice(0, 4).map((v, j) => {
         const entry = document.createElement("div"),
@@ -662,8 +664,7 @@
         j = result.hits[v][selected],
         parts = detail(v, selected);
       el.textContent = playing ? t(v ? "b" : "a") : parts[0];
-      $("Prob" + v).textContent = playing ? "" : parts[1];
-      $("Prob" + v).hidden = playing;
+      $("Prob" + v).textContent = playing ? "\u00a0" : parts[1];
       el.classList.toggle("yes", !playing && j !== -1);
       label($(v ? "Right" : "Left"), t(v ? "b" : "a") + " · " + el.textContent);
     }

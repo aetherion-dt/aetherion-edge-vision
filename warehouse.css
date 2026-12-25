@@ -1000,7 +1000,7 @@ html.day #warehouse .ws-bar [data-part="0"] {
   }
   #warehouse .ws-inline {
     gap: 6px;
-    grid-template-columns: 1fr auto 47px;
+    grid-template-columns: 1fr auto 52px;
   }
   #warehouse .ws-inline b:last-child {
     font-size: 14px;
@@ -1101,6 +1101,9 @@ html.day #warehouse .ws-bar [data-part="0"] {
 }
 #warehouse #whFrame p {
   max-width: 102ch;
+}
+#warehouse .wh-paused {
+  opacity: 0.35;
 }
 #warehouse #whLimit {
   color: var(--tA);
