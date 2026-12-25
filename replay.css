@@ -26,3 +26,4 @@ html.day :is(.intro, .viewer-grid, .notes, .notes article) { background: none !i
 .physics a { color: var(--cyan); }
 .physics canvas { display: block; width: calc(100% - 32px); margin: 8px 16px; background: #09131b; }
 .physics input { max-width: 260px; vertical-align: middle; }
+.controls #play { min-width: 84px; }

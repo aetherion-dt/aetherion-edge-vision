@@ -214,7 +214,7 @@ footer {
   background: #65e7c1;
   color: #0f231d;
   font-weight: 700;
-  min-width: 82px;
+  min-width: 84px;
 }
 @media (max-width: 900px) {
   .layout {

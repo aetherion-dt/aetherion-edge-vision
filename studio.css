@@ -187,6 +187,9 @@ html.day button.primary {
   min-width: 60px;
   flex: 1;
 }
+.controls #play {
+  min-width: 5.4em;
+}
 .controls button {
   padding: 7px 11px;
 }
