@@ -1,3 +1,16 @@
+// Scrolls just far enough to show a result. A control that is passed along
+// stays on the screen, so it can be pressed again at once.
+window.showResult = (result, control) => {
+  if (!result) return;
+  const gap = 8,
+    r = result.getBoundingClientRect(),
+    c = control?.getBoundingClientRect();
+  if (r.top >= 0 && r.bottom <= innerHeight) return;
+  let by = Math.min(r.top - gap, Math.max(0, r.bottom + gap - innerHeight));
+  if (c && by > 0) by = Math.min(by, Math.max(0, c.top - gap));
+  if (c && by < 0) by = Math.max(by, Math.min(0, c.bottom + gap - innerHeight));
+  scrollBy({ top: by, behavior: "instant" });
+};
 (() => {
   if (document.documentElement.hasAttribute("data-edge")) return;
   const brand = "Aetherion",

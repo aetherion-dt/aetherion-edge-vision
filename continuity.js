@@ -483,6 +483,8 @@
       at[3] = Number(b.dataset.loss);
     } else return;
     render(key, true);
+    if (b.dataset.gap !== undefined)
+      window.showResult?.(root.querySelector(".cn-totals"), $(key));
   });
   root.addEventListener("change", (e) => {
     const select = e.target.closest("select[data-pick]");
@@ -492,6 +494,7 @@
     if (candidate === undefined) return;
     at[i] = candidate;
     render(keys[i], true);
+    window.showResult?.(root.querySelector(".cn-totals"), $(keys[i]));
   });
   root.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;

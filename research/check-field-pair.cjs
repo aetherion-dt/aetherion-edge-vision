@@ -718,7 +718,10 @@ async function checkCampus(p, base, lang) {
                   );
                 });
                 equal(
-                  numbers("[data-now]", q('[data-camera="' + r.camera + '"]')),
+                  numbers(
+                    "[data-now]",
+                    q('.cp-screen[data-camera="' + r.camera + '"]'),
+                  ),
                   [parts[0], parts[1], parts[2], parts[3]],
                   "per-frame partitions",
                 );

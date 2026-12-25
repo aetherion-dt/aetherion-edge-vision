@@ -59,8 +59,8 @@
     ],
     humanNote: [
       "Matches use IoU ≥ 0.50. The lower bar shows the reference layout. Gains and losses count separate reference boxes.",
-      "IoU 0.50 이상을 일치로 셌습니다. 아래 막대는 선택한 비교 기준의 결과입니다. 새로 찾은 상자와 놓치게 된 상자를 각각 셌습니다.",
-      "IoU 0.50 以上で一致としました。下の棒は比較対象の結果です。新たに一致した枠と、一致しなくなった枠を別々に集計しました。",
+      "IoU 0.50 이상을 일치로 셌습니다. 두 막대 중 아래쪽이 비교 기준의 결과입니다. 새로 찾은 상자와 놓치게 된 상자를 각각 셌습니다.",
+      "IoU 0.50 以上で一致としました。2本の棒のうち、下が比較対象の結果です。新たに一致した枠と、一致しなくなった枠を別々に集計しました。",
     ],
     relative: ["Compare with", "비교 기준", "比較対象"],
     pairCall: [
@@ -746,8 +746,9 @@
        <div class="ws-tools"><button id="ws-share">${t("share")}</button><button id="ws-csv">${t("csv")} · CSV ↓</button></div>
       </div>
       <div id="ws-output" role="status"></div>
-      ${layoutButtons()}${reviewSummary()}${samples()}
+      ${layoutButtons()}${samples()}
       <div class="ws-pair">${people()}${signals()}</div>
+      ${reviewSummary()}
       <div class="ws-credit">${t("credits")} · <a href="https://zenodo.org/records/14884208">Waurich et al. (2025) · v2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
     </div>
     ${spread()}${review()}${table()}${table(true)}
@@ -781,6 +782,9 @@
       t("selected") + " " + reference(),
       t("cut") + " " + cut,
     ].join(", ");
+  }
+  function showMatches(id) {
+    window.showResult?.(root.querySelector("[data-people]"), $(id));
   }
   async function copy() {
     const text = url().href;
@@ -845,6 +849,7 @@
       apply("ws-v-" + view);
       if (v.jump)
         root.querySelector(".ws-options").scrollIntoView({ block: "start" });
+      else showMatches("v-" + view);
     } else if (v.explore && /^[1-9]$/.test(v.explore)) {
       frame = Number(v.explore);
       apply("ws-s-" + frame);
@@ -885,6 +890,7 @@
       scope = e.target.value;
     else return;
     apply(e.target.id);
+    if (e.target.id !== "ws-baseline") showMatches(e.target.id.slice(3));
   });
   async function load() {
     failed = false;

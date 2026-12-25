@@ -557,6 +557,13 @@ html.day #worksite {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+  #worksite .ws-people {
+    display: grid;
+  }
+  #worksite .ws-people > :is(p, .ws-same) {
+    order: 1;
+    margin: 10px 0 0;
+  }
   #worksite .ws-layout button span {
     font-size: 14px;
   }

@@ -597,6 +597,9 @@ html.day #continuity {
   .cn-panels {
     grid-template-columns: 1fr;
   }
+  .cn-counts {
+    order: -1;
+  }
   .cn-panels,
   .cn-focus,
   #cn-reason {

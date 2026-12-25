@@ -77,6 +77,11 @@ window.CampusLabels = {
     "일치 / 수동 상자",
     "一致数 / 手作業の枠数",
   ],
+  unmarked: [
+    "The saved results hold counts only, so the photos show no person boxes.",
+    "저장된 결과에는 개수만 있어 사진에 사람 상자를 표시하지 않습니다.",
+    "保存した結果は件数だけなので、写真に人の枠は表示しません。",
+  ],
   candidates: ["Person detections", "사람 검출 수", "人の検出数"],
   detections: [
     "Detections in the preview",

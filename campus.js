@@ -188,6 +188,15 @@
     const tUS = data.frameErrorUS[cam][second - 180];
     return `<div class="cp-screen-label"><strong><span>${cam}</span> F2C${cam}</strong><small>${stamp(second)} · ${t("timing")} ${tUS > 0 ? "+" : ""}${number(tUS / 1000)} ms</small></div>`;
   }
+  function counts(cam, i) {
+    const live = shown(),
+      tail = getPair(cam).items[second - 180],
+      a = [tail.matchedA, tail.matchedB];
+    return `<div class="cp-read" data-camera="${cam}">
+       <small><b>F2C${cam}</b> ${live ? t("detections") : t("score")}</small>
+       ${[0, 1].map((l) => `<div class="cp-${l}"><span>${l ? "B" : "A"}</span><strong>${live ? active.values[i][l].boxes.length : a[l]}</strong><small>${live ? number(active.values[i][l].ms) + " ms" : " / " + tail.reference}</small></div>`).join("")}
+      </div>`;
+  }
   function shot(cam, i) {
     const live = shown();
     const wipe = live && overlay === "curtain";
@@ -198,9 +207,7 @@
         : live && overlay !== "original"
           ? [overlay === "sideA" ? 0 : 1]
           : [-1];
-    const items = getPair(cam).items,
-      tail = items[second - 180];
-    const a = [tail.matchedA, tail.matchedB];
+    const tail = getPair(cam).items[second - 180];
     return `<div class="cp-screen" data-camera="${cam}">${previewTag(cam, i)}
       <div class="cp-panes ${which.length === 2 ? "dual" : ""}">
         ${which
@@ -210,10 +217,6 @@
         ${wipe ? [0, 1].map((k) => `<span class="cp-layer cp-${k} cp-drag-${k}">${k ? "B" : "A"} · ${active.values[i][k].boxes.length}</span>`).join("") : layer === -1 ? "" : `<span class="cp-layer cp-${layer}">${layer ? "B" : "A"} · ${active.values[i][layer].boxes.length}</span>`}</div>`,
           )
           .join("")}
-      </div>
-      <div class="cp-read">
-       <small>${live ? t("detections") : t("score")}</small>
-       ${[0, 1].map((l) => `<div class="cp-${l}"><span>${l ? "B" : "A"}</span><strong>${live ? active.values[i][l].boxes.length : a[l]}</strong><small>${live ? number(active.values[i][l].ms) + " ms" : " / " + tail.reference}</small></div>`).join("")}
       </div>
       ${live ? "" : `<div class="cp-at cp-states" role="group" aria-label="${t("now")}">${["both", "onlyA", "onlyB", "neither"].map((k) => `<span><i class="cp-${k}"></i>${t(k)} <b data-now="${k}">${tail[k]}</b></span>`).join("")}</div>`}
       ${trackingLink(cam)}
@@ -249,13 +252,15 @@
            .map((v, i) => layoutName(v, i))
            .join("")}</div>
        </div>
+       <div class="cp-reads">${core.cameras.map(counts).join("")}</div>
        ${
          shown()
            ? `<div class="cp-toggles">${pill("overlay", ["original", "sideA", "sideB", "side", "curtain"], overlay, t, "visible")}<small>${t("liveWarn")}</small></div>
        ${overlay === "curtain" ? `<div class="cp-rail"><label for="cp-split">${t("reveal")}</label><b>A</b><input type="range" min="0" max="100" id="cp-split" value="${split}" /><b>B</b><output id="cp-number" for="cp-split">${split}%</output></div>` : ""}`
            : `<div class="cp-guidance">
        ${preview ? "" : pill("guide", ["clean", "cropA", "cropB"], guide, t, "geometry")}
-       <button id="cp-equal" type="button" aria-pressed="${pair === "halves-squares"}">${t("newCut")} · ${t("halves")} / ${t("squares")}</button></div>`
+       <button id="cp-equal" type="button" aria-pressed="${pair === "halves-squares"}">${t("newCut")} · ${t("halves")} / ${t("squares")}</button>
+       ${preview ? "" : `<small class="cp-unmarked">${t("unmarked")}</small>`}</div>`
        }
        <div class="cp-screens">${core.cameras.map(shot).join("")}</div>
        ${times()}
@@ -597,6 +602,12 @@
     draw();
     focus(id);
   }
+  function showCounts(id) {
+    window.showResult?.(
+      root.querySelector(".cp-reads"),
+      document.getElementById(id),
+    );
+  }
   function pointOnly(id) {
     const box = $("board");
     if (!box || box.dataset.type !== "pre" || busy() || shown()) {
@@ -895,6 +906,7 @@
     reset();
     sync();
     render(e.target.id);
+    showCounts(e.target.id);
   });
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -910,12 +922,14 @@
       render(d.switch ? "cp-model-" + key : b.id);
       if (d.switch)
         root.querySelector(".cp-form").scrollIntoView({ block: "start" });
+      showCounts("cp-model-" + key);
     } else if (d.cpScope && core.groups.includes(d.cpScope)) {
       halt();
       reset();
       subset = d.cpScope;
       sync();
       render(b.id);
+      showCounts(b.id);
     } else if (["clean", "cropA", "cropB"].includes(d.cpGuide) && !shown()) {
       guide = d.cpGuide;
       pointOnly(b.id);
@@ -934,6 +948,7 @@
           pair = "halves-squares";
           sync();
           render("cp-equal");
+          showCounts("cp-equal");
           break;
         case "cp-play":
           toggle();
