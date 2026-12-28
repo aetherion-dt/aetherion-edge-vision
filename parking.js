@@ -1,4 +1,4 @@
-// Measured, aggregate-only data. No image loading, inference or telemetry on this page.
+// Measured, aggregate-only data. This study loads no images and runs no inference.
 (() => {
   const copy = {
     title: ["Parking from above", "상공에서 본 주차장", "上空から見た駐車場"],
