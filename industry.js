@@ -3,6 +3,7 @@ import { review, recording } from "./industry-trace.mjs";
 if (location.origin === "https://vision.atrn.ai") void import("./visits.js");
 const $ = (id) => document.getElementById(id);
 const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
+const duration = (n) => n.toFixed(1) + t("\u00a0s", "초", "秒");
 const write = (id, value) => {
   if ($(id).textContent !== value) $(id).textContent = value;
 };
@@ -162,6 +163,11 @@ function labels() {
     (b) => (b.disabled = aisle || (mode === "offline" && pick)),
   );
   write("type", t("3D simulation", "3D 모의 실험", "3Dシミュレーション"));
+  document.querySelector(".transport span").textContent = t(
+    "12 s",
+    "12초",
+    "12秒",
+  );
   write("elapsed", t("Elapsed", "경과 시간", "経過時間"));
   $("seek").ariaLabel = t(
     "Replay time in seconds",
@@ -224,7 +230,7 @@ function labels() {
     const [s, label] = events[i];
     b.textContent = label;
     const span = document.createElement("b");
-    span.textContent = s.toFixed(1) + " s";
+    span.textContent = duration(s);
     b.append(span);
   });
   if (!available) {
@@ -238,9 +244,10 @@ function labels() {
 }
 function reading(state, metric, finding, reason) {
   $("evidence").dataset.state = state;
-  write("metric", metric);
-  write("finding", finding);
-  write("reason", reason);
+  const units = (text) => text.replace(/(\d) (cm|s)\b/g, "$1\u00a0$2");
+  write("metric", units(metric));
+  write("finding", units(finding));
+  write("reason", units(reason));
   return state;
 }
 function evidence() {
@@ -380,8 +387,8 @@ function trace() {
       ? t("Equipment log unavailable", "설비 기록 없음", "設備記録なし")
       : !line
         ? t("Waiting for gate command", "분기판 명령 대기", "ゲートの指令待ち")
-        : line.time.toFixed(1) +
-          " s · " +
+        : duration(line.time) +
+          " · " +
           {
             request: t("Open requested", "열림 명령", "開指令"),
             open: t("Open confirmed", "열림 확인", "開確認"),
@@ -453,14 +460,14 @@ function trace() {
       ),
     );
   }
-  const sec = first.time.toFixed(1) + " s";
+  const sec = duration(first.time);
   return reading(
     "alert",
     metric,
     t(
       "First stop " + sec + " · " + total + " stopped",
-      "첫 정지 " + sec + " · " + total + "개 정지",
-      "初停止 " + sec + " · " + total + "箱停止",
+      "첫 정지\u00a0" + sec + " · " + total + "개 정지",
+      "最初の停止 " + sec + " · " + total + "箱停止",
     ),
     candidate
       ? t(
@@ -477,7 +484,7 @@ function trace() {
 }
 function update() {
   if (!available) return;
-  write("time", time.toFixed(1) + " s");
+  write("time", duration(time));
   $("seek").value = time;
   write(
     "play",
@@ -488,7 +495,11 @@ function update() {
         : t("▶ Play", "▶ 재생", "▶ 再生"),
   );
   group("jumps").forEach((b, i) =>
-    b.setAttribute("aria-pressed", Math.abs(time - events[i][0]) < 0.001),
+    b.setAttribute(
+      "aria-pressed",
+      Math.abs(time - events[i][0]) < 0.001 &&
+        (scene !== "stop" || camera === (i === 2 ? 1 : 0)),
+    ),
   );
   graphics.draw(time, camera, evidence());
 }
