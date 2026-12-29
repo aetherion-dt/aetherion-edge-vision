@@ -149,6 +149,7 @@
     if (shown !== index) tell();
     window.watchTools?.paint(index);
     closeUps();
+    if ($("lens").open) paintLens();
   }
   // Numbers and marks for the saved result shown. The video moves between them.
   function tell() {
@@ -159,7 +160,10 @@
       e.textContent = solo()[m] + " " + now.only[m].length;
     });
     const count = core.apart(now);
-    $("unmatched").textContent = t("Unmatched", "불일치", "不一致") + " " + count;
+    $("unmatched").setAttribute("aria-disabled", !count);
+    $("unmatched").textContent = count
+      ? t("Compare", "영역 비교", "領域比較") + " " + count + " ↗"
+      : t("No gaps", "차이 없음", "差なし");
     $("maxPeak").setAttribute("aria-current", count > 0 && count === max);
     $("time").value = index;
     $("stamp").textContent = seconds + " / 10 s";
@@ -235,7 +239,7 @@
   }
   // Cut each disputed person out of the frame on screen.
   function closeUps() {
-    if (video.readyState < 2) return;
+    if (video.readyState < 2 || (goal != null && !atGoal())) return;
     for (const close of $("only").querySelectorAll("button")) {
       const view = close.firstChild,
         [x, y, r, b, m] = close.box,
@@ -278,10 +282,140 @@
       );
     }
   }
+  let anchor, region;
+  const totals = (frame) => frame.marks.map((list, m) => "AB"[m] + " " + list.length).join(" · ");
+  function paintLens() {
+    const { left, top, size, frames } = region;
+    const frame = frames.find((f) => f.i === index);
+    if (!frame) return;
+    const ready = !failed && atGoal();
+    [...$("moments").children].forEach((b, i) =>
+      b.setAttribute("aria-pressed", frames[i] === frame));
+    $("twins").querySelectorAll("canvas").forEach((view, m) => {
+      const c = view.getContext("2d"), fit = video.videoWidth / 1280;
+      c.clearRect(0, 0, 512, 512);
+      if (!ready) return;
+      c.drawImage(video, left * fit, top * fit, size * fit, size * fit, 0, 0, 512, 512);
+      c.save();
+      c.scale(512 / size, 512 / size);
+      c.translate(-left, -top);
+      if (m) c.setLineDash([size / 30, size / 60]);
+      for (const [x, y, r, b] of frame.marks[m]) {
+        for (const [color, width] of [["#031320", 9], [inks[m], 5]]) {
+          c.strokeStyle = color;
+          c.lineWidth = width * size / 512;
+          c.strokeRect(x * 1280, y * 720, (r - x) * 1280, (b - y) * 720);
+        }
+      }
+      c.restore();
+    });
+    $("lensResult").textContent = (index / 5).toFixed(1) + " s  ·  " + totals(frame) +
+      (failed ? " · " + $("status").textContent : ready ? "" : " …");
+  }
+  function inspectBox(box, selected) {
+    region = core.regionFrames(rows.boxes, anchor, box);
+    [...$("regions").children].forEach((b) => b.setAttribute("aria-pressed", b === selected));
+    $("moments").replaceChildren(...region.frames.map((frame) => {
+      const b = button((frame.i / 5).toFixed(1) + " s", () => seek(frame.i));
+      b.append(el("span", totals(frame)));
+      return b;
+    }));
+    seek(anchor);
+  }
+  $("unmatched").onclick = () => {
+    if (!pairs || !core.apart(pairs[index])) return;
+    anchor = index;
+    $("lensTitle").textContent = t("Same area, two models", "같은 영역에서 두 모델 비교", "同じ範囲で2モデルを比較");
+    $("lensTitle").textContent += " · " + t("Reference", "기준", "基準") + " " + (anchor / 5).toFixed(1) + " s";
+    $("lensClose").ariaLabel = t("Close and return", "닫고 돌아가기", "閉じて戻る");
+    $("lensHint").textContent = t(
+      "Pick a box, then a time. Counts include boxes centered in this fixed area. No identities are tracked.",
+      "상자와 시각을 선택하세요. 고정된 영역 안에 중심이 있는 상자를 셉니다. 같은 사람인지 추적하지 않습니다.",
+      "枠と時刻を選びます。固定範囲内に中心がある枠を数えます。同じ人物かどうかは追跡しません。",
+    );
+    $("regions").replaceChildren(...pairs[index].only.flatMap((indices, m) =>
+      indices.map((i, n) => {
+        const b = button(solo()[m] + " #" + (n + 1), () =>
+          inspectBox(rows.boxes[m][anchor][i], b));
+        b.dataset.model = "AB"[m];
+        return b;
+      })));
+    $("lens").showModal();
+    $("unmatched").ariaLive = "off";
+    $("regions").firstChild.click();
+  };
+  $("lensClose").onclick = () => $("lens").close();
+  $("lens").onclose = () => {
+    seek(anchor);
+    controls();
+  };
+
+  // Some HTTP servers return a whole clip with no usable seek range.
+  // Leave normal media loading alone unless a requested seek actually stalls.
+  let retry, deadline, request, objectURL, source, failed;
+  const atGoal = () => !video.error && !video.seeking && video.readyState >= 2 &&
+    goal != null && Math.abs(video.currentTime - goal / 5) < 0.01;
+  function stopWaiting() {
+    clearTimeout(retry);
+    clearTimeout(deadline);
+    request?.abort();
+    request = undefined;
+  }
+  function unavailable() {
+    stopWaiting();
+    failed = true;
+    $("status").textContent = t(
+      "Frame unavailable. Reload to retry.",
+      "장면을 불러올 수 없습니다. 새로고침해 주세요.",
+      "映像を読み込めません。再読み込みしてください。",
+    );
+    if ($("lens").open) paintLens();
+  }
+  async function recover() {
+    if (failed || request || objectURL || goal == null || atGoal() ||
+        video.readyState < 2 || video.seeking || video.error) return;
+    for (let i = 0; i < video.seekable.length; i++)
+      if (video.seekable.end(i) > goal / 5) return;
+    const controller = new AbortController();
+    request = controller;
+    try {
+      const response = await fetch(source, {
+        signal: controller.signal, mode: "same-origin", redirect: "error",
+      });
+      const limit = 8 * 1024 * 1024;
+      if (response.status !== 200 || Number(response.headers.get("Content-Length")) > limit)
+        throw new Error("Invalid clip response");
+      const blob = await response.blob();
+      if (controller !== request || goal == null || atGoal()) return;
+      if (!blob.size || blob.size > limit) throw new Error("Invalid clip size");
+      objectURL = URL.createObjectURL(blob);
+      video.src = objectURL;
+      video.load();
+    } catch {
+      if (controller === request) unavailable();
+    } finally {
+      if (controller === request) request = undefined;
+    }
+  }
+  function checkFrame() {
+    if (goal == null || failed) return;
+    if (atGoal()) {
+      stopWaiting();
+      $("status").textContent = "";
+    } else {
+      clearTimeout(retry);
+      retry = setTimeout(recover, 350);
+    }
+  }
   function seek(f) {
     video.pause();
     goal = f;
-    video.currentTime = f / 5 + 0.001;
+    if (!failed) {
+      clearTimeout(deadline);
+      deadline = setTimeout(unavailable, 10000);
+      if (video.readyState >= 1) video.currentTime = f / 5 + 0.001;
+      checkFrame();
+    }
     draw();
     state();
   }
@@ -294,7 +428,14 @@
     pairs = rows.boxes[0].map((a, n) => core.compare(a, rows.boxes[1][n]));
     video.pause();
     video.poster = "media/watch/" + keys[i] + ".jpg";
-    video.src = "media/watch/" + keys[i] + ".mp4";
+    stopWaiting();
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = undefined;
+    failed = false;
+    $("status").textContent = "";
+    source = new URL("media/watch/" + keys[i] + ".mp4", location.href).href;
+    video.src = source;
+    deadline = setTimeout(unavailable, 10000);
     video.onloadedmetadata = () => seek(goal ?? f);
     video.load();
     state();
@@ -313,7 +454,7 @@
     }
     // Read the time aloud after a jump, not five times a second.
     $("stamp").ariaLive = video.paused ? "polite" : "off";
-    $("unmatched").ariaLive = $("stamp").ariaLive;
+    $("unmatched").ariaLive = video.paused && !$("lens").open ? "polite" : "off";
     $("zoom").setAttribute("aria-pressed", zoom);
     // Keep the chosen person near the middle without leaving the frame.
     const [x, y] = aim || [
@@ -541,6 +682,7 @@
     if (!video.paused) requestAnimationFrame(tick);
   }
   video.onplay = () => {
+    stopWaiting();
     goal = undefined;
     controls();
     tick();
@@ -549,18 +691,12 @@
     controls();
     state();
   };
-  video.onseeked = draw;
+  video.onseeked = () => { checkFrame(); draw(); };
   video.onended = draw;
   addEventListener("resize", draw);
-  video.onerror = () => {
-    $("status").textContent = t(
-      "Video unavailable",
-      "영상을 열 수 없습니다",
-      "動画を読み込めません",
-    );
-  };
-  video.onloadeddata = () => {
-    $("status").textContent = "";
+  video.onerror = unavailable;
+  video.onloadeddata = video.oncanplay = () => {
+    checkFrame();
     draw();
   };
   try {

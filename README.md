@@ -6,6 +6,10 @@
 
 **Largest gap** takes you to 2.2 s in the parking lot. Four boxes have no match across models (one from A and three from B). Use **Next difference** to see equal counts at 3.4 s with one unmatched box on each side. **Previous difference** takes you back. Repeated presses of **Largest gap** cycle through tied peaks.
 
+At 2.2 s, press **Compare 4 ↗**. Both panels show the same crop. With **Only A #1** selected, tap 2.0, 2.2 and 2.4 s. The counts (A/B) change from 0/0 to 1/0 to 1/1. Each panel counts boxes whose centers fall inside the fixed area. This does not establish identity across frames. Close to return to 2.2 s.
+
+If a local server cannot seek within a clip, the viewer retries just the selected clip in memory (up to 8 MiB). Switching cameras cancels the retry and releases the temporary URL. If the frame still cannot load, reload the page to try again.
+
 [![At 6 seconds, YOLO26s marks two people and RT-DETRv4-S marks the same two and two more, shown enlarged.](docs/images/watch.jpg)](https://vision.atrn.ai/watch.html?lang=en)
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.md) · [JSON](outputs/watch.json)</sub>

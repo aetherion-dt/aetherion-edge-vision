@@ -166,7 +166,23 @@
       only: [0, 1].map((m) => frames.reduce((n, f) => n + f.only[m].length, 0)),
     };
   }
-  const api = { series, zone, pose, compare, apart, stops, peakTargets, disagreement };
+  // Fixed square in source pixels. Count boxes by center, without linking identities.
+  function regionFrames(boxes, anchor, [x, y, r, b]) {
+    const size = Math.min(720, Math.max(72, (r - x) * 2304, (b - y) * 1296));
+    const left = Math.max(0, Math.min(1280 - size, (x + r) * 640 - size / 2));
+    const top = Math.max(0, Math.min(720 - size, (y + b) * 360 - size / 2));
+    const frames = [anchor - 1, anchor, anchor + 1]
+      .filter((i) => i >= 0 && i < boxes[0].length)
+      .map((i) => ({
+        i,
+        marks: boxes.map((model) => model[i].filter(([a, c, d, e]) => {
+          const u = (a + d) * 640 - left, v = (c + e) * 360 - top;
+          return u >= 0 && u < size && v >= 0 && v < size;
+        })),
+      }));
+    return { left, top, size, frames };
+  }
+  const api = { regionFrames, series, zone, pose, compare, apart, stops, peakTargets, disagreement };
   if (typeof module !== "undefined") module.exports = api;
   else root.WatchCore = api;
 })(globalThis);

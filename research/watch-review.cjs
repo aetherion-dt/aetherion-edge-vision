@@ -61,6 +61,16 @@ for (const [k, r] of Object.entries(data.cases)) {
       for (const y of only[1])
         assert(share(r.boxes[0][i][x], r.boxes[1][i][y]) < 0.5);
   });
+  for (const [i, pair] of frames.entries()) {
+    for (const m of [0, 1]) for (const j of pair.only[m]) {
+      const box = r.boxes[m][i][j];
+      const region = c.regionFrames(r.boxes, i, box);
+      assert(region.left >= 0 && region.top >= 0);
+      assert(region.left + region.size <= 1280 && region.top + region.size <= 720);
+      assert(region.frames.find((f) => f.i === i).marks[m].includes(box));
+      assert.equal(region.frames.length, i === 0 || i === frames.length - 1 ? 2 : 3);
+    }
+  }
   const stops = c.stops(frames);
   assert(stops.every((i) => c.apart(frames[i]) > 0));
   for (const i of stops) {
@@ -69,6 +79,9 @@ for (const [k, r] of Object.entries(data.cases)) {
     assert.equal(c.apart(frames[targets.maxPeak]), Math.max(...frames.map(c.apart)));
   }
   if (k === "G424") {
+    const fixed = c.regionFrames(r.boxes, 11, r.boxes[0][11][frames[11].only[0][0]]);
+    assert.deepEqual(fixed.frames.map(({ i, marks }) => [i, ...marks.map((a) => a.length)]),
+      [[10, 0, 0], [11, 1, 0], [12, 1, 1]]);
     assert.deepEqual(c.peakTargets(frames, 30), {
       prevPeak: 23, jump: 37, maxPeak: 11, max: 4,
     });

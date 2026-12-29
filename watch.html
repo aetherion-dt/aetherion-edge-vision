@@ -95,7 +95,7 @@
           </div>
           <div class="row">
             <button type="button" id="play"></button><output id="stamp"></output
-            ><span id="unmatched"></span>
+            ><button type="button" id="unmatched" aria-haspopup="dialog"></button>
             <button type="button" id="zoom">2×</button>
           </div>
           <div id="peaks" role="group">
@@ -115,6 +115,17 @@
           </details>
         </aside>
       </div>
+      <dialog id="lens" aria-labelledby="lensTitle" aria-describedby="lensHint">
+        <header><h2 id="lensTitle"></h2><button type="button" id="lensClose" autofocus>×</button></header>
+        <div id="regions"></div>
+        <div id="twins">
+          <div><strong>A · YOLO26s</strong><canvas width="512" height="512" aria-hidden="true"></canvas></div>
+          <div><strong>B · RT-DETRv4-S</strong><canvas width="512" height="512" aria-hidden="true"></canvas></div>
+        </div>
+        <div id="moments"></div>
+        <output id="lensResult" aria-live="polite"></output>
+        <p id="lensHint"></p>
+      </dialog>
       <section class="card" id="experiments">
         <h2 id="others"></h2>
         <div id="tools"></div>
