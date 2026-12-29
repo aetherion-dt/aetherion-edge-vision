@@ -4,6 +4,8 @@
 
 **[Compare four scenes ↗](https://vision.atrn.ai/watch.html?lang=en)**　At six seconds YOLO26s marks two people and RT-DETRv4-S marks four. Press Next difference to enlarge each person only one of them marked. These are predictions. At 7.4 seconds YOLO26s takes a fire hydrant for a person. The four 10-second excerpts come from previously studied recordings.
 
+**Largest gap** takes you to 2.2 s in the parking lot. Four boxes have no match across models (one from A and three from B). Use **Next difference** to see equal counts at 3.4 s with one unmatched box on each side. **Previous difference** takes you back. Repeated presses of **Largest gap** cycle through tied peaks.
+
 [![At 6 seconds, YOLO26s marks two people and RT-DETRv4-S marks the same two and two more, shown enlarged.](docs/images/watch.jpg)](https://vision.atrn.ai/watch.html?lang=en)
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.md) · [JSON](outputs/watch.json)</sub>

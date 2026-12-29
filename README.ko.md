@@ -4,6 +4,8 @@
 
 **[네 현장 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko)**　주차장 영상 6초 지점에서 YOLO26s는 2개, RT-DETRv4-S는 4개의 사람 후보를 표시합니다. 다음 차이를 누르면 한쪽 모델만 표시한 사람을 확대해서 보여줍니다. 모두 예측값입니다. 7.4초에는 YOLO26s가 소화전을 사람으로 표시합니다. 기존에 연구한 원본 네 편에서 10초씩 새로 잘랐습니다.
 
+**최대 차이**를 누르면 주차장 영상 2.2초로 이동합니다. 짝이 없는 상자는 A에 1개, B에 3개로 총 4개입니다. **다음 차이**를 누르면 3.4초에 두 모델의 검출 수가 같아도 한쪽에만 있는 상자가 각각 1개씩 보입니다. **이전 차이**로 돌아갈 수 있습니다. 최대 차이가 같은 장면이 여럿이면 **최대 차이**를 누를 때마다 순서대로 이동합니다.
+
 [![주차장 영상 6초 지점에서 두 모델이 같은 두 사람을 표시했고, RT-DETRv4-S만 두 사람을 더 표시했습니다. 두 사람을 확대해 보여줍니다.](docs/images/watch.ko.jpg)](https://vision.atrn.ai/watch.html?lang=ko)
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.ko.md) · [JSON](outputs/watch.json)</sub>

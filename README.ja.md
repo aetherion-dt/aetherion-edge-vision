@@ -4,6 +4,8 @@
 
 **[4つの現場を比較する ↗](https://vision.atrn.ai/watch.html?lang=ja)**　駐車場の映像の6秒時点で、YOLO26s は人物の候補を2件、RT-DETRv4-S は4件検出しました。「次の違い」を押すと、片方のモデルだけが検出した人物を拡大して表示します。どれも予測値です。7.4秒では YOLO26s が消火栓を人物として検出します。過去に調べた4本の映像から、新たに10秒ずつ切り出しました。
 
+駐車場の映像で**最大の差**を押すと、2.2秒の場面に移ります。対応する枠がないのはAが1件、Bが3件の計4件です。**次の違い**で3.4秒に進むと、検出数は同じでも、片方だけに映る検出枠がそれぞれ1件あります。**前の違い**で戻れます。差が最大の場面が複数ある場合は、**最大の差**を押すたびに順に切り替わります。
+
 [![駐車場の映像の6秒時点で、両モデルが同じ2人を検出し、RT-DETRv4-S だけがさらに2人を検出しました。その2人を拡大して示しています。](docs/images/watch.ja.jpg)](https://vision.atrn.ai/watch.html?lang=ja)
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.ja.md) · [JSON](outputs/watch.json)</sub>

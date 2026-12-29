@@ -141,6 +141,19 @@
         : [],
     );
   }
+  // Tied maxima are visited in time order, just like the smaller peaks.
+  function peakTargets(frames, index) {
+    const peaks = stops(frames);
+    const max = peaks.reduce((n, i) => Math.max(n, apart(frames[i])), 0);
+    const highest = peaks.filter((i) => apart(frames[i]) === max);
+    const next = (list) => list.find((i) => i > index) ?? list[0] ?? null;
+    return {
+      prevPeak: peaks.filter((i) => i < index).pop() ?? peaks[peaks.length - 1] ?? null,
+      jump: next(peaks),
+      maxPeak: next(highest),
+      max,
+    };
+  }
   // How often the two models marked different people, and how often that was
   // hidden by equal counts.
   function disagreement(frames) {
@@ -153,7 +166,7 @@
       only: [0, 1].map((m) => frames.reduce((n, f) => n + f.only[m].length, 0)),
     };
   }
-  const api = { series, zone, pose, compare, apart, stops, disagreement };
+  const api = { series, zone, pose, compare, apart, stops, peakTargets, disagreement };
   if (typeof module !== "undefined") module.exports = api;
   else root.WatchCore = api;
 })(globalThis);

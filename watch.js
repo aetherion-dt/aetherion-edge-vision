@@ -33,6 +33,7 @@
     data,
     rows,
     pairs,
+    max,
     shown;
   const el = (tag, text, style) => {
     const e = document.createElement(tag);
@@ -154,6 +155,12 @@
     shown = index;
     const now = pairs[index],
       seconds = (index / 5).toFixed(1);
+    [...$("sides").children].forEach((e, m) => {
+      e.textContent = solo()[m] + " " + now.only[m].length;
+    });
+    const count = core.apart(now);
+    $("unmatched").textContent = t("Unmatched", "불일치", "不一致") + " " + count;
+    $("maxPeak").setAttribute("aria-current", count > 0 && count === max);
     $("time").value = index;
     $("stamp").textContent = seconds + " / 10 s";
     $("cursor").style.left = index * 2 + 1 + "%";
@@ -288,7 +295,7 @@
     video.pause();
     video.poster = "media/watch/" + keys[i] + ".jpg";
     video.src = "media/watch/" + keys[i] + ".mp4";
-    video.onloadedmetadata = () => seek(f);
+    video.onloadedmetadata = () => seek(goal ?? f);
     video.load();
     state();
     render();
@@ -306,6 +313,7 @@
     }
     // Read the time aloud after a jump, not five times a second.
     $("stamp").ariaLive = video.paused ? "polite" : "off";
+    $("unmatched").ariaLive = $("stamp").ariaLive;
     $("zoom").setAttribute("aria-pressed", zoom);
     // Keep the chosen person near the middle without leaving the frame.
     const [x, y] = aim || [
@@ -398,7 +406,11 @@
       '</g><g fill="var(--b)">' +
       bars(1) +
       "</g>";
-    [...$("sides").children].forEach((e, m) => (e.textContent = solo()[m]));
+    max = core.peakTargets(pairs, index).max;
+    $("peaks").ariaLabel = t("Review unmatched boxes", "한쪽에만 있는 상자 비교", "片方だけの検出枠を比較");
+    $("prevPeak").textContent = "← " + t("Previous difference", "이전 차이", "前の違い");
+    $("maxPeak").textContent = t("Largest gap", "최대 차이", "最大の差") + " " + max;
+    for (const button of $("peaks").children) button.disabled = !max;
     $("compare").textContent = t(
       "People marked in this frame",
       "이 장면에서 표시한 사람",
@@ -432,9 +444,9 @@
       $("whole").textContent +=
         " " +
         t(
-          `“Next difference” stops only at the ${peaks} frames where the difference peaks.`,
-          `‘다음 차이’는 차이가 커지는 ${peaks}장면에서만 멈춥니다.`,
-          `「次の違い」は、違いが大きくなる${peaks}場面だけで止まります。`,
+          `Add the boxes marked only by A and only by B. Use the arrows to review the ${peaks} peaks or Largest gap to jump to the highest total.`,
+          `A와 B가 각각 단독으로 표시한 상자 수를 더합니다. 화살표로 차이가 큰 ${peaks}장면을 둘러보거나 ‘최대 차이’로 합계가 가장 큰 장면에 바로 갈 수 있습니다.`,
+          `Aだけの枠とBだけの枠を合計します。矢印で差が大きい${peaks}場面を順に確認できます。「最大の差」で合計が最も多い場面に移ります。`,
         );
     $("rule").firstElementChild.textContent = t(
       "How are they compared?",
@@ -489,13 +501,17 @@
     controls();
     draw();
   }
-  $("jump").onclick = () => {
-    const all = core.stops(pairs);
-    aim = undefined;
-    zoom = false;
-    controls();
-    if (all.length) seek(all.find((i) => i > index) ?? all[0]);
-  };
+  for (const button of $("peaks").children) {
+    button.onclick = () => {
+      if (!pairs) return;
+      const target = core.peakTargets(pairs, index)[button.id];
+      if (target === null) return;
+      aim = undefined;
+      zoom = false;
+      seek(target);
+      controls();
+    };
+  }
   $("time").oninput = (e) => seek(+e.target.value);
   drag($("track"), $("time"), (v) => seek(Math.min(49, Math.floor(v * 50))));
   $("zoom").onclick = () => {

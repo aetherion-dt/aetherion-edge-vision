@@ -13,6 +13,9 @@ const share = (a, b) => {
     size = (r) => (r[2] - r[0]) * (r[3] - r[1]);
   return w > 0 && h > 0 ? (w * h) / (size(a) + size(b) - w * h) : 0;
 };
+assert.deepEqual(c.peakTargets([c.compare([], [])], 0), {
+  prevPeak: null, jump: null, maxPeak: null, max: 0,
+});
 for (const [k, r] of Object.entries(data.cases)) {
   assert.equal(
     crypto
@@ -60,6 +63,22 @@ for (const [k, r] of Object.entries(data.cases)) {
   });
   const stops = c.stops(frames);
   assert(stops.every((i) => c.apart(frames[i]) > 0));
+  for (const i of stops) {
+    const targets = c.peakTargets(frames, i);
+    assert.equal(c.peakTargets(frames, targets.jump).prevPeak, i);
+    assert.equal(c.apart(frames[targets.maxPeak]), Math.max(...frames.map(c.apart)));
+  }
+  if (k === "G424") {
+    assert.deepEqual(c.peakTargets(frames, 30), {
+      prevPeak: 23, jump: 37, maxPeak: 11, max: 4,
+    });
+    assert.equal(c.peakTargets(frames, 11).jump, 17);
+    assert.deepEqual(frames[17].only.map((a) => a.length), [1, 1]);
+  }
+  if (k === "G340") {
+    assert.equal(c.peakTargets(frames, 37).maxPeak, 45);
+    assert.equal(c.peakTargets(frames, 45).maxPeak, 37);
+  }
   results.scenes[k] = {
     differences: { ...c.disagreement(frames), stops: stops.length },
     labels: r.labels ? sum(r.labels) : null,

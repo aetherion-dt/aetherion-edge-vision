@@ -382,6 +382,7 @@ def render(lang):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {TITLE}</title>
+    <script defer src="visits.js"></script>
 <meta name="description" content="{escape(summary)}">
 <meta name="author" content="Aetherion Co., Ltd.">
 <meta property="og:type" content="article">
