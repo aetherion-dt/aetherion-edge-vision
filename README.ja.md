@@ -55,6 +55,12 @@
 
 [比較実験](research/overlap_trial.py)は `python -m research.overlap_trial --motion` で実行できます。 [追跡コード](research/motion_link.cjs) · [区間別の集計](research/motion-counts.json)
 
+[5時点の番号の変化を再生](https://vision.atrn.ai/motion.html?lang=ja)
+
+0.2秒の比較で184.4秒と184.6秒を見比べてください。直前の枠と新たな検出枠は重なりません。予測位置では重なりの度合いが0.85、重み付きスコアが0.68となり、基準の0.16を超えます。スライダーで前後の区間を確認できます。図には枠の相対位置と映像内だけで使う一時番号を表示します。
+
+[![185秒で直前の枠に基づく番号は27に変わり、移動予測では14を維持。](docs/images/motion.ja.jpg)](https://vision.atrn.ai/motion.html?lang=ja)
+
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
 ## [1分の欠測で増加が減少に見える？](https://vision.atrn.ai/crossings.html?lang=ja)

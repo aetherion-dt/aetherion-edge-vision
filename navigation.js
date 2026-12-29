@@ -146,6 +146,11 @@ window.brief = (node, text, control) => {
         "M2 12h4m3 0h2m3 0h1m4 0h3M4 7v10M20 7v10",
       ],
       [
+        "motion",
+        ["Motion prediction", "이동 예측", "移動予測"],
+        "M3 15h5v6H3zM16 3h5v6h-5zM8 11l5-5m-4 0h4v4",
+      ],
+      [
         "tracker",
         ["Six trackers", "추적기 6종", "追跡器6種"],
         "M4 7h4m4 0h1m4 0h3M4 17h4m4 0h1m4 0h3M4 4v6M4 14v6M20 4v6M20 14v6",
@@ -370,6 +375,11 @@ window.brief = (node, text, control) => {
       "Change the view → check which tracks reconnect",
       "시점 변경 → 끊긴 뒤 다시 연결된 추적 확인",
       "視点を変更 → 途切れた追跡の再接続を確認"
+    ],
+    "motion": [
+      "Play the sequence → compare local IDs",
+      "재생 → 임시 번호가 바뀌는 순간 확인",
+      "再生 → 番号が変わる瞬間を確認"
     ],
     "tracker": [
       "Select a view → compare tracker results",

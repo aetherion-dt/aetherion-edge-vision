@@ -268,6 +268,7 @@
     if (target) history.replaceState(history.state, "", url());
     root.innerHTML = `<section id="tr-panel">
    <header>${intro}<div class="cn-top">
+   <a href="motion.html?lang=${lang()}" id="tr-motion">${t("motionStudy")} →</a>
    <a href="${linkToStudy()}" id="tr-report">${t("methodDoc")} ↗</a>
    <button id="tr-share">${t("copy")}</button><button id="tr-csv">${t("export")} · CSV</button>
    </div></header>

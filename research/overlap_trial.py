@@ -126,7 +126,7 @@ def main():
                 common[mode] = pairset
                 out[key] = {"totals": totals}
             if example:
-                # Selected illustration. Export counts only, without coordinates or IDs.
+                # Select by annotation, then discard the reference identifier.
                 shared_hits = set.intersection(*[
                     set(h) for mode in ("bands", "motion") for h in example[mode]
                 ])
@@ -139,6 +139,14 @@ def main():
                         for j in sorted(shared_hits)
                     ],
                 }
+                if len(shared_hits) == 1:
+                    subject = next(iter(shared_hits))
+                    local = {hits[subject] for hits in example["motion"]}
+                    if len(local) == 1:
+                        illustration["trace"] = json.loads(subprocess.check_output(
+                            ["node", "research/motion_sample.cjs", str(next(iter(local)))],
+                            input=json.dumps(results).encode(),
+                        ))
             if motion:
                 baseline = common["bands"]
                 candidate = common["motion"]

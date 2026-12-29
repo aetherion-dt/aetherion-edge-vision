@@ -31,6 +31,7 @@ def supplemental_path(name, root=ROOT):
     }
     fixed = {
         ".gitattributes", ".gitignore", "public-files.json", "LICENSE",
+        "crossings-core.mjs", "crossings.test.mjs",
         "live.html", "journal.html", "README.md", "README.ko.md", "README.ja.md",
     }
     if name in fixed:

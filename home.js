@@ -691,6 +691,15 @@
         "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
       );
     }
+    const motionStudy = $("motionStudyLink");
+    if (motionStudy) {
+      motionStudy.href = "motion.html?lang=" + lang;
+      motionStudy.textContent = t(
+        "One pedestrian, five IDs · Compare tracking with and without motion prediction →",
+        "한 사람, 번호 다섯 개 · 이동 예측 전후를 비교하세요 →",
+        "1人に5つの番号 · 移動予測の有無で追跡結果を比較 →",
+      );
+    }
     const startStudy = $("startStudyLink");
     if (startStudy) {
       startStudy.href = "tracker.html?lang=" + lang;

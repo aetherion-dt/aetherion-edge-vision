@@ -20,7 +20,7 @@ def public_path(url):
     # The allowlist is checked above. No other files in docs are served.
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
-    if name in ("docs/images/watch-share.jpg", "sitemap.xml", "media/ceiling-bridge-04.png",
+    if name in ("research/motion-counts.json", "docs/images/watch-share.jpg", "sitemap.xml", "media/ceiling-bridge-04.png",
                 "favicon.ico", "favicon.svg", "apple-touch-icon.png"):
         return file
     if file.parent == ROOT and (

@@ -55,6 +55,12 @@
 
 [비교 실험](research/overlap_trial.py) 실행 명령은 `python -m research.overlap_trial --motion`입니다. [연결 코드](research/motion_link.cjs) · [구간별 집계](research/motion-counts.json)
 
+[다섯 시점의 번호 변화 재생](https://vision.atrn.ai/motion.html?lang=ko)
+
+0.2초 비교를 열어 184.4초와 184.6초를 살펴보세요. 직전 상자는 새 검출 상자와 겹치지 않습니다. 예상 위치에서는 겹침 비율이 0.85이고 가중 점수는 0.68로 연결 기준 0.16을 넘습니다. 슬라이더를 움직여 앞뒤 구간과 비교할 수 있습니다. 이 그림은 상자의 상대 위치와 영상 안에서만 쓰는 임시 번호를 보여 줍니다.
+
+[![185초에 직전 상자 방식은 27번을 부여하고 이동 예측은 14번을 유지합니다.](docs/images/motion.ko.jpg)](https://vision.atrn.ai/motion.html?lang=ko)
+
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
 ## [1분이 빠지면 증가가 감소로 보일까요?](https://vision.atrn.ai/crossings.html?lang=ko)

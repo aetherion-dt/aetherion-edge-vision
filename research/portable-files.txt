@@ -5,6 +5,8 @@ README.ja.md
 README.ko.md
 README.md
 capture_tools.py
+crossings-core.mjs
+crossings.test.mjs
 data/browser-timing-v1/README.ja.md
 data/browser-timing-v1/README.ko.md
 data/browser-timing-v1/README.md
@@ -256,6 +258,9 @@ docs/images/continuity/compare.ko.jpg
 docs/images/continuity/phone.ja.jpg
 docs/images/continuity/phone.jpg
 docs/images/continuity/phone.ko.jpg
+docs/images/crossings.ja.jpg
+docs/images/crossings.jpg
+docs/images/crossings.ko.jpg
 docs/images/device-bench.png
 docs/images/dispatch.png
 docs/images/dropouts/phase.ja.jpg
@@ -447,6 +452,9 @@ docs/images/indoor/replay.ko.jpg
 docs/images/journal.png
 docs/images/local-pair.png
 docs/images/mixed.png
+docs/images/motion.ja.jpg
+docs/images/motion.jpg
+docs/images/motion.ko.jpg
 docs/images/offsets/direct.ja.jpg
 docs/images/offsets/direct.jpg
 docs/images/offsets/direct.ko.jpg
@@ -770,6 +778,7 @@ outputs/GMDCSA24-PILOT.ja.md
 outputs/GMDCSA24-PILOT.ko.md
 outputs/GMDCSA24-PILOT.md
 outputs/browser-endurance.json
+outputs/crossings.json
 outputs/focus-camera.json
 outputs/four-streams.json
 outputs/frame-clock.json
@@ -1086,6 +1095,9 @@ research/model_duel.py
 research/models.py
 research/moments.py
 research/monitor.cjs
+research/motion_link.cjs
+research/motion_sample.cjs
+research/motion_test.cjs
 research/offsets-plan.json
 research/offsets_eval.py
 research/offsets_inputs.py
@@ -1094,6 +1106,8 @@ research/one-second-plan.json
 research/one-second-runs.json
 research/opportunity-plan.json
 research/ort-web.json
+research/overlap_link.cjs
+research/overlap_trial.py
 research/package_browser_timing.py
 research/package_demo.py
 research/packet_clock.py
@@ -1355,6 +1369,7 @@ test_lab.py
 test_local_playback.py
 test_loss.py
 test_media_audit.py
+test_motion.py
 test_offline.py
 test_offsets.py
 test_offsets_release.py

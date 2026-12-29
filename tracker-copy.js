@@ -1,4 +1,5 @@
 window.TrackerCopy = {
+  motionStudy: ["One pedestrian, five numbers", "한 사람에게 붙은 번호 다섯 개", "1人の歩行者に5つの番号"],
   next: [
     "Compare a copy with the actual previous frame",
     "복사한 입력과 실제 직전 화면 비교",

@@ -2,5 +2,6 @@
 
 - [Construction site comparison](https://vision.atrn.ai/) — Inspect person detections on the same frame. Counts are model outputs, not verified headcounts.
 - [Experiment directory](https://vision.atrn.ai/explore.html) — Find model, camera and tracking experiments by task.
+- [Tracking with motion prediction](https://vision.atrn.ai/motion.html) — Compare five samples for one pedestrian, then inspect both gains and losses across six additional recorded intervals.
 - [Video inputs](https://vision.atrn.ai/inputs.html) — Compare video conditions and inspect how they affect model output.
 - [Project guide](https://labs.atrn.ai/vision/) · [Code](https://github.com/aetherion-dt/aetherion-edge-vision)

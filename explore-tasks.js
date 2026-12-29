@@ -883,6 +883,28 @@ window.demoTasks = [
     ],
   },
   {
+    key: "fiveIds",
+    to: "motion.html",
+    tags: ["tracking", "people"],
+    kind: "saved",
+    sources: "p",
+    aliases: "ToCaDa F2C24 YOLO26s RT-DETRv4-S 5 IDs five numbers number switches motion prediction 한 사람 번호 5개 다섯 개 이동 예측 1人 番号 5つ 移動予測",
+    text: [
+      [
+        "Why did one pedestrian get five IDs?",
+        "Step through four seconds of detections. Check six more intervals, including one where motion prediction kept fewer IDs.",
+      ],
+      [
+        "한 사람에게 왜 번호가 5개 붙었을까요?",
+        "4초 동안 번호가 바뀐 순간을 찾고 다른 여섯 구간에서 이동 예측이 오히려 불리했던 경우도 확인하세요.",
+      ],
+      [
+        "なぜ1人に5つの番号が付いた？",
+        "4秒間の番号の変化を追い、別の6区間で移動予測が逆効果になった例も確認できます。",
+      ],
+    ],
+  },
+  {
     key: "trackers",
     to: "tracker.html?view=24&model=scale&layout=squares&omit=3&method=ByteTrackTracker&t=180",
     tags: ["people", "tracking"],
@@ -1500,7 +1522,7 @@ window.demoQuestions = [
   {
     key: "tracking",
     ask: ["Does it follow the same person?", "가려졌다 나와도 같은 사람으로 볼까요?", "隠れた後も同じ人を追える？"],
-    picks: ["field", "occlusion", "after", "motion", "trackers", "before", "intervals", "pair"],
+    picks: ["field", "occlusion", "after", "motion", "fiveIds", "trackers", "before", "intervals", "pair"],
     words: "",
   },
   {

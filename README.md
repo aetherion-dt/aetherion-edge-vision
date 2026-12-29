@@ -55,6 +55,12 @@ Each count measures whether the same local number appears one second later for a
 
 [Run the comparison](research/overlap_trial.py) with `python -m research.overlap_trial --motion` · [Linking code](research/motion_link.cjs) · [Counts by window](research/motion-counts.json)
 
+[Replay the five samples](https://vision.atrn.ai/motion.html?lang=en)
+
+Open the 0.2-second detail at 184.4–184.6 s. The old box and the next detection have zero overlap. The projected box reaches 0.85 IoU, giving a weighted score of 0.68 against a threshold of 0.16. Drag to an adjacent sample to compare. The trace uses relative box geometry and clip-local numbers.
+
+[![At 185 seconds the previous box method assigns 27. Motion prediction retains 14.](docs/images/motion.jpg)](https://vision.atrn.ai/motion.html?lang=en)
+
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
 ## [Can one missing minute reverse the trend?](https://vision.atrn.ai/crossings.html?lang=en)

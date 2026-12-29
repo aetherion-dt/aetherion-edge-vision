@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>One pedestrian, five numbers · Aetherion Edge Vision</title>
+    <meta property="og:url" content="https://vision.atrn.ai/motion.html" />
+    <meta name="description" content="Step through one pedestrian’s detections, inspect box overlap every 0.2 seconds and compare track continuity in six more intervals." />
+    <link rel="canonical" href="https://vision.atrn.ai/motion.html" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <script defer src="visits.js"></script>
+  </head>
+  <body>
+    <main id="motion" translate="no">
+      <a id="back" href="tracker.html">← Six trackers</a>
+      <h1>One pedestrian, five numbers</h1>
+      <p id="intro"></p>
+      <p id="error" role="alert"></p>
+      <div id="study" hidden>
+        <section>
+          <div class="meta"><b id="context"></b><strong id="clock"></strong></div>
+          <div id="walkPlot">
+            <svg viewBox="0 0 680 300" aria-hidden="true"></svg>
+            <div id="walkCaption"></div>
+          </div>
+          <div class="duo">
+            <div><span id="previous"></span><strong id="left"></strong></div>
+            <div><span id="prediction"></span><strong id="right"></strong></div>
+          </div>
+          <div id="steps" role="group"></div>
+          <div class="actions">
+            <button id="prev" type="button">←</button>
+            <button id="play" type="button"></button>
+            <button id="next" type="button">→</button>
+          </div>
+          <p id="reading" role="status"></p>
+          <details id="detail">
+            <summary></summary>
+            <div id="lens">
+              <div id="frameLabel"></div>
+              <div id="pairs"></div>
+              <input id="pairTime" type="range" min="2" max="20" step="1" value="8" />
+              <p id="gate"></p>
+              <p id="note"></p>
+            </div>
+          </details>
+        </section>
+        <section>
+          <h2 id="heading"></h2>
+          <p id="metric"></p>
+          <div id="models" role="group">
+            <button type="button">RT-DETRv4-S</button>
+            <button type="button">YOLO26s</button>
+          </div>
+          <p id="summary" role="status"></p>
+          <table><thead></thead><tbody></tbody></table>
+          <p id="limits"></p>
+        </section>
+      </div>
+      <footer>Malon et al. · <a href="https://doi.org/10.5281/zenodo.3697806">ToCaDa 2.0.0</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+        <a href="research/motion-counts.json">JSON ↗</a></footer>
+    </main>
+    <script src="navigation.js"></script>
+    <script src="campus-link.js"></script>
+    <script src="motion.js"></script>
+  </body>
+</html>
