@@ -449,6 +449,9 @@ docs/images/indoor/phone.ko.jpg
 docs/images/indoor/replay.ja.jpg
 docs/images/indoor/replay.jpg
 docs/images/indoor/replay.ko.jpg
+docs/images/industry.ja.jpg
+docs/images/industry.jpg
+docs/images/industry.ko.jpg
 docs/images/journal.png
 docs/images/local-pair.png
 docs/images/mixed.png
@@ -766,6 +769,9 @@ docs/zoom.ja.md
 docs/zoom.ko.md
 docs/zoom.md
 edge.py
+industry-aisle.test.mjs
+industry-pick.test.mjs
+industry-trace.test.mjs
 journal.html
 journal.py
 live.html

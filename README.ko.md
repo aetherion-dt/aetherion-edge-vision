@@ -42,6 +42,16 @@
 
 </details>
 
+## 로봇이 집어 든 상자 아래에는 무엇이 있을까요?
+
+[![집게 아래 겹친 상자 두 개와 측면 카메라가 찾은 표식](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko#pick)
+
+* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 6초에서 위와 옆을 번갈아 보세요. 브라우저가 렌더링한 영상에서 분홍색 표식을 셉니다. 완전히 가려진 상자는 구분할 수 없습니다.
+* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 200 cm 통로에서 선반을 60 cm 옮기면 오차 ±5 cm를 고려한 폭은 135~145 cm입니다. 여유 폭까지 140 cm가 필요한 로봇은 대기합니다. 선반 이동을 55 cm로 바꿔 보세요.
+* [라인 정지](https://vision.atrn.ai/industry.html?lang=ko#stop) — 분기판 응답이 1.8초에 지연되고 선두 상자는 2.5초에 멈춥니다. 정지를 확인한 시각은 3.0초입니다. 설비 기록을 끄면 정지 시각은 남지만 분기판부터 점검할 근거는 사라집니다.
+
+위치 기록과 설비 신호는 합성 데이터입니다. WebGL 2가 필요하며 실제 장비를 진단하거나 제어하지 않습니다. `node --test industry-*.test.mjs`로 검사할 수 있습니다. [three.js r180의 MIT 라이선스](three-LICENSE.txt)를 포함합니다.
+
 ## 한 사람에게 번호가 다섯 개 붙은 이유
 
 선별한 4초 구간에서 한 보행자의 추적 번호가 1초마다 바뀌었습니다. 같은 검출 상자로 다음 위치를 예측하자 다섯 시점에 모두 같은 번호가 붙었습니다. 오프라인 연구 결과이며 실시간 데모에는 기존 방식을 유지했습니다.

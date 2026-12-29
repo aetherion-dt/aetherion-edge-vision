@@ -42,6 +42,16 @@
 
 </details>
 
+## ロボットがつかんだ箱の下には何がある？
+
+[![グリッパーの下で重なる箱と側面カメラが捉えた2つの印](docs/images/industry.ja.jpg)](https://vision.atrn.ai/industry.html?lang=ja#pick)
+
+* [ロボットピッキング](https://vision.atrn.ai/industry.html?lang=ja#pick) — 6秒の場面を真上と横から見比べます。ブラウザで描画した画像からピンクの印を数えます。完全に隠れた箱は判別できません。
+* [通路幅](https://vision.atrn.ai/industry.html?lang=ja#aisle) — 幅200 cmの通路に棚を60 cmずらすと、誤差±5 cmを考慮した幅は135〜145 cmです。余裕を含めて140 cm必要なロボットは待機します。ずれを55 cmに変えてみてください。
+* [ライン停止](https://vision.atrn.ai/industry.html?lang=ja#stop) — 1.8秒でゲートの応答が遅れ、2.5秒で先頭の箱が止まります。停止の確認は3.0秒です。設備の記録を外すと停止時刻は分かっても、ゲートを先に点検する根拠はなくなります。
+
+位置と設備の記録は合成データです。WebGL 2が必要です。実機の診断や制御は行いません。検証には `node --test industry-*.test.mjs` を実行します。[three.js r180のMITライセンス](three-LICENSE.txt)を同梱しています。
+
 ## 一人の歩行者に五つの追跡番号
 
 選んだ4秒間の映像では、同じ歩行者の追跡番号が1秒ごとに変わりました。同じ検出枠から次の位置を予測すると、5回とも同じ番号になりました。オフラインでの実験結果です。ライブデモでは引き続き従来の方式を使っています。

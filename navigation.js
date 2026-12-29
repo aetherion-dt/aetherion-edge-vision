@@ -65,6 +65,11 @@ window.brief = (node, text, control) => {
         "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
       ],
       [
+        "industry",
+        ["Factory vision in 3D", "3D 공장 비전", "3D工場ビジョン"],
+        "M2 20V9l6-4v5l6-4v5h3V3h4v17H2zM6 15h2m3 0h2m3 0h2",
+      ],
+      [
         "browser",
         ["Run on this device", "실시간 AI", "端末で推論"],
         "M3 6h12v12H3z M15 10l6-4v12l-6-4z",
@@ -360,6 +365,11 @@ window.brief = (node, text, control) => {
       "Choose detection or tracking → inspect distant people",
       "검출·추적 선택 → 원거리 인물 표시 확인",
       "検出か追跡を選択 → 遠くの人物を確認"
+    ],
+    "industry": [
+      "Choose a scene → compare camera views and conditions",
+      "장면 선택 → 카메라와 조건을 바꿔 비교",
+      "場面を選択 → カメラや条件を切り替えて比較"
     ],
     "warehouse": [
       "Pick a scene → check where boxes disagree",

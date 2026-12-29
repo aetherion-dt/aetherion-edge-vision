@@ -691,6 +691,15 @@
         "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
       );
     }
+    const factory = $("industryLink");
+    if (factory) {
+      factory.href = "industry.html?lang=" + lang;
+      factory.textContent = t(
+        "3D factory · Inspect picks, aisles and conveyor stops →",
+        "3D 공장 · 로봇 집기, 통로 폭, 라인 정지 비교 →",
+        "3D工場 · ピッキング、通路幅、ライン停止を検証 →",
+      );
+    }
     const motionStudy = $("motionStudyLink");
     if (motionStudy) {
       motionStudy.href = "motion.html?lang=" + lang;

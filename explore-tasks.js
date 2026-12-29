@@ -53,6 +53,19 @@ window.demoTasks = [
     ownPath: "zoom.html?view=local",
   },
   {
+    key: "industry",
+    to: "industry.html",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "s",
+    aliases: "AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
+    text: [
+      ["What stopped the conveyor?", "Replay three simulated inspections in 3D. Compare carton marks, aisle clearance and the first stop against a gate log."],
+      ["물류 라인이 어디서 멈췄을까요?", "3D 모의 실험에서 로봇이 집은 상자와 통로 폭을 살펴보고 첫 정지 시점과 분기판 기록을 대조합니다."],
+      ["物流ラインが止まったのはどこ？", "3Dシミュレーションで箱の印と通路幅を確認し、最初の停止とゲートの記録を照合します。"],
+    ],
+  },
+  {
     key: "warehouse",
     to: "warehouse.html?cam=16&frame=225&model=vehicle",
     tags: ["people"],
@@ -1552,7 +1565,7 @@ window.demoQuestions = [
   {
     key: "channels",
     ask: ["Can I watch several cameras?", "카메라 여러 대를 함께 볼 수 있나요?", "複数のカメラを一緒に見られる？"],
-    picks: ["desk", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
+    picks: ["desk", "industry", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
     words: "",
   },
   {

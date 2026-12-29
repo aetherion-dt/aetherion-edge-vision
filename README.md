@@ -42,6 +42,16 @@ If a local server cannot seek within a clip, the viewer retries just the selecte
 
 </details>
 
+## A robot lifts one carton. What is underneath?
+
+[![Side camera with two marked cartons under one gripper](docs/images/industry.jpg)](https://vision.atrn.ai/industry.html?lang=en#pick)
+
+* [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — At 6 s, switch from overhead to side. The browser counts visible pink marks in a rendered image. A fully hidden carton cannot be ruled out.
+* [Aisle width](https://vision.atrn.ai/industry.html?lang=en#aisle) — Slide a rack 60 cm into a 200 cm aisle. At ±5 cm the interval spans 135–145 cm. The simulated robot waits because it needs 140 cm including clearance. Try 55 cm instead.
+* [Line stop](https://vision.atrn.ai/industry.html?lang=en#stop) — The gate times out at 1.8 s. The lead carton stops at 2.5 s, confirmed at 3.0 s. Remove the log and the stop is still visible, but the evidence for checking the gate first disappears.
+
+The replay uses synthetic tracks and equipment events. These scenes require WebGL 2. They neither diagnose real equipment nor control a robot. Run the checks with `node --test industry-*.test.mjs`. The renderer includes [three.js r180 under MIT](three-LICENSE.txt).
+
 ## One walker, five tracking numbers
 
 In a selected four-second clip, one pedestrian received five different numbers at five one-second samples. Predicting where the box would move kept one number across all five. This offline experiment uses the same detections for both methods. The live demo still uses its existing tracker.

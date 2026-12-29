@@ -1,0 +1,566 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.35vw, 40px) 32px;
+  max-width: 1536px;
+  background: #0b1520;
+  color: #ecf5f7;
+  font:
+    15px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  --card: #111f2d;
+  --mute: #a9c0cd;
+  --edge: #304357;
+  --accent: #58dec3;
+  --tint: #183b3d;
+  --hot: #ffb37d;
+  --shadow: #08101b3d;
+  --soft: #1a2b3c;
+  color-scheme: dark;
+}
+html.day body {
+  --card: white;
+  --mute: #50657a;
+  --edge: #d2dfea;
+  --accent: #00665d;
+  --tint: #d9f1ed;
+  --hot: #af401c;
+  --shadow: #31496a0b;
+  --soft: #edf3f7;
+  color-scheme: light;
+}
+#industry {
+  font-variant-numeric: tabular-nums;
+}
+#industry :is(h1, h2, p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+#industry h1 {
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#industry p {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 5px;
+}
+#industry :is(input, button) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#industry button {
+  border: 1px solid transparent;
+  padding: 7px 12px;
+  min-height: 38px;
+  color: inherit;
+  font: inherit;
+  font-weight: 620;
+  background: transparent;
+  border-radius: 8px;
+  transition: background 0.14s;
+}
+#industry button:hover,
+#industry button:focus-visible {
+  background: var(--tint);
+  color: var(--accent);
+}
+#industry :focus-visible {
+  outline: 3px solid #3391fd;
+  outline-offset: 2px;
+}
+#stations {
+  display: flex;
+  border-bottom: 1px solid var(--edge);
+  gap: 18px;
+}
+#industry #stations button {
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--mute);
+  padding: 9px 5px;
+}
+#industry #stations [aria-pressed="true"] {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+#stations button::before {
+  content: attr(data-index);
+  font-size: 12px;
+  margin-right: 9px;
+  opacity: 0.7;
+  font-weight: 700;
+}
+#industry header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 108px;
+  padding: 16px 0;
+}
+#industry .switch {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 14px;
+}
+#industry #variants {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  flex-shrink: 0;
+}
+.switch button {
+  flex: auto;
+  white-space: nowrap;
+}
+#industry .switch [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+#bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(322px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+#bench > :is(section, aside),
+#fault {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px var(--shadow);
+  min-width: 0;
+  overflow: hidden;
+}
+#bench .world {
+  display: flex;
+  flex-direction: column;
+}
+.model {
+  position: relative;
+  background: #c4d4dc;
+  min-height: clamp(330px, 43vh, 520px);
+  flex: 1;
+  isolation: isolate;
+}
+.model canvas {
+  cursor: grab;
+  touch-action: none;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+.model canvas:active {
+  cursor: grabbing;
+}
+#type,
+#tools {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  background: #102438eb;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  border-radius: 9px;
+  font-weight: 600;
+}
+#type {
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+#tools {
+  right: 14px;
+  bottom: 14px;
+  gap: 2px;
+  font-size: 13px;
+}
+#industry #tools button {
+  min-width: 40px;
+  padding-inline: 10px;
+}
+#industry #tools button:not(:last-child) {
+  font-size: 17px;
+}
+.transport {
+  padding: 14px 18px 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#industry #play {
+  background: #006a61;
+  color: white;
+  min-width: 104px;
+  min-height: 44px;
+  font-size: 14px;
+}
+#industry #play:hover {
+  background: #02534b;
+}
+#industry small {
+  font-size: 12px;
+  line-height: 1.3;
+  display: block;
+  color: var(--mute);
+  font-weight: 620;
+}
+#time {
+  display: block;
+  min-width: 64px;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+#seek {
+  flex: 1;
+}
+#industry input {
+  margin: 0;
+  height: 32px;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.transport span,
+#jumps {
+  color: var(--mute);
+  font-size: 13px;
+}
+#jumps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 14px 14px;
+  gap: 6px;
+}
+#industry #jumps button {
+  border: 1px solid var(--edge);
+  line-height: 1.3;
+  padding: 7px 3px;
+}
+#industry #jumps button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: transparent;
+}
+#jumps b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+#industry aside {
+  padding: 14px;
+}
+#angles {
+  margin-bottom: 10px;
+}
+#feed {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #c8d6df;
+}
+#camera {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32vh;
+  object-fit: contain;
+}
+#lost:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #192f40;
+  color: #fff;
+}
+#evidence {
+  padding: 16px 3px 4px;
+  min-height: 139px;
+}
+#finding {
+  font-size: clamp(20px, 1.65vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  padding-top: 3px;
+  color: var(--accent);
+}
+#evidence[data-state="alert"] #finding {
+  color: var(--hot);
+}
+#evidence[data-state="unknown"] #finding {
+  color: var(--mute);
+}
+#calibration,
+#tracks {
+  padding: 8px 3px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+}
+#calibration label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(40px, 1fr) 62px;
+  gap: 10px;
+}
+#calibration output {
+  font-weight: 660;
+  text-align: right;
+}
+#chart {
+  display: block;
+  width: 100%;
+  height: 58px;
+}
+#traceKey {
+  color: var(--mute);
+  font-size: 12px;
+}
+#industry footer {
+  display: flex;
+  gap: 18px;
+  padding: 18px 2px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+#industry a {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 630;
+}
+#industry a:hover {
+  text-decoration: underline;
+}
+#industry details {
+  margin-right: auto;
+}
+#industry summary {
+  cursor: pointer;
+  font-weight: 620;
+  color: var(--mute);
+}
+#fault {
+  padding: 15px;
+}
+#industry [hidden] {
+  display: none !important;
+}
+@media (max-width: 1220px) {
+  #industry header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #bench {
+    gap: 12px;
+  }
+}
+@media (max-width: 950px) {
+  #bench {
+    grid-template-columns: minmax(0, 1.4fr) minmax(288px, 1fr);
+  }
+  #industry aside {
+    padding: 10px;
+  }
+  .transport {
+    padding: 10px;
+    gap: 9px;
+  }
+  #jumps {
+    padding: 0 10px 10px;
+  }
+  #industry header {
+    padding: 10px 0;
+  }
+  #industry h1 {
+    font-size: 23px;
+  }
+  #industry #play {
+    min-width: 86px;
+  }
+  #industry button {
+    padding-inline: 8px;
+  }
+  #evidence {
+    min-height: 136px;
+  }
+  #calibration label {
+    gap: 6px;
+  }
+}
+@media (max-width: 740px) {
+  #bench {
+    grid-template-columns: 1fr;
+  }
+  .model {
+    min-height: 0;
+    aspect-ratio: 1.77;
+    flex: none;
+  }
+  #industry footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #industry details {
+    flex-basis: 100%;
+  }
+  #industry #variants {
+    width: 100%;
+  }
+  #bench aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  #angles,
+  #calibration,
+  #tracks {
+    grid-column: 1/-1;
+  }
+  #angles {
+    margin: 0;
+  }
+  #industry #evidence {
+    padding: 0;
+    min-height: 0;
+  }
+  #industry #evidence p {
+    font-size: 13px;
+  }
+  #industry #finding {
+    font-size: 18px;
+  }
+  #stations {
+    gap: 0;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  #stations button::before {
+    display: none;
+  }
+  #industry header {
+    gap: 8px;
+  }
+  #industry h1 {
+    font-size: 21px;
+  }
+  #industry #guide {
+    line-height: 1.4;
+    font-size: 13px;
+  }
+  #type {
+    top: 7px;
+    left: 7px;
+    padding: 4px 7px;
+  }
+  #tools {
+    right: 7px;
+    bottom: 7px;
+  }
+  #jumps {
+    font-size: 12px;
+  }
+  #industry .switch {
+    font-size: 13px;
+  }
+  #industry #time {
+    font-size: 18px;
+    min-width: 54px;
+  }
+  #industry .transport span {
+    display: none;
+  }
+  #industry #variants button {
+    white-space: normal;
+    padding: 4px 6px;
+  }
+  #industry #stations button {
+    padding: 7px 3px;
+  }
+}
+@media (max-width: 375px) {
+  #industry #stations {
+    font-size: 12px;
+  }
+  #industry .switch {
+    font-size: 12px;
+  }
+  #industry #play {
+    min-width: 73px;
+    font-size: 12px;
+  }
+  .transport {
+    gap: 6px;
+  }
+  #industry #variants button {
+    padding-inline: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #industry button {
+    transition: none;
+  }
+}
+#industry #angles button:disabled {
+  cursor: default;
+}
+#industry #bench aside {
+  display: flex;
+  flex-direction: column;
+}
+#industry :is(#tracks, #calibration) {
+  margin-top: auto;
+}
+#industry #evidence {
+  min-height: 138px;
+}
+@media (max-width: 740px) {
+  #industry #bench aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  #industry #bench aside #evidence {
+    min-height: 110px;
+  }
+  #industry #tracks,
+  #industry #calibration {
+    margin-top: 0;
+  }
+  #industry #bench aside #feed {
+    width: 100%;
+  }
+  #industry #bench aside:has(#calibration:not([hidden])) #calibration {
+    grid-row: 1;
+    border: 0;
+    border-bottom: 1px solid var(--edge);
+    padding: 0 0 5px;
+  }
+  #industry #feed {
+    display: flex;
+    align-items: center;
+  }
+  #industry #angles {
+    grid-row: 1;
+    width: 100%;
+  }
+  #industry header {
+    min-height: 0;
+  }
+}
