@@ -354,8 +354,8 @@ function arch(x, w, y, z = 0) {
   box(fixed, ink, x, y - 0.156, z, 0.239, 0.18, 0.252);
   disk(fixed, cyan, x, y - 0.256, z, 0.073, 0.04);
 }
-function arm(x, z) {
-  let g = newgroup(dyn, x, 0, z);
+function arm(x, z, parent = dyn) {
+  let g = newgroup(parent, x, 0, z);
   disk(g, ink, 0, 0.116, 0, 0.468, 0.23);
   disk(g, hi, 0, 0.542, 0, 0.31, 0.688);
   disk(g, ink, 0, 0.87, 0, 0.335, 0.077);
@@ -857,3 +857,5 @@ export function init(canvas, inspection, reset, plus, minus, onLost) {
   resize();
   new ResizeObserver(resize).observe(main);
 }
+
+export { arm, belt, crate, box, disk, newgroup, label };

@@ -367,9 +367,9 @@ window.brief = (node, text, control) => {
       "検出か追跡を選択 → 遠くの人物を確認"
     ],
     "industry": [
-      "Choose a scene → compare camera views and conditions",
-      "장면 선택 → 카메라와 조건을 바꿔 비교",
-      "場面を選択 → カメラや条件を切り替えて比較"
+      "Follow the scene → check evidence → choose an action",
+      "장면 확인 → 근거 분석 → 조치 선택",
+      "場面を確認 → 根拠を分析 → 対応を選択"
     ],
     "warehouse": [
       "Pick a scene → check where boxes disagree",

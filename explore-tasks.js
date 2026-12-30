@@ -57,12 +57,12 @@ window.demoTasks = [
     to: "industry.html",
     tags: ["tracking", "channels"],
     kind: "study",
-    sources: "s",
-    aliases: "AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
+    sources: "ps",
+    aliases: "MPLog ARMBench LiDAR EnAS AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
     text: [
-      ["What stopped the conveyor?", "Replay three simulated inspections in 3D. Compare carton marks, aisle clearance and the first stop against a gate log."],
-      ["물류 라인이 어디서 멈췄을까요?", "3D 모의 실험에서 로봇이 집은 상자와 통로 폭을 살펴보고 첫 정지 시점과 분기판 기록을 대조합니다."],
-      ["物流ラインが止まったのはどこ？", "3Dシミュレーションで箱の印と通路幅を確認し、最初の停止とゲートの記録を照合します。"],
+      ["Should the robot proceed?", "Follow warehouse footage and 3D tracks. Review a pick, test aisle clearance and decide whether a pause warrants a callout."],
+      ["로봇이 멈추면 정비팀을 불러야 할까요?", "실제 영상과 3D로 물건의 이동, 통로의 여유 폭, 관절의 정지 구간을 확인하고 다음 조치를 선택하세요."],
+      ["ロボットが止まったら保守担当を呼ぶ？", "実映像と3Dで荷物の動き、通路の余裕、関節の停止を調べ、次の対応を選びます。"],
     ],
   },
   {

@@ -21,7 +21,7 @@ def public_path(url):
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
     if name in ("industry-pick.mjs", "industry-aisle.mjs", "industry-trace.mjs", "three-LICENSE.txt",
-                "research/motion-counts.json", "docs/images/watch-share.jpg", "sitemap.xml", "media/ceiling-bridge-04.png",
+                "research/industry-events.json", "research/motion-counts.json", "docs/images/watch-share.jpg", "sitemap.xml", "media/ceiling-bridge-04.png",
                 "favicon.ico", "favicon.svg", "apple-touch-icon.png"):
         return file
     if file.parent == ROOT and (
@@ -38,6 +38,8 @@ def public_path(url):
         return file
     if (file.parent == ROOT / "media" / "indoor" and file.suffix in (".mp4", ".jpg")
             and file.stem in {"r03", "r15", "r22", "r23", "r28", "r33"}):
+        return file
+    if file.parent == ROOT / "media" / "industry" and file.suffix in (".mp4", ".jpg", ".json"):
         return file
     if file.parent == ROOT / "media" / "warehouse":
         cameras = ("c00", "c03", "c16")

@@ -778,6 +778,7 @@ live.html
 media/SOURCES.ja.md
 media/SOURCES.ko.md
 media/SOURCES.md
+media/industry/README.md
 offline.py
 operations.py
 outputs/GMDCSA24-PILOT.ja.md
@@ -1084,6 +1085,10 @@ research/indoor_windows.py
 research/industrial-scores.json
 research/industrial-truth.json
 research/industrial_eval.py
+research/industry_cloud.py
+research/industry_events.py
+research/industry_pick.py
+research/industry_sort.py
 research/jetson.py
 research/lab-requirements.txt
 research/locked.py
@@ -1370,6 +1375,10 @@ test_indoor_release.py
 test_indoor_score.py
 test_indoor_windows.py
 test_industrial.py
+test_industry_cloud.py
+test_industry_events.py
+test_industry_pick.py
+test_industry_sort.py
 test_journal.py
 test_lab.py
 test_local_playback.py

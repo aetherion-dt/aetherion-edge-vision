@@ -695,9 +695,9 @@
     if (factory) {
       factory.href = "industry.html?lang=" + lang;
       factory.textContent = t(
-        "3D factory · Inspect picks, aisles and conveyor stops →",
-        "3D 공장 · 로봇 집기, 통로 폭, 라인 정지 비교 →",
-        "3D工場 · ピッキング、通路幅、ライン停止を検証 →",
+        "Warehouse footage + 3D · Decide what to do next →",
+        "공장·물류 영상과 3D로 로봇의 다음 행동 판단하기 →",
+        "物流現場の映像と3Dからロボットの次の動作を判断 →",
       );
     }
     const motionStudy = $("motionStudyLink");

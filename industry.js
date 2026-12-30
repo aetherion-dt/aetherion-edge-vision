@@ -1,3 +1,4 @@
+import { field } from "./industry-field.js";
 import { review, recording } from "./industry-trace.mjs";
 
 if (location.origin === "https://vision.atrn.ai") void import("./visits.js");
@@ -483,7 +484,7 @@ function trace() {
   );
 }
 function update() {
-  if (!available) return;
+  if (!available || !inSim) return;
   write("time", duration(time));
   $("seek").value = time;
   write(
@@ -542,7 +543,16 @@ function configure(next, variant, keep = false) {
 }
 function route() {
   const target = location.hash.slice(1);
-  configure(scenes.includes(target) ? target : "pick", "test");
+  const current = scenes.includes(target) ? target : "pick";
+  if (inSim) configure(current, "test");
+  else {
+    scene = current;
+    mode = "test";
+    camera = 0;
+    record = recording("test");
+    labels();
+    field.open(current);
+  }
 }
 function fail() {
   pause();
@@ -599,25 +609,56 @@ $("play").onclick = () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) jump(time);
 });
+let inSim = false;
+function modeLabels() {
+  write("observed", t("Footage + 3D", "실제 영상 + 3D", "実映像＋3D"));
+  write("simulated", t("Simulation", "조건 시뮬레이션", "シミュレーション"));
+  $("observed").setAttribute("aria-pressed", !inSim);
+  $("simulated").setAttribute("aria-pressed", inSim);
+}
+async function openMode(sim) {
+  pause();
+  field.close();
+  inSim = sim;
+  modeLabels();
+  $("field").hidden = sim;
+  $("synthetic").hidden = !sim;
+  $("simulationNotes").hidden = !sim;
+  route();
+  if (sim && !available)
+    try {
+      graphics = await import("./industry-scene.js");
+      if (!inSim || available) return;
+      graphics.init(
+        $("scene"),
+        $("camera"),
+        $("home"),
+        $("plus"),
+        $("minus"),
+        fail,
+      );
+      available = true;
+      configure(scene, mode, true);
+    } catch (error) {
+      console.error(error);
+      fail();
+    }
+}
+function switchMode(sim) {
+  if (sim === inSim) return;
+  const url = new URL(location.href);
+  if (sim) url.searchParams.set("view", "sim");
+  else url.searchParams.delete("view");
+  history.replaceState(history.state, "", url);
+  openMode(sim);
+}
+$("observed").onclick = () => switchMode(false);
+$("simulated").onclick = () => switchMode(true);
 addEventListener("hashchange", route);
 addEventListener("visionlanguage", () => {
+  modeLabels();
   labels();
-  update();
+  if (inSim) update();
+  else field.translate();
 });
-route();
-try {
-  graphics = await import("./industry-scene.js");
-  graphics.init(
-    $("scene"),
-    $("camera"),
-    $("home"),
-    $("plus"),
-    $("minus"),
-    fail,
-  );
-  available = true;
-  configure(scene, mode, true);
-} catch (error) {
-  console.error(error);
-  fail();
-}
+openMode(new URL(location.href).searchParams.get("view") === "sim");

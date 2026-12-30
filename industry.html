@@ -7,99 +7,108 @@
     <title>Factory and warehouse vision in 3D · Aetherion Edge Vision</title>
     <meta
       name="description"
-      content="Replay three synthetic inspections. Count visible carton marks, measure an aisle from a calibrated overhead view and trace a conveyor stop against a simulated gate log."
+      content="Follow a package, measure warehouse clearance and review a sorting robot pause. Replay recorded video with synchronized 3D models, compare camera labels and inspect separate conveyor logs."
     />
     <meta property="og:url" content="https://vision.atrn.ai/industry.html" />
     <link rel="canonical" href="https://vision.atrn.ai/industry.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="industry.css" />
+    <link rel="stylesheet" href="industry-field.css" />
   </head>
   <body>
     <main id="industry" translate="no">
-      <nav id="stations">
-        <button></button><button></button><button></button>
-      </nav>
-      <header>
-        <div>
-          <h1 id="question"></h1>
-          <p id="guide"></p>
-        </div>
-        <div id="variants" class="switch">
+      <div class="choice">
+        <nav id="stations">
           <button></button><button></button><button></button>
+        </nav>
+        <div class="switch" id="sourceMode">
+          <button id="observed"></button><button id="simulated"></button>
         </div>
-      </header>
-      <div id="fault" hidden role="alert">
-        <p></p>
-        <button id="reload"></button>
       </div>
-      <div id="bench">
-        <section class="world">
-          <div class="model">
-            <canvas id="scene" tabindex="0"></canvas>
-            <span id="type"></span>
-            <div id="tools">
-              <button id="plus">＋</button><button id="minus">−</button
-              ><button id="home"></button>
-            </div>
+      <div id="field"></div>
+      <div id="synthetic" hidden>
+        <header>
+          <div>
+            <h1 id="question"></h1>
+            <p id="guide"></p>
           </div>
-          <div class="transport">
-            <button id="play"></button>
-            <div><small id="elapsed"></small><b id="time"></b></div>
-            <input
-              id="seek"
-              type="range"
-              min="0"
-              max="12"
-              step=".1"
-              value="6"
-            />
-            <span>12 s</span>
-          </div>
-          <div id="jumps">
+          <div id="variants" class="switch">
             <button></button><button></button><button></button>
           </div>
-        </section>
-        <aside>
-          <div id="angles" class="switch">
-            <button></button><button></button>
-          </div>
-          <div id="feed">
-            <canvas id="camera"></canvas><span id="lost" hidden></span>
-          </div>
-          <div id="evidence">
-            <small id="metric"></small>
-            <h2 id="finding" role="status"></h2>
-            <p id="reason"></p>
-          </div>
-          <div id="calibration" hidden>
-            <label
-              ><span id="move"></span
-              ><input
+        </header>
+        <div id="fault" hidden role="alert">
+          <p></p>
+          <button id="reload"></button>
+        </div>
+        <div id="bench">
+          <section class="world">
+            <div class="model">
+              <canvas id="scene" tabindex="0"></canvas>
+              <span id="type"></span>
+              <div id="tools">
+                <button id="plus">＋</button><button id="minus">−</button
+                ><button id="home"></button>
+              </div>
+            </div>
+            <div class="transport">
+              <button id="play"></button>
+              <div><small id="elapsed"></small><b id="time"></b></div>
+              <input
+                id="seek"
                 type="range"
                 min="0"
-                max="120"
-                step="5"
-                value="90"
-                id="shift" /><output for="shift"></output
-            ></label>
-            <label
-              ><span id="tolerance"></span
-              ><input
-                type="range"
-                min="0"
-                max="15"
-                value="5"
-                id="error" /><output for="error"></output
-            ></label>
-          </div>
-          <div id="tracks" hidden>
-            <svg id="chart" viewBox="0 0 300 58" aria-hidden="true"></svg>
-            <div id="traceKey"></div>
-          </div>
-        </aside>
+                max="12"
+                step=".1"
+                value="6"
+              />
+              <span>12 s</span>
+            </div>
+            <div id="jumps">
+              <button></button><button></button><button></button>
+            </div>
+          </section>
+          <aside>
+            <div id="angles" class="switch">
+              <button></button><button></button>
+            </div>
+            <div id="feed">
+              <canvas id="camera"></canvas><span id="lost" hidden></span>
+            </div>
+            <div id="evidence">
+              <small id="metric"></small>
+              <h2 id="finding" role="status"></h2>
+              <p id="reason"></p>
+            </div>
+            <div id="calibration" hidden>
+              <label
+                ><span id="move"></span
+                ><input
+                  type="range"
+                  min="0"
+                  max="120"
+                  step="5"
+                  value="90"
+                  id="shift" /><output for="shift"></output
+              ></label>
+              <label
+                ><span id="tolerance"></span
+                ><input
+                  type="range"
+                  min="0"
+                  max="15"
+                  value="5"
+                  id="error" /><output for="error"></output
+              ></label>
+            </div>
+            <div id="tracks" hidden>
+              <svg id="chart" viewBox="0 0 300 58" aria-hidden="true"></svg>
+              <div id="traceKey"></div>
+            </div>
+          </aside>
+        </div>
       </div>
       <footer>
-        <details>
+        <details id="simulationNotes" hidden>
           <summary id="how"></summary>
           <p id="limits"></p>
         </details>

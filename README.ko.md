@@ -42,15 +42,17 @@
 
 </details>
 
-## 로봇이 집어 든 상자 아래에는 무엇이 있을까요?
+## 카메라에 잡힌 장면을 보고 어떤 조치를 할까요?
 
-[![집게 아래 겹친 상자 두 개와 측면 카메라가 찾은 표식](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko#pick)
+[![물류센터 영상에서 추적한 붉은 포장과 3D 모델의 같은 위치](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko#pick)
 
-* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 6초에서 위와 옆을 번갈아 보세요. 브라우저가 렌더링한 영상에서 분홍색 표식을 셉니다. 완전히 가려진 상자는 구분할 수 없습니다.
-* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 200 cm 통로에서 선반을 60 cm 옮기면 오차 ±5 cm를 고려한 폭은 135~145 cm입니다. 여유 폭까지 140 cm가 필요한 로봇은 대기합니다. 선반 이동을 55 cm로 바꿔 보세요.
-* [라인 정지](https://vision.atrn.ai/industry.html?lang=ko#stop) — 분기판 응답이 1.8초에 지연되고 선두 상자는 2.5초에 멈춥니다. 정지를 확인한 시각은 3.0초입니다. 설비 기록을 끄면 정지 시각은 남지만 분기판부터 점검할 근거는 사라집니다.
+* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 화면에서 가장 큰 빨간 물체와 이동 경로로 찾은 물체가 다릅니다. 별도 작업을 네 방향에서 확인하고 재고를 차감해도 될지 판단하세요.
+* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 첫 장면에서 팔레트가 튀어나와 중심선 기준 가용 폭이 115cm로 줄었습니다. 로봇 폭을 바꾸고 제안된 우회선이 네 구간을 모두 지나는지 확인하세요.
+* [로봇 정지](https://vision.atrn.ai/industry.html?lang=ko#stop) — 9.2초에 다시 움직이는 관절을 추적해 보세요. 별도 컨베이어 기록에서 정지 시간만 보고 출동하면 어떤 문제가 생기는지 확인합니다.
 
-위치 기록과 설비 신호는 합성 데이터입니다. WebGL 2가 필요하며 실제 장비를 진단하거나 제어하지 않습니다. `node --test industry-*.test.mjs`로 검사할 수 있습니다. [three.js r180의 MIT 라이선스](three-LICENSE.txt)를 포함합니다.
+공개 기록을 재생합니다. 통로는 라이다 실측값을 쓰고, 나머지 두 장면의 깊이는 설명용입니다. 실제 설비에는 명령을 보내지 않습니다.
+
+[모의 실험에서 조건 변경](https://vision.atrn.ai/industry.html?lang=ko&view=sim#pick) · [자료 출처·이용 조건·재현 방법](media/industry/README.md) · 3D 렌더링 [three.js r180 · MIT](three-LICENSE.txt)
 
 ## 한 사람에게 번호가 다섯 개 붙은 이유
 

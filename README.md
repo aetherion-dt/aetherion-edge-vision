@@ -42,15 +42,17 @@ If a local server cannot seek within a clip, the viewer retries just the selecte
 
 </details>
 
-## A robot lifts one carton. What is underneath?
+## What did the camera see, and what should happen next?
 
-[![Side camera with two marked cartons under one gripper](docs/images/industry.jpg)](https://vision.atrn.ai/industry.html?lang=en#pick)
+[![The same red package in a warehouse recording and its 3D model](docs/images/industry.jpg)](https://vision.atrn.ai/industry.html?lang=en#pick)
 
-* [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — At 6 s, switch from overhead to side. The browser counts visible pink marks in a rendered image. A fully hidden carton cannot be ruled out.
-* [Aisle width](https://vision.atrn.ai/industry.html?lang=en#aisle) — Slide a rack 60 cm into a 200 cm aisle. At ±5 cm the interval spans 135–145 cm. The simulated robot waits because it needs 140 cm including clearance. Try 55 cm instead.
-* [Line stop](https://vision.atrn.ai/industry.html?lang=en#stop) — The gate times out at 1.8 s. The lead carton stops at 2.5 s, confirmed at 3.0 s. Remove the log and the stop is still visible, but the evidence for checking the gate first disappears.
+* [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — The biggest red patch and the predicted path disagree. Compare four cameras on another pick before changing stock.
+* [Aisle clearance](https://vision.atrn.ai/industry.html?lang=en#aisle) — Change the robot width. A pallet cuts the centred corridor to 115 cm in the opening scan. Check the proposed offset across all four distance bands.
+* [Robot pause](https://vision.atrn.ai/industry.html?lang=en#stop) — Track a joint that moves again at 9.2 s. Check why a timer alone generates too many callouts using a separate conveyor dataset.
 
-The replay uses synthetic tracks and equipment events. These scenes require WebGL 2. They neither diagnose real equipment nor control a robot. Run the checks with `node --test industry-*.test.mjs`. The renderer includes [three.js r180 under MIT](three-LICENSE.txt).
+These are recorded replays. Only the aisle includes measured depth. The other two models use illustrative depth. No equipment is controlled.
+
+[Change conditions in simulation](https://vision.atrn.ai/industry.html?lang=en&view=sim#pick) · [Data, licenses and reproduction](media/industry/README.md) · 3D rendering [three.js r180 · MIT](three-LICENSE.txt)
 
 ## One walker, five tracking numbers
 
