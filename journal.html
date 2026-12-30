@@ -283,7 +283,7 @@
       selection = 0,
       dirty = false;
     const date = (t) => new Date(t * 1000).toLocaleString("ko-KR");
-    const leave = () => !dirty || confirm("저장하지 않은 검토를 닫을까요?");
+    const leave = () => !dirty || confirm("검토 내용을 저장하지 않고 닫을까요?");
     for (const id of ["note", "decision"])
       $(id).oninput = () => {
         dirty = true;

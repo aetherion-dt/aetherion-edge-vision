@@ -20,7 +20,7 @@
 
 *원본 4편에서 발췌한 프레임을 축소한 실제 라이브러리 화면.* [domdomegg · ŠJů, Wikimedia Commons · Frank Vincentz · Lukas Sevcik · CC BY-SA 4.0](../../media/SOURCES.ko.md#distance)
 
-**줄여 보면 안전모는 몇 픽셀일까요?** SARD v1의 주석을 너비 640픽셀로 환산하면 안전모 높이 중앙값이 **7.67픽셀**입니다. 주석 2,245,512개 중 8픽셀 미만인 비율은 50.94%입니다. 아래쪽 끝 픽셀까지 세면 46.22%로 달라집니다. 같은 대상을 여러 프레임에 걸쳐 표시한 주석도 포함합니다. [너비와 집계 기준 바꾸기](https://vision.atrn.ai/inputs.html?view=scale&width=640&limit=8&lang=ko) · [계산 가정과 자료](../input-resolution.ko.md)
+**줄여 보면 화면 속 안전모의 높이는 몇 픽셀일까요?** SARD v1의 주석을 너비 640픽셀로 환산하면 안전모 높이 중앙값이 **7.67픽셀**입니다. 주석 2,245,512개 중 8픽셀 미만인 비율은 50.94%입니다. 아래쪽 끝 픽셀까지 세면 46.22%로 달라집니다. 같은 대상을 여러 프레임에 걸쳐 표시한 주석도 포함합니다. [너비와 집계 기준 바꾸기](https://vision.atrn.ai/inputs.html?view=scale&width=640&limit=8&lang=ko) · [계산 가정과 자료](../input-resolution.ko.md)
 
 <details>
 <summary><strong>무엇을 새 평가에 쓸 수 있을까요?</strong></summary>

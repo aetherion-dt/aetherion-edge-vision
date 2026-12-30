@@ -5,7 +5,7 @@ const WorkerResults = (() => {
     recorded: ["Recorded comparison", "사전 측정 결과", "計測済みの結果"],
     heading: [
       "What changes when pose runs on its own worker?",
-      "자세 추론을 분리하면 다른 채널은 어떻게 달라질까요?",
+      "자세를 따로 분석하면 다른 채널의 처리 속도도 달라질까요?",
       "姿勢専用のワーカーで、ほかのチャンネルはどう変わる？",
     ],
     intro: [

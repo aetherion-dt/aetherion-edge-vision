@@ -51,7 +51,7 @@ function layout() {
  <details id="trayNotes"><summary>${t("How the comparison works", "전후 비교 방법과 한계", "比較方法と限界")}</summary>
  <p id="traySamples"></p><p>${t(
    "The dashed line marks the comparison area. The handoff check uses the wrist appearance model, jaw positions, depth and front motion. The bin check uses separate rules on one fixed patch per layout. The operator’s result is only a reference.",
-   "점선 안이 분류함에서 비교할 부분입니다. 먼저 손목 영상 모델과 집게 위치, 깊이, 정면 영상의 움직임으로 인계를 확인합니다. 분류함은 배치마다 정해 둔 영역을 따로 봅니다. 원본의 성공 기록은 결과를 대조할 때만 씁니다.",
+   "점선 안이 분류함에서 비교할 부분입니다. 먼저 손목 영상 모델과 집게 위치, 깊이, 정면 영상의 움직임으로 인계를 확인합니다. 분류함은 배치마다 정해 둔 영역을 따로 봅니다. 원본에 기록된 성공 여부는 결과를 대조할 때만 씁니다.",
    "映像の破線は比較範囲です。手首の映像モデル、グリッパー位置、深度、正面の動きで受け渡しを確認。箱は配置別の固定領域で別の条件を使い、記録上の成否は照合だけに使います。",
  )}</p>
  <p>${t(
@@ -308,12 +308,12 @@ function finding(report, trace) {
       areaDelta < 0
         ? t(
             "The right jaw carried and released. Less black is visible overall, yet some newly dark points moved closer to the camera.",
-            "케이블을 옮긴 뒤 오른쪽 집게가 열렸습니다. 검은 부분의 전체 면적은 줄었지만 새로 검게 변한 곳 중 일부는 카메라에 가까워졌습니다.",
+            "케이블을 옮긴 뒤 로봇이 오른쪽 집게를 벌렸습니다. 검은 부분의 전체 면적은 줄었지만 새로 검게 변한 곳 중 일부는 카메라에 가까워졌습니다.",
             "右手が運んでから開きました。全体の黒い面積は減っても、新たに黒くなりカメラにも近づいた部分があります。",
           )
         : t(
             "The right jaw carried and opened. Part of the bin turned darker and closer in the same place.",
-            "케이블을 옮긴 뒤 오른쪽 집게가 열렸습니다. 통 안에서 새로 검게 변한 곳이 카메라에 더 가까워졌습니다.",
+            "케이블을 옮긴 뒤 로봇이 오른쪽 집게를 벌렸습니다. 통 안에서 새로 검게 변한 곳이 카메라에 더 가까워졌습니다.",
             "右手が運んで開いた後、箱の同じ場所が新たに黒くなり、カメラにも近づきました。",
           ),
       t(
@@ -333,7 +333,7 @@ function finding(report, trace) {
       : trace.open == null
         ? t(
             "A carry followed by a release was not confirmed.",
-            "옮긴 뒤 집게를 열었다는 근거가 부족합니다.",
+            "케이블을 옮긴 뒤 집게를 벌렸는지는 확인되지 않습니다.",
             "運んでから開いたことを確認できません。",
           )
         : t(

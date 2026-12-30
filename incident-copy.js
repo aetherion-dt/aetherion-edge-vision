@@ -129,7 +129,7 @@ const lines = {
   miss: ["Miss", "놓침", "見逃し"],
   truckTitle: [
     "Two detections. One borderline overlap.",
-    "같은 트럭인데 한쪽만 기준을 넘을까요?",
+    "같은 트럭을 찾았는데 왜 한쪽만 기준을 넘었을까요?",
     "同じトラックでも枠の重なりは異なります。",
   ],
   cutoff: ["Overlap cutoff", "겹침 기준", "重なりの基準"],

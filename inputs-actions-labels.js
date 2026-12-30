@@ -3,7 +3,7 @@ Object.assign(window.inputLabels, {
   actions: ["Action recognition", "동작 구분", "動作の分類"],
   actionHeading: [
     "Can a short history tell four actions apart?",
-    "짧은 동작 기록이 네 행동을 구분하는 데 도움이 될까요?",
+    "직전 움직임까지 보면 네 가지 동작을 구분하기 쉬울까요?",
     "直前の動きを見ると4つの動作を区別できる？",
   ],
   transferHeading: [
@@ -99,7 +99,7 @@ Object.assign(window.inputLabels, {
   ],
   actionMatrix: [
     "Where did the predictions go?",
-    "어떤 동작으로 혼동했을까요?",
+    "어떤 동작으로 잘못 알아봤을까요?",
     "何と取り違えたか",
   ],
   actionExplain: [

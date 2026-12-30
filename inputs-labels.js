@@ -28,7 +28,7 @@ window.inputLabels = {
   results: ["Results", "계산 결과", "結果"],
   siteBadge: [
     "Calculated from annotations",
-    "주석으로 계산",
+    "기록된 좌표로 계산",
     "注釈データから算出",
   ],
   scope: [
@@ -38,12 +38,12 @@ window.inputLabels = {
   ],
   scaleTitle: [
     "How many pixels tall is a hard hat?",
-    "화면 속 안전모는 몇 픽셀일까요?",
+    "화면 속 안전모의 높이는 몇 픽셀일까요?",
     "ヘルメットは縦何ピクセルに映る？",
   ],
   scaleIntro: [
     "Change the image width to see how small each annotated object would appear. The calculation uses box coordinates alone.",
-    "화면의 가로 길이를 바꾸면 안전모와 사람이 얼마나 작아질까요? 주석에 기록된 좌표만으로 높이를 계산합니다.",
+    "영상 너비를 줄이면 안전모나 사람이 얼마나 작게 보일까요? 영상에 표시해 둔 위치와 크기를 바탕으로 계산합니다.",
     "画像の幅を変えると、ヘルメットや人はどれくらい小さく映るでしょうか。注釈に記録された座標だけを使って高さを計算します。",
   ],
   object: ["Object", "대상", "対象"],
@@ -51,7 +51,7 @@ window.inputLabels = {
   person: ["Person", "사람", "人"],
   threshold: [
     "Count heights below",
-    "이 높이 미만을 집계",
+    "이보다 작으면 집계",
     "この高さ未満を集計",
   ],
   sample: ["Annotation file", "주석 파일", "注釈ファイル"],
@@ -62,7 +62,7 @@ window.inputLabels = {
     "여백을 제외한 영상 크기",
     "余白を除いた画像サイズ",
   ],
-  ruler: ["Median box height", "상자 높이 중앙값", "枠の高さの中央値"],
+  ruler: ["Median box height", "표시 영역 높이의 중앙값", "枠の高さの中央値"],
   ref: ["on the assumed grid", "가정한 원본 좌표 기준", "想定した元画像の座標"],
   q10: ["10th percentile", "하위 10% 지점", "10パーセンタイル"],
   q90: ["90th percentile", "하위 90% 지점", "90パーセンタイル"],
@@ -78,17 +78,17 @@ window.inputLabels = {
   smaller: ["Share below", "이 높이 미만", "この高さ未満の割合"],
   widths: [
     "What if we keep more pixels?",
-    "더 크게 입력하면 얼마나 달라질까요?",
+    "입력 해상도를 높이면 얼마나 달라질까요?",
     "入力画像の幅を広げると？",
   ],
   tryWidth: [
     "Select a column to change the width.",
-    "막대를 선택하면 영상의 가로 길이가 바뀝니다.",
+    "막대를 누르면 해당 너비로 영상을 줄였을 때의 결과가 나옵니다.",
     "棒を選ぶと画像の幅が変わります。",
   ],
   contribution: [
     "A row can describe the same object at a different moment. The percentage counts rows. It cannot tell us how many objects a model will miss.",
-    "같은 물체가 여러 시점에 반복될 수 있습니다. 이 비율은 주석 행을 센 값입니다. 모델이 얼마나 놓치는지는 알 수 없습니다.",
+    "같은 물체가 여러 장면에 나오면 그때마다 한 번씩 셉니다. 이 비율만으로는 모델이 몇 번 놓쳤는지 알 수 없습니다.",
     "同じ被写体でも時点ごとに別の行として数えます。この割合から、モデルの見逃し率はわかりません。",
   ],
   rowWeights: ["All rows pooled", "전체 행 기준", "全行をまとめた割合"],
@@ -104,7 +104,7 @@ window.inputLabels = {
   ],
   fileBalance: [
     "Across all nine files, the pooled rate gives more weight to files with more annotations. The simple average gives each file one vote. A file may contain multiple scenes.",
-    "9개 파일을 합쳐 계산하면 주석 행이 많은 파일의 영향이 커집니다. 단순 평균은 각 파일의 비율을 같은 비중으로 반영합니다. 한 파일에 여러 장면이 있을 수 있습니다.",
+    "9개 파일을 합산하면 표시된 물체가 많은 파일이 결과에 더 큰 영향을 줍니다. 단순 평균은 각 파일의 비율을 같은 비중으로 반영합니다. 한 파일에 여러 장면이 있을 수 있습니다.",
     "全9ファイルをまとめると、注釈の行数が多いファイルほど結果に強く影響します。単純平均では各ファイルの重みを同じにします。1ファイルに複数の場面が含まれる可能性があります。",
   ],
   endpoint: ["Count the last pixel too", "끝 픽셀 포함", "終点の画素も含める"],
@@ -130,7 +130,7 @@ window.inputLabels = {
   ],
   fileTitle: [
     "Do the nine files look alike?",
-    "파일에 따라 크기가 다를까요?",
+    "파일마다 크기가 얼마나 다를까요?",
     "ファイルごとに大きさは違う？",
   ],
   fileIntro: [
@@ -180,7 +180,7 @@ window.inputLabels = {
   ],
   caveat: [
     "The table counts annotation rows, including repeated observations. We do not associate a helmet with a person, estimate compliance or display the underlying SARD videos.",
-    "같은 대상이 여러 번 등장해도 주석 행마다 따로 셉니다. 안전모와 특정 사람을 연결하거나 착용률을 추정하지 않습니다. SARD의 원본 영상은 사용하지 않았습니다.",
+    "같은 대상이 여러 번 등장해도 기록된 위치마다 따로 셉니다. 안전모와 특정 사람을 연결하거나 착용률을 추정하지 않습니다. SARD의 원본 영상은 사용하지 않았습니다.",
     "同じ対象が何度も登場しても、注釈行ごとに数えます。ヘルメットと個人の対応付けや着用率の推定は行いません。SARDの元映像は使用していません。",
   ],
   otherClips: [
@@ -190,7 +190,7 @@ window.inputLabels = {
   ],
   separate: [
     "These licensed videos are independent of the annotation files. Open one to run an AI model in this browser.",
-    "위 주석 자료와 별개로 이용 허가를 확인한 영상입니다. 하나를 열어 브라우저에서 직접 모델을 실행해 보세요.",
+    "앞서 분석한 자료와는 별도로 이용 허가를 확인한 영상입니다. 하나를 열어 브라우저에서 직접 모델을 실행해 보세요.",
     "上の注釈データとは別に、利用条件を確認した映像です。1本選んで、ブラウザ上でモデルを実行してみましょう。",
   ],
   rail: [

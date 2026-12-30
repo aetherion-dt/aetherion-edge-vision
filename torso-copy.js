@@ -26,7 +26,7 @@ export const words = {
   ],
   intro: [
     "Do the shoulders and hips stay in place if you shift the image by four pixels?",
-    "영상을 4픽셀씩 옮기면 어깨와 골반을 같은 위치에서 찾을까요?",
+    "사진을 4픽셀 옮겨도 어깨와 골반을 제대로 찾을까요?",
     "映像を4画素ずつずらしても、肩と腰を同じ位置に推定できるでしょうか。",
   ],
   tool: ["All live tools", "실시간 분석 도구", "リアルタイム解析へ"],

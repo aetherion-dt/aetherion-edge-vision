@@ -175,7 +175,7 @@ ${table(
     pct((2 * a) / (2 * a + b + c)),
   ]),
 )}
-<p>${t("Separate CNN on annotated crops only. 438 of 473 correct. Detector training overlap is unknown.", "정답 영역만 분류한 별도 CNN은 473개 중 438개 정답입니다. 탐지기 학습 자료와의 중복 여부는 미확인입니다.", "正解領域のみを分類した別のCNNは473件中438件正解。検出器の学習データとの重複は未確認です。")}</p><a href="outputs/safety.json">Construction-PPE · JSON ↗</a></section></div>
+<p>${t("Separate CNN on annotated crops only. 438 of 473 correct. Detector training overlap is unknown.", "미리 표시한 영역만 별도의 CNN으로 분류했을 때 473개 중 438개를 맞혔습니다. 검출기 학습에 쓰인 자료와 겹치는지는 확인되지 않았습니다.", "正解領域のみを分類した別のCNNは473件中438件正解。検出器の学習データとの重複は未確認です。")}</p><a href="outputs/safety.json">Construction-PPE · JSON ↗</a></section></div>
 <section class="card2 pad"><h2>GMDCSA-24　/　160</h2><p>${t("Source links only. Search metadata by action or object. Opening a result contacts GitHub.", "원본 링크 목록입니다. 행동·물체 태그를 검색하세요. 선택 시 GitHub로 이동합니다.", "原本へのリンク集です。動作・物体タグで検索できます。選択時にGitHubに移動します。")}</p>
 <input id="query" type="search" placeholder="${t("fall, sit, bed…", "쓰러짐, 앉기, 침대…", "転倒、着座、ベッド…")}"> <output id="total"></output><div id="clips"></div><p><a href="https://zenodo.org/records/12921216">Alam et al. · v2.0 · CC BY 4.0 ↗</a></p></section>`;
     controls.forEach((id, i) => {

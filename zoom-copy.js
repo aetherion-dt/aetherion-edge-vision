@@ -22,7 +22,7 @@
     afterProposal: ["After zoom", "확대 후 후보", "拡大後の候補"],
     title: [
       "Where would you look next?",
-      "한 곳만 더 본다면 어디일까요?",
+      "한 곳만 더 살펴본다면 어디를 고르시겠어요?",
       "もう一度見るなら、どこを拡大する？",
     ],
     lab: ["One more look", "한 번 더 확대", "もう一度拡大"],
@@ -87,7 +87,7 @@
       "拡大したい場所を選べます",
     ],
     activity: ["Motion map", "움직임", "動きの分布"],
-    ref: ["Reference boxes", "정답 상자", "正解枠"],
+    ref: ["Reference boxes", "기준 영역", "正解枠"],
     detail: ["Selected area", "선택한 구역", "選んだ範囲"],
     extent: ["Fit crop", "구역 전체", "範囲全体"],
     fit: ["Focus on boxes", "상자 확대", "枠を拡大"],
@@ -124,7 +124,7 @@
     ranked: ["Region {0} selected", "{0}번 구역 선택", "選んだ区画は{0}番"],
     compareLearn: [
       "Can the selector handle a different scene? →",
-      "처음 보는 장면에서도 잘 고를까요? →",
+      "처음 보는 장면에서도 확대할 곳을 잘 고를까요? →",
       "初めての場面でも選べる？ →",
     ],
     failedLearn: [
@@ -135,7 +135,7 @@
     all: ["All 15", "15곳 전체", "全15か所"],
     fromFull: ["Full pass", "전체 검출", "全体で検出"],
     fromCrop: ["Added on crop", "확대 후 추가", "拡大で追加"],
-    extra: ["Unmatched", "정답과 불일치", "不一致"],
+    extra: ["Unmatched", "기준과 불일치", "不一致"],
     region: ["Region", "구역", "範囲"],
     prev: ["Previous region", "이전 구역", "前の範囲"],
     next: ["Next region", "다음 구역", "次の範囲"],
@@ -156,7 +156,7 @@
     ],
     credits: [
       "Synthetic frames and annotations",
-      "합성 장면과 정답 상자 출처",
+      "합성 장면과 기준 영역 출처",
       "合成映像と正解枠の出典",
     ],
     changes: [
@@ -187,12 +187,12 @@
     calls: ["{0} model passes", "모델 실행 {0}회", "モデル実行 {0}回"],
     refSummary: [
       "{0} of {1} references missed · {2} unmatched",
-      "정답 {1}개 중 {0}개 놓침 · 불일치 {2}개",
+      "기준 영역 {1}개 중 {0}개 놓침 · 불일치 {2}개",
       "正解{1}件中{0}件を見逃し · 不一致{2}件",
     ],
     localSummary: [
       "No reference labels. Boxes are not unique people.",
-      "정답 없음 · 상자 수는 고유 인원수가 아닙니다.",
+      "기준 표시 없음 · 한 사람이 여러 번 표시될 수 있습니다.",
       "正解なし · 枠数は実人数とは限りません。",
     ],
     sampleTag: [
@@ -202,12 +202,12 @@
     ],
     moreInfo: [
       "Score ≥ {0} · IoU ≥ 0.50 · Match each reference once.",
-      "점수 ≥ {0} · IoU ≥ 0.50 · 정답 한 곳에 상자 한 개만 연결합니다.",
+      "점수 ≥ {0} · IoU ≥ 0.50 · 기준 영역 한 곳에 상자 한 개만 연결합니다.",
       "スコア{0}以上、IoU 0.50以上。1つの正解枠に対応するのは最大1件です。",
     ],
     ownInfo: [
       "Score ≥ {0} · No reference labels for your media.",
-      "점수 ≥ {0} · 사용자 영상에는 정답 상자가 없습니다.",
+      "점수 ≥ {0} · 사용자 영상에는 기준 영역이 없습니다.",
       "スコア{0}以上。手元の映像には正解枠がありません。",
     ],
     caution: [

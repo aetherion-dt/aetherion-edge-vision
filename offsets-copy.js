@@ -6,7 +6,7 @@ window.OffsetsWords = {
   ],
   title: [
     "Two cameras. Same moment?",
-    "두 카메라, 같은 순간일까요?",
+    "두 카메라가 같은 순간을 찍었을까요?",
     "2台のカメラ、同じ瞬間？",
   ],
   share: ["Copy link", "링크 복사", "リンクをコピー"],
@@ -188,7 +188,7 @@ window.OffsetsWords = {
   sources: ["Sources and edits", "출처와 편집 내역", "出典と編集内容"],
   question: [
     "Which clock brings more starts together?",
-    "어느 기준에서 동작 시작이 더 자주 겹칠까요?",
+    "어느 시계를 기준으로 맞추면 동작의 시작 시점이 더 자주 일치할까요?",
     "動作の開始時刻が最もよく合う基準は？",
   ],
   onset: [
@@ -248,7 +248,7 @@ window.OffsetsWords = {
   ],
   subgroups: [
     "Where the matches came from",
-    "어디서 일치했나요?",
+    "어떤 장면에서 일치했나요?",
     "どの組で時刻が合ったか",
   ],
   detail: ["Break down matches by", "세부 결과 구분", "内訳の切り替え"],

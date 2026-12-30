@@ -80,7 +80,7 @@ window.HareText = {
   ],
   compare: [
     "How often did each rule flag a clip?",
-    "어떤 영상에 낙상 후보 표시가 붙었을까요?",
+    "어떤 영상에서 넘어졌다고 판단했을까요?",
     "転倒の候補になった映像は？",
   ],
   recall: ["Falls flagged", "낙상 중 검출", "転倒を検出"],
@@ -108,7 +108,7 @@ window.HareText = {
   ],
   layerTitle: [
     "What is left for the rules to read?",
-    "판정에 쓸 수 있는 자세는 얼마나 남았을까요?",
+    "판정에 쓸 수 있는 자세 정보는 얼마나 남았을까요?",
     "判定に使える姿勢はどれだけ残る？",
   ],
   layerNote: [
@@ -136,7 +136,7 @@ window.HareText = {
   ],
   caution: [
     "How much does one participant matter?",
-    "한 사람을 뺐을 때 차이는 얼마나 달라질까요?",
+    "한 사람의 기록을 빼면 두 결과의 차이가 얼마나 달라질까요?",
     "1人を除くと差はどれだけ変わる？",
   ],
   protocol: [

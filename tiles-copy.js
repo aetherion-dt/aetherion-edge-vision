@@ -371,7 +371,7 @@ globalThis.TileWords = Object.freeze({
   ],
   changeLimit: [
     "What if we keep more boxes?",
-    "상자를 더 많이 남기면?",
+    "검출 후보를 더 많이 남기면 어떻게 될까요?",
     "残す枠を増やすと？",
   ],
   changeLimitHint: [
@@ -456,7 +456,7 @@ globalThis.TileWords = Object.freeze({
   short: ["Both under 128 px", "양쪽 모두 128 px 미만", "両方が128 px 未満"],
   cadence: [
     "Which frames reach the tracker?",
-    "추적기에 어떤 화면을 줄까요?",
+    "추적기는 어떤 장면을 분석할까요?",
     "どのコマを追跡に使う？",
   ],
   full: ["3 per second", "초당 3회", "毎秒3回"],
@@ -821,7 +821,7 @@ globalThis.TileWords = Object.freeze({
   ],
   siteAbout: [
     "Public crop, no reference boxes. Run a model to see candidate boxes. They can miss workers or pick up background detail.",
-    "정답 상자가 없는 공개 사진입니다. 모델을 실행해 후보를 확인하세요. 작업자를 놓치거나 배경을 사람으로 볼 수 있습니다.",
+    "기준 영역이 없는 공개 사진입니다. 모델을 실행해 후보를 확인하세요. 작업자를 놓치거나 배경을 사람으로 볼 수 있습니다.",
     "正解枠のない公開画像です。モデルを実行して候補を確認できます。作業員を見落としたり背景を人物と取り違えたりすることがあります。",
   ],
   siteClock: [

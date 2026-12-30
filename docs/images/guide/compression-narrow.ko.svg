@@ -9,7 +9,7 @@
 <rect x="241" y="73" width="12" height="12" rx="1" fill="#ffbd66"/>
 <text x="262" y="86" font-size="19" font-weight="740" fill="#ffbd66" text-anchor="start">RT-DETRv4-S / 0.51</text>
 <rect x="22" y="113" width="476" height="237" rx="14" fill="#132d47"/>
-<text x="43" y="150" font-size="22" font-weight="730" fill="#f6faff" text-anchor="start">작은 사람 697건 중 적중 수</text>
+<text x="43" y="150" font-size="22" font-weight="730" fill="#f6faff" text-anchor="start">작게 찍힌 사람을 찾은 횟수 (697건 중)</text>
 <text x="119" y="327" font-size="20" font-weight="630" fill="#b8cde0" text-anchor="middle">원본</text>
 <text x="401" y="327" font-size="20" font-weight="630" fill="#b8cde0" text-anchor="middle">JPEG Q30</text>
 <circle cx="119" cy="183.7" r="7" fill="#69efd7"/>
@@ -23,7 +23,7 @@
 <text x="419" y="233.4" font-size="24" font-weight="780" fill="#ffbd66" text-anchor="start">170</text>
 <path d="M119 195.2 L401 236.4" stroke="#ffbd66" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="22" y="366" width="476" height="237" rx="14" fill="#132d47"/>
-<text x="43" y="403" font-size="22" font-weight="730" fill="#f6faff" text-anchor="start">모든 크기의 사람 오탐 수</text>
+<text x="43" y="403" font-size="22" font-weight="730" fill="#f6faff" text-anchor="start">오탐 건수 (모든 크기)</text>
 <text x="119" y="580" font-size="20" font-weight="630" fill="#b8cde0" text-anchor="middle">원본</text>
 <text x="401" y="580" font-size="20" font-weight="630" fill="#b8cde0" text-anchor="middle">JPEG Q30</text>
 <circle cx="119" cy="453.0" r="7" fill="#69efd7"/>

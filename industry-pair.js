@@ -9,23 +9,23 @@ function layout(pick) {
   const title = pick
     ? t(
         "Same gap. Did both lift?",
-        "두 번 모두 간격은 4 mm였습니다. 어떤 차이가 있었을까요?",
+        "두 번 모두 집게 끝의 간격은 4 mm였습니다. 케이블도 두 번 다 올라왔을까요?",
         "同じ開き。どちらも持ち上がった？",
       )
     : t(
         "Did the right jaw keep the cable?",
-        "왼쪽 집게가 놓은 케이블을 오른쪽이 받았을까요?",
+        "오른쪽 로봇팔이 케이블을 잘 넘겨받았을까요?",
         "左が離した後、右に何が残った？",
       );
   const event = pick
     ? t(
         "Zero is the first frame at 42 mm or less. Watch the left tip rise.",
-        "왼쪽 집게 간격이 처음 42 mm 이하가 된 순간을 맞췄습니다. 집게 끝이 얼마나 올라가는지 비교하세요.",
+        "왼쪽 집게의 두 끝이 처음으로 42 mm 이내로 가까워진 순간에 두 영상을 맞췄습니다. 집게 끝이 얼마나 올라가는지 비교하세요.",
         "左の開きが42 mm以下になった瞬間をそろえました。どこまで上がるか見てください。",
       )
     : t(
         "Zero is the first displayed frame after the left starts opening. Alignment tolerance is one source frame (33 ms).",
-        "왼쪽 집게가 열리기 시작한 순간을 맞췄습니다. 두 영상의 시차는 최대 한 프레임(33 ms)입니다.",
+        "왼쪽 집게의 두 끝이 벌어지기 시작한 순간을 기준으로 두 영상을 맞췄습니다. 두 영상의 시차는 최대 한 프레임(33 ms)입니다.",
         "左が開き始めた最初の表示フレームが基準です。時刻のずれは最大1コマ（33 ms）です。",
       );
   const names = pick
@@ -54,8 +54,8 @@ function layout(pick) {
         <input type="range" id="pairSlider" min="-5" step="1" aria-label="${t("Time relative to the event", "기준 동작 전후 시간", "基準動作からの時間")}"/>
       </div>
       <div class="pairStops">
-        ${action("pairZero", pick ? t("Closure", "잡는 순간", "閉じた時") : t("Release", "왼쪽 열림", "左が開く時"))}
-        ${action("pairSplit", pick ? t("Reopening", "다시 열린 순간", "開き直し") : t("Slip", "이탈 순간", "落下した時"))}
+        ${action("pairZero", pick ? t("Closure", "잡는 순간", "閉じた時") : t("Release", "왼쪽 집게 벌리기", "左が開く時"))}
+        ${action("pairSplit", pick ? t("Reopening", "다시 벌어진 순간", "開き直し") : t("Slip", "이탈 순간", "落下した時"))}
         ${action("pairResult", t("Compare results", "결과 비교", "結果を比較"))}
       </div>
       <p id="pairHint"></p>

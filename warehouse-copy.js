@@ -58,7 +58,7 @@
     ],
     equal: [
       "{0} boxes in each. How many line up?",
-      "양쪽 모두 {0}개, 같은 위치일까요?",
+      "두 화면에 표시된 {0}곳, 위치도 같을까요?",
       "どちらも{0}件。場所も同じ？",
     ],
     normal: [
@@ -98,18 +98,18 @@
     layers: ["Overlay", "표시할 상자", "枠の表示"],
     boxes: ["Detections", "검출", "検出"],
     changes: ["Changes", "바뀐 곳", "変化"],
-    references: ["Reference", "정답 상자", "正解枠"],
+    references: ["Reference", "기준 영역", "正解枠"],
     clear: ["Image", "영상만", "映像のみ"],
     play: ["Play 8 s", "8초 재생", "8秒再生"],
     playing: ["Back to frame", "정지 화면으로", "静止画へ戻る"],
     tip: [
       "Drag the divider or pick a location. The dashed box marks the reference. Solid boxes are predictions.",
-      "경계를 밀거나 사람을 눌러 보세요. 점선은 정답 상자, 실선은 모델이 찾은 위치입니다.",
+      "가운데 선을 움직이거나 사람을 눌러 보세요. 점선은 사람이 표시한 위치, 실선은 AI가 찾은 위치입니다.",
       "境界線を動かすか、人物を選んでください。破線は正解枠、実線はモデルの検出枠です。",
     ],
     tipClean: [
       "Move the divider to inspect the two renders without overlays.",
-      "경계를 밀어 두 장면의 차이를 확인하세요.",
+      "가운데 선을 움직여 두 장면을 비교해 보세요.",
       "境界線を動かして、枠のない映像を見比べられます。",
     ],
     orient: [
@@ -118,8 +118,8 @@
       "再生中は二つの映像を同期して表示します。測定フレームに戻ると検出結果が再び表示されます。",
     ],
     inspect: ["Same spot", "같은 위치 확대", "同じ位置を拡大"],
-    prev: ["Previous reference", "이전 정답 상자", "前の正解枠"],
-    next: ["Next reference", "다음 정답 상자", "次の正解枠"],
+    prev: ["Previous reference", "이전 기준 영역", "前の正解枠"],
+    next: ["Next reference", "다음 기준 영역", "次の正解枠"],
     pick: [
       "Choose a box in this frame",
       "현재 화면의 상자 선택",
@@ -144,12 +144,12 @@
     hit: ["Match · {0}", "일치 · {0}", "一致 · {0}"],
     agreement: [
       "{0} of {1} references match in both. A has {2} matches and B has {3}.",
-      "정답 상자 {1}개 중 양쪽에서 일치한 곳은 {0}개입니다. A는 {2}개, B는 {3}개가 일치합니다.",
+      "기준 영역 {1}개 중 양쪽에서 일치한 곳은 {0}개입니다. A는 {2}개, B는 {3}개가 일치합니다.",
       "正解枠{1}個のうち、両方で一致したのは{0}個。Aでは{2}個、Bでは{3}個が一致しました。",
     ],
     tied: [
       "Each render has {0} predictions. They match {1} of the same {2} reference boxes.",
-      "두 화면 모두 {0}개를 검출했습니다. 정답 상자 {2}개 중 양쪽에서 일치한 곳은 {1}개입니다.",
+      "두 화면 모두 {0}개를 검출했습니다. 기준 영역 {2}개 중 양쪽에서 일치한 곳은 {1}개입니다.",
       "検出はどちらも{0}件。正解枠{2}個のうち、両方で一致したのは{1}個です。",
     ],
     browser: [
@@ -245,12 +245,12 @@
     ],
     credit: [
       "Synthetic footage and boxes adapted from",
-      "합성 영상과 정답 상자 출처",
+      "합성 영상과 기준 영역 출처",
       "合成映像と正解枠の出典",
     ],
     derived: [
       "Frames sampled, resized, cropped and overlaid. Each view is rendered separately. The same reference may cover different visible content. No identities are inferred.",
-      "시간을 골라 크기와 구도를 바꾸고 상자를 표시했습니다. 합성 변환은 시점마다 달라 같은 정답 상자 안에서도 보이는 부분이 달라질 수 있습니다. 개인을 식별하지 않습니다.",
+      "시간을 골라 크기와 구도를 바꾸고 상자를 표시했습니다. 합성 변환은 시점마다 달라 같은 기준 영역 안에서도 보이는 부분이 달라질 수 있습니다. 개인을 식별하지 않습니다.",
       "フレームを抽出し、縮小と切り抜きを行い、枠を重ねました。視点ごとに別々に変換されるため、同じ正解枠の中でも見え方は変わります。個人の識別は行いません。",
     ],
     more: ["← Explore demos", "← 데모 찾기", "← デモを探す"],

@@ -1,7 +1,7 @@
 window.ContinuityCopy = {
   title: [
     "Can the tracker reconnect after a gap?",
-    "관측이 끊겨도 추적을 이어갈 수 있을까요?",
+    "잠시 보이지 않았던 사람을 다시 추적할 수 있을까요?",
     "観測が途切れても追跡は続くか",
   ],
   lead: [
@@ -57,7 +57,7 @@ window.ContinuityCopy = {
   ],
   card: [
     "What happened to each pair?",
-    "상자 쌍은 어떻게 연결됐을까요?",
+    "두 장면에서 같은 사람을 어떻게 연결했을까요?",
     "枠の組はどうつながったか",
   ],
   all: ["All 14 windows", "14개 구간 합계", "14区間の合計"],
@@ -117,7 +117,7 @@ window.ContinuityCopy = {
   ],
   matrix: [
     "How many links survived each gap?",
-    "간격별로 몇 쌍이 이어졌을까요?",
+    "시간 간격에 따라 몇 쌍을 연결했을까요?",
     "間隔ごとに何組つながったか",
   ],
   expires: ["Track lifetime", "연결 유지 한도", "追跡の保持上限"],

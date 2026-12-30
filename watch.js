@@ -473,7 +473,7 @@
     shown = undefined;
     $("title").textContent = t(
       "Where do two models disagree?",
-      "두 모델은 어디서 다르게 볼까요?",
+      "두 모델의 판단은 어디서 갈릴까요?",
       "2つのモデルはどこで違う？",
     );
     document.title = $("title").textContent + " · Aetherion Edge Vision";

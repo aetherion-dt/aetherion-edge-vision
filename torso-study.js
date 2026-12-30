@@ -4,7 +4,7 @@ const pin = "02131b79441f96f22000878084bb5b5226369a840522d51a76e4095531b26865";
 const glossary = {
   title: [
     "Can a repeatable pose still be wrong?",
-    "같은 자세가 반복되면 정확할까요?",
+    "매번 같은 자세로 인식하면 정확한 걸까요?",
     "何度も同じ位置に出れば正確？",
   ],
   subtitle: [
@@ -97,7 +97,7 @@ const glossary = {
   ],
   benchmark: [
     "What did the shift test miss?",
-    "이동 검사로 놓친 자세는?",
+    "사진을 옮겨 보는 검사에서도 놓친 자세는 무엇일까요?",
     "ずらす方法で見落とした姿勢",
   ],
   labelHit: [
@@ -155,7 +155,7 @@ const glossary = {
   sample: ["Read the protocol", "평가 기준과 한계", "評価条件と限界"],
   matching: [
     "Match each eligible pose and annotated box at most once, in descending IoU order starting at 0.50. A correct pose places four joints within the selected RMS limit relative to the longer side of the labeled box. Shifts always use 10% of the predicted side, even when the label limit is 5%.",
-    "상자 겹침 비율(IoU) 0.50 이상에서 큰 순서대로 한 번만 짝을 정합니다. 어깨와 골반 네 곳의 평균제곱근 거리가 정답 상자의 긴 변에 선택 비율을 곱한 값 이내여야 맞힌 것으로 봅니다. 이동 검사의 허용 거리는 정답 설정과 무관하게 예측 상자 긴 변의 10%입니다.",
+    "상자 겹침 비율(IoU) 0.50 이상에서 큰 순서대로 한 번만 짝을 정합니다. 어깨와 골반 네 곳의 평균제곱근 거리가 기준 영역의 긴 변에 선택 비율을 곱한 값 이내여야 맞힌 것으로 봅니다. 이동 검사의 허용 거리는 정답 설정과 무관하게 예측 상자 긴 변의 10%입니다.",
     "枠の重なりがIoU 0.50以上の組を、大きい順に一度だけ対応付けます。左右の肩と腰の4点の二乗平均平方根距離が正解枠の長辺に対して指定した割合以内なら正解です。移動前後の照合には常に推定枠の長辺の10%を使います。",
   ],
   method: [

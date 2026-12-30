@@ -1,5 +1,8 @@
 // Korean UI strings with English and Japanese equivalents.
 window.visionLabels = {
+  "초당 20장씩 분석한 결과": ["Precomputed at 20 Hz", "毎秒20枚の解析結果"],
+  "초당 5장씩 분석한 결과": ["Precomputed at 5 Hz", "毎秒5枚の解析結果"],
+  "관절 좌표 파일로 동작 분석하기": ["Analyze motion from joint coordinates", "関節座標ファイルで動きを分析"],
   "주차장 항공 촬영": ["Parking from above", "駐車場の空撮"],
   "기둥과 화물에 가린 사람": ["Partial occlusion", "柱や荷物による遮蔽"],
   "작게 보이는 머리": ["Small heads in frame", "小さく映る頭部"],
@@ -110,7 +113,7 @@ window.visionLabels = {
   "원거리 비교": ["Long-range detection", "遠距離検出"],
   "다중 추적": ["Multi-person tracking", "複数人追跡"],
   "모델 비교": ["Model comparison", "モデル比較"],
-  "연구 검증실": ["Evaluation lab", "検証ラボ"],
+  "실험 결과": ["Evaluation lab", "検証ラボ"],
   "포즈 연구": ["Pose analysis", "姿勢分析"],
   데이터셋: ["Datasets", "データセット"],
   "영상 리플레이": ["Video replay", "映像再生"],
@@ -123,7 +126,7 @@ window.visionLabels = {
   "주차 차단기": ["Parking gate", "駐車ゲート"],
   "공개 영상 동작 분류 결과 보기 →": ["See action results on public clips →", "公開動画での動作分類結果を見る →"],
   "영상 입력 실험": ["Video input lab", "映像入力の実験"],
-  "안전모는 몇 픽셀일까요?": ["How small is a helmet?", "ヘルメットは何ピクセル？"],
+  "화면 속 안전모의 높이는 몇 픽셀일까요?": ["How small is a helmet?", "ヘルメットは何ピクセル？"],
   "채널 갱신 비교": ["Channel timing", "更新間隔の比較"],
   "실시간 통합 관제": ["Live monitoring", "ライブ監視"],
   "낙상 경보 비교": ["Fall alert replay", "転倒アラートの比較"],
@@ -144,14 +147,14 @@ window.visionLabels = {
   후보: ["detections", "候補"],
   시점: ["samples", "時点"],
   "장면 선택": ["Choose a scene", "シーン選択"],
-  "사전 추론": ["Precomputed", "事前推論"],
+  "미리 분석": ["Precomputed", "事前推論"],
   "공사장 · 작업자": ["Construction workers", "工事現場の作業員"],
   "실내 · 교차 보행": ["Indoor crossing", "屋内のすれ違い"],
   "광장 · 고밀도": ["Crowded plaza", "混雑した広場"],
   "교차로 · 원거리": ["Distant intersection", "遠方の交差点"],
   "이 장면으로 모델 비교": ["Compare on this scene", "このシーンで比較"],
   "6개 방식": ["6 methods", "6手法"],
-  "COCO 100장 · 작은 사람 276개 정답": [
+  "COCO 100장 · 작게 찍힌 사람을 표시한 영역 276개": [
     "100 COCO images · 276 annotated small person boxes",
     "COCO画像100枚・小さく映った人物の正解枠276件",
   ],
@@ -174,9 +177,9 @@ window.visionLabels = {
     "合成した物流現場でチャンネルごとのイベントと動線を確認できます。",
   ],
   "화면 확대": ["Enlarge", "拡大"],
-  "동기화 타임라인": ["Shared timeline", "同期タイムライン"],
-  "원거리 모델 비교": ["Distant person detection", "遠距離の人物検出"],
-  "같은 프레임 · 사전 추론 5 Hz · 후보 수는 실제 인원과 다릅니다.": [
+  "시간에 따른 판정 변화": ["Shared timeline", "同期タイムライン"],
+  "멀리 있는 사람과 불꽃 찾기": ["Detecting people and flames at a distance", "遠くの人と炎を検出"],
+  "같은 영상을 초당 5장씩 미리 분석했습니다. 표시된 수는 실제 사람이나 불꽃의 수와 다를 수 있습니다.": [
     "Same frames · precomputed at 5 Hz · detections may differ from actual counts.",
     "同一フレーム・5 Hz で事前推論・検出数は実人数と異なる場合があります。",
   ],
@@ -187,13 +190,13 @@ window.visionLabels = {
     "COCO 評価・100枚",
   ],
   "측정값 JSON": ["Results JSON", "測定値 JSON"],
-  "사람 505개 중 작은 박스 276개 · 점수 ≥ 0.35 · IoU ≥ 0.5 · RF-DETR 384 · YOLO / D-FINE 640":
+  "사람을 표시한 영역 505개 중 276개가 1,024px² 미만 · 점수 ≥ 0.35 · IoU ≥ 0.5 · RF-DETR 384 · YOLO / D-FINE 640":
     [
       "276 small boxes among 505 people · score ≥ 0.35 · IoU ≥ 0.5 · RF-DETR 384 · YOLO / D-FINE 640",
       "人物505件のうち小さく映った人物276件・スコア ≥ 0.35・IoU ≥ 0.5・RF-DETR 384・YOLO / D-FINE 640",
     ],
   모델: ["Model", "モデル"],
-  "작은 사람 재현율": [
+  "작게 찍힌 사람의 재현율": [
     "Recall for small person boxes",
     "小さく映った人物の再現率",
   ],
@@ -254,7 +257,7 @@ window.visionLabels = {
   "공개 영상 라이브러리": ["Public video library", "公開映像ライブラリ"],
   "영상 속 장면 찾기": ["Find a scene", "シーンを探す"],
   전체: ["All", "すべて"],
-  "다중 인원": ["Multiple people", "複数人"],
+  "여러 사람": ["Multiple people", "複数人"],
   "안전모를 쓴 작업자": ["Worker wearing a helmet", "ヘルメット着用者"],
   "안전모 미착용": ["Missing helmet", "ヘルメット未着用"],
   "건설 현장": ["Construction site", "建設現場"],
@@ -354,7 +357,7 @@ window.visionLabels = {
     "Synthetic · fall and pickup",
     "合成・転倒と拾う動作",
   ],
-  "Maximilian Schönherr · CC BY-SA 4.0 · 쾰른 도로에서 전조등과 저조도가 차량 검출에 주는 영향을 관찰합니다.":
+  "Maximilian Schönherr · CC BY-SA 4.0 · 쾰른의 밤거리입니다. 어두운 곳과 전조등이 밝게 비치는 곳에서 차량을 얼마나 잘 찾는지 비교해 보세요.":
     [
       "Maximilian Schönherr · CC BY-SA 4.0 · See how headlights and low light affect vehicle detection in Cologne.",
       "Maximilian Schönherr · CC BY-SA 4.0 · ケルンの道路で、ヘッドライトと暗さが車両検出に及ぼす影響を確認できます。",
@@ -369,7 +372,7 @@ window.visionLabels = {
   "소방 훈련 · 주택": ["House fire drill", "住宅火災の消火訓練"],
   "근거리 · 불꽃": ["Flames up close", "炎の近景"],
   "연출 · 쓰러짐": ["Staged fall", "転倒の実演"],
-  "대조 · 줍고 앉기": [
+  "비교 영상 · 물건을 줍고 앉기": [
     "Control · picking up an object and sitting down",
     "比較用・物を拾って座る",
   ],
@@ -386,7 +389,7 @@ window.visionLabels = {
   ],
   "베를린 · 차량": ["Berlin traffic", "ベルリンの車両"],
   "야간 · 차량": ["Night traffic", "夜間の車両"],
-  "공사장 · 미착용": ["Construction · no helmet", "工事現場・ヘルメット未着用"],
+  "공사장 · 안전모 미착용": ["Construction · no helmet", "工事現場・ヘルメット未着用"],
   "작업자 · 안전모 착용": ["Worker wearing a helmet", "ヘルメット着用の作業員"],
   "B · 전체 화면": ["B · Full frame", "B・全画面"],
   "B · 3×3 분할": ["B · 3 × 3 tiles", "B・3 × 3 分割"],
@@ -484,8 +487,8 @@ window.visionLabels = {
   채널: ["Channel", "チャンネル"],
   "처리 p95": ["Processing p95", "処理時間 p95"],
   누락: ["Misses", "見逃し"],
-  "다중 인원 추적": ["Multi-person tracking", "複数人の追跡"],
-  "공사장 · 원거리 작업자": [
+  "여러 사람을 동시에 추적하기": ["Multi-person tracking", "複数人の追跡"],
+  "공사장 · 멀리 있는 작업자": [
     "Construction · distant workers",
     "工事現場・遠くの作業員",
   ],
@@ -493,7 +496,7 @@ window.visionLabels = {
     "Station corridor · crossing paths",
     "駅の通路ですれ違う人",
   ],
-  "주차장 · 배경 대조": [
+  "주차장 · 배경 비교": [
     "Parking lot · background control",
     "駐車場・背景の比較用",
   ],
@@ -504,13 +507,13 @@ window.visionLabels = {
   "실험 · 쓰러짐": ["Test · fall", "実験・転倒"],
   "실험 · 물건 줍기": ["Test · picking up an object", "実験・物拾い"],
   "실험 · 앉기": ["Test · sitting down", "実験・着座"],
-  "공사장 · 착용": ["Construction · helmets worn", "工事現場・ヘルメット着用"],
-  "사전 추론 · 5 Hz / 공사장 · 원거리 작업자": [
+  "공사장 · 안전모 착용": ["Construction · helmets worn", "工事現場・ヘルメット着用"],
+  "초당 5장씩 분석한 결과 / 공사장 · 멀리 있는 작업자": [
     "Precomputed at 5 Hz · distant workers",
     "5 Hzで事前推論・遠くの作業員",
   ],
-  "단일 인원 판정": ["Single-person assessment", "1人を対象とした判定"],
-  "개인별 시계열 판정": [
+  "한 명만 보일 때 판정": ["Single-person assessment", "1人を対象とした判定"],
+  "사람별로 동작 추적": [
     "Per-person temporal assessment",
     "人物ごとの時系列判定",
   ],
@@ -519,16 +522,16 @@ window.visionLabels = {
     "Orange marks frames where either method flagged a missing helmet.",
     "オレンジはどちらかの手法で未着用の可能性を検出した時点です。",
   ],
-  "원거리 작업자의 안전모가 작고 철근에 가립니다. B는 짧은 변이 20px 미만인 미착용 후보를 보류합니다. 실제 미착용도 놓칠 수 있습니다.":
+  "멀리 있는 작업자의 안전모가 작게 보이고 철근에도 가려집니다. B는 안전모를 쓰지 않은 것처럼 보여도 표시된 사각형의 짧은 변이 20픽셀 미만이면 판단을 보류합니다. 실제로 안전모를 쓰지 않은 사람을 놓칠 수도 있습니다.":
     [
       "Distant helmets are small and partly hidden by rebar. B defers decisions on boxes under 20 px on the shorter side. It can miss genuine cases.",
       "遠くのヘルメットは小さく、鉄筋に隠れます。Bは枠の短辺が20px未満の場合に判定を保留するため、実際の未着用も見逃すことがあります。",
     ],
-  "파일럿 결과와 비교 조건": [
+  "무엇을 어떻게 비교했나요?": [
     "Pilot results and test conditions",
     "予備実験の結果と条件",
   ],
-  "공사장·역 통로에서 수동 선택한 5개 경로의 1초 간격 연결 18쌍 중 같은 번호 유지 A 14쌍 / B 18쌍. 앉기에서 쓰러짐 오탐 A 1시점 / B 0시점. 미착용 기준점 A 4/11 / B 5/11, 착용은 모두 16/16입니다.":
+  "공사장과 역 통로에서 사람이 이동한 경로 5개를 골랐습니다. 1초 간격으로 짝지은 장면 18쌍 중 같은 사람에게 같은 번호를 매긴 경우는 A가 14쌍, B가 18쌍입니다. 앉는 동작을 낙상으로 잘못 본 경우는 A가 1번, B가 0번입니다. 안전모를 쓰지 않은 장면 11개 중 A는 4개, B는 5개를 찾았고, 착용한 장면 16개는 두 방식 모두 맞혔습니다.":
     [
       "Across five manually selected paths, A retained the same ID in 14 of 18 one-second pairs and B in all 18. A flagged one false fall while sitting, B none. Missing helmet matches were 4/11 and 5/11. Both matched all 16 helmet examples.",
       "工事現場と駅で選んだ5軌跡について、1秒間隔の18組で同じIDを保ったのはAが14組、Bが18組です。着座を転倒と誤検出したのはAが1時点、Bが0時点。未着用の一致数はAが4/11、Bが5/11で、着用は両方とも16/16でした。",
@@ -546,16 +549,16 @@ window.visionLabels = {
   "영상 검색 · 설명": ["Video search and captions", "映像検索と説明文"],
   "운영 · 복구": ["Operations and recovery", "運用と復旧"],
   "실험 기록을 읽는 중…": ["Loading experiment logs…", "実験記録を読み込み中…"],
-  "새로운 공간에서 쓰러짐을 구분하는가?": [
+  "처음 보는 장소에서도 낙상을 알아볼까요?": [
     "Can the model recognize falls in unfamiliar rooms?",
     "初めての部屋でも転倒を見分けられるか",
   ],
-  "GMDCSA-24 v2.0 · 학습 16편 / 평가 24편 · 대상자와 방 분리": [
+  "GMDCSA-24 v2.0 · 학습 영상 16편과 평가 영상 24편에는 서로 다른 사람과 방이 등장합니다.": [
     "GMDCSA-24 v2.0 · 16 training and 24 test clips with no shared subjects or rooms",
     "GMDCSA-24 v2.0・学習16本、評価24本。人物と部屋は重複なし",
   ],
-  "2.5 Hz · 원본 포즈": ["2.5 Hz · original poses", "2.5 Hz・元の姿勢データ"],
-  "2.5 Hz · 하단 20% 제거": [
+  "2.5 Hz · 원본 관절 좌표": ["2.5 Hz · original poses", "2.5 Hz・元の姿勢データ"],
+  "2.5 Hz · 아래쪽 20% 가림": [
     "2.5 Hz · bottom 20% masked",
     "2.5 Hz・下部20%を遮蔽",
   ],
@@ -568,7 +571,7 @@ window.visionLabels = {
     "Each bar spans all clips in the selected set.",
     "棒の全長は選択中の評価映像の総数です。",
   ],
-  "● 정확한 양성": ["● True positives", "● 正検出"],
+  "● 실제 낙상 감지": ["● True positives", "● 正検出"],
   "● 오탐": ["● False positives", "● 誤検出"],
   "자세 규칙": ["Posture rule", "姿勢ルール"],
   "프레임 MLP": ["Frame-based MLP", "フレーム単位のMLP"],
@@ -682,46 +685,46 @@ window.visionLabels = {
     "直近50件の変更をJSONで保存",
   ],
   "변경 기록이 없습니다.": ["No changes yet.", "変更履歴はありません。"],
-  "한 포즈 입력, 두 판정 규칙": [
+  "한 장면만 보고 동작을 알아볼 수 있을까요?": [
     "One pose sequence, two decision rules",
     "同じ姿勢データで2つの判定方法を比較",
   ],
-  "순간 프레임과 인과적 시계열 판정을 같은 좌표에서 비교합니다. 이 화면은 제품 벤치마크도, 실제 데이터 성능표도 아닙니다.":
+  "‘물건 줍기’나 ‘쓰러짐’을 골라 재생해 보세요. 한 장면만 볼 때와 직전 동작까지 살펴볼 때 판정이 어떻게 달라지는지 확인하세요. 이 실험만으로 실제 현장에서의 정확도를 알 수는 없습니다.":
     [
       "Compare a single frame with a sequence of past frames using identical joint coordinates. This demonstration does not measure product performance or accuracy on real footage.",
       "同じ関節座標を使い、現在のフレームだけで判定する方法と、過去の動きも使う方法を比較します。製品性能や実映像での精度を測るものではありません。",
     ],
   "로컬 영상": ["Local video", "端末の動画"],
-  "포즈 JSON": ["Pose JSON", "姿勢データ（JSON）"],
-  "합성 좌표 · 브라우저에서 두 규칙 계산": [
+  "관절 좌표 JSON": ["Pose JSON", "姿勢データ（JSON）"],
+  "예시 동작으로 두 가지 판정 방식을 비교합니다": [
     "Synthetic joints · both rules run in your browser",
     "合成した関節座標・両方の判定をブラウザで実行",
   ],
-  "합성 시나리오": ["Synthetic scenario", "合成シナリオ"],
-  "FPS 조건": ["Frame rate", "フレームレート"],
-  "하단 관절 마스크": ["Mask lower joints", "下部の関節を隠す"],
-  "2D 스켈레톤": ["2D skeleton", "2D骨格"],
+  "동작 예시": ["Synthetic scenario", "合成シナリオ"],
+  "초당 프레임 수": ["Frame rate", "フレームレート"],
+  "아래쪽 가리기": ["Mask lower joints", "下部の関節を隠す"],
+  "관절 움직임": ["2D skeleton", "2D骨格"],
   "원본 보기": ["Show original", "原映像を表示"],
-  "나란히 판정": ["Side-by-side results", "判定を並べて比較"],
-  "순간 자세 · 현재 프레임": [
+  "판정 비교": ["Side-by-side results", "判定を並べて比較"],
+  "지금 자세만 볼 때": [
     "Instant posture · current frame",
     "瞬間の姿勢・現在のフレーム",
   ],
   기타: ["Other", "その他"],
-  "현재 관절의 기하 특징": [
+  "몸의 기울기와 팔·다리 위치로 판단합니다": [
     "Geometry of the current joint positions",
     "現在の関節の位置関係",
   ],
-  "포즈 시계열 · 최근 1.5초": [
+  "최근 1.5초를 함께 볼 때": [
     "Pose history · last 1.5 s",
     "姿勢の推移・直近1.5秒",
   ],
-  "전이 관찰 중": ["Changing posture", "姿勢が変化中"],
-  "자세 지속과 골반 하강량": [
+  "동작 확인 중": ["Changing posture", "姿勢が変化中"],
+  "자세가 얼마나 오래 유지됐는지, 골반이 얼마나 내려갔는지 봅니다": [
     "Time in pose and drop in hip height",
     "姿勢の持続時間と腰の下降量",
   ],
-  "점선은 낮은 관절 신뢰도 또는 마스크": [
+  "점선은 가렸거나 위치가 불확실한 관절을 나타냅니다": [
     "Dashed lines indicate masked or low-confidence joints.",
     "破線は隠した関節、または推定の信頼度が低い関節です。",
   ],
@@ -730,7 +733,7 @@ window.visionLabels = {
     "ピンク・転倒　青・着座　紫・膝をつく　ミント・物拾い　茶・保留",
   ],
   "계산 상태": ["Processing status", "処理状況"],
-  "RTMPose는 로컬에서 좌표를 사전 추출합니다. 브라우저는 선택한 좌표로 두 규칙을 다시 계산합니다. 영상과 포즈는 브라우저 세션에만 열립니다.":
+  "내 영상을 비교하려면 RTMPose로 관절 좌표를 먼저 추출한 뒤 영상과 JSON 파일을 함께 여세요. 브라우저에서 두 가지 방식으로 동작을 판정합니다. 영상과 좌표 파일은 기기 밖으로 보내지 않습니다.":
     [
       "RTMPose extracts joint positions locally in advance. Your browser reruns both rules on the selected coordinates. The video and poses stay in this session.",
       "RTMPoseで関節座標をあらかじめ端末内で抽出します。選んだ座標に両方のルールを適用します。動画と姿勢データはこのセッション内でのみ扱います。",
@@ -738,7 +741,7 @@ window.visionLabels = {
   "영상 분석": ["Video analysis", "映像分析"],
   "물류 시뮬레이션": ["Warehouse simulation", "物流シミュレーション"],
   "공개 영상 분석": ["Analyze public clips", "公開映像の分析"],
-  "● 사전 추론 데이터": ["● Precomputed results", "● 事前推論の結果"],
+  "● 미리 분석한 결과": ["● Precomputed results", "● 事前推論の結果"],
   "소방 훈련 · 주택 / 공개 영상": [
     "House fire drill / Public clip",
     "住宅火災の消火訓練／公開映像",
@@ -755,42 +758,42 @@ window.visionLabels = {
   "불꽃 · 훈련": ["Fire drill · flames", "消火訓練・炎"],
   "도로 · 차량": ["Road traffic", "道路の車両"],
   "낙상 · 일상 동작": ["Falls and everyday movements", "転倒と日常動作"],
-  "훈련 중인 건물과 소방차입니다. 불꽃이 보이기 전 차량에 뜨는 박스도 확인하세요. 모델은 연기나 화재 발생 여부를 판정하지 않습니다.":
+  "소방 훈련 영상입니다. 불꽃이 보이기도 전에 소방차에 감지 표시가 뜨는지 살펴보세요. 이 모델은 불꽃만 찾습니다. 연기를 구분하거나 화재 여부를 판단할 수는 없습니다.":
     [
       "This fire drill shows a building and a fire engine. Look for boxes on the truck before flames appear. The model detects visible flames. It cannot identify smoke or confirm a fire.",
       "消火訓練中の建物と消防車です。炎が見える前に消防車に付く枠にも注目してください。炎を検出するモデルで、煙の識別や火災の確定はできません。",
     ],
   "분석 표시": ["Show overlays", "解析結果を表示"],
   "최소 모델 점수": ["Minimum score", "スコアの下限"],
-  "이벤트 검토실": ["Event review", "イベント確認"],
-  "사전 추론 · 시간 규칙 · 사람 검토": [
-    "Precomputed detections · temporal rules · human review",
-    "事前推論・時間条件・人による確認",
+  "알림 검토": ["Event review", "イベント確認"],
+  "어느 순간에 알림이 떴는지 영상으로 확인하세요.": [
+    "Review the moment each alert was triggered in the video.",
+    "映像を見ながら通知が出たタイミングを確認しましょう。",
   ],
-  "검토 일지 JSON ↓": [
+  "검토 기록 저장(JSON) ↓": [
     "Download review log (JSON) ↓",
     "確認記録を保存（JSON）↓",
   ],
-  "키워드 검색 · fall, 불꽃, 車両": [
+  "장면 검색 · 낙상, 불꽃, 차량": [
     "Search by keyword · fall, flame, vehicle",
     "キーワード検索・転倒、炎、車両",
   ],
-  "연출된 쓰러짐": ["Staged fall", "転倒の実演"],
-  "쓰러짐 · 가림 20%": ["Fall · 20% occlusion", "転倒・20%遮蔽"],
-  "앉기 · 대조군": ["Control · sitting down", "比較用・着座"],
+  "넘어지는 동작 재현": ["Staged fall", "転倒の実演"],
+  "넘어지는 장면 · 아래쪽 20% 가림": ["Fall · 20% occlusion", "転倒・20%遮蔽"],
+  "비교 영상 · 앉기": ["Control · sitting down", "比較用・着座"],
   "건설 · 혼합 작업 · 미착용 후보": [
     "Mixed construction tasks · possible missing helmet",
     "複数の建設作業・ヘルメット未着用の可能性",
   ],
-  "포즈 조건 4개는 같은 규칙으로 비교합니다.": [
+  "네 가지 영상에 같은 동작 판정 기준을 적용했습니다.": [
     "All four pose conditions use the same rule.",
     "4つの姿勢条件に同じルールを適用します。",
   ],
-  "가림은 낙상 영상 하단 20%를 검게 처리한 뒤 다시 추론한 조건입니다.": [
+  "‘가림’은 넘어지는 영상의 아래쪽 20%를 검게 가린 뒤 다시 분석한 결과입니다.": [
     "For the occlusion test, we covered the bottom 20% of the fall video in black and reran inference.",
     "遮蔽試験では、転倒映像の下部20%を黒く塗りつぶして再度推論しました。",
   ],
-  "FPS 실험 · 원본 20 Hz에서 시작 프레임을 바꿔 재표본화합니다. 버튼은 해당 조건의 첫 후보로 이동합니다. 위 타임라인과 검토 일지는 20 Hz 기준입니다.":
+  "초당 20장씩 분석한 영상에서 시작 장면과 분석 간격을 바꿔 봅니다. 버튼을 누르면 해당 조건에서 처음 감지한 장면으로 이동합니다. 타임라인과 검토 기록은 초당 20장 기준입니다.":
     [
       "Frame rate test · We resample the 20 Hz video from different starting frames. Each button jumps to the first candidate for that setting. The timeline and review log use 20 Hz.",
       "フレームレート試験では20 Hzの元映像から開始位置を変えて間引きます。各ボタンでその条件の最初の候補に移動します。タイムラインと確認記録は20 Hzが基準です。",
@@ -799,11 +802,11 @@ window.visionLabels = {
   미검토: ["Pending review", "未確認"],
   미탐: ["Missed detection", "見逃し"],
   정상: ["No event", "異常なし"],
-  "표시는 샘플 단위입니다. 연속 검출은 동일 개체임을 보장하지 않습니다.": [
+  "분석한 장면마다 결과를 표시합니다. 표시가 이어져도 같은 대상을 계속 추적했다는 뜻은 아닙니다.": [
     "Each mark represents one sample. Consecutive detections may refer to different objects.",
     "表示はサンプル単位です。連続した検出が同じ対象とは限りません。",
   ],
-  "내보내기는 검색과 관계없이 전체 11개 조건을 포함합니다.": [
+  "검색 결과만 보고 있어도 파일에는 11개 조건의 기록이 모두 저장됩니다.": [
     "The export includes all 11 conditions, regardless of the search filter.",
     "検索条件にかかわらず、全11条件を出力します。",
   ],
@@ -839,18 +842,18 @@ window.visionLabels = {
   확정: ["Confirm", "確定"],
   "라벨을 확인하세요": ["Check the label", "ラベルを確認してください"],
   "검수 기록 내보내기 ↓": ["Export review log ↓", "確認記録を出力 ↓"],
-  "시나리오에 지정된 이벤트입니다. 채널을 선택하면 해당 구역을 확대합니다.": [
+  "미리 정해 둔 순서로 상황이 바뀝니다. 카메라를 선택하면 해당 구역을 크게 볼 수 있습니다.": [
     "Events are scripted. Select a channel to enlarge its area.",
     "シナリオに沿ってイベントが発生します。チャンネルを選ぶと該当エリアを拡大できます。",
   ],
   "▦ 전체": ["▦ Grid", "▦ 一覧"],
   "선택 채널 확대": ["Enlarge selected channel", "選択中のチャンネルを拡大"],
   "분석 표시 켜짐": ["Overlays on", "解析表示オン"],
-  "Fire ONNX / 사전 추론 20 Hz": [
+  "Fire ONNX / 초당 20장씩 분석한 결과": [
     "Fire ONNX / Precomputed at 20 Hz",
     "Fire ONNX／20 Hzで事前推論",
   ],
-  "RTMPose-s · 시간 규칙 / 사전 추론 20 Hz": [
+  "RTMPose-s · 시간 규칙 / 초당 20장씩 분석한 결과": [
     "RTMPose-s · temporal rules / Precomputed at 20 Hz",
     "RTMPose-s・時間条件／20 Hzで事前推論",
   ],
@@ -910,7 +913,7 @@ window.visionLabels = {
     "機器ごとに表示名と消音時間を設定します",
   ],
   "상태 조회 전용입니다": ["View status only", "状態の閲覧のみ可能です"],
-  "알림 확인과 사건 검토가 가능합니다": [
+  "알림을 확인하고 당시 상황을 살펴보세요": [
     "You can acknowledge alerts and review events",
     "通知の受信確認とイベントの確認ができます",
   ],
@@ -942,11 +945,11 @@ window.visionLabels = {
   "라벨 검수": ["Review labels", "ラベル確認"],
   "이벤트 라벨": ["Event label", "イベントラベル"],
   "검수 기록 내보내기": ["Export review history", "確認履歴を出力"],
-  "시나리오에 지정된 이벤트입니다": [
+  "미리 정해 둔 순서로 상황이 바뀝니다": [
     "Events follow a predefined scenario",
     "シナリオに沿ってイベントが発生します",
   ],
-  "채널을 선택하면 해당 구역을 확대합니다": [
+  "카메라를 선택하면 해당 구역을 크게 볼 수 있습니다": [
     "Select a channel to enlarge its area",
     "チャンネルを選ぶと該当エリアを拡大できます",
   ],
@@ -961,18 +964,18 @@ window.visionLabels = {
     "Records stay in this tab",
     "記録はこのタブでのみ保持されます",
   ],
-  "첫 후보로 이동": ["First candidate", "最初の候補へ"],
+  "처음 감지한 장면 보기": ["First candidate", "最初の候補へ"],
   "시간 이동": ["Seek", "再生位置を変更"],
   민트: ["Mint", "ミント"],
   주황: ["Orange", "オレンジ"],
-  "관절 불확실": ["Uncertain joints", "関節位置が不確か"],
+  "관절 위치 불분명": ["Uncertain joints", "関節位置が不確か"],
   회색: ["Gray", "グレー"],
   "검토 메모": ["Review notes", "確認メモ"],
-  "표시는 샘플 단위입니다": [
+  "분석한 장면마다 결과를 표시합니다": [
     "Each mark represents one sample",
     "サンプル単位の表示です",
   ],
-  "연속 검출은 동일 개체임을 보장하지 않습니다": [
+  "표시가 이어져도 같은 대상을 계속 추적했다는 뜻은 아닙니다": [
     "Consecutive detections can refer to different objects",
     "連続する検出が同じ対象とは限りません",
   ],
@@ -1049,7 +1052,7 @@ window.visionLabels = {
   "포즈 시계열 · 최근": ["Pose history · last", "姿勢の推移・直近"],
   "재생 위치": ["Playback position", "再生位置"],
   "채널 관제": ["Camera wall", "複数画面監視"],
-  "사전 추론 데이터": ["Precomputed results", "事前推論の結果"],
+  "미리 분석한 결과": ["Precomputed results", "事前推論の結果"],
   "영상 탐색": ["Browse footage", "映像を探す"],
   속도: ["Speed", "速度"],
   "영상 종류": ["Video type", "映像の種類"],
@@ -1131,12 +1134,12 @@ window.visionLabels = {
     "IDs apply only within this clip and may change after occlusion",
     "IDはこの映像内のみで有効です。遮蔽後に変わることがあります",
   ],
-  "사전 계산 데이터": ["Precomputed data", "事前計算データ"],
-  "사전 측정 결과 · 실시간 경보와 분리": [
+  "분석 데이터 받기": ["Precomputed data", "事前計算データ"],
+  "저장된 실험 결과입니다. 실시간 경보는 울리지 않습니다.": [
     "Recorded measurements · live alerts unaffected",
     "事前測定の結果・リアルタイム通知には影響しません",
   ],
-  "다중 추적 실험": ["Multi-person tracking study", "複数人追跡の実験"],
+  "여러 사람 추적하기": ["Multi-person tracking study", "複数人追跡の実験"],
   "실험 기록을 읽는 중": ["Loading study logs", "実験記録を読み込み中"],
   "새로운 공간에서 쓰러짐을 구분하는가": [
     "Can the model recognize falls in unfamiliar rooms?",
@@ -1156,7 +1159,7 @@ window.visionLabels = {
   "평가 대상": ["Test group", "評価対象"],
   대상: ["Subject", "対象者"],
   방: ["Room", "部屋"],
-  "정확한 양성": ["True positive", "正検出"],
+  "실제 낙상 감지": ["True positive", "正検出"],
   "막대 전체 길이": ["Full bar length", "棒全体の長さ"],
   "평가 영상 수": ["Number of test clips", "評価映像数"],
   "판정 모델": ["Classifier", "判定モデル"],
@@ -1264,29 +1267,29 @@ window.visionLabels = {
     "Actual cases of missing helmets can be overlooked",
     "実際の未着用を見逃すことがあります",
   ],
-  "주황색 옷을 입은 보행자와 앞서 걷는 보행자의 임시 번호가 교차 후에도 유지되는지 비교하세요":
+  "주황색 옷을 입은 사람과 앞서 걷던 사람이 서로 지나친 뒤에도 각자 같은 번호로 표시되는지 보세요":
     [
       "Check whether the person wearing orange and the person ahead keep their IDs after their paths cross",
       "オレンジ色の服の人と前を歩く人がすれ違った後も同じIDを保つか確認してください",
     ],
-  "사람이 뚜렷하지 않은 주차장 배경입니다": [
+  "사람을 알아보기 어려운 주차장 영상입니다": [
     "People are hard to see in this parking lot",
     "この駐車場では人物がはっきり見えません",
   ],
-  "다중 인원 평가에는 사용하지 않습니다": [
+  "여러 사람을 추적하는 성능을 평가할 때는 이 영상을 제외했습니다": [
     "Excluded from multi-person evaluation",
     "複数人の評価には使用しません",
   ],
   "합성 장면입니다": ["Synthetic scene", "合成シーンです"],
-  "같은 참가자의 쓰러짐과 물건 줍기를 나란히 배치했습니다": [
+  "같은 사람이 넘어지는 모습과 물건을 줍는 모습을 나란히 놓았습니다": [
     "Two clips of the same person show a fall and a pickup side by side",
     "同じ人物の転倒と物を拾う動作を左右に並べました",
   ],
-  "실제 두 사람의 상호작용이나 가림을 재현하지 않습니다": [
+  "실제로 두 사람이 마주치거나 서로를 가리는 상황은 담겨 있지 않습니다": [
     "The scene does not reproduce interactions or occlusion between two people",
     "2人のやり取りや互いの遮蔽は再現していません",
   ],
-  "앉는 동작에서 발생하는 쓰러짐 오탐을 비교하세요": [
+  "어느 쪽이 앉는 동작을 넘어졌다고 잘못 판단하는지 비교하세요": [
     "Compare false fall alerts during sitting",
     "着座を転倒と誤検出する場面を比較してください",
   ],
@@ -1303,11 +1306,11 @@ window.visionLabels = {
   추적: ["Tracked", "追跡"],
   "소형 보류": ["Small boxes deferred", "小さい枠の判定保留"],
   기준점: ["Reference point", "基準点"],
-  "연출한 연구 영상입니다": [
+  "연구를 위해 연출한 영상입니다": [
     "Staged research footage",
     "研究用に演じた映像です",
   ],
-  "표시 시각은 영상 시작 기준입니다": [
+  "시간은 영상이 시작된 순간부터 잽니다": [
     "Times are relative to the start of the clip",
     "時刻は映像開始からの経過時間です",
   ],
@@ -1391,7 +1394,7 @@ window.visionLabels = {
     "公開映像で結果を確認し、お使いの端末でモデルを試せます",
   ],
   영상: ["Video", "映像"],
-  "같은 프레임 · 사전 추론": [
+  "같은 프레임 · 미리 분석": [
     "Same frames · precomputed at",
     "同一フレーム・事前推論",
   ],
@@ -1431,7 +1434,7 @@ window.visionLabels = {
     "データを読み込めません",
   ],
   "다시 시도": ["Retry", "再試行"],
-  "감지 샘플": ["Detection samples", "検出サンプル"],
+  "감지한 장면": ["Detection samples", "検出サンプル"],
   "불러오는 중": ["Loading", "読み込み中"],
   "동작 관찰 중": ["Observing movement", "動きを観察中"],
   "감지 없음": ["No detections", "検出なし"],
@@ -1471,56 +1474,56 @@ window.visionLabels = {
     "Could not load the study log. Reload the page.",
     "実験記録を読み込めません。ページを再読み込みしてください。",
   ],
-  "훈련 중인 건물과 소방차입니다": [
+  "소방 훈련 영상입니다": [
     "This fire drill shows a building and a fire engine",
     "消火訓練中の建物と消防車です",
   ],
-  "불꽃이 보이기 전 차량에 뜨는 박스도 확인하세요": [
+  "불꽃이 보이기도 전에 소방차에 감지 표시가 뜨는지 살펴보세요": [
     "Look for false detections on the truck before flames appear",
     "炎が見える前の消防車の誤検出にも注目してください",
   ],
-  "모델은 연기나 화재 발생 여부를 판정하지 않습니다": [
+  "이 모델은 불꽃만 찾습니다. 연기를 구분하거나 화재 여부를 판단할 수는 없습니다": [
     "The model cannot detect smoke or confirm a fire",
     "煙の検出や火災の確定はできません",
   ],
   "세로 영상입니다": ["Portrait video", "縦向きの映像です"],
-  "미착용 후보가 배경에 나타나거나 맨머리가 안전모로 오인될 수 있습니다": [
+  "배경을 보고 안전모를 쓰지 않은 사람이 있다고 판단하거나, 맨머리를 안전모로 잘못 볼 수 있습니다": [
     "The model may flag background objects or mistake a bare head for a helmet",
     "背景を未着用と誤検出したり、ヘルメットをかぶっていない頭を着用と誤認したりすることがあります",
   ],
-  "현장 규정 위반을 판단하지 않습니다": [
+  "이 결과만으로 현장 규정을 어겼는지 판단할 수 없습니다": [
     "This does not determine compliance with site rules",
     "現場の規則違反を判定するものではありません",
   ],
-  "안전모를 쓴 건설 작업자의 교육 영상입니다": [
+  "건설 현장 교육 영상에 안전모를 쓴 작업자가 나옵니다": [
     "This training clip shows a construction worker wearing a hard hat",
     "ヘルメットを着用した建設作業員の研修映像です",
   ],
-  "착용과 미착용 라벨을 구분해 확인하세요": [
+  "안전모를 쓴 사람을 잘못 표시하는지 확인하세요": [
     "Compare the helmet and no-helmet labels",
     "着用と未着用のラベルを見比べてください",
   ],
-  "쾰른 도로에서 전조등과 저조도가 차량 검출에 주는 영향을 관찰합니다": [
+  "쾰른의 밤거리입니다. 어두운 곳과 전조등이 밝게 비치는 곳에서 차량을 얼마나 잘 찾는지 비교해 보세요": [
     "See how headlights and low light affect vehicle detection on a road in Cologne",
     "ケルンの道路で、ヘッドライトと暗さが車両検出に及ぼす影響を確認できます",
   ],
-  "시카고의 원거리 차량은 매우 작습니다": [
+  "시카고 도로를 멀리서 찍어 차들이 아주 작게 보입니다": [
     "Vehicles in the distance appear very small in this Chicago scene",
     "シカゴの街並みで遠方の車両が小さく映ります",
   ],
-  "검출이 거의 없는 실패 사례입니다": [
+  "모델이 차를 거의 찾지 못합니다": [
     "The model detects very few of them",
     "車両をほとんど検出できない例です",
   ],
-  "동일한 차량이 여러 프레임에 나타납니다": [
+  "같은 차가 여러 장면에 걸쳐 표시됩니다": [
     "The same vehicle appears in multiple frames",
     "同じ車両が複数のフレームに映ります",
   ],
-  "박스 수는 통행량이 아닙니다": [
+  "표시된 사각형을 모두 더하면 같은 차를 여러 번 세게 됩니다": [
     "Box counts do not measure traffic volume",
     "枠の数から交通量は分かりません",
   ],
-  "통제된 불꽃을 촬영한 영상입니다": [
+  "실험을 위해 불꽃을 일으켜 촬영했습니다": [
     "These flames were filmed under controlled conditions",
     "管理された環境で炎を撮影しました",
   ],
@@ -1528,8 +1531,8 @@ window.visionLabels = {
     "Compare this with the fire drill",
     "消火訓練の映像と比較してください",
   ],
-  "연출된 낙상입니다": ["This fall was staged", "演じた転倒です"],
-  "어깨와 골반의 시간 변화로 후보를 계산합니다": [
+  "넘어지는 동작을 연출한 영상입니다": ["This fall was staged", "演じた転倒です"],
+  "어깨와 골반이 움직이는 모습을 보고 넘어졌을 가능성이 있는 순간을 찾습니다": [
     "The rule checks how the shoulders and hips move over time",
     "肩と腰の動きから転倒の可能性を判定します",
   ],
@@ -1537,11 +1540,11 @@ window.visionLabels = {
     "The person picks up an object and sits down",
     "物を拾ってから座る動作です",
   ],
-  "몸을 숙일 때 낙상 오탐이 발생하는지 확인하세요": [
+  "몸을 숙일 때 넘어졌다고 잘못 판단하는지 확인하세요": [
     "Check whether bending over triggers a false fall alert",
     "体をかがめたときに転倒と誤検出するか確認してください",
   ],
-  "실내 착석 영상은 낙상 대조군입니다": [
+  "실내에서 앉는 동작을 넘어지는 동작과 비교해 보세요": [
     "This indoor sitting scene is a control for fall detection",
     "室内で座る動作を転倒検出の比較に使います",
   ],
@@ -1581,10 +1584,10 @@ window.visionLabels = {
     "Preview · AI off",
     "プレビュー・推論開始前",
   ],
-  "로컬 원본": ["Local video", "端末の原映像"],
+  "내 영상": ["Local video", "端末の原映像"],
   "사전 추출": ["Precomputed", "事前抽出"],
-  "포즈 파일 필요": ["Pose file required", "姿勢データが必要です"],
-  "스켈레톤 보기": ["Skeleton view", "骨格表示"],
+  "관절 좌표 파일 필요": ["Pose file required", "姿勢データが必要です"],
+  "관절 보기": ["Skeleton view", "骨格表示"],
   "영상 재생에 실패했습니다": [
     "Could not play the video",
     "動画の再生に失敗しました",
@@ -1593,11 +1596,11 @@ window.visionLabels = {
     "Unsupported file format",
     "ファイル形式が正しくありません",
   ],
-  "영상과 포즈의 길이 또는 해상도가 일치하지 않습니다": [
+  "영상과 관절 좌표 파일의 재생 시간 또는 해상도가 다릅니다": [
     "The video and pose data differ in duration or resolution",
     "動画と姿勢データの長さまたは解像度が一致しません",
   ],
-  "오프라인 포즈 추출 · 브라우저에서 두 규칙 계산": [
+  "불러온 관절 좌표로 두 가지 판정 방식을 비교합니다": [
     "Poses extracted offline · both rules run in your browser",
     "姿勢データは事前抽出・両方の判定をブラウザで実行",
   ],
@@ -1606,12 +1609,12 @@ window.visionLabels = {
     "40 clips including one synthetic example. Training files are separate.",
     "合成映像1本を含む40本。学習用原本は別管理です。",
   ],
-  "A는 YOLO11n Pose와 단순 겹침 연결, B는 YOLO26n Pose와 2단계 연결을 씁니다. A는 YOLO11n PPE, B는 YOLO11n과 YOLO26s PPE 및 확대 영역을 함께 사용합니다. B는 작은 미착용 후보를 보류합니다. 모델과 규칙이 함께 달라졌고 같은 표본에서 규칙을 조정해 일반화 성능은 알 수 없습니다.":
+  "A는 YOLO11n Pose로 사람을 찾고 앞뒤 장면에서 사각형이 겹치는 정도로 같은 사람을 구분합니다. B는 YOLO26n Pose로 사람을 찾은 뒤 두 단계에 걸쳐 추적합니다. 안전모는 A에서 YOLO11n PPE로 확인하고 B에서는 YOLO11n과 YOLO26s PPE로 확대 화면까지 살핍니다. B는 작게 보이는 사람의 미착용 판정을 보류합니다. 모델과 판정 기준을 함께 바꾸고 같은 영상에서 기준을 조정했기 때문에 다른 영상에서도 결과가 같을지는 알 수 없습니다.":
     [
       "A links YOLO11n Pose boxes by overlap. B uses YOLO26n Pose and two-stage matching. For helmets, A uses YOLO11n PPE. B combines YOLO11n with YOLO26s PPE on enlarged regions and defers small detections. Models and rules changed together and were tuned on these clips, so performance on new footage is unknown.",
       "AはYOLO11n Poseの枠の重なりで追跡し、BはYOLO26n Poseで2段階の照合を行います。ヘルメット検出には、AはYOLO11n PPEを、BはYOLO11nとYOLO26s PPEを拡大領域と組み合わせて使います。Bは小さな枠の判定を保留します。モデルとルールを同時に変更し、同じ映像で調整したため、別の映像での性能は未確認です。",
     ],
-  "번호는 영상 안에서만 유효하며 가림 뒤에 바뀔 수 있습니다. 보류는 신뢰할 수 있는 관절이 부족하거나 A에서 여러 명이 검출된 상태입니다. 안전모 박스가 없으면 착용 여부를 알 수 없습니다.":
+  "번호는 이 영상 안에서만 쓰입니다. 잠시 가려졌던 사람이 다시 나타나면 번호가 바뀔 수 있습니다. 관절 위치가 잘 보이지 않으면 판정을 보류합니다. A는 두 명 이상이 보일 때도 판정을 보류합니다. 안전모 표시가 없으면 착용 여부를 알 수 없습니다.":
     [
       "IDs last for one clip and may change after occlusion. Both methods defer decisions when too few joints are reliable. A also defers when several people appear. Without a helmet detection, helmet use is unknown.",
       "IDは映像ごとに割り当てられ、遮蔽後に変わることがあります。信頼できる関節点が足りない場合は判定を保留します。Aは複数人を検出した場合も保留します。ヘルメットの枠がない場合、着用の有無は分かりません。",
@@ -1654,7 +1657,7 @@ window.visionLabels = {
       "Sounds play only for new alerts while the browser is open. The list shows up to 100 recent unacknowledged alerts. No alerts are sent externally or to emergency services.",
       "ブラウザを開いている間に届いた新しい通知のみ音が鳴ります。未確認の通知を新しい順に最大100件表示します。外部への送信や緊急通報は行いません。",
     ],
-  "키워드 일치 검색과 정형 일지를 사용합니다. VLM 자동 검증은 수행하지 않습니다. 기록은 현재 탭에서만 유지됩니다.":
+  "검색어가 일치하는 장면을 찾아 직접 판정하세요. 시각 언어 모델(VLM)이 자동으로 검토하지는 않습니다. 탭을 닫으면 기록이 사라지니 먼저 저장하세요.":
     [
       "Reviews use keyword matching and a structured log. A vision-language model does not verify events. Entries stay in this tab.",
       "キーワード検索と定型の確認記録を使います。視覚言語モデルによる自動検証は行いません。記録はこのタブでのみ保持されます。",
@@ -1664,7 +1667,7 @@ window.visionLabels = {
       "Select an interval to seek all four videos together. Detections on the same channel form one interval when they occur within 0.3 seconds of each other.",
       "区間を選ぶと4つの映像が同時に移動します。同じチャンネルで検出間隔が0.3秒以内の場合は、1つの区間にまとめます。",
     ],
-  "공개 샘플 · 사전 추론 · 서로 다른 시각의 영상 4개를 시작점 기준으로 정렬했습니다.":
+  "서로 다른 시간에 찍힌 공개 영상 4편을 미리 분석했습니다. 재생은 네 편 모두 처음부터 함께 시작합니다.":
     [
       "Precomputed results for four public clips recorded at different times. Playback starts at the beginning of each clip.",
       "撮影時刻の異なる公開映像4本の事前推論結果です。各映像の先頭をそろえて再生します。",
@@ -1696,17 +1699,17 @@ window.visionLabels = {
   "실시간 추론": ["Live inference", "リアルタイム推論"],
   "축소·발췌·무음": ["Resized and muted excerpt", "縮小・抜粋・無音"],
   "추론 중": ["Running inference", "推論中"],
-  "5 Hz · 하단 20% 제거": ["5 Hz · bottom 20% masked", "5 Hz・下部20%を遮蔽"],
-  "5 Hz · 원본 포즈": ["5 Hz · original poses", "5 Hz・元の姿勢データ"],
+  "5 Hz · 아래쪽 20% 가림": ["5 Hz · bottom 20% masked", "5 Hz・下部20%を遮蔽"],
+  "5 Hz · 원본 관절 좌표": ["5 Hz · original poses", "5 Hz・元の姿勢データ"],
   "분석 표시 꺼짐": ["Overlays off", "解析表示オフ"],
   "분할 경계": ["Tile boundaries", "分割の境界"],
   "검출 위치": ["Detection coordinates", "検出位置"],
-  "포즈 조건 4개는 같은 규칙으로 비교합니다. 가림은 낙상 영상 하단 20%를 검게 처리한 뒤 다시 추론한 조건입니다.":
+  "네 가지 영상에 같은 동작 판정 기준을 적용했습니다. ‘가림’은 넘어지는 영상의 아래쪽 20%를 검게 가린 뒤 다시 분석한 결과입니다.":
     [
       "All four pose conditions use the same rule. For the occlusion test, we blacked out the bottom 20% of the video before running inference again.",
       "4つの姿勢条件に同じ判定ルールを使います。遮蔽試験では映像の下部20%を黒く塗りつぶしてから再度推論しました。",
     ],
-  "표시는 샘플 단위입니다. 연속 검출은 동일 개체임을 보장하지 않습니다. 내보내기는 검색과 관계없이 전체 11개 조건을 포함합니다.":
+  "분석한 장면마다 결과를 표시합니다. 표시가 이어져도 같은 대상을 계속 추적했다는 뜻은 아닙니다. 검색 결과만 보고 있어도 파일에는 11개 조건의 기록이 모두 저장됩니다.":
     [
       "Each mark represents one sample. Consecutive detections may refer to different objects. The export includes all 11 conditions regardless of the search filter.",
       "表示はサンプル単位です。連続した検出が同じ対象とは限りません。検索条件にかかわらず全11条件を出力します。",
@@ -1720,12 +1723,12 @@ window.visionLabels = {
     "Helmets · 27 observations of the main subjects in two clips",
     "ヘルメット・映像2本の主な被写体を計27時点で評価",
   ],
-  "미착용 기준점 11개 중 A 4개, B 5개 일치. 같은 영상에서 기준을 조정한 탐색 결과입니다.":
+  "안전모를 쓰지 않은 장면 11개 중 A는 4개, B는 5개를 찾아냈습니다. 이 영상에 맞춰 판정 기준을 조정했습니다.":
     [
       "A matched 4 of 11 reference points without helmets. B matched 5. We tuned the rules on this same footage, so these results are exploratory.",
       "未着用の基準点11件のうち、Aは4件、Bは5件が一致しました。同じ映像で条件を調整した探索的な結果です。",
     ],
-  "착용 기준점 16개 모두 두 방식이 맞혔습니다. 한 작업자의 반복 관측입니다.": [
+  "같은 작업자가 안전모를 쓴 장면 16개를 A와 B 모두 정확히 판정했습니다.": [
     "Both methods matched all 16 helmet annotations. They show the same worker at different times.",
     "着用の基準点16件すべてで両手法が一致しました。1人の作業員を複数の時点で観測した結果です。",
   ],
@@ -1743,7 +1746,7 @@ window.visionLabels = {
       "A shows boxes scoring at least 0.35. B requires a score of 0.5 or more and overlap above 0.25 with a box in either of the previous two samples. This can also hide real flames.",
       "Aはスコアが0.35以上の枠を表示します。Bは0.5以上で、直前の2時点のいずれかの枠との重なりが0.25を超える場合のみ表示します。実際の炎を見逃すこともあります。",
     ],
-  "이 영상과 같은 클립에서 추출한 포즈 JSON을 선택하세요.": [
+  "이 영상에서 추출한 관절 좌표 파일(JSON)을 선택하세요.": [
     "Choose the pose JSON extracted from this video.",
     "この動画から抽出した姿勢データのJSONファイルを選択してください。",
   ],
@@ -1759,7 +1762,7 @@ window.visionLabels = {
   ],
   "현장 감지": ["Site monitoring", "現場監視"],
   "건물 사이 불꽃 · 원경": ["Flames between buildings", "建物の間の炎・遠景"],
-  "같은 건물 화재의 다른 구간입니다. 불꽃만 검출하며 연기나 화재 여부는 판정하지 않습니다.":
+  "같은 건물을 다른 시점에 촬영했습니다. 불꽃만 찾는 모델이므로 연기를 구분하거나 화재 여부를 판단할 수는 없습니다.":
     [
       "Two excerpts show the same incident. The model looks for visible flames. It cannot identify smoke or confirm a fire.",
       "同じ火災の別の場面です。炎を検出するモデルで、煙の識別や火災の確定はできません。",
@@ -1769,7 +1772,7 @@ window.visionLabels = {
     "屋根と外壁の遠景",
   ],
   "크레인 위 작업자": ["Workers on a crane", "クレーン上の作業員"],
-  "안전모를 쓴 작업자입니다. 원거리와 가림 때문에 검출이 누락될 수 있습니다.": [
+  "작업자는 안전모를 쓰고 있습니다. 멀리 있거나 다른 물체에 가려지면 모델이 안전모를 놓칠 수 있습니다.": [
     "The workers are wearing helmets. Distance and obstructions can cause missed detections.",
     "作業員はヘルメットを着用しています。距離や遮蔽の影響で検出できないことがあります。",
   ],
@@ -1781,7 +1784,7 @@ window.visionLabels = {
     "Staged fall · forward while walking",
     "転倒の実演・歩行中に前方へ",
   ],
-  "연출된 연구 영상입니다. 관절이 가려지면 판정을 보류할 수 있습니다.": [
+  "연구를 위해 연출한 영상입니다. 관절이 잘 보이지 않으면 판정을 보류할 수 있습니다.": [
     "This fall was staged for research. The model may defer a decision when joints are hidden.",
     "研究用に演じた転倒です。関節が隠れると判定を保留することがあります。",
   ],

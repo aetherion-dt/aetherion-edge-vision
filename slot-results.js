@@ -20,7 +20,7 @@ const SlotResults = (() => {
     ],
     lookTitle: [
       "One sample or two in a short interval?",
-      "짧은 구간에 한 번 볼까요, 두 번 볼까요?",
+      "짧은 순간을 한 번만 볼까요, 두 번 볼까요?",
       "短い区間で1回、2回と観測できる割合は？",
     ],
     lookNote: [
@@ -41,7 +41,7 @@ const SlotResults = (() => {
     jump: ["Pose and vehicles", "자세와 차량", "姿勢と車両"],
     title: [
       "Can we keep motion scores and sample the vehicle feed twice in a second?",
-      "자세 점수를 유지하면서 차량 영상을 1초에 두 번 볼 수 있을까요?",
+      "자세 분석을 계속하면서 차량 영상도 초당 두 번 분석할 수 있을까요?",
       "姿勢スコアを保ちながら、車両映像を1秒間に2回取得できるか",
     ],
     tag: ["Recorded · one Mac", "사전 측정 · Mac 한 대", "計測済み・Mac 1台"],
@@ -57,7 +57,7 @@ const SlotResults = (() => {
     reserve: ["Reserved turns", "순번 예약", "処理枠を予約"],
     others: [
       "Other feeds · two samples in 1 s",
-      "다른 영상도 1초에 두 번 볼 수 있었나요?",
+      "다른 영상도 초당 두 번씩 분석할 수 있었나요?",
       "他の映像も1秒間に2回取得できたか",
     ],
     zero: [

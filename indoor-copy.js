@@ -296,7 +296,7 @@ const messages = {
   length: ["Duration only", "길이만", "時間の長さのみ"],
   shortcut: [
     "What can duration explain?",
-    "녹화 길이만으로도 구분될까요?",
+    "영상 길이만으로도 두 실험을 구분할 수 있을까요?",
     "収録時間の長さだけでも区別できる？",
   ],
   schedule: [

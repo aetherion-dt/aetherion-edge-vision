@@ -143,7 +143,7 @@ window.AText = {
   privateBadge: ["Offline · no AI", "오프라인 · AI 없음", "オフライン・AIなし"],
   practiceTitle: [
     "When does the event start?",
-    "어디서부터 사건으로 볼까요?",
+    "사건은 언제 시작됐을까요?",
     "どこからが事象の始まりか",
   ],
   practicePurpose: [

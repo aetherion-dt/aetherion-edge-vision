@@ -22,7 +22,7 @@ window.CeilingWords = {
   ],
   subStudy: [
     "One warehouse camera, 72 consecutive frames and 125 annotations. How many did each rule match?",
-    "창고 카메라 한 대의 연속 72장면에 달린 정답 125개를 각 규칙이 얼마나 찾아냈을까요?",
+    "창고 카메라로 연속 촬영한 72장에 사람이 직접 표시한 대상은 125개입니다. 각 방법으로 몇 개를 찾았을까요?",
     "倉庫のカメラ1台で撮った連続72フレーム。各ルールで125件の正解のうち何件を捉えたでしょうか。",
   ],
   subLocal: [

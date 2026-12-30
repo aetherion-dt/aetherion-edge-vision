@@ -7,7 +7,7 @@ window.CampusLabels = {
   eyebrow: ["Campus study", "캠퍼스 실험", "大学構内での検証"],
   intro: [
     "Does splitting the image help in both views? Move through the same 15 moments or compare all the results below.",
-    "화면을 나누면 두 카메라에서 모두 사람을 더 찾을까요? 같은 시각의 두 장면을 살펴보고 15개 시점 전체 결과와 비교해 보세요.",
+    "화면을 나눠서 분석하면 두 카메라 모두 사람을 더 잘 찾을까요? 같은 시각에 찍은 두 장면을 먼저 보고 15개 시점의 결과와 비교해 보세요.",
     "画像を分割すると、どちらのカメラでも人を多く捉えられるでしょうか。同じ時刻の2つの映像を見比べ、全15時点の結果を確認できます。",
   ],
   copy: ["Copy view link", "현재 화면 링크 복사", "この表示のリンクをコピー"],
@@ -24,13 +24,13 @@ window.CampusLabels = {
   export: ["All pairs", "전체 조합", "全組み合わせ"],
   saved: [
     "Exported 4,320 paired rows. Unverified counts cover all eligible human labels.",
-    "비교 기록 4,320행을 내보냈습니다. 미확인 수는 전체 사람 주석을 기준으로 셌습니다.",
+    "비교 기록 4,320행을 내보냈습니다. 모델이 찾은 곳 중 사람이 표시한 어느 영역과도 일치하지 않는 곳은 미확인으로 집계했습니다.",
     "比較記録4,320行を書き出しました。未確認の件数は対象となる人の注釈全体との照合結果です。",
   ],
   model: ["Detector", "모델", "検出モデル"],
   cut: ["Minimum score", "신뢰도 하한", "スコアの下限"],
   subset: ["Manual boxes", "수동 주석 범위", "手作業で付けた枠"],
-  small: ["Small only", "작은 사람만", "小さく写った人"],
+  small: ["Small only", "작게 찍힌 사람만", "小さく写った人"],
   all: ["All sizes", "모든 크기", "すべての大きさ"],
   choose: ["Layout pair", "분할 방식 두 가지", "比較する2方式"],
   full: ["Full frame", "전체 화면", "画面全体"],
@@ -143,12 +143,12 @@ window.CampusLabels = {
   ],
   unverified: [
     "Unverified detections have no match among all eligible human labels, regardless of the size filter. The manual labels may omit people. These counts cannot establish false alarms or precision.",
-    "미확인은 크기 필터와 관계없이 전체 대상 주석과 짝이 없는 검출입니다. 사람 주석이 빠졌을 수 있으므로 이 수치로 오탐이나 정밀도를 계산할 수 없습니다.",
+    "모델이 찾은 위치를 크기에 관계없이 모든 사람 표시와 대조합니다. 어느 표시와도 일치하지 않으면 ‘미확인’으로 남깁니다. 실제로 사람이 있어도 표시가 빠졌을 수 있으니 이 숫자만으로 오탐 건수나 정밀도를 계산할 수 없습니다.",
     "未確認は、大きさの絞り込みにかかわらず、対象となる人の注釈全体と照合しても一致しなかった検出です。注釈にない人もいるため、誤検出の件数や適合率は求められません。",
   ],
   sourceNote: [
     "Here, small means at most 60 units high in the 960 × 540 annotation space. Only boxes marked fully visible at that exact second count. We use the original 1920 × 1080 pixels and pair at IoU ≥ 0.50.",
-    "여기서 ‘작은 사람’은 960 × 540 주석 좌표에서 높이가 60 이하인 상자입니다. 해당 초에 전신이 보인다고 표시된 상자만 셉니다. 원본 1920 × 1080에 추론을 적용하고 IoU 0.50 이상에서 짝지었습니다.",
+    "960 × 540 화면에서 키가 60픽셀 이하로 보이는 사람만 셉니다. 그중에서도 전신이 보인다고 기록된 경우만 포함합니다. 모델은 원본 영상(1920 × 1080)을 분석하고, 표시한 위치가 기준 영역과 0.50 이상 겹치면 일치로 봅니다.",
     "ここで「小さく写った人」は、960 × 540 の注釈座標で高さが60以下の枠を指します。その秒に全身が見えると記録された枠だけが対象です。1920 × 1080 の原画像で推論し、IoU 0.50 以上で対応付けました。",
   ],
   sampleNote: [
@@ -283,7 +283,7 @@ Object.assign(window.CampusLabels, {
   ],
   heightNote: [
     "This chart follows your choice of model and layouts. It always uses the 0.35 cutoff and the small subset. Each bar shows matches divided by the reference count. Height h comes from the 960 × 540 annotation grid.",
-    "모델과 화면 분할은 현재 선택을 따릅니다. 이 차트에서는 점수 하한을 0.35로 고정하고 작은 사람만 셉니다. 막대는 주석 상자 중 일치한 비율이고, h는 960 × 540 좌표에서 잰 상자 높이입니다.",
+    "모델과 화면 분할은 현재 선택을 따릅니다. 이 차트에서는 점수 하한을 0.35로 고정하고 작게 찍힌 사람만 셉니다. 막대는 주석 상자 중 일치한 비율이고, h는 960 × 540 좌표에서 잰 상자 높이입니다.",
     "モデルと分割方法は選択に応じて変わります。このグラフではスコア下限を0.35に固定し、小さな枠だけを数えます。棒は注釈の枠のうち一致した割合で、hは960 × 540の座標で測った枠の高さです。",
   ],
   heightLimits: [

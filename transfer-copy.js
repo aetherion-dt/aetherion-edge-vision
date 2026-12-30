@@ -56,12 +56,12 @@ const TransferText = (() => {
     ],
     pairNumbers: [
       "Full frame {0} → with crop {1} of {2} labels",
-      "전체 화면 {0}개 → 확대 후 {1}개 일치 · 정답 {2}개",
+      "기준 영역 {2}개 중 전체 화면에서 {0}개, 확대 후 {1}개 발견",
       "全体で{0}個 → 拡大後は正解枠{2}個中{1}個と一致",
     ],
     sameLabels: [
       "Which labels matched across the whole image?",
-      "사진 전체에서 어떤 정답이 일치했나요?",
+      "사진 전체를 분석했을 때 어떤 대상을 제대로 찾았나요?",
       "画像全体でどの正解枠と一致した？",
     ],
     both: ["Both models", "두 모델 모두", "両モデル"],
@@ -70,7 +70,7 @@ const TransferText = (() => {
     neither: ["Neither model", "둘 다 놓침", "両方で見逃し"],
     pairNote: [
       "The crops show the same part of a staged photo. Counts include matches outside this crop and overlapping labels. They do not measure unique people. Both detectors use IoU ≥ 0.50. Running both fixes the region to your current choice. Shared links reopen saved results.",
-      "두 화면은 연출 사진의 같은 구역입니다. 숫자는 사진 전체의 일치 수이며, 서로 겹치는 정답 상자도 포함해 실제 인원수와 다를 수 있습니다. 두 모델 모두 겹침(IoU) 0.50 이상을 기준으로 합니다. 직접 실행하면 현재 위치로 고정됩니다. 공유 링크는 저장한 결과로 열립니다.",
+      "두 모델이 같은 사진의 같은 구역을 확대합니다. 사진 전체에서 모델이 찾은 위치가 사람이 표시해 둔 기준 영역과 얼마나 겹치는지 비교합니다. 겹침 비율(IoU)이 0.50 이상이면 한 건으로 셉니다. 기준 영역끼리 겹칠 수도 있어 실제 인원수와는 차이가 납니다. 직접 실행할 때는 지금 고른 구역을 쓰고, 공유 링크를 열면 미리 저장한 결과를 보여 줍니다.",
       "演出写真の同じ範囲を並べています。一致数は画像全体で集計し、重複する正解枠も含むため、実際の人数とは異なる場合があります。いずれもIoU 0.50以上で照合します。両方を実行すると現在の区画に固定されます。共有リンクでは保存済みの結果を表示します。",
     ],
     how: ["Method ↗", "실험 방법 ↗", "検証方法 ↗"],
@@ -111,7 +111,7 @@ const TransferText = (() => {
     sourceAt: ["Study image", "공개 예시", "公開例"],
     matchedNote: [
       "Blue and mint boxes are detector predictions. A dashed outline marks a missed label. Some people have no label.",
-      "파란색과 민트색 실선은 모델이 찾은 위치, 점선은 놓친 정답입니다. 사람이 있어도 정답으로 표시되지 않은 곳이 있습니다.",
+      "파란색과 민트색 실선은 모델이 찾은 곳을, 점선은 놓친 곳을 나타냅니다. 사진에 보이는 모든 사람에게 기준 표시가 있는 것은 아닙니다.",
       "青と緑は検出した枠、破線は見逃した正解枠です。実際に人物がいても正解枠のない場所があります。",
     ],
     primary: ["Primary comparison", "주요 비교", "主な比較"],
@@ -120,7 +120,7 @@ const TransferText = (() => {
     score: ["Person score ≥ {0}", "사람 점수 {0} 이상", "人物スコア {0} 以上"],
     twoCounts: [
       "{0} of {1} frames have no person labels. Both methods chose the same region in {2} frames. Labels cover selected activities, so an unmatched prediction may still be a person.",
-      "{1}장 중 {0}장에는 사람을 표시한 정답 상자가 없습니다. 두 방식이 같은 구역을 고른 경우는 {2}장입니다. 일부 활동에만 정답을 붙였으므로 짝이 없는 예측도 실제 사람일 수 있습니다.",
+      "사진 {1}장 중 {0}장에는 사람의 위치를 표시한 기준 영역이 없습니다. 두 방식이 같은 곳을 확대한 사진은 {2}장입니다. 일부 활동만 표시한 자료라서 기준 영역 밖에서도 모델이 실제 사람을 찾을 수 있습니다.",
       "{1}枚のうち{0}枚には人物の正解枠がありません。両方式が同じ区画を選んだのは{2}枚です。注釈は一部の活動に限られるため、正解枠と一致しない予測にも実際の人物が含まれる場合があります。",
     ],
     where: [
@@ -150,12 +150,12 @@ const TransferText = (() => {
     ],
     blocks: [
       "Each column shows the change in matches and the number of small labels for one minute. The bottom line pools the other two cameras. Select a card to focus on that camera, then select it again to return to all three.",
-      "각 칸은 1분 동안의 일치 수 변화와 작은 정답 상자 수입니다. 맨 아래에는 나머지 두 카메라를 합산했습니다. 카드를 선택하면 한 대만, 다시 선택하면 세 대를 모두 봅니다.",
+      "작게 찍힌 사람을 표시한 영역이 몇 개이고, 그중 모델이 찾은 곳은 얼마나 늘거나 줄었는지 1분 단위로 보여 줍니다. 맨 아래는 나머지 두 카메라의 합계입니다. 카드를 누르면 해당 카메라만, 다시 누르면 세 대를 모두 볼 수 있습니다.",
       "各列は1分間の一致数の変化と小さな正解枠の数です。最下段はそのカメラを除いた残り2台の合計です。カードを選ぶと1台に絞り、もう一度選ぶと3台の合計に戻ります。",
     ],
     shifts: [
       "Keyframes are a subset of the small labels. The final column counts how often the selected region changed between consecutive samples from the same camera. A dash means that no single region was chosen.",
-      "키프레임은 작은 정답 상자 중 일부입니다. 마지막 열은 같은 카메라에서 1초 전과 다른 구역을 고른 횟수입니다. 구역 하나를 고정해 선택하지 않는 비교 방식에는 대시를 표시합니다.",
+      "작은 기준 영역 중 사람이 직접 표시한 것만 ‘키프레임’에 포함됩니다. 마지막 열은 같은 카메라에서 1초 전과 다른 구역을 고른 횟수입니다. 구역 하나를 고르지 않는 방식에는 ‘–’를 표시합니다.",
       "キーフレームの正解枠は小さな枠の一部です。末尾の列は同じカメラで1秒前とは別の区画を選んだ回数です。1区画を選ぶ方式でない場合など、集計対象外は横線で示します。",
     ],
     which: ["Example camera", "카메라 예시", "カメラの例"],
@@ -209,11 +209,11 @@ const TransferText = (() => {
     ],
     time: ["{0} s", "{0}초", "{0}秒"],
     plain: ["Original", "원본", "元画像"],
-    labels: ["Show labels", "정답 상자", "正解枠"],
+    labels: ["Show labels", "기준 영역", "正解枠"],
     motionMap: ["Motion", "움직임", "動き"],
     first: ["Full-frame detections", "전체 화면 검출", "全体で検出"],
     plus: ["Added by crop", "확대로 추가", "拡大で追加"],
-    missing: ["Missed labels", "놓친 정답", "見逃した正解枠"],
+    missing: ["Missed labels", "놓친 영역", "見逃した正解枠"],
     pick: ["Choose one region", "한 곳을 고르세요", "1区画を選択"],
     manual: ["Select a region", "직접 선택", "自分で選択"],
     selection: ["Selection method", "구역 선택 방식", "区画の選び方"],
@@ -233,18 +233,18 @@ const TransferText = (() => {
     residual: ["Motion rule", "움직임 규칙", "動きで選択"],
     position: ["Location only", "위치만", "位置のみ"],
     content: ["Motion and boxes", "움직임과 상자만", "動きと枠のみ"],
-    shifted: ["Shifted targets", "학습 정답 이동", "学習の正解を移動"],
+    shifted: ["Shifted targets", "학습용 위치 표시를 옮긴 경우", "学習の正解を移動"],
     baseline: ["Full frame only", "전체 화면만", "全体のみ"],
     uniform: ["Random, mean", "무작위 평균", "無作為の平均"],
     full: ["Learned region", "학습 모델", "学習モデル"],
-    hindsight: ["Best with labels", "정답을 보고 선택", "正解を見て選択"],
+    hindsight: ["Best with labels", "기준 위치를 보고 선택", "正解を見て選択"],
     all: ["All 15", "15곳 모두", "15区画すべて"],
     added: ["New matches", "새로 일치", "新たに一致"],
-    matched: ["Matched labels", "일치한 정답", "正解枠と一致"],
-    remaining: ["Unmatched boxes", "짝이 없는 예측", "対応のない予測"],
+    matched: ["Matched labels", "찾은 영역", "正解枠と一致"],
+    remaining: ["Unmatched boxes", "기준과 다른 검출", "対応のない予測"],
     picked: [
       "The full frame matched {0} of {1} labels. Adding region {2} brought the total to {3}.",
-      "전체 화면에서 정답 {1}개 중 {0}개를 찾았습니다. {2}번 구역도 확대하면 {3}개를 찾습니다.",
+      "표시해 둔 {1}곳 중 전체 화면에서 {0}곳을 찾았습니다. {2}번 구역을 확대하면 총 {3}곳을 찾습니다.",
       "画像全体では正解枠{1}個のうち{0}個、区画{2}を追加すると{3}個が一致しました。",
     ],
     whyTap: [
@@ -269,7 +269,7 @@ const TransferText = (() => {
     ],
     stageNote: [
       "These three examples count labels of all sizes, including overlapping boxes. The counts can exceed the number of people. Motion uses saved brightness differences over half a second. Run AI loads the model and runs it twice on this device. Changing the image or method restores saved results.",
-      "이미 살펴본 예시 사진 세 장에서는 겹치는 정답 상자를 크기와 관계없이 세어 실제 인원수와 다를 수 있습니다. 움직임은 0.5초 간격으로 기록한 밝기 차이입니다. AI 직접 실행을 누르면 기기에서 검출기를 두 번 실행합니다. 사진이나 선택 방식을 바꾸면 저장한 결과가 다시 표시됩니다.",
+      "예시 사진 세 장에서는 크기에 상관없이 겹치는 영역도 따로 셉니다. 따라서 결과가 실제 인원수와 다를 수 있습니다. 움직임은 0.5초 전과 지금의 밝기를 비교해 추정합니다. ‘AI 직접 실행’을 누르면 이 기기에서 전체 사진과 확대 구역을 차례로 분석합니다. 사진이나 선택 방식을 바꾸면 저장된 결과를 다시 보여 줍니다.",
       "以前に確認した3枚の例では、重なった正解枠も大きさを問わず数えるため、実際の人数とは異なる場合があります。動きには0.5秒間隔で記録した輝度差を使います。AIを実行すると端末上で検出器が2回動きます。写真や選び方を変えると保存結果に戻ります。",
     ],
     edit: [
@@ -290,7 +290,7 @@ const TransferText = (() => {
     photo: ["Back to the photos", "사진으로 돌아가기", "写真に戻る"],
     studyIntro: [
       "We ran the same 897 frames twice. Each method gets one extra crop after the full frame. For people marked by boxes 1–47 pixels tall, compare the learned choice with a region selected by motion or a fixed location.",
-      "같은 897장을 두 번씩 분석했습니다. 각 방식은 전체 화면을 본 뒤 한 곳만 더 확대합니다. 정답 상자의 높이가 1~47픽셀인 사람을 대상으로, AI가 고른 구역과 움직임에 따라 고른 구역 또는 고정 구역을 비교하세요.",
+      "사진 897장을 각각 두 번씩 분석했습니다. 먼저 전체를 보고 한 곳만 더 확대했습니다. 사람의 키가 사진에서 1~47픽셀로 보일 때, AI가 고른 곳과 움직임을 따라 고른 곳, 미리 정해 둔 곳 중 어디를 확대해야 더 많이 찾을까요?",
       "同じ897枚を2回ずつ解析しました。高さ1〜47ピクセルの人物の正解枠で、学習モデルを動きの規則や固定位置と比較できます。全体を調べたあと各方式が拡大するのは1区画だけです。",
     ],
     context: [
@@ -320,26 +320,26 @@ const TransferText = (() => {
     missed: ["Both missed", "둘 다 놓침", "両方式で見逃し"],
     denom: [
       "{0} small labels · {1} frames",
-      "작은 정답 상자 {0}개 · {1}장",
+      "작은 기준 영역 {0}개 · {1}장",
       "小さな正解枠{0}個・{1}枚",
     ],
     per: [
       "Per 100 small labels",
-      "작은 정답 100개당",
+      "작은 기준 영역 100개당",
       "小さな正解枠100個当たり",
     ],
     extra: [
       "Change in unmatched boxes per 100 images, all sizes",
-      "100장당 정답과 짝이 없는 예측의 증감 · 모든 크기",
+      "사진 100장당 기준과 다른 검출의 증감 · 모든 크기",
       "画像100枚当たりの未対応の予測数の変化（全サイズ）",
     ],
-    noData: ["No small labels", "작은 정답 없음", "小さな正解枠なし"],
+    noData: ["No small labels", "작은 기준 영역 없음", "小さな正解枠なし"],
     skip: ["Leave this camera out", "이 카메라 제외", "このカメラを除く"],
     block: ["Minute", "구간", "時間帯"],
     read: ["Read one camera at a time", "카메라 한 대씩 보기", "1台ずつ見る"],
     frameInfo: [
       "{0} s · {1} small labels",
-      "{0}초 · 작은 정답 {1}개",
+      "{0}초 · 작은 기준 영역 {1}개",
       "{0}秒・小さな正解枠{1}個",
     ],
     trace: [
@@ -371,7 +371,7 @@ const TransferText = (() => {
     rank: ["11 ways to use the image", "11가지 방식의 결과", "11通りの結果"],
     tableNote: [
       "Each height column gives matched labels. The random row averages all 15 single locations. The label-aware row uses the answers. Searching all locations needs 16 detector calls. Only the first row uses a single call.",
-      "높이별 열은 정답과 일치한 수입니다. 무작위 행은 15가지 선택의 평균입니다. 정답을 보고 고른 행에는 정답 정보가 들어갑니다. 15곳 모두를 보면 총 16회, 전체 화면만 보면 1회 검출기를 실행합니다.",
+      "사진에 찍힌 사람의 키를 기준으로 나눠 모델이 몇 곳을 찾았는지 보여 줍니다. ‘무작위’는 15개 구역을 각각 골랐을 때의 평균입니다. 기준 위치를 미리 보고 고른 결과는 비교용입니다. 전체 화면과 15개 구역을 모두 분석하면 모델을 16번, 전체 화면만 분석하면 한 번 실행합니다.",
       "高さの列は正解枠との一致数です。無作為は15通りの選択の平均です。正解を見て選ぶ行では正解情報を使います。15区画すべてで検出器は合計16回、全体のみでは1回動きます。",
     ],
     move: ["Region changes", "구역 전환", "区画変更"],
@@ -383,7 +383,7 @@ const TransferText = (() => {
     ],
     ofLabels: [
       "All {0} small labels",
-      "작은 정답 상자 전체 {0}개",
+      "작은 기준 영역 전체 {0}개",
       "小さな正解枠 全{0}個",
     ],
     matchedSubset: [
@@ -418,7 +418,7 @@ const TransferText = (() => {
     next: ["Next second", "1초 뒤", "1秒後"],
     keyframes: [
       "Small keyframe labels",
-      "직접 지정한 작은 정답",
+      "직접 표시한 작은 영역",
       "小さなキーフレーム正解枠",
     ],
     verify: [

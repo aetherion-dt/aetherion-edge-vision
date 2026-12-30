@@ -287,8 +287,7 @@
   </main>
   <footer>
     <span id="status" role="status"
-      >공개 샘플 · 사전 추론 · 서로 다른 시각의 영상 4개를 시작점 기준으로
-      정렬했습니다.</span
+      >서로 다른 시간에 찍힌 공개 영상 4편을 미리 분석했습니다. 재생은 네 편 모두 처음부터 함께 시작합니다.</span
     ><a
       id="credits"
       href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"
@@ -519,7 +518,7 @@
               "Fire ONNX",
               "YOLO11n · PPE",
               "RTMPose-s · 시간 규칙",
-            ][i] + "　 /　 사전 추론 20 Hz";
+            ][i] + "　 /　 초당 20장씩 분석한 결과";
           const [blob, data] = await Promise.all([
             fetch("media/" + key + ".mp4").then((r) => r.blob()),
             fetch("media/" + key + ".json").then((r) => r.json()),

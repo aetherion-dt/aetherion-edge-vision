@@ -43,6 +43,29 @@ function sceneState(state) {
     if (state === "loading") ui("context").textContent = "불러오는 중…";
   }
 }
+function describeScene() {
+  const lang = document.documentElement.lang;
+  const marks = ["site", "helmet"].includes(choice.value);
+  const rate = {
+    ko: "초당 5장씩 분석" + (marks ? " · 직접 확인한 장면과 비교" : ""),
+    ja: "毎秒5枚を解析" + (marks ? " · 目視で確認した映像と比較" : ""),
+    en: "Precomputed at 5 Hz" + (marks ? " · Compared with manual labels" : ""),
+  };
+  ui("context").textContent = rate[lang] || rate.en;
+  ui("summary").replaceChildren(...rows.map((row, i) => {
+    const n = row.filter(hit).length;
+    const first = row.find(hit)?.t;
+    const total = row.length;
+    const label = {
+      ko: n ? `${total}장 중 ${n}장에서 감지 · 첫 감지 ${first}초` : `${total}장 모두 감지 없음`,
+      ja: n ? `全${total}枚中${n}枚で検出 · 初回 ${first}秒` : `全${total}枚で検出なし`,
+      en: n ? `Detected in ${n} of ${total} frames · First at ${first} s` : `No detections in ${total} frames`,
+    };
+    const line = document.createElement("div");
+    line.textContent = (i ? "B · " : "A · ") + (label[lang] || label.en);
+    return line;
+  }));
+}
 function hitPosition() {
   const lang = document.documentElement.lang;
   const t = (en, ko, ja) => ({ ko, ja })[lang] || en;
@@ -54,7 +77,10 @@ function hitPosition() {
     : t("No candidates", "후보 없음", "候補なし");
 }
 addEventListener("visionlanguage", () => {
-  if (ready) render();
+  if (ready) {
+    describeScene();
+    render();
+  }
   else if (!ui("retryScene").hidden) failureMessage();
 });
 sceneState("loading");
@@ -67,16 +93,16 @@ const credits = {
 };
 const notes = {
   works:
-    "원거리 작업자의 안전모가 작고 철근에 가립니다. B는 짧은 변이 20px 미만인 미착용 후보를 보류합니다. 실제 미착용도 놓칠 수 있습니다.",
-  hall: "주황색 옷을 입은 보행자와 앞서 걷는 보행자의 임시 번호가 교차 후에도 유지되는지 비교하세요.",
+    "멀리 있는 작업자의 안전모가 작게 보이고 철근에도 가려집니다. B는 안전모를 쓰지 않은 것처럼 보여도 표시된 사각형의 짧은 변이 20픽셀 미만이면 판단을 보류합니다. 실제로 안전모를 쓰지 않은 사람을 놓칠 수도 있습니다.",
+  hall: "주황색 옷을 입은 사람과 앞서 걷던 사람이 서로 지나친 뒤에도 각자 같은 번호로 표시되는지 보세요.",
   parking:
-    "사람이 뚜렷하지 않은 주차장 배경입니다. 다중 인원 평가에는 사용하지 않습니다.",
+    "사람을 알아보기 어려운 주차장 영상입니다. 여러 사람을 추적하는 성능을 평가할 때는 이 영상을 제외했습니다.",
   paired:
-    "합성 장면입니다. 같은 참가자의 쓰러짐과 물건 줍기를 나란히 배치했습니다. 실제 두 사람의 상호작용이나 가림을 재현하지 않습니다.",
-  ppe: "앉는 동작에서 발생하는 쓰러짐 오탐을 비교하세요.",
-  site: "미착용 기준점 11개 중 A 4개, B 5개 일치. 같은 영상에서 기준을 조정한 탐색 결과입니다.",
+    "합성 장면입니다. 같은 사람이 넘어지는 모습과 물건을 줍는 모습을 나란히 놓았습니다. 실제로 두 사람이 마주치거나 서로를 가리는 상황은 담겨 있지 않습니다.",
+  ppe: "어느 쪽이 앉는 동작을 넘어졌다고 잘못 판단하는지 비교하세요.",
+  site: "안전모를 쓰지 않은 장면 11개 중 A는 4개, B는 5개를 찾아냈습니다. 이 영상에 맞춰 판정 기준을 조정했습니다.",
   helmet:
-    "착용 기준점 16개 모두 두 방식이 맞혔습니다. 한 작업자의 반복 관측입니다.",
+    "같은 작업자가 안전모를 쓴 장면 16개를 A와 B 모두 정확히 판정했습니다.",
 };
 function stop() {
   active = false;
@@ -224,13 +250,8 @@ async function load() {
 
   ui("gear").checked = gear;
   rows = [0, 1].map((i) => fieldRows(raw, i));
-  const description =
-    "사전 추론 · 5 Hz" +
-    (["site", "helmet"].includes(k) ? " + 기준점" : "") +
-    "　/　" +
-    choice.selectedOptions[0].textContent;
   ui("note").textContent =
-    notes[k] || "연출한 연구 영상입니다. 표시 시각은 영상 시작 기준입니다.";
+    notes[k] || "연구를 위해 연출한 영상입니다. 시간은 영상이 시작된 순간부터 잽니다.";
   ui("credit").textContent =
     (credits[k] || "Alam et al. · GMDCSA-24 · CC BY 4.0") + " ↗";
   ui("legend").textContent =
@@ -267,24 +288,12 @@ async function load() {
     stop();
     seek(hits.find((j) => j > pos) ?? hits[0]);
   };
-  ui("summary").textContent = rows
-    .map(
-      (r, i) =>
-        (i ? "B" : "A") +
-        " · 후보 " +
-        r.filter(hit).length +
-        "/" +
-        r.length +
-        " 시점 · 최초 " +
-        (r.find(hit)?.t != null ? r.find(hit).t + "초" : "없음"),
-    )
-    .join("　　 ");
   const response = await fetch("media/" + k + ".mp4");
   if (!response.ok) throw Error();
   if (src) URL.revokeObjectURL(src);
   vid.onloadeddata = () => {
-    ui("context").textContent = description;
     sceneState("ready");
+    describeScene();
     seek(k === "works" ? 6 : k === "hall" ? 24 : k === "paired" ? 15 : 0);
   };
   vid.src = src = URL.createObjectURL(await response.blob());

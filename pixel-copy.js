@@ -37,7 +37,7 @@ const text = {
   ],
   intro: [
     "Does a tiny color change affect a pose? Slide across the photo, then run the same model twice.",
-    "작은 색 차이로 자세가 달라질까요? 사진 위의 선을 움직인 뒤 같은 모델로 두 번 분석해 보세요.",
+    "사진의 색이 조금만 달라져도 자세를 다르게 인식할까요? 사진 위의 선을 움직인 뒤 같은 모델로 두 번 분석해 보세요.",
     "わずかな色の違いで姿勢推定は変わるでしょうか。境界線を動かしてから、同じモデルで2回解析してみましょう。",
   ],
   canvas: [
@@ -144,7 +144,7 @@ const text = {
   ],
   groupTitle: [
     "Does this change the pose count?",
-    "색 차이가 검출 건수도 바꿀까요?",
+    "색이 달라지면 찾아낸 자세의 수도 달라질까요?",
     "画素の違いで検出件数は変わるか",
   ],
   study: [
@@ -201,7 +201,7 @@ const text = {
   ],
   limit: [
     "A correct torso needs a matching reference box and four joints within the 10% error criterion. Counts can change in both directions. More poses do not imply better performance.",
-    "정답에 맞으려면 정답 상자와 짝이 되고 네 관절의 거리 오차가 10% 기준 이내여야 합니다. 자세 수는 늘거나 줄 수 있으며, 늘었다고 정확해졌다고 볼 수는 없습니다.",
+    "정답에 맞으려면 기준 영역과 짝이 되고 네 관절의 거리 오차가 10% 기준 이내여야 합니다. 자세 수는 늘거나 줄 수 있으며, 늘었다고 정확해졌다고 볼 수는 없습니다.",
     "正解には対応する正解枠が必要です。さらに4点の距離の誤差が10%の基準を満たす必要があります。検出数は増減します。増加しても精度が上がったとは限りません。",
   ],
   caption: [

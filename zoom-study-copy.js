@@ -14,7 +14,7 @@
     ],
     intro: [
       "We held out four pairs of synthetic scenes for this study. A and B are two renders of the same frame. A paired hit means that the model found the same reference box in both. The boxes are identical. How clearly the person appears can vary.",
-      "다른 합성 창고 장면 4쌍을 따로 평가했습니다. A와 B는 같은 순간을 두 방식으로 그린 화면입니다. 같은 정답 위치를 양쪽에서 모두 찾아야 공통 일치로 셉니다. 정답 상자가 같아도 실제로 보이는 모습은 다를 수 있습니다.",
+      "다른 합성 창고 장면 4쌍을 따로 평가했습니다. A와 B는 같은 순간을 두 방식으로 그린 화면입니다. 같은 기준 위치를 양쪽에서 모두 찾아야 공통 일치로 셉니다. 기준 영역이 같아도 실제로 보이는 모습은 다를 수 있습니다.",
       "合成した倉庫映像4組を評価しました。AとBは同じ瞬間を2通りに描いたものです。両方で同じ正解枠を検出したときに、共通の一致として数えます。正解枠が同じでも人物の見え方は異なることがあります。",
     ],
     source: [
@@ -50,7 +50,7 @@
     scope: ["Scene pairs", "장면 쌍", "映像の組"],
     allScope: ["All four pairs", "4쌍 전체", "全4組"],
     testModel: ["Study model", "평가 모델", "評価モデル"],
-    height: ["Reference height", "정답 상자 높이", "正解枠の高さ"],
+    height: ["Reference height", "기준 영역 높이", "正解枠の高さ"],
     threshold: ["Matching rule", "판정 조건", "一致の条件"],
     h0: ["1–47 px", "1~47픽셀", "1〜47ピクセル"],
     h1: ["48–95 px", "48~95픽셀", "48〜95ピクセル"],
@@ -90,7 +90,7 @@
     b3: ["Most motion", "움직임 최대", "動きが最大"],
     b4: ["Outside boxes", "상자 밖 움직임", "枠の外の動き"],
     b5: ["Swap A and B", "A와 B의 선택 교환", "AとBの選択を交換"],
-    b6: ["Use labels", "정답을 보고 선택", "正解を見て選択"],
+    b6: ["Use labels", "기준 위치를 보고 선택", "正解を見て選択"],
     b7: ["All regions", "15곳 전체", "全15か所"],
     a0: [
       "Use the full frame alone, with no crop.",
@@ -124,7 +124,7 @@
     ],
     a6: [
       "Using labels, choose a shared region that favors paired hits on the smallest boxes. This choice needs the answers in advance.",
-      "정답을 미리 보고 작은 사람의 공통 일치가 많아지는 한 구역을 두 화면에 씁니다. 실제 입력에서 쓸 수 없는 비교 기준입니다.",
+      "미리 표시된 위치를 보고 두 화면에서 작게 찍힌 사람을 가장 많이 찾을 수 있는 구역을 두 화면에 씁니다. 실제 입력에서 쓸 수 없는 비교 기준입니다.",
       "正解を見て、小さい枠の共通の一致が増える区画を1つ選び、両方に使います。正解のない映像には使えません。",
     ],
     a7: [
@@ -134,12 +134,12 @@
     ],
     sub: [
       "{0} pairs of frames · {1} references in this height range",
-      "같은 시각의 화면 {0}쌍 · 선택 범위의 정답 {1}개",
+      "같은 시각의 화면 {0}쌍 · 선택한 범위의 기준 영역 {1}개",
       "同時刻の画像{0}組・選んだ高さの正解枠{1}件",
     ],
     zero: [
       "No matching reference sizes",
-      "해당 크기의 정답 없음",
+      "이 크기의 기준 영역 없음",
       "該当する大きさの正解枠なし",
     ],
     comparison: ["Paired recall", "공통 재현율", "両方での再現率"],
@@ -168,7 +168,7 @@
     net: ["Net {0}", "순변화 {0}", "差し引き {0}"],
     extras: [
       "Change in unmatched boxes",
-      "정답과 맞지 않은 후보 증감",
+      "기준과 다른 검출의 증감",
       "対応しなかった候補の増減",
     ],
     per100: [
@@ -178,7 +178,7 @@
     ],
     extraNote: [
       "A box without a match can be a duplicate or an annotation mismatch. This does not count false alarms.",
-      "짝이 없는 후보에는 중복과 정답 표기 차이도 포함될 수 있습니다. 오경보 건수로 해석하지 마세요.",
+      "기준과 다른 검출에는 중복으로 센 경우와 기준 표시가 다른 경우도 포함될 수 있습니다. 오경보 건수로 해석하지 마세요.",
       "対応しない候補には、重複や正解枠のずれも含まれます。誤報の件数とは異なります。",
     ],
     chart: [
@@ -196,7 +196,7 @@
     estimate: ["{0} of {1}", "{1}개 중 {0}개", "{1}件中{0}件"],
     scenes: [
       "Is the change consistent?",
-      "장면이 달라도 차이가 유지될까요?",
+      "다른 장면에서도 같은 차이가 나타날까요?",
       "映像が変わっても同じ傾向？",
     ],
     sceneHint: [
@@ -207,7 +207,7 @@
     alone: ["This pair", "이 쌍만", "この組のみ"],
     omit: ["Other three", "나머지 세 쌍", "残りの3組"],
     pair: ["Scene pair", "장면 쌍", "映像の組"],
-    denom: ["{0} references", "정답 {0}개", "正解枠{0}件"],
+    denom: ["{0} references", "기준 영역 {0}개", "正解枠{0}件"],
     panes: ["Breakdown", "상세 분석", "内訳"],
     parts: ["Matches", "일치 내역", "一致の内訳"],
     maps: ["Regions", "선택 위치", "選んだ区画"],
@@ -221,7 +221,7 @@
     method: ["Method", "방법", "方法"],
     matchedByMotion: [
       "Outside boxes · references",
-      "상자 밖 움직임 · 정답별 결과",
+      "검출 영역 밖의 움직임 · 위치별 결과",
       "枠の外の動き・正解枠の内訳",
     ],
     both: ["A and B", "양쪽 일치", "両方で一致"],
@@ -230,7 +230,7 @@
     neither: ["Neither", "모두 놓침", "両方で見逃し"],
     lost: [
       "Matched locations at the selected height",
-      "선택한 높이에서 정답과 일치한 위치",
+      "선택한 높이에서 기준과 일치한 위치",
       "選択した高さで一致した位置",
     ],
     overall: [
@@ -243,10 +243,10 @@
     recall: ["Recall", "재현율", "再現率"],
     count: ["Boxes", "후보", "候補"],
     unmatched: ["Unmatched", "짝 없음", "対応なし"],
-    empty: ["On empty frames", "정답 없는 화면", "正解枠なしの画像"],
+    empty: ["On empty frames", "기준 표시가 없는 화면", "正解枠なしの画像"],
     allNote: [
       "{0} references per render, including {1} frame pairs with no visible reference. The boxes can belong to the same person at different times.",
-      "화면별 정답 {0}개를 집계했습니다. 정답이 하나도 없는 화면 {1}쌍도 포함합니다. 다른 시각에 같은 사람이 반복해서 나올 수 있습니다.",
+      "화면별 기준 영역 {0}개를 집계했습니다. 기준 표시가 없는 화면 {1}쌍도 포함합니다. 다른 시각에 같은 사람이 반복해서 나올 수 있습니다.",
       "描画ごとの正解枠は{0}件です。正解枠のない画像{1}組も含めました。時刻が違えば同じ人が再び映ることもあります。",
     ],
     selection: [
@@ -315,12 +315,12 @@
     machine: ["CPU measurements", "CPU 측정값", "CPU 測定値"],
     auditTitle: [
       "Can you reproduce the counts?",
-      "같은 입력에서 같은 숫자가 나올까요?",
+      "같은 조건에서 다시 분석해도 같은 수치가 나올까요?",
       "手元でも同じ集計になる？",
     ],
     auditNote: [
       "Download the reference boxes and saved predictions. A worker recomputes all 80 combinations in this tab and checks them against the published summary. No raw images or model weights are needed.",
-      "정답 상자와 저장된 예측값을 받아 이 탭에서 80가지 조합을 다시 계산합니다. 공개한 요약과 대조한 뒤 위치 도표를 보여줍니다. 원본 영상과 모델 가중치는 필요 없습니다.",
+      "기준 영역과 저장된 예측값을 받아 이 탭에서 80가지 조합을 다시 계산합니다. 공개한 요약과 대조한 뒤 위치 도표를 보여줍니다. 원본 영상과 모델 가중치는 필요 없습니다.",
       "正解枠と保存済みの予測を取得し、このタブで80通りの組み合わせを再集計します。公開した集計表と照合したあと、位置の図を表示します。元の映像やモデルの重みは不要です。",
     ],
     verifyRun: [
@@ -353,7 +353,7 @@
     file: ["Study summary", "연구 요약", "集計結果"],
     raw: [
       "Reference boxes and predictions",
-      "정답 상자와 예측값",
+      "기준 영역과 예측값",
       "正解枠と予測",
     ],
     frozen: ["Original plan", "사전 공개 계획", "事前に公開した計画"],
@@ -371,7 +371,7 @@
     copied: ["Copied", "복사했습니다", "コピーしました"],
     find: [
       "Inspect the reference positions",
-      "정답 위치 들여다보기",
+      "기준 위치 자세히 보기",
       "正解枠の位置を確認",
     ],
     diagram: [
@@ -386,7 +386,7 @@
     ],
     camera: ["Camera", "카메라", "カメラ"],
     instant: ["Frame time", "영상 시각", "映像の時刻"],
-    refs: ["Reference locations", "정답 위치", "正解枠の位置"],
+    refs: ["Reference locations", "기준 위치", "正解枠の位置"],
     earlier: ["Previous frame", "이전 시각", "前の時点"],
     later: ["Next frame", "다음 시각", "次の時点"],
     point: ["Position {0}", "위치 {0}", "位置{0}"],
@@ -405,12 +405,12 @@
     ],
     emptyPoint: [
       "No reference boxes in this frame at this height. Unmatched boxes of any size in A and B are still included.",
-      "이 시각에는 선택한 높이의 정답이 없습니다. A와 B의 짝 없는 후보는 모든 크기에서 계속 집계합니다.",
+      "이 시각에는 선택한 높이의 기준 영역이 없습니다. A와 B의 짝 없는 후보는 모든 크기에서 계속 집계합니다.",
       "この時刻には選んだ高さの正解枠がありません。AとBで対応しない候補は大きさを問わず集計されます。",
     ],
     jump: [
       "Next time with a reference",
-      "정답이 있는 다음 시각",
+      "기준 표시가 있는 다음 장면",
       "次に正解枠のある時点",
     ],
     screen: [

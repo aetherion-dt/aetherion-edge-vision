@@ -62,7 +62,7 @@ function updateStrip() {
     }),
   );
   const total = visible.filter((boxes) => boxes.length).length;
-  $("summary").textContent = total + " / " + records.length + " 감지 샘플";
+  $("summary").textContent = total + " / " + records.length + " 감지한 장면";
   $("jump").disabled = !total;
 }
 function seek(t) {

@@ -23,7 +23,7 @@
 
 *5.60초, 112번 프레임. 두 모델 모두 트럭을 찾았습니다. 주황색 상자는 트럭 뒤쪽의 설비까지 포함해 사람이 표시한 영역과 덜 겹칩니다.* [Ds02006 · 퍼블릭 도메인 · 발췌 및 주석](../../media/SOURCES.ko.md#guide-visuals)
 
-## 어디서부터 사건으로 볼까요?
+## 사건은 언제 시작됐을까요?
 
 [**공개 영상에 직접 표시하기 ↗**](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor)　·　[도로 포장 0.40초](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anWorkspace)　·　[결과와 비공개 검토 방법](../annotation.ko.md)
 

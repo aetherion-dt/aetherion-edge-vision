@@ -74,7 +74,7 @@ function intro(pick, take) {
       ),
       t(
         "Watch the handoff, then compare the bin before and after release.",
-        "오른쪽 집게가 케이블을 받았는지 보고, 집게가 열리기 전후의 분류함을 비교하세요.",
+        "오른쪽 집게가 케이블을 넘겨받았는지 확인하고, 집게를 벌리기 전후로 분류함에 무엇이 달라졌는지 보세요.",
         "受け渡し直後の右手首と、投入前後の箱を確認します。",
       ),
     ];
@@ -99,7 +99,7 @@ function intro(pick, take) {
         ),
         t(
           "Play the handoff slowly. Check the right wrist as the left opens.",
-          "천천히 재생하면서 왼쪽 집게가 열릴 때 오른쪽 집게 아래를 보세요.",
+          "천천히 재생하면서 왼쪽 집게가 벌어질 때 오른쪽 집게 아래를 보세요.",
           "左が開く瞬間、右に何が起きるかスロー再生します。",
         ),
       ];
@@ -169,7 +169,7 @@ function showLoad(value) {
             )
           : t(
               "Compare 15 samples after the left jaw starts opening. The sensor measures wrist torque, not grip strength.",
-              "왼쪽 집게가 열리기 시작한 뒤 측정한 값 15개를 비교합니다. 손목 토크로 집게가 쥐는 힘을 알 수는 없습니다.",
+              "왼쪽 집게가 벌어지기 시작한 뒤 측정한 값 15개를 비교합니다. 손목 토크로 케이블을 잡는 힘을 알 수는 없습니다.",
               "左が開き始めてから15点を照合。手首トルクと指の把持力は異なります。",
             );
   write("dDiagnostic", summary);
@@ -204,7 +204,7 @@ function retrospective(pick, timing) {
       )
     : t(
         "Look for cable at the right wrist during the half-second after the left starts opening. Check the torque separately. It does not measure jaw pressure.",
-        "왼쪽 집게가 열리기 시작한 뒤 0.5초간 오른쪽 손목 영상에 케이블이 보이는지 확인합니다. 손목 토크는 참고값으로, 집는 힘을 뜻하지 않습니다.",
+        "왼쪽 집게가 벌어지기 시작한 뒤 0.5초간 오른쪽 손목 영상에 케이블이 보이는지 확인합니다. 손목 토크는 참고값으로, 집는 힘을 뜻하지 않습니다.",
         "左が開き始めてから0.5秒、右手首にケーブルが映るか確認します。手首トルクは別の手掛かりで、把持力は測れません。",
       );
   const support = t("Frames", "감지한 장수", "検出枚数");
@@ -301,7 +301,7 @@ function policyPanel(pick, timing, initial, jump) {
       )
     : t(
         "Accept handoff after at least",
-        "두 집게가 함께 좁혀져 있어야 하는 시간",
+        "양쪽 집게가 동시에 기준 간격을 유지하는 시간",
         "両方の開きが狭まった最短時間",
       );
   const a = timing.find((x) => x.id === 14),
@@ -311,7 +311,7 @@ function policyPanel(pick, timing, initial, jump) {
   const title = pick
     ? t(
         "Can jaw width count picks?",
-        "집게 간격만 보면 몇 번 집은 걸까요?",
+        "집게 끝의 간격만 보고 케이블을 몇 번 들어 올렸는지 알 수 있을까요?",
         "開きだけで個数を数えられる？",
       )
     : t(
@@ -353,7 +353,7 @@ function policyPanel(pick, timing, initial, jump) {
           )
         : t(
             "Final overlap at ≤42 mm left and ≤60 mm right. This measures gap, not holding force. Check retention after release.",
-            "왼쪽 간격이 42 mm 이하, 오른쪽이 60 mm 이하였던 마지막 공통 구간입니다. 간격으로 집는 힘을 알 수 없으니 왼쪽 집게가 열린 뒤도 확인하세요.",
+            "왼쪽 간격이 42 mm 이하, 오른쪽이 60 mm 이하였던 마지막 공통 구간입니다. 간격으로 집는 힘을 알 수 없으니 왼쪽 집게가 벌어진 뒤도 확인하세요.",
             "左42 mm・右60 mm以下が続いた最後の区間。開きから力は分からないため、左が離した後も確認します。",
           )
     }</p>
@@ -528,7 +528,7 @@ function methods(p, w) {
   )}</p>
   <p>${t(
     "Wrist torque is the magnitude of the compensated three-axis moment at the right flange. We take 15 samples at 30 Hz starting when the left jaw opens by at least 5 mm over five rows following overlap. The reference is the observed range of 20 other completed transfers. Neither a grip-force reading nor a control limit.",
-    "오른쪽 손목의 연결부에서 세 축의 토크를 측정하고 하중과 오프셋을 보정해 크기를 구했습니다. 두 집게가 좁혀진 뒤 왼쪽 간격이 5개 표본 전보다 5 mm 이상 벌어진 순간부터 0.5초간 15개 값을 봅니다. 비교 범위는 인계에 성공한 다른 20회의 측정값입니다. 집는 힘이나 장비 제어 기준을 뜻하지 않습니다.",
+    "오른쪽 손목의 연결부에서 세 축의 토크를 측정하고 하중과 오프셋을 보정해 크기를 구했습니다. 양쪽 집게의 간격이 줄어든 뒤 왼쪽 간격이 5개 표본 전보다 5 mm 이상 벌어진 순간부터 0.5초간 15개 값을 봅니다. 비교 범위는 인계에 성공한 다른 20회의 측정값입니다. 집는 힘이나 장비 제어 기준을 뜻하지 않습니다.",
     "右フランジの補正済み3軸トルクの大きさを使用。両方が閉じた後、左が5時点前より5 mm以上開いた時点から30 Hzの15点を集計します。別の成功20回の範囲で、指の把持力や制御基準ではありません。",
   )}</p>
   <p id="dOperator"></p><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/industry/README.md">${t("Analysis and sources", "분석 방법과 출처", "解析方法と出典")} ↗</a>`;
@@ -593,7 +593,7 @@ function cue(frames, i, decision) {
   if (d.state === "retry") {
     return {
       xyz: d.releasePoint,
-      text: t("Reopened", "다시 열림", "開き直し") + " · ↑ " + mm(d.peak),
+      text: t("Reopened", "다시 벌리기", "開き直し") + " · ↑ " + mm(d.peak),
       color: wait,
     };
   }

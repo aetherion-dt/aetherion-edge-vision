@@ -44,20 +44,20 @@
       { fire: "불꽃", ppe: "안전모", fall: "자세" }[s.mode],
       s.credit,
     ]),
-    ["deck", "건설 현장 원경", "다중 인원", "Acabashi · CC BY-SA 4.0"],
-    ["rig", "나뭇잎 가림 현장", "다중 인원", "Acabashi · CC BY-SA 4.0"],
+    ["deck", "건설 현장 원경", "여러 사람", "Acabashi · CC BY-SA 4.0"],
+    ["rig", "나뭇잎 가림 현장", "여러 사람", "Acabashi · CC BY-SA 4.0"],
     [
       "puri",
       "야간 이륜차 주차장",
-      "다중 인원",
+      "여러 사람",
       "Government of Odisha · CC BY 4.0",
     ],
     ["gate", "주차 차단기", "차량", "Sounds of Changes · CC BY 3.0"],
 
-    ["works", "건설 현장", "다중 인원", "Acabashi · CC BY-SA 4.0"],
-    ["hall", "역사 통로", "다중 인원", "Slleong · CC0"],
-    ["crowd", "시부야 군중", "다중 인원", "Basile Morin · CC BY-SA 4.0"],
-    ["crossing", "시부야 횡단보도", "다중 인원", "Basile Morin · CC BY-SA 4.0"],
+    ["works", "건설 현장", "여러 사람", "Acabashi · CC BY-SA 4.0"],
+    ["hall", "역사 통로", "여러 사람", "Slleong · CC0"],
+    ["crowd", "시부야 군중", "여러 사람", "Basile Morin · CC BY-SA 4.0"],
+    ["crossing", "시부야 횡단보도", "여러 사람", "Basile Morin · CC BY-SA 4.0"],
     ["parking", "주차장 대조군", "배경", "Supercircuits · Commons PD"],
     ["paired", "합성 · 쓰러짐과 줍기", "합성", "Alam et al. · CC BY 4.0"],
     ...samples.map((s) => [
@@ -105,7 +105,7 @@
     guide.className = "distanceIntro card2 pad";
     guide.innerHTML =
       "<p>8초씩 재생하는 실제 영상입니다. AI 시작을 누르면 이 기기에서 분석합니다. 작업자의 보호구 착용 여부와 사고 발생 여부는 확인되지 않았습니다.</p>" +
-      action("inputs.html?view=scale", "안전모는 몇 픽셀일까요?") +
+      action("inputs.html?view=scale", "화면 속 안전모의 높이는 몇 픽셀일까요?") +
       action("dispatch.html?clip=distance", "원거리 4채널 열기", true);
     $("cards").before(guide);
     const showOrigins = window.bindClipOrigins?.(library);
@@ -424,7 +424,7 @@
       '<div class="visual"><canvas width="960" height="540"></canvas></div>';
     const pair = (i) =>
       `<div class="card2"><div class="flex caption"><b class="${i ? "alt" : "good"}">${i ? "B" : "A"}</b><select aria-label="모델 ${i ? "B" : "A"}" id="net${i}">${opts}</select><button class="zoom" aria-label="화면 확대">⛶</button></div>${visual}<div class="flex caption" id="cap${i}"></div></div>`;
-    const controls = `<div class="controls"><button class="primary" id="play">▶ 재생</button><output id="time">0.0 s</output><input type="range" id="seek" aria-label="동기화 타임라인" min="0" value="0"><label><input type="checkbox" id="box" checked> 검출</label><button id="next">차이 이동 ›</button></div><div class="legend"><span id="legend"></span><span id="count"></span></div><div class="timeline" id="timeline"></div>`;
+    const controls = `<div class="controls"><button class="primary" id="play">▶ 재생</button><output id="time">0.0 s</output><input type="range" id="seek" aria-label="시간에 따른 판정 변화" min="0" value="0"><label><input type="checkbox" id="box" checked> 검출</label><button id="next">차이 이동 ›</button></div><div class="legend"><span id="legend"></span><span id="count"></span></div><div class="timeline" id="timeline"></div>`;
     const header = home
       ? intro(
           "영상 분석 개요",
@@ -438,8 +438,8 @@
             ),
         )
       : intro(
-          "원거리 모델 비교",
-          "같은 프레임 · 사전 추론 5 Hz · 후보 수는 실제 인원과 다릅니다.",
+          "멀리 있는 사람과 불꽃 찾기",
+          "같은 영상을 초당 5장씩 미리 분석했습니다. 표시된 수는 실제 사람이나 불꽃의 수와 다를 수 있습니다.",
           action(
             "browser.html?model=dfine&clip=works",
             "D-FINE 직접 실행 ↗",
@@ -450,10 +450,10 @@
       header +
       (home
         ? `<div class="hero"><div class="card2"><div class="visual" id="focus"><canvas width="960" height="540"></canvas><div class="stamp" id="stamp"></div><button id="enlarge" aria-label="화면 확대">⛶</button></div>${controls}</div>
- <div class="card2 queue"><div class="flex"><h2>장면 선택</h2><span class="badge">사전 추론</span></div>
+ <div class="card2 queue"><div class="flex"><h2>장면 선택</h2><span class="badge">미리 분석</span></div>
  ${["works", "hall", "crowd", "crossing"].map((k, i) => `<button data-id="${k}"><img src="media/${k}.jpg" alt=""><div><b>${title(k)}</b><small>${["공사장 · 작업자", "실내 · 교차 보행", "광장 · 고밀도", "교차로 · 원거리"][i]}</small></div></button>`).join("")}
  <footer id="source"></footer><a class="action primary" id="compare">이 장면으로 모델 비교 →</a></div></div>
- <div class="trio">${card("원거리 비교", "6개 방식", "COCO 100장 · 작은 사람 276개 정답", "range.html")}${card("검증실", "24편", "쓰러짐 12편 · 일상 12편", "lab.html", "alt")}${card("4채널 관제", "60초 시험", "로컬 재생 · 처리 p95 최대 180ms", "devices.html", "warn")}</div>
+ <div class="trio">${card("원거리 비교", "6개 방식", "COCO 100장 · 작게 찍힌 사람을 표시한 영역 276개", "range.html")}${card("검증실", "24편", "쓰러짐 12편 · 일상 12편", "lab.html", "alt")}${card("4채널 관제", "60초 시험", "로컬 재생 · 처리 p95 최대 180ms", "devices.html", "warn")}</div>
  <div class="two"><div class="card2 pad"><div class="flex"><h2>장면 검색</h2><a href="lab.html#search">시각 유사도 검색 ↗</a></div><p>공개 영상에서 비슷한 장면을 찾고 근거 이미지와 AI 설명을 확인하세요.</p></div><div class="card2 pad"><div class="flex"><h2>공간 시뮬레이션</h2><a href="simulation.html">물류 센터 열기 ↗</a></div><p>합성 물류 현장에서 채널별 이벤트와 동선을 살펴보세요.</p></div></div>`
         : `<div class="flex"><div class="buttons"><button id="people" class="primary">사람 감지</button><button id="flame">불꽃 후보</button></div><select id="clip" aria-label="영상 선택"></select></div>
  <div class="two" id="pairs">${pair(0)}${pair(1)}</div><div class="card2">${controls}</div><p id="source" class="foot"></p><div id="analysis"></div><div id="space" class="card2 pad"><div class="flex"><h2>검출 위치 · 영상 좌표</h2><div class="buttons"><button id="tilt">입체 보기</button><label>회전 <input type="range" min="-50" max="50" value="-18" id="rotate"></label></div></div><canvas id="map" width="960" height="300"></canvas><p>각 박스 하단 중심을 영상 좌표에 투영합니다. 실제 거리나 건물 평면도가 아닙니다. 민트색은 A, 보라색은 B입니다.</p></div>`);
@@ -621,7 +621,7 @@
             .join(
               "",
             )}</table><p>불꽃이 없는 시부야 군중에서도 후보가 남습니다. 실제 화재 경보로 사용하지 마세요.</p></div>`
-        : `<div class="card2 pad"><div class="flex"><h2>별도 COCO 평가 · 100장</h2><a href="outputs/range.json">측정값 JSON ↗</a></div><p>사람 505개 중 작은 박스 276개 · 점수 ≥ 0.35 · IoU ≥ 0.5 · RF-DETR 384 · YOLO / D-FINE 640</p><div class="scroll"><table><tr><th>모델</th><th>작은 사람 재현율</th><th>전체 정밀도</th><th>전체 F1</th><th>오탐</th><th>CPU 중앙값</th></tr>${stats.map((v, i) => `<tr><td class="${i === a ? "good" : i === b ? "alt" : ""}">${v.model}</td><td>${v.recall} (${v.small})<div class="bar2"><i style="width:${v.recall}"></i></div></td><td>${v.precision}</td><td>${v.f1}</td><td>${v.fp}</td><td>${v.ms} ms</td></tr>`).join("")}</table></div><p>노란 점선은 확대 분석한 영역입니다. 작은 박스는 원본에서 면적 1,024px² 미만입니다. 물리적 거리나 영상 속 실제 인원은 측정하지 않았습니다.</p></div>
+        : `<div class="card2 pad"><div class="flex"><h2>별도 COCO 평가 · 100장</h2><a href="outputs/range.json">측정값 JSON ↗</a></div><p>사람을 표시한 영역 505개 중 276개가 1,024px² 미만 · 점수 ≥ 0.35 · IoU ≥ 0.5 · RF-DETR 384 · YOLO / D-FINE 640</p><div class="scroll"><table><tr><th>모델</th><th>작게 찍힌 사람의 재현율</th><th>전체 정밀도</th><th>전체 F1</th><th>오탐</th><th>CPU 중앙값</th></tr>${stats.map((v, i) => `<tr><td class="${i === a ? "good" : i === b ? "alt" : ""}">${v.model}</td><td>${v.recall} (${v.small})<div class="bar2"><i style="width:${v.recall}"></i></div></td><td>${v.precision}</td><td>${v.f1}</td><td>${v.fp}</td><td>${v.ms} ms</td></tr>`).join("")}</table></div><p>노란 점선은 확대 분석한 영역입니다. 작은 박스는 원본에서 면적 1,024px² 미만입니다. 물리적 거리나 영상 속 실제 인원은 측정하지 않았습니다.</p></div>
  <div class="two"><div class="card2 pad"><h2>가림 복구 실험</h2><p>5개 수동 경로 · 인위적으로 관측을 제거한 뒤 1초 간격에서 같은 번호를 유지한 쌍</p><table><tr><th>누락</th><th>겹침 연결</th><th>속도 예측 추가</th></tr>${[0, 1, 2].map((n) => `<tr><td>${n} 표본</td><td>${mon.links[n * 2].ok}/18</td><td>${mon.links[n * 2 + 1].ok}/18</td></tr>`).join("")}</table></div><div class="card2 pad"><h2>안전모 미착용 · 필터의 한계</h2><div class="stat warn">${mon.ppe.site.hits.join(" → ")} / 11</div><p>현장 영상의 수동 기준점 일치 수입니다. 시간 필터를 적용하면 후보와 함께 정답도 줄어 기존 방식을 유지했습니다.</p><a href="field.html?clip=site">현장 영상 보기 ↗</a></div></div>`;
     }
     async function load(k) {

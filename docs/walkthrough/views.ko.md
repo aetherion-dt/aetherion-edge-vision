@@ -30,7 +30,7 @@
 
 **900장 전체를 보면** YOLO26s에서 한 화면에 최대 12개, IoU 0.50 이상일 때 F2는 NMS가 놓친 주석 171개를 찾고 NMS가 찾은 141개를 놓쳤습니다. 상한을 24개로 높이면 차이가 +30개에서 −44개로 뒤집힙니다. 한 시설에서 연출한 장면이며 모든 사람에게 주석이 달려 있지는 않습니다.
 
-## 두 카메라, 같은 순간일까요?
+## 두 카메라가 같은 순간을 찍었을까요?
 
 [흰색 SUV가 회전하는 장면](https://vision.atrn.ai/offsets.html?lang=ko&view=pair&at=36.0&clock=filename) · [80쌍의 동작 기록](https://vision.atrn.ai/offsets.html?lang=ko&view=study) · [내 영상 두 편](https://vision.atrn.ai/offsets.html?lang=ko&view=local) · [이용 방법과 근거](../offsets.ko.md)
 

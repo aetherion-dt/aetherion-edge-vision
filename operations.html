@@ -398,7 +398,7 @@
         ? "장비 번호별 이름과 음소거 시간을 지정합니다."
         : viewer
           ? "상태 조회 전용입니다."
-          : "알림 확인과 사건 검토가 가능합니다.";
+          : "알림을 확인하고 당시 상황을 살펴보세요.";
       for (const id of ["device", "historyTitle", "history", "auditExport"])
         $(id).hidden = !admin;
       if (reset || !$("channel").options.length) {

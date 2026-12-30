@@ -101,7 +101,7 @@ export const labels = {
   retry: ["Try again", "다시 시도", "再試行"],
   frames: [
     "Which frames meet the condition?",
-    "어느 프레임에서 조건을 만족했나요?",
+    "조건에 맞는 장면은 어디인가요?",
     "条件を満たしたコマはどれか",
   ],
   frameCount: ["Frames out of 250", "총 250프레임 중", "全250コマのうち"],

@@ -9,7 +9,7 @@
     ],
     lead: [
       "One synthetic warehouse, 60 times per camera, five seconds apart. The same worker can appear many times. These are counts of reference boxes.",
-      "한 합성 창고에서 카메라마다 5초 간격으로 60번 비교했습니다. 같은 작업자가 여러 번 보일 수 있어 정답 상자 단위로 셉니다.",
+      "한 합성 창고에서 카메라마다 5초 간격으로 60번 비교했습니다. 같은 작업자가 여러 번 보일 수 있어 기준 영역 단위로 셉니다.",
       "同じ合成倉庫で、各カメラにつき5秒おきに60回比較しました。同じ作業員が何度も映るため、正解枠を単位に集計しています。",
     ],
     setting: ["Test condition", "실험 조건", "実験条件"],
@@ -52,7 +52,7 @@
     interior: ["Away from frame edges", "화면 경계 제외", "画面端に触れない枠"],
     camera: ["Camera {0}", "카메라 {0}", "カメラ {0}"],
     height: ["Height {0} px", "높이 {0}px", "高さ {0} px"],
-    counts: ["{0} reference boxes", "정답 상자 {0}개", "正解枠 {0}個"],
+    counts: ["{0} reference boxes", "기준 영역 {0}개", "正解枠 {0}個"],
     row: [
       "Select a model for the breakdown.",
       "모델을 누르면 세부 결과가 열립니다.",
@@ -61,7 +61,7 @@
     share: ["Match in both", "양쪽 일치율", "両方で一致した割合"],
     denominator: [
       "The percentage is the share of references matched in both renders.",
-      "백분율은 전체 정답 상자 중 양쪽에서 일치한 비율입니다.",
+      "백분율은 전체 기준 영역 중 양쪽에서 일치한 비율입니다.",
       "割合の分母は正解枠の総数、分子は両方で一致した枠数です。",
     ],
     detail: ["Where the counts differ", "검출 차이", "検出数の違い"],

@@ -187,7 +187,7 @@ export const copy = {
   ],
   change: [
     "What happens if we move the frames?",
-    "프레임을 고르는 시점을 옮기면?",
+    "장면을 고르는 시점을 바꾸면 어떻게 될까요?",
     "観測のタイミングをずらすと？",
   ],
   phaseInfo: [

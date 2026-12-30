@@ -76,11 +76,11 @@ def browser_section(t, lang):
     )
     subtitle = t(
         "Correct detections out of 697 small person boxes",
-        "작게 찍힌 사람의 기준 상자 697개 중 모델이 찾아낸 수",
+        "작게 찍힌 사람을 찾은 횟수 (697건 중)",
         "小さく写る人物の正解枠697件のうち、検出できた件数",
     )
     count_names = (t("16:9 canvas", "16:9 화면", "16:9に調整"), t("Direct", "원본 입력", "直接入力"))
-    false_pos = t("False positives, all sizes", "전체 사람 오탐", "人物全体の誤検出")
+    false_pos = t("False positives, all sizes", "오탐 건수 (모든 크기)", "人物全体の誤検出")
     charts = []
     for i in (0, 2, 1):
         data = rows[i]
@@ -135,8 +135,8 @@ def compact_compression(t, stress):
     original = t("Original", "원본", "元の画像")
     panels = []
     for index, limit, label in [
-        (2, 320, t("Small people found out of 697", "작게 찍힌 사람 697건 중 적중 수", "小さな人物の検出数（全697件）")),
-        (1, 130, t("False positives across all sizes", "모든 크기의 사람에 대한 오탐 수", "全サイズの人物の誤検出数")),
+        (2, 320, t("Small people found out of 697", "작게 찍힌 사람을 찾은 횟수 (697건 중)", "小さな人物の検出数（全697件）")),
+        (1, 130, t("False positives across all sizes", "오탐 건수 (모든 크기)", "全サイズの人物の誤検出数")),
     ]:
         labels = []
         series = []
@@ -283,7 +283,7 @@ def render(lang):
     headings = [
         t("Detector", "모델", "モデル"),
         t("Score", "점수 기준", "しきい値"),
-        t("Small boxes found", "작은 사람 검출 수", "小さな枠の正解数"),
+        t("Small boxes found", "작게 찍힌 사람을 찾은 횟수", "小さな枠の正解数"),
         t("Recall¹", "재현율¹", "再現率¹"),
         t("FP²", "오탐²", "誤検出²"),
         t("Precision²", "정밀도²", "適合率²"),
@@ -313,7 +313,7 @@ def render(lang):
     )
     foot = t(
         "¹ Recall for 697 person boxes under 1,024 square pixels. ² False positives and precision cover all person sizes. We matched boxes one to one at IoU ≥ 0.50.",
-        "¹ 재현율은 면적이 1,024px² 미만인 사람 상자 697개 기준입니다. ² 오탐과 정밀도는 모든 크기의 사람 검출을 포함합니다. 정답과 예측은 IoU 0.50 이상에서 일대일로 연결했습니다.",
+        "¹ 재현율은 사진에서 사람을 표시한 영역이 1,024px² 미만인 697건을 기준으로 구했습니다. ² 오탐과 정밀도는 영역 크기에 관계없이 계산했습니다. 사람이 표시한 영역과 모델이 찾은 영역은 겹침 비율(IoU)이 0.50 이상일 때만 일대일로 연결했습니다.",
         "¹ 再現率は面積が1,024平方ピクセル未満の人物の正解枠697件が対象です。² 誤検出数と適合率は全サイズの人物を対象とします。IoUが0.50以上の枠を1対1で対応付けました。",
     )
     note = t(
@@ -333,7 +333,7 @@ def render(lang):
     )
     limits = t(
         "Both sets come from COCO val2017. Each has 240 photos with small person boxes and 60 with no person annotations. IDs and file hashes do not overlap. Reusing the photos gives paired observations. It cannot tell us how a live camera, a video codec, or a fire or fall alert will perform.",
-        "두 표본 모두 COCO val2017에서 골랐습니다. 각각 작게 찍힌 사람이 있는 사진 240장과 사람 주석이 없는 사진 60장으로 구성했고, ID와 파일 해시는 겹치지 않습니다. 원본과 재압축한 사진은 같은 관측입니다. 현장 카메라, 영상 코덱, 화재·쓰러짐 경보의 성능은 따로 검증해야 합니다.",
+        "두 표본 모두 COCO val2017에서 골랐습니다. 각각 작게 찍힌 사람이 있는 사진 240장과 사람 주석이 없는 사진 60장으로 구성했고, ID와 파일 해시는 겹치지 않습니다. 원본과 재압축본은 같은 사진이므로 별개의 표본으로 세지 않았습니다. 현장 카메라, 영상 코덱, 화재·쓰러짐 경보의 성능은 따로 검증해야 합니다.",
         "どちらもCOCO val2017から抽出しました。それぞれ小さく写った人物を含む240枚と人物のアノテーションがない60枚で、画像IDとハッシュは重複していません。元の画像と加工画像を独立した標本には数えません。現場のカメラや動画コーデック、火災・転倒の警報への影響は別の検証が必要です。",
     )
     actions = [

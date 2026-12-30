@@ -334,14 +334,14 @@
     $("frameTitle").textContent = differs(f)
       ? t(
           "Why didn’t it count?",
-          "찾았는데 왜 미달일까요?",
+          "찾았는데도 왜 집계에서 빠졌을까요?",
           "検出したのに不正解？",
         )
       : ok[0]
-        ? t("Both boxes match", "두 상자 모두 적중했습니다", "どちらの枠も一致")
+        ? t("Both boxes match", "두 모델 모두 트럭을 찾았습니다", "どちらの枠も一致")
         : t(
             "Both fall short",
-            "두 상자 모두 기준 미달입니다",
+            "두 모델 모두 겹침 기준을 충족하지 못했습니다",
             "どちらの枠も基準未満",
           );
     $("explanation").textContent =
@@ -410,7 +410,7 @@
       [
         t(
           "Small-person recall",
-          "작은 사람 재현율",
+          "작게 찍힌 사람의 재현율",
           "小さく写った人物の再現率",
         ),
         ([, , hits]) => percent(hits, small),
@@ -418,13 +418,13 @@
         ([, , hits]) => hits + " / " + small,
       ],
       [
-        t("False positives · all sizes", "전체 사람 오탐", "全人物の誤検出"),
+        t("False positives · all sizes", "오탐 건수 (모든 크기)", "全人物の誤検出"),
         ([, fp]) => fp,
         ([, fp]) => fp / 500,
         () => t("on 300 images", "300장 합계", "300枚の合計"),
       ],
       [
-        t("Precision · all sizes", "전체 사람 정밀도", "全人物の適合率"),
+        t("Precision · all sizes", "정밀도 (모든 크기)", "全人物の適合率"),
         ([tp, fp]) => percent(tp, tp + fp),
         ([tp, fp]) => tp / (tp + fp),
         ([tp, fp]) => tp + " / " + (tp + fp),
@@ -480,11 +480,11 @@
             " fewer small people and made " +
             fp +
             " more false detections. The development limit didn’t guarantee equal false positives on new images.",
-          "기준을 조정한 RT-DETRv4-S는 작은 사람을 " +
+          "점수 기준을 조정한 RT-DETRv4-S는 YOLO26s보다 작게 찍힌 사람을 찾은 횟수가 " +
             Math.abs(hits) +
-            "개 덜 찾았고, 오탐은 " +
+            "건 적었고, 오탐은 " +
             fp +
-            "건 더 많았습니다. 앞선 사진에서 정한 기준은 새 사진에서 같은 오탐 수를 보장하지 않습니다.",
+            "건 더 많았습니다. 사진이 달라지면 같은 기준을 적용해도 오탐 건수가 달라집니다.",
           "調整後のRT-DETRv4-Sでは、小さく写った人物の正しい検出が" +
             Math.abs(hits) +
             "件少なく、誤検出が" +
@@ -497,11 +497,11 @@
             " more small people at the cost of " +
             fp +
             " additional false detections.",
-          "둘 다 0.35로 맞추면 RT-DETRv4-S가 작은 사람을 " +
+          "두 모델의 기준을 0.35로 맞추면 RT-DETRv4-S가 YOLO26s보다 작게 찍힌 사람을 " +
             hits +
-            "개 더 찾지만, 오탐도 " +
+            "건 더 찾지만, 오탐도 " +
             fp +
-            "건 늘어납니다.",
+            "건 더 많습니다.",
           "両方を0.35にそろえると、RT-DETRv4-Sは小さく写った人物を" +
             hits +
             "件多く検出する一方で、誤検出も" +
@@ -512,7 +512,7 @@
     $("interval").textContent = calibrated
       ? t(
           "Small-person recall difference · 95% paired image bootstrap interval",
-          "작은 사람 재현율 차이 · 사진별 짝을 유지한 부트스트랩 95% 구간",
+          "작게 찍힌 사람의 재현율 차이 · 사진별 짝을 유지한 부트스트랩 95% 구간",
           "再現率の差 · 画像ごとのペアを保ったブートストラップ95%区間",
         ) +
         "　" +
@@ -631,7 +631,7 @@
           bars(
             t(
               "Small-person recall",
-              "작은 사람 재현율",
+              "작게 찍힌 사람의 재현율",
               "小さく写った人物の再現率",
             ),
             (100 * a.counts[2]) / quality.truth[1],
@@ -642,7 +642,7 @@
             true,
           ) +
           bars(
-            t("False positives", "사람 오탐", "人物の誤検出"),
+            t("False positives", "오탐 건수", "人物の誤検出"),
             a.counts[1],
             b.counts[1],
             fpScale,
@@ -714,7 +714,7 @@
     );
     $("scaleStudy").textContent = t(
       "How small is a helmet?",
-      "안전모는 몇 픽셀일까요?",
+      "화면 속 안전모의 높이는 몇 픽셀일까요?",
       "ヘルメットは何ピクセル？",
     );
     $("clipStudy").href =
@@ -755,10 +755,10 @@
     const isRT = inputPolicy !== 0;
     const small = t(
       "Small people found",
-      "작은 사람 적중",
+      "작게 찍힌 사람을 찾은 횟수",
       "小さな人物の正解数",
     );
-    const fp = t("False positives", "사람 오탐", "人物の誤検出");
+    const fp = t("False positives", "오탐 건수", "人物の誤検出");
     const rate = t("Recall", "재현율", "再現率");
     const smallN = browserReport.truth[1];
     function row(direct) {
@@ -927,7 +927,7 @@
     }
     const fp = t(
       "All person false positives",
-      "전체 사람 오탐",
+      "오탐 건수 (모든 크기)",
       "人物の誤検出（全体）",
     );
     const change = t(
@@ -1023,7 +1023,7 @@
       "<div><b>" +
       percent(small, max) +
       "</b> " +
-      t("small-person recall", "작은 상자 재현율", "小さい枠の再現率") +
+      t("small-person recall", "작게 찍힌 사람의 재현율", "小さい枠の再現率") +
       "</div><div><b>" +
       fp +
       "</b> " +

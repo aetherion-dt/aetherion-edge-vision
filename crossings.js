@@ -969,7 +969,7 @@ function render() {
     "question",
     pick(
       "Can one missing minute reverse the trend?",
-      "1분이 빠지면 증가가 감소로 보일까요?",
+      "기록이 1분 빠지면 늘어난 수치가 줄어든 것처럼 보일까요?",
       "1分の欠測で増加が減少に見える？",
     ),
   );

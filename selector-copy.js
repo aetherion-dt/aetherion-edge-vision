@@ -13,17 +13,17 @@ window.SelectorText = (() => {
     ],
     title: [
       "Where should the camera look twice?",
-      "한 번 더 볼 곳을 학습할 수 있을까요?",
+      "어느 곳을 다시 볼지 AI가 배울 수 있을까요?",
       "拡大する場所は学習できる？",
     ],
     lead: [
       "A motion rule and a learned model each get one extra look. A small person box counts as a match when the detector finds it in both versions of a scene.",
-      "움직임 규칙과 학습 모델이 각각 한 구역을 더 봅니다. 같은 순간을 그린 두 화면에서 같은 정답 상자를 모두 찾아야 일치로 셉니다.",
+      "움직임 규칙과 학습 모델이 각각 한 구역을 더 봅니다. 같은 순간을 그린 두 화면에서 같은 기준 영역을 모두 찾아야 일치로 셉니다.",
       "動きで選ぶ方法と学習モデルが、それぞれ1区画を追加で調べます。同じ場面を2通りに描いたAとBの両方で、同じ人物を検出した場合だけ数えます。",
     ],
     note: [
       "Visible height 1–47 px · {0} references · {1} paired views",
-      "보이는 높이 1~47픽셀 · 정답 상자 {0}개 · 화면 {1}쌍",
+      "보이는 높이 1~47픽셀 · 기준 영역 {0}개 · 화면 {1}쌍",
       "画面上の高さ1〜47ピクセル・正解枠{0}個・画像{1}組",
     ],
     mode: [
@@ -52,7 +52,7 @@ window.SelectorText = (() => {
     content: ["Motion and boxes", "움직임과 상자만 학습", "動きと枠のみ"],
     shifted: [
       "Shifted training targets",
-      "학습 정답을 옮긴 대조군",
+      "학습용 위치 표시를 옮긴 대조군",
       "学習用の正解をずらした場合",
     ],
     previous: ["Previously matched", "기존 일치", "元の一致"],
@@ -69,7 +69,7 @@ window.SelectorText = (() => {
     ],
     change: [
       "{0} per 100 references",
-      "정답 100개당 {0}개",
+      "기준 영역 100개당 {0}개",
       "正解枠100個当たり{0}個",
     ],
     unchanged: ["No change", "변화 없음", "変化なし"],
@@ -112,7 +112,7 @@ window.SelectorText = (() => {
     loss: ["With a lost match", "새로 놓친 사례", "新たに見逃し"],
     both: ["Gains and losses", "새로 찾고 놓친 사례", "検出も見逃しも増加"],
     steady: ["Same matches", "일치한 위치가 같음", "一致した位置が同じ"],
-    empty: ["No small references", "작은 정답 상자 없음", "小さい正解枠なし"],
+    empty: ["No small references", "작은 기준 영역 없음", "小さい正解枠なし"],
     row: [
       "Pair, camera and time",
       "장면 쌍 · 카메라 · 시각",
@@ -146,12 +146,12 @@ window.SelectorText = (() => {
     render: ["Render {0}", "화면 {0}", "描画{0}"],
     scheme: [
       "Schematic · synthetic references",
-      "합성 장면의 정답 위치도",
+      "합성 장면의 기준 위치도",
       "合成場面の正解枠の配置図",
     ],
     mapDesc: [
       "Rectangles show two choices on render {0}. Enlarged marks show the same small references in both renders. The counts use A and B together.",
-      "사각형은 {0} 화면에서 두 방법이 고른 구역입니다. 작은 사람 위치는 크게 표시했습니다. 일치 수는 A와 B를 모두 사용합니다.",
+      "사각형은 {0} 화면에서 두 방법이 고른 구역입니다. 작게 찍힌 사람의 위치는 크게 표시했습니다. 일치 수는 A와 B를 모두 사용합니다.",
       "四角は描画{0}で各方式が選んだ区画です。小さな人物の位置を大きな印で示します。一致数はAとBを合わせて判定します。",
     ],
     number: ["Region {0}", "{0}번 구역", "区画{0}"],
@@ -161,7 +161,7 @@ window.SelectorText = (() => {
       "표시를 누르면 화면별 결과를 볼 수 있습니다.",
       "印を選ぶと描画ごとの結果がわかります。",
     ],
-    detail: ["Reference", "정답 상자", "正解枠"],
+    detail: ["Reference", "기준 영역", "正解枠"],
     positionId: [
       "Box {0} · {1} px tall",
       "상자 {0} · 높이 {1}픽셀",
@@ -207,7 +207,7 @@ window.SelectorText = (() => {
     ],
     could: [
       "Of {0} small misses under learned selection, how many can be matched in both renders by changing just the region?",
-      "학습 모델이 놓친 작은 정답 상자 {0}개 중 확대 위치만 바꿔 양쪽에서 찾을 수 있는 것은 몇 개일까요?",
+      "AI가 놓친 작은 대상 {0}개 중에서, 확대할 위치만 바꾸면 두 화면 모두에서 찾을 수 있는 건 몇 개일까요?",
       "学習モデルで見逃した小さな正解枠{0}個のうち、拡大する位置だけを変えると両方で検出できるのは何個でしょうか。",
     ],
     reason0: [
@@ -237,7 +237,7 @@ window.SelectorText = (() => {
     ],
     possibleNote: [
       "Each box was checked separately across 15 possible crops per render, keeping the full frame. Different boxes may need different regions. One pass cannot necessarily recover them together.",
-      "전체 화면 결과를 유지하고 각 정답 상자마다 화면별 15곳을 따로 확인했습니다. 상자마다 필요한 확대 위치가 달라 한 번에 모두 찾을 수 있다는 뜻은 아닙니다.",
+      "전체 화면 결과를 유지하고 각 기준 영역마다 화면별 15곳을 따로 확인했습니다. 상자마다 필요한 확대 위치가 달라 한 번에 모두 찾을 수 있다는 뜻은 아닙니다.",
       "全体の結果は残し、正解枠ごとに各描画の15区画を確認しました。必要な区画は枠によって異なるため、1回の拡大でまとめて検出できるとは限りません。",
     ],
     test: [
@@ -268,7 +268,7 @@ window.SelectorText = (() => {
     tall: ["96+ px", "96픽셀 이상", "96 px以上"],
     rowNote: [
       "The three height columns count matched boxes in both renders. Random selection averages the 15 possible shared regions. The shifted control moves each training target seven positions. Predictions without a match include duplicates.",
-      "높이별 숫자는 두 화면에서 모두 일치한 정답 상자 수입니다. 무작위 기준은 같은 위치를 고른 15가지 경우의 평균입니다. 대조군은 학습할 때 정답을 일곱 칸씩 옮겼습니다. 짝 없는 예측에는 중복 상자도 포함됩니다.",
+      "높이별 숫자는 두 화면에서 모두 일치한 기준 영역 수입니다. 무작위 기준은 같은 위치를 고른 15가지 경우의 평균입니다. 대조군은 학습할 때 정답을 일곱 칸씩 옮겼습니다. 짝 없는 예측에는 중복 상자도 포함됩니다.",
       "高さ別の数字は両方の描画で一致した正解枠の数です。無作為選択は共通の区画を選ぶ15通りの平均です。対照条件では学習時の正解を7区画分ずらしました。不一致には重複した予測枠も含まれます。",
     ],
     seeAll: ["Results for each test pair", "장면 쌍별 결과", "組ごとの結果"],
@@ -298,7 +298,7 @@ window.SelectorText = (() => {
     source: ["Source and edits", "자료와 가공 내역", "出典と加工内容"],
     credits: [
       "Synthetic training scenes 000–007. Sampled boxes, redrawn positions and detector outputs. No identities or footage.",
-      "학습용 합성 장면 000~007에서 추출한 정답 상자와 재구성한 위치도, 검출 결과입니다. 원본 영상과 개인 식별 정보는 포함하지 않았습니다.",
+      "학습용 합성 장면 000~007에서 추출한 기준 영역과 재구성한 위치도, 검출 결과입니다. 원본 영상과 개인 식별 정보는 포함하지 않았습니다.",
       "学習用の合成場面000〜007から抽出した正解枠と、その位置を描き直した図、検出結果です。元の映像や個人を識別する情報は含みません。",
     ],
     jump: ["Back to the results ↑", "집계로 돌아가기 ↑", "集計に戻る ↑"],
@@ -306,7 +306,7 @@ window.SelectorText = (() => {
     moment: ["Time", "시각", "時刻"],
     scopeDelta: [
       "Change per 100 references",
-      "정답 100개당 변화",
+      "기준 영역 100개당 변화",
       "正解枠100個当たりの変化",
     ],
     enlarge: ["Enlarge selected box", "선택한 상자 확대", "選んだ枠を拡大"],

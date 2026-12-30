@@ -19,7 +19,7 @@ export function scenarios() {
       to: 560,
       marks: [
         [492, t("Close", "첫 시도", "つかむ")],
-        [540, t("Reopen", "다시 열림", "開き直す")],
+        [540, t("Reopen", "다시 벌리기", "開き直す")],
         [662, t("Retry", "재시도", "再試行")],
         [760, t("Lift", "들어 올림", "持ち上げ")],
       ],
@@ -133,12 +133,12 @@ export function diagnosis(r, a) {
         "alert",
         t(
           "Reopened inside the bin",
-          "집게가 통 안에서 다시 열렸습니다",
+          "통 안에서 집게가 다시 벌어졌습니다",
           "箱の中で再び開きました",
         ),
         t(
           `The jaws narrowed to ${mm(a.min)}, but the tip rose only ${rise} before reopening.`,
-          `간격이 ${mm(a.min)}까지 좁아졌지만 집게 끝은 ${rise}만 올라갔다가 다시 열렸습니다.`,
+          `집게의 두 끝이 ${mm(a.min)}까지 가까워졌지만 ${rise}만 올라간 뒤 다시 벌어졌습니다.`,
           `開きは${mm(a.min)}まで狭まりましたが、先端は${rise}しか上がらず、再び開きました。`,
         ),
         t(
@@ -202,7 +202,7 @@ export function diagnosis(r, a) {
         ),
         t(
           "Watch the right wrist as the other arm lets go.",
-          "왼쪽 집게가 열릴 때 오른쪽에 케이블이 남는지 보세요.",
+          "왼쪽 집게가 벌어질 때 오른쪽에 케이블이 남는지 보세요.",
           "左が離した瞬間、右にケーブルが残るか見ます。",
         ),
       ];
@@ -216,12 +216,12 @@ export function diagnosis(r, a) {
         ),
         t(
           `Right jaw ${gap} · near-depth coverage ${pct(r.rightRange[0])}. Contact alone does not show load support.`,
-          `오른쪽 집게 간격은 ${gap}, 근거리 픽셀 비율은 ${pct(r.rightRange[0])}입니다. 케이블이 보여도 집게가 무게를 받치는지는 알 수 없습니다.`,
+          `오른쪽 집게 간격은 ${gap}, 근거리 픽셀 비율은 ${pct(r.rightRange[0])}입니다. 케이블이 보여도 집게가 케이블 무게를 지탱하는지는 알 수 없습니다.`,
           `右の開き${gap}、近距離の割合${pct(r.rightRange[0])}。接触だけでは荷重を支えられるか分かりません。`,
         ),
         t(
           "Play the handoff slowly. Look below the jaws when the left one opens.",
-          "천천히 재생하면서 왼쪽 집게가 열리는 순간 두 집게 아래를 보세요.",
+          "천천히 재생하면서 왼쪽 집게가 벌어지는 순간 두 집게 아래를 보세요.",
           "スロー再生で左が開くときに先端の下を見てください。",
         ),
       ];
@@ -255,7 +255,7 @@ export function diagnosis(r, a) {
         ),
         t(
           `Right wrist shows a cable pattern and ${pct(r.rightRange[0])} near-depth coverage after release.`,
-          `왼쪽 집게가 열린 뒤에도 오른쪽 손목 영상에 케이블 무늬가 보입니다. 근거리 픽셀 비율은 ${pct(r.rightRange[0])}입니다.`,
+          `왼쪽 집게가 벌어진 뒤에도 오른쪽 손목 영상에 케이블 무늬가 보입니다. 근거리 픽셀 비율은 ${pct(r.rightRange[0])}입니다.`,
           `左が開いた後も右手首にはケーブルが映り、近距離の割合は${pct(r.rightRange[0])}です。`,
         ),
         t(
@@ -280,7 +280,7 @@ export function diagnosis(r, a) {
         ),
         t(
           "Compare the bin before and after release.",
-          "오른쪽 집게가 열리기 전과 후를 비교하세요.",
+          "오른쪽 집게를 벌리기 전과 후를 비교하세요.",
           "右を開く前後の箱を比較します。",
         ),
       ];
@@ -294,7 +294,7 @@ export function diagnosis(r, a) {
         ),
         t(
           `The dark area rose from ${pct(a.base)} to ${pct(r.binDark)} of the marked bin region in the front view. The increase persisted after release.`,
-          `오른쪽 집게가 열린 뒤 정면 영상에서 분류함의 검은 면적이 ${pct(a.base)}에서 ${pct(r.binDark)}로 늘어난 채 유지됐습니다.`,
+          `오른쪽 집게가 벌어진 뒤 정면 영상에서 분류함의 검은 면적이 ${pct(a.base)}에서 ${pct(r.binDark)}로 늘어난 채 유지됐습니다.`,
           `右が開いた後、正面の箱の枠内の暗い部分が${pct(a.base)}から${pct(r.binDark)}に増え、変化が続きました。`,
         ),
         t(
@@ -339,8 +339,8 @@ export function liveState(state) {
   const states = {
     aim: t("Approach", "접근 중", "接近"),
     closed: t("Grip?", "아직 안 보임", "把持未確認"),
-    retry: t("Retry", "다시 열림", "開き直し"),
-    open: t("Open", "집게 열림", "開く"),
+    retry: t("Retry", "다시 벌리기", "開き直し"),
+    open: t("Open", "집게 벌리기", "開く"),
     lift: t("Lift seen", "들어 올림", "持ち上げ"),
     check: t("Check lift", "확인 중", "把持確認中"),
     hidden: t("Unsure", "단서 부족", "根拠不足"),
@@ -363,7 +363,7 @@ export function checkpoints(take) {
     case "lift":
       return [
         [508, 2, t("First grip", "첫 접촉", "最初の接触")],
-        [540, 0, t("Reopened", "다시 열린 순간", "開いた瞬間")],
+        [540, 0, t("Reopened", "다시 벌어진 순간", "開いた瞬間")],
         [760, 0, t("Lifted", "들어 올린 순간", "持ち上げ確認")],
       ];
     case "carry":
@@ -397,7 +397,7 @@ export function tour(take) {
       2,
       t(
         "Watch the left jaws close around the bundle.",
-        "왼쪽 집게 사이에 케이블이 보이나요?",
+        "왼쪽 로봇팔이 잡으려는 케이블이 보이나요?",
         "左の指の間にケーブルが見えますか？",
       ),
       t(
@@ -417,7 +417,7 @@ export function tour(take) {
       ),
       t(
         "It reopened after rising just 8 mm. Do not count this closure.",
-        "집게가 8 mm만 올라가고 다시 열렸습니다. 이번 시도까지 세면 한 번 더 집은 것으로 기록됩니다.",
+        "집게가 8 mm 올라간 뒤 다시 벌어졌습니다. 이때도 케이블을 집었다고 보면 성공 횟수가 한 번 더 늘어납니다.",
         "上昇は8 mmで開き直しました。この動作は数えません。",
       ),
     ],
@@ -514,7 +514,7 @@ export function tour(take) {
         ),
         t(
           "84% of the patch has a near return. Check it again as the left opens.",
-          "표시 영역에서 가까운 물체가 보이는 픽셀은 84%입니다. 왼쪽 집게가 열릴 때를 보세요.",
+          "표시 영역에서 가까운 물체가 보이는 픽셀은 84%입니다. 왼쪽 집게가 벌어질 때를 보세요.",
           "近距離の画素は84%。左が開く時を見ます。",
         ),
       ],
@@ -576,7 +576,7 @@ export function tour(take) {
       ),
       t(
         "The cable is visible between the jaws. Now watch the left open.",
-        "두 집게 사이에 케이블이 보입니다. 왼쪽이 열리는 순간을 보세요.",
+        "두 집게 사이에 케이블이 보입니다. 왼쪽 집게가 벌어지는 순간을 보세요.",
         "両側にケーブルが見えます。左が離す瞬間を見ます。",
       ),
     ],
@@ -586,7 +586,7 @@ export function tour(take) {
       3,
       t(
         "Does the cable stay on the right?",
-        "오른쪽에 케이블이 남을까요?",
+        "오른쪽 로봇팔이 케이블을 놓치지 않았을까요?",
         "右にケーブルが残る？",
       ),
       t(
@@ -606,7 +606,7 @@ export function tour(take) {
       ),
       t(
         "Remember the marked area before release.",
-        "집게가 열리기 전 분류함 안의 모습을 기억하세요.",
+        "집게를 벌리기 전에 분류함 안에 무엇이 있는지 보세요.",
         "開く直前の箱の中を覚えてください。",
       ),
     ],
@@ -616,7 +616,7 @@ export function tour(take) {
       0,
       t(
         "Watch for a change that persists.",
-        "집게가 떠난 뒤에도 통 안이 달라 보이나요?",
+        "로봇팔이 물러난 뒤에도 통 안에 케이블이 보이나요?",
         "投入後も変化が続くか見ます。",
       ),
       t(

@@ -62,7 +62,7 @@ def page(lang):
     base = "docs/research/Fall-Study-" + lang.upper()
     canonical = HOST + file
     org = "Aetherion Co., Ltd."
-    title = t("Does motion help distinguish a fall?", "움직임까지 보면 쓰러짐을 더 잘 구분할까요?",
+    title = t("Does motion help distinguish a fall?", "움직임까지 분석하면 낙상을 더 잘 알아볼까요?",
               "直前の動きで転倒を見分けやすくなるか")
     description = t(
         "Using the same poses, mean recall for four actions was 77% with current pose and 73% with recent motion. In a separate interval test, both matched 34 of 61 staged falls.",
@@ -97,7 +97,7 @@ def page(lang):
     eyebrow = t("Same poses, two decisions", "같은 포즈, 두 가지 판정", "同じ姿勢データで2つの判定")
     headline = t(
         "The classifier that used recent motion got one more sitting clip right, but missed three more falls and two more kneeling clips.",
-        "움직임을 함께 보면 앉기는 더 잘 구분했습니다. 대신 쓰러짐과 무릎 꿇기를 더 많이 놓쳤습니다. 전체 정답 수만 보면 이 차이가 드러나지 않습니다.",
+        "움직임을 함께 보면 앉기는 더 잘 구분했습니다. 대신 쓰러짐과 무릎 꿇기를 더 많이 놓쳤습니다. 전체 영상에서 맞힌 개수만 보면 이 차이가 드러나지 않습니다.",
         "動きを加えると座る動作は見分けやすくなりましたが、転倒とひざまずく動作の見逃しが増えました。正解総数だけでは見えない違いです。")
     caption = t("Mean recall across four actions", "네 동작의 평균 재현율", "4動作の平均再現率")
     group = t("CAUCAFall v5 · 100 staged clips · 10 participants",
@@ -109,7 +109,7 @@ def page(lang):
         "8人分で学習し、残り2人分で評価する手順を繰り返し、全員を1度ずつ評価しました。両手法とも同じ5Hzの姿勢を使い、一方には直前1.5秒以内の変化を加えました。どちらも最終判定には動画全体が必要です。")
     story = t(
         "Motion corrected nine clips and lost seven that the pose alone had classified correctly. Six extra correct walks or hops lifted the total from 77 to 79. These two actions form the separate “other” class.",
-        "시계열로 바꾸자 아홉 편을 새로 맞혔고, 순간 자세로 맞힌 일곱 편을 놓쳤습니다. 걷기·뛰기를 여섯 편 더 맞힌 덕분에 전체 정답은 77편에서 79편으로 늘었습니다. 두 동작은 ‘기타’로 따로 집계합니다.",
+        "연속된 동작을 분석하자 아홉 편을 새로 맞혔지만, 한 장면의 자세만 봐도 맞혔던 일곱 편을 놓쳤습니다. 걷기·뛰기를 여섯 편 더 맞힌 덕분에 맞힌 영상은 77편에서 79편으로 늘었습니다. 두 동작은 ‘기타’로 따로 집계합니다.",
         "動きを加えると9本が新たに正解し、姿勢だけで正解した7本を見逃しました。歩行と跳躍で正解が6本増え、全体では77本から79本になりました。この2動作は「その他」として分けています。")
     scope = t(
         "Each of the first four actions has equal weight. Abstentions stay in the denominator. The difference was −4 percentage points. A 95% interval from resampling participants 5,000 times spanned −13 to +4.5 points. This sample gives no clear winner.",
@@ -137,11 +137,11 @@ def page(lang):
     follow = t("Compare clips", "동작별로 비교", "動作ごとに比較")
     view_alerts = t("Explore alerts", "알림 구간 비교", "アラートを比較")
     online = t("Read online", "웹에서 읽기", "ウェブで読む")
-    page_label = t("Correct clips / all clips in each class", "동작별 정답 수 / 전체 영상 수", "動作別の正解数 / 動画数")
+    page_label = t("Correct clips / all clips in each class", "동작별로 맞힌 영상 수 / 전체 영상 수", "動作別の正解数 / 動画数")
     details = t("What the total leaves out", "총점에서 보이지 않는 차이", "合計から見えない違い")
     bounds = t("What the difference means", "차이를 해석할 때", "差の読み方")
     mask_label = t("Hiding joints near the bottom", "하체 쪽 관절이 가려지면", "下部の関節を隠すと")
-    subtitle = t("Did the alert arrive during the fall?", "알림이 낙상 시간대에 울렸을까요?",
+    subtitle = t("Did the alert arrive during the fall?", "실제로 넘어졌을 때 알림이 울렸을까요?",
                  "転倒の時間帯にアラートが出たか")
     subhead = t(
         "We replayed previously studied GMDCSA-24 recordings with v2.1 annotations. After excluding two clips without clear time bounds, we kept 61 staged falls and 65 everyday clips from three participants.",
@@ -177,7 +177,7 @@ def page(lang):
         "For the motion method, 55 of 105 unmatched alerts came from everyday clips. After removing early alerts, both methods had an estimated median delay of 0.7 s among matches. We used nominal video time. A lower 35% joint mask left each method with only 4 matches.",
         "시계열 방식에서 일치하지 않은 알림 105건 중 55건은 일상 동작에서 나왔습니다. 두 방식 모두 조기 알림을 뺀 탐지 지연 중앙값은 0.7초였습니다. 영상 표본 시각으로 추정한 값입니다. 하단 35% 관절을 숨기면 두 방식 모두 4건만 탐지했습니다.",
         "動きを見る手法の不一致105件のうち55件は日常動作で発生しました。早期分を除く遅れの中央値は両手法とも0.7秒で、標本の時刻からの推定です。下部35%の関節を隠すと、どちらも検出は4件に減りました。")
-    pulse_title = t("Why no TCN matches?", "TCN은 왜 한 건도 일치하지 않았을까요?", "TCNの一致が0件だった理由")
+    pulse_title = t("Why no TCN matches?", "TCN의 알림은 왜 실제 낙상과 한 건도 맞지 않았을까요?", "TCNの一致が0件だった理由")
     pulse_note = t(
         "TCN 16 learned from a separate GMDCSA participant. It produced short alerts. A later check found that 48 of 55 alerts in fall clips were too short to meet the 30% rule even if fully inside the fall. Labels may include time lying down.",
         "TCN 16은 GMDCSA의 다른 참여자 자료로 학습했습니다. 사후에 길이를 보니 낙상 영상의 알림 55건 중 48건은 정답 구간 안에 들어가도 30%에 못 미칠 만큼 짧았습니다. 주석은 쓰러진 뒤 누운 시간도 포함할 수 있습니다.",
@@ -203,6 +203,7 @@ def page(lang):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Aetherion Edge Vision</title>
+    <script defer src="visits.js"></script>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{canonical}">
 {alternate}<link rel="alternate" hreflang="x-default" href="{HOST}fall-study.html">

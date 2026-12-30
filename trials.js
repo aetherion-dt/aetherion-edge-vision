@@ -103,7 +103,7 @@ ${actions
     }
     const names = ["YOLO26n", "YOLO26s", "YOLO26s + ROI"];
     const metrics = [
-      t("Small-person recall", "작은 사람 재현율", "小さな人物の再現率"),
+      t("Small-person recall", "작게 찍힌 사람의 재현율", "小さな人物の再現率"),
       t("Precision", "정밀도", "適合率"),
       t("Recall", "재현율", "再現率"),
       t("False positives", "오탐 수", "誤検出数"),

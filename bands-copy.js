@@ -151,7 +151,7 @@ window.bandCopy = {
   ],
   overlap: [
     "Overlapping reference boxes",
-    "정답 상자가 겹친 경우",
+    "기준 영역이 겹친 경우",
     "正解枠に重なりあり",
   ],
   band: [
@@ -231,7 +231,7 @@ window.bandCopy = {
   same: ["Correct", "올바른 연결", "正しく対応"],
   def_miss: [
     "No detection matched the reference at one or both ends.",
-    "한쪽 이상에서 정답 상자와 일치하는 검출이 없었습니다.",
+    "한쪽 이상에서 기준 영역과 일치하는 검출이 없었습니다.",
     "少なくとも一方の時点で正解枠と一致する検出がありません。",
   ],
   def_withheld: [
@@ -246,12 +246,12 @@ window.bandCopy = {
   ],
   def_other: [
     "The number appeared on a different annotated person.",
-    "다른 사람으로 표시된 정답 상자에 같은 번호가 붙었습니다.",
+    "다른 사람으로 표시된 기준 영역에 같은 번호가 붙었습니다.",
     "別の人物の正解枠に始点と同じ番号が付きました。",
   ],
   def_unverified: [
     "The destination had no matching reference box. It could be an unlabelled person or an error.",
-    "연결된 검출에 맞는 정답 상자가 없습니다. 주석이 없거나 잘못 연결됐을 수 있습니다.",
+    "연결된 검출에 맞는 기준 영역이 없습니다. 주석이 없거나 잘못 연결됐을 수 있습니다.",
     "対応先に一致する正解枠がありません。注釈漏れか誤った対応かは区別できません。",
   ],
   def_same: [
@@ -261,7 +261,7 @@ window.bandCopy = {
   ],
   explain: [
     "How much depends on the first decision?",
-    "시작할 때 보류한 차이는 얼마나 클까요?",
+    "처음에 추적을 보류하면 결과가 얼마나 달라질까요?",
     "始点で保留すると、差はどう変わるか？",
   ],
   primary: ["Fixed comparison", "고정 조건 비교", "固定条件で比較"],
@@ -270,7 +270,7 @@ window.bandCopy = {
     "사전에 정한 YOLO26s·초당 3장·인위적 가림 조건입니다. 위의 선택을 바꿔도 이 두 결과는 고정됩니다.",
     "事前に決めたYOLO26s、毎秒3枚、人工的な遮蔽の条件です。上の設定を変更しても、ここでの比較は変わりません。",
   ],
-  overall: ["All {n} reference pairs", "정답 쌍 전체 {n}건", "正解ペア全{n}件"],
+  overall: ["All {n} reference pairs", "비교 기준이 되는 {n}쌍", "正解ペア全{n}件"],
   common: [
     "Both started · {n} pairs",
     "둘 다 시작한 {n}건",
@@ -314,7 +314,7 @@ window.bandCopy = {
   ],
   caveat: [
     "The full breakdown always includes missed detections. A box match needs a score of 0.35 or higher and at least 0.50 IoU. No appearance comparison, cross-camera tracking or persistent identifiers. Playback uses resized stills. Only the aggregate results come from the full study.",
-    "세부 내역은 검출 누락을 포함한 전체 기준입니다. 검출 점수 0.35 이상, 정답 상자와의 겹침 비율(IoU) 0.50 이상을 일치로 봤습니다. 외모 대조, 카메라 간 추적, 영구 식별은 사용하지 않았습니다. 재생 예시는 축소한 연속 사진입니다.",
+    "세부 내역은 검출 누락을 포함한 전체 기준입니다. 검출 점수 0.35 이상, 기준 영역과의 겹침 비율(IoU) 0.50 이상을 일치로 봤습니다. 외모 대조, 카메라 간 추적, 영구 식별은 사용하지 않았습니다. 재생 예시는 축소한 연속 사진입니다.",
     "内訳には検出漏れも含みます。検出スコア0.35以上、正解枠とのIoUが0.50以上で一致としました。外見の照合、カメラをまたぐ追跡、個人を継続的に識別する処理は行いません。再生例には縮小した連続画像を使っています。",
   ],
   warning: [

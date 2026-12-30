@@ -40,7 +40,7 @@
 
 *실제 웹 데모 캡처. Alam 외, GMDCSA-24. CC BY 4.0 영상의 발췌·크기 조정·포즈 표시와 변경 내역은 [출처](../../media/SOURCES.ko.md#fall-review-examples)를 참고하세요.*
 
-## 알림이 낙상 시간대에 울렸을까요?
+## 실제로 넘어졌을 때 알림이 울렸을까요?
 
 [![재연 낙상 61건을 네 방식으로 분석한 실제 웹 화면. 시계열 방식에서 일치 34건, 시간 겹침 부족 20건, 알림 없음 7건입니다.](../images/cadence/alerts.ko.jpg)](https://vision.atrn.ai/inputs.html?view=alerts&method=trend&iou=0.3&lang=ko)
 

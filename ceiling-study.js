@@ -34,7 +34,7 @@ Object.assign(window.CeilingWords, {
   ],
   studyMode: [
     "Paired comparison · precomputed",
-    "같은 정답끼리 비교 · 사전 계산",
+    "같은 대상끼리 비교 · 미리 계산한 결과",
     "同じ正解で比較・計算済み",
   ],
   warehouse: [
@@ -65,7 +65,7 @@ Object.assign(window.CeilingWords, {
   matched: ["Labels matched", "일치한 정답", "一致した正解"],
   extra: [
     "Unmatched predictions",
-    "정답과 짝이 없는 예측",
+    "기준 영역과 일치하지 않는 검출",
     "対応する正解のない予測",
   ],
   missed: ["Labels missed", "놓친 정답", "見逃した正解"],
@@ -81,7 +81,7 @@ Object.assign(window.CeilingWords, {
   ],
   pairing: [
     "What changed for the same labels?",
-    "같은 정답에서 무엇이 달라졌나요?",
+    "같은 대상을 두 방식으로 분석하면 결과가 어떻게 달라질까요?",
     "同じ正解で何が変わったか",
   ],
   both: ["Matched by both", "둘 다 일치", "両方で一致"],
@@ -105,12 +105,12 @@ Object.assign(window.CeilingWords, {
   ],
   funnel: [
     "Where did a possible match drop out?",
-    "어느 단계에서 정답을 놓쳤나요?",
+    "어느 단계에서 대상을 놓쳤을까요?",
     "どの段階で候補が消えたか",
   ],
   preFunnel: [
     "Follow the same {n} labels. Early rows allow a detection to overlap more than one label. Only the last row counts matches.",
-    "같은 정답 {n}개를 단계별로 따라갑니다. 처음에는 한 후보가 여러 정답과 겹칠 수 있습니다. 마지막 줄만 최종 일치 수입니다.",
+    "사람이 표시한 대상 {n}개를 단계별로 살펴봅니다. 처음에는 한 후보가 여러 대상과 겹칠 수 있습니다. 마지막 줄에서 일치한 개수를 확인하세요.",
     "同じ正解{n}件を追います。途中では1件の候補が複数の正解と重なることがあります。一致数に数えるのは最終行だけです。",
   ],
   loose: [

@@ -285,16 +285,26 @@
           padding: 8px;
         }
       }
+      @media (max-width: 490px) {
+        #filters {
+          grid-template-columns: 1fr;
+          width: 100%;
+          gap: 6px;
+        }
+        #filters select {
+          min-height: 40px;
+        }
+      }
     </style>
   </head>
   <body>
     <main>
       <div class="flex">
         <div>
-          <h1>연구 검증실</h1>
-          <p>06 — 12　 /　 사전 측정 결과 · 실시간 경보와 분리</p>
+          <h1>실험 결과</h1>
+          <p>저장된 실험 결과입니다. 실시간 경보는 울리지 않습니다.</p>
         </div>
-        <a href="field.html">다중 추적 실험 ↗</a>
+        <a href="field.html">여러 사람 추적하기 ↗</a>
       </div>
       <div class="tabs">
         <button data-tab="scores">쓰러짐 평가</button
@@ -305,15 +315,15 @@
       <div id="scores" hidden>
         <section class="flex">
           <div>
-            <h2>새로운 공간에서 쓰러짐을 구분하는가?</h2>
-            <p>GMDCSA-24 v2.0 · 학습 16편 / 평가 24편 · 대상자와 방 분리</p>
+            <h2>처음 보는 장소에서도 낙상을 알아볼까요?</h2>
+            <p>GMDCSA-24 v2.0 · 학습 영상 16편과 평가 영상 24편에는 서로 다른 사람과 방이 등장합니다.</p>
           </div>
           <div id="filters" class="flex">
             <select id="condition" aria-label="입력 조건">
-              <option>5 Hz · 원본 포즈</option>
-              <option>2.5 Hz · 원본 포즈</option>
-              <option>5 Hz · 하단 20% 제거</option>
-              <option>2.5 Hz · 하단 20% 제거</option>
+              <option>5 Hz · 원본 관절 좌표</option>
+              <option>2.5 Hz · 원본 관절 좌표</option>
+              <option>5 Hz · 아래쪽 20% 가림</option>
+              <option>2.5 Hz · 아래쪽 20% 가림</option>
             </select>
             <select id="subject" aria-label="평가 대상">
               <option value="0">전체 평가군</option>
@@ -327,7 +337,7 @@
           <article>
             <h2>방식별 판정</h2>
             <div class="legend">
-              <span class="good">● 정확한 양성</span>　<span class="warn"
+              <span class="good">● 실제 낙상 감지</span>　<span class="warn"
                 >● 오탐</span
               >　막대 전체 길이 = 평가 영상 수
             </div>

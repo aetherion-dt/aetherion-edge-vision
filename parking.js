@@ -129,7 +129,7 @@
     ],
     small: [
       "These are repeated overhead views of one area. Only 3 of 177 person boxes cross the midline, along with 52 of 679 car boxes. This sample cannot establish the effect of overlap alone, video tracking quality or incident detection.",
-      "한 장소를 상공에서 반복 촬영한 자료입니다. 중앙선에 걸친 상자는 사람 177개 중 3개, 자동차 679개 중 52개입니다. 이 표본만으로 겹침 자체의 효과나 영상 추적·사건 탐지 성능을 판단할 수 없습니다.",
+      "한 장소를 상공에서 반복 촬영한 자료입니다. 화면 중앙선을 가로지르는 영역은 사람을 표시한 177개 중 3개, 자동차를 표시한 679개 중 52개입니다. 이 표본만으로 겹침 자체의 효과나 영상 추적·사건 탐지 성능을 판단할 수 없습니다.",
       "同じ場所を上空から繰り返し撮影しています。中央線にかかる枠は人物177件中3件、車679件中52件です。この標本から重なり単独の効果、動画追跡や事象検出の性能を判断することはできません。",
     ],
     cost: [

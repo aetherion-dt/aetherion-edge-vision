@@ -399,7 +399,7 @@
     u.searchParams.delete("policy");
     u.searchParams.set("method", "ByteTrackTracker");
     const l = {
-      ko: "첫 화면을 두 번 주면 어떻게 될까요? 추적기 6종 비교",
+      ko: "첫 장면을 두 번 분석하면 추적 결과가 달라질까요? 추적기 6종 비교",
       en: "What changes when six trackers see the first input twice?",
       ja: "最初の入力を繰り返すとどう変わるか。6通りの追跡を比較",
     }[tcode()];

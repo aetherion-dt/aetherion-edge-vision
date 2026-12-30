@@ -4,7 +4,7 @@
 Object.assign(window.CeilingWords, {
   pixelTitle: [
     "Same second, same pixels?",
-    "같은 4초, 픽셀 값도 같을까요?",
+    "같은 4초를 골라도 픽셀값이 달라질까요?",
     "同じ4秒の場面でも画素値は同じ？",
   ],
   pixelIntro: [

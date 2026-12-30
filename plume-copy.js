@@ -25,7 +25,7 @@ window.PlumeWords = {
   ],
   studyIntro: [
     "How often does a second observation change the result for a whole clip?",
-    "한 번 더 확인하면 영상 단위 판정이 얼마나 달라질까요?",
+    "한 번 더 확인하면 영상 전체의 판정이 얼마나 자주 바뀔까요?",
     "もう一度確認すると、映像ごとの判定はどれだけ変わるでしょうか。",
   ],
   localIntro: [

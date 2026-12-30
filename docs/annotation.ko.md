@@ -1,6 +1,6 @@
 [English](annotation.md)　·　**한국어**　·　[日本語](annotation.ja.md)
 
-# 어디서부터 사건으로 볼까요?
+# 사건은 언제 시작됐을까요?
 
 [**AI 신호를 가리고 먼저 표시하기 ↗**](https://vision.atrn.ai/annotation.html?lang=ko&clip=site)　·　[주차장 화재 2.80초](https://vision.atrn.ai/annotation.html?lang=ko&clip=windsor&tick=56&reveal=1#anWorkspace)　·　[안전모 신호 비교](https://vision.atrn.ai/annotation.html?lang=ko&clip=paver&tick=8&reveal=1#anLesson)　·　[현장 자료 등록](../research/field-intake.ko.md)
 

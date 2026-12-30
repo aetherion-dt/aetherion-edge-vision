@@ -27,7 +27,7 @@ window.timingLabels = {
   jumpSwap: ["Swap channels", "채널 바꿔 보기", "チャンネルの入れ替え"],
   swapTitle: [
     "Does the gap follow the video or the channel?",
-    "영상과 채널 중 무엇을 따라 차이가 날까요?",
+    "차이가 나는 이유는 영상 때문일까요, 채널 때문일까요?",
     "映像を入れ替えても表示率の差は残る？",
   ],
   swapIntro: [
@@ -110,7 +110,7 @@ window.timingLabels = {
   ],
   compare: [
     "When was a score visible?",
-    "자세 점수가 얼마나 자주 보였나요?",
+    "자세 점수가 얼마나 자주 표시됐을까요?",
     "スコアが表示された割合",
   ],
   coverage: ["Score visible", "점수 표시율", "スコア表示率"],
@@ -165,7 +165,7 @@ window.timingLabels = {
   ],
   opportunity: [
     "Could a brief event fall between samples?",
-    "짧은 상황이 입력 사이에 지나간다면?",
+    "두 장면 사이에 짧은 사건이 지나가면 어떻게 될까요?",
     "短い出来事が解析の合間に起きたら？",
   ],
   whatIf: [

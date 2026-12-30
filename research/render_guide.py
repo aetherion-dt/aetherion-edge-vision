@@ -270,7 +270,7 @@ def costs(t):
     )
     desc = t(
         "Small people found and all-person false positives on the same 300 images. CPU measurements below use the separate development split.",
-        "평가용 300장에서 작은 사람 재현율과 전체 사람 오탐을 비교했습니다. 아래 CPU 측정은 기준 설정용 300장에서 진행했습니다.",
+        "평가용 사진 300장에서 작게 찍힌 사람을 얼마나 잘 찾는지, 크기에 관계없이 오탐은 몇 건인지 비교했습니다. CPU 처리 시간은 기준 설정용 사진 300장으로 따로 측정했습니다.",
         "評価用300枚で小さく写った人物の再現率と全サイズの誤検出を比較。下段のCPU処理時間は調整用の別の300枚で測定しました。",
     )
     g = Figure(540, title, desc)
@@ -291,8 +291,8 @@ def costs(t):
     for x, heading in [
         (56, t("MODEL", "모델", "モデル")),
         (306, t("SCORE", "점수", "スコア")),
-        (435, t("SMALL-PERSON RECALL", "작은 사람 재현율", "小さく写った人物の再現率")),
-        (840, t("FALSE POSITIVES · ALL SIZES", "전체 사람 오탐", "誤検出数・全サイズ")),
+        (435, t("SMALL-PERSON RECALL", "작게 찍힌 사람의 재현율", "小さく写った人物の再現率")),
+        (840, t("FALSE POSITIVES · ALL SIZES", "오탐 건수 (모든 크기)", "誤検出数・全サイズ")),
     ]:
         g.text(x, 154, heading, 16, MUTED, 720)
     g.line("M56 170 H1144", LINE, 1)
@@ -353,7 +353,7 @@ def compression(t, number="03"):
     )
     desc = t(
         "Both models lost detections. The calibrated transformer retained more correct small detections but had more false positives.",
-        "두 모델 모두 적중 수가 줄었습니다. 기준을 조정한 트랜스포머가 압축 후 더 많이 찾았고 오탐도 더 많았습니다.",
+        "사진을 압축하자 두 모델 모두 작게 찍힌 사람을 더 많이 놓쳤습니다. 압축한 사진에서는 점수 기준을 조정한 RT-DETRv4-S가 더 많이 찾았지만 오탐도 더 많았습니다.",
         "両モデルとも正しく検出できた件数が減少。調整後のトランスフォーマーは再圧縮後の正しい検出が多い一方、誤検出も多くなりました。",
     )
     g = Figure(492, title, desc, True)
@@ -377,7 +377,7 @@ def compression(t, number="03"):
             2,
             t(
                 "Small people found / 697",
-                "작은 사람 697개 중 적중 수",
+                "작게 찍힌 사람을 찾은 횟수 (697건 중)",
                 "小さく写った人物697件のうち正しく検出",
             ),
             320,
@@ -385,7 +385,7 @@ def compression(t, number="03"):
         (
             612,
             1,
-            t("False positives · all sizes", "전체 사람 오탐 수", "誤検出数・全サイズ"),
+            t("False positives · all sizes", "오탐 건수 (모든 크기)", "誤検出数・全サイズ"),
             130,
         ),
     ]:
@@ -430,7 +430,7 @@ def compression(t, number="03"):
         458,
         t(
             "Same images, fixed cutoffs",
-            "같은 사진으로 점수 기준을 유지한 비교",
+            "사진과 점수 기준은 동일합니다",
             "同じ画像でしきい値を固定",
         ),
         17,
@@ -527,9 +527,9 @@ def narrow_compression(t):
             g.dot(x, 79, 7, color)
         g.text(x+15, 86, f"{name} / {cut:.2f}", 19, color, 740)
     for j, (col, caption, cap) in enumerate([
-        (2, t(f"Small people found / {small}", f"작은 사람 {small}건 중 적중 수",
+        (2, t(f"Small people found / {small}", f"작게 찍힌 사람을 찾은 횟수 ({small}건 중)",
               f"小さく写る人物{small}件のうち正検出"), 320),
-        (1, t("False positives, all sizes", "모든 크기의 사람 오탐 수", "誤検出数・全サイズ"), 130),
+        (1, t("False positives, all sizes", "오탐 건수 (모든 크기)", "誤検出数・全サイズ"), 130),
     ]):
         top = 113 + 253*j
         g.box(22, top, 476, 237, PANEL, 14)

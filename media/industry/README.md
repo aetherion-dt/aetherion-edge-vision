@@ -107,7 +107,7 @@ The two camera sequences use the centre RGB image and the paired scan from frame
 
 ## Rebuild from original files
 
-Use Python 3, NumPy, OpenCV and FFmpeg with libx264. From the repository root, set `DATA` to a directory with these inputs.
+Use Python 3, NumPy, OpenCV and FFmpeg with libx264. The ARMBench red-patch track in `test_industry_pick` was reproduced with OpenCV 4.13.0 (Python wheel 4.13.0.92, FFmpeg backend). Different video decoders can change the area of a thresholded mask. From the repository root, set `DATA` to a directory with these inputs.
 
 * ARMBench `archive/armbench-defects-tiny.tar.gz` as `armmini.tgz`, `annotations/video_defect_labels_ALL_104075.csv` as `armlabels` and the selected MP4 from `archive/armbench-defects-video-0.1.tar.gz` as `arm/006050001653576183360.mp4`.
 * MPLog `mplog/cali.json` and `mplog/{1,5}/{70,80,90,100,110,120}/{scan.npy,c_rgb.jpg}`.

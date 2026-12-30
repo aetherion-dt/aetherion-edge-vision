@@ -71,7 +71,7 @@ Object.assign(window.inputLabels, {
   justB: ["B only", "B에만", "Bのみ"],
   boxHint: [
     "Solid boxes are paired by class and overlap (IoU ≥ 0.50). Dashed boxes have no match. Select a box below to zoom both views.",
-    "같은 종류이고 겹치는 비율(IoU)이 0.50 이상인 쌍은 실선, 짝이 없는 상자는 점선입니다. 아래에서 상자를 고르면 두 화면이 함께 확대됩니다.",
+    "두 모델이 같은 종류로 판정하고 표시한 위치가 0.50 이상 겹치면 실선으로, 나머지는 점선으로 표시합니다. 아래에서 관심 영역을 고르면 두 화면이 함께 확대됩니다.",
     "同じ種類で重なりの割合（IoU）が0.50以上のペアを実線、対応のない枠を破線で示します。下の枠を選ぶと両方の画面を同じ位置で拡大できます。",
   ],
   boxPicker: ["Inspect a box", "상자 확대", "枠を拡大"],

@@ -12,7 +12,7 @@ window.TrackerCopy = {
   ],
   title: [
     "What if we give the tracker the first frame twice?",
-    "첫 화면을 두 번 주면 추적 결과가 달라질까요?",
+    "첫 장면을 두 번 분석하면 추적 결과가 달라질까요?",
     "最初の1枚を2回渡すと追跡はどう変わるか",
   ],
   note: [
@@ -80,7 +80,7 @@ window.TrackerCopy = {
   ],
   why: [
     "Where did the link end?",
-    "연결은 어디에서 끝났을까요?",
+    "어디서 추적이 끊겼을까요?",
     "対応の行き先を確認",
   ],
   breakdown: [

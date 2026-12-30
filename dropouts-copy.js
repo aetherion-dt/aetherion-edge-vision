@@ -188,7 +188,7 @@ window.DropText = {
   ],
   study: [
     "Which falls counted as matches?",
-    "어떤 낙상이 일치로 집계됐을까요?",
+    "어떤 낙상을 제대로 감지했을까요?",
     "一致と判定された転倒は何件か",
   ],
   nStudy: [
@@ -249,7 +249,7 @@ window.DropText = {
   ],
   where: [
     "Where a match became impossible",
-    "어느 단계에서 일치가 불가능해졌을까요?",
+    "어디서부터 낙상을 감지하기 어려워졌을까요?",
     "どの段階で一致が難しくなったか",
   ],
   whereGuide: [

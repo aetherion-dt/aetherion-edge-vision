@@ -16,7 +16,7 @@ let url;
 let timelineKey;
 let timelineClip;
 const colors = {'쓰러짐':'#ff787b','앉기':'#69a9f5','무릎 꿇기':'#b29afa',
-  '물건 줍기':'#41e1cc','기타':'#304c60','판정 보류':'#886338','전이 관찰 중':'#476779'};
+  '물건 줍기':'#41e1cc','기타':'#304c60','판정 보류':'#886338','동작 확인 중':'#476779'};
 
 function synthetic(seconds) {
   const [drop, tilt, shin] = targets[$('#scenario').value];
@@ -66,7 +66,7 @@ function temporalRule(history, fps) {
   const recent = history.slice(-Math.ceil(.4*fps));
   if (!current || recent.some(f => !f)) return '판정 보류';
   if (recent.length < Math.ceil(.4*fps) || recent.some(f => frameRule(f) !== label)) {
-    return '전이 관찰 중';
+    return '동작 확인 중';
   }
   if (label !== '쓰러짐') return label;
   const clear = history.filter(Boolean);
@@ -158,11 +158,11 @@ $('#play').textContent = playing ? '일시정지' : '재생';
 function updateView() {
   canvas.style.display = original ? 'none' : 'block';
   video.style.display = original ? 'block' : 'none';
-  $('#viewTitle').textContent = original ? '로컬 원본' : '2D 스켈레톤';
-  $('.watermark').textContent = original ? '로컬 원본' : clip ? 'RTMPOSE · 사전 추출' :
-    url ? '포즈 파일 필요' : '합성';
+  $('#viewTitle').textContent = original ? '내 영상' : '관절 움직임';
+  $('.watermark').textContent = original ? '내 영상' : clip ? 'RTMPOSE · 사전 추출' :
+    url ? '관절 좌표 파일 필요' : '합성';
   $('#viewToggle').disabled = !url;
-  $('#viewToggle').textContent = original ? '스켈레톤 보기' : '원본 보기';
+  $('#viewToggle').textContent = original ? '관절 보기' : '원본 보기';
   $('#scenario').disabled = Boolean(url || clip);
 }
 
@@ -196,7 +196,7 @@ $('#videoInput').onchange = event => {
   original = true;
   playing = false;
   $('#play').textContent = '재생';
-  $('#status').textContent = '이 영상과 같은 클립에서 추출한 포즈 JSON을 선택하세요.';
+  $('#status').textContent = '이 영상에서 추출한 관절 좌표 파일(JSON)을 선택하세요.';
   updateView();
 };
 $('#poseInput').onchange = async event => {
@@ -214,12 +214,12 @@ $('#poseInput').onchange = async event => {
     if (url && Number.isFinite(video.duration) &&
         (video.videoWidth !== data.width || video.videoHeight !== data.height ||
           Math.abs(video.duration-data.frames.length/data.fps) > .25)) {
-      throw new Error('영상과 포즈의 길이 또는 해상도가 일치하지 않습니다.');
+      throw new Error('영상과 관절 좌표 파일의 재생 시간 또는 해상도가 다릅니다.');
     }
     clip = data;
     if (!url) time = 0;
     original = false;
-    $('#status').textContent = '오프라인 포즈 추출 · 브라우저에서 두 규칙 계산';
+    $('#status').textContent = '불러온 관절 좌표로 두 가지 판정 방식을 비교합니다';
     updateView();
   } catch (error) {
     $('#status').textContent = error.message;

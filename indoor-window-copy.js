@@ -176,7 +176,7 @@ const text = {
   ],
   question: [
     "What if the experiment labels moved?",
-    "연소와 대조의 구분을 바꾸면 어떨까요?",
+    "연소 실험과 대조 실험의 이름표를 섞으면 결과가 달라질까요?",
     "実験のラベルを入れ替えたら？",
   ],
   method: [

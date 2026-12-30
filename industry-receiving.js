@@ -23,7 +23,7 @@ function template(loss) {
   const start = t("Play", "재생", "再生");
   const target = loss
     ? t("At the drop", "이탈 순간", "落下の瞬間")
-    : t("Jaw opens", "집게 열림", "開いた瞬間");
+    : t("Jaw opens", "집게 벌리기", "開いた瞬間");
   return `<video id="trayClip" playsinline muted preload="auto" tabindex="-1" aria-hidden="true"></video>
  <div class="trayDeck">
  <section>
@@ -148,13 +148,13 @@ export function receivingMovie({
       ? !isAfter
         ? t(
             "Watch the gap in the right jaw as the left opens.",
-            "왼쪽 집게가 열릴 때 오른쪽 집게 간격과 케이블을 함께 보세요.",
+            "왼쪽 집게가 벌어질 때 오른쪽 집게 간격과 케이블을 함께 보세요.",
             "左手が離すとき、右の開きとケーブルを見比べます。",
           )
         : atEvent
           ? t(
               "The cable moves down even as the right jaw stays at 20 mm.",
-              "오른쪽 집게 간격은 20 mm 그대로인데 케이블은 떨어집니다.",
+              "오른쪽 집게는 간격을 20 mm로 유지했지만 케이블이 빠져나갑니다.",
               "右は20 mmのままでもケーブルは下がります。",
             )
           : t(
@@ -170,7 +170,7 @@ export function receivingMovie({
           )
         : t(
             "The jaw opens. Check what remains once the arm clears the frame.",
-            "집게가 열렸습니다. 팔이 빠진 뒤 통에 무엇이 남는지 확인하세요.",
+            "로봇이 집게를 벌렸습니다. 팔을 빼고 난 뒤 통 안에 무엇이 남았는지 확인하세요.",
             "グリッパーが開きました。腕が離れた後に箱に何が残るか見ましょう。",
           );
   }
