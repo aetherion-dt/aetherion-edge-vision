@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   assess,
+  receiverCheck,
+  receiverTrace,
   signals,
   reviewSignals,
   replayReview,
@@ -304,4 +306,74 @@ test("unavailable or duplicate evidence cannot establish wrist support", () => {
     assert.equal(reviewSignals(x).pass, false);
   assert.throws(() => reviewSignals(sample, 0), RangeError);
   assert.throws(() => reviewSignals(sample, 6), RangeError);
+});
+
+test("compare the transfer with measured changes in the correct bin", () => {
+  const { trials } = get("tray");
+  const states = ["supported", "blocked", "lost", "supported"];
+  const events = [1118, 936, 982, 820];
+  for (const [i, trial] of trials.entries()) {
+    const trace = receiverTrace(trial.frames, wrist);
+    assert.equal(trace.loss ?? trace.open, events[i]);
+    for (const level of [10, 15, 30])
+      assert.equal(receiverCheck(trial, trace, level).state, states[i]);
+    const noDepth = trial.frames.map((r) => ({ ...r, rightRange: [0, 1, 0] }));
+    assert.equal(receiverTrace(noDepth, wrist).carry, null);
+    assert.equal(receiverTrace(noDepth, wrist).loss, null);
+  }
+  // The before/after area reverses under overlap, and the largest increase
+  // is in the occluded case. Neither is a sufficient count.
+  const classify = (i) =>
+    receiverCheck(trials[i], receiverTrace(trials[i].frames, wrist));
+  assert.ok(classify(0).areaDelta < 0);
+  assert.ok(classify(1).areaDelta > 0.4);
+  assert.ok(classify(1).obstruction > 0.4);
+  assert.ok(classify(2).joint === 0);
+  assert.ok(classify(3).joint > 0.05);
+});
+test("the after window cannot be used before the last observation", () => {
+  const trial = get("tray").trials[3];
+  const trace = receiverTrace(trial.frames.slice(0, -1), wrist);
+  assert.throws(() => receiverCheck(trial, trace), /Incomplete/);
+});
+test("operator outcomes and bin brightness alone cannot approve a transfer", () => {
+  const trial = get("tray").trials[3];
+  const trace = receiverTrace(trial.frames, wrist);
+  const withBadLabels = { ...trial, outcome: "anything", episode: -1 };
+  assert.deepEqual(
+    receiverCheck(withBadLabels, trace),
+    receiverCheck(trial, trace),
+  );
+  assert.equal(
+    receiverCheck(trial, { ...trace, carry: null }).state,
+    "unverified",
+  );
+  assert.equal(
+    receiverCheck(trial, { ...trace, open: null }).state,
+    "unverified",
+  );
+  assert.equal(receiverCheck(trial, { ...trace, loss: 900 }).state, "lost");
+  assert.equal(
+    receiverCheck({ ...trial, paired: 39000 }, trace).state,
+    "sparse",
+  );
+  assert.equal(
+    receiverCheck({ ...trial, obstruction: 18000 }, trace).state,
+    "blocked",
+  );
+  const weak = trial.levels.map((r) => ({ ...r, both: 8 }));
+  const noisy = trial.levels.map((r) => ({ ...r, control: r.both }));
+  assert.equal(
+    receiverCheck({ ...trial, levels: weak }, trace).state,
+    "ambiguous",
+  );
+  assert.equal(
+    receiverCheck({ ...trial, levels: noisy }, trace).state,
+    "ambiguous",
+  );
+  assert.throws(
+    () => receiverCheck({ ...trial, newDark: 1 }, trace),
+    /Incomplete/,
+  );
+  assert.throws(() => receiverCheck(trial, trace, 0), /Incomplete/);
 });

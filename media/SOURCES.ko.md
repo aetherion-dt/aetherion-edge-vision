@@ -2,7 +2,7 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-[로봇 작업 기록](industry/README.md)에는 초당 15장으로 재구성한 무음 영상 4개, 깊이 격자, 로봇팔 궤적, 손목 신호, 화면 캡처 3장이 포함됩니다. [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[로봇 작업 기록](industry/README.md)에는 초당 15장으로 재구성한 무음 영상 8개, 분류함 전후 사진과 비교 영역, 깊이 격자, 로봇팔 궤적, 손목 신호, 화면 캡처 3장이 포함됩니다. [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 별도 규격을 적지 않은 공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 별도 표기가 없으면 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 외부 모델 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.
 

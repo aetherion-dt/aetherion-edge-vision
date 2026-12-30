@@ -39,7 +39,8 @@ def public_path(url):
     if (file.parent == ROOT / "media" / "indoor" and file.suffix in (".mp4", ".jpg")
             and file.stem in {"r03", "r15", "r22", "r23", "r28", "r33"}):
         return file
-    if file.parent == ROOT / "media" / "industry" and file.name in ("lift.bin", "carry.bin", "drop.bin", "bin.bin"):
+    if file.parent == ROOT / "media" / "industry" and file.name in ("lift.bin", "carry.bin", "drop.bin", "bin.bin",
+            "tray-0.bin", "tray-1.bin", "tray-2.bin", "tray-3.bin"):
         return file
     if file.parent == ROOT / "media" / "industry" and file.suffix in (".mp4", ".jpg", ".json"):
         return file

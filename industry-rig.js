@@ -1,6 +1,6 @@
 import { buildCell } from "./industry-cell.js";
 import * as T from "./three.module.min.js";
-import { rays, updateGrid, transform } from "./industry-range.mjs";
+import { bindOrbit, rays, updateGrid, transform } from "./industry-range.mjs";
 
 const cap = (v, a, b) => Math.min(b, Math.max(a, v));
 const colors = ["#ffbd55", "#2ce9e0"];
@@ -231,7 +231,6 @@ export function makeRig(canvas, overlay, atlas, record, rows, labels, onLost) {
     probe = null,
     destroyed = false;
   const visible = (g) => shown === t && g.stats?.points > 0;
-  const touches = new Map();
   const abort = new AbortController();
   const listen = (kind, fn, opts = {}) =>
     canvas.addEventListener(kind, fn, { ...opts, signal: abort.signal });
@@ -475,62 +474,18 @@ export function makeRig(canvas, overlay, atlas, record, rows, labels, onLost) {
     );
     draw();
   }
-  listen("pointerdown", (e) => {
-    if (e.button > 2) return;
-    canvas.setPointerCapture(e.pointerId);
-    touches.set(e.pointerId, [e.clientX, e.clientY]);
-  });
-  listen("pointermove", (e) => {
-    const old = touches.get(e.pointerId);
-    if (!old) return;
-    const dist = () => {
-      const [a, b] = touches.values();
-      return Math.hypot(a[0] - b[0], a[1] - b[1]);
-    };
-    const d = touches.size === 2 ? dist() : 0;
-    touches.set(e.pointerId, [e.clientX, e.clientY]);
-    const x = e.clientX - old[0],
-      y = e.clientY - old[1];
-    if (d > 0) {
-      distance = cap((distance * d) / Math.max(1, dist()), 355, 2050);
-      pan(x / 2, y / 2);
-    } else if (touches.size === 1) {
-      if (e.shiftKey || e.buttons === 2 || e.buttons === 4) pan(x, y);
-      else rotate(x, y);
-    }
-  });
-  for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
-    listen(event, (e) => touches.delete(e.pointerId));
-  listen("contextmenu", (e) => e.preventDefault());
-  listen(
-    "wheel",
-    (e) => {
-      e.preventDefault();
-      zoom(
-        Math.exp(
-          cap(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0017), -0.35, 0.35),
-        ),
-      );
+  bindOrbit(canvas, abort.signal, {
+    rotate,
+    pan,
+    zoom,
+    pinch(factor) {
+      distance = cap(distance * factor, 355, 2050);
     },
-    { passive: false },
-  );
-  listen("dblclick", () => {
-    whole = false;
-    preset();
-    draw();
-  });
-  listen("keydown", (e) => {
-    const x = { ArrowLeft: -15, ArrowRight: 15 }[e.key] || 0;
-    const y = { ArrowUp: -14, ArrowDown: 14 }[e.key] || 0;
-    if (x || y) e.shiftKey ? pan(x, y) : rotate(x, y);
-    else if (e.key === "+" || e.key === "=") zoom(0.82);
-    else if (e.key === "-") zoom(1 / 0.82);
-    else if (e.key === "Home") {
+    reset() {
       whole = false;
       preset();
       draw();
-    } else return;
-    e.preventDefault();
+    },
   });
   listen("webglcontextlost", (e) => {
     e.preventDefault();

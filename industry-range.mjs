@@ -149,3 +149,66 @@ export function updateGrid(grid, depth, mat, threshold) {
     }
   return { count, points };
 }
+
+// Same orbit, pinch, keyboard and drag directions for the robot and both
+// receiver clouds. The caller owns the camera target and distance limits.
+export function bindOrbit(
+  canvas,
+  signal,
+  { rotate, pan, zoom, pinch = zoom, reset },
+) {
+  const touches = new Map();
+  const cap = (v, a, b) => Math.min(b, Math.max(a, v));
+  const listen = (kind, fn, opts = {}) =>
+    canvas.addEventListener(kind, fn, { ...opts, signal });
+  listen("pointerdown", (e) => {
+    if (e.button > 2) return;
+    canvas.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  listen("pointermove", (e) => {
+    const old = touches.get(e.pointerId);
+    if (!old) return;
+    const dist = () => {
+      const [a, b] = touches.values();
+      return Math.hypot(a[0] - b[0], a[1] - b[1]);
+    };
+    const d = touches.size === 2 ? dist() : 0;
+    touches.set(e.pointerId, [e.clientX, e.clientY]);
+    const x = e.clientX - old[0],
+      y = e.clientY - old[1];
+    if (d > 0) {
+      pinch(d / Math.max(1, dist()));
+      pan(x / 2, y / 2);
+    } else if (touches.size === 1) {
+      if (e.shiftKey || e.buttons === 2 || e.buttons === 4) pan(x, y);
+      else rotate(x, y);
+    }
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+    listen(event, (e) => touches.delete(e.pointerId));
+  listen("contextmenu", (e) => e.preventDefault());
+  listen(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      zoom(
+        Math.exp(
+          cap(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0017), -0.35, 0.35),
+        ),
+      );
+    },
+    { passive: false },
+  );
+  listen("dblclick", reset);
+  listen("keydown", (e) => {
+    const x = { ArrowLeft: -15, ArrowRight: 15 }[e.key] || 0;
+    const y = { ArrowUp: -14, ArrowDown: 14 }[e.key] || 0;
+    if (x || y) e.shiftKey ? pan(x, y) : rotate(x, y);
+    else if (e.key === "+" || e.key === "=") zoom(0.82);
+    else if (e.key === "-") zoom(1 / 0.82);
+    else if (e.key === "Home") reset();
+    else return;
+    e.preventDefault();
+  });
+}

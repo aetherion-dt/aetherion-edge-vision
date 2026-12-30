@@ -2,7 +2,7 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-[ロボットの作業記録](industry/README.md)には15 fpsの無音映像4本、深度グリッド、軌跡、手首の記録、画面例3点を収録しています。 [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[ロボットの作業記録](industry/README.md)には15 fpsの無音映像8本、箱の前後の画像と変化のマスク、深度グリッド、軌跡、手首の記録、画面例3点を収録しています。 [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 個別の記載がない限り、公開動画は無音 H.264、960×540、20 FPS に変換し、特記がなければ 2 秒地点をプレビューに使います。ベルリンと炎は冒頭 8 秒です。室内の着座と演技による転倒は安全違反を意味しません。下表の著作者とライセンスを保持してください。コードと重みの条件は別で、外部モデルの重みは同梱しません。再現コマンドは下記にあります。物体検出は入力 640、スコア 0.35、クラス別 NMS 0.5 です。再生時は関節 5–16 で 1.5 秒以内に水平姿勢が 8 回続き、腰が画面高の 10% を超えて下がったか確認します。
 

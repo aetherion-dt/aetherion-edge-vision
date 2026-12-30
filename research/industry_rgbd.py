@@ -287,6 +287,19 @@ def depth_grid(root, ep, cam, rows):
     return np.stack(sampled)
 
 
+def pack_depth(file, data):
+    # Predictor resets at each frame. Unsigned differences wrap modulo 65536.
+    # Each deflate stream is independently decodable for progressive loading.
+    delta = np.diff(data, axis=1, prepend=np.zeros((len(data), 1), dtype="<u2")).astype("<u2")
+    blocks = []
+    with file.open("wb") as f:
+        for j in range(0, len(data), 15):
+            block = zlib.compress(delta[j : j + 15].tobytes(), 7)
+            f.write(block)
+            blocks.append(len(block))
+    return blocks
+
+
 def write_clip(root, output, stem, encode=True):
     ep, first, last = CLIPS[stem]
     table = pq.read_table(root / f"data/chunk-000/file-{ep:03}.parquet")
@@ -301,15 +314,7 @@ def write_clip(root, output, stem, encode=True):
         planes = list(pool.map(lambda c: depth_grid(root, ep, c, rows), CAMERAS))
         list(pool.map(lambda c: video_features(root, ep, c, rows), ("bottom", "left", "right")))
     data = np.concatenate(planes, axis=1)
-    # Predictor resets at each frame. Unsigned differences wrap modulo 65536.
-    # Each deflate stream is independently decodable for progressive loading.
-    delta = np.diff(data, axis=1, prepend=np.zeros((len(rows), 1), dtype="<u2")).astype("<u2")
-    blocks = []
-    with (output / f"{stem}.bin").open("wb") as f:
-        for j in range(0, len(rows), 15):
-            block = zlib.compress(delta[j : j + 15].tobytes(), 7)
-            f.write(block)
-            blocks.append(len(block))
+    blocks = pack_depth(output / f"{stem}.bin", data)
     result = {
         "version": 1,
         "episode": ep,

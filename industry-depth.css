@@ -1570,3 +1570,537 @@ html:has(#pairDialog[open]) {
     height: 30px;
   }
 }
+
+#industry #measured #dReceiver {
+  background: transparent;
+  color: var(--accent);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 28px;
+  padding: 1px 3px;
+  font-size: inherit;
+  vertical-align: baseline;
+}
+#industry #measured #dReceiverError {
+  color: var(--hot);
+  font-size: 13px;
+}
+html:has(#trayPanel[open]) {
+  overflow: hidden;
+}
+#industry #trayPanel {
+  width: min(986px, 96vw);
+  max-width: none;
+  max-height: 95dvh;
+  padding: 13px clamp(12px, 1.6vw, 22px) 15px;
+  color: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+  background: var(--card);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 22px 50px #00192740;
+}
+#trayPanel::backdrop {
+  background: #051522bd;
+}
+#industry #trayPanel [hidden] {
+  display: none;
+}
+#trayPanel :is(h2, h3, p, figure) {
+  margin: 0;
+}
+#industry #trayPanel .trayHeader {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 9px;
+  position: sticky;
+  top: -13px;
+  z-index: 1;
+  background: var(--card);
+}
+#industry #trayPanel h2 {
+  font-size: clamp(16px, 2vw, 21px);
+  letter-spacing: -0.035em;
+  line-height: 1.32;
+}
+#industry #trayPanel h3 {
+  font-size: clamp(16px, 1.85vw, 20px);
+  line-height: 1.35;
+  margin: 10px 0 6px;
+  letter-spacing: -0.025em;
+}
+#industry #trayPanel button {
+  min-height: 36px;
+  line-height: 1.25;
+  font-size: 13px;
+  padding: 6px 9px;
+}
+#industry #trayPanel .switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#industry #trayPanel .switch button {
+  white-space: normal;
+}
+#industry #trayPanel #trayCase {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+#industry #trayPanel #trayCase button {
+  font-size: 14px;
+}
+#industry #trayPanel #trayLayer {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 8px;
+}
+#industry #trayPanel #trayCase [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--card);
+}
+#industry #trayPanel #trayClose {
+  font-size: 24px;
+  padding: 0;
+  min-width: 39px;
+  min-height: 39px;
+  background: var(--soft);
+}
+#trayPanel .trayGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(15px, 2vw, 26px);
+}
+#trayPanel #trayPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#trayPanel figcaption,
+.trayLine,
+.trayRule,
+#trayOrbit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#trayPanel figcaption {
+  margin: 8px 0 5px;
+  font-size: 13px;
+}
+#trayPanel figcaption b,
+#trayRef,
+#trayPanel small,
+#trayPanel #trayMovieText,
+#trayLegend,
+#trayNotes p {
+  font-size: 12px;
+  color: var(--mute);
+}
+#trayPanel :is(video, canvas) {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 9px;
+  background: #0e1d29;
+}
+#trayPanel video {
+  margin: 12px 0 8px;
+  aspect-ratio: 16/9;
+}
+#trayPanel[data-view="1"] canvas {
+  cursor: grab;
+  background: radial-gradient(ellipse at 44% 50%, #1d3a48, #091520);
+}
+#trayPanel[data-view="1"] canvas:active {
+  cursor: grabbing;
+}
+#trayPanel .trayLine strong {
+  color: var(--accent);
+}
+#trayOrbit {
+  justify-content: flex-end;
+  margin: 6px 0;
+  font-size: 12px;
+  gap: 5px;
+}
+#trayOrbit span {
+  margin-right: auto;
+  color: var(--mute);
+}
+#industry #trayPanel #trayOrbit button {
+  background: var(--soft);
+  min-width: 36px;
+}
+#trayPanel #trayLegend {
+  margin-top: 7px;
+  min-height: 2.9em;
+}
+#trayPanel .trayValues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0 9px;
+}
+#trayPanel .trayValues div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 520;
+  padding: 8px 2px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--mute);
+  text-align: center;
+}
+#trayPanel .trayValues strong {
+  display: block;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 1.75vw, 20px);
+}
+#trayPanel .trayValues div:first-child strong {
+  color: inherit;
+}
+#trayPanel .trayRule {
+  font-size: 13px;
+}
+#trayPanel .trayRule select {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 4px 6px;
+  background: var(--soft);
+  color: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+#trayPanel #trayAdvice {
+  margin: 12px 0 9px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 640;
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+#trayPanel #trayAnswer {
+  color: var(--mute);
+  font-size: 13px;
+}
+#industry #trayPanel #trayReturn {
+  padding: 5px 0;
+  color: var(--accent);
+  margin-top: 6px;
+  text-align: left;
+}
+#industry #trayPanel #trayNotes {
+  padding: 7px 0;
+  margin: 12px 0 1px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+}
+#industry #trayPanel #trayNotes summary {
+  padding: 3px 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+#trayPanel #trayNotes p {
+  margin: 8px 0 0;
+}
+@media (max-width: 740px) {
+  #industry #trayPanel {
+    width: 97vw;
+    max-height: 96dvh;
+    scrollbar-gutter: auto;
+    padding: 12px 11px;
+  }
+  #trayPanel .trayGrid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  #industry #trayPanel .trayHeader {
+    top: -12px;
+    padding-bottom: 7px;
+  }
+  #industry #trayPanel #trayCase {
+    margin-bottom: 8px;
+  }
+  #industry #trayPanel .switch button,
+  #industry #trayPanel #trayCase button {
+    font-size: 12px;
+    min-height: 39px;
+    padding: 4px 2px;
+    word-break: normal;
+  }
+  #industry #trayPanel #trayCase button {
+    line-height: 1.25;
+    hyphens: auto;
+  }
+  #trayPanel figcaption {
+    font-size: 12px;
+    gap: 3px;
+  }
+  #trayPanel figcaption b {
+    font-size: 11px;
+  }
+  #trayPanel #trayLegend {
+    min-height: 0;
+  }
+  #trayPanel .trayValues {
+    margin: 8px 0;
+  }
+  #industry #trayPanel h3 {
+    margin: 5px 0;
+  }
+  #trayPanel .trayValues div {
+    font-size: 11px;
+  }
+  #trayPanel #trayAdvice {
+    margin: 7px 0;
+    padding: 9px 11px;
+  }
+}
+@media (max-width: 374px) {
+  #industry #trayPanel #trayCase button {
+    font-size: 11px;
+  }
+  #industry #trayPanel #trayLayer button {
+    font-size: 11px;
+  }
+  #trayPanel .trayValues strong {
+    font-size: 15px;
+  }
+  #trayPanel .trayRule select {
+    max-width: 43%;
+  }
+}
+
+#trayPanel[data-view="2"] .trayGrid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+#trayPanel[data-view="2"] .trayGrid > * {
+  min-width: 0;
+}
+#trayPanel[data-view="2"] .trayFinding {
+  display: grid;
+  align-content: start;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+#trayPanel[data-view="2"] .trayLine {
+  grid-column: 1;
+  grid-row: 1;
+}
+#trayPanel[data-view="2"] .trayFinding > [aria-live] {
+  grid-column: 1;
+  grid-row: 2;
+}
+#trayPanel[data-view="2"] .trayFinding h3,
+#trayPanel[data-view="2"] .trayFinding #trayAdvice {
+  margin: 0;
+}
+#trayPanel[data-view="2"] .trayRule {
+  display: none;
+}
+#trayPanel[data-view="2"] .trayValues {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  margin: 0;
+}
+#trayPanel[data-view="2"] #trayAdvice {
+  grid-row: 3;
+  grid-column: 1;
+}
+#trayPanel[data-view="2"] #trayAnswer {
+  grid-row: 3;
+  grid-column: 2;
+}
+#trayPanel[data-view="2"] #trayReturn {
+  grid-column: 1;
+  padding: 1px;
+  min-height: 28px;
+}
+#trayMovie {
+  position: relative;
+}
+#industry #trayPanel #trayClip {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  opacity: 0.01;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+#trayMovie .trayDeck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#trayMovie .trayMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 47px;
+  font-size: 13px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+#industry #trayMovie .trayMeta > .switch {
+  display: flex;
+}
+#industry #trayMovie .trayMeta button {
+  min-height: 32px;
+  min-width: 36px;
+  padding: 4px 9px;
+}
+#industry #trayMovie .trayMeta > .switch button {
+  font-size: 12px;
+}
+#trayMovie .trayViewport {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 9px;
+  background: #0c2530;
+  overflow: hidden;
+}
+#trayMovie .trayViewport span {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  background: #091d2bd4;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  padding: 12px;
+}
+#industry #trayMovie .trayViewport canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+#industry #trayMovie .trayViewport #trayLabels {
+  pointer-events: none;
+}
+#industry #trayMovie .trayViewport #trayWorld {
+  touch-action: none;
+  cursor: grab;
+}
+#industry #trayMovie .trayViewport #trayWorld:focus-visible {
+  outline-offset: -3px;
+}
+#trayMovie .trayControls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#traySeek {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#trayRate {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px;
+  background: var(--card);
+  color: inherit;
+  min-height: 36px;
+}
+#trayPanel #trayClock {
+  font-size: 15px;
+  text-align: center;
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
+}
+#industry #trayPanel #trayPlay {
+  background: var(--accent);
+  color: var(--card);
+  width: 41px;
+  font-size: 17px;
+}
+#industry #trayPanel #trayEvent {
+  background: var(--tint);
+  color: var(--accent);
+}
+#industry #trayPanel #trayCue {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 7px 0 0;
+}
+@media (max-width: 740px) {
+  #trayMovie .trayDeck {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  #trayMovie .trayMeta {
+    font-size: 12px;
+    min-height: 40px;
+  }
+  #trayPanel[data-view="2"] .trayFinding {
+    display: block;
+  }
+  #trayPanel[data-view="2"] .trayFinding .trayValues {
+    margin: 8px 0;
+  }
+  #trayPanel[data-view="2"] .trayFinding #trayAdvice {
+    margin: 7px 0;
+  }
+  #trayPanel[data-view="2"] .trayFinding h3 {
+    margin: 4px 0;
+  }
+  #trayMovie .trayControls {
+    gap: 5px;
+  }
+  #industry #trayPanel #trayPlay {
+    width: 36px;
+  }
+  #industry #trayPanel #trayEvent {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  #trayPanel #trayClock {
+    font-size: 13px;
+    min-width: 44px;
+  }
+  #trayRate {
+    padding: 4px;
+    font-size: 12px;
+  }
+  #trayPanel[data-view="2"] #trayAnswer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  #industry #trayPanel #trayEvent {
+    max-width: 69px;
+  }
+  .trayMeta #trayStatus {
+    font-size: 11px;
+  }
+}

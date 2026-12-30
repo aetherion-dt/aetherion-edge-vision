@@ -2,7 +2,7 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
-[Robot recordings](industry/README.md) include four silent 15 fps atlases, depth grids, calibrated arm trajectories, wrist signals and three replay screenshots. [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[Robot recordings](industry/README.md) include eight silent 15 fps atlases, paired bin crops and change masks, depth grids, calibrated arm trajectories, wrist signals and three replay screenshots. [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Unless a section specifies a different format, we transcoded short excerpts to silent H.264 MP4 at 960 × 540 and 20 FPS. JPEG previews use the two-second frame except where noted. Detection boxes, scores, and pose coordinates are derived separately. Original media retain their stated licenses. No affiliation or endorsement is implied.
 

@@ -361,3 +361,84 @@ export function replayReview(records, pick, minimum = 3) {
     missed: sum("missed"),
   };
 }
+
+// This check is retrospective. It must never feed the per-frame replay.
+// The arm can reach the bin after losing the object. Conversely, the dark
+// area can shrink when a new cable settles on top of another cable.
+export function receiverTrace(frames, wrist) {
+  if (!Array.isArray(frames) || !frames.length) throw Error("Missing trace");
+  const rows = frames.map((r) => ({
+    ...r,
+    right: cableScore(wrist, r.rightRGB),
+    distance: distance(r.xyz[0], r.xyz[1]),
+  }));
+  const states = assess(rows, false);
+  const loss = states.find((d) => d.loss)?.loss;
+  const carried = states.findIndex((d) => d.carried);
+  const release = states.findIndex(
+    (d, i) => i > carried && carried >= 0 && rows[i].gap[1] > 60,
+  );
+  const last = rows.at(-1);
+  return {
+    loss: loss?.row ?? null,
+    carry: carried >= 0 ? rows[carried].row : null,
+    open: release >= 0 ? rows[release].row : null,
+    last: last.row,
+  };
+}
+
+export function receiverCheck(measures, trace, mm = 15) {
+  const level = measures.levels.find((d) => d.mm === mm);
+  const total = measures.area;
+  const { dark, paired, newDark, obstruction } = measures;
+  if (
+    !level ||
+    !Number.isSafeInteger(total) ||
+    total <= 0 ||
+    !Array.isArray(dark) ||
+    dark.length !== 3 ||
+    ![
+      ...dark,
+      paired,
+      newDark,
+      obstruction,
+      level.near,
+      level.both,
+      level.control,
+    ].every((n) => Number.isSafeInteger(n) && n >= 0 && n <= total) ||
+    level.both > Math.min(newDark, level.near) ||
+    level.near > paired ||
+    newDark > dark[2] ||
+    !Number.isSafeInteger(trace.last) ||
+    trace.last < measures.starts[2] + 12
+  )
+    throw Error("Incomplete bin evidence");
+  // A trial-specific illustration: no learned probability of delivery.
+  const blocked = obstruction / total > 0.1;
+  const enough = paired / total >= 0.5;
+  const joint = level.both / total >= 0.02 && level.both > level.control * 3;
+  const state =
+    trace.loss != null
+      ? "lost"
+      : blocked
+        ? "blocked"
+        : !enough
+          ? "sparse"
+          : trace.carry == null ||
+              trace.open == null ||
+              trace.open > measures.starts[2]
+            ? "unverified"
+            : joint
+              ? "supported"
+              : "ambiguous";
+  return {
+    state,
+    coverage: paired / total,
+    areaDelta: (dark[2] - dark[1]) / total,
+    joint: level.both / total,
+    noise: level.control / total,
+    near: level.near / total,
+    newDark: newDark / total,
+    obstruction: obstruction / total,
+  };
+}

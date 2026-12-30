@@ -388,7 +388,7 @@ function template(pick, take, options) {
   const [title, guide] = intro(pick, take);
   const active = scenarios()[take];
   return `<div class="dHead">
-    <div><h1>${title}</h1><p>${guide}</p></div>
+    <div><h1>${title}</h1><p>${guide} ${pick ? "" : btn("dReceiver", t("Check bin before & after", "분류함 전후 비교", "箱の前後を比較"), null, 'aria-haspopup="dialog" disabled') + '<span id="dReceiverError" role="status"></span>'}</p></div>
     <div class="dOptions">
       ${btn("dWalk", t("Guided replay", "해설 따라보기", "解説付き再生"), null, 'aria-controls="dCoach" aria-expanded="false" disabled')}
       <div class="switch" id="takes" role="group" aria-label="${t("Recorded trials", "실험 기록", "収録記録")}">${options.map((k, i) => btn("take" + i, scenarios()[k].name)).join("")}</div>
@@ -833,7 +833,8 @@ const linkedTrial = { lift: "drop", drop: "lift", carry: "bin", bin: "carry" };
 function siblingUrl(take) {
   const url = new URL(location.href);
   url.searchParams.set("trial", linkedTrial[take]);
-  for (const key of ["view", "frame", "camera"]) url.searchParams.delete(key);
+  for (const key of ["view", "frame", "camera", "receiver"])
+    url.searchParams.delete(key);
   url.hash = take === "lift" || take === "carry" ? "stop" : "pick";
   return url.href;
 }
@@ -849,6 +850,10 @@ function start(key, requested, keep = {}) {
   const pick = key === "pick";
   const options = pick ? ["lift", "carry"] : ["drop", "bin"];
   const params = new URLSearchParams(location.search);
+  const receiverEntry =
+    !pick && requested == null && /^[0-3]$/.test(params.get("receiver") || "")
+      ? Number(params.get("receiver"))
+      : null;
   if (requested == null && options.includes(params.get("trial"))) {
     requested = params.get("trial");
     const n = params.get("frame"),
@@ -856,7 +861,11 @@ function start(key, requested, keep = {}) {
     if (n != null && /^\d{1,4}$/.test(n)) keep.row = Number(n);
     if (c != null && /^[0-3]$/.test(c)) keep.cam = Number(c);
   }
-  const take = options.includes(requested) ? requested : options[0];
+  const take = options.includes(requested)
+    ? requested
+    : receiverEntry === 3
+      ? "bin"
+      : options[0];
   const script = scenarios()[take];
   const language = document.documentElement.lang;
   const abort = new AbortController(),
@@ -1458,6 +1467,59 @@ function start(key, requested, keep = {}) {
         host.querySelector(".dDeck").scrollIntoView({ block: "center" });
         $("dPlay").focus({ preventScroll: true });
       });
+      function jump(target, row, camera) {
+        if (target === take) {
+          cam = camera;
+          probe = null;
+          group("cameras", cam);
+          seek(byRow(row));
+        } else
+          start(key, target, {
+            row,
+            cam: camera,
+            criterion: thresholdIndex(),
+          });
+        host.querySelector(".dDeck").scrollIntoView({ block: "center" });
+        $("dPlay").focus({ preventScroll: true });
+      }
+      if (!pick) {
+        const open = async (entry) => {
+          video.pause();
+          leave();
+          const button = $("dReceiver");
+          button.disabled = true;
+          write("dReceiverError", "");
+          try {
+            const { inspectReceiver } = await import("./industry-tray.js");
+            if (!signal.aborted)
+              inspectReceiver({
+                host,
+                signal,
+                media: path,
+                load,
+                wrist,
+                cameras: clip.cameras,
+                initial: entry,
+                jump,
+              });
+          } catch {
+            if (!signal.aborted)
+              write(
+                "dReceiverError",
+                t(
+                  " Reload to try again.",
+                  " 새로고침 후 다시 시도하세요.",
+                  " 再読み込みしてください。",
+                ),
+              );
+          } finally {
+            if (!signal.aborted) button.disabled = false;
+          }
+        };
+        $("dReceiver").onclick = () => open(take === "bin" ? 3 : 2);
+        $("dReceiver").disabled = false;
+        if (receiverEntry !== null) open(receiverEntry);
+      }
       $("dTogether").onclick = () => {
         video.pause();
         leave();
@@ -1470,21 +1532,7 @@ function start(key, requested, keep = {}) {
           phase,
           wrist,
           paint: paintRGB,
-          jump(target, row, camera) {
-            if (target === take) {
-              cam = camera;
-              probe = null;
-              group("cameras", cam);
-              seek(byRow(row));
-            } else
-              start(key, target, {
-                row,
-                cam: camera,
-                criterion: thresholdIndex(),
-              });
-            host.querySelector(".dDeck").scrollIntoView({ block: "center" });
-            $("dPlay").focus({ preventScroll: true });
-          },
+          jump,
         });
       };
       $("dRule").hidden = false;

@@ -48,6 +48,7 @@ If a local server cannot seek within a clip, the viewer retries just the selecte
 
 * [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — Two attempts reached the same 4 mm jaw gap. Step through the reopening and the lift. Only one pick counts.
 * [Sorting arm](https://vision.atrn.ai/industry.html?lang=en#stop) — At 6.00 s the cable slips while the receiving jaws stay 20 mm apart. Compare the right wrist with the front view, then check a successful delivery.
+* [Check the bin before and after](https://vision.atrn.ai/industry.html?lang=en&receiver=0#stop) — The robot added a cable, yet the dark area fell by 3.1 percentage points. In **3 · Overlap**, find where colour and depth changed together. Open **Replay + 3D** to inspect the jaw opening. In **4 · Blocked**, the arm obscures the bin and the count stays on hold.
 * [Aisle clearance](https://vision.atrn.ai/industry.html?lang=en#aisle) — The first LiDAR scan leaves 115 cm on a centred path. Adjust robot width and test a lateral offset across four bands.
 
 Follow the same trial from pickup to handoff. Select a pixel to inspect depth in millimetres, then switch the 3D view to the measured surface or points. Four cameras, robot joints and a right wrist sensor share a clock. The arm housings and cable shape are approximations.

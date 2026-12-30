@@ -1093,6 +1093,7 @@ research/industry_phase.py
 research/industry_pick.py
 research/industry_rgbd.py
 research/industry_sort.py
+research/industry_tray.py
 research/industry_wrist.py
 research/jetson.py
 research/lab-requirements.txt
@@ -1386,6 +1387,7 @@ test_industry_phase.py
 test_industry_pick.py
 test_industry_rgbd.py
 test_industry_sort.py
+test_industry_tray.py
 test_journal.py
 test_lab.py
 test_local_playback.py
