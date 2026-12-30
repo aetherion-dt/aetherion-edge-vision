@@ -2,6 +2,8 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
+**Paddy Data · CC BY 4.0** — 집기와 인계 실험의 RGB-D와 25회 작업 자료 중 4회는 같은 작업입니다. [자료 대응표와 가공 내역, 학습 제외 기준](../media/industry/README.md)을 확인하세요.
+
 [집계 방식 바꾸기](https://vision.atrn.ai/catalog.html?lang=ko#field-check) · [등록·분리·독립 검토 절차](field-intake.ko.md)
 
 

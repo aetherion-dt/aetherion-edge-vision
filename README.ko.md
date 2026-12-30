@@ -42,17 +42,23 @@
 
 </details>
 
-## 카메라에 잡힌 장면을 보고 어떤 조치를 할까요?
+## 집게가 닫히면 케이블도 따라 올라갈까요?
 
-[![물류센터 영상에서 추적한 붉은 포장과 3D 모델의 같은 위치](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko#pick)
+[![두 집게 사이에서 케이블이 떨어지는 순간을 실제 영상과 3D로 나란히 재생한 화면](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko&trial=drop&frame=982#stop)
 
-* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 화면에서 가장 큰 빨간 물체와 이동 경로로 찾은 물체가 다릅니다. 별도 작업을 네 방향에서 확인하고 재고를 차감해도 될지 판단하세요.
-* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 첫 장면에서 팔레트가 튀어나와 중심선 기준 가용 폭이 115cm로 줄었습니다. 로봇 폭을 바꾸고 제안된 우회선이 네 구간을 모두 지나는지 확인하세요.
-* [로봇 정지](https://vision.atrn.ai/industry.html?lang=ko#stop) — 9.2초에 다시 움직이는 관절을 추적해 보세요. 별도 컨베이어 기록에서 정지 시간만 보고 출동하면 어떤 문제가 생기는지 확인합니다.
+* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 두 번 모두 집게 간격이 4 mm까지 좁아졌습니다. 다시 열린 순간과 들어 올린 순간을 비교하면 집기에 성공한 건 한 번입니다.
+* [분류 로봇](https://vision.atrn.ai/industry.html?lang=ko#stop) — 6.00초에 오른쪽 집게는 20 mm 간격을 유지했지만 케이블은 떨어졌습니다. 오른손과 정면 영상을 대조한 뒤 분류함에 넣은 사례와 비교하세요.
+* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 첫 라이다 기록에서 중심선을 따라 이동할 수 있는 폭은 115 cm입니다. 로봇 폭을 바꾸고 우회 경로가 네 구간을 모두 통과하는지 확인하세요.
 
-공개 기록을 재생합니다. 통로는 라이다 실측값을 쓰고, 나머지 두 장면의 깊이는 설명용입니다. 실제 설비에는 명령을 보내지 않습니다.
+한 작업을 집기부터 인계까지 따라가세요. 영상의 한 점을 누르면 깊이가 mm로 표시됩니다. 3D에서 실측 표면과 점군도 볼 수 있습니다. 카메라 4대와 양팔 관절, 오른쪽 손목 센서의 시각을 맞췄습니다. 로봇 외장과 케이블 모양은 추정했습니다.
 
-[모의 실험에서 조건 변경](https://vision.atrn.ai/industry.html?lang=ko&view=sim#pick) · [자료 출처·이용 조건·재현 방법](media/industry/README.md) · 3D 렌더링 [three.js r180 · MIT](three-LICENSE.txt)
+**해설 따라보기**를 누르면 각 장면의 근거가 잘 보이는 카메라로 전환합니다. **두 영상 나란히 비교**에서는 같은 동작을 기준으로 영상을 맞춘 뒤 원하는 시점을 3D로 열 수 있습니다. [25회 작업 기록](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample)에서 손목 영상으로 고른 집기 후보와 실제 성공은 각각 24건이었지만, 작업별로는 3건을 더 세고 3건을 놓쳤습니다.
+
+학습에서 제외한 4회 작업의 주석 4,024개로 평가한 작업 단계 분류의 균형정확도는 93.6%입니다. 낙하 기록이 한 건이라 이탈 감지 정확도는 평가할 수 없습니다. 실제 장비에는 명령을 보내지 않습니다.
+
+[기존 창고 집기](https://vision.atrn.ai/industry.html?lang=ko&view=record#pick) · [분류 로봇 정지](https://vision.atrn.ai/industry.html?lang=ko&view=record#stop) · [조건 실험](https://vision.atrn.ai/industry.html?lang=ko&view=sim#pick) · [자료 출처와 재현 방법](media/industry/README.md)
+
+<sub>[Paddy Data](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 영상 발췌·축소 · [three.js r180 · MIT](three-LICENSE.txt)</sub>
 
 ## 한 사람에게 번호가 다섯 개 붙은 이유
 

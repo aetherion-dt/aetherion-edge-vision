@@ -7,13 +7,14 @@
     <title>Factory and warehouse vision in 3D · Aetherion Edge Vision</title>
     <meta
       name="description"
-      content="Follow a package, measure warehouse clearance and review a sorting robot pause. Replay recorded video with synchronized 3D models, compare camera labels and inspect separate conveyor logs."
+      content="Inspect real robot picks and handoffs with synchronized video, measured 3D depth and wrist-camera analysis. Compare a dropped cable with delivery and measure warehouse clearance."
     />
     <meta property="og:url" content="https://vision.atrn.ai/industry.html" />
     <link rel="canonical" href="https://vision.atrn.ai/industry.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="industry.css" />
     <link rel="stylesheet" href="industry-field.css" />
+    <link rel="stylesheet" href="industry-depth.css" />
   </head>
   <body>
     <main id="industry" translate="no">
@@ -22,10 +23,12 @@
           <button></button><button></button><button></button>
         </nav>
         <div class="switch" id="sourceMode">
-          <button id="observed"></button><button id="simulated"></button>
+          <button id="rgbd"></button><button id="observed"></button
+          ><button id="simulated"></button>
         </div>
       </div>
-      <div id="field"></div>
+      <div id="measured" hidden></div>
+      <div id="field" hidden></div>
       <div id="synthetic" hidden>
         <header>
           <div>
@@ -119,7 +122,9 @@
           >GitHub ↗</a
         >
       </footer>
-      <noscript>Enable JavaScript to play the synthetic inspections.</noscript>
+      <noscript
+        >Enable JavaScript to replay the recordings and simulations.</noscript
+      >
     </main>
     <script src="navigation.js"></script>
     <script src="campus-link.js"></script>

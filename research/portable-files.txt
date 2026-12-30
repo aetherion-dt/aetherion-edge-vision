@@ -770,6 +770,7 @@ docs/zoom.ko.md
 docs/zoom.md
 edge.py
 industry-aisle.test.mjs
+industry-evidence.test.mjs
 industry-pick.test.mjs
 industry-trace.test.mjs
 journal.html
@@ -1087,8 +1088,12 @@ research/industrial-truth.json
 research/industrial_eval.py
 research/industry_cloud.py
 research/industry_events.py
+research/industry_linkage.py
+research/industry_phase.py
 research/industry_pick.py
+research/industry_rgbd.py
 research/industry_sort.py
+research/industry_wrist.py
 research/jetson.py
 research/lab-requirements.txt
 research/locked.py
@@ -1377,7 +1382,9 @@ test_indoor_windows.py
 test_industrial.py
 test_industry_cloud.py
 test_industry_events.py
+test_industry_phase.py
 test_industry_pick.py
+test_industry_rgbd.py
 test_industry_sort.py
 test_journal.py
 test_lab.py

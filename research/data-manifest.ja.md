@@ -2,6 +2,8 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
+**Paddy Data · CC BY 4.0** — RGB-Dと25試行のデータには同じ4試行が含まれます。[対応表、加工内容と学習からの除外条件](../media/industry/README.md)を確認できます。
+
 [集計方法を切り替える](https://vision.atrn.ai/catalog.html?lang=ja#field-check) · [登録・分割・独立した判定の手順](field-intake.ja.md)
 
 

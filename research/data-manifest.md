@@ -2,6 +2,8 @@
 
 [English](data-manifest.md) · [한국어](data-manifest.ko.md) · [日本語](data-manifest.ja.md)
 
+**Paddy Data · CC BY 4.0** — The RGB-D clips and the 25-trial recordings share four trials. See the [source mapping, derivatives and training exclusions](../media/industry/README.md) for the pick, drop and delivery comparisons.
+
 [Switch how files are counted](https://vision.atrn.ai/catalog.html?lang=en#field-check) · [Registration, splits and independent review](field-intake.md)
 
 

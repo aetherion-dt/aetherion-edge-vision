@@ -695,9 +695,9 @@
     if (factory) {
       factory.href = "industry.html?lang=" + lang;
       factory.textContent = t(
-        "Warehouse footage + 3D · Decide what to do next →",
-        "공장·물류 영상과 3D로 로봇의 다음 행동 판단하기 →",
-        "物流現場の映像と3Dからロボットの次の動作を判断 →",
+        "Robot pick and handoff · Compare video, depth and wrist signals →",
+        "로봇 집기와 인계 · 영상과 3D 실측, 손목 신호 비교 →",
+        "ロボットの把持と受け渡し・実映像と3D計測、手首の信号を比較 →",
       );
     }
     const motionStudy = $("motionStudyLink");

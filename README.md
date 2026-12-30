@@ -42,17 +42,23 @@ If a local server cannot seek within a clip, the viewer retries just the selecte
 
 </details>
 
-## What did the camera see, and what should happen next?
+## Did the cable move with the robot?
 
-[![The same red package in a warehouse recording and its 3D model](docs/images/industry.jpg)](https://vision.atrn.ai/industry.html?lang=en#pick)
+[![Synchronized robot video and 3D replay showing a cable falling between two grippers](docs/images/industry.jpg)](https://vision.atrn.ai/industry.html?lang=en&trial=drop&frame=982#stop)
 
-* [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — The biggest red patch and the predicted path disagree. Compare four cameras on another pick before changing stock.
-* [Aisle clearance](https://vision.atrn.ai/industry.html?lang=en#aisle) — Change the robot width. A pallet cuts the centred corridor to 115 cm in the opening scan. Check the proposed offset across all four distance bands.
-* [Robot pause](https://vision.atrn.ai/industry.html?lang=en#stop) — Track a joint that moves again at 9.2 s. Check why a timer alone generates too many callouts using a separate conveyor dataset.
+* [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — Two attempts reached the same 4 mm jaw gap. Step through the reopening and the lift. Only one pick counts.
+* [Sorting arm](https://vision.atrn.ai/industry.html?lang=en#stop) — At 6.00 s the cable slips while the receiving jaws stay 20 mm apart. Compare the right wrist with the front view, then check a successful delivery.
+* [Aisle clearance](https://vision.atrn.ai/industry.html?lang=en#aisle) — The first LiDAR scan leaves 115 cm on a centred path. Adjust robot width and test a lateral offset across four bands.
 
-These are recorded replays. Only the aisle includes measured depth. The other two models use illustrative depth. No equipment is controlled.
+Follow the same trial from pickup to handoff. Select a pixel to inspect depth in millimetres, then switch the 3D view to the measured surface or points. Four cameras, robot joints and a right wrist sensor share a clock. The arm housings and cable shape are approximations.
 
-[Change conditions in simulation](https://vision.atrn.ai/industry.html?lang=en&view=sim#pick) · [Data, licenses and reproduction](media/industry/README.md) · 3D rendering [three.js r180 · MIT](three-LICENSE.txt)
+**Guided replay** switches to the camera that shows each cue. Use **Compare side by side** to align both attempts and inspect either frame in 3D. In the [25-trial sample](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample), the wrist check and the recorded outcomes both total 24 picks. A trial-by-trial comparison reveals three overcounts and three misses.
+
+The phase classifier reached 93.6% balanced accuracy over 4,024 annotated rows in four held-out trials. That measures task phase only. One recorded drop is insufficient to estimate a fault detection rate. This replay sends no equipment commands.
+
+[Warehouse pick](https://vision.atrn.ai/industry.html?lang=en&view=record#pick) · [Sorting pause](https://vision.atrn.ai/industry.html?lang=en&view=record#stop) · [Simulation](https://vision.atrn.ai/industry.html?lang=en&view=sim#pick) · [Sources and reproduction](media/industry/README.md)
+
+<sub>[Paddy Data](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Sampled and cropped recordings · [three.js r180 · MIT](three-LICENSE.txt)</sub>
 
 ## One walker, five tracking numbers
 

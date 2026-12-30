@@ -42,17 +42,23 @@
 
 </details>
 
-## カメラに映った動きから、次の対応をどう決める？
+## つかんだケーブルは腕と一緒に上がった？
 
-[![倉庫映像で追跡した赤い荷物と3Dモデル上の位置](docs/images/industry.ja.jpg)](https://vision.atrn.ai/industry.html?lang=ja#pick)
+[![両方のグリッパーの間でケーブルが落ちた瞬間を実映像と3Dで同期再生](docs/images/industry.ja.jpg)](https://vision.atrn.ai/industry.html?lang=ja&trial=drop&frame=982#stop)
 
-* [ピッキング](https://vision.atrn.ai/industry.html?lang=ja#pick) — 最も大きな赤い領域と移動履歴から追った対象が異なります。別の作業を4方向から確認し、在庫を減らすか判断します。
-* [通路幅](https://vision.atrn.ai/industry.html?lang=ja#aisle) — 最初の計測では、パレットの張り出しで中心線を基準にした有効幅が115 cmです。車幅を変えて、横にずらした経路を4区間で確認します。
-* [ロボットの停止](https://vision.atrn.ai/industry.html?lang=ja#stop) — 9.2秒で再び動く関節を追跡します。別のコンベヤーの記録で、時間だけで出動を判断する問題点を確かめます。
+* [ピッキング](https://vision.atrn.ai/industry.html?lang=ja#pick) — 2回ともグリッパーは4 mmまで閉じました。開き直した瞬間と持ち上げた瞬間を見比べると、成功は1回です。
+* [仕分けロボット](https://vision.atrn.ai/industry.html?lang=ja#stop) — 6.00秒で右の開きが20 mmのままケーブルが落下します。右手首と正面の映像を照合し、箱に投入できた例と比べてください。
+* [通路幅](https://vision.atrn.ai/industry.html?lang=ja#aisle) — 最初のLiDAR計測では中央を通れる幅は115 cmです。ロボットの幅を変え、横にずらした経路が4区間を通れるか確認します。
 
-公開記録を再生します。通路の奥行きはLiDARの実測値で、他の2場面は模式図です。実機には指令を送りません。
+同じ作業を把持から受け渡しまで追えます。映像の一点を押すと奥行きをmmで表示します。3Dでは実測面と点群も選べます。4台のカメラ、両腕の関節、右手首センサーを同期しました。外装とケーブル形状は推定です。
 
-[シミュレーションで条件を変更](https://vision.atrn.ai/industry.html?lang=ja&view=sim#pick) · [出典・ライセンス・再現方法](media/industry/README.md) · 3D描画 [three.js r180 · MIT](three-LICENSE.txt)
+**解説付き再生**では、手掛かりが見えるカメラに切り替わります。**映像を並べて比較**では、動作のタイミングをそろえ、その瞬間を3Dで確認できます。[25試行の記録](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample)では手首映像の把持候補と成功記録がともに24件でした。試行ごとに見ると、3件の過大計上と3件の見逃しがありました。
+
+学習から除いた4試行の注釈付き4,024時点で作業段階のバランス精度は93.6%でした。落下は1件のため、異常検知の精度は評価できません。実機に指令は送りません。
+
+[倉庫での把持](https://vision.atrn.ai/industry.html?lang=ja&view=record#pick) · [仕分け中の停止](https://vision.atrn.ai/industry.html?lang=ja&view=record#stop) · [条件実験](https://vision.atrn.ai/industry.html?lang=ja&view=sim#pick) · [出典と再現方法](media/industry/README.md)
+
+<sub>[Paddy Data](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 映像を抜粋・縮小 · [three.js r180 · MIT](three-LICENSE.txt)</sub>
 
 ## 一人の歩行者に五つの追跡番号
 

@@ -1,3 +1,4 @@
+import { measured } from "./industry-depth.js";
 import { field } from "./industry-field.js";
 import { review, recording } from "./industry-trace.mjs";
 
@@ -71,7 +72,7 @@ function labels() {
     [
       t("Robot pick", "로봇 집기", "ロボットピッキング"),
       t("Aisle width", "통로 폭", "通路幅"),
-      t("Line stop", "라인 정지", "ライン停止"),
+      t("Sorting arm", "분류 로봇", "仕分けロボット"),
     ],
     id,
   );
@@ -544,14 +545,23 @@ function configure(next, variant, keep = false) {
 function route() {
   const target = location.hash.slice(1);
   const current = scenes.includes(target) ? target : "pick";
+  field.close();
+  measured.close();
+  scene = current;
+  inDepth = !inSim && !legacy && current !== "aisle";
+  modeLabels();
+  $("measured").hidden = !inDepth;
+  $("field").hidden = inSim || inDepth;
+  $("synthetic").hidden = !inSim;
+  $("simulationNotes").hidden = !inSim;
   if (inSim) configure(current, "test");
   else {
-    scene = current;
     mode = "test";
     camera = 0;
     record = recording("test");
     labels();
-    field.open(current);
+    if (inDepth) measured.open(current);
+    else field.open(current);
   }
 }
 function fail() {
@@ -609,21 +619,28 @@ $("play").onclick = () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) jump(time);
 });
-let inSim = false;
+let inSim = false,
+  inDepth = false,
+  legacy = false;
 function modeLabels() {
-  write("observed", t("Footage + 3D", "실제 영상 + 3D", "実映像＋3D"));
-  write("simulated", t("Simulation", "조건 시뮬레이션", "シミュレーション"));
-  $("observed").setAttribute("aria-pressed", !inSim);
+  $("rgbd").hidden = scene === "aisle";
+  write("rgbd", t("RGB-D replay", "실측 3D", "実測3D"));
+  write(
+    "observed",
+    scene === "aisle"
+      ? t("Footage + 3D", "실제 영상 + 3D", "実映像＋3D")
+      : t("Warehouse", "창고 영상", "倉庫映像"),
+  );
+  write("simulated", t("Simulation", "조건 실험", "シミュレーション"));
+  $("rgbd").setAttribute("aria-pressed", inDepth);
+  $("observed").setAttribute("aria-pressed", !inSim && !inDepth);
   $("simulated").setAttribute("aria-pressed", inSim);
 }
-async function openMode(sim) {
+async function openMode(view) {
   pause();
-  field.close();
+  const sim = view === "sim";
+  legacy = view === "record";
   inSim = sim;
-  modeLabels();
-  $("field").hidden = sim;
-  $("synthetic").hidden = !sim;
-  $("simulationNotes").hidden = !sim;
   route();
   if (sim && !available)
     try {
@@ -644,21 +661,25 @@ async function openMode(sim) {
       fail();
     }
 }
-function switchMode(sim) {
-  if (sim === inSim) return;
+function switchMode(view) {
   const url = new URL(location.href);
-  if (sim) url.searchParams.set("view", "sim");
+  if (view === (url.searchParams.get("view") || "")) return;
+  if (view) url.searchParams.set("view", view);
   else url.searchParams.delete("view");
   history.replaceState(history.state, "", url);
-  openMode(sim);
+  openMode(view);
 }
-$("observed").onclick = () => switchMode(false);
-$("simulated").onclick = () => switchMode(true);
-addEventListener("hashchange", route);
+$("rgbd").onclick = () => switchMode("");
+$("observed").onclick = () => switchMode(scene === "aisle" ? "" : "record");
+$("simulated").onclick = () => switchMode("sim");
+addEventListener("hashchange", () =>
+  openMode(new URL(location.href).searchParams.get("view")),
+);
 addEventListener("visionlanguage", () => {
   modeLabels();
   labels();
   if (inSim) update();
+  else if (inDepth) measured.translate();
   else field.translate();
 });
-openMode(new URL(location.href).searchParams.get("view") === "sim");
+openMode(new URL(location.href).searchParams.get("view"));

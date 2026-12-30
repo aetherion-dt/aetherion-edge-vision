@@ -58,11 +58,11 @@ window.demoTasks = [
     tags: ["tracking", "channels"],
     kind: "study",
     sources: "ps",
-    aliases: "MPLog ARMBench LiDAR EnAS AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
+    aliases: "Paddy Data cable wrist torque depth point cloud RGB-D gripper handoff xArm7 집게 케이블 이탈 인계 낙하 토크 실측 手首 落下 仕分け 受け渡し MPLog ARMBench LiDAR EnAS AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
     text: [
-      ["Should the robot proceed?", "Follow warehouse footage and 3D tracks. Review a pick, test aisle clearance and decide whether a pause warrants a callout."],
-      ["로봇이 멈추면 정비팀을 불러야 할까요?", "실제 영상과 3D로 물건의 이동, 통로의 여유 폭, 관절의 정지 구간을 확인하고 다음 조치를 선택하세요."],
-      ["ロボットが止まったら保守担当を呼ぶ？", "実映像と3Dで荷物の動き、通路の余裕、関節の停止を調べ、次の対応を選びます。"],
+      ["Did the robot lift the cable?", "Check four video views against 3D depth, compare a dropped cable with a delivery, or test aisle clearance on a LiDAR scan."],
+      ["케이블을 제대로 집었을까요?", "카메라 4대와 3D 실측값으로 낙하와 투입 성공을 비교하세요. 라이다로 물류센터 통로 폭도 확인할 수 있습니다."],
+      ["ケーブルを持ち上げられた？", "4台の映像と実測3Dで落下と投入成功を比べます。LiDARで倉庫の通路幅も確認できます。"],
     ],
   },
   {

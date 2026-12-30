@@ -2,13 +2,76 @@
 
 The replay clock comes from the decoded video. In the two monocular scenes the browser refines a precomputed candidate against the current red pixels. A missed observation suppresses the marker. Motion analysis uses the reproducible offline track. A cap, a patch and an annotated object are different kinds of evidence. None provides a machine command, stock transaction or safety clearance.
 
-## Pick transfer
+## Cable pick and transfer
+
+[Paddy Data, cable sorting RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) and [Paddy Data, 25-trial sample](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample). The adapted clips, depth grids, joint positions, landmarks, signal excerpts, classifier exports and three localized `docs/images/industry*.jpg` screenshots in this study retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No endorsement is implied.
+
+A single operator teleoperated a pair of xArm7 robots. Follow the same trial from [pickup](https://vision.atrn.ai/industry.html?lang=en#pick) to [handoff](https://vision.atrn.ai/industry.html?lang=en#stop). The other trial shows a transfer to the right bin. Select a pixel to inspect optical-axis depth in millimetres. Change the 3D mode to compare the joint reconstruction, depth surfaces and points. No physical controls or live feed are connected.
+
+| Cut | RGB-D episode | Original rows, inclusive | Frames | Question |
+| --- | ---: | ---: | ---: | --- |
+| `lift` | 2 | 432–792 | 181 | Which closure lifted the cable? |
+| `drop` | 2 | 802–1078 | 139 | Did it stay in the receiving jaws? |
+| `carry` | 3 | 264–474 | 106 | How did a single closure differ? |
+| `bin` | 3 | 504–880 | 189 | Did the receiving bin change after release? |
+
+### What is measured
+
+* Each silent H.264 file is a 960 × 1350 atlas. We took every second 30 Hz row and scaled the front and overhead views to 960 × 540 each. The two 480 × 270 wrist views are crops. The video presentation time selects the same row for all four views, both grippers and the depth stream. Camera capture times can differ within a row. The interface shows the maximum absolute offset. Evidence checks reject a required camera more than 25 ms from the row clock.
+* The `.bin` files contain sampled aligned depth from the lossless recordings. Each row has two 192 × 108 and two 80 × 45 grids. Zeros represent missing or out-of-range samples. Values are unsigned 16-bit millimetres with a per-frame delta predictor and independently deflated blocks of up to 15 frames. The camera intrinsics, crop rectangles, transformations and block lengths are in the accompanying JSON. The renderer undistorts rays, uses the moving wrist poses and discards samples outside the workspace. Surfaces skip depth jumps above 32 mm in fixed views or 13 mm on the wrists. Black cables and clear bin walls can have few returns. Views can disagree.
+* `linkage.json` contains forward kinematics from recorded joints and the supplied robot description. Its tip check compares two representations of the same kinematics. It does not measure real-world position error. Trays and selected points along the cable are estimated from hand-marked front and overhead correspondences. The cable curve, interpolation, robot shells, bin contents and lighting are illustrative. They never enter the decision logic.
+* The orange and cyan markers are projected tool centres. The rise measurement follows the front camera's vertical axis after the left opening crosses 42 mm. The near-depth fraction uses all pixels in a 144 × 130 wrist patch as its denominator and valid returns strictly between 90 and 202 mm as its numerator. The scene-view falling region uses changes in darkness below the tips. The 98 px shift is the vertical difference between two consecutive detected centroids at the original 1280 × 720 resolution. It is neither a metric fall distance nor a unique object identification.
+
+### Inference and decisions
+
+The browser evaluates a phase forest and a wrist-image classifier on exported features. Neither consumes the operator outcome, trial index, a later frame or the animated mesh. The separate review bookmarks and reference counts are retrospective. All scores below are descriptive of this sample. Four full recordings overlap the 25-trial sample by UUID. We excluded their counterparts 10, 13, 14 and 17 before fitting. Frame numbers in the two releases need not match.
+
+| Check | Inputs | Result on four held-out trials |
+| --- | --- | --- |
+| Phase | Current tool coordinates, jaw openings and changes over 15 rows. Fifteen trees of depth at most six. | 93.58% balanced accuracy over 4,024 annotated rows. A tree using only openings scored 78.50%. The 119 unmarked rows were excluded. |
+| Appearance | Logistic regression on 56 crop features including brightness, colour and edges. | 186 of 192 sampled contact-window labels matched. Six false positives. A score from 0 to 100 describes resemblance to contact in the wrist image. |
+| Torque | Median magnitude of the compensated right-flange moment over 15 original samples. | Two cuts show 0.034 and 0.280 N·m. The 20 separate successful reference trials span 0.177–0.639 N·m. |
+
+The 21-trial leave-one-trial-out checks are reported separately in `phase.json` and `wrist.json`. Wrist targets are weak interval labels derived from gripper timing with manually chosen windows on the two incomplete trials. Both wrist views and neighbouring frames are correlated. The phase classifier still predicts sorting on some rows after a drop. These scores measure neither fault detection nor successful picking.
+
+1. **Pick.** A closure alone counts 31 events against 24 successful trials. The replay requires at least 90 mm of upward tip motion plus a front silhouette, wrist appearance and near-depth support for three consecutive samples. Both attempts in episode 2 reach 4 mm. Only the second clears the bin. Check the contact point before logging a retry.
+2. **Handoff.** With the right gap nearly stationary, near-depth coverage drops from 84% to 20% in 0.13 s. Missing returns reach 64%, so this signal alone is ambiguous. A second camera detects downward motion while the receiving tip barely moves. Review the original bin and the receiving contact before counting a transfer. The paired success requires continued wrist evidence after the left opens, movement toward the bin, release and a sustained increase in the bin's dark area. It cannot count individual cables or verify colour sorting.
+3. **Alternative rules.** The closure check compares counts per trial, so extras and misses do not cancel. The timing check uses the final run of rows with left and right gaps at most 42 and 60 mm respectively. One trial never reached handoff. A one-second overlap accepts the dropped cable and misses seven completions in 24 transfers. This is a replay of a decision rule, not an intervention on the robot.
+4. **Load reference.** After five overlapping samples, a rise of at least 5 mm in the left opening over five rows starts the half-second torque comparison. The first complete fresh window is checked against the 20 training successes, without the four evaluation recordings. Missing readings suppress comparison. A flange moment is affected by orientation, placement and sensor compensation. It cannot measure finger pressure or establish a mechanical cause.
+
+The side-by-side view aligns the two pick attempts at their first sampled left gap ≤42 mm. For the two transfers it uses the first displayed frame at or after the measured opening event. Original rows 977 and 622 become 978 and 622 at 15 fps. The offset is one 30 Hz sample. The pair advances only when both frames are available. Select either frame to inspect the corresponding 3D pose.
+
+### When counts happen to match
+
+The 25-trial check is independent of the main RGB-D review. The smaller release has wrist RGB and telemetry but no matching depth for every trial. Score each of the 21 development trials with a model fitted on the other 20. Score each of the four paired trials with the model fitted on all 21. The recording's outcome is used only after the vote.
+
+* For each left closure ≤42 mm, find the first 90 mm rise while closed. Use the vertical of the front camera, verified against the common overhead calibration. For a handoff use the left opening event described above. Sample source rows +6, +8, +10, +12 and +14. Count wrist scores ≥0.70 within 25 ms of the sample. A pick also requires the jaw to remain closed and above the rise threshold on each voting row.
+* At three supporting frames, 24 picks match the total but three overcounts cancel three misses. In 24 attempted transfers, 20 have wrist support. The remaining four include the single drop and three successful transfers. This is an example review queue. Check the second view before treating an absent cue as a failed transfer. The displayed torque does not enter the vote.
+* The two releases may have different row origins and resampling. The comparison table uses only the smaller release. The synchronized player uses the full recording's original wrench samples. The region, thresholds and windows are exploratory choices from the same workcell.
+
+There is only one recorded handoff failure. The alert rules and regions were developed on these scenes. This is an explanatory replay with no independent fault-rate or production-safety validation.
+
+### Reproduce the cable study
+
+Use a local copy of the [25-trial revision](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample/tree/c7c86f879fb36a96d0f9be894aab6caf0eb4f383) under `$DATA/sample` and the [four-trial revision](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full/tree/ea679ba14c7a4f079c58f82496da5f27c646545a) under `$DATA/cable`. The extraction used Python 3.12, NumPy 2.6.0, SciPy 1.18.1, scikit-learn 1.10.0, OpenCV 5.1.0, PyArrow 27.0.0 and FFmpeg 8.1.1 with libx264. The tests compare decoded data and source pixels. Different codec or numerical library versions may produce different bytes.
+
+```sh
+python3 research/industry_phase.py "$DATA/sample" "$DATA/cable" media/industry/phase.json
+python3 research/industry_wrist.py "$DATA/sample" "$DATA/cable" media/industry/wrist.json
+python3 research/industry_rgbd.py "$DATA/cable" media/industry
+python3 research/industry_linkage.py "$DATA/cable" media/industry/linkage.json
+RGBD_DATA="$DATA" PHASE_DATA="$DATA" python3 -B -m unittest test_industry_rgbd test_industry_phase
+node --test industry-evidence.test.mjs
+```
+
+
+## Warehouse pick transfer
 
 Amazon Robotics, [ARMBench defect detection](https://huggingface.co/datasets/amazon/armbench-defect-video), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chaitanya Mitash, Fan Wang, Shiyang Lu, Vikedo Terhuja, Tyler Garaas, Felipe Polido and Manikantan Nambi, [ARMBench, an object-centric benchmark dataset for robotic manipulation](https://arxiv.org/abs/2303.16382) (2023).
 
 * `pick.mp4` is a silent, resized H.264 version of nominal video `006050001653576183360`. `pick.json` includes a 30 Hz color track in the original 1280 × 560 image plane. The motion predictor follows a patch from the input tote. The largest red component is a comparison. 134 of 140 frames have an offline candidate. This is coverage on one selected clip, not a measure of tracking accuracy. The 3D scene maps image coordinates onto a transfer plane. Its lift, robot pose, bins and dimensions are illustrative.
 * The 52 resized JPEGs and their labels are 13 **other** picks from the tiny archive. Names preserve the pick and camera numbers. The four camera labels disagree in some cases. Five picks have at least one multi-pick label. Camera 2 alone lacks that label on two of those five. These are annotation counts, not model predictions or quantity ground truth. The video cannot be assigned those labels.
-* These derivatives and the three localized pick screenshots in `docs/images` retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+* These warehouse derivatives retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Warehouse clearance
 
