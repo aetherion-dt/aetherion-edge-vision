@@ -87,7 +87,7 @@
     const max = Math.max(1, ...signal.map(Math.abs));
     $("gapText").textContent = t(
       "Different box counts · " + gaps.length + " / " + signal.length,
-      "검출 수가 다른 시점 " + gaps.length + " / " + signal.length + "개",
+      "표시한 개수가 다른 장면 " + gaps.length + " / " + signal.length + "개",
       "検出数が異なる時点 " + gaps.length + " / " + signal.length + "件",
     );
     $("gapNext").textContent = t(
@@ -691,6 +691,15 @@
         "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
       );
     }
+    const incidents = $("handlingLink");
+    if (incidents) {
+      incidents.href = "handling.html?lang=" + lang + "#roll";
+      incidents.textContent = t(
+        "Can the robot pick up a dropped part again? →",
+        "로봇이 놓친 부품, 다시 잡을 수 있을까요? →",
+        "落とした部品をもう一度つかめる？ →",
+      );
+    }
     const factory = $("industryLink");
     if (factory) {
       factory.href = "industry.html?lang=" + lang;
@@ -714,7 +723,7 @@
       startStudy.href = "tracker.html?lang=" + lang;
       startStudy.textContent = t(
         "Six trackers · What changes with a second look at the first frame? →",
-        "추적기 6종 · 첫 화면을 두 번 주면 달라질까요? →",
+        "추적기 6종 비교 · 첫 장면을 두 번 분석하면 달라질까요? →",
         "6通りの追跡 · 最初の1枚を2回渡すとどう変わるか →",
       );
     }
@@ -792,7 +801,7 @@
           lang,
         t(
           "Do both versions give the same count?",
-          "원본과 공개본의 검출 수가 같을까요?",
+          "원본과 공개본에서 찾은 개수가 같을까요?",
           "元動画と公開版で検出数は同じ？",
         ),
         t("YOLO26s · 0.35", "YOLO26s · 기준 0.35", "YOLO26s・しきい値0.35"),
@@ -872,7 +881,7 @@
       more.setAttribute("aria-label", t("Other demos", "다른 데모 찾기", "ほかのデモ"));
       const names = [
         t("Explore all demos →", "모든 데모 찾기 →", "すべてのデモを見る →"),
-        t("People at a distance", "원거리 사람", "遠くの人物"),
+        t("People at a distance", "멀리 있는 사람", "遠くの人物"),
         t("Falls", "낙상", "転倒"),
         t("Fire and smoke", "화재와 연기", "火災と煙"),
         t("Hard hats", "안전모", "ヘルメット"),
@@ -898,7 +907,7 @@
       " · Aetherion Edge Vision";
     document.querySelector('meta[name="description"]').content = t(
       "Compare predictions on the same frame. Explore 40 sample clips, review events on four channels and run models on your device.",
-      "같은 프레임의 검출 결과를 비교하세요. 공개 영상 40편과 4채널 관제를 살펴보고 내 기기에서 모델을 실행할 수 있습니다.",
+      "같은 장면을 두 모델이 어떻게 다르게 보는지 비교해 보세요. 공개 영상 40편을 살펴보고, 네 화면을 동시에 확인하거나 내 기기에서 직접 모델을 실행할 수 있습니다.",
       "同じフレームの検出結果を比較できます。公開映像40本と4チャンネルの監視画面を試し、手元の端末でモデルを実行できます。",
     );
   }
@@ -914,7 +923,7 @@
     gapLabel();
     $("tour").textContent = t(
       "Why do the boxes differ?",
-      "검출 상자는 왜 다를까?",
+      "두 모델은 어디를 다르게 봤을까요?",
       "検出枠がずれる理由を見る",
     );
     $("trialText").textContent = t(
@@ -934,7 +943,7 @@
         "ブラウザでAIを試す",
       ) + " ↗";
     $("method").textContent =
-      t("PRECOMPUTED", "사전 추론 결과", "事前解析結果") + "　·　5 Hz";
+      t("PRECOMPUTED", "미리 분석한 결과", "事前解析結果") + "　·　5 Hz";
     $("name").textContent = t(...scenes[key]);
     $("scope").textContent =
       (persons()
@@ -943,7 +952,7 @@
       (run && run.plan !== "base" ? "　≥ 0.35" : "　≥ 0.25");
     $("note").textContent = t(
       "Drag the divider to compare both overlays. The timeline highlights differences in counts across the full frame. More boxes can include false positives.",
-      "경계선을 끌어 두 결과를 비교하세요. 타임라인은 전체 화면에서 검출 수가 다른 시점을 표시합니다. 상자가 많아도 오탐이 섞여 있을 수 있습니다.",
+      "가운데 선을 움직여 두 모델이 표시한 위치를 비교하세요. 시간 막대에는 두 모델이 서로 다른 개수를 표시한 순간이 나옵니다. 잘못 짚은 곳이 있는지도 살펴보세요.",
       "境界線を動かして検出枠を見比べます。タイムラインは画面全体の検出数が異なる時点を示します。枠が多いほど誤検出が増える場合もあります。",
     );
     $("desk").textContent =

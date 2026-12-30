@@ -70,6 +70,11 @@ window.brief = (node, text, control) => {
         "M2 20V9l6-4v5l6-4v5h3V3h4v17H2zM6 15h2m3 0h2m3 0h2",
       ],
       [
+        "handling",
+        ["Robot incident review", "로봇 작업 분석", "ロボット作業の分析"],
+        "M3 17h9v4H3zM7 17V9l7-5 3 4-6 5v4M16 7l3 4m-3 3 2-3h3l1 3M9 10h.01",
+      ],
+      [
         "browser",
         ["Run on this device", "실시간 AI", "端末で推論"],
         "M3 6h12v12H3z M15 10l6-4v12l-6-4z",
@@ -91,7 +96,7 @@ window.brief = (node, text, control) => {
       ],
     ],
     [
-      ["People at a distance", "원거리 사람", "遠くの人物"],
+      ["People at a distance", "멀리 있는 사람", "遠くの人物"],
       [
         "transfer",
         ["Parking and passage", "주차장·통로에서 확대", "駐車場と通路で拡大"],
@@ -114,7 +119,7 @@ window.brief = (node, text, control) => {
       ],
       [
         "tiles",
-        ["Small people", "원거리 사람 검출", "遠くの人物検出"],
+        ["Small people", "멀리 있는 사람 찾기", "遠くの人物検出"],
         "M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M9 17v-2a3 3 0 0 1 6 0v2M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
       ],
       [
@@ -134,7 +139,7 @@ window.brief = (node, text, control) => {
       ],
     ],
     [
-      ["Tracking", "다중 인원 추적", "複数人の追跡"],
+      ["Tracking", "여러 사람 추적", "複数人の追跡"],
       [
         "field",
         ["Follow a group", "여러 사람 추적", "人の流れを追う"],
@@ -231,7 +236,7 @@ window.brief = (node, text, control) => {
       ],
       [
         "review",
-        ["Event journal", "이벤트 검토", "イベントの確認"],
+        ["Event journal", "알림 검토", "イベントの確認"],
         "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7",
       ],
       [
@@ -246,7 +251,7 @@ window.brief = (node, text, control) => {
       ],
     ],
     [
-      ["Clocks & inputs", "시각과 입력 조건", "時刻と入力条件"],
+      ["Clocks & inputs", "촬영 시각과 영상 조건", "時刻と入力条件"],
       [
         "crossings",
         ["Pedestrian counts", "보행량과 결측", "通過回数と欠測"],
@@ -287,7 +292,7 @@ window.brief = (node, text, control) => {
       ],
       [
         "lab",
-        ["Validation studies", "연구 검증실", "検証結果"],
+        ["Validation studies", "실험 결과", "検証結果"],
         "M9 3h6 M10 3v7L4 20h16L14 10V3 M8 14h8",
       ],
       [
@@ -308,63 +313,68 @@ window.brief = (node, text, control) => {
   const firstSteps = {
     "index": [
       "Play a scene → compare detection boxes",
-      "재생 → 두 모델의 검출 상자 비교",
+      "영상을 재생하고 두 모델이 어디에 상자를 그리는지 비교하세요.",
       "再生 → 2モデルの検出枠を比較"
     ],
     "field": [
       "Pick a clip and play → compare tracks in A and B",
-      "장면 선택 후 재생 → A·B의 인물 추적 비교",
+      "장면을 골라 재생하고 두 방식이 같은 사람을 어떻게 따라가는지 보세요.",
       "映像を選んで再生 → A・Bの人物追跡を比較"
     ],
     "browser": [
       "Pick a task and load a clip → inspect detections",
-      "분석 항목과 영상 선택 → 검출 결과 확인",
+      "분석할 대상과 영상을 고르고 무엇을 찾았는지 확인하세요.",
       "分析項目と動画を選択 → 検出結果を確認"
     ],
     "dispatch": [
       "Start monitoring → compare channel updates",
-      "관제 시작 → 채널별 갱신 간격 비교",
+      "관제를 시작하고 채널마다 화면이 얼마나 자주 바뀌는지 비교하세요.",
       "監視開始 → 各映像の更新間隔を比較"
     ],
     "catalog": [
       "Search for a scene → open a matching clip",
-      "장면 검색 → 조건에 맞는 영상 확인",
+      "검색 조건에 맞는 장면을 찾아보세요.",
       "場面を検索 → 該当する映像を確認"
     ],
     "devices": [
       "Run benchmark → compare model latency in ms",
-      "측정 시작 → 모델별 처리 시간(ms) 비교",
+      "측정을 시작하고 모델별 처리 시간을 비교하세요.",
       "測定開始 → モデル別の処理時間を比較"
     ],
     "transfer": [
       "Switch cameras → compare zoom regions",
-      "카메라 전환 → 확대 영역 비교",
+      "카메라를 바꿔 어떤 부분이 확대되는지 보세요.",
       "カメラを切り替え → 拡大範囲を比較"
     ],
     "zoom": [
       "Pick a sample → inspect the suggested crop",
-      "예시 선택 → 추천 확대 위치 확인",
+      "예시를 고르고 모델이 어느 부분을 확대하라고 권하는지 보세요.",
       "例を選択 → 推奨拡大位置を確認"
     ],
     "selector": [
       "Switch models → compare selected regions",
-      "모델 전환 → 선택된 확대 영역 비교",
+      "모델을 바꾸면 확대할 위치도 달라지는지 보세요.",
       "モデルを切り替え → 選択領域を比較"
     ],
     "parking": [
       "Pick people or cars → compare counts by image split",
-      "사람·차량 선택 → 분할 방식별 검출 수 비교",
+      "사람이나 차량을 고르고 화면을 나눌 때 더 많이 찾는지 보세요.",
       "人か車両を選択 → 分割方式ごとの検出数を比較"
     ],
     "campus": [
       "Pick a model → compare both camera views",
-      "모델 선택 → 두 카메라의 검출 결과 비교",
+      "모델을 고르고 두 카메라가 각각 무엇을 찾았는지 보세요.",
       "モデル選択 → 2台のカメラで検出結果を比較"
     ],
     "tiles": [
       "Choose detection or tracking → inspect distant people",
-      "검출·추적 선택 → 원거리 인물 표시 확인",
+      "멀리 있는 사람을 찾은 뒤 계속 따라갈 수 있는지 보세요.",
       "検出か追跡を選択 → 遠くの人物を確認"
+    ],
+    "handling": [
+      "Select an incident, compare the evidence and review what to check next.",
+      "작업을 고르고 장면별로 어떤 문제가 생겼는지 살펴보세요.",
+      "作業を選び、各場面の記録から次に確認する点を探します。"
     ],
     "industry": [
       "Follow the scene → check evidence → choose an action",
@@ -373,157 +383,157 @@ window.brief = (node, text, control) => {
     ],
     "warehouse": [
       "Pick a scene → check where boxes disagree",
-      "장면 선택 → 검출 위치가 다른 곳 확인",
+      "장면을 고르고 두 모델이 서로 다른 곳에 표시한 상자를 찾으세요.",
       "場面を選択 → 検出位置のずれを確認"
     ],
     "bands": [
       "Switch views → check tracks after occlusion",
-      "시점 전환 → 가림 뒤 추적 연결 확인",
+      "사람이 잠시 가려졌다가 다시 나타났을 때 같은 번호인지 보세요.",
       "視点を切り替え → 遮蔽後の追跡を確認"
     ],
     "continuity": [
       "Change the view → check which tracks reconnect",
-      "시점 변경 → 끊긴 뒤 다시 연결된 추적 확인",
+      "시각을 바꿔 놓쳤던 사람을 다시 찾아내는지 확인하세요.",
       "視点を変更 → 途切れた追跡の再接続を確認"
     ],
     "motion": [
       "Play the sequence → compare local IDs",
-      "재생 → 임시 번호가 바뀌는 순간 확인",
+      "재생한 뒤 같은 사람의 번호가 바뀌는 순간을 찾으세요.",
       "再生 → 番号が変わる瞬間を確認"
     ],
     "tracker": [
       "Select a view → compare tracker results",
-      "시점 선택 → 추적기별 연결 결과 비교",
+      "같은 장면에서 추적 방식에 따라 번호가 어떻게 이어지는지 비교하세요.",
       "視点選択 → 追跡器ごとの結果を比較"
     ],
     "prefix": [
       "Select a view → compare with the earlier frame",
-      "시점 선택 → 직전 프레임 유무에 따른 차이 확인",
+      "바로 앞 장면을 함께 보여 주면 결과가 달라지는지 보세요.",
       "視点選択 → 前のフレームの有無で結果を比較"
     ],
     "focus": [
       "Pick a scene → compare helmet visibility",
-      "장면 선택 → 확대 전후 안전모 표시 비교",
+      "장면을 골라 확대하기 전후의 안전모 표시를 비교하세요.",
       "場面選択 → 拡大前後のヘルメット表示を比較"
     ],
     "ceiling": [
       "Open a scene → check helmet assignments",
-      "장면 열기 → 사람별 안전모 연결 확인",
+      "표시된 안전모를 실제로 누가 쓰고 있는지 확인하세요.",
       "場面を開く → 人物とヘルメットの対応を確認"
     ],
     "worksite": [
       "Change the split → compare worker detections",
-      "화면 분할 변경 → 작업자 검출 비교",
+      "화면을 나누는 방식을 바꾸면 작업자를 더 잘 찾는지 보세요.",
       "分割を変更 → 作業者の検出を比較"
     ],
     "plume": [
       "Open a clip → inspect flame and smoke candidates",
-      "예시 영상 선택 → 불꽃·연기 후보 확인",
+      "예시 영상에서 불꽃이나 연기로 의심되는 곳을 찾으세요.",
       "映像を選択 → 炎と煙の候補を確認"
     ],
     "fall-review": [
       "Pick a clip → compare alert timing",
-      "영상 선택 → 낙상 후보 시각 비교",
+      "영상을 골라 모델마다 언제 낙상을 의심했는지 비교하세요.",
       "映像選択 → 転倒の検出時刻を比較"
     ],
     "fall-transfer": [
       "Choose a result → compare fall decisions",
-      "결과 선택 → 같은 영상의 낙상 판정 비교",
+      "같은 영상을 두 모델이 모두 낙상으로 판단했는지 보세요.",
       "結果を選択 → 同じ映像で転倒判定を比較"
     ],
     "dropouts": [
       "Change frame loss → check missed falls",
-      "프레임 누락 조건 변경 → 낙상 검출 누락 확인",
+      "영상이 중간에 끊기면 어떤 낙상을 놓치는지 보세요.",
       "欠落条件を変更 → 転倒の見逃しを確認"
     ],
     "pose": [
       "Pick a scenario → compare pose rules",
-      "시나리오 선택 → 두 자세 판정 비교",
+      "상황을 고른 뒤 두 방식이 사람의 자세를 어떻게 판단했는지 보세요.",
       "シナリオを選択 → 2種類の姿勢判定を比較"
     ],
     "fusion": [
       "Choose a clip → compare motion and image signals",
-      "영상 선택 → 동작·영상 신호 비교",
+      "영상 속 동작과 센서 기록이 같은 순간을 가리키는지 보세요.",
       "映像を選択 → 動作と画像の信号を比較"
     ],
     "wall": [
       "Select a channel → inspect its overlay",
-      "채널 선택 → 분석 표시 확인",
+      "채널을 고르고 화면에 표시된 분석 결과를 살펴보세요.",
       "チャンネル選択 → 分析表示を確認"
     ],
     "operations": [
       "Filter event types → inspect matching alerts",
-      "유형 선택 → 해당 알림 확인",
+      "알림 종류를 고르고 어떤 상황에서 울렸는지 확인하세요.",
       "種類で絞り込み → 該当通知を確認"
     ],
     "review": [
       "Choose an event → inspect the candidate frame",
-      "이벤트 선택 → 후보 프레임 확인",
+      "영상을 고르고 처음 감지한 장면을 확인하세요.",
       "イベント選択 → 候補フレームを確認"
     ],
     "annotation": [
       "Select a scene → mark the event interval",
-      "장면 선택 → 사건 구간 표시 확인",
+      "장면을 고르고 사건이 시작되고 끝나는 시점을 확인하세요.",
       "場面を選択 → イベント区間に印を付ける"
     ],
     "replay": [
       "Jump to first detection → inspect the frame",
-      "첫 감지로 이동 → 해당 장면 확인",
+      "처음 감지한 시점으로 이동해 그때의 화면을 보세요.",
       "最初の検出へ移動 → 該当場面を確認"
     ],
     "crossings": [
       "Select a bar → compare changes after zero fill",
-      "막대 선택 → 0 대입 전후 증감 비교",
+      "막대를 누르고 빠진 값을 0으로 채우면 추세가 바뀌는지 보세요.",
       "棒を選択 → ゼロ補完前後の増減を比較"
     ],
     "clocks": [
       "Select a clip → compare frame timestamps",
-      "영상 선택 → 프레임별 시각 차이 확인",
+      "영상을 골라 각 장면의 시각이 얼마나 어긋났는지 확인하세요.",
       "映像を選択 → フレームの時刻差を確認"
     ],
     "offsets": [
       "Open the replay → check camera time offsets",
-      "재생 화면 선택 → 카메라 간 시간차 확인",
+      "같은 순간을 찍은 두 카메라의 시각이 얼마나 다른지 보세요.",
       "再生画面を選択 → カメラ間の時刻差を確認"
     ],
     "inputs": [
       "Select a target → compare detection boxes",
-      "검출 대상 선택 → 입력별 검출 상자 비교",
+      "찾을 대상을 고르고 입력 영상에 따라 표시 위치가 어떻게 달라지는지 보세요.",
       "対象を選択 → 入力ごとの検出枠を比較"
     ],
     "timing": [
       "Switch backend → compare channel update gaps",
-      "실행 방식 전환 → 채널 갱신 간격 비교",
+      "실행 방식을 바꾸면 채널마다 결과가 얼마나 자주 갱신되는지 보세요.",
       "実行方式を変更 → 更新間隔を比較"
     ],
     "evidence": [
       "Pick two results → inspect box overlap",
-      "두 결과 선택 → 검출 상자 겹침 확인",
+      "결과 두 개를 골라 표시된 영역이 얼마나 겹치는지 보세요.",
       "2つの結果を選択 → 検出枠の重なりを確認"
     ],
     "compare": [
       "Adjust the score → compare detections",
-      "점수 기준 조절 → 모델별 검출 차이 확인",
+      "점수 기준을 바꿔 두 모델이 각각 무엇을 찾는지 비교하세요.",
       "スコア基準を変更 → 検出の違いを確認"
     ],
     "lab": [
       "Select a condition → compare evaluation results",
-      "실험 조건 선택 → 평가 결과 비교",
+      "실험 조건을 골라 평가 결과를 비교하세요.",
       "条件を選択 → 評価結果を比較"
     ],
     "experiments": [
       "Choose a test → inspect the measured changes",
-      "실험 선택 → 측정값 변화 확인",
+      "실험을 골라 측정값이 어떻게 바뀌는지 보세요.",
       "実験を選択 → 測定値の変化を確認"
     ],
     "simulation": [
       "Move through time → inspect simulated events",
-      "시각 이동 → 모의 사건 위치 확인",
+      "시간을 바꿔 가며 모의 상황이 발생한 곳을 찾으세요.",
       "時刻を変更 → 模擬イベントの位置を確認"
     ],
     "range": [
       "Choose people or flames → compare detections",
-      "사람·불꽃 선택 → 원거리 검출 비교",
+      "사람이나 불꽃을 골라 멀리서도 잘 찾는지 확인하세요.",
       "人物か炎を選択 → 遠距離の検出を比較"
     ]
   };

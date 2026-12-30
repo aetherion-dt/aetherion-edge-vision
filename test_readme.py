@@ -58,6 +58,10 @@ class StartGuide(TestCase):
                     self.assertEqual(source.count('media="(max-width: 640px)"'), len(mobile))
                     files = re.findall(r'<source media="\(max-width: 640px\)" srcset="docs/images/([^"]+)"', source)
                     self.assertEqual({without_locale(f) for f in files}, mobile)
+                    self.assertIn(f"docs/images/handling{suffix}.jpg", links)
+                    self.assertIn("research/handling/README.md", links)
+                    for key in ("miss", "roll", "fall", "neighbour", "tin", "pouch", "carton"):
+                        self.assertIn(f"https://vision.atrn.ai/handling.html?lang={lang}#{key}", links)
                     self.assertIn(f"docs/images/transfer/camera{suffix}.jpg", links)
                     self.assertIn(f"docs/transfer{suffix}.md", links)
                     self.assertIn(f"docs/images/zoom/scene{suffix}.jpg", links)
@@ -143,6 +147,8 @@ class SearchEntries(TestCase):
         import sys
         from xml.etree import ElementTree as ET
         subprocess.run([sys.executable, "research/render_findings.py", "--check"],
+                       cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "research/render_fall_brief.py", "--check"],
                        cwd=ROOT, check=True)
         entries = ET.parse(ROOT / "sitemap.xml").getroot()
         base = "https://vision.atrn.ai/"

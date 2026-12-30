@@ -413,3 +413,11 @@ MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resourc
 [Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [32–42 s](watch/bridge.mp4)
 
 [SHA-256](../outputs/watch.json)
+
+## 로봇 작업과 재시도
+
+[**사례별 원본, 분석 방법과 검증 결과**](../research/handling/README.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache 2.0](../LICENSE)
+
+* **[REBOOT](https://nanayawoa.github.io/REBOOT/)** · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen (2026) · [16mm-bar](https://huggingface.co/datasets/REBOOT26/16mm-bar_recovery_install) · [16mm-cylinder](https://huggingface.co/datasets/REBOOT26/16mm-cylinder_recovery_install). 손목과 위쪽 카메라의 영상을 소리 없이 발췌해 압축했습니다. 일부 지점의 깊이와 관절 기록, 모델 점수, 장면별 해설을 함께 표시했습니다. 프로젝트 사이트는 CC BY 4.0, 배포 페이지는 Apache 2.0을 명시해 두 조건을 모두 안내합니다. 프로젝트 소개와 체험 안내에 쓰인 손목 영상은 막대 실험 5번의 266번, 278번, 510번 프레임입니다. 노란 테두리는 AI가 분석한 범위입니다.
+* **[A robot dataset of successful and failed placement executions](https://doi.org/10.5281/zenodo.4578539)** · Santosh Thoduka, Juergen Gall, Paul G. Plöger (2021) · CC BY 4.0 · [HSR](https://sthoduka.github.io/motion_anomaly_detection/) · [Camera](https://github.com/sthoduka/motion_anomaly_detection/blob/204d91e1ea0f7012e27400fb0842e44debc035f2/apps/robot_render/rgb_camera_calibration.txt). 책을 선반에 놓는 실험 영상에서 일부 구간을 발췌해 WebP로 변환했습니다. 깊이 측정값 일부와 장비 기록, 모델이 경보를 낸 구간도 보여 줍니다. 카메라 보정값은 연구팀의 공개 자료를 사용했습니다.
+* **Amazon.com, Inc. – [ARMBench](https://www.armbench.com/)** · CC BY 4.0 · [Defect video](https://huggingface.co/datasets/amazon/armbench-defect-video) · [Stow success](https://huggingface.co/datasets/amazon/armbench-stow-success-prediction) · [Blade insertion](https://huggingface.co/datasets/amazon/armbench-blade-insertion-affordance). 포장 검사 영상은 일부 구간을 확대해 이동 방향과 원본에 표시된 시점을 덧붙였습니다. 창고 적재 사례는 사진과 과거 기록으로 계산한 점검 순위를 보여 줍니다. 로봇 경로 사례에는 왜곡을 보정한 사진과 깊이 측정값, 반올림한 로봇팔과 밀판의 위치를 사용했습니다. 세 자료의 작업 기록은 각각 다릅니다. [Chaitanya Mitash et al. (2023)](https://arxiv.org/abs/2303.16382) · [Nicolas Hudson et al. (2025)](https://arxiv.org/abs/2505.04572).

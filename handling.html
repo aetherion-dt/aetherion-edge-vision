@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>Robot handling and recovery · Aetherion Edge Vision</title>
+    <meta
+      name="description"
+      content="Step through recorded robot pickups, dropped parts and packaging defects. Compare views, inspect measured depth and test the evidence for a retry."
+    />
+    <meta
+      property="og:title"
+      content="Where did the robot lose the part? · Aetherion Edge Vision"
+    />
+    <meta property="og:url" content="https://vision.atrn.ai/handling.html" />
+    <link rel="canonical" href="https://vision.atrn.ai/handling.html" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="handling.css" />
+  </head>
+  <body>
+    <main id="review" translate="no">
+      <div id="browse">
+        <nav id="families"></nav>
+        <div id="cases">
+          <span id="counter"></span>
+          <select id="case"></select>
+          <button id="nextCase">
+            <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <header class="intro">
+        <div>
+          <h1 id="headline">Where did the robot lose the part?</h1>
+          <p id="deck"></p>
+        </div>
+        <a id="sourceLink" href="#method"></a>
+      </header>
+      <section id="workspace">
+        <div id="workbench">
+          <div id="pictures">
+            <figure id="film">
+              <figcaption>
+                <button id="lens"></button
+                ><button class="expand" id="full1"></button>
+              </figcaption>
+              <div class="surface">
+                <canvas id="rgb" width="640" height="480"></canvas
+                ><span class="tag" id="rawFrame"></span>
+              </div>
+              <div class="foot">
+                <button id="overlay" aria-pressed="true"></button
+                ><span id="keyA"></span>
+              </div>
+            </figure>
+            <figure id="model">
+              <figcaption>
+                <button id="colour"></button
+                ><button class="expand" id="full2"></button>
+              </figcaption>
+              <div class="surface">
+                <canvas
+                  id="cloud"
+                  width="640"
+                  height="480"
+                  tabindex="0"
+                ></canvas
+                ><span id="scaleNear" hidden></span
+                ><span id="scaleFar" hidden></span
+                ><span class="tag" id="pointInfo"></span>
+              </div>
+              <div class="foot" id="spin">
+                <span id="keyB"></span> <button id="out">−</button
+                ><button id="in">+</button
+                ><button id="home">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+                  </svg>
+                </button>
+              </div>
+              <div class="foot" id="motionKeys" hidden></div>
+            </figure>
+            <div id="wait" role="status">
+              <span id="loading"></span><progress id="loaded"></progress
+              ><button id="retry" hidden></button>
+            </div>
+          </div>
+          <section id="allocation" hidden>
+            <div id="controlsRank">
+              <label for="fraction"
+                ><span id="reviewLabel"></span>
+                <output id="rate" for="fraction"></output
+              ></label>
+              <input
+                id="fraction"
+                type="range"
+                min="1"
+                max="100"
+                step="1"
+                value="10"
+              />
+              <span id="reviewCount"></span>
+            </div>
+            <div id="comparison">
+              <div id="rankBars">
+                <small id="population"></small>
+                <div>
+                  <span id="detectedLabel"></span>
+                  <div><i id="gain"></i></div>
+                  <b id="detected"></b>
+                </div>
+                <div>
+                  <span id="randomLabel"></span>
+                  <div><i id="randomBar"></i></div>
+                  <b id="random"></b>
+                </div>
+                <div><span id="skippedLabel"></span><b id="skipped"></b></div>
+                <div><span id="passedLabel"></span><b id="passed"></b></div>
+              </div>
+              <div id="caseFacts">
+                <div>
+                  <span id="priorityLabel"></span> <b id="priority"></b>
+                </div>
+                <div><span id="riskLabel"></span> <b id="risk"></b></div>
+                <b id="inList" role="status"></b>
+              </div>
+            </div>
+          </section>
+          <div hidden id="pathArea">
+            <div id="pathHeading">
+              <h3 id="pathTitle"></h3>
+              <select id="pathAction"></select>
+            </div>
+            <div class="trackBox">
+              <canvas
+                id="pathView"
+                tabindex="0"
+                width="640"
+                height="165"
+              ></canvas>
+              <div class="trackLegend">
+                <span id="bladeName"></span><span id="handName"></span>
+              </div>
+              <button type="button" id="pathReset"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="solid" id="pathPlay"></button
+              ><input
+                id="pathSeek"
+                type="range"
+                min="0"
+                max="1"
+                value="0"
+                step="1"
+              /><span id="pathTick"></span>
+            </div>
+            <p id="pathNote"></p>
+          </div>
+          <div id="telemetry" hidden>
+            <span id="joint"></span><span id="force"></span
+            ><span id="sourceState"></span>
+          </div>
+          <div id="instant" hidden>
+            <span id="pairTitle"></span>
+            <div role="group" aria-labelledby="pairTitle">
+              <button id="instantFirst"></button>
+              <button id="instantLater"></button>
+            </div>
+          </div>
+          <div id="timeline">
+            <div class="row">
+              <button id="play" class="solid"></button>
+              <div class="row nudge">
+                <button id="prev">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 5v14m13-14L8 12l10 7z" />
+                  </svg>
+                </button>
+                <button id="next">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M19 5v14M6 5l10 7-10 7z" />
+                  </svg>
+                </button>
+              </div>
+              <output id="clock" for="seek"></output>
+              <select id="speed">
+                <option value=".25">0.25×</option>
+                <option value=".5" selected>0.5×</option>
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+              </select>
+            </div>
+            <div id="plot">
+              <canvas
+                id="chart"
+                width="840"
+                height="64"
+                aria-hidden="true"
+              ></canvas>
+              <input
+                type="range"
+                id="seek"
+                min="0"
+                value="0"
+                step="1"
+                max="100"
+              />
+            </div>
+            <div id="stats">
+              <div><span id="nameA"></span><b id="valueA"></b></div>
+              <div><span id="nameB"></span><b id="valueB"></b></div>
+            </div>
+          </div>
+        </div>
+        <aside id="readout">
+          <div class="stepHead">
+            <strong id="steps"></strong><span id="sourceFlag"></span>
+          </div>
+          <div id="jumps"></div>
+          <div id="explain">
+            <div id="stateRow">
+              <span class="pulse"></span><strong id="state"></strong
+              ><span id="tick"></span>
+            </div>
+            <h2 id="scene"></h2>
+            <p id="evidence"></p>
+            <div id="advice">
+              <h3 id="action"></h3>
+              <p id="nextStep"></p>
+            </div>
+            <button id="advance"></button>
+          </div>
+          <section hidden id="shelfCheck">
+            <div class="line">
+              <label for="sensitivity" id="sensitivityName"></label>
+              <select id="sensitivity">
+                <option value="0"></option>
+                <option value="1" selected></option>
+                <option value="2"></option>
+              </select>
+            </div>
+            <div class="line">
+              <span id="motionScore"></span
+              ><button type="button" id="reviewJump"></button>
+            </div>
+            <div id="annotated" hidden>
+              <button id="markJump" type="button"></button>
+              <p id="markResult" aria-live="polite"></p>
+            </div>
+            <p id="reviewBand"></p>
+            <div id="outcomes" aria-live="polite">
+              <b id="totalStudy"></b>
+              <p><span id="hitSummary"></span><span id="fpSummary"></span></p>
+            </div>
+          </section>
+        </aside>
+      </section>
+      <div class="notes">
+        <details id="method">
+          <summary id="methodTitle"></summary>
+          <div class="columns">
+            <div>
+              <h3 id="signalTitle"></h3>
+              <p id="how"></p>
+              <p id="quality"></p>
+            </div>
+            <div>
+              <h3 id="limitsTitle"></h3>
+              <p id="caveat"></p>
+              <p id="origin"></p>
+              <p><a id="terms" rel="noopener"></a></p>
+              <p id="author"></p>
+            </div>
+          </div>
+        </details>
+        <nav class="links">
+          <a id="related" href="industry.html#pick"></a
+          ><a id="labs" href="https://labs.atrn.ai/vision/"></a>
+          <a
+            id="research"
+            href="https://github.com/aetherion-dt/aetherion-edge-vision/tree/main/research/handling"
+          ></a>
+        </nav>
+      </div>
+      <noscript>Enable JavaScript for the interactive replay.</noscript>
+    </main>
+    <script src="navigation.js"></script>
+    <script type="module" src="handling.js"></script>
+  </body>
+</html>

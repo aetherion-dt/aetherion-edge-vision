@@ -413,3 +413,11 @@ MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resourc
 [Hämeensilta Bridge Construction Site](https://commons.wikimedia.org/wiki/File:H%C3%A4meensilta_Bridge_Construction_Site_26th_of_March_2018.webm) · Mikael Maffei / Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [32–42 s](watch/bridge.mp4)
 
 [SHA-256](../outputs/watch.json)
+
+## ロボットの作業と再試行
+
+[**出典・分析方法・検証結果**](../research/handling/README.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache 2.0](../LICENSE)
+
+* **[REBOOT](https://nanayawoa.github.io/REBOOT/)** · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen (2026) · [16mm-bar](https://huggingface.co/datasets/REBOOT26/16mm-bar_recovery_install) · [16mm-cylinder](https://huggingface.co/datasets/REBOOT26/16mm-cylinder_recovery_install). 手首と上方のカメラ映像を無音で抜粋して再圧縮し、深度の標本、関節記録、推定スコア、場面の解説を加えました。プロジェクトサイトではCC BY 4.0、データ配布ページではApache 2.0と案内されているため、両方を記載しています。 プロジェクトとガイドの手首画像は棒の試行5のフレーム266、278、510を使用しています。黄色い枠はAIの分析範囲です。
+* **[A robot dataset of successful and failed placement executions](https://doi.org/10.5281/zenodo.4578539)** · Santosh Thoduka, Juergen Gall, Paul G. Plöger (2021) · CC BY 4.0 · [HSR](https://sthoduka.github.io/motion_anomaly_detection/) · [Camera](https://github.com/sthoduka/motion_anomaly_detection/blob/204d91e1ea0f7012e27400fb0842e44debc035f2/apps/robot_render/rgb_camera_calibration.txt). 本を棚に置く実験の一部をWebPに変換し、深度の標本、センサー記録、モデルの警報を表示しました。カメラの内部パラメータは研究チームの公開資料を使いました。
+* **Amazon.com, Inc. – [ARMBench](https://www.armbench.com/)** · CC BY 4.0 · [Defect video](https://huggingface.co/datasets/amazon/armbench-defect-video) · [Stow success](https://huggingface.co/datasets/amazon/armbench-stow-success-prediction) · [Blade insertion](https://huggingface.co/datasets/amazon/armbench-blade-insertion-affordance). 梱包の映像は抜粋と拡大を行い、移動方向と元の注釈時点を表示しました。棚入れでは写真と過去の記録から算出した点検順位、工具挿入では歪み補正した写真と深度、丸めたアームと押し板の位置を表示します。3種の記録は別々の作業です。 [Chaitanya Mitash et al. (2023)](https://arxiv.org/abs/2303.16382) · [Nicolas Hudson et al. (2025)](https://arxiv.org/abs/2505.04572).

@@ -78,11 +78,25 @@ function labels() {
   );
   const title = t(
     "Factory and warehouse vision in 3D",
-    "로봇은 케이블을 제대로 잡았을까요?",
+    pick ? "로봇은 케이블을 제대로 잡았을까요?" : aisle ? "로봇이 통로를 지날 수 있을까요?" : "케이블이 분류함에 들어갔을까요?",
     "工場・倉庫の3D映像分析",
   );
   document.title = title + " · Aetherion Edge Vision";
   $("stations").ariaLabel = title;
+  const related = $("handlingLink");
+  related.href = "handling.html?lang=" + document.documentElement.lang +
+    (pick ? "#roll" : aisle ? "#pouch" : "#carton");
+  related.textContent = pick
+    ? t("When a part falls · Inspect the retry →",
+        "로봇이 부품을 놓쳤다가 다시 잡는 과정 보기 →",
+        "部品を落としてからつかみ直すまで →")
+    : aisle
+      ? t("Inside a bin · Trace the robot arm →",
+          "선반에 물건을 넣을 때 로봇 팔이 움직인 경로 보기 →",
+          "棚に収納するときのアームの軌跡を見る →")
+      : t("Package defects · Follow a loose piece →",
+          "포장이 벌어지고 일부가 떨어지는 순간 보기 →",
+          "包装が開いて一部が落ちる瞬間を見る →");
   $("project").href =
     "https://labs.atrn.ai/" +
     ({ ko: "ko/", ja: "ja/" }[document.documentElement.lang] || "") +

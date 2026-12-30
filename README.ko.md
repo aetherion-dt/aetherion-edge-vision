@@ -2,11 +2,33 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
-**[네 현장 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko)**　주차장 영상 6초 지점에서 YOLO26s는 2개, RT-DETRv4-S는 4개의 사람 후보를 표시합니다. 다음 차이를 누르면 한쪽 모델만 표시한 사람을 확대해서 보여줍니다. 모두 예측값입니다. 7.4초에는 YOLO26s가 소화전을 사람으로 표시합니다. 기존에 연구한 원본 네 편에서 10초씩 새로 잘랐습니다.
+## 로봇이 막대를 떨어뜨렸을까요, 처음부터 못 잡았을까요?
 
-**최대 차이**를 누르면 주차장 영상 2.2초로 이동합니다. 짝이 없는 상자는 A에 1개, B에 3개로 총 4개입니다. **다음 차이**를 누르면 3.4초에 두 모델의 검출 수가 같아도 한쪽에만 있는 상자가 각각 1개씩 보입니다. **이전 차이**로 돌아갈 수 있습니다. 최대 차이가 같은 장면이 여럿이면 **최대 차이**를 누를 때마다 순서대로 이동합니다.
+[**첫 시도**](https://vision.atrn.ai/handling.html?lang=ko#miss)에서 검은 막대가 어디 있는지 보세요. AI는 두 손가락 사이에 막대가 있다고 판단했지만, 실제로는 오른쪽 손가락 바깥에 있습니다. **0.4초 뒤**에는 두 손끝만 맞닿고 인식 점수는 **92점에서 3점**으로 떨어집니다. **다시 잡기**를 누르면 이번에는 막대가 손가락 사이에 끼어 함께 올라옵니다.
 
-2.2초에서 **영역 비교 4 ↗** 를 누르면 같은 영역이 두 화면에 확대됩니다. **A만 #1** 을 선택한 채 2.0초, 2.2초, 2.4초를 차례로 누르면 검출 수(A/B)가 0/0 → 1/0 → 1/1로 바뀝니다. 중심점이 고정 영역 안에 있는 상자를 세며, 같은 사람인지 판정하지 않습니다. 닫으면 2.2초로 돌아갑니다.
+[![로봇 손목에 달린 카메라로 본 막대와 같은 시점에 측정한 깊이, 부품 인식 점수와 손가락 간격의 변화](docs/images/handling.ko.jpg)](https://vision.atrn.ai/handling.html?lang=ko#miss)
+
+실험실과 물류센터에서 기록한 **사례 26건**을 작업별로 살펴보세요.
+
+| 작업 | 직접 확인해 볼 내용 |
+| --- | --- |
+| [부품 조립](https://vision.atrn.ai/handling.html?lang=ko#roll) | 두 카메라의 영상과 깊이 측정값을 비교해 로봇이 언제 부품을 놓쳤고, 부품이 어디까지 굴러갔는지 확인하세요. |
+| [포장 검사](https://vision.atrn.ai/handling.html?lang=ko#carton) | 상자에서 떨어진 조각과 뒤쪽 운반함의 움직임을 2D 화살표로 구분해 보세요. |
+| [선반 정리](https://vision.atrn.ai/handling.html?lang=ko#fall) | 책이 떨어졌는데도 경보가 울리지 않았습니다. 감지 기준을 바꾸고 [옆 책이 밀려난 장면](https://vision.atrn.ai/handling.html?lang=ko#neighbour)과 비교해 보세요. |
+| [창고 적재](https://vision.atrn.ai/handling.html?lang=ko#tin) | 72,652건 중 점검할 비율을 정하세요. 상위 10%를 보면 실패한 작업 3,342건을 찾지만 6,877건은 놓칩니다. |
+| [로봇 경로](https://vision.atrn.ai/handling.html?lang=ko#pouch) | 사진 세 장에서 노란 봉투가 밀린 방향을 찾고 로봇팔과 밀판이 움직인 경로를 3D로 돌려 보세요. |
+
+AI가 두 손가락 사이에 부품이 있다고 판단할수록 인식 점수가 높아집니다. 실제로 부품을 들어 올렸는지는 이어지는 영상에서 확인해야 합니다. 경보와 순위는 미리 계산했고, 원인에 대한 설명과 점검 방법은 해당 장면을 검토해 작성했습니다. 로봇 경로 사례의 사진 세 장과 이동 좌표는 같은 작업에서 얻었습니다. 다만 사진마다 정확히 어느 시점의 좌표에 해당하는지는 알 수 없습니다.
+
+<sub>화면 예시 · REBOOT · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen · 손목 영상 발췌 및 분석 영역 표시 · [원본과 이용 조건](media/SOURCES.ko.md) · [분석 방법과 재현 절차](research/handling/README.md)</sub>
+
+## 두 모델은 같은 영상을 어떻게 볼까요?
+
+**[현장 영상 네 편 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko)**　주차장 영상의 6초 지점에서 YOLO26s는 두 곳, RT-DETRv4-S는 네 곳에 사람이 있다고 표시합니다. **다음 차이**를 누르면 한 모델만 찾은 곳을 확대해 볼 수 있습니다. 많이 찾는 쪽이 늘 맞을까요? 7.4초에서는 YOLO26s가 소화전을 사람으로 잘못 인식합니다. 영상은 네 편 모두 원본에서 10초씩 발췌했습니다.
+
+**최대 차이**를 누르면 2.2초 지점으로 이동합니다. 한쪽에서만 표시한 곳이 모델 A에 한 곳, 모델 B에 세 곳 있습니다. **다음 차이**를 눌러 3.4초 지점도 확인해 보세요. 두 모델이 표시한 개수는 같은데 서로 다른 곳을 한 곳씩 짚었습니다. **이전 차이**로 돌아갈 수 있습니다. 차이가 가장 큰 장면이 여러 개라면 **최대 차이**를 누를 때마다 한 장면씩 넘어갑니다.
+
+2.2초 지점에서 **영역 비교 4 ↗**를 누르면 두 화면에서 같은 구역을 확대합니다. **A만 #1**을 고른 뒤 2.0초, 2.2초, 2.4초를 차례로 눌러 보세요. 두 모델이 표시한 개수(A/B)가 0/0 → 1/0 → 1/1로 바뀝니다. 표시된 사각형의 중심이 이 구역 안에 있으면 한 건으로 셉니다. 세 장면에 같은 사람이 나오는지는 따로 판단하지 않습니다. 비교를 닫으면 2.2초 지점으로 돌아갑니다.
 
 로컬 서버에서 원하는 시각으로 이동할 수 없으면 선택한 영상 한 편만 메모리에 다시 불러옵니다(최대 8 MiB). 카메라를 바꾸면 재시도를 취소하고 임시 URL을 해제합니다. 장면을 불러올 수 없다는 안내가 뜨면 페이지를 새로고침하세요.
 
@@ -14,31 +36,31 @@
 
 <sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 · [Mikael Maffei / Sounds of Changes · CC BY 3.0](media/SOURCES.ko.md) · [JSON](outputs/watch.json)</sub>
 
-**[한 프레임이 빠지면 무엇이 달라질까요?](docs/watch.ko.md)** 매초 한 번씩 추적 표본을 빼고 구역을 옮겨 1초 체류 장면을 찾아보세요. SigLIP 2로 영상 네 편을 검색하거나 세 동작의 자세 표본을 가려 볼 수 있습니다.
+**[한 프레임이 빠지면 무엇이 달라질까요?](docs/watch.ko.md)** 매초 추적 기록을 한 번씩 빼 보세요. 구역을 옮겨 가며 사람이 1초 동안 머무는 장면을 찾아보세요. SigLIP 2로 영상 네 편을 검색하거나 세 가지 동작에서 자세 정보 일부를 가려 볼 수도 있습니다.
 
 [내 기기와 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko#results)　[WASM 측정 결과를 JSON으로 저장하면 Apple M4 Pro 측정값과 로컬에서 비교할 수 있습니다.](docs/hardware.ko.md)
 
-**이 주차장에서 한 곳만 확대한다면 어디를 고르시겠어요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 연구 프로젝트입니다. 15개 구역 중 하나를 골라 검출기가 놓친 곳을 확인하고, 같은 구역에 두 모델을 직접 실행해 보세요.
+**주차장에서 한 곳만 확대한다면 어디를 고르시겠어요?** 에테리온 엣지 비전은 브라우저와 엣지 기기에서 영상 AI를 실험하는 오픈소스 프로젝트입니다. 15개 구역 중 한 곳을 골라 전체 사진에서는 놓쳤던 사람을 찾아보세요. 같은 구역을 두 모델로 분석해 결과를 비교할 수 있습니다.
 
 [**구역 선택하기 ↗**](https://vision.atrn.ai/transfer.html?lang=ko&camera=G340&choice=tap&region=01)　·　[두 모델 비교](https://vision.atrn.ai/transfer.html?lang=ko&camera=G423&choice=tap&region=08&pair=1#tfPair)　·　[897장 결과 살펴보기](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)　·　[데모 전체 보기](https://vision.atrn.ai/explore.html?lang=ko)
 
 <a href="https://vision.atrn.ai/transfer.html?lang=ko&amp;camera=G340&amp;choice=tap&amp;region=01">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/transfer/phone.ko.jpg">
-    <img src="docs/images/transfer/camera.ko.jpg" alt="G340의 10초 장면입니다. YOLO26s가 전체 화면에서 놓친 정답 8개 중 01번 구역을 확대해 5개를 찾았습니다. 오른쪽은 확대 화면입니다." width="100%">
+    <img src="docs/images/transfer/camera.ko.jpg" alt="G340의 10초 장면입니다. YOLO26s가 전체 사진에서 놓친 여덟 곳 중 다섯 곳을 01번 구역에서 찾아냈습니다. 오른쪽은 확대 화면입니다." width="100%">
   </picture>
 </a>
 
-**01번 구역을 골라 보세요.** 이 사진에서 YOLO26s는 전체 화면의 정답 8개를 모두 놓치지만 한 번 더 확대하면 **8개 중 5개**를 찾습니다. 합성 창고에서 확대할 위치를 배운 모델은 04번을 골라 하나도 찾지 못했습니다. 처음에는 저장된 CPU 결과가 보이고, **AI 직접 실행**을 누르면 브라우저에서 새로 계산합니다.
+**01번 구역을 골라 보세요.** 이 사진에는 사람의 위치를 미리 표시해 둔 곳이 여덟 군데 있습니다. YOLO26s는 전체 사진에서 여덟 곳을 모두 놓쳤지만, 01번 구역을 확대하자 **다섯 곳**을 찾았습니다. 가상 창고에서 확대할 위치를 학습한 모델은 04번을 골랐고 한 곳도 찾지 못했습니다. 처음에는 CPU로 미리 계산한 결과가 보입니다. **AI 직접 실행**을 누르면 내 브라우저에서 다시 분석합니다.
 
-**다른 장면에서는 어땠을까요?** 카메라 세 대로 찍은 897장에서는 작은 정답 1,074개 중 움직임 규칙이 **151개**, 학습 모델이 **80개**를 찾았습니다. 같은 검출기에서 학습 모델로 바꾸자 17개를 더 찾고 88개를 놓쳤습니다. 연출된 장면에서 같은 사람을 여러 번 셀 수 있고, 정답 표시가 없는 사람도 있습니다. [실험 방법과 한계](docs/transfer.ko.md) · [집계표](outputs/zoom-transfer.json)
+**다른 장면에서는 어땠을까요?** 카메라 세 대로 찍은 사진 897장에서 사람이 작게 찍힌 위치 1,074곳을 비교했습니다. 움직임을 따라 확대하면 **151곳**, 학습한 모델이 고른 곳을 확대하면 **80곳**을 찾았습니다. 같은 검출기로 확대할 곳만 바꾸자 17곳을 새로 찾고 88곳을 놓쳤습니다. 연출한 장면이라 같은 사람이 여러 번 나올 수 있고, 사람이 있어도 원본에 표시가 없는 곳도 있습니다. [실험 방법과 한계](docs/transfer.ko.md) · [집계표](outputs/zoom-transfer.json)
 
 <sub>연구용입니다. 실제 안전 판정에 쓰지 마세요. · MEVA KF1 1.0 · Kitware Inc. / IARPA · CC BY 4.0 · [출처와 변경 사항](media/SOURCES.ko.md)</sub>
 
 <details>
 <summary>두 방법이 고른 구역 비교</summary>
 
-[![작은 정답 1,074개 중 움직임 규칙은 151개, 학습 모델은 80개가 일치했습니다. 두 격자는 897장에서 구역을 고른 횟수입니다.](docs/images/transfer/card.ko.jpg)](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)
+[![사람이 작게 찍힌 위치 1,074곳 중 움직임을 따라가면 151곳, 학습 모델을 쓰면 80곳을 찾았습니다. 두 격자는 897장에서 구역을 고른 횟수입니다.](docs/images/transfer/card.ko.jpg)](https://vision.atrn.ai/transfer.html?lang=ko&study=1#tfStudy)
 
 </details>
 
@@ -46,7 +68,7 @@
 
 [![두 집게 사이에서 케이블이 떨어지는 순간을 실제 영상과 3D로 나란히 재생한 화면](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko&trial=drop&frame=982#stop)
 
-* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 두 번 모두 집게 끝의 간격은 4 mm였습니다. 케이블을 들어 올린 건 두 번째뿐입니다. **다시 열림**과 **들어 올림**을 번갈아 보세요.
+* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 두 번 모두 로봇 손가락 사이의 간격이 4 mm까지 좁아졌지만, 케이블을 들어 올린 건 두 번째뿐입니다. **다시 벌리기**와 **들어 올림**을 번갈아 눌러 차이를 확인하세요.
 * [분류 로봇](https://vision.atrn.ai/industry.html?lang=ko#stop) — 6.00초에 오른쪽 집게는 20 mm 간격을 유지했지만 케이블은 떨어졌습니다. **오른손**과 **정면**에서 같은 순간을 보고 **분류함 투입**을 눌러 성공한 사례와 비교하세요.
 * [분류함 전후 비교](https://vision.atrn.ai/industry.html?lang=ko&receiver=0#stop) — 케이블을 하나 더 넣었는데 검은 면적은 3.1%p 줄었습니다. **3 겹침**에서 색과 깊이가 함께 바뀐 지점을 찾고 **영상 + 3D**로 집게가 열린 순간을 확인하세요. **4 가림**에서는 팔이 통을 가려 집계를 보류합니다.
 * [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 첫 라이다 기록에서 중심선을 따라 이동할 수 있는 폭은 115 cm입니다. 로봇 폭을 바꿔 경로를 옮기면 네 구간 모두 여유가 있는지 확인하세요. 입구와 회전 구간은 분석 범위 밖입니다.
@@ -82,7 +104,7 @@
 
 <sub>Malon et al. · [ToCaDa 2.0.0](https://doi.org/10.5281/zenodo.3697806) · CC BY 4.0 · Scenario 2 · F2C24 · 183–187 s · YOLO26s</sub>
 
-## [1분이 빠지면 증가가 감소로 보일까요?](https://vision.atrn.ai/crossings.html?lang=ko)
+## [기록이 1분 빠지면 늘어난 수치가 줄어든 것처럼 보일까요?](https://vision.atrn.ai/crossings.html?lang=ko)
 
 멜버른 현지 시각 17시 14분에 끝나는 두 5분 구간에서 통행 횟수는 **157회에서 170회**로 늘었습니다. 마지막 1분의 55회를 가리고 빈칸에 0을 넣으면 **13회 증가가 42회 감소**로 바뀝니다. 가린 값을 복원하거나 다음 역전 사례로 이동해 보세요.
 
@@ -129,15 +151,15 @@
 <a href="https://vision.atrn.ai/zoom.html?lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/zoom/phone.ko.jpg">
-    <img src="docs/images/zoom/scene.ko.jpg" alt="합성 창고에서 RF-DETR Seg Nano가 정답 상자 3개를 찾고 04번 구역을 확대한 뒤 7개를 찾았습니다. 새로 찾은 네 명의 윤곽을 표시한 화면입니다." width="100%">
+    <img src="docs/images/zoom/scene.ko.jpg" alt="가상 창고에서 RF-DETR Seg Nano가 찾은 위치가 04번 구역을 확대한 뒤 세 곳에서 일곱 곳으로 늘어났습니다. 새로 찾은 네 명의 윤곽을 표시한 화면입니다." width="100%">
   </picture>
 </a>
 
-03번 카메라의 2.50초 장면에서 정답 상자 19개 중 **전체 화면에서는 3개, 04번 구역을 한 번 더 보면 7개**가 일치합니다. 결과를 보고 고른 예시입니다. 다른 구역을 고르거나 놓친 위치를 표시해 보세요. **AI 직접 실행**을 누르면 저장된 결과 대신 지금 브라우저에서 계산한 결과가 표시됩니다.
+03번 카메라의 2.50초 지점에 표시된 19곳 중 **전체 화면에서는 세 곳을, 04번 구역까지 확대하면 일곱 곳을 찾습니다.** 결과를 보고 고른 예시입니다. 다른 구역을 고르거나 놓친 위치를 표시해 보세요. **AI 직접 실행**을 누르면 저장된 결과 대신 지금 브라우저에서 계산한 결과가 표시됩니다.
 
 <sub>RF-DETR Seg Nano · NVIDIA Physical AI Smart Spaces · 020/021 · CC BY 4.0 · [실험 방법·출처·모델 검증](docs/zoom.ko.md) · [움직임으로 구역 고르기](https://vision.atrn.ai/zoom.html?lang=ko&cam=16&frame=225&policy=residual&motion=1)</sub>
 
-**76개 시점에서 한 곳씩 더 보기.** 위 예시와 다른 합성 장면 네 쌍을 평가했습니다. YOLO26s가 이미 찾은 사람 상자 밖의 움직임을 따라갔을 때, 작은 정답 상자 2,872개 중 두 화면에서 모두 찾은 수는 **0개**였습니다. 무작위로 고르자 평균 **1.73개**였습니다. 움직임을 따라가면 양쪽에서 찾은 비율이 **0.06%p** 낮았고, 모든 크기에서 정답과 짝이 없는 예측은 이미지 100장당 **2.09개** 더 많았습니다. [**여덟 가지 방식 비교**](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy) · [80가지 조건 검산](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=verify#zStudy) · [원본 집계표](outputs/zoom-results.json)
+**76개 장면에서 한 곳씩 더 보기.** 앞의 예시와 다른 합성 영상 네 쌍을 비교했습니다. YOLO26s가 사람을 찾은 영역을 제외하고 움직임이 큰 곳을 확대했습니다. 사람이 작게 찍힌 2,872곳 중 두 화면 모두에서 찾아낸 곳은 **0개**였습니다. 무작위로 고르자 평균 **1.73개**였습니다. 움직임을 따라가면 양쪽에서 찾은 비율이 **0.06%p** 낮았고, 모든 크기에서 기준 표시와 일치하지 않는 검출은 이미지 100장당 **2.09개** 더 많았습니다. [**여덟 가지 방식 비교**](https://vision.atrn.ai/zoom.html?lang=ko&study=1#zStudy) · [80가지 조건 검산](https://vision.atrn.ai/zoom.html?lang=ko&study=1&detail=verify#zStudy) · [원본 집계표](outputs/zoom-results.json)
 
 <details>
 <summary>장면별 결과와 실행 시간 살펴보기</summary>
@@ -159,11 +181,11 @@
 <a href="https://vision.atrn.ai/selector.html?lang=ko">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/selector/mobile.ko.jpg">
-    <img src="docs/images/selector/compare.ko.jpg" alt="합성 창고에서 학습 모델과 움직임 규칙으로 찾거나 놓친 작은 정답 상자" width="100%">
+    <img src="docs/images/selector/compare.ko.jpg" alt="가상 창고에서 학습 모델과 움직임 규칙이 각각 찾거나 놓친 사람의 위치" width="100%">
   </picture>
 </a>
 
-YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과 상자 수만 학습하면 **8개**가 양쪽에서 일치했습니다. 전체 단서를 쓴 모델은 **2,280장 중 2,066장**에서 움직임 규칙과 다른 구역을 골랐습니다. A와 B에서 같은 구역을 고른 경우는 **1,140쌍 중 769쌍**이었습니다. 비슷한 카메라 구도가 반복되면 한 곳만 골라도 유리할 수 있습니다. 움직임의 효과를 판단할 때는 각 장면의 결과도 살펴보세요.
+YOLO26s가 두 화면에서 모두 찾은 곳은 위치만 학습하면 **두 곳**, 움직임과 검출 개수만 학습하면 **여덟 곳**이었습니다. 전체 단서를 쓴 모델은 **2,280장 중 2,066장**에서 움직임 규칙과 다른 구역을 골랐습니다. A와 B에서 같은 구역을 고른 경우는 **1,140쌍 중 769쌍**이었습니다. 비슷한 카메라 구도가 반복되면 한 곳만 골라도 유리할 수 있습니다. 움직임의 효과를 판단할 때는 각 장면의 결과도 살펴보세요.
 
 [결과와 계수](outputs/zoom-selector.json)
 
@@ -185,7 +207,7 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
   </picture>
 </a>
 
-**이 장면 분석**을 누르세요. 같은 모델이 사진 전체와 서로 겹치는 네 조각을 분석합니다. 상자를 하나 고르면 반대편에서 가장 많이 겹치는 후보를 보여줍니다. 이 사진에는 정답 주석이 없어 **상자 수로 실제 인원수를 알 수 없습니다.**
+**이 장면 분석**을 누르세요. 같은 모델이 사진 전체와 서로 겹치는 네 조각을 분석합니다. 상자를 하나 고르면 반대편에서 가장 많이 겹치는 후보를 보여줍니다. 이 사진에는 사람의 위치가 미리 표시돼 있지 않습니다. **표시된 사각형 개수만으로 실제 인원수를 알 수 없습니다.**
 
 <sub>Chrome · YOLO26s · WebGPU + WASM · Arman Keresh · IITU v1 · CC BY 4.0 · [발췌·확대·표시 추가](docs/clocks.ko.md) · [촬영 화면의 시각 비교](https://vision.atrn.ai/clocks.html?view=read&sample=S09&step=4&lang=ko)</sub>
 
@@ -193,9 +215,9 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 **화면을 4픽셀 옮겨도 같은 자세가 나올까요?** 멀리서 찍은 공사 현장 한 장면에서 한 자세가 세 방향 이상 일치한 프레임을 셌습니다. 250프레임 중 전체 화면의 평가 구역에서는 두 모델 모두 0개, 중앙을 3배로 확대하면 **YOLO11n은 39개, YOLO26n은 8개**였습니다. 여러 번 일치한 자세도 틀릴 수 있습니다. [저장된 결과 탐색](https://vision.atrn.ai/browser.html?study=crop&frame=101&metric=repeat&lang=ko) · [확대해 직접 실행](https://vision.atrn.ai/browser.html?model=multi&clip=slab&pair=1&panes=both&zoom=3&at=4.071&inspect=1&lang=ko) · [방법과 집계](docs/camera-lab.ko.md)
 
-## 양쪽 모두 3개, 같은 위치일까요?
+## 두 화면에 표시된 세 곳, 위치도 같을까요?
 
-합성 창고의 같은 시각을 두 가지로 렌더링했습니다. YOLO11n이 양쪽에서 세 개씩 찾았지만 **같은 정답 위치에 겹친 상자는 두 개**입니다. 선반 옆 작업자를 확대하고 점수 기준을 0.35에서 0.15로 낮춰 보세요. 같은 위치에서 결과가 달라지는 이유를 확인할 수 있습니다.
+합성 창고의 같은 시각을 두 가지로 렌더링했습니다. YOLO11n이 양쪽에서 세 개씩 찾았지만 **두 화면에서 같은 위치를 찾은 경우는 두 곳**입니다. 선반 옆 작업자를 확대하고 점수 기준을 0.35에서 0.15로 낮춰 보세요. 같은 위치에서 결과가 달라지는 이유를 확인할 수 있습니다.
 
 <a href="https://vision.atrn.ai/warehouse.html?lang=ko&amp;cam=16&amp;frame=225&amp;model=vehicle&amp;box=2">
   <picture>
@@ -206,7 +228,7 @@ YOLO26s에서 위치만 학습하면 작은 정답 상자 **2개**, 움직임과
 
 [**브라우저에서 비교 ↗**](https://vision.atrn.ai/warehouse.html?lang=ko&cam=16&frame=225&model=vehicle&box=2)　·　[카메라 16대 결과](https://vision.atrn.ai/warehouse.html?lang=ko&chart=scale#whStudy)　·　[방법과 한계](docs/warehouse.ko.md)
 
-합성 창고 한 곳에서 얻은 정답 상자 7,754개에는 같은 작업자가 여러 번 나옵니다. 사전 계산 결과를 보거나 YOLO 세 모델을 직접 실행할 수 있습니다. RT-DETRv4-S를 실행하려면 로컬에서 별도로 변환해야 합니다.
+가상 창고 한 곳에서 작업자의 위치를 총 7,754번 표시했습니다. 여러 장면에 같은 작업자가 반복해서 나옵니다. 사전 계산 결과를 보거나 YOLO 세 모델을 직접 실행할 수 있습니다. RT-DETRv4-S를 실행하려면 로컬에서 별도로 변환해야 합니다.
 
 <sub>Chrome · NVIDIA Physical AI Smart Spaces · MTMC_Tracking_2026 · CC BY 4.0 · [020 / 021](media/SOURCES.ko.md)</sub>
 
@@ -268,7 +290,7 @@ AI를 시작하고 이벤트를 눌러 해당 장면을 다시 봅니다. [사�
 
 ## 트럭 한 대를 열 시점에서 비교하면
 
-5.60초의 [112번 프레임](https://vision.atrn.ai/evidence.html?lang=ko&frame=112)을 열어 보세요. 두 모델 모두 트럭을 찾았습니다. YOLO26n이 그린 상자와 사람이 표시한 기준 상자의 겹침 비율(IoU)은 소수점 넷째 자리까지 **0.4998**입니다. 기준을 **0.50에서 0.49로** 낮추면 상자는 그대로인데도 정답으로 인정됩니다.
+5.60초의 [112번 프레임](https://vision.atrn.ai/evidence.html?lang=ko&frame=112)을 열어 보세요. 두 모델 모두 트럭을 찾았습니다. YOLO26n이 그린 상자와 사람이 표시한 기준 상자의 겹침 비율(IoU)은 소수점 넷째 자리까지 **0.4998**입니다. 기준을 **0.50에서 0.49로** 낮추면 사각형의 위치는 그대로인데도 판정이 ‘일치’로 바뀝니다.
 
 <a href="https://vision.atrn.ai/evidence.html?frame=112&amp;lang=ko">
   <picture>
@@ -286,12 +308,12 @@ IoU 0.50 이상으로 집계하면 YOLO11n은 **10/10**, YOLO26n은 **7/10**입�
 <a href="https://vision.atrn.ai/evidence.html?condition=jpeg&amp;lang=ko#quality">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/guide/compression-narrow.ko.svg">
-    <img src="docs/images/guide/compression.ko.svg" alt="JPEG 품질 30으로 다시 압축하자 작은 사람 검출이 YOLO26s는 284건에서 145건, RT-DETRv4-S는 259건에서 170건으로 줄면서 두 모델의 순서가 바뀌었습니다." width="100%">
+    <img src="docs/images/guide/compression.ko.svg" alt="JPEG 품질 30으로 다시 압축하자 작게 찍힌 사람을 찾은 횟수가 YOLO26s는 284건에서 145건, RT-DETRv4-S는 259건에서 170건으로 줄면서 두 모델의 순서가 바뀌었습니다." width="100%">
   </picture>
 </a>
 
 **[작게 보이는 사람](docs/detector-trial.ko.md)**<br>
-원본에서 YOLO26s와 RT-DETRv4-S는 작은 사람을 각각 **284건, 259건** 찾았습니다. JPEG 품질 30으로 다시 압축하자 각각 **145건, 170건**을 찾았습니다. COCO 사진 300장으로 기준을 각각 0.35, 0.51로 정하고 별도 300장으로 평가했습니다. 압축본은 평가 사진을 변환한 것입니다.
+원본에서 YOLO26s와 RT-DETRv4-S는 작게 찍힌 사람을 각각 **284건, 259건** 찾았습니다. JPEG 품질 30으로 다시 압축하자 각각 **145건, 170건**을 찾았습니다. COCO 사진 300장으로 기준을 각각 0.35, 0.51로 정하고 별도 300장으로 평가했습니다. 압축본은 평가 사진을 변환한 것입니다.
 
 **[안전모 미착용](docs/focus.ko.md)**<br>
 사진 200장에서 미착용으로 표시된 179건 중 YOLO26s PPE가 전체 화면에서 **30건**, 사람별 확대에서 **56건**을 맞혔습니다. 확대 후에도 **123건**을 놓쳤습니다. 이전에 본 자료를 재사용한 예비 실험입니다. 안전모 상자가 없다는 이유만으로 미착용을 판정할 수 없습니다.

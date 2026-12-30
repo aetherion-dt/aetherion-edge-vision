@@ -2,6 +2,28 @@
 
 [English](README.md)　·　[한국어](README.ko.md)　·　**日本語**
 
+## 棒を落とした？ それとも最初からつかめなかった？
+
+[**初回の映像を見る**](https://vision.atrn.ai/handling.html?lang=ja#miss)。棒は指の右側にあるのに、AIのスコアは92点です。**0.4秒後**には指先だけが触れ合い、3点に下がります。**再試行**を選ぶと、今度は指の間に棒が見えます。
+
+[![手首カメラの画像と同じ時点の深度、認識スコアと指の動きの推移](docs/images/handling.ja.jpg)](https://vision.atrn.ai/handling.html?lang=ja#miss)
+
+実験室と物流センターで記録した**26の事例**を、5種類の作業に分けて紹介します。
+
+| 作業 | 注目するポイント |
+| --- | --- |
+| [部品の組み立て](https://vision.atrn.ai/handling.html?lang=ja#roll) | 手を開いた瞬間から円柱が転がった先まで、2台のカメラの映像と深度を見比べます。 |
+| [梱包の検査](https://vision.atrn.ai/handling.html?lang=ja#carton) | 箱から離れる破片と、奥を通るコンテナの動きを2Dの矢印で見分けます。 |
+| [本棚への収納](https://vision.atrn.ai/handling.html?lang=ja#fall) | 本が落ちても警報が出ません。感度を変えて、[隣の本が動く例](https://vision.atrn.ai/handling.html?lang=ja#neighbour)と比べます。 |
+| [棚入れ](https://vision.atrn.ai/handling.html?lang=ja#tin) | 72,652件のうち点検する割合を選びます。上位10%では失敗を3,342件発見し、6,877件を見逃します。 |
+| [ロボットの軌跡](https://vision.atrn.ai/handling.html?lang=ja#pouch) | 写真3枚で黄色の袋が動いた方向を確認し、アームと押し板の軌跡を3Dで回して再生します。 |
+
+手首画像のスコアは指の間に部品が見えるかを推定した値です。持ち上げられたかは別に確認します。警報と順位は事前に計算し、原因の候補と点検方法は映像を確認して記載しました。物流センターの軌跡と写真3枚は同じ作業の記録ですが、各写真と座標を時刻で対応づけることはできません。
+
+<sub>画面例はREBOOTの手首画像に分析枠を追加。Nana Yaw Owusu Ofori-Ampofo、Samira Ebrahimi Kahou、Joseph Thekinen。 [出典と利用条件](media/SOURCES.ja.md) · [分析手順と再現方法](research/handling/README.md)</sub>
+
+## 同じ映像で2つのモデルはどこを見た？
+
 **[4つの現場を比較する ↗](https://vision.atrn.ai/watch.html?lang=ja)**　駐車場の映像の6秒時点で、YOLO26s は人物の候補を2件、RT-DETRv4-S は4件検出しました。「次の違い」を押すと、片方のモデルだけが検出した人物を拡大して表示します。どれも予測値です。7.4秒では YOLO26s が消火栓を人物として検出します。過去に調べた4本の映像から、新たに10秒ずつ切り出しました。
 
 駐車場の映像で**最大の差**を押すと、2.2秒の場面に移ります。対応する枠がないのはAが1件、Bが3件の計4件です。**次の違い**で3.4秒に進むと、検出数は同じでも、片方だけに映る検出枠がそれぞれ1件あります。**前の違い**で戻れます。差が最大の場面が複数ある場合は、**最大の差**を押すたびに順に切り替わります。

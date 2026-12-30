@@ -414,6 +414,9 @@ docs/images/guide/recall.ja.jpg
 docs/images/guide/recall.jpg
 docs/images/guide/recall.ko.jpg
 docs/images/guide/sha256.txt
+docs/images/handling.ja.jpg
+docs/images/handling.jpg
+docs/images/handling.ko.jpg
 docs/images/health.png
 docs/images/home-v2.png
 docs/images/incident/channels.ja.jpg
@@ -769,6 +772,7 @@ docs/zoom.ja.md
 docs/zoom.ko.md
 docs/zoom.md
 edge.py
+handling.test.mjs
 industry-aisle.test.mjs
 industry-evidence.test.mjs
 industry-pick.test.mjs
@@ -1066,6 +1070,16 @@ research/fusion.py
 research/gap_check.py
 research/gap_eval.cjs
 research/gap_results.json
+research/handling/README.md
+research/handling/bins.json
+research/handling/bins.py
+research/handling/frames.py
+research/handling/grip.py
+research/handling/numeric.py
+research/handling/parcels.py
+research/handling/requirements.txt
+research/handling/shelves.py
+research/handling/stow.py
 research/hare-plan.json
 research/hare_fetch.py
 research/hare_measure.py

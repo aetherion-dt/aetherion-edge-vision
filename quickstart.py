@@ -20,6 +20,10 @@ def public_path(url):
     # The allowlist is checked above. No other files in docs are served.
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
+    if name in ("handling-bins.mjs", "handling-core.mjs", "handling-cases.mjs"):
+        return file
+    if file.parent == ROOT / "media" / "handling" and file.suffix == ".bin":
+        return file
     if name in ("industry-evidence.mjs", "industry-range.mjs", "industry-pick.mjs", "industry-aisle.mjs", "industry-trace.mjs", "three-LICENSE.txt",
                 "research/industry-events.json", "research/motion-counts.json", "docs/images/watch-share.jpg", "sitemap.xml", "media/ceiling-bridge-04.png",
                 "favicon.ico", "favicon.svg", "apple-touch-icon.png"):

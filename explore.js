@@ -417,7 +417,7 @@
     );
     const description = tr(
       "Pick a question to find a demo. Browser AI, recorded model outputs and open research on distant people, hard hats, smoke, falls, traffic and multi-camera timing.",
-      "질문을 고르면 먼저 볼 데모를 알려 드립니다. 원거리 사람, 안전모, 화재, 낙상, 차량, 다중 카메라를 주제로 브라우저 AI와 저장된 검출 결과, 연구 자료를 찾아보세요.",
+      "궁금한 질문을 고르면 알맞은 데모를 추천합니다. 로봇이 물건을 놓친 순간부터 멀리 있는 사람, 안전모, 화재, 낙상, 차량까지 영상과 분석 결과를 함께 살펴보세요.",
       "質問を選ぶと、最初に見るデモが分かります。遠景の人物、ヘルメット、火災、転倒、車両、複数カメラの時刻を対象に、ブラウザ推論、保存済みの結果、研究資料を探せます。",
     );
     document.querySelector('meta[name="description"]').content = description;

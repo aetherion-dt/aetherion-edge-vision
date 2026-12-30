@@ -10,7 +10,7 @@ window.demoTasks = [
     aliases: "field desk 현장 영상 분석 現場映像の分析 parking hallway bridge YOLO26s RT-DETRv4-S 주차장 복도 교량 駐車場 廊下 橋 count counting how many people number difference disagree two models 인원 인원수 세기 세는 몇 명 차이 다르게 人数 数える 違い",
     text: [
       ["Where do two models disagree?", "Step through four videos and enlarge each person only one of two models marked."],
-      ["두 모델은 어디서 다르게 볼까요?", "영상 네 편에서 두 모델 중 한쪽만 표시한 사람을 장면마다 확대해 봅니다."],
+      ["두 모델의 판단은 어디서 갈릴까요?", "영상 네 편에서 두 모델 중 한쪽만 표시한 사람을 장면마다 확대해 봅니다."],
       ["2つのモデルはどこで違う？", "4本の映像で、片方のモデルだけが検出した人物を場面ごとに拡大して見ます。"],
     ],
   },
@@ -53,6 +53,19 @@ window.demoTasks = [
     ownPath: "zoom.html?view=local",
   },
   {
+    key: "handling",
+    to: "handling.html",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "ps",
+    aliases: "REBOOT Toyota HSR ARMBench Vulcan robot robot arm manipulation gripper recovery regrasp retry stow insert warehouse packaging defect shelf book drop RGB-D depth point cloud 3D 부품 로봇 집기 낙하 놓침 다시 잡기 집게 밀판 선반 적재 포장 파손 창고 물류 물류센터 책 상자 시도 실패 ロボット 部品 把持 落下 失敗 再試行 物流 倉庫 梱包 破損 棚",
+    text: [
+      ["Can the robot recover a dropped part?", "Follow 26 recorded cases. Compare a retry from two cameras, review shelf alerts, inspect packaging damage and replay measured tool paths."],
+      ["로봇이 놓친 부품을 다시 잡을 수 있을까요?", "실제 작업과 실험 26건을 살펴보세요. 로봇이 다시 시도하는 장면을 두 카메라로 비교하고, 포장이 벌어지거나 상품이 밀려난 순간을 찾을 수 있습니다."],
+      ["落とした部品をつかみ直せる？", "実験と倉庫の26事例。2台の映像で再試行を比較し、棚の異常や包装の破損、押し板の軌跡を確認できます。"],
+    ],
+  },
+  {
     key: "industry",
     to: "industry.html",
     tags: ["tracking", "channels"],
@@ -79,8 +92,8 @@ window.demoTasks = [
         "Slide between two renders of one warehouse. Zoom in on a person, run a detector here or explore all 16 camera views.",
       ],
       [
-        "양쪽 모두 3개, 같은 위치일까요?",
-        "같은 창고의 두 합성 장면을 밀어 보세요. 한 사람을 확대해 직접 추론하거나 16개 시점의 결과를 살펴볼 수 있습니다.",
+        "두 화면에 표시된 세 곳, 위치도 같을까요?",
+        "가운데 선을 움직여 같은 창고를 그린 두 장면을 비교해 보세요. 한 사람을 확대해 AI로 분석하거나 16개 시점의 결과를 볼 수 있습니다.",
       ],
       [
         "どちらも3件。同じ位置で見つかったのは？",
@@ -102,7 +115,7 @@ window.demoTasks = [
         "Run one detector on the full photo and four crops. Pick a box and compare two ways of merging the results.",
       ],
       [
-        "공사 현장의 작은 사람 찾기",
+        "공사 현장에서 멀리 있는 사람 찾기",
         "한 모델로 사진 전체와 네 조각을 분석합니다. 상자를 골라 결과를 합치는 방식에 따라 무엇이 달라지는지 보세요.",
       ],
       [
@@ -396,7 +409,7 @@ window.demoTasks = [
         "Compare how your browser reads the same file twice. Run one pose model on both inputs and zoom in on any unpaired boxes.",
       ],
       [
-        "같은 JPEG를 다르게 읽을까?",
+        "같은 JPEG 사진을 다르게 읽을 수 있을까요?",
         "브라우저가 같은 사진을 읽는 방식을 바꿔 보세요. 두 입력을 한 모델로 분석하고 한쪽에만 남은 자세 후보를 확대할 수 있습니다.",
       ],
       [
@@ -419,7 +432,7 @@ window.demoTasks = [
         "Compare the shoulder and hip estimates with human annotations. Hold the number of accepted poses constant.",
       ],
       [
-        "같은 자세가 반복되면 정확할까?",
+        "매번 같은 자세로 인식하면 정확한 걸까요?",
         "같은 수의 자세를 골랐을 때 어느 방법이 사람이 표시한 어깨와 골반 위치에 더 가까운지 확인합니다.",
       ],
       [
@@ -479,7 +492,7 @@ window.demoTasks = [
         "Compare a distant construction scene with a 3× crop over 250 frames. Pick a moment and run both models in your browser.",
       ],
       [
-        "4픽셀만 옮겨도 자세가 달라질까요?",
+        "사진을 4픽셀만 옮겨도 자세를 다르게 인식할까요?",
         "멀리서 찍은 공사 현장 250프레임에서 전체와 중앙 확대로 나온 결과를 비교하세요. 원하는 장면에서 두 모델을 직접 실행할 수 있습니다.",
       ],
       [
@@ -840,7 +853,7 @@ window.demoTasks = [
         "Compare a fixed time step with the recorded gaps. Check which one-second links changed.",
       ],
       [
-        "초당 세 장, 간격이 다르면?",
+        "1초에 세 장씩 봐도 간격에 따라 결과가 달라질까요?",
         "일정한 간격과 영상에 기록된 간격을 비교하고 1초 뒤의 연결 결과가 몇 쌍이나 달라졌는지 확인하세요.",
       ],
       [
@@ -1000,7 +1013,7 @@ window.demoTasks = [
       ],
       [
         "캠퍼스 두 방향에서 보기",
-        "같은 구간을 찍은 두 카메라로 작은 사람을 살펴봅니다. 전체 화면과 분할 화면을 바꿔 보세요.",
+        "같은 구간을 찍은 두 카메라로 작게 찍힌 사람을 살펴봅니다. 전체 화면과 분할 화면을 바꿔 보세요.",
       ],
       [
         "同じキャンパスを別の角度から",
@@ -1023,7 +1036,7 @@ window.demoTasks = [
       ],
       [
         "위에서 내려다본 주차장",
-        "화면을 나누는 방식과 점수 기준을 바꾸며 주차된 차 사이의 작은 사람을 찾아보세요.",
+        "화면을 나누는 방식과 점수 기준을 바꾸며 주차된 차 사이의 작게 찍힌 사람을 찾아보세요.",
       ],
       [
         "上空から見た駐車場",
@@ -1344,8 +1357,8 @@ window.demoTasks = [
         "Use synthetic coordinates or load pose JSON. Compare one frame with a history of the same joints.",
       ],
       [
-        "같은 관절 좌표로 두 규칙 비교",
-        "합성 좌표로 시작하거나 포즈 JSON을 엽니다. 한 프레임만 볼 때와 직전 움직임까지 볼 때의 차이를 확인하세요.",
+        "물건을 줍는 걸까요, 넘어지는 걸까요?",
+        "예시 동작을 고르거나 관절 좌표 파일(JSON)을 여세요. 한 장면만 볼 때와 직전 동작까지 볼 때 판정에 어떤 차이가 있는지 확인하세요.",
       ],
       [
         "同じ骨格で判定ルールを変える",
@@ -1522,7 +1535,7 @@ window.demoTasks = [
 window.demoQuestions = [
   {
     key: "compare",
-    ask: ["Where do two models disagree?", "두 모델은 어디서 다르게 볼까요?", "2つのモデルはどこで違う？"],
+    ask: ["Where do two models disagree?", "두 모델의 판단은 어디서 갈릴까요?", "2つのモデルはどこで違う？"],
     picks: ["watch", "compare", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
     words: "compare comparison versus vs difference differ disagree better best which two both side by side 비교 차이 다른 다르게 다른점 더 좋은 나은 좋나요 두개 比較 違い 差 比べる",
   },
@@ -1534,7 +1547,7 @@ window.demoQuestions = [
   },
   {
     key: "tracking",
-    ask: ["Does it follow the same person?", "가려졌다 나와도 같은 사람으로 볼까요?", "隠れた後も同じ人を追える？"],
+    ask: ["Does it follow the same person?", "잠시 가려졌던 사람을 다시 알아볼까요?", "隠れた後も同じ人を追える？"],
     picks: ["field", "occlusion", "after", "motion", "fiveIds", "trackers", "before", "intervals", "pair"],
     words: "",
   },
@@ -1565,7 +1578,7 @@ window.demoQuestions = [
   {
     key: "channels",
     ask: ["Can I watch several cameras?", "카메라 여러 대를 함께 볼 수 있나요?", "複数のカメラを一緒に見られる？"],
-    picks: ["desk", "industry", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
+    picks: ["desk", "industry", "handling", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
     words: "",
   },
   {

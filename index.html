@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="https://vision.atrn.ai/" />
     <meta property="og:url" content="https://vision.atrn.ai/" />
-    <title>Aetherion Edge Vision · 브라우저에서 같은 장면의 두 모델 비교</title>
+    <title>Aetherion Edge Vision · 같은 장면을 두 AI 모델로 비교하기</title>
     <script defer src="visits.js"></script>
     <meta
       name="description"
-      content="공개 예시와 브라우저 AI로 작업자별 안전모 확대와 미착용 후보를 비교하세요. 덤프트럭 10개 프레임의 판정 차이, 작은 사람 검출과 오탐을 확인하고 소스 코드로 재현할 수 있습니다."
+      content="로봇이 부품을 놓친 순간을 영상과 깊이 데이터로 확인하세요. 작업자의 안전모나 멀리 있는 사람을 두 AI 모델이 어떻게 찾는지도 비교할 수 있습니다."
     />
     <script>
       if (
@@ -32,13 +32,13 @@
     <main id="studio" translate="no">
       <h1>Aetherion Edge Vision · 컴퓨터 비전 모델 비교</h1>
       <p>
-        같은 프레임에서 검출 상자를 비교하고 브라우저 안에서 AI를 실행합니다.
+        같은 장면에서 두 AI 모델이 각각 어디를 표시했는지 비교해 보세요.
         웹캠과 로컬 영상은 업로드하지 않습니다. 실제 안전 판정용으로 검증하지
         않은 연구 도구입니다.
       </p>
       <p>
         덤프트럭 한 대를 비교한 10개 프레임에서 기준 상자와의 겹침이 0.50
-        이상이었던 경우는 YOLO11n 10개, YOLO26n 7개였습니다. 작은 사람 검출용
+        이상이었던 경우는 YOLO11n 10개, YOLO26n 7개였습니다. 멀리 있는 사람이 찍힌
         사진 300장을 별도로 평가한 결과도 볼 수 있습니다.
       </p>
       <nav>
@@ -109,15 +109,16 @@
         <a id="campusStudyLink" href="campus.html?lang=ko">두 카메라, 같은 15초 · 분할 방식을 바꿔 직접 검출 →</a>
         <a id="worksiteStudyLink" href="worksite.html?lang=ko">산업현장 9개 장면 · 사람 검출과 안전모 신호 확인 →</a>
         <a id="continuityStudyLink" href="continuity.html?lang=ko">1초 추적 · 중간 관측을 빼고 다섯 가지 연결 방식 비교 →</a>
+        <a id="handlingLink" href="handling.html?lang=ko#roll">로봇이 놓친 부품, 다시 잡을 수 있을까요? →</a>
         <a id="industryLink" href="industry.html?lang=ko">로봇은 케이블을 제대로 잡았을까요? →</a>
         <a id="motionStudyLink" href="motion.html?lang=ko">한 사람, 번호 다섯 개 · 이동 예측 전후를 비교하세요 →</a>
-        <a id="startStudyLink" href="tracker.html?lang=ko">추적기 6종 · 첫 화면을 두 번 주면 달라질까요? →</a>
+        <a id="startStudyLink" href="tracker.html?lang=ko">추적기 6종 비교 · 첫 장면을 두 번 분석하면 달라질까요? →</a>
       </div>
     </div>
     <footer class="foot">
       <nav id="moreDemos" aria-label="다른 데모 찾기" translate="no">
         <a href="explore.html?lang=ko">모든 데모 찾기 →</a>
-        <a href="explore.html?topic=people&amp;lang=ko">원거리 사람</a>
+        <a href="explore.html?topic=people&amp;lang=ko">멀리 있는 사람</a>
         <a href="explore.html?topic=fall&amp;lang=ko">낙상</a>
         <a href="explore.html?topic=fire&amp;lang=ko">화재와 연기</a>
         <a href="explore.html?topic=ppe&amp;lang=ko">안전모</a>

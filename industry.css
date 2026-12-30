@@ -564,3 +564,22 @@ html.day body {
     min-height: 0;
   }
 }
+
+#industry #handlingLink {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 620;
+  min-height: 32px;
+  line-height: 1.45;
+  text-underline-offset: .2em;
+}
+@media (max-width: 720px) {
+  #industry #handlingLink {
+    min-height: 40px;
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+}

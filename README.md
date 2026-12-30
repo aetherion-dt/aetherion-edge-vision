@@ -2,6 +2,28 @@
 
 **English**　·　[한국어](README.ko.md)　·　[日本語](README.ja.md)
 
+## Did the robot drop the bar or miss it?
+
+[**Watch the first attempt**](https://vision.atrn.ai/handling.html?lang=en#miss). The bar is to the right of the fingers, yet the model gives it 92 out of 100. Select **0.4 s later**. The tips meet with nothing between them, and the score falls to 3. Choose **Retry** to see the bar between the fingers.
+
+[![Wrist image, measured depth, and a chart of the visual score and finger motion at the same instant](docs/images/handling.jpg)](https://vision.atrn.ai/handling.html?lang=en#miss)
+
+Explore **26 cases** from research labs and warehouses across five tasks.
+
+| Task | What to look for |
+| --- | --- |
+| [Assembly](https://vision.atrn.ai/handling.html?lang=en#roll) | Use two camera angles and their depth readings to trace a cylinder as it rolls away after release. |
+| [Packaging](https://vision.atrn.ai/handling.html?lang=en#carton) | Use 2D motion arrows to distinguish a separating piece from the moving tote behind it. |
+| [Shelving](https://vision.atrn.ai/handling.html?lang=en#fall) | A book falls without an alert. Change the threshold and compare [a neighboring book moving](https://vision.atrn.ai/handling.html?lang=en#neighbour). |
+| [Stow](https://vision.atrn.ai/handling.html?lang=en#tin) | Choose a share of 72,652 jobs to inspect. The top 10% contain 3,342 failures and leave 6,877 unseen. |
+| [Robot paths](https://vision.atrn.ai/handling.html?lang=en#pouch) | Find the yellow pouch in three photos. Rotate and replay the arm and blade paths in 3D. |
+
+The wrist score estimates whether material appears between the fingers. A lift needs separate verification. Alerts and ranks are precomputed. Scene explanations and proposed checks are editorial. In the warehouse path examples, the three stills and trajectories belong to the same cycle, but individual poses have no verified photo timestamps.
+
+<sub>Screenshot adapted from REBOOT by Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou and Joseph Thekinen. Wrist frame with analysis overlay. [Sources and license terms](media/SOURCES.md) · [Methods and reproduction](research/handling/README.md)</sub>
+
+## Where do two detectors disagree?
+
 **[Compare four scenes ↗](https://vision.atrn.ai/watch.html?lang=en)**　At six seconds YOLO26s marks two people and RT-DETRv4-S marks four. Press Next difference to enlarge each person only one of them marked. These are predictions. At 7.4 seconds YOLO26s takes a fire hydrant for a person. The four 10-second excerpts come from previously studied recordings.
 
 **Largest gap** takes you to 2.2 s in the parking lot. Four boxes have no match across models (one from A and three from B). Use **Next difference** to see equal counts at 3.4 s with one unmatched box on each side. **Previous difference** takes you back. Repeated presses of **Largest gap** cycle through tied peaks.
