@@ -78,7 +78,7 @@ function labels() {
   );
   const title = t(
     "Factory and warehouse vision in 3D",
-    "공장과 물류센터의 3D 비전 분석",
+    "로봇은 케이블을 제대로 잡았을까요?",
     "工場・倉庫の3D映像分析",
   );
   document.title = title + " · Aetherion Edge Vision";
@@ -92,17 +92,17 @@ function labels() {
     [
       t(
         "One order. How many cartons did the robot lift?",
-        "한 상자를 주문했는데 로봇은 몇 개를 집었을까요?",
+        "주문은 상자 한 개인데, 로봇은 몇 개를 집었을까요?",
         "注文は1箱。ロボットが持ち上げたのは何箱？",
       ),
       t(
         "Can the robot still get through?",
-        "선반을 옮겨도 로봇이 지나갈 수 있을까요?",
+        "선반을 옮겨도 로봇이 통로를 지날 수 있을까요?",
         "棚を動かしてもロボットは通れる？",
       ),
       t(
         "Where did the line stop first?",
-        "상자가 쌓이기 전, 어디서 먼저 멈췄을까요?",
+        "상자가 쌓이기 전에 어디서 먼저 멈췄을까요?",
         "箱がたまる前、最初に止まったのはどこ？",
       ),
     ][id],
@@ -112,17 +112,17 @@ function labels() {
     [
       t(
         "Compare the overhead and side views at 6 s. Count the pink marks.",
-        "6초에서 위와 옆을 번갈아 보며 분홍색 표식을 세어 보세요.",
+        "6초 지점에서 위와 옆을 번갈아 보며 분홍색 표식을 세어 보세요.",
         "6秒の場面を真上と横から見て、ピンクの印を数えてみましょう。",
       ),
       t(
         "Move the rack, then check the narrowest estimate against 140 cm.",
-        "선반을 옮겨 보세요. 오차를 고려한 최소 폭이 140 cm 이상이어야 합니다.",
+        "선반을 움직여 보세요. 측정 오차를 감안해도 통로 폭이 140 cm 이상이어야 합니다.",
         "棚をずらし、誤差を含めた最小幅が140 cm以上か確認しましょう。",
       ),
       t(
         "Rewind to the first stop. Compare the gate log with the upstream camera.",
-        "첫 정지로 되감아 분기판 기록과 뒤쪽 카메라를 비교하세요.",
+        "처음 멈춘 순간으로 돌아가 분기판 기록과 뒤쪽 영상을 비교하세요.",
         "最初の停止まで戻り、ゲートの記録と上流の映像を比べましょう。",
       ),
     ][id],
@@ -164,7 +164,7 @@ function labels() {
   group("angles").forEach(
     (b) => (b.disabled = aisle || (mode === "offline" && pick)),
   );
-  write("type", t("3D simulation", "3D 모의 실험", "3Dシミュレーション"));
+  write("type", t("3D simulation", "3D 모의실험", "3Dシミュレーション"));
   document.querySelector(".transport span").textContent = t(
     "12 s",
     "12초",
@@ -178,14 +178,14 @@ function labels() {
   );
   $("scene").ariaLabel = t(
     "Drag or use arrows to rotate the 3D scene",
-    "드래그 또는 화살표 키로 3D 장면 회전",
+    "드래그하거나 방향키를 눌러 3D 장면을 돌리세요.",
     "ドラッグまたは矢印キーで3Dシーンを回転",
   );
   $("camera").ariaLabel = group("angles")[camera].textContent;
   $("plus").ariaLabel = t("Zoom in", "확대", "拡大");
   $("minus").ariaLabel = t("Zoom out", "축소", "縮小");
   write("home", t("Reset view", "시점 초기화", "視点を戻す"));
-  write("lost", t("No camera signal", "영상 수신 끊김", "映像なし"));
+  write("lost", t("No camera signal", "영상이 끊겼습니다", "映像なし"));
   $("lost").hidden = mode !== "offline" || id === 2;
   $("calibration").hidden = !aisle;
   $("tracks").hidden = id !== 2;
@@ -197,7 +197,7 @@ function labels() {
     "how",
     t(
       "How to read this simulation and its limits",
-      "분석 방법과 모의 실험의 한계",
+      "분석 방법과 모의실험의 한계",
       "分析方法とシミュレーションの限界",
     ),
   );
@@ -206,24 +206,24 @@ function labels() {
     [
       t(
         "At 6 s the side camera counts visible marks by color, size and spacing. It cannot read product IDs or exclude a completely hidden carton.",
-        "6초 시점의 측면 영상에서 색·크기·간격으로 표식을 셉니다. 상품 번호를 읽거나 완전히 가려진 상자를 찾아내지는 못합니다.",
+        "6초 지점의 옆면 영상에서 색과 크기, 간격으로 표식을 셉니다. 상품 번호는 읽지 못하며 완전히 가려진 상자는 보이지 않습니다.",
         "6秒時点の側面画像から色・大きさ・間隔で印を数えます。品番の識別や完全に隠れた箱の検出はできません。",
       ),
       t(
         "Teal lines show the original rack. The gap between pink strips is measured in a calibrated overhead image. Body 120 cm, allowance 10 cm per side. This checks straight clearance only.",
-        "청록색 선은 원래 선반 위치입니다. 보정된 천장 영상에서 두 분홍색 선 사이를 잽니다. 로봇 폭 120 cm에 양쪽 10 cm씩을 더한 직선 통로만 비교합니다.",
+        "청록색 선은 선반의 원래 위치입니다. 보정한 천장 영상에서 분홍색 두 선 사이를 잽니다. 직선 통로에서 로봇 폭 120 cm에 좌우 여유 10 cm씩을 더해 비교합니다.",
         "青緑の線は元の棚位置です。補正済みの天井画像でピンクの線の間隔を測り、車幅120 cmに左右各10 cmを加えた直線区間のみを比較します。",
       ),
       t(
         "Four simulated tracks sampled at 10 Hz. A stop requires 0.5 s within 1 cm. A gate timeout in the preceding second is a lead only. No video tracking or confirmed failure diagnosis.",
-        "가상 상자 4개의 위치를 초당 10회 기록합니다. 0.5초 동안 기준점에서 1 cm 안에 머물면 정지로 판정합니다. 직전 1초의 응답 지연은 단서입니다. 실제 영상 추적이나 설비 고장 확진 기능은 없습니다.",
+        "가상 상자 4개의 위치를 초당 10회 기록합니다. 상자가 0.5초 동안 기준점에서 1 cm 안에 머물면 정지로 봅니다. 직전 1초의 응답 지연은 참고용입니다. 실제 영상을 추적하거나 설비 고장을 진단하지 않습니다.",
         "仮想の箱4個の位置を毎秒10回記録し、0.5秒間、基準から1 cm以内に留まると停止と判定します。直前1秒の応答遅れは手がかりです。実映像の追跡や故障の断定はできません。",
       ),
     ][id] +
       " " +
       t(
         "Synthetic data only. No equipment control.",
-        "모든 입력은 합성이며 실제 장비를 제어하지 않습니다.",
+        "모든 장면과 입력은 합성입니다. 실제 장비를 제어하지 않습니다.",
         "すべて合成データで、実機の制御は行いません。",
       ),
   );
@@ -279,7 +279,7 @@ function evidence() {
         unknown,
         t(
           "A lower carton can be hidden. Check the side view at 6 s.",
-          "아래 상자가 가려질 수 있습니다. 6초에서 옆면을 확인하세요.",
+          "아래 상자가 가려질 수 있습니다. 6초 지점에서 옆면을 보세요.",
           "下の箱は隠れます。6秒で側面を確認してください。",
         ),
       );
@@ -301,7 +301,7 @@ function evidence() {
         t("2 marks · recheck", "표식 2개 · 재검사", "印が2つ · 再確認"),
         t(
           "One carton was requested. Check the stack before updating inventory.",
-          "주문은 한 개입니다. 재고를 차감하기 전에 겹친 상자를 분리해 확인합니다.",
+          "주문 수량은 한 개입니다. 재고에서 빼기 전에 겹친 상자를 분리해 확인하세요.",
           "注文は1箱です。在庫を更新する前に、重なった箱を分けて確認します。",
         ),
       );
@@ -312,7 +312,7 @@ function evidence() {
         t("1 mark visible", "표식 1개 확인", "見える印は1つ"),
         t(
           "The visible count matches the order. Hidden items remain possible.",
-          "보이는 수량은 주문과 같습니다. 완전히 가려진 물품은 구별할 수 없습니다.",
+          "보이는 수량은 주문과 맞습니다. 완전히 가려진 물건은 확인할 수 없습니다.",
           "見える数は注文と一致します。完全に隠れた箱は判別できません。",
         ),
       );
@@ -350,7 +350,7 @@ function evidence() {
     state === "fits"
       ? t(
           "The lower bound fits. Play to watch the robot pass.",
-          "최소 폭도 충분합니다. 재생하면 로봇이 지나갑니다.",
+          "가장 좁은 곳도 폭이 충분합니다. 재생을 눌러 로봇이 지나가는 모습을 보세요.",
           "最小幅でも通れます。再生して確認してください。",
         )
       : state === "blocked"
@@ -365,7 +365,7 @@ function evidence() {
             "The interval spans " +
               requiredCm +
               " cm. Reduce measurement error or widen the gap.",
-            "오차에 따라 통과 여부가 달라집니다. 오차를 줄이거나 통로를 넓혀 보세요.",
+            "측정 오차에 따라 결과가 달라집니다. 오차를 줄이거나 통로를 넓혀 보세요.",
             "誤差で結果が変わります。誤差を減らすか、通路を広げてください。",
           );
   return reading(
@@ -401,7 +401,7 @@ function trace() {
     "traceKey",
     t(
       "Distance along belt · 4 tracks · teal leads",
-      "이송 위치 · 상자 4개 · 청록색이 선두",
+      "상자 4개의 이동 경로 · 맨 앞은 청록색",
       "搬送位置 · 4箱 · 青緑が先頭",
     ),
   );
@@ -444,7 +444,7 @@ function trace() {
       return reading(
         "ok",
         metric,
-        t("No sustained stop", "지속 정지 없음", "停止なし"),
+        t("No sustained stop", "계속 멈춘 상자 없음", "停止なし"),
         t(
           "All four tracked cartons passed the gate.",
           "추적한 상자 네 개가 분기판을 지났습니다.",
@@ -474,12 +474,12 @@ function trace() {
     candidate
       ? t(
           "The gate did not confirm opening before the first stop. Inspect it first. Cause unconfirmed.",
-          "첫 정지 전 열림 응답이 없었습니다. 분기판부터 확인하세요. 원인은 미확정입니다.",
+          "처음 멈추기 전에 분기판이 열렸다는 응답이 없었습니다. 분기판부터 확인하세요. 원인은 아직 알 수 없습니다.",
           "最初の停止前に開応答がありません。まずゲートを点検。原因は未確定です。",
         )
       : t(
           "The lead carton stopped first. The cause is unknown without a matching log.",
-          "선두 상자가 먼저 멈췄습니다. 대응하는 기록이 없어 원인을 좁힐 수 없습니다.",
+          "맨 앞 상자가 먼저 멈췄습니다. 같은 시각의 설비 기록이 없어 원인을 좁히기 어렵습니다.",
           "先頭の箱が最初に停止。対応する記録がなく原因を絞れません。",
         ),
   );
@@ -629,7 +629,7 @@ function modeLabels() {
     "observed",
     scene === "aisle"
       ? t("Footage + 3D", "실제 영상 + 3D", "実映像＋3D")
-      : t("Warehouse", "창고 영상", "倉庫映像"),
+      : t("Warehouse", "작업 기록", "倉庫映像"),
   );
   write("simulated", t("Simulation", "조건 실험", "シミュレーション"));
   $("rgbd").setAttribute("aria-pressed", inDepth);

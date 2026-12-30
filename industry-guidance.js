@@ -7,8 +7,8 @@ export const phaseName = (n) =>
   [
     t("Pick", "집기", "把持"),
     t("Handoff", "인계", "受け渡し"),
-    t("Sorting move", "분류 이동", "仕分け移動"),
-  ][n] || t("Unmarked", "표시 없음", "記録なし");
+    t("Sorting move", "분류함으로 이동", "仕分け移動"),
+  ][n] || t("Unmarked", "기록 없음", "記録なし");
 
 export function scenarios() {
   return {
@@ -18,7 +18,7 @@ export function scenarios() {
       from: 478,
       to: 560,
       marks: [
-        [492, t("Close", "첫 집기", "つかむ")],
+        [492, t("Close", "첫 시도", "つかむ")],
         [540, t("Reopen", "다시 열림", "開き直す")],
         [662, t("Retry", "재시도", "再試行")],
         [760, t("Lift", "들어 올림", "持ち上げ")],
@@ -32,7 +32,7 @@ export function scenarios() {
       marks: [
         [300, t("Approach", "접근", "接近")],
         [348, t("Close", "집기", "つかむ")],
-        [394, t("Rise", "상승", "上昇")],
+        [394, t("Rise", "올리기", "上昇")],
         [444, t("Lift", "들어 올림", "持ち上げ")],
       ],
     },
@@ -43,7 +43,7 @@ export function scenarios() {
       to: 1004,
       marks: [
         [900, t("Align", "접근", "接近")],
-        [938, t("Grip", "양손 집기", "両腕で把持")],
+        [938, t("Grip", "건네는 순간", "両腕で把持")],
         [982, t("Slip", "이탈", "落下")],
         [1048, t("After", "낙하 이후", "落下後")],
       ],
@@ -74,17 +74,17 @@ export function diagnosis(r, a) {
       "alert",
       t(
         "Cable slipped during handoff",
-        "인계 중 케이블 이탈 의심",
+        "케이블을 건네다 놓친 것 같습니다",
         "受け渡し中にケーブルが落下した可能性",
       ),
       t(
         `The right jaw stayed at ${mm(e.gap)}. In ${delay} s, near-depth coverage fell from ${e.before}% to ${e.after}%. A dark region moved down ${e.shift} px between the last two front frames.`,
-        `오른쪽 집게는 ${mm(e.gap)}를 유지했습니다. ${delay}초 만에 근거리 비율이 ${e.before}%에서 ${e.after}%로 줄었습니다. 정면 영상의 마지막 두 장에서 어두운 영역이 ${e.shift}px 내려갔습니다.`,
+        `오른쪽 집게는 ${mm(e.gap)} 간격을 유지했지만, 집게 끝에 가까운 물체가 차지한 비율은 ${delay}초 만에 ${e.before}%에서 ${e.after}%로 줄었습니다. 정면 영상에서도 검은 윤곽이 한 프레임 사이에 ${e.shift} px 아래로 움직였습니다.`,
         `右の開きは${mm(e.gap)}のまま。${delay}秒で近距離の割合が${e.before}%から${e.after}%に下がり、正面映像の暗い領域が${e.shift}px下がりました。`,
       ),
       t(
         "Leave the delivery uncounted. Review the right grip before the left releases and check the source bin.",
-        "분류 완료 처리를 보류하세요. 왼쪽 집게가 열리기 직전 오른쪽 집게의 접촉 위치와 원래 통을 확인하세요.",
+        "분류를 마쳤다고 기록하기 전에 원래 통에 케이블이 떨어졌는지 확인하세요. 직전 장면에서 오른쪽 집게가 어디를 잡았는지 살펴보세요.",
         "仕分け完了の記録を保留。左が離す前の右の把持位置と元の箱を確認してください。",
       ),
     ];
@@ -95,7 +95,7 @@ export function diagnosis(r, a) {
         "",
         t(
           "Approaching the pile",
-          "케이블 더미에 접근 중",
+          "케이블 더미로 다가갑니다",
           "ケーブルの山に接近中",
         ),
         t(
@@ -105,7 +105,7 @@ export function diagnosis(r, a) {
         ),
         t(
           "Play through closure. Check whether the cable rises clear of the bin.",
-          "재생해서 집게가 닫힌 뒤 케이블이 통 위로 올라오는지 보세요.",
+          "재생을 누르고 케이블이 통 밖으로 따라 나오는지 보세요.",
           "再生して、閉じた後にケーブルが箱の上まで上がるか確認します。",
         ),
       ];
@@ -114,17 +114,17 @@ export function diagnosis(r, a) {
         "wait",
         t(
           "Closed, lift unconfirmed",
-          "집게는 닫혔지만 아직 집기 미확인",
+          "케이블을 잡았는지 아직 보이지 않습니다",
           "閉じても持ち上げは未確認",
         ),
         t(
           `Left opening ${mm(r.gap[0])}. Upward travel so far: ${rise}. The pile obscures the tip.`,
-          `왼쪽 간격 ${mm(r.gap[0])}. 간격이 42 mm 이하로 좁아진 뒤 위로 ${rise} 움직였습니다. 케이블 더미가 집게 끝을 가립니다.`,
+          `왼쪽 집게 간격은 ${mm(r.gap[0])}입니다. 간격이 42 mm 이하가 된 뒤 집게가 ${rise} 올라왔습니다. 케이블 더미가 집게 끝을 가립니다.`,
           `左の開きは${mm(r.gap[0])}。閉じ始めてからの上昇は${rise}で、先端は山に隠れています。`,
         ),
         t(
           "Check the next frames before logging a pick.",
-          "집기 완료를 기록하기 전에 다음 장면에서 물체가 따라오는지 보세요.",
+          "로봇팔이 올라갈 때 케이블도 함께 움직이는지 지켜보세요.",
           "把持を記録する前に次の場面で物体がついてくるか確認します。",
         ),
       ];
@@ -133,7 +133,7 @@ export function diagnosis(r, a) {
         "alert",
         t(
           "Reopened inside the bin",
-          "통 안에서 다시 열린 집게",
+          "집게가 통 안에서 다시 열렸습니다",
           "箱の中で再び開きました",
         ),
         t(
@@ -143,7 +143,7 @@ export function diagnosis(r, a) {
         ),
         t(
           "Do not count this closure. Review the next contact point and lift.",
-          "이번 닫힘은 집기 횟수에서 제외하세요. 다음 접촉 위치와 들어 올린 높이를 비교하세요.",
+          "이번에는 케이블을 들어 올리지 못했습니다. 다음 시도에서 로봇이 잡는 위치와 들어 올리는 높이를 비교해 보세요.",
           "今回は数えず、次の接触位置と持ち上げた高さを比較します。",
         ),
       ];
@@ -157,12 +157,12 @@ export function diagnosis(r, a) {
         ),
         t(
           `The left tip rose ${rise}. The wrist image, nearby depth and front silhouette agree for at least three samples.`,
-          `왼쪽 집게 끝이 ${rise} 올라왔습니다. 손목 영상·근거리 깊이·정면 윤곽이 세 시점 이상 일치합니다.`,
+          `왼쪽 집게가 ${rise} 올라왔습니다. 세 번 이상 손목 영상과 깊이값, 정면 영상 모두에서 케이블이 따라 움직이는 것을 확인했습니다.`,
           `左の先端が${rise}上昇。手首映像、近距離の奥行き、正面の輪郭が3時点以上一致しました。`,
         ),
         t(
           "Inspect the handoff next. A lift alone cannot confirm delivery.",
-          "이제 오른손으로 건넨 뒤에도 케이블이 남는지 확인하세요.",
+          "오른쪽 집게로 건넨 뒤에도 케이블이 남아 있는지 보세요.",
           "次は右に渡した後もケーブルが残っているか確認します。",
         ),
       ];
@@ -173,17 +173,17 @@ export function diagnosis(r, a) {
         "wait",
         t(
           "Cross-check the lift",
-          "들어 올린 물체를 확인할 차례",
+          "케이블도 함께 올라왔을까요?",
           "持ち上げた物を照合中",
         ),
         t(
           `Upward travel reached ${rise}. The views have not confirmed the same object for three samples.`,
-          `최대 상향 이동은 ${rise}입니다. 두 영상에서 물체가 함께 올라오는지 세 시점 연속 확인하지 못했습니다.`,
+          `집게는 최대 ${rise} 올라갔습니다. 두 영상에서 케이블이 따라 올라오는 모습이 세 시점 연속으로 보이지는 않았습니다.`,
           `最大上昇は${rise}。物体の上昇は両方の映像で3時点連続では確認できていません。`,
         ),
         t(
           "Check the wrist and the area below the left tip once the bin clears.",
-          "통 가장자리를 벗어나면 왼손 영상과 집게 아래 윤곽을 대조하세요.",
+          "집게가 통을 벗어나면 왼쪽 손목 영상과 정면에 보이는 집게 아래 윤곽을 비교하세요.",
           "箱の縁を越えたら、左手首の映像と先端の下の輪郭を照合します。",
         ),
       ];
@@ -192,7 +192,7 @@ export function diagnosis(r, a) {
         "",
         t(
           "Two arms line up",
-          "두 로봇팔이 케이블을 주고받을 위치로 이동 중",
+          "두 팔이 케이블을 주고받으러 다가갑니다",
           "両腕が受け渡し位置へ移動中",
         ),
         t(
@@ -202,7 +202,7 @@ export function diagnosis(r, a) {
         ),
         t(
           "Watch the right wrist as the other arm lets go.",
-          "왼손이 놓는 순간 오른손에 케이블이 남는지 보세요.",
+          "왼쪽 집게가 열릴 때 오른쪽에 케이블이 남는지 보세요.",
           "左が離した瞬間、右にケーブルが残るか見ます。",
         ),
       ];
@@ -211,17 +211,17 @@ export function diagnosis(r, a) {
         "wait",
         t(
           "Two jaws, one cable",
-          "오른손이 잡아도 인계는 아직 진행 중",
+          "오른쪽 로봇팔이 케이블을 잘 받았을까요?",
           "右がつかんでも受け渡しは途中です",
         ),
         t(
           `Right jaw ${gap} · near-depth coverage ${pct(r.rightRange[0])}. Contact alone does not show load support.`,
-          `오른쪽 집게 간격 ${gap}, 근거리 비율 ${pct(r.rightRange[0])}. 케이블이 보여도 하중을 지탱하는지는 알 수 없습니다.`,
+          `오른쪽 집게 간격은 ${gap}, 근거리 픽셀 비율은 ${pct(r.rightRange[0])}입니다. 케이블이 보여도 집게가 무게를 받치는지는 알 수 없습니다.`,
           `右の開き${gap}、近距離の割合${pct(r.rightRange[0])}。接触だけでは荷重を支えられるか分かりません。`,
         ),
         t(
           "Play the handoff slowly. Look below the jaws when the left one opens.",
-          "느린 재생으로 왼손이 열릴 때 집게 아래를 보세요.",
+          "천천히 재생하면서 왼쪽 집게가 열리는 순간 두 집게 아래를 보세요.",
           "スロー再生で左が開くときに先端の下を見てください。",
         ),
       ];
@@ -231,17 +231,17 @@ export function diagnosis(r, a) {
         "wait",
         t(
           "Handoff needs a second check",
-          "인계 여부를 추가로 확인하세요",
+          "케이블을 건넸는지 더 확인해야 합니다",
           "受け渡しの再確認が必要です",
         ),
         t(
           "One view cannot distinguish a slipping cable from a blocked or missing reading.",
-          "한쪽 단서만으로는 케이블 이탈과 가림·측정 누락을 구분하기 어렵습니다.",
+          "한쪽 영상만으로는 케이블이 빠졌는지, 가려졌는지, 측정이 누락됐는지 구분하기 어렵습니다.",
           "一方向だけでは落下と遮蔽、欠測を区別できません。",
         ),
         t(
           "Compare both cameras before counting the transfer.",
-          "두 영상을 함께 확인할 때까지 완료 처리를 보류하세요.",
+          "두 영상을 모두 확인할 때까지 완료로 세지 마세요.",
           "両方の映像を確認するまで完了の記録を保留します。",
         ),
       ];
@@ -250,12 +250,12 @@ export function diagnosis(r, a) {
         "good",
         t(
           "The right arm retains the cable",
-          "왼쪽이 놓은 뒤에도 케이블이 오른쪽에 남았습니다",
+          "왼쪽 집게가 놓은 뒤에도 오른쪽에 케이블이 남았습니다",
           "左が離しても右に残っています",
         ),
         t(
           `Right wrist shows a cable pattern and ${pct(r.rightRange[0])} near-depth coverage after release.`,
-          `왼손이 열린 뒤에도 오른손 영상에 케이블 무늬가 보입니다. 근거리 비율은 ${pct(r.rightRange[0])}입니다.`,
+          `왼쪽 집게가 열린 뒤에도 오른쪽 손목 영상에 케이블 무늬가 보입니다. 근거리 픽셀 비율은 ${pct(r.rightRange[0])}입니다.`,
           `左が開いた後も右手首にはケーブルが映り、近距離の割合は${pct(r.rightRange[0])}です。`,
         ),
         t(
@@ -270,17 +270,17 @@ export function diagnosis(r, a) {
         "wait",
         t(
           "Check the destination",
-          "목적지에 도착했는지 확인 중",
+          "케이블이 분류함에 들어갔을까요?",
           "投入先を確認中",
         ),
         t(
           "The right arm reached the target area. The dark area inside the bin must change and persist.",
-          "오른손이 목표 위치로 이동했습니다. 분류함 안에 새로 생긴 어두운 영역이 유지되는지 확인합니다.",
+          "오른팔이 분류함 위로 이동했습니다. 통 안에 새로 생긴 검은 부분이 계속 보이는지 확인하세요.",
           "右腕が目標位置に到達。箱の中の新しい暗い領域が残るかを調べます。",
         ),
         t(
           "Compare the bin before and after release.",
-          "오른손을 열기 전후의 분류함을 비교하세요.",
+          "오른쪽 집게가 열리기 전과 후를 비교하세요.",
           "右を開く前後の箱を比較します。",
         ),
       ];
@@ -294,7 +294,7 @@ export function diagnosis(r, a) {
         ),
         t(
           `The dark area rose from ${pct(a.base)} to ${pct(r.binDark)} of the marked bin region in the front view. The increase persisted after release.`,
-          `오른손이 열린 뒤 정면 영상에서 분류함의 어두운 부분이 ${pct(a.base)}에서 ${pct(r.binDark)}로 늘고 변화가 유지됐습니다.`,
+          `오른쪽 집게가 열린 뒤 정면 영상에서 분류함의 검은 면적이 ${pct(a.base)}에서 ${pct(r.binDark)}로 늘어난 채 유지됐습니다.`,
           `右が開いた後、正面の箱の枠内の暗い部分が${pct(a.base)}から${pct(r.binDark)}に増え、変化が続きました。`,
         ),
         t(
@@ -313,7 +313,7 @@ export function why(pick, r, a) {
     if (a.state === "lift")
       return t(
         "Once the tip clears the bin, the front and wrist views agree. A narrow jaw alone would also count empty closures.",
-        "통을 벗어난 뒤 정면과 손목 영상이 일치합니다. 간격만 보면 빈 채로 닫힌 집게도 집기로 셀 수 있습니다.",
+        "집게가 통을 벗어나자 두 영상에서 모두 케이블이 보입니다. 집게 사이의 간격만 보면 빈손으로 올라온 시도까지 성공으로 셀 수 있습니다.",
         "箱の上で正面と手首映像が一致。開きだけでは空振りも把持として数えてしまいます。",
       );
     return t(
@@ -325,12 +325,12 @@ export function why(pick, r, a) {
   if (a.loss)
     return t(
       `${a.loss.noReturn}% of wrist depths were missing at the alert. The second camera independently caught downward motion. A loose grip, misalignment or slip cannot be distinguished here.`,
-      `경고 시 손목 깊이의 ${a.loss.noReturn}%가 누락됐지만, 정면에서도 아래로 움직인 흔적이 보입니다. 파지력 부족인지, 위치가 어긋났는지는 이 기록만으로 단정할 수 없습니다.`,
+      `경고가 뜰 때 손목 영상의 깊이값 중 ${a.loss.noReturn}%가 빠졌지만, 정면에서도 물체가 내려가는 모습이 보입니다. 집는 힘이 약했는지, 위치가 어긋났는지는 알 수 없습니다.`,
       `警告時の手首の深度は${a.loss.noReturn}%が欠測。正面にも下向きの動きがあります。把持力不足や位置ずれなどの原因は特定できません。`,
     );
   return t(
     `The phase model sees arm motion. The wrist image is ${age.toFixed(1)} ms from this row. Check for material after release and a persistent change inside the bin.`,
-    `단계 모델은 팔의 움직임을 읽습니다. 손목 영상과 기록 시차는 ${age.toFixed(1)}ms입니다. 인계 뒤 케이블이 남았는지, 통 안이 달라졌는지는 따로 확인합니다.`,
+    `AI는 팔의 움직임으로 작업 단계를 추정합니다. 손목 영상과 기록의 시차는 ${age.toFixed(1)} ms입니다. 케이블을 건넸는지, 통 안이 달라졌는지는 따로 확인하세요.`,
     `段階モデルは腕の動きを見ます。手首映像と記録のずれは${age.toFixed(1)}ms。受け渡し後の物体と箱の変化を別に確認します。`,
   );
 }
@@ -338,12 +338,12 @@ export function why(pick, r, a) {
 export function liveState(state) {
   const states = {
     aim: t("Approach", "접근 중", "接近"),
-    closed: t("Grip?", "집기 미확인", "把持未確認"),
+    closed: t("Grip?", "아직 안 보임", "把持未確認"),
     retry: t("Retry", "다시 열림", "開き直し"),
     open: t("Open", "집게 열림", "開く"),
     lift: t("Lift seen", "들어 올림", "持ち上げ"),
-    check: t("Check lift", "집기 확인 중", "把持確認中"),
-    hidden: t("Unsure", "증거 부족", "根拠不足"),
+    check: t("Check lift", "확인 중", "把持確認中"),
+    hidden: t("Unsure", "단서 부족", "根拠不足"),
     approach: t("Aligning", "정렬 중", "位置合わせ"),
     contact: t("Contact", "인계 중", "受け渡し中"),
     inspect: t("Check", "확인 필요", "要確認"),
@@ -352,7 +352,7 @@ export function liveState(state) {
     carry: t("Carrying", "운반 중", "運搬中"),
     above: t("Over bin", "분류함 위", "箱の上"),
     verify: t("Check bin", "투입 확인 중", "投入確認中"),
-    land: t("Bin change", "투입 단서", "投入の兆候"),
+    land: t("Bin change", "투입 흔적", "投入の兆候"),
   };
   return states[state] || t("Review", "분석 중", "確認中");
 }
@@ -364,13 +364,13 @@ export function checkpoints(take) {
       return [
         [508, 2, t("First grip", "첫 접촉", "最初の接触")],
         [540, 0, t("Reopened", "다시 열린 순간", "開いた瞬間")],
-        [760, 0, t("Lifted", "들림 확인", "持ち上げ確認")],
+        [760, 0, t("Lifted", "들어 올린 순간", "持ち上げ確認")],
       ];
     case "carry":
       return [
         [364, 2, t("Contact", "접촉 위치", "接触位置")],
         [408, 2, t("Retention", "유지 여부", "保持の確認")],
-        [444, 0, t("Lifted", "들림 확인", "持ち上げ確認")],
+        [444, 0, t("Lifted", "들어 올린 순간", "持ち上げ確認")],
       ];
     case "drop":
       return [
@@ -417,7 +417,7 @@ export function tour(take) {
       ),
       t(
         "It reopened after rising just 8 mm. Do not count this closure.",
-        "8 mm만 올라가고 다시 열렸습니다. 이때 완료로 세면 중복입니다.",
+        "집게가 8 mm만 올라가고 다시 열렸습니다. 이번 시도까지 세면 한 번 더 집은 것으로 기록됩니다.",
         "上昇は8 mmで開き直しました。この動作は数えません。",
       ),
     ],
@@ -432,7 +432,7 @@ export function tour(take) {
       ),
       t(
         "The gap narrows again. Look for upward motion with the cable.",
-        "다시 좁아졌습니다. 이제 케이블도 따라 올라가는지 확인하세요.",
+        "로봇이 다시 시도합니다. 이번에는 케이블도 따라 올라올까요?",
         "再び閉じました。ケーブルも一緒に上がるか見てください。",
       ),
     ],
@@ -447,7 +447,7 @@ export function tour(take) {
       ),
       t(
         "One lift, not two. The next check is the handoff.",
-        "두 번 닫혔지만 한 번만 들어 올렸습니다. 인계 과정을 확인하세요.",
+        "두 번째 시도에서 케이블을 들어 올렸습니다. 이제 다른 팔에 잘 건네는지 보세요.",
         "閉じたのは2回、持ち上げは1回。受け渡しに進みます。",
       ),
     ],
@@ -466,7 +466,7 @@ export function tour(take) {
         ),
         t(
           "The cable is visible. A wrist view alone cannot confirm the lift.",
-          "케이블이 보이지만 손목 영상만으로는 들렸는지 알 수 없습니다.",
+          "손목 영상에 케이블이 보입니다. 이 장면만으로는 들어 올렸는지 알 수 없습니다.",
           "ケーブルは見えても手首だけでは持ち上げは分かりません。",
         ),
       ],
@@ -514,7 +514,7 @@ export function tour(take) {
         ),
         t(
           "84% of the patch has a near return. Check it again as the left opens.",
-          "가까운 물체가 잡힌 픽셀이 84%입니다. 왼쪽이 열릴 때를 보세요.",
+          "표시 영역에서 가까운 물체가 보이는 픽셀은 84%입니다. 왼쪽 집게가 열릴 때를 보세요.",
           "近距離の画素は84%。左が開く時を見ます。",
         ),
       ],
@@ -529,7 +529,7 @@ export function tour(take) {
         ),
         t(
           "The dark region moved down 98 px. The right gap stayed at 20 mm.",
-          "검은 영역이 98 px 내려갔습니다. 오른쪽 간격은 여전히 20 mm입니다.",
+          "검은 부분이 98 px 내려갔는데 오른쪽 집게 간격은 여전히 20 mm입니다.",
           "黒い領域が98 px下降。右の開きは20 mmのままです。",
         ),
       ],
@@ -539,12 +539,12 @@ export function tour(take) {
         3,
         t(
           "Replay the same moment from the wrist.",
-          "같은 순간을 오른손에서 다시 봅니다.",
+          "같은 순간을 오른쪽 손목 영상으로 다시 보세요.",
           "同じ瞬間を右手首から見ます。",
         ),
         t(
           "Near returns fell to 20%. Depth alone is uncertain, but the front view also shows a fall.",
-          "근거리 비율은 20%로 줄었습니다. 깊이 누락도 크지만 정면에 낙하 단서가 있습니다.",
+          "근거리 픽셀 비율은 20%로 줄었습니다. 깊이값이 많이 빠졌지만 정면에서도 물체가 떨어지는 모습이 보입니다.",
           "近距離は20%に低下。欠測は多いものの正面でも落下の兆候があります。",
         ),
       ],
@@ -559,7 +559,7 @@ export function tour(take) {
         ),
         t(
           "Keep the delivery on hold. Recheck the receiving contact and source bin before another transfer.",
-          "분류 완료를 보류하세요. 다음 인계 전 오른쪽 집게가 닿은 위치와 원래 통을 확인하세요.",
+          "분류 완료로 세지 마세요. 다음 인계 전에 오른쪽 집게가 닿았던 곳과 원래 통을 확인하세요.",
           "完了を保留。再開前に右の接触位置と元の箱を確認します。",
         ),
       ],
@@ -591,7 +591,7 @@ export function tour(take) {
       ),
       t(
         "The wrist view still shows the cable. Verify the bin next.",
-        "손목에 케이블이 계속 보입니다. 이번에는 목적지를 확인하세요.",
+        "오른쪽 손목 영상에 케이블이 계속 보입니다. 이제 분류함을 확인하세요.",
         "手首映像に残っています。次は投入先を確認します。",
       ),
     ],
@@ -601,7 +601,7 @@ export function tour(take) {
       0,
       t(
         "Find the marked region in the receiving bin.",
-        "받는 통 안에 표시된 영역을 보세요.",
+        "분류함 안에 표시한 곳을 보세요.",
         "受け取り側の箱の枠を見ます。",
       ),
       t(
@@ -616,7 +616,7 @@ export function tour(take) {
       0,
       t(
         "Watch for a change that persists.",
-        "투입 후에도 변화가 남는지 보세요.",
+        "집게가 떠난 뒤에도 통 안이 달라 보이나요?",
         "投入後も変化が続くか見ます。",
       ),
       t(

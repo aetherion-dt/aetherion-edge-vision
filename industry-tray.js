@@ -21,7 +21,7 @@ function layout() {
   const before = t("Before", "작업 전", "作業前"),
     after = t("After", "작업 후", "作業後");
   return `<div class="trayHeader"><h2 id="trayTitle">${question}</h2>${button("trayClose", "×", 'autofocus aria-label="' + t("Close", "닫기", "閉じる") + '"')}</div>
- <div id="trayIntro" role="status">${t("Loading overhead evidence…", "상단 카메라 기록을 불러오는 중…", "俯瞰映像を読み込み中…")}</div>
+ <div id="trayIntro" role="status">${t("Loading overhead evidence…", "위에서 찍은 영상을 불러오는 중…", "俯瞰映像を読み込み中…")}</div>
  <div id="trayBody" hidden>
  ${group("trayCase", t("Recording", "작업 선택", "作業を選択"), [t("1 · Handoff", "1 인계", "1 受け渡し"), t("2 · Deposit", "2 투입", "2 投入"), t("3 · Overlap", "3 겹침", "3 重なり"), t("4 · Blocked", "4 가림", "4 遮り")])}
  <div class="trayGrid">
@@ -29,19 +29,19 @@ function layout() {
  ${group("trayView", t("View", "보기 방식", "表示"), [t("Compare", "전후 사진", "前後の写真"), t("3D points", "실측 3D", "実測3D"), t("Replay + 3D", "영상 + 3D", "映像＋3D")])}
  <div id="trayStill">
  <div id="trayPair">${[before, after].map((caption, i) => `<figure><figcaption>${caption} <b id="trayDark${i}"></b></figcaption><canvas width="480" height="480" id="trayPhoto${i}" role="img" aria-label="${caption}"></canvas></figure>`).join("")}</div>
- <div id="trayOrbit" hidden><span>${t("Drag to rotate both", "끌어 두 장면 함께 회전", "ドラッグで同時に回転")}</span>${button("trayMinus", "−", 'aria-label="' + t("Zoom out", "축소", "縮小") + '"')}${button("trayPlus", "＋", 'aria-label="' + t("Zoom in", "확대", "拡大") + '"')}${button("trayHome", t("Reset", "초기화", "リセット"))}</div>
- ${group("trayLayer", t("Overlay", "작업 후 표시", "作業後の表示"), [t("Both", "겹친 곳", "両方"), t("Darker", "색상", "色"), t("Closer", "깊이", "深度"), t("Gaps", "결측", "欠測"), t("Off", "원본", "元画像")])}
+ <div id="trayOrbit" hidden><span>${t("Drag to rotate both", "드래그로 두 장면 함께 회전", "ドラッグで同時に回転")}</span>${button("trayMinus", "−", 'aria-label="' + t("Zoom out", "축소", "縮小") + '"')}${button("trayPlus", "＋", 'aria-label="' + t("Zoom in", "확대", "拡大") + '"')}${button("trayHome", t("Reset", "초기화", "リセット"))}</div>
+ ${group("trayLayer", t("Overlay", "작업 후 강조할 부분", "作業後の表示"), [t("Both", "색·깊이 겹침", "両方"), t("Darker", "색", "色"), t("Closer", "깊이", "深度"), t("Gaps", "측정 누락", "欠測"), t("Off", "원본", "元画像")])}
  <p id="trayLegend"></p>
  </div>
  <div id="trayMovie" hidden></div>
  </section>
  <section class="trayFinding">
- <div class="trayLine"><strong>${t("AI handoff & bin review · full trial", "작업 전체 분석 · 인계와 투입", "全体の分析 · 受け渡しと投入")}</strong><span id="trayRef"></span></div>
+ <div class="trayLine"><strong>${t("AI handoff & bin review · full trial", "케이블을 건네고 넣는 과정", "全体の分析 · 受け渡しと投入")}</strong><span id="trayRef"></span></div>
  <div aria-live="polite" aria-atomic="true"><h3 id="trayState"></h3><p id="trayWhy"></p></div>
  <div class="trayValues">
- <div>${t("Dark area change", "검은 면적 변화", "黒い面積の変化")}<strong id="trayChange"></strong></div>
- <div>${t("Both cues", "동시 변화", "両方の変化")}<strong id="trayMatch"></strong></div>
- <div>${t("Paired depth", "깊이 비교 가능", "前後の有効深度")}<strong id="trayCoverage"></strong></div></div>
+ <div>${t("Dark area change", "검은 부분의 면적 변화", "黒い面積の変化")}<strong id="trayChange"></strong></div>
+ <div>${t("Both cues", "색과 깊이 모두 변화", "両方の変化")}<strong id="trayMatch"></strong></div>
+ <div>${t("Paired depth", "깊이 비교 가능 면적", "前後の有効深度")}<strong id="trayCoverage"></strong></div></div>
  <div class="trayRule"><label for="trayLevel">${t("Closer by at least", "가까워진 거리 기준", "近づいた距離の下限")}</label>
  <select id="trayLevel">${steps.map((n) => `<option value="${n}" ${n === 15 ? "selected" : ""}>${n} mm</option>`).join("")}</select></div>
  <div id="trayAdvice"></div>
@@ -51,17 +51,17 @@ function layout() {
  <details id="trayNotes"><summary>${t("How the comparison works", "전후 비교 방법과 한계", "比較方法と限界")}</summary>
  <p id="traySamples"></p><p>${t(
    "The dashed line marks the comparison area. The handoff check uses the wrist appearance model, jaw positions, depth and front motion. The bin check uses separate rules on one fixed patch per layout. The operator’s result is only a reference.",
-   "영상의 점선은 분류함 비교 영역입니다. 손목 영상 모델과 집게 위치, 깊이, 정면 움직임으로 인계를 먼저 확인합니다. 분류함은 배치별로 고정한 영역에서 별도 규칙으로 확인합니다. 원본 성공 여부는 대조할 때만 사용합니다.",
+   "점선 안이 분류함에서 비교할 부분입니다. 먼저 손목 영상 모델과 집게 위치, 깊이, 정면 영상의 움직임으로 인계를 확인합니다. 분류함은 배치마다 정해 둔 영역을 따로 봅니다. 원본의 성공 기록은 결과를 대조할 때만 씁니다.",
    "映像の破線は比較範囲です。手首の映像モデル、グリッパー位置、深度、正面の動きで受け渡しを確認。箱は配置別の固定領域で別の条件を使い、記録上の成否は照合だけに使います。",
  )}</p>
  <p>${t(
    "Each window uses the median of seven views. A depth median needs four valid samples (140–970 mm). Shown in 3D at two-pixel intervals, without filling gaps. A dark pixel crosses below 55/255. Distance is measured along the camera axis, not as cable thickness.",
-   "각 구간 7장의 중앙값을 씁니다. 깊이 140~970 mm가 4장 이상인 점만 인정합니다. 3D는 두 픽셀 간격으로 표시하고 빈 곳은 채우지 않습니다. 밝기가 55/255 미만으로 바뀌면 검게 변한 것으로 봅니다. 깊이 차이는 카메라 축 방향 거리로 케이블 두께와 다릅니다.",
+   "구간마다 7장의 중앙값을 씁니다. 4장 이상에서 깊이가 140~970 mm인 점만 비교합니다. 3D는 두 픽셀마다 한 점씩 표시하고 빈 곳은 채우지 않습니다. 밝기가 55/255 미만으로 내려가면 검게 변한 것으로 봅니다. 깊이 차이는 카메라 축을 따라 잰 거리 차이로, 케이블 두께를 뜻하지 않습니다.",
    "各区間は7枚の中央値。140〜970 mmが4枚以上ある点のみ有効です。3Dは2画素おきで穴を埋めません。明るさが55/255未満に変わった場所と、カメラの奥行き方向の変化を見ます。ケーブルの太さではありません。",
  )}</p>
  <p>${t(
    "Hold if more than 10% lies within 550 mm, or less than half has paired depth. Require overlap on at least 2% of the patch, above three times the earlier control. These settings illustrate four recordings. Cable identity and production accuracy remain unknown.",
-   "550 mm 안쪽이 10%를 넘거나 두 시점 모두 깊이가 있는 곳이 절반 미만이면 보류합니다. 두 변화가 겹친 영역이 2% 이상이고 작업 전 대조 구간의 3배를 넘어야 투입 근거로 봅니다. 네 작업을 설명하는 예시 기준입니다. 케이블의 동일성이나 현장 정확도는 확인할 수 없습니다.",
+   "550 mm보다 가까운 부분이 10%를 넘거나 두 시점 모두 깊이값이 있는 곳이 절반 미만이면 판단을 보류합니다. 색과 깊이 변화가 겹친 곳이 2% 이상이고 작업 전 대조 구간의 3배를 넘어야 투입의 단서로 봅니다. 네 작업에 적용해 본 기준입니다. 같은 케이블인지, 현장에서도 정확할지는 알 수 없습니다.",
    "550 mm未満が10%を超えるか、前後で深度が有効な範囲が半分未満なら保留です。両方の変化が2%以上かつ事前の変動の3倍超で投入の手掛かりとします。4試行の例で、個体の同一性や実用精度は保証できません。",
  )}</p>
  </details>
@@ -271,12 +271,12 @@ function finding(report, trace) {
       ),
       t(
         "The wrist lost its near signal as the front camera saw a downward movement. Arm travel cannot prove delivery.",
-        "오른손의 근거리 신호가 줄 때 정면에서도 물체가 아래로 이동했습니다. 이후 팔만 움직여도 투입한 것처럼 보일 수 있습니다.",
+        "오른쪽 손목 영상에서 가까운 물체가 보이는 비율이 줄 때 정면에서도 물체가 내려갔습니다. 이후 팔만 움직여도 케이블을 넣은 것처럼 보일 수 있습니다.",
         "右手首の近距離信号が減り、正面でも物体が下に移動しました。その後の腕の動きだけでは投入を確認できません。",
       ),
       t(
         "Hold the count. Check the receiving contact and locate the loose cable in the source bin.",
-        "집계를 보류하세요. 오른손이 케이블에 닿은 위치와 원래 통에 남은 케이블을 먼저 확인하세요.",
+        "아직 세지 마세요. 오른쪽 집게가 닿은 곳과 원래 통에 남은 케이블부터 확인하세요.",
         "集計は保留。右手が触れた位置と元の箱に残ったケーブルを確認してください。",
       ),
     ];
@@ -284,17 +284,17 @@ function finding(report, trace) {
     return [
       t(
         "The arm obscures the bin",
-        "팔이 통을 가려 확인을 보류합니다",
+        "팔이 분류함을 가려 판단하기 어렵습니다",
         "腕が箱を遮っています",
       ),
       t(
         `The wrist shows a carry. In ${pct(obstruction)} of the patch a surface is closer than 550 mm. Moving the arm reveals cables already inside.`,
-        `손목에서는 옮기는 동작이 보입니다. 비교 영역의 ${pct(obstruction)}에 550 mm보다 가까운 물체가 잡힙니다. 팔이 빠지면서 원래 있던 케이블까지 드러납니다.`,
+        `손목 영상에는 옮기는 동작이 보입니다. 비교 영역의 ${pct(obstruction)}에서 550 mm보다 가까운 물체가 보입니다. 팔이 빠질 때 원래 있던 케이블도 드러납니다.`,
         `手首には搬送の手掛かりがあります。範囲の${pct(obstruction)}に550 mm未満の物体があり、腕が離れると元からあるケーブルも現れます。`,
       ),
       t(
         "Leave this uncounted. Capture a clear reference before the next approach or check a second angle.",
-        "지금은 세지 마세요. 다음 작업에서는 팔이 접근하기 전 기준 화면을 확보하거나 다른 각도로 대조하세요.",
+        "지금은 세지 마세요. 다음에는 팔이 다가오기 전에 분류함을 찍어 두거나 다른 각도에서 확인하세요.",
         "集計を保留し、次は腕が近づく前に基準画像を撮るか、別角度で照合してください。",
       ),
     ];
@@ -302,23 +302,23 @@ function finding(report, trace) {
     return [
       t(
         "Evidence of a deposit",
-        "새로 들어온 케이블의 단서가 있습니다",
+        "케이블을 더 넣은 흔적이 보입니다",
         "投入を示す変化があります",
       ),
       areaDelta < 0
         ? t(
             "The right jaw carried and released. Less black is visible overall, yet some newly dark points moved closer to the camera.",
-            "오른손이 케이블을 옮긴 뒤 열렸습니다. 검은 면적은 줄었지만 새로 검게 변한 곳 중 일부가 카메라에 가까워졌습니다.",
+            "케이블을 옮긴 뒤 오른쪽 집게가 열렸습니다. 검은 부분의 전체 면적은 줄었지만 새로 검게 변한 곳 중 일부는 카메라에 가까워졌습니다.",
             "右手が運んでから開きました。全体の黒い面積は減っても、新たに黒くなりカメラにも近づいた部分があります。",
           )
         : t(
             "The right jaw carried and opened. Part of the bin turned darker and closer in the same place.",
-            "오른손이 옮긴 뒤 열렸고, 통 안의 같은 위치에서 색이 검게 변하고 깊이도 가까워졌습니다.",
+            "케이블을 옮긴 뒤 오른쪽 집게가 열렸습니다. 통 안에서 새로 검게 변한 곳이 카메라에 더 가까워졌습니다.",
             "右手が運んで開いた後、箱の同じ場所が新たに黒くなり、カメラにも近づきました。",
           ),
       t(
         "Keep one deposit candidate. Check the video for overlap before reconciling the count.",
-        "투입 후보 한 건으로 남기세요. 수량을 확정하기 전에 영상에서 기존 케이블과 겹치는 부분을 확인하세요.",
+        "일단 투입 후보 한 건으로 기록하세요. 수량을 확정하기 전에 기존 케이블과 겹치는 곳을 영상으로 확인하세요.",
         "投入候補は1件です。個数の確定前に、動画で既存のケーブルとの重なりを確認してください。",
       ),
     ];
@@ -327,7 +327,7 @@ function finding(report, trace) {
     state === "sparse"
       ? t(
           "Too few locations have valid depth in both views.",
-          "두 시점에 모두 깊이가 있는 곳이 절반 미만입니다.",
+          "작업 전후 모두 깊이를 잴 수 있는 곳이 절반도 되지 않습니다.",
           "前後で深度が有効な場所が半分未満です。",
         )
       : trace.open == null
@@ -338,7 +338,7 @@ function finding(report, trace) {
           )
         : t(
             "The two signals overlap too little.",
-            "색상과 거리 변화가 겹친 곳이 적습니다.",
+            "색과 거리가 함께 바뀐 곳이 적습니다.",
             "色と距離の変化が重なる部分が少なすぎます。",
           ),
     t(
@@ -380,12 +380,12 @@ function layerKey(layer, mm, in3d) {
     in3d
       ? t(
           "Measured points only. No filling of missing surfaces.",
-          "실측 지점만 표시합니다. 깊이가 없는 부분은 채우지 않습니다.",
+          "깊이를 잰 점만 표시합니다. 측정값이 없는 곳은 비워 둡니다.",
           "実測点のみ。欠測部分は埋めていません。",
         )
       : t(
           "Overhead camera · centre frame of each window.",
-          "상단 카메라의 각 비교 구간 가운데 장면입니다.",
+          "위에서 찍은 영상에서 작업 전후 각 구간의 가운데 장면을 골랐습니다.",
           "俯瞰カメラの各比較区間の中央フレームです。",
         ),
   ][layer];
@@ -542,7 +542,7 @@ export function inspectReceiver({
       "trayAnswer",
       t(
         `Dark gain over 8 pp → ${simple}. Operator label → ${actual}.`,
-        `면적만 본 판정(8%p 초과) · ${simple}　원본 기록 · ${actual}`,
+        `검은 면적만 본 결과(8%p 초과) · ${simple}　작업 기록 · ${actual}`,
         `黒い面積の増加が8ポイントを超えたかで見ると「${simple}」。元の記録は「${actual}」です。`,
       ),
     );
@@ -557,7 +557,7 @@ export function inspectReceiver({
       "traySamples",
       t(
         `RGB-D episode ${ep}, frames ${detail} at 30 Hz, taking every second frame. Overlap ${count} / ${dc} pixels. Earlier control ${ctrl}, ${pct(evidence.noise)}.`,
-        `RGB-D 원본 #${ep}의 ${detail}에서 30 Hz 기준 두 장마다 한 장씩 사용했습니다. ${dc}픽셀 중 ${count}픽셀에서 두 변화가 겹칩니다. 대조 구간 ${ctrl}에서는 ${pct(evidence.noise)}입니다.`,
+        `RGB-D 원본 #${ep}의 ${detail} 구간에서 초당 30장 중 한 장씩 건너뛰며 비교했습니다. ${dc}픽셀 중 ${count}픽셀에서 색과 깊이가 함께 바뀌었습니다. 대조 구간 ${ctrl}의 비율은 ${pct(evidence.noise)}입니다.`,
         `RGB-D #${ep}の${detail}を30 Hzで1コマおきに使用。${dc}画素中${count}画素に両方の変化。事前の対照区間${ctrl}では${pct(evidence.noise)}です。`,
       ),
     );
@@ -621,7 +621,7 @@ export function inspectReceiver({
       $("trayIntro").innerHTML =
         t(
           "Could not verify the bin recording.",
-          "분류함 기록을 확인할 수 없습니다.",
+          "분류함 기록을 불러오지 못했습니다.",
           "箱の記録を確認できません。",
         ) +
         " " +

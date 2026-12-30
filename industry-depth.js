@@ -56,12 +56,12 @@ function intro(pick, take) {
     return [
       t(
         "Did the cable clear the bin on the first try?",
-        "이번에는 한 번에 들어 올렸을까요?",
+        "이번에는 한 번에 케이블을 들어 올렸을까요?",
         "今回は一度で持ち上がった？",
       ),
       t(
         "Follow the left wrist, then check that the cable rose in the front view.",
-        "왼손 영상을 확인한 뒤 정면에서 케이블도 함께 올라가는지 보세요.",
+        "왼쪽 손목 영상을 먼저 보고, 정면에서 케이블이 따라 올라오는지 확인하세요.",
         "左手首を確認し、正面でケーブルも上がったか見てみましょう。",
       ),
     ];
@@ -74,7 +74,7 @@ function intro(pick, take) {
       ),
       t(
         "Watch the handoff, then compare the bin before and after release.",
-        "인계 직후 오른쪽 집게와 투입 전후 분류함을 비교하세요.",
+        "오른쪽 집게가 케이블을 받았는지 보고, 집게가 열리기 전후의 분류함을 비교하세요.",
         "受け渡し直後の右手首と、投入前後の箱を確認します。",
       ),
     ];
@@ -82,24 +82,24 @@ function intro(pick, take) {
     ? [
         t(
           "Did the robot lift the cable?",
-          "집게가 닫히면 집기에 성공한 걸까요?",
+          "로봇은 케이블을 제대로 잡았을까요?",
           "閉じたらケーブルをつかめた？",
         ),
         t(
           "Compare each closure with the upward motion and the wrist view.",
-          "두 번의 집기에서 케이블이 따라 올라오는지 비교하세요.",
+          "첫 번째 시도와 두 번째 시도에서 케이블이 따라 올라오는지 비교해 보세요.",
           "閉じた後にケーブルも一緒に上がるかを比べます。",
         ),
       ]
     : [
         t(
           "Why did the cable miss its bin?",
-          "케이블은 왜 분류함에 도착하지 못했을까요?",
+          "케이블은 왜 분류함에 들어가지 못했을까요?",
           "なぜケーブルが箱に届かなかった？",
         ),
         t(
           "Play the handoff slowly. Check the right wrist as the left opens.",
-          "느리게 재생해 왼손이 열릴 때 오른손에서 무슨 일이 생기는지 보세요.",
+          "천천히 재생하면서 왼쪽 집게가 열릴 때 오른쪽 집게 아래를 보세요.",
           "左が開く瞬間、右に何が起きるかスロー再生します。",
         ),
       ];
@@ -132,7 +132,7 @@ function showLoad(value) {
       "dReference",
       t(
         `Range of ${population} successful handoffs · ${ref}`,
-        `별도 인계 성공 ${population}회 범위 · ${ref}`,
+        `인계에 성공한 다른 ${population}회의 범위 · ${ref}`,
         `別の受け渡し成功${population}回の範囲・${ref}`,
       ),
     );
@@ -146,30 +146,30 @@ function showLoad(value) {
       ? median.toFixed(3) + " N·m"
       : count
         ? count + "/15"
-        : t("Waiting", "측정 대기", "計測待ち"),
+        : t("Waiting", "측정 전", "計測待ち"),
   );
   const summary =
     outside === "low"
       ? t(
           "Below every reference. Recheck contact on the receiving side. Torque alone cannot identify the cause.",
-          "비교한 성공 기록보다 낮습니다. 오른쪽 집게의 접촉 위치를 다시 확인하세요. 토크만으로 원인을 알 수는 없습니다.",
+          "인계에 성공한 사례보다 토크가 낮습니다. 오른쪽 집게가 닿은 곳을 확인하세요. 토크만으로 원인을 알 수는 없습니다.",
           "成功例の範囲未満。右の接触位置を再確認します。トルクだけで原因は特定できません。",
         )
       : outside === "within"
         ? t(
             "Inside the reference range. Check visually that the cable reached the bin.",
-            "성공 기록 범위 안에 있습니다. 케이블이 실제로 분류함에 들어갔는지는 영상으로 대조하세요.",
+            "토크가 인계 성공 사례의 범위 안에 있습니다. 케이블이 분류함에 들어갔는지는 영상으로 확인하세요.",
             "成功例の範囲内です。実際に箱に入ったかは映像で確認します。",
           )
         : outside === "high"
           ? t(
               "Above the reference range. Inspect the handoff.",
-              "성공 기록 범위를 웃돕니다. 인계 과정을 확인하세요.",
+              "인계 성공 사례보다 토크가 높습니다. 케이블을 건네는 장면을 확인하세요.",
               "成功例の範囲を超えています。受け渡しを確認します。",
             )
           : t(
               "Compare 15 samples after the left jaw starts opening. The sensor measures wrist torque, not grip strength.",
-              "왼쪽 집게가 열리기 시작한 뒤 15개 표본을 비교합니다. 손목의 회전력과 집게가 쥐는 힘은 다릅니다.",
+              "왼쪽 집게가 열리기 시작한 뒤 측정한 값 15개를 비교합니다. 손목 토크로 집게가 쥐는 힘을 알 수는 없습니다.",
               "左が開き始めてから15点を照合。手首トルクと指の把持力は異なります。",
             );
   write("dDiagnostic", summary);
@@ -182,34 +182,34 @@ function retrospective(pick, timing) {
   const base = replayReview(timing, pick);
   const label = t(
     "Required frames out of five",
-    "5장 중 단서가 필요한 최소 장수",
+    "5장 중 몇 장에서 보여야 할까요?",
     "5枚中、必要な検出枚数",
   );
   const title = pick
     ? t(
         `AI flagged ${base.counted} picks. Why do ${base.check.length} trials disagree?`,
-        `AI 집기 후보 ${base.counted}건, 왜 작업 ${base.check.length}회에서 기록과 달랐을까요?`,
+        `AI는 케이블을 ${base.counted}번 집었다고 판단했습니다. ${base.check.length}번의 작업에서 기록과 달랐던 이유는 뭘까요?`,
         `AIの把持候補は${base.counted}件。記録と違う${base.check.length}試行の理由は？`,
       )
     : t(
         `AI held ${base.check.length} transfers for review, including ${base.missed} successful ones`,
-        `AI가 보류한 인계 ${base.check.length}건 중 ${base.missed}건은 성공했습니다`,
+        `AI가 판단을 보류한 ${base.check.length}건 중 ${base.missed}건은 인계에 성공했습니다`,
         `AIが保留した${base.check.length}件のうち${base.missed}件は受け渡しに成功`,
       );
   const desc = pick
     ? t(
         "After the closed tip rises 90 mm, look for cable in the left wrist view over half a second. A cable in the pile can still fill the frame.",
-        "왼쪽 집게가 닫힌 뒤 90 mm 올라오면 0.5초 동안 손목 영상에서 케이블을 찾습니다. 집지 못했어도 더미가 화면에 잡힐 수 있습니다.",
+        "왼쪽 집게가 케이블을 잡으려 한 지점에서 90 mm 올라가면 0.5초 동안 손목 영상을 분석합니다. 아무것도 잡지 못해도 뒤쪽의 케이블이 찍힐 수 있습니다.",
         "閉じた左の先端が90 mm上がってから0.5秒、手首でケーブルを探します。つかめなくても山が映ることがあります。",
       )
     : t(
         "Look for cable at the right wrist during the half-second after the left starts opening. Check the torque separately. It does not measure jaw pressure.",
-        "왼쪽 집게가 열리기 시작한 뒤 0.5초 동안 오른손에 케이블이 보이는지 확인합니다. 손목 토크는 별도 단서이며 집는 힘을 알려주지 않습니다.",
+        "왼쪽 집게가 열리기 시작한 뒤 0.5초간 오른쪽 손목 영상에 케이블이 보이는지 확인합니다. 손목 토크는 참고값으로, 집는 힘을 뜻하지 않습니다.",
         "左が開き始めてから0.5秒、右手首にケーブルが映るか確認します。手首トルクは別の手掛かりで、把持力は測れません。",
       );
-  const support = t("Frames", "감지 장수", "検出枚数");
+  const support = t("Frames", "감지한 장수", "検出枚数");
   const qty = pick
-    ? t("Rise", "최대 상승", "最大上昇")
+    ? t("Rise", "최대 높이 차", "最大上昇")
     : t("Torque", "토크", "トルク");
   panel.innerHTML = `<summary>${title}</summary>
     <div class="dReviewGrid">
@@ -220,12 +220,12 @@ function retrospective(pick, timing) {
         <p>${desc}</p>
         <p>${t(
           "The headline uses 3 of 5. A frame must score ≥0.70 and be within 25 ms. Each trial was excluded from its own wrist model. These RGB trials lack the full depth checks.",
-          "제목은 5장 중 3장 기준입니다. 영상 점수 0.70 이상, 시차 25 ms 이내만 셉니다. 각 작업은 해당 모델의 학습에서 뺐습니다. 이 비교에는 깊이 검증을 적용하지 않았습니다.",
+          "제목은 5장 중 3장을 기준으로 합니다. 영상 점수가 0.70 이상이고 시차가 25 ms 이내인 장면만 셉니다. 각 작업은 해당 모델의 학습에서 제외했고, 여기서는 깊이값을 쓰지 않았습니다.",
           "見出しは5枚中3枚の条件です。スコア0.70以上、時間差25 ms以内を数えます。各試行は判定に使うモデルの学習から除外。ここでは深度の検証は行いません。",
         )}</p>
       </div>
       <div>
-        <table><caption>${pick ? t("Disagreements by trial", "기록과 다른 작업", "記録との違い") : t("Transfers needing a second look", "다시 볼 인계 기록", "再確認する受け渡し")}</caption>
+        <table><caption>${pick ? t("Disagreements by trial", "기록과 다른 작업", "記録との違い") : t("Transfers needing a second look", "다시 볼 인계 장면", "再確認する受け渡し")}</caption>
           <thead><tr>${[t("Trial", "작업", "試行"), qty, support, t("Review", "판단", "判定")].map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
           <tbody id="dCases"></tbody>
         </table>
@@ -233,12 +233,12 @@ function retrospective(pick, timing) {
           pick
             ? t(
                 "Check a second angle before counting. Values separated by / show separate attempts.",
-                "더미와 분리된 모습을 정면에서도 확인한 뒤 세세요. 두 값은 첫 집기와 재시도 순서입니다.",
+                "케이블이 더미에서 떨어져 나왔는지 정면에서도 확인한 뒤 세세요. 두 값은 첫 시도와 재시도 순서입니다.",
                 "山から離れたことを正面でも確認してから数えます。2つの値は初回と再試行の順です。",
               )
             : t(
                 "Review the other camera before rejecting a transfer. A missing wrist cue alone does not imply a drop.",
-                "인계 실패로 처리하기 전 정면 영상도 확인하세요. 손목 영상에서 안 보인다고 낙하한 것은 아닙니다.",
+                "손목 영상에서 케이블이 사라져도 떨어졌다고 단정할 수 없습니다. 정면 영상도 확인하세요.",
                 "失敗とする前に正面も確認します。手首に映らないだけで落下とはいえません。",
               )
         }</p>
@@ -247,7 +247,7 @@ function retrospective(pick, timing) {
             ? ""
             : `<p>${t(
                 "The 25-trial export samples #14 about 10 ms later than the RGB-D export. Their half-second medians are 0.038 and 0.034 N·m, respectively.",
-                "작업 #14는 25회 기록의 표본이 3D 영상 기록보다 약 10 ms 늦습니다. 같은 0.5초 구간의 중앙값도 표에서는 0.038, 3D 재생에서는 0.034 N·m입니다.",
+                "작업 #14는 25회 비교에 쓴 측정 시각이 3D 재생보다 약 10 ms 늦습니다. 같은 0.5초를 봐도 토크 중앙값이 표에서는 0.038 N·m, 3D 재생에서는 0.034 N·m입니다.",
                 "試行 #14 の25試行版は3D版より約10 ms遅く標本化されています。0.5秒の中央値は表で0.038、3D再生で0.034 N·mです。",
               )}</p>`
         }
@@ -261,7 +261,7 @@ function retrospective(pick, timing) {
       [t("AI picks", "AI 후보", "AI候補"), r.counted],
       [t("Recorded", "성공 기록", "成功記録"), r.expected],
       [t("Extra", "과다 집계", "過大計上"), r.extra],
-      [t("Missed", "놓친 성공", "見逃し"), r.missed],
+      [t("Missed", "집계 누락", "見逃し"), r.missed],
     ];
     if (!pick) stats[0][0] = t("AI candidates", "AI 후보", "AI候補");
     $("dCompare").innerHTML = stats
@@ -275,8 +275,8 @@ function retrospective(pick, timing) {
         const kind = row.extra
           ? t("Extra", "과다 집계", "過大計上")
           : row.missed
-            ? t("Missed", "성공 누락", "見逃し")
-            : t("Drop held", "낙하 보류", "落下保留");
+            ? t("Missed", "집계 누락", "見逃し")
+            : t("Drop held", "낙하 시 보류", "落下保留");
         const value = pick
           ? row.peak.map(Math.round).join(" / ") + " mm"
           : row.load == null
@@ -296,12 +296,12 @@ function policyPanel(pick, timing, initial, jump) {
   const label = pick
     ? t(
         "Count a closure at or below",
-        "이 간격 이하로 닫히면 집기로 집계",
+        "한 번 잡았다고 볼 최대 간격",
         "この開き以下で把持と判定",
       )
     : t(
         "Accept handoff after at least",
-        "두 집게가 함께 좁혀진 최소 시간",
+        "두 집게가 함께 좁혀져 있어야 하는 시간",
         "両方の開きが狭まった最短時間",
       );
   const a = timing.find((x) => x.id === 14),
@@ -311,12 +311,12 @@ function policyPanel(pick, timing, initial, jump) {
   const title = pick
     ? t(
         "Can jaw width count picks?",
-        "간격만 보면 몇 번을 집은 걸까요?",
+        "집게 간격만 보면 몇 번 집은 걸까요?",
         "開きだけで個数を数えられる？",
       )
     : t(
         "Would waiting longer catch the drop?",
-        "오래 잡고 있으면 낙하를 가려낼 수 있을까요?",
+        "케이블을 놓쳤을 때와 잘 건넸을 때, 어느 쪽이 더 오래 걸렸을까요?",
         "長く閉じれば落下を見分けられる？",
       );
   const pair = pick
@@ -327,18 +327,18 @@ function policyPanel(pick, timing, initial, jump) {
       )
     : t(
         `Both jaws stayed narrow for ${x} in the drop and ${y} in the delivery. The failed handoff lasted longer.`,
-        `낙하한 기록에서는 ${x}, 분류함에 넣은 기록에서는 ${y}였습니다. 실패한 쪽이 오히려 길었습니다.`,
+        `양쪽 집게의 간격이 모두 기준보다 좁았던 시간을 쟀습니다. 케이블을 놓친 쪽이 ${x}로, 분류함에 넣은 쪽(${y})보다 길었습니다.`,
         `落下した試行は${x}、投入できた試行は${y}。落下した方が長く閉じていました。`,
       );
   const trials = timing.filter((row) => pick || row.passed != null).length;
   $("dRule").innerHTML = `<section>
-    <div class="dRow"><b>${t("Rule check", "판단 기준 실험", "判定条件の検証")}</b><span>${t(`${trials} trials`, `실제 작업 ${trials}회`, `実測 ${trials}試行`)}</span></div>
+    <div class="dRow"><b>${t("Rule check", "기준 바꿔 보기", "判定条件の検証")}</b><span>${t(`${trials} trials`, `실제 작업 ${trials}회`, `実測 ${trials}試行`)}</span></div>
     <h2>${title}</h2><p>${pair}</p>
     <div class="dPair">
-     ${btn("dPair0", pick ? t("First closure", "첫 집기", "1回目") : t("Dropped", "낙하", "落下"), "▶ " + (pick ? t("First", "첫 집기", "1回目") : t("Drop", "낙하", "落下")) + " · " + x)}
-     ${btn("dPair1", pick ? t("Second closure", "두 번째 집기", "2回目") : t("Delivered", "투입 성공", "投入成功"), "▶ " + (pick ? t("Second", "재시도", "2回目") : t("Delivery", "투입", "投入")) + " · " + y)}
+     ${btn("dPair0", pick ? t("First closure", "첫 시도", "1回目") : t("Dropped", "낙하", "落下"), "▶ " + (pick ? t("First", "첫 시도", "1回目") : t("Drop", "낙하", "落下")) + " · " + x)}
+     ${btn("dPair1", pick ? t("Second closure", "두 번째 시도", "2回目") : t("Delivered", "투입 성공", "投入成功"), "▶ " + (pick ? t("Second", "재시도", "2回目") : t("Delivery", "투입", "投入")) + " · " + y)}
     </div>
-    ${btn("dTogether", t("Compare side by side", "두 영상 나란히 비교", "映像を並べて比較"), null, 'aria-haspopup="dialog"')}
+    ${btn("dTogether", t("Compare side by side", "두 영상 비교", "映像を並べて比較"), null, 'aria-haspopup="dialog"')}
   </section>
   <section>
     <div class="dRuleChoices"><b>${label}</b>
@@ -348,12 +348,12 @@ function policyPanel(pick, timing, initial, jump) {
       pick
         ? t(
             "One count per closure, versus one per successful trial. Verify the lift in both views before counting.",
-            "닫힐 때마다 센 값과 작업별 성공 기록을 비교합니다. 집기는 정면과 손목에서 물체가 따라 올라오는지 확인한 뒤 세세요.",
+            "로봇이 집으려 한 횟수와 실제로 들어 올린 횟수를 비교합니다. 정면과 손목 영상에서 케이블을 따라가 보세요.",
             "閉じるたびに数えた値と、試行ごとの成功記録を比較します。正面と手首で持ち上げを確認してから数えます。",
           )
         : t(
             "Final overlap at ≤42 mm left and ≤60 mm right. This measures gap, not holding force. Check retention after release.",
-            "왼쪽 42 mm, 오른쪽 60 mm 이하가 동시에 유지된 마지막 구간입니다. 간격으로 힘을 알 수 없어 왼손이 놓은 뒤에도 확인이 필요합니다.",
+            "왼쪽 간격이 42 mm 이하, 오른쪽이 60 mm 이하였던 마지막 공통 구간입니다. 간격으로 집는 힘을 알 수 없으니 왼쪽 집게가 열린 뒤도 확인하세요.",
             "左42 mm・右60 mm以下が続いた最後の区間。開きから力は分からないため、左が離した後も確認します。",
           )
     }</p>
@@ -364,10 +364,10 @@ function policyPanel(pick, timing, initial, jump) {
     const r = replayThreshold(timing, pick, criteria[k]);
     group("dThreshold", k);
     const measures = [
-      [t("Rule count", "기준상 완료", "条件で完了"), r.counted],
+      [t("Rule count", "기준 충족", "条件で完了"), r.counted],
       [t("Recorded", "기록상 성공", "記録上成功"), r.expected],
       [t("Extra", "과다 집계", "過大計上"), r.extra],
-      [t("Missed", "놓친 성공", "見逃し"), r.missed],
+      [t("Missed", "집계 누락", "見逃し"), r.missed],
     ];
     $("dStats").innerHTML = measures
       .map(
@@ -398,7 +398,7 @@ function template(pick, take, options) {
     <div class="dViews">
       <section class="dTile">
         <div class="dBar">
-          <b class="dFilm">${t("Recorded", "실측 재생", "収録映像")}</b>
+          <b class="dFilm">${t("Recorded", "실측 기록 재생", "収録映像")}</b>
           <span id="dLive" role="status" aria-atomic="true"></span>
           <div id="cameras" class="switch" role="group" aria-label="${t("Camera", "카메라", "カメラ")}">${views()
             .map((v, i) => btn("rgb" + i, v))
@@ -406,7 +406,7 @@ function template(pick, take, options) {
         </div>
         <div class="dFrame" id="filmFrame">
           <video muted playsinline preload="auto" id="dFilm" width="960" height="1350" aria-hidden="true"></video>
-          <canvas id="dFace" width="960" height="540" tabindex="0" role="img" aria-label="${t("Video. Select a pixel to inspect depth, or use Enter for the centre.", "실제 영상에서 지점을 눌러 깊이를 확인하세요. Enter 키는 중앙을 선택합니다.", "映像の点を選び奥行きを確認します。Enterで中央を選びます。")}"></canvas>
+          <canvas id="dFace" width="960" height="540" tabindex="0" role="img" aria-label="${t("Video. Select a pixel to inspect depth, or use Enter for the centre.", "영상에서 깊이를 알고 싶은 곳을 누르세요. Enter를 누르면 중앙을 선택합니다.", "映像の点を選び奥行きを確認します。Enterで中央を選びます。")}"></canvas>
           <span id="filmStatus" class="dNotice">${videoMessage()}</span>
           <output id="probeDepth" hidden></output>
         </div>
@@ -425,7 +425,7 @@ function template(pick, take, options) {
           ${btn("home3d", t("Reset", "초기화", "初期化"))}</div>
         </div>
         <div id="depthFrame" class="dFrame">
-          <canvas id="depthCanvas" tabindex="0" role="img" aria-label="${t("Rotate by dragging or using the arrow keys. Pinch or use + and − to zoom. Home to reset.", "드래그나 방향키로 회전, 두 손가락이나 +와 −로 확대와 축소, Home으로 초기화합니다.", "ドラッグか矢印キーで回転、ピンチか＋と−で拡大縮小、Homeで初期化。")}"></canvas>
+          <canvas id="depthCanvas" tabindex="0" role="img" aria-label="${t("Rotate by dragging or using the arrow keys. Pinch or use + and − to zoom. Home to reset.", "드래그하거나 방향키로 돌리세요. 두 손가락이나 +/− 키로 확대·축소하고 Home 키로 처음 시점으로 돌아갑니다.", "ドラッグか矢印キーで回転、ピンチか＋と−で拡大縮小、Homeで初期化。")}"></canvas>
           <canvas id="depthLabels" aria-hidden="true"></canvas>
           <div id="depthCount"></div>
           <span id="depthStatus" class="dNotice">${depthMessage()}</span>
@@ -443,7 +443,7 @@ function template(pick, take, options) {
           ${btn("dForward", t("Next frame", "한 장면 뒤", "次のコマ"), "›")}
         </div>
         <select id="dSpeed" aria-label="${t("Playback rate", "재생 속도", "再生速度")}"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
-        ${btn("dSlow", t("Slow replay", "핵심 장면 느리게", "スロー再生"))}
+        ${btn("dSlow", t("Slow replay", "느리게 재생", "スロー再生"))}
       </div>
       <div id="dCoach" hidden>
         <div id="dWatch" aria-live="polite" aria-atomic="true"><b id="dPart"></b> <span id="dCaption"></span></div>
@@ -465,19 +465,19 @@ function template(pick, take, options) {
       <h2 id="dVerdict"></h2>
       <p id="dCause"></p>
       <div class="dNext"><b>${t("Next", "다음 조치", "次の対応")}</b><span id="dAdvice"></span></div>
-      <div class="dProof" role="group" aria-label="${t("Review steps", "근거 장면", "検証する場面")}">
+      <div class="dProof" role="group" aria-label="${t("Review steps", "판단 근거 보기", "検証する場面")}">
         ${checkpoints(take)
           .map((item, i) =>
             btn("proof" + i, item[2], `<small>${i + 1}</small>${item[2]}`),
           )
           .join("")}
       </div>
-      <a id="dFollow" href="${siblingUrl(take)}">${pick ? t("Follow this cable to sorting", "이 케이블의 분류 과정 보기", "このケーブルの仕分けへ") : t("Review how this cable was picked", "이 케이블의 집기 과정 보기", "このケーブルの把持へ")} →</a>
+      <a id="dFollow" href="${siblingUrl(take)}">${pick ? t("Follow this cable to sorting", "이 케이블을 건네는 장면 보기", "このケーブルの仕分けへ") : t("Review how this cable was picked", "이 케이블을 집는 장면 보기", "このケーブルの把持へ")} →</a>
     </section>
     <section class="dTrend">
       <div class="dRow"><b>${pick ? t("Grip and lift", "집게와 물체의 움직임", "開きと上昇") : t("Handoff signals", "인계 전후의 신호", "受け渡しの信号")}</b><small id="sensorStamp"></small></div>
       <div class="dMetrics"><div>${pick ? t("Left jaw", "왼쪽 간격", "左の開き") : t("Right jaw", "오른쪽 간격", "右の開き")} <b id="dGap"></b></div>
-      <div>${pick ? t("Tip rise", "상향 이동", "上昇量") : t("Near pixels", "근거리 비율", "近距離の割合")} <b id="dMeasure"></b></div>
+      <div>${pick ? t("Tip rise", "올라간 높이", "上昇量") : t("Near pixels", "근거리 비율", "近距離の割合")} <b id="dMeasure"></b></div>
       <div>${t("Wrist score", "손목 영상 점수", "手首映像スコア")} <b id="dScore"></b></div></div>
       <svg id="dChart" viewBox="0 0 600 82" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="dScale"><span>0 s</span><span id="dInspect"></span><span id="dLength"></span></div>
@@ -487,48 +487,48 @@ function template(pick, take, options) {
   <div id="dRule" hidden></div>
   <div class="dMore">
     <details id="dPolicy">
-      <summary>${t("What if one view is missing?", "카메라 하나만 보면 판단이 달라질까요?", "片方の映像だけなら？")}</summary>
+      <summary>${t("What if one view is missing?", "카메라 한 대만 보면 판단이 달라질까요?", "片方の映像だけなら？")}</summary>
       <div class="dBody">
-        <p>${t("Replay the same evidence with one camera excluded. The recorded action stays fixed.", "같은 시점에 판단에 쓰는 영상만 바꿔 보세요. 실제 작업 기록은 그대로입니다.", "同じ時点で判定に使う映像だけを切り替えます。記録は変わりません。")}</p>
+        <p>${t("Replay the same evidence with one camera excluded. The recorded action stays fixed.", "같은 순간을 정면과 손목에서 번갈아 보세요. 분석에 쓸 영상만 달라집니다.", "同じ時点で判定に使う映像だけを切り替えます。記録は変わりません。")}</p>
         <div class="switch" id="dSensor" role="group" aria-label="${t("Decision inputs", "판단에 쓸 영상", "判定に使う映像")}">
         ${btn("dBoth", t("Both", "둘 다", "両方"))}${btn("dFrontOnly", t("Front only", "정면만", "正面のみ"))}${btn("dWristOnly", t("Wrist only", "손목만", "手首のみ"))}</div>
         <div id="dAlternative"></div><p id="dWhy"></p>
-        ${btn("dTest", t("Jump to the decision", "판단이 갈리는 순간 보기", "判定が分かれる場面へ"))}
+        ${btn("dTest", t("Jump to the decision", "판단이 달라지는 순간 보기", "判定が分かれる場面へ"))}
       </div>
     </details>
     <details id="dAbout"><summary>${t("Measurements, models and limits", "측정 방식과 AI 검증 결과", "計測方法とモデルの検証")}</summary><div id="dMethods" class="dBody"></div></details>
   </div>
-  <div class="dCredit"><span>${t("Teleoperated robot replay · 15 fps", "원격 조작 로봇 기록 재생 · 15 fps", "遠隔操作ロボットの記録 · 15 fps")}</span>
-  <span>© <a href="https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full">Paddy Data</a> · <a href="https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample">RGB</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${t("Cropped and sampled", "일부 발췌·축소", "抜粋・縮小")}</span></div>`;
+  <div class="dCredit"><span>${t("Teleoperated robot replay · 15 fps", "원격 조작 영상 재생 · 15 fps", "遠隔操作ロボットの記録 · 15 fps")}</span>
+  <span>© <a href="https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full">Paddy Data</a> · <a href="https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample">RGB</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${t("Cropped and sampled", "일부 구간을 축소해 표시", "抜粋・縮小")}</span></div>`;
 }
 
 function methods(p, w) {
   const ba = (p.heldOut.model.balancedAccuracy * 100).toFixed(1);
   const { correct, n } = w.evaluation;
-  return `<p>${t("Two xArm7 arms, two fixed cameras and two wrist cameras. This is a remote-operated experiment. No live connection or equipment commands.", "로봇팔 두 대와 고정 카메라 두 대, 손목 카메라 두 대로 기록한 원격 조작 실험입니다. 실제 장비와 연결하거나 제어하지 않습니다.", "ロボットアーム2台、固定カメラ2台、手首カメラ2台で記録した遠隔操作実験です。実機の接続や制御は行いません。")}</p>
+  return `<p>${t("Two xArm7 arms, two fixed cameras and two wrist cameras. This is a remote-operated experiment. No live connection or equipment commands.", "원격으로 로봇팔 두 대를 조작하며 고정 카메라 두 대와 손목 카메라 두 대로 촬영했습니다. 실제 장비와 연결하거나 제어하지 않습니다.", "ロボットアーム2台、固定カメラ2台、手首カメラ2台で記録した遠隔操作実験です。実機の接続や制御は行いません。")}</p>
     <p>${t(
       "The 3D replay uses recorded joints. Arm housings, bins and the cable curve are illustrative. The curve follows hand-marked views and the tool poses. It does not drive the analysis. Use Depth surface or Point cloud to inspect camera samples.",
-      "3D 동작 복원에는 실측 관절 기록을 썼습니다. 외장과 통은 단순화했고 케이블 형상은 두 영상에서 직접 표시한 지점과 집게 위치로 추정했습니다. 이 형상은 판정에 쓰지 않습니다. 실측 표면 또는 실측 점군을 선택하면 깊이 측정값을 볼 수 있습니다.",
+      "관절 측정값으로 로봇 동작을 3D로 복원했습니다. 외장과 통은 단순화했습니다. 케이블 모양은 두 영상에 직접 표시한 점과 집게 위치로 추정했으며 판정에 쓰지 않습니다. 깊이 측정값은 실측 표면이나 실측 점군에서 확인하세요.",
       "3D動作再現には実測の関節記録を使用。外装と箱は簡略化し、ケーブル形状は2つの映像の手動対応点と先端位置から推定しています。形状は判定に使いません。実測面と実測点群で深度を確認できます。",
     )}</p>
   <p>${t(
     "Tap the video for the nearest sampled depth along the camera axis. Drag 3D to orbit, pinch to zoom, shift-drag to pan. Holes are unmeasured or filtered. Colours are sampled from the matching image. Tool paths use measured joints and forward kinematics. Rise is relative to the front camera’s Y axis after the gap reaches 42 mm.",
-    "영상을 누르면 가장 가까운 측정 격자의 카메라 축 방향 깊이를 봅니다. 3D는 드래그로 회전하고 두 손가락으로 확대합니다. 빈 곳은 깊이 누락이나 범위 밖입니다. 색은 대응 영상에서, 궤적은 관절 실측값으로 계산한 집게 끝 위치에서 가져왔습니다. 상향 이동은 간격이 42mm 이하가 된 시점부터 정면 카메라의 세로축을 기준으로 잽니다.",
+    "영상을 누르면 가장 가까운 측정점의 깊이가 카메라 축을 따라 표시됩니다. 3D는 드래그로 돌리고 두 손가락으로 확대하세요. 빈 곳은 깊이를 측정하지 못했거나 범위 밖입니다. 색은 영상에서 가져오고 궤적은 관절값으로 계산한 집게 끝의 경로입니다. 올라간 높이는 간격이 42 mm 이하가 된 순간부터 정면 카메라의 세로축을 따라 잽니다.",
     "映像を押すと最寄りの標本のカメラ軸方向の奥行きが分かります。ドラッグで回転、ピンチで拡大。空白は欠測や範囲外です。色は対応する映像から、軌跡は関節実測値の順運動学から得ています。開きが42mm以下になってからの上昇を正面カメラの縦軸で測ります。",
   )}</p>
   <p>${t(
     `Models trained on 21 trials. On four separate recordings, the arm-state forest scored ${ba}% balanced accuracy for task phase. The wrist image classifier matched ${correct}/${n} sampled interval labels. Its 0–100 score measures resemblance to cable contact. These results do not measure grasp success or fault accuracy.`,
-    `21회로 학습하고 별도 4회로 평가했습니다. 로봇 상태 기반 작업 단계 모델의 균형정확도는 ${ba}%입니다. 손목 영상 모델은 구간 기준 표본 ${n}개 중 ${correct}개와 일치했습니다. 영상 점수는 케이블을 잡을 때와 모습이 얼마나 비슷한지 0~100으로 나타냅니다. 집기 성공률이나 고장 탐지 정확도는 측정하지 않았습니다.`,
+    `작업 21회로 학습하고 나머지 4회로 평가했습니다. 로봇 상태로 작업 단계를 추정한 모델의 균형정확도는 ${ba}%입니다. 손목 영상 모델은 비교 표본 ${n}개 중 ${correct}개에서 구간 기록과 일치했습니다. 영상 점수는 케이블을 잡는 모습과 얼마나 비슷한지 0~100으로 나타냅니다. 집기 성공률이나 고장 탐지 정확도는 측정하지 않았습니다.`,
     `21試行で学習し、別の4試行で評価。腕の状態から段階を推定するモデルのバランス精度は${ba}%です。手首映像の判定は区間ラベル${n}件中${correct}件と一致。スコアはケーブル接触時の見た目との類似度を0〜100で示します。把持成功率や故障検知精度は評価していません。`,
   )}</p>
   <p>${t(
     "Near pixels are wrist depths between 90 and 202 mm inside the tip region, including missing pixels in the denominator. Hand-set rules compare several samples, image changes and camera timing. One operator, one recorded drop, correlated frames. No independent field validation.",
-    "근거리 비율은 손목 카메라의 집게 끝 영역에서 깊이가 90mm 초과 202mm 미만인 픽셀의 비율입니다. 누락 픽셀도 전체에 포함합니다. 권고는 영상 변화·깊이·시차를 비교하는 실험 규칙입니다. 작업자가 한 명이고 낙하 사례가 한 번뿐이며 인접한 프레임은 서로 연관됩니다. 현장 성능 검증은 하지 않았습니다.",
+    "근거리 비율은 손목 영상에서 집게 끝 영역의 전체 픽셀 중 깊이가 90 mm 초과, 202 mm 미만인 픽셀의 비율입니다. 깊이가 빠진 픽셀도 분모에 포함합니다. 권장 조치는 영상 변화와 깊이, 시차를 비교한 실험 결과입니다. 작업자는 한 명이고 낙하는 한 번뿐입니다. 이웃한 프레임은 서로 연관되며 현장 성능은 검증하지 않았습니다.",
     "近距離の割合は手首先端付近で深度が90mm超、202mm未満の画素の割合です。欠測も分母に含みます。提案は映像変化、奥行き、時刻差を比べる試験用の規則です。操作者1人、落下1件で、連続画像には相関があります。現場での性能は未検証です。",
   )}</p>
   <p>${t(
     "Wrist torque is the magnitude of the compensated three-axis moment at the right flange. We take 15 samples at 30 Hz starting when the left jaw opens by at least 5 mm over five rows following overlap. The reference is the observed range of 20 other completed transfers. Neither a grip-force reading nor a control limit.",
-    "손목 토크는 오른쪽 플랜지에서 측정해 하중과 오프셋을 보정한 세 축 토크의 크기입니다. 두 집게가 좁혀진 뒤 왼쪽이 다섯 시점 전보다 5 mm 이상 열리는 순간부터 초당 30회 기록 중 15개를 씁니다. 별도 인계 성공 20회의 관측 범위로, 집게가 직접 가한 힘이나 장비 제어 기준을 뜻하지 않습니다.",
+    "오른쪽 손목의 연결부에서 세 축의 토크를 측정하고 하중과 오프셋을 보정해 크기를 구했습니다. 두 집게가 좁혀진 뒤 왼쪽 간격이 5개 표본 전보다 5 mm 이상 벌어진 순간부터 0.5초간 15개 값을 봅니다. 비교 범위는 인계에 성공한 다른 20회의 측정값입니다. 집는 힘이나 장비 제어 기준을 뜻하지 않습니다.",
     "右フランジの補正済み3軸トルクの大きさを使用。両方が閉じた後、左が5時点前より5 mm以上開いた時点から30 Hzの15点を集計します。別の成功20回の範囲で、指の把持力や制御基準ではありません。",
   )}</p>
   <p id="dOperator"></p><a href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/industry/README.md">${t("Analysis and sources", "분석 방법과 출처", "解析方法と出典")} ↗</a>`;
@@ -582,7 +582,7 @@ function cue(frames, i, decision) {
     const e = d.loss;
     const item = frames.find((x) => x.row === e.row);
     const text =
-      t("Near", "손목 근거리", "近距離") +
+      t("Near", "근거리 비율", "近距離") +
       " · " +
       e.before +
       " → " +
@@ -646,7 +646,7 @@ function evidence(r, a, pick, alt, masked, annotation) {
   const source = phaseName(annotation);
   $("dOperator").textContent = t(
     `Operator mark · ${source}. Model estimate · ${phase}. Maximum camera offset on this row: ${Math.max(...r.age.map(Math.abs)).toFixed(1)} ms.`,
-    `기록자 표시 · ${source}. 모델 추정 · ${phase}. 이 시점에서 가장 큰 카메라 시차는 ${Math.max(...r.age.map(Math.abs)).toFixed(1)}ms입니다.`,
+    `작업자 기록 · ${source} / AI 추정 · ${phase}. 이 시점의 카메라 시차는 최대 ${Math.max(...r.age.map(Math.abs)).toFixed(1)} ms입니다.`,
     `記録者の表示 · ${source}。モデルの推定 · ${phase}。この時点の最大時刻差は${Math.max(...r.age.map(Math.abs)).toFixed(1)}msです。`,
   );
   if (a.loss && r.phase === 2) {
@@ -662,7 +662,7 @@ function evidence(r, a, pick, alt, masked, annotation) {
       "dCause",
       t(
         "The motion model suggests sorting. The wrist and front camera recorded a loss earlier. The operator did not mark a delivery.",
-        "팔 동작만 본 모델은 분류 이동으로 읽었습니다. 두 카메라에는 그 전에 이탈 단서가 남았고, 작업 기록에도 투입 단계가 없습니다.",
+        "팔 동작을 본 모델은 분류함으로 이동하는 단계로 추정했습니다. 하지만 두 영상 모두 그 전에 케이블이 빠진 흔적을 보여줍니다. 작업 기록에도 투입 단계가 없습니다.",
         "腕の動きは仕分けと推定されましたが、その前に両カメラに落下の兆候があり、記録にも投入段階はありません。",
       ),
     );
@@ -672,7 +672,7 @@ function evidence(r, a, pick, alt, masked, annotation) {
     masked && a.loss && !alt.loss
       ? t(
           "Only one view reports a change. Keep the transfer unconfirmed.",
-          "한쪽에서 이상은 보이지만 다른 영상의 뒷받침이 없습니다. 이탈 판정을 보류합니다.",
+          "한쪽 영상에서만 이상이 보입니다. 케이블이 빠졌는지 아직 판단하기 어렵습니다.",
           "片方に異常があっても、もう一方で確認できません。落下の判定は保留します。",
         )
       : diagnosis(r, alt)[1],
@@ -930,7 +930,7 @@ function start(key, requested, keep = {}) {
         viewError || depthError
           ? t(
               "3D unavailable. Video and recorded signals remain available.",
-              "3D를 열 수 없습니다. 영상과 기록 수치는 볼 수 있습니다.",
+              "3D를 열지 못했습니다. 영상과 측정값은 계속 볼 수 있습니다.",
               "3Dを読み込めません。映像と記録値は利用できます。",
             )
           : depthMessage();
@@ -961,7 +961,7 @@ function start(key, requested, keep = {}) {
         model
           ? t(
               "Joint data · cable estimated",
-              "관절 기록 · 케이블 형상 추정",
+              "관절은 실측 · 케이블 모양은 추정",
               "関節記録・ケーブル形状は推定",
             )
           : count
@@ -1172,7 +1172,7 @@ function start(key, requested, keep = {}) {
           "filmStatus",
           t(
             "Press play to resume.",
-            "재생을 눌러 이어 보세요.",
+            "재생을 눌러 계속 보세요.",
             "再生を押して続けます。",
           ),
         );
@@ -1258,7 +1258,7 @@ function start(key, requested, keep = {}) {
       write(name, "");
     $("dVerdict").textContent = t(
       "Try the other trial.",
-      "다른 작업 기록으로 전환해 보세요.",
+      "다른 작업을 선택해 보세요.",
       "別の試行に切り替えてください。",
     );
   }
@@ -1541,7 +1541,7 @@ function start(key, requested, keep = {}) {
     write("dLength", sec(end() / data.fps));
     write(
       "dInspect",
-      t("Tap a point in time", "그래프를 눌러 이동", "グラフを押して移動"),
+      t("Tap a point in time", "그래프를 눌러 해당 시점으로 이동", "グラフを押して移動"),
     );
     $("dTicks").innerHTML = script.marks
       .map(([r]) => `<i style="left:${(byRow(r) / end()) * 100}%"></i>`)

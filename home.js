@@ -696,7 +696,7 @@
       factory.href = "industry.html?lang=" + lang;
       factory.textContent = t(
         "Robot pick and handoff · Compare video, depth and wrist signals →",
-        "로봇 집기와 인계 · 영상과 3D 실측, 손목 신호 비교 →",
+        "로봇은 케이블을 제대로 잡았을까요? →",
         "ロボットの把持と受け渡し・実映像と3D計測、手首の信号を比較 →",
       );
     }

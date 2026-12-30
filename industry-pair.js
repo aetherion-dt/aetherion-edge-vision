@@ -9,27 +9,27 @@ function layout(pick) {
   const title = pick
     ? t(
         "Same gap. Did both lift?",
-        "간격은 두 번 다 4 mm, 몇 번 집었을까요?",
+        "두 번 모두 간격은 4 mm였습니다. 어떤 차이가 있었을까요?",
         "同じ開き。どちらも持ち上がった？",
       )
     : t(
         "Did the right jaw keep the cable?",
-        "왼쪽이 놓은 케이블, 오른쪽이 받았을까요?",
+        "왼쪽 집게가 놓은 케이블을 오른쪽이 받았을까요?",
         "左が離した後、右に何が残った？",
       );
   const event = pick
     ? t(
         "Zero is the first frame at 42 mm or less. Watch the left tip rise.",
-        "왼쪽 간격이 42 mm 이하가 된 첫 장면을 맞췄습니다. 집게 끝이 어디까지 올라가는지 보세요.",
+        "왼쪽 집게 간격이 처음 42 mm 이하가 된 순간을 맞췄습니다. 집게 끝이 얼마나 올라가는지 비교하세요.",
         "左の開きが42 mm以下になった瞬間をそろえました。どこまで上がるか見てください。",
       )
     : t(
         "Zero is the first displayed frame after the left starts opening. Alignment tolerance is one source frame (33 ms).",
-        "왼쪽 집게가 열리기 시작한 첫 화면을 맞췄습니다. 두 기록은 최대 한 프레임(33 ms) 차이가 있습니다.",
+        "왼쪽 집게가 열리기 시작한 순간을 맞췄습니다. 두 영상의 시차는 최대 한 프레임(33 ms)입니다.",
         "左が開き始めた最初の表示フレームが基準です。時刻のずれは最大1コマ（33 ms）です。",
       );
   const names = pick
-    ? [t("First try", "첫 집기", "初回"), t("Retry", "재시도", "再試行")]
+    ? [t("First try", "첫 시도", "初回"), t("Retry", "재시도", "再試行")]
     : [
         t("Drop", "인계 중 낙하", "受け渡しで落下"),
         t("Delivery", "분류함 투입", "投入成功"),
@@ -51,10 +51,10 @@ function layout(pick) {
         .join("")}</div>
       <div class="pairSeek">
         ${action("pairPlay", t("Compare", "비교 재생", "比較再生"))}
-        <input type="range" id="pairSlider" min="-5" step="1" aria-label="${t("Time relative to the event", "기준 동작과의 시간차", "基準動作からの時間")}"/>
+        <input type="range" id="pairSlider" min="-5" step="1" aria-label="${t("Time relative to the event", "기준 동작 전후 시간", "基準動作からの時間")}"/>
       </div>
       <div class="pairStops">
-        ${action("pairZero", pick ? t("Closure", "집게 닫힘", "閉じた時") : t("Release", "왼쪽 열림", "左が開く時"))}
+        ${action("pairZero", pick ? t("Closure", "잡는 순간", "閉じた時") : t("Release", "왼쪽 열림", "左が開く時"))}
         ${action("pairSplit", pick ? t("Reopening", "다시 열린 순간", "開き直し") : t("Slip", "이탈 순간", "落下した時"))}
         ${action("pairResult", t("Compare results", "결과 비교", "結果を比較"))}
       </div>
@@ -104,36 +104,36 @@ function advise(pick, first, second) {
     if (second.check.state === "lift")
       return t(
         "Only the retry has sustained lift evidence. Count one pick and check the original contact before changing jaw settings.",
-        "재시도에서만 들어 올린 단서가 이어집니다. 집기는 한 번으로 세고, 집게 설정을 바꾸기 전 처음 닿은 위치를 확인하세요.",
+        "두 번째 시도에서만 케이블이 따라 올라옵니다. 한 번으로 세고, 집게 설정을 바꾸기 전에 처음 닿은 곳을 확인하세요.",
         "持ち上げの根拠が続くのは再試行のみ。1回と数え、設定を変える前に初回の接触位置を確認します。",
       );
     if (first.check.state === "retry")
       return t(
         "The left jaw reopened on the first try. Compare how far the second attempt rises before logging a pick.",
-        "첫 시도에서는 이미 집게가 다시 열렸습니다. 재시도에서 케이블이 얼마나 올라오는지 확인한 뒤 집기를 기록하세요.",
+        "첫 번째 시도는 여기서 끝났습니다. 두 번째 영상에서는 케이블이 얼마나 올라가는지 보세요.",
         "初回はすでに開き直しました。再試行でどこまで上がるか確認してから記録します。",
       );
     return t(
       "Both attempts close on the pile. The gap cannot tell whether the cable follows.",
-      "두 번 모두 더미 안에서 닫힙니다. 간격만으로는 케이블이 따라올지 알 수 없습니다.",
+      "두 영상 모두 집게 끝이 케이블 더미에 가려 있습니다. 집게 사이의 간격만으로는 두 시도를 구별하기 어렵습니다.",
       "どちらも山の中で閉じます。開きだけではケーブルが持ち上がるか分かりません。",
     );
   }
   if (first.load?.median != null && second.load?.median != null)
     return t(
       "Wrist loads diverge. Hold the first transfer for review. Check the receiving contact in both views before counting. Torque alone cannot identify the cause.",
-      "손목 토크에도 차이가 있습니다. 낙하한 건은 집계에서 빼고, 인계 직전 오른쪽 집게가 닿은 위치를 대조하세요. 토크만으로 원인을 알 수는 없습니다.",
+      "오른쪽 집게가 케이블의 어느 부분을 잡았는지 비교해 보세요. 손목 토크도 달랐지만, 이 값만으로 원인을 알 수는 없습니다.",
       "手首トルクにも差があります。最初の受け渡しは判定を保留し、両方の映像で右の接触位置を比較します。トルクだけでは原因を断定できません。",
     );
   if (first.check.loss)
     return t(
       "Near coverage collapses in the first view. Switch to Front and check for downward motion before reporting a drop.",
-      "낙하 장면에서만 근거리 비율이 급감합니다. 깊이가 제대로 측정되지 않았을 수도 있으니 정면에서도 케이블이 떨어지는지 보세요.",
+      "떨어뜨린 장면에서만 근거리 픽셀 비율이 크게 줄었습니다. 깊이값이 빠졌을 수 있으니 정면에서도 케이블이 떨어지는지 보세요.",
       "落下例だけ近距離の割合が急減します。欠測もあるため、正面でも下向きの動きを確認します。",
     );
   return t(
     "Watch the patch in the right wrist camera as the left opens. A closed jaw alone cannot confirm a transfer.",
-    "왼쪽이 열리는 순간 오른손 영상의 표시 영역을 보세요. 집게가 닫혀도 인계가 끝났다고 볼 수 없습니다.",
+    "왼쪽에서 케이블을 놓는 순간, 오른쪽 손목 영상에 표시한 부분을 보세요. 케이블이 계속 보이나요?",
     "左が開くとき右手首の枠内を見ます。閉じていても受け渡し完了とは限りません。",
   );
 }
@@ -257,7 +257,7 @@ export function comparePair({
         ? t("Gap ", "간격 ", "開き ") + mm(row.gap[0])
         : t("Near ", "근거리 ", "近距離 ") + pct(row.rightRange[0]);
       $("pairMeasure" + k).textContent = pick
-        ? t("Peak ", "최대 상승 ", "上昇 ") + mm(check.peak)
+        ? t("Peak ", "올라간 높이", "上昇 ") + mm(check.peak)
         : load?.median != null
           ? load.median.toFixed(3) + " N·m"
           : t("R gap ", "오른쪽 ", "右 ") + mm(row.gap[1]);
@@ -290,7 +290,7 @@ export function comparePair({
     $("pairMessage").hidden = false;
     $("pairMessage").textContent = t(
       "Unable to align the clips. Close and retry.",
-      "두 영상을 맞추지 못했습니다. 닫은 뒤 다시 시도하세요.",
+      "두 영상의 시점을 맞추지 못했습니다. 비교창을 닫고 다시 시도하세요.",
       "映像を同期できません。閉じてから再度お試しください。",
     );
   }

@@ -15,7 +15,7 @@ const movieLabel = () => t("Recorded video", "작업 영상", "作業映像");
 const spaceLabel = () =>
   t(
     "3D · gaps lack depth",
-    "실측 3D · 빈 곳은 깊이 미측정",
+    "실측 3D · 빈 곳은 깊이값 없음",
     "実測3D · 空白は欠測",
   );
 
@@ -40,7 +40,7 @@ function template(loss) {
  <div class="trayViewport">
  <canvas id="trayWorld" role="img" tabindex="0" aria-label="${t("3D · drag to orbit", "실측 3D · 끌어서 회전", "実測3D · ドラッグで回転")}"></canvas>
  <canvas id="trayLabels" aria-hidden="true"></canvas>
- <span id="trayDepth" role="status">${t("Loading depth…", "깊이 기록 로딩 중…", "深度を読み込み中…")}</span>
+ <span id="trayDepth" role="status">${t("Loading depth…", "깊이 기록을 불러오는 중…", "深度を読み込み中…")}</span>
  </div>
  </section>
  </div>
@@ -119,7 +119,7 @@ export function receivingMovie({
     $("trayWait").hidden = false;
     $("trayWait").textContent = t(
       "Video unavailable. Switch to the photos or reselect Video.",
-      "영상 재생에 실패했습니다. 사진으로 전환하거나 영상을 다시 선택하세요.",
+      "영상을 재생하지 못했습니다. 사진으로 바꾸거나 영상을 다시 선택하세요.",
       "動画を読み込めません。写真に切り替えるか動画を再選択してください。",
     );
   }
@@ -130,7 +130,7 @@ export function receivingMovie({
     $("trayDepth").hidden = false;
     $("trayDepth").textContent = t(
       "No verified depth. Video still available.",
-      "깊이 기록 미확인 · 영상은 볼 수 있습니다.",
+      "깊이값을 불러오지 못했습니다. 영상은 볼 수 있습니다.",
       "深度は未確認です。映像は再生できます。",
     );
     for (const el of ["trayIn", "trayOut", "trayReset"]) $(el).disabled = true;
@@ -148,24 +148,24 @@ export function receivingMovie({
       ? !isAfter
         ? t(
             "Watch the gap in the right jaw as the left opens.",
-            "왼손이 놓는 동안 오른손 간격과 케이블을 함께 보세요.",
+            "왼쪽 집게가 열릴 때 오른쪽 집게 간격과 케이블을 함께 보세요.",
             "左手が離すとき、右の開きとケーブルを見比べます。",
           )
         : atEvent
           ? t(
               "The cable moves down even as the right jaw stays at 20 mm.",
-              "오른쪽은 20 mm를 유지해도 케이블이 아래로 내려갑니다.",
+              "오른쪽 집게 간격은 20 mm 그대로인데 케이블은 떨어집니다.",
               "右は20 mmのままでもケーブルは下がります。",
             )
           : t(
               "The receiving arm keeps moving without the cable. Check the source bin.",
-              "오른팔은 빈 채로 움직입니다. 원래 통에 남은 케이블을 확인하세요.",
+              "빈 집게가 이동합니다. 원래 통에 케이블이 남았는지 확인하세요.",
               "右腕だけが移動します。元の箱に残ったケーブルを確認します。",
             )
       : !isAfter
         ? t(
             "Follow the cyan marker to the receiving side. The label gives the jaw gap.",
-            "민트색 원은 오른쪽 집게 중심입니다. 케이블이 통 위까지 따라가는지 보세요.",
+            "민트색 원이 오른쪽 집게의 중심입니다. 케이블도 통 위까지 따라가는지 보세요.",
             "緑の丸は右グリッパーの中心です。ケーブルも箱の上まで動くか見てください。",
           )
         : t(

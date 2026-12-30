@@ -87,16 +87,16 @@ function brief() {
     return [
       t(
         "The robot moved a package. Can we deduct one item?",
-        "로봇이 옮긴 물건, 재고에서 한 개만 뺄까요?",
+        "로봇이 집은 물건, 재고에서 하나만 빼도 될까요?",
         "荷物を移したら、在庫を1点減らしていい？",
       ),
       t(
         "Follow the red package. Another red item crosses nearby. Can a single view confirm quantity?",
-        "빨간 포장을 따라가 보세요. 옆에도 같은 색이 보입니다. 한 방향만 보고 수량까지 알 수 있을까요?",
+        "빨간 포장을 따라가 보세요. 옆에도 같은 색이 보입니다. 이 각도에서 몇 개인지 알 수 있을까요?",
         "赤い荷物の近くを、別の赤い荷物が通ります。1方向の映像で個数まで分かるでしょうか。",
       ),
-      t("Compare views", "다른 각도 대조", "別角度で確認"),
-      t("Inventory", "재고 결정", "在庫判断"),
+      t("Compare views", "다른 각도 보기", "別角度で確認"),
+      t("Inventory", "재고 처리", "在庫判断"),
     ];
   if (isAisle())
     return [
@@ -107,25 +107,25 @@ function brief() {
       ),
       t(
         "Follow the measured edges. A protruding object on just one side can rule out a straight path.",
-        "바닥 대신 양쪽 경계를 보세요. 한쪽에만 튀어나온 팔레트도 직진 경로를 막을 수 있습니다.",
+        "통로 양쪽을 살펴보세요. 한쪽에서 튀어나온 팔레트 하나가 로봇의 앞길을 막을 수 있습니다.",
         "床だけでなく左右の端も確認。片側のパレットだけで直進経路をふさぐことがあります。",
       ),
-      t("Check clearance", "여유 폭 분석", "余裕を確認"),
-      t("Routing", "배차 결정", "配車判断"),
+      t("Check clearance", "여유 폭 확인", "余裕を確認"),
+      t("Routing", "배차 판단", "配車判断"),
     ];
   return [
     t(
       "The sorting robot paused. Call maintenance now?",
-      "분류 로봇이 멈췄습니다. 정비팀을 부를까요?",
+      "분류 로봇이 잠시 멈췄습니다. 정비팀을 부를까요?",
       "仕分けロボットが止まりました。保守を呼ぶ？",
     ),
     t(
       "Watch the red joint. Scrub past the pause to see whether motion returns.",
-      "빨간 관절을 추적합니다. 정지 구간을 지나 다시 움직이는지 보세요.",
+      "빨간 관절 덮개를 따라가 보세요. 잠시 뒤 다시 움직이나요?",
       "赤い関節を追跡し、停止後に動きが戻るか確かめます。",
     ),
-    t("Check signals", "설비 기록 검토", "設備記録"),
-    t("Dispatch", "출동 결정", "出動判断"),
+    t("Check signals", "설비 기록 보기", "設備記録"),
+    t("Dispatch", "출동 판단", "出動判断"),
   ];
 }
 function go(step) {
@@ -149,18 +149,18 @@ function caveat() {
   if (isPick())
     return t(
       "Original warehouse recording. The browser rechecks each candidate against decoded pixels and projects the moving patch onto the model. Height and arm pose are illustrative. The 13 four-view examples are other picks. Their labels come from the dataset.",
-      "실제 창고 영상에서 이동 이력으로 후보를 정하고 브라우저에서 재생 중인 영상의 색을 다시 검사합니다. 높이와 팔 자세는 설명용 추정입니다. 네 방향 사진 13세트는 별도 작업이며 공개 분류표를 사용합니다.",
+      "실제 창고 영상에서 움직임을 따라 물건을 찾고, 재생 중인 화면의 색을 브라우저에서 다시 확인합니다. 3D의 높이와 팔 자세는 추정값입니다. 네 방향 사진 13세트는 다른 작업을 찍은 것으로, 공개된 분류 결과를 사용합니다.",
       "倉庫映像の追跡候補を再生中の画素で再確認します。高さと腕の姿勢は模式的です。4方向の写真13組は別の作業で、公開ラベルを使います。",
     );
   if (isAisle())
     return t(
       "Two real warehouses. Six synchronized camera and LiDAR samples per site at 1 Hz. Near-field blind zones and a 5 cm sensitivity assumption preclude safety decisions.",
-      "실제 창고 2곳에서 카메라와 라이다로 동시에 기록한 1초 간격 6장씩입니다. 근거리 사각이 있고 5cm 민감도를 가정해 안전 판정에 쓸 수 없습니다.",
+      "창고 두 곳에서 카메라와 라이다로 동시에 기록했습니다. 장소마다 1초 간격으로 6장씩 비교합니다. 가까운 곳에 사각지대가 있고 5 cm의 차이를 가정한 실험이므로 안전 판단에 쓰지 마세요.",
       "実倉庫2か所で各6組のカメラ・LiDAR同期記録を1秒間隔で再生します。近距離に死角があり、5 cmの変動を仮定しています。安全判定には使えません。",
     );
   return t(
     "A 15 s excerpt from Swindon with a schematic 3D joint. EnAS signals are from a different conveyor in an Aalto laboratory. They cannot explain this video.",
-    "스윈던 물류센터 영상 15초와 관절 위치를 옮긴 설명용 3D입니다. 설비 신호는 알토대 실험 라인의 별도 사례로 이 영상의 원인을 설명할 수 없습니다.",
+    "스윈던 물류센터에서 찍은 15초 영상입니다. 3D는 관절의 움직임을 설명하기 위해 재구성했습니다. 설비 신호는 별도 실험 라인의 기록이므로 영상 속 정지 원인을 알 수 없습니다.",
     "スウィンドンの映像15秒と関節位置の模式図です。設備記録はアールト大学の別の実験ラインで、この映像の原因を説明するものではありません。",
   );
 }
@@ -184,19 +184,19 @@ async function layout() {
     phase === 2
       ? t(
           "Try the simulation to change the conditions.",
-          "조건 시뮬레이션으로 바꾸면 직접 조건을 변경할 수 있습니다.",
+          "조건 실험에서 설정을 직접 바꿔 보세요.",
           "シミュレーションでは条件を変更できます。",
         )
       : phase === 1
         ? t(
             "Decide what to do with the evidence.",
-            "근거를 확인했다면 조치를 선택하세요.",
+            "근거를 보고 다음에 할 일을 고르세요.",
             "根拠を確認して対応を選びます。",
           )
         : isPick()
           ? t(
               "Next · See what one camera missed.",
-              "다음 단계에서 한 카메라가 놓친 물건을 확인하세요.",
+              "다음 단계에서 한 방향으로만 보면 놓치는 물건을 찾아보세요.",
               "次は1台で見落とした品物を確認。",
             )
           : isAisle()
@@ -207,7 +207,7 @@ async function layout() {
               )
             : t(
                 "Next · Check a separate conveyor log.",
-                "다음은 별도 실험 라인에서 경보를 검증합니다.",
+                "다음 단계에서 다른 실험 라인의 경보와 작업자 기록을 비교하세요.",
                 "次は別の実験ラインの記録で検証。",
               ),
   );
@@ -245,7 +245,7 @@ function unavailable() {
   $("retry").onclick = layout;
 }
 function rows() {
-  return `<div class="fieldCard readout">${[t("Observation", "감지", "検出"), t("Analysis", "분석", "分析"), t("Next action", "권장 조치", "次の対応")].map((txt, i) => `<div id="row${i}"><small>${txt}</small><b id="value${i}"></b><p id="hint${i}"></p></div>`).join("")}</div>`;
+  return `<div class="fieldCard readout">${[t("Observation", "관측 결과", "検出"), t("Analysis", "해석", "分析"), t("Next action", "다음 조치", "次の対応")].map((txt, i) => `<div id="row${i}"><small>${txt}</small><b id="value${i}"></b><p id="hint${i}"></p></div>`).join("")}</div>`;
 }
 function report(values, warn = false) {
   $("row1").dataset.warn = warn ? "yes" : "no";
@@ -269,8 +269,8 @@ function jumps() {
     ];
   const h = record.hold;
   return [
-    [h.start, t("Pause", "멈춤", "停止")],
-    [h.confirmed, t("Hold", "지속 확인", "継続")],
+    [h.start, t("Pause", "움직임 감소", "停止")],
+    [h.confirmed, t("Hold", "1초 경과", "継続")],
     [h.recovered, t("Resumed", "이동 재개", "再始動")],
   ];
 }
@@ -315,7 +315,7 @@ async function film(run) {
       : "BRS2 · 10 Hz";
   const modelLabel = aisle
     ? t("Measured 3D · LiDAR", "실측 3D · 라이다", "実測3D · LiDAR")
-    : t("3D · schematic depth", "3D · 깊이 예시", "3D · 奥行きは模式図");
+    : t("3D · schematic depth", "3D · 깊이는 예시", "3D · 奥行きは模式図");
   const timeText = t("Clip time", "영상 시간", "映像時間");
   $("story").innerHTML = `<div class="fieldCard">
  <div class="pair">
@@ -379,7 +379,7 @@ async function film(run) {
     // Keep tracking available on browsers without a WebGL 2 context.
     overlay.width = pick ? 1280 : 854;
     overlay.height = pick ? 560 : 480;
-    canvas.parentElement.innerHTML = `<div class="hiddenCamera">${t("3D needs WebGL 2. Video is still available.", "3D에는 WebGL 2가 필요합니다. 영상은 계속 볼 수 있습니다.", "3DにはWebGL 2が必要です。映像は再生できます。")}</div>`;
+    canvas.parentElement.innerHTML = `<div class="hiddenCamera">${t("3D needs WebGL 2. Video is still available.", "3D를 보려면 WebGL 2가 필요합니다. 영상은 계속 볼 수 있습니다.", "3DにはWebGL 2が必要です。映像は再生できます。")}</div>`;
   }
   if (viewer) {
     $("near").onclick = () => viewer.zoom(1.2);
@@ -414,7 +414,7 @@ async function film(run) {
       "runClip",
       movie.paused
         ? (movie.ended ? "↻ " : "▶ ") + t("Play", "재생", "再生")
-        : t("Ⅱ Pause", "Ⅱ 정지", "Ⅱ 停止"),
+        : t("Ⅱ Pause", "Ⅱ 일시정지", "Ⅱ 停止"),
     );
   const cancelTick = () => {
     if (frameCB != null) movie.cancelVideoFrameCallback?.(frameCB);
@@ -541,14 +541,14 @@ function cloudRead(n) {
   const width = r.widthCm === null ? "—" : r.widthCm + " cm";
   const space = r.requiredCm + " cm";
   const status = {
-    fits: t("Fits at sampled points", "관측 지점 폭 충족", "観測点で幅を確保"),
+    fits: t("Fits at sampled points", "측정한 곳은 폭이 충분합니다", "観測点で幅を確保"),
     blocked: t(
       "Straight route obstructed",
-      "직진 경로에 장애물",
+      "직진 경로가 막혀 있습니다",
       "直進経路に障害物",
     ),
-    uncertain: t("Uncertain boundary", "경계 불확실", "境界が不確実"),
-    unknown: t("Missing returns", "관측값 부족", "観測不足"),
+    uncertain: t("Uncertain boundary", "경계가 불분명합니다", "境界が不確実"),
+    unknown: t("Missing returns", "측정값이 부족합니다", "観測不足"),
   }[r.state];
   report(
     [
@@ -557,13 +557,13 @@ function cloudRead(n) {
         width + " / " + space,
         t(
           "Centred width / required width, including both margins.",
-          "중심선 기준 가용 폭과 양쪽 여유를 포함한 필요 폭입니다.",
+          "중심선을 따라 쓸 수 있는 폭과 양쪽 여유 공간까지 필요한 폭을 비교합니다.",
           "中心線基準の有効幅と、両側の余裕を含む必要幅です。",
         ),
       ],
       [
         r.offsetCm != null
-          ? t("Check a lateral shift", "경로 이동 검토", "経路を横にずらす")
+          ? t("Check a lateral shift", "경로 조정 검토", "経路を横にずらす")
           : r.state === "fits"
             ? t("Check the blind spot", "사각지대 확인", "死角を確認")
             : t("Hold dispatch", "배차 보류", "配車保留"),
@@ -585,7 +585,7 @@ function cloudRead(n) {
         change,
         t(
           "Smallest side margin across the four bands, before and after.",
-          "네 구간 중 가장 좁은 곳에 남는 여유 폭의 변화입니다.",
+          "경로를 바꾸면 네 구간 중 가장 좁은 곳에 얼마나 더 여유가 생기는지 보여줍니다.",
           "4区間の最小余裕幅の変化です。",
         ),
       ],
@@ -593,7 +593,7 @@ function cloudRead(n) {
         t("Check the entry", "진입부 확인", "入口を確認"),
         t(
           "The first metre and the turn are outside the scan. Hold dispatch.",
-          "첫 1m와 회전 구간은 분석 범위 밖입니다. 확인 전까지 배차를 보류하세요.",
+          "입구부터 1 m와 회전 구간은 분석하지 않았습니다. 배차 전에 이곳부터 확인하세요.",
           "手前1 mと旋回範囲は未検証です。確認まで配車は保留です。",
         ),
       ],
@@ -601,8 +601,8 @@ function cloudRead(n) {
   }
   if (phase === 1) {
     $("bands").innerHTML =
-      `<div class="fieldCard proof" style="width:100%"><h2>${t("Can the whole route fit?", "전 구간에서 여유가 있나요?", "全区間で余裕はある？")}</h2>
-  <p>${t("Change the body width. Numbers show remaining clearance per side. Negative means a shortfall.", "로봇 폭을 바꾸면 왼쪽과 오른쪽에 남는 공간이 달라집니다. 음수는 부족한 폭입니다.", "車幅を変えると左右の余裕が変わります。負の値は不足です。")}</p>
+      `<div class="fieldCard proof" style="width:100%"><h2>${t("Can the whole route fit?", "네 구간 모두 지나갈 수 있을까요?", "全区間で余裕はある？")}</h2>
+  <p>${t("Change the body width. Numbers show remaining clearance per side. Negative means a shortfall.", "로봇 폭을 바꿔 보세요. 음수는 그만큼 공간이 부족하다는 뜻입니다.", "車幅を変えると左右の余裕が変わります。負の値は不足です。")}</p>
   <div class="cross">${(r.adjusted || r.bands).map((b) => `<div><small>${b.fromM}–${b.toM} m</small>${[b.leftFreeCm, b.rightFreeCm].map((v, j) => `<b class="${v < 0 ? "bad" : ""}">${j ? t("Right", "우측", "右") : t("Left", "좌측", "左")} ${v === null ? "—" : v.toFixed(1) + " cm"}</b>`).join("")}</div>`).join("")}</div></div>`;
   }
 }
@@ -680,12 +680,12 @@ function trackRead(n, support) {
         missing
           ? t(
               "No stable match. The 3D marker is hidden.",
-              "대상을 확정할 수 없어 3D 표식을 숨겼습니다.",
+              "어느 물건인지 구분하기 어려워 3D 표시를 숨겼습니다.",
               "確実な対応がなく3Dの印を消しました。",
             )
           : t(
               "Teal follows the selected red patch from the tote.",
-              "청록색이 출발 상자부터 추적한 붉은 포장입니다.",
+              "청록색으로 표시한 물건이 처음부터 따라온 빨간 포장입니다.",
               "青緑は箱の中から追った赤い包装です。",
             ),
       ],
@@ -700,12 +700,12 @@ function trackRead(n, support) {
         clash
           ? t(
               "Largest red patch in orange. Position history points elsewhere.",
-              "주황색은 가장 넓은 붉은 영역입니다. 이동 이력으로 찾은 대상과 다릅니다.",
+              "주황색은 빨간색이 가장 넓게 보이는 곳입니다. 움직임을 따라 찾은 물건과 다릅니다.",
               "橙は最大の赤い領域。移動履歴から追った対象とは異なります。",
             )
           : t(
               "A color track follows motion. It cannot count hidden items.",
-              "색 영역의 이동만으로 겹친 물건의 개수는 알 수 없습니다.",
+              "색이 움직이는 것만 봐서는 몇 개가 겹쳤는지 알 수 없습니다.",
               "色領域の移動だけでは重なった品物の数は分かりません。",
             ),
       ],
@@ -713,7 +713,7 @@ function trackRead(n, support) {
         t("Hold the inventory change", "재고 차감 보류", "在庫更新を保留"),
         t(
           "Compare four views of another pick before deciding.",
-          "다음 단계의 별도 사례에서 네 방향 사진을 대조하세요.",
+          "다음 단계에서 다른 작업을 네 방향으로 찍은 사진을 비교하세요.",
           "次の別事例で4方向の写真を照合しましょう。",
         ),
       ],
@@ -744,7 +744,7 @@ function trackRead(n, support) {
         back
           ? t(
               "Motion resumed after the hold.",
-              "관절이 다시 움직였음을 확인했습니다.",
+              "관절이 다시 움직입니다.",
               "再び動いたことを確認しました。",
             )
           : still
@@ -755,7 +755,7 @@ function trackRead(n, support) {
               )
             : t(
                 "Watch the joint after camera motion compensation.",
-                "카메라 흔들림을 보정한 관절 위치를 봅니다.",
+                "카메라 흔들림을 보정한 뒤 관절 위치를 비교합니다.",
                 "手ぶれを補正した関節位置を確認します。",
               ),
       ],
@@ -766,12 +766,12 @@ function trackRead(n, support) {
         back
           ? t(
               "No linked fault log. Check a separate test line next.",
-              "연결된 고장 기록은 없습니다. 다음 단계에서 별도 실험 라인을 살펴보세요.",
+              "이 영상과 연결된 고장 기록은 없습니다. 다음 단계에서 다른 실험 라인의 신호를 확인하세요.",
               "対応する故障記録はありません。次に別の実験ラインを確認します。",
             )
           : t(
               "A stationary joint alone cannot prove a line failure.",
-              "관절 하나가 멈춰 보여도 전체 라인의 고장으로 확정할 수 없습니다.",
+              "관절 하나가 멈춰 보여도 전체 라인에 고장이 났다고 볼 수는 없습니다.",
               "関節の停止だけではラインの故障とは断定できません。",
             ),
       ],
@@ -791,7 +791,7 @@ function trackRead(n, support) {
         t("No reading", "측정값 없음", "計測値なし"),
         t(
           "Do not count this as a pause.",
-          "추적 누락은 정지 시간이 아닙니다.",
+          "추적이 끊긴 시간은 정지 시간으로 세지 않습니다.",
           "欠測は停止時間に含めません。",
         ),
       ],
@@ -824,7 +824,7 @@ function trackRead(n, support) {
     ? unavailable
     : isPick()
       ? warning
-        ? t("Competing match", "유사 물체 감지", "類似物あり")
+        ? t("Competing match", "비슷한 물건 발견", "類似物あり")
         : t("Count unknown", "수량 미확인", "個数不明")
       : tag;
   el("modelStatus", note);
@@ -866,13 +866,13 @@ function photos() {
   const visible = groups.filter(([, c]) => c[angle] === "multi_pick").length;
   const hit = Object.values(cams).filter((k) => k === "multi_pick").length;
   const labels = {
-    multi_pick: t("Multi-pick", "중복 집기", "複数把持"),
-    nominal: t("Nominal", "정상 표기", "正常"),
+    multi_pick: t("Multi-pick", "여러 개를 한 번에 집음", "複数把持"),
+    nominal: t("Nominal", "정상 표시", "正常"),
     package_defect: t("Package defect", "포장 이상", "包装異常"),
   };
   $("story").innerHTML = `<div class="fieldCard proof">
- <h2>${t("Separate picks · Four views of the same transfer", "별도 집기 사례 · 같은 작업을 본 네 방향", "別の把持事例 · 同じ作業を4方向から")}</h2>
- <p>${t("Compare published labels. Select a camera to see how often its label alone would miss a multi-pick.", "원본 공개 라벨입니다. 카메라 하나를 골라 그 방향만 보면 중복 집기를 얼마나 놓치는지 확인하세요.", "公開ラベルを比較します。1方向だけで複数把持を何件見落とすか、カメラを選んで確認してください。")}</p>
+ <h2>${t("Separate picks · Four views of the same transfer", "다른 작업도 네 방향에서 살펴보세요", "別の把持事例 · 同じ作業を4方向から")}</h2>
+ <p>${t("Compare published labels. Select a camera to see how often its label alone would miss a multi-pick.", "사진에 붙은 원본 분류 결과입니다. 카메라를 골라 한 방향에서만 볼 때 여러 개를 함께 집은 장면을 얼마나 놓치는지 확인하세요.", "公開ラベルを比較します。1方向だけで複数把持を何件見落とすか、カメラを選んで確認してください。")}</p>
  <div class="modeTools"><select id="group" aria-label="${t("Pick", "집기 작업", "作業")}">${groups.map(([key], i) => `<option value="${i}" ${i === collection ? "selected" : ""}>${i + 1} / 13 · #${key.slice(-6)}</option>`).join("")}</select>
  ${[1, 2, 3, 4].map((i) => btn("cam" + i, "CAM " + i, angle === i)).join("")}</div>
  <div class="photos">${Object.entries(cams)
@@ -894,13 +894,13 @@ function photos() {
     [
       [
         "CAM " + angle + " · " + labels[cams[angle]],
-        t("Selected camera only", "선택한 방향 한 곳", "選択した方向のみ"),
+        t("Selected camera only", "선택한 카메라", "選択した方向のみ"),
       ],
       [
         hit + " / 4 · " + labels.multi_pick,
         t(
           "Labels differ by view. The number of marks is not the number of items.",
-          "해당 표기가 있는 방향 수입니다. 물건의 개수와는 다릅니다.",
+          "해당 표시가 있는 카메라 수입니다. 물건 수를 뜻하지 않습니다.",
           "このラベルがある方向の数です。品物の個数とは異なります。",
         ),
       ],
@@ -918,9 +918,9 @@ function photos() {
             " of " +
             total +
             " marked picks.",
-          "13건 중 중복 표기가 한 번이라도 있는 " +
+          "13건 중 여러 개를 함께 집은 것으로 표시된 " +
             total +
-            "건에서 이 방향만 보면 " +
+            "건 가운데 이 방향에서는 " +
             (total - visible) +
             "건을 놓칩니다.",
           "複数把持の印がある" +
@@ -942,10 +942,10 @@ function signals(data) {
     c = data.cases[caseNumber],
     duration = c.events.at(-1)[0];
   const names = [
-    t("Matched", "경보 일치", "一致"),
-    t("Missed", "경보 누락", "見逃し"),
-    t("Unmatched", "미일치 경보", "不一致"),
-    t("Reference", "비교 구간", "比較区間"),
+    t("Matched", "경보와 기록 일치", "一致"),
+    t("Missed", "놓친 이상 기록", "見逃し"),
+    t("Unmatched", "대응 기록 없는 경보", "不一致"),
+    t("Reference", "비교용 구간", "比較区間"),
   ];
   const mark = (v, key) =>
     v == null ? "" : `<${key} style="left:${(100 * v) / duration}%"></${key}>`;
@@ -960,11 +960,11 @@ function signals(data) {
       .join("")}${mark(c.alarm, "em")}${mark(c.flag, "i")}</div></div>`;
   $("story").innerHTML =
     `<div class="fieldCard proof"><h2>${t("Separate test line · Six conveyor motors", "별도 실험 라인 · 컨베이어 모터 6대", "別の実験ライン · 搬送モーター6台")}</h2>
- <p>${t("Aalto EnAS. Each bar shows motor ON time. Exceeding the historical 99th percentile triggers a review. These motors are unrelated to the video.", "알토대 EnAS 기록입니다. 막대는 모터가 켜진 구간입니다. 과거 작동 시간의 상위 1% 경계를 넘으면 검토합니다. 영상과 다른 설비입니다.", "アールト大学EnASの記録。棒はモーターの稼働時間で、過去の99パーセンタイルを超えると確認対象です。映像とは別の設備です。")}</p>
+ <p>${t("Aalto EnAS. Each bar shows motor ON time. Exceeding the historical 99th percentile triggers a review. These motors are unrelated to the video.", "앞서 본 로봇과 다른 EnAS 실험 라인입니다. 막대는 모터가 켜져 있던 시간입니다. 과거 작동 시간의 99백분위수를 넘으면 검토 경보를 표시합니다.", "アールト大学EnASの記録。棒はモーターの稼働時間で、過去の99パーセンタイルを超えると確認対象です。映像とは別の設備です。")}</p>
  <div class="modeTools">${names.map((name, i) => btn("case" + i, name, i === caseNumber)).join("")}</div><small>${c.date.slice(0, 19)} · ${seconds(duration)}</small>
  <div class="rows">${[1, 2, 3, 4, 5, 6].map(lane).join("")}</div>
  <div class="optionRow"><b style="color:#cb8109">▏${t("Review", "검토 경보", "確認アラート")} ${c.alarm == null ? "—" : seconds(c.alarm)}</b>
- <b style="color:var(--hot)">▏${t("Operator mark", "운영자 이상 표식", "運転員の異常記録")} ${c.flag == null ? "—" : seconds(c.flag)}</b></div></div>${rows()}`;
+ <b style="color:var(--hot)">▏${t("Operator mark", "작업자의 이상 기록", "運転員の異常記録")} ${c.flag == null ? "—" : seconds(c.flag)}</b></div></div>${rows()}`;
   names.forEach(
     (_, i) =>
       ($("case" + i).onclick = () => {
@@ -979,7 +979,7 @@ function signals(data) {
         m.hit + " / " + m.flags,
         t(
           "Evaluable motion-error marks with a prior alarm.",
-          "검증 가능한 이동 이상 표식 중 경보가 앞선 건수입니다.",
+          "시간을 대조할 수 있는 이동 이상 기록 중 경보가 먼저 나온 건수입니다.",
           "判定可能な移動異常のうち事前に通知できた件数。",
         ),
       ],
@@ -988,7 +988,7 @@ function signals(data) {
         t(
           m.hit + " of " + m.alarms + " alarms matched a mark within 30 s.",
           m.alarms +
-            "건의 경보 중 30초 안에 표식과 연결된 경보는 " +
+            "건 중 30초 안에 작업자의 이상 기록과 일치한 경보는 " +
             m.hit +
             "건입니다.",
           m.alarms + "件中30秒以内に異常記録と一致したのは" + m.hit + "件。",
@@ -997,7 +997,7 @@ function signals(data) {
       [
         t(
           "Do not dispatch on time alone",
-          "출동 전 설비 확인",
+          "출동 전 확인할 것",
           "時間だけで出動しない",
         ),
         t(
@@ -1021,14 +1021,14 @@ function decide() {
   const options = pick
     ? [
         t("Match against the order", "주문과 대조 후 처리", "注文と照合"),
-        t("Hold for reinspection", "처리 보류 후 재검사", "保留して再検査"),
+        t("Hold for reinspection", "보류하고 다시 검사", "保留して再検査"),
       ]
     : aisle
       ? [
-          t("Check the entry first", "진입부 추가 확인", "入口も確認"),
+          t("Check the entry first", "입구부터 확인", "入口も確認"),
           t(
             "Hold and inspect another route",
-            "보류 후 대체 경로 검토",
+            "배차 보류 후 우회 검토",
             "保留して別経路を確認",
           ),
         ]
@@ -1036,7 +1036,7 @@ function decide() {
           t("Dispatch immediately", "바로 출동 요청", "すぐ出動依頼"),
           t(
             "Verify signals before dispatch",
-            "설비 신호 확인 후 판단",
+            "설비 신호부터 확인",
             "設備信号を先に確認",
           ),
         ];
@@ -1055,7 +1055,7 @@ function decide() {
       ? pose?.detail
       : t(
           "Joint motion returned at 9.2 s. No paired equipment log.",
-          "9.2초에 관절의 이동이 다시 확인됐습니다. 같은 설비의 기록은 없습니다.",
+          "9.2초에 관절이 다시 움직이는 모습이 확인됐습니다. 이 설비의 신호 기록은 없습니다.",
           "9.2秒で関節の動きが戻りました。同一設備の記録はありません。",
         );
   const risk = pick
@@ -1080,7 +1080,7 @@ function decide() {
       ? ok
         ? t(
             "No measured shortfall here. Check the unobserved entry before taking a detour.",
-            "측정 구간에는 부족한 폭이 없습니다. 우회 전에 보이지 않는 진입부를 확인하세요.",
+            "측정한 구간은 폭이 충분합니다. 우회하기 전에 화면에 보이지 않는 입구부터 확인하세요.",
             "計測範囲に幅の不足はありません。迂回の前に入口の死角を確認してください。",
           )
         : t(
@@ -1115,13 +1115,13 @@ function decide() {
       ? pose?.action
       : t(
           "One visual pause cannot establish a fault. Review matched drive and position signals before escalating.",
-          "일시 정지만으로 고장을 확정하면 불필요한 출동이 생깁니다. 같은 시각의 구동 명령과 위치 신호를 확보해 의뢰 여부를 판단하세요.",
+          "잠시 멈췄다는 이유만으로 정비팀을 부를 필요는 없습니다. 같은 시각의 구동 명령과 위치 신호를 비교한 뒤 결정하세요.",
           "一時停止だけで故障とすると不要な出動につながります。同時刻の駆動指令と位置信号を確認します。",
         );
   $("story").innerHTML =
-    `<div class="fieldCard decision"><small>${t("Decision exercise · no commands sent", "모의 판단 · 장비로 전송되지 않습니다", "判断練習 · 実機への送信なし")}</small>
+    `<div class="fieldCard decision"><small>${t("Decision exercise · no commands sent", "모의 판단 · 실제 장비에 명령을 보내지 않습니다", "判断練習 · 実機への送信なし")}</small>
  <h2>${summary}</h2><div class="optionRow">${options.map((name, i) => btn("answer" + i, name, answer === i)).join("")}</div>
- <div class="answer" id="feedback" data-caution="${answer >= 0 && answer !== recommendation}" role="status">${answer < 0 ? t("Select an action to see its consequences.", "조치를 선택하면 결과와 그 이유를 확인할 수 있습니다.", "対応を選んで結果と理由を確認します。") : `<b>${answer === recommendation ? t("Supported by this evidence", "근거에 맞는 선택", "根拠に沿った選択") : t("Reconsider this choice", "다시 살펴볼 점", "再検討する点")}</b><p>${answer === recommendation ? consequence : risk}</p>`}</div>
+ <div class="answer" id="feedback" data-caution="${answer >= 0 && answer !== recommendation}" role="status">${answer < 0 ? t("Select an action to see its consequences.", "조치를 고르면 결과와 이유가 표시됩니다.", "対応を選んで結果と理由を確認します。") : `<b>${answer === recommendation ? t("Supported by this evidence", "근거에 맞는 선택", "根拠に沿った選択") : t("Reconsider this choice", "다시 살펴볼 점", "再検討する点")}</b><p>${answer === recommendation ? consequence : risk}</p>`}</div>
  <div class="optionRow"><button id="again">↶ ${t("Review evidence", "분석 근거 다시 보기", "根拠を再確認")}</button>
  <button id="trySim">${t("Try a simulated change", "모의 조건 바꿔 보기", "シミュレーションで試す")} →</button></div></div>`;
   options.forEach(

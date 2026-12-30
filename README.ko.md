@@ -42,22 +42,22 @@
 
 </details>
 
-## 집게가 닫히면 케이블도 따라 올라갈까요?
+## 로봇은 케이블을 제대로 잡았을까요?
 
 [![두 집게 사이에서 케이블이 떨어지는 순간을 실제 영상과 3D로 나란히 재생한 화면](docs/images/industry.ko.jpg)](https://vision.atrn.ai/industry.html?lang=ko&trial=drop&frame=982#stop)
 
-* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 두 번 모두 집게 간격이 4 mm까지 좁아졌습니다. 다시 열린 순간과 들어 올린 순간을 비교하면 집기에 성공한 건 한 번입니다.
-* [분류 로봇](https://vision.atrn.ai/industry.html?lang=ko#stop) — 6.00초에 오른쪽 집게는 20 mm 간격을 유지했지만 케이블은 떨어졌습니다. 오른손과 정면 영상을 대조한 뒤 분류함에 넣은 사례와 비교하세요.
+* [로봇 집기](https://vision.atrn.ai/industry.html?lang=ko#pick) — 두 번 모두 집게 끝의 간격은 4 mm였습니다. 케이블을 들어 올린 건 두 번째뿐입니다. **다시 열림**과 **들어 올림**을 번갈아 보세요.
+* [분류 로봇](https://vision.atrn.ai/industry.html?lang=ko#stop) — 6.00초에 오른쪽 집게는 20 mm 간격을 유지했지만 케이블은 떨어졌습니다. **오른손**과 **정면**에서 같은 순간을 보고 **분류함 투입**을 눌러 성공한 사례와 비교하세요.
 * [분류함 전후 비교](https://vision.atrn.ai/industry.html?lang=ko&receiver=0#stop) — 케이블을 하나 더 넣었는데 검은 면적은 3.1%p 줄었습니다. **3 겹침**에서 색과 깊이가 함께 바뀐 지점을 찾고 **영상 + 3D**로 집게가 열린 순간을 확인하세요. **4 가림**에서는 팔이 통을 가려 집계를 보류합니다.
-* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 첫 라이다 기록에서 중심선을 따라 이동할 수 있는 폭은 115 cm입니다. 로봇 폭을 바꾸고 우회 경로가 네 구간을 모두 통과하는지 확인하세요.
+* [통로 폭](https://vision.atrn.ai/industry.html?lang=ko#aisle) — 첫 라이다 기록에서 중심선을 따라 이동할 수 있는 폭은 115 cm입니다. 로봇 폭을 바꿔 경로를 옮기면 네 구간 모두 여유가 있는지 확인하세요. 입구와 회전 구간은 분석 범위 밖입니다.
 
-한 작업을 집기부터 인계까지 따라가세요. 영상의 한 점을 누르면 깊이가 mm로 표시됩니다. 3D에서 실측 표면과 점군도 볼 수 있습니다. 카메라 4대와 양팔 관절, 오른쪽 손목 센서의 시각을 맞췄습니다. 로봇 외장과 케이블 모양은 추정했습니다.
+왼쪽 로봇팔이 케이블을 집어 오른쪽 로봇팔에 건네는 과정을 따라가 보세요. 영상의 한 점을 누르면 깊이가 mm로 표시됩니다. 3D에서 실측 표면과 점군도 볼 수 있습니다. 카메라 4대와 양팔 관절, 오른쪽 손목 센서의 시각을 맞췄습니다. 로봇 외장과 케이블 모양은 추정했습니다.
 
-**해설 따라보기**를 누르면 각 장면의 근거가 잘 보이는 카메라로 전환합니다. **두 영상 나란히 비교**에서는 같은 동작을 기준으로 영상을 맞춘 뒤 원하는 시점을 3D로 열 수 있습니다. [25회 작업 기록](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample)에서 손목 영상으로 고른 집기 후보와 실제 성공은 각각 24건이었지만, 작업별로는 3건을 더 세고 3건을 놓쳤습니다.
+**해설 따라보기**를 누르면 각 장면의 근거가 잘 보이는 카메라로 전환합니다. **두 영상 비교**에서는 같은 동작을 기준으로 영상을 맞춘 뒤 원하는 시점을 3D로 열 수 있습니다. [25회 작업 기록](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample)에서 손목 영상으로 고른 집기 후보와 실제 성공은 각각 24건이었지만, 작업별로는 3건을 더 세고 3건을 놓쳤습니다.
 
-학습에서 제외한 4회 작업의 주석 4,024개로 평가한 작업 단계 분류의 균형정확도는 93.6%입니다. 낙하 기록이 한 건이라 이탈 감지 정확도는 평가할 수 없습니다. 실제 장비에는 명령을 보내지 않습니다.
+작업 21회로 팔의 동작 단계를 학습하고, 나머지 4회에서 작업자가 단계를 표시한 4,024개 시점으로 평가했습니다. 집기·인계·분류 이동을 구분한 균형정확도는 93.6%입니다. 낙하 기록이 한 건이라 이탈 감지 정확도는 평가할 수 없습니다. 실제 장비에는 명령을 보내지 않습니다.
 
-[기존 창고 집기](https://vision.atrn.ai/industry.html?lang=ko&view=record#pick) · [분류 로봇 정지](https://vision.atrn.ai/industry.html?lang=ko&view=record#stop) · [조건 실험](https://vision.atrn.ai/industry.html?lang=ko&view=sim#pick) · [자료 출처와 재현 방법](media/industry/README.md)
+[창고에서 여러 개를 함께 집은 사례](https://vision.atrn.ai/industry.html?lang=ko&view=record#pick) · [분류 로봇이 잠시 멈춘 장면](https://vision.atrn.ai/industry.html?lang=ko&view=record#stop) · [조건 실험(합성)](https://vision.atrn.ai/industry.html?lang=ko&view=sim#pick) · [자료 출처와 재현 방법](media/industry/README.md)
 
 <sub>[Paddy Data](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 영상 발췌·축소 · [three.js r180 · MIT](three-LICENSE.txt)</sub>
 

@@ -25,16 +25,16 @@ const names = {
 function objectName(label, t) {
   return label >= 5 && label <= 8
     ? t("케이지", "Cage", "かご")
-    : t(...(names[label] || ["미분류 점", "Unclassified", "未分類点"]));
+    : t(...(names[label] || ["분류되지 않은 점", "Unclassified", "未分類点"]));
 }
 
 export function assessCloud(frame, bodyCm, marginCm, lang = "en") {
   const t = triple(lang);
   const requiredCm = bodyCm + 2 * marginCm,
     half = requiredCm / 2;
-  const missing = t("측정 불충분", "Insufficient data", "観測不足");
+  const missing = t("측정값 부족", "Insufficient data", "観測不足");
   const verify = t(
-    "사각지대와 경계를 재측정하세요.",
+    "사각지대와 통로 양쪽 경계를 다시 측정하세요.",
     "Rescan blind areas and boundaries.",
     "死角と境界を再計測してください。",
   );
@@ -117,14 +117,14 @@ export function assessCloud(frame, bodyCm, marginCm, lang = "en") {
     : "";
   const detail =
     state === "unknown"
-      ? t("양측 관측 부족", "Missing boundaries", "両側の観測不足") +
+      ? t("양쪽 경계 확인 불가", "Missing boundaries", "両側の観測不足") +
         " · " +
         hits.length +
         "/8"
       : point +
         (blocker
           ? " · " +
-            t("한쪽 부족 ", "Side deficit ", "片側不足 ") +
+            t("이쪽에 부족한 폭 ", "Side deficit ", "片側不足 ") +
             deficitCm +
             " cm"
           : "");
@@ -133,7 +133,7 @@ export function assessCloud(frame, bodyCm, marginCm, lang = "en") {
   const action =
     offsetCm != null
       ? t(
-          shift + " " + Math.abs(offsetCm) + " cm 이동 검토 · 진입부 재확인",
+          shift + " " + Math.abs(offsetCm) + " cm 이동 검토 · 입구 확인 필요",
           "Review " +
             Math.abs(offsetCm) +
             " cm " +
@@ -146,13 +146,13 @@ export function assessCloud(frame, bodyCm, marginCm, lang = "en") {
         )
       : blocker
         ? t(
-            "진행 보류 · 장애물과 다른 경로 확인",
+            "진입 보류 · 장애물과 우회 경로 확인",
             "Hold. Check obstacle and alternate route.",
             "進行保留。障害物と別経路を確認",
           )
         : state === "fits"
           ? t(
-              "관측점 기준 충족 · 근거리 사각 확인",
+              "측정한 곳은 폭이 충분합니다. 가까운 사각지대도 확인하세요.",
               "Sampled envelope fits. Check near blind zone.",
               "観測点では収まります。近距離の死角を確認",
             )
@@ -461,7 +461,7 @@ export async function createCloud(canvas, overlay, lang = "en") {
       result.detail +
         " · " +
         t(
-          "방향키로 회전, +/− 확대·축소, Home 초기화",
+          "방향키로 돌리고 +/−로 확대하거나 축소하세요. Home 키로 처음 시점으로 돌아갑니다.",
           "Arrow keys rotate, +/− zoom, Home resets",
           "矢印で回転、+/−で拡大縮小、Homeでリセット",
         ),

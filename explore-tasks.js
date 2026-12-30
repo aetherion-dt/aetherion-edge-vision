@@ -61,7 +61,7 @@ window.demoTasks = [
     aliases: "Paddy Data cable wrist torque depth point cloud RGB-D gripper handoff xArm7 집게 케이블 이탈 인계 낙하 토크 실측 手首 落下 仕分け 受け渡し MPLog ARMBench LiDAR EnAS AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
     text: [
       ["Did the robot lift the cable?", "Check four video views against 3D depth, compare a dropped cable with a delivery, or test aisle clearance on a LiDAR scan."],
-      ["케이블을 제대로 집었을까요?", "카메라 4대와 3D 실측값으로 낙하와 투입 성공을 비교하세요. 라이다로 물류센터 통로 폭도 확인할 수 있습니다."],
+      ["로봇은 케이블을 제대로 잡았을까요?", "네 방향 영상과 깊이값으로 케이블을 놓친 순간을 찾고, 분류함에 넣은 장면과 비교하세요. 창고 통로 폭도 라이다로 확인할 수 있습니다."],
       ["ケーブルを持ち上げられた？", "4台の映像と実測3Dで落下と投入成功を比べます。LiDARで倉庫の通路幅も確認できます。"],
     ],
   },

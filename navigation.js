@@ -66,7 +66,7 @@ window.brief = (node, text, control) => {
       ],
       [
         "industry",
-        ["Factory vision in 3D", "3D 공장 비전", "3D工場ビジョン"],
+        ["Factory vision in 3D", "로봇과 창고 3D 분석", "3D工場ビジョン"],
         "M2 20V9l6-4v5l6-4v5h3V3h4v17H2zM6 15h2m3 0h2m3 0h2",
       ],
       [
@@ -368,7 +368,7 @@ window.brief = (node, text, control) => {
     ],
     "industry": [
       "Follow the scene → check evidence → choose an action",
-      "장면 확인 → 근거 분석 → 조치 선택",
+      "영상을 보고 측정값을 비교한 뒤 조치를 고르세요.",
       "場面を確認 → 根拠を分析 → 対応を選択"
     ],
     "warehouse": [
