@@ -85,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - Timestamps SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- Report SHA-256　`ac3dc42d110f79324db18a47e03e6a7c090f83d98f31b2060fd511b944564287`
+- Report SHA-256　`6d436cad0885b33578aee7bb33f71aa913df111585854fe367a598acf899e511`
 
 ## Protocol fixed before measurement
 <!-- /half-hour-workers -->

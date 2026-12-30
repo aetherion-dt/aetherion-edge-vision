@@ -984,10 +984,12 @@ research/check-zoom.cjs
 research/check_edge_pages.py
 research/clock-v1/dispatch.html.txt
 research/clock-v1/dispatch.js.txt
+research/clock-v1/fall-review.css.txt
 research/clock-v1/navigation.js.txt
 research/clock-v1/offline.py.txt
 research/clock-v1/public-files.json.txt
 research/clock-v1/quickstart.py.txt
+research/clock-v1/studio.css.txt
 research/clock-v1/translations.js.txt
 research/clock_replay.py
 research/cohort.py
@@ -1321,6 +1323,7 @@ research/worker-runs.json
 research/worker-v1/dispatch.js.txt
 research/worker-v1/measure-workers.cjs.txt
 research/worker-v1/navigation.js.txt
+research/worker-v1/translations.js.txt
 research/world.cjs
 research/world.py
 research/zoom-check-requirements.txt

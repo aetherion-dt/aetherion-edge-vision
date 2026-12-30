@@ -18,7 +18,12 @@ SHARED_LAUNCHERS = {
     "offline.py": "e1d5299138a840a23462a3df4680b04e46f7a41a2c5220daee4b4af4d48062d4",
     "quickstart.py": "fef16786c9cfd458d76a25519aec94406d0ea069675f15f65f8679795d4f3b19",
 }
+SHARED_STYLES = {
+    "fall-review.css": "253d1508f834d9774e9af623cd547077bb932c68a8ae6fcf7d8429a875b035d8",
+    "studio.css": "86469e793162b6a5b2f8212cbe82c4888d464e633e6bfbf1747589fad8042945",
+}
 SHARED_UI = {
+    **SHARED_STYLES,
     **SHARED_LAUNCHERS,
     "navigation.js": "8eb933aebab384c79f8cf5dc4c64fc2da970d3c60dbdae8e55370ab0d7af5324",
     "translations.js": "c4bb5d08c1d47d633a92f85ed2fb88bd5bd61625545154a523de0890a1c5cdd5",
@@ -197,10 +202,10 @@ def gap_sensitivity(rows):
 
 
 def measured_ui(study, key, measured):
-    """Only use a historical launcher for a measurement that pinned it."""
+    """Use a historical viewer asset only when the measurement pinned it."""
     long_run = study["revision"] == "f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99"
     if ((study["revision"] == measured and key in SHARED_UI)
-            or (long_run and key in SHARED_LAUNCHERS)):
+            or (long_run and (key in SHARED_LAUNCHERS or key in SHARED_STYLES))):
         source = PILOT_SCRIPT.with_name(key + ".txt")
         require(source.resolve() == source and source.is_file() and
                 study["sourceSHA256"][key] == SHARED_UI[key] == sha(source),

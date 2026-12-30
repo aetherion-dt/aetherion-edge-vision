@@ -85,7 +85,7 @@ python3 -m unittest -q test_worker_endurance
 ~~~
 
 - 時刻の記録 SHA-256　`f29a60ca813e285b6461106fd3c94d2b823885f2ee90cc82aa223751a086fbca`
-- 集計結果 SHA-256　`ac3dc42d110f79324db18a47e03e6a7c090f83d98f31b2060fd511b944564287`
+- 集計結果 SHA-256　`6d436cad0885b33578aee7bb33f71aa913df111585854fe367a598acf899e511`
 
 ## 測定前に決めた試験方法
 <!-- /half-hour-workers -->

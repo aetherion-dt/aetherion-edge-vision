@@ -73,6 +73,10 @@ RUNNER_ARCHIVE = ROOT / "research/worker-v1/measure-workers.cjs.txt"
 
 def measured_source(data, name):
     """Use archived source only for sessions that measured those exact bytes."""
+    if name == "translations.js" and data["revision"] == "f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99":
+        check(data["sourceSHA256"][name] == "f1e5a7b7013a135bdf14624689ec67a450139940db4f0c5784c84f5c4855f573",
+              "Changed half-hour translation snapshot")
+        return RUNNER_ARCHIVE.with_name("translations.js.txt")
     if name == "navigation.js" and data["revision"] == "f5524b428e872ccb7eadb8e6e91d9f6ca9bbcb99":
         check(data["sourceSHA256"][name] == "09498fb43ee783d12bcd5e2a30134d9be7091062f16c7aad6d12240950d5fc2c",
               "Changed half-hour navigation snapshot")
