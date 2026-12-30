@@ -46,6 +46,7 @@ function stop() {
   viewer?.dispose();
   viewer = null;
   if (clip) {
+    clip.onerror = null;
     clip.pause();
     clip.removeAttribute("src");
     clip.load();
@@ -74,7 +75,10 @@ function open(key) {
   layout();
 }
 function translate() {
-  if (current) layout();
+  if (current) {
+    if (clip && clip.readyState >= 2) recordTime = clip.currentTime;
+    layout();
+  }
 }
 export const field = { open, translate, close };
 
@@ -337,7 +341,7 @@ async function film(run) {
  }
  ${rows()}<div id="bands" class="modeTools"></div>`;
   const movie = (clip = host.querySelector("video"));
-  const loaded = new Promise((resolve, reject) => {
+  const loaded = new Promise((resolve) => {
     movie.onloadeddata = resolve;
     movie.onerror = () => resolve(false);
   });
@@ -355,6 +359,9 @@ async function film(run) {
   const decoded = await loaded;
   if (run !== epoch) return;
   if (!decoded) throw Error(type);
+  movie.onerror = () => {
+    if (run === epoch) unavailable();
+  };
   const canvas = $("replica"),
     overlay = $("overlay");
   try {
@@ -369,6 +376,9 @@ async function film(run) {
   } catch (e) {
     if (run !== epoch) return;
     if (aisle) throw e;
+    // Keep tracking available on browsers without a WebGL 2 context.
+    overlay.width = pick ? 1280 : 854;
+    overlay.height = pick ? 560 : 480;
     canvas.parentElement.innerHTML = `<div class="hiddenCamera">${t("3D needs WebGL 2. Video is still available.", "3D에는 WebGL 2가 필요합니다. 영상은 계속 볼 수 있습니다.", "3DにはWebGL 2が必要です。映像は再生できます。")}</div>`;
   }
   if (viewer) {
@@ -818,7 +828,26 @@ function trackRead(n, support) {
         : t("Count unknown", "수량 미확인", "個数不明")
       : tag;
   el("modelStatus", note);
-  $("modelStatus").dataset.warn = warning ? "yes" : "no";
+  if ($("modelStatus")) $("modelStatus").dataset.warn = warning ? "yes" : "no";
+  if (!viewer) {
+    const canvas = $("overlay"),
+      ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!missing) {
+      const box = (u, v, r, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 5;
+        ctx.strokeRect(u - r, v - r, 2 * r, 2 * r);
+      };
+      box(
+        at[0],
+        at[1],
+        isPick() ? 47 : 17,
+        warning && !isPick() ? "#ffc564" : "#54ffda",
+      );
+      if (isPick() && warning && other) box(other[0], other[1], 42, "#ffb466");
+    }
+  }
   viewer?.draw(n, {
     color: warning && !isPick() ? "#ffc564" : "#54ffda",
     tag,
