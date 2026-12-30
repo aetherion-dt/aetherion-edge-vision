@@ -2,7 +2,6 @@ import { measured } from "./industry-depth.js";
 import { field } from "./industry-field.js";
 import { review, recording } from "./industry-trace.mjs";
 
-if (location.origin === "https://vision.atrn.ai") void import("./visits.js");
 const $ = (id) => document.getElementById(id);
 const t = (en, ko, ja) => ({ ko, ja })[document.documentElement.lang] || en;
 const duration = (n) => n.toFixed(1) + t("\u00a0s", "초", "秒");

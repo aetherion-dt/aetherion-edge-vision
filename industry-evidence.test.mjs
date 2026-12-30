@@ -217,6 +217,21 @@ async function unpack(name, mutate, update) {
   }
 }
 
+test("leaving a replay during depth decoding stops after the current block", async () => {
+  const url = URL.createObjectURL(new Blob([bytes("lift.bin")]));
+  const controller = new AbortController();
+  const visits = [];
+  try {
+    await readDepth(url, get("lift"), controller.signal, (_, count) => {
+      visits.push(count);
+      controller.abort();
+    });
+    assert.deepEqual(visits, [15]);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+});
+
 test("decode all four recordings and verify every grid against the recorded counts", async () => {
   let frames = 0;
   for (const name of ["lift", "carry", "drop", "bin"]) {

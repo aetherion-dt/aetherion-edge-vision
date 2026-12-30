@@ -11,8 +11,8 @@ const el = (id, value) => {
 };
 const btn = (id, name, active = false) =>
   `<button id="${id}" aria-pressed="${active}">${name}</button>`;
-const load = async (name) => {
-  const res = await fetch(name);
+const load = async (name, signal) => {
+  const res = await fetch(name, { signal });
   if (!res.ok) throw Error(name);
   return res.json();
 };
@@ -25,6 +25,7 @@ let current,
   clip,
   viewer,
   epoch = 0,
+  request,
   raf,
   answer = -1,
   pose,
@@ -40,13 +41,15 @@ const path = "media/industry/";
 const still = () => (isPick() ? 1.48 : isAisle() ? 0 : 5.4);
 function stop() {
   epoch++;
+  request?.abort();
+  request = null;
   if (frameCB != null) clip?.cancelVideoFrameCallback?.(frameCB);
   frameCB = null;
   cancelAnimationFrame(raf);
   viewer?.dispose();
   viewer = null;
   if (clip) {
-    clip.onerror = null;
+    clip.onloadeddata = clip.onerror = null;
     clip.pause();
     clip.removeAttribute("src");
     clip.load();
@@ -167,6 +170,8 @@ function caveat() {
 async function layout() {
   stop();
   const run = epoch;
+  request = new AbortController();
+  const { signal } = request;
   const [heading, guide, check, decision] = brief();
   const names = [t("Track", "영상 추적", "映像追跡"), check, decision];
   host.dataset.scene = current;
@@ -213,7 +218,10 @@ async function layout() {
   );
   try {
     if (!record && !isAisle()) {
-      const r = await load(path + (isPick() ? "pick" : "sort") + ".json");
+      const r = await load(
+        path + (isPick() ? "pick" : "sort") + ".json",
+        signal,
+      );
       if (run !== epoch) return;
       record = r;
     }
@@ -226,11 +234,11 @@ async function layout() {
       return;
     }
     if (phase === 1 && !isAisle()) {
-      const logs = await load("research/industry-events.json");
+      const logs = await load("research/industry-events.json", signal);
       if (run === epoch) signals(logs);
       return;
     }
-    await film(run);
+    await film(run, signal);
   } catch (e) {
     if (run === epoch) {
       console.error(e);
@@ -304,7 +312,7 @@ function ruler(n) {
     `<path d="${points.join(" ")}" stroke="currentColor" opacity=".42" stroke-width="5"/><path stroke="currentColor" stroke-width="3" d="M0 35H1000"/>${anchors}<path id="playhead" d="M0 0v40" stroke="#ed6634" stroke-width="7"/>`;
 }
 
-async function film(run) {
+async function film(run, signal) {
   const aisle = isAisle(),
     pick = isPick();
   const type = aisle ? "warehouse-" + seq : pick ? "pick" : "sort";
@@ -342,22 +350,32 @@ async function film(run) {
  ${rows()}<div id="bands" class="modeTools"></div>`;
   const movie = (clip = host.querySelector("video"));
   const loaded = new Promise((resolve) => {
-    movie.onloadeddata = resolve;
-    movie.onerror = () => resolve(false);
+    const done = (ok) => {
+      signal.removeEventListener("abort", cancel);
+      movie.onloadeddata = movie.onerror = null;
+      resolve(ok);
+    };
+    const cancel = () => done(false);
+    signal.addEventListener("abort", cancel, { once: true });
+    movie.onloadeddata = () => done(true);
+    movie.onerror = cancel;
   });
   movie.muted = true;
   movie.src = path + type + ".mp4";
-  let create;
-  try {
-    create = aisle
-      ? (await import("./industry-cloud.js")).createCloud
-      : (await import("./industry-follow.js")).follow;
-  } catch (e) {
-    create = null;
-  }
-  if (run !== epoch) return;
-  const decoded = await loaded;
-  if (run !== epoch) return;
+  // Start all requests with this scene. A late video event must not initiate
+  // scan downloads in the next page or replace a newer scene.
+  const renderer = aisle
+    ? import("./industry-cloud.js").then((m) => m.createCloud)
+    : import("./industry-follow.js").then((m) => m.follow);
+  const scans = aisle
+    ? Promise.all([1, 5].map((id) => load(path + "cloud" + id + ".json", signal)))
+    : null;
+  const [decoded, create, files] = await Promise.all([
+    loaded,
+    renderer.catch(() => null),
+    scans,
+  ]);
+  if (run !== epoch || signal.aborted) return;
   if (!decoded) throw Error(type);
   movie.onerror = () => {
     if (run === epoch) unavailable();
@@ -366,7 +384,7 @@ async function film(run) {
     overlay = $("overlay");
   try {
     const next = aisle
-      ? await create(canvas, overlay, lang())
+      ? create(canvas, overlay, lang(), files)
       : create(canvas, overlay, current, record);
     if (run !== epoch) {
       next.dispose();

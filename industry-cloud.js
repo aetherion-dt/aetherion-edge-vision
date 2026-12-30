@@ -309,16 +309,7 @@ function annotate(ctx, W, H, project, result, lang, photo) {
   }
 }
 
-export async function createCloud(canvas, overlay, lang = "en") {
-  const files = await Promise.all(
-    [1, 5].map(async (site) => {
-      const response = await fetch(
-        new URL("./media/industry/cloud" + site + ".json", import.meta.url),
-      );
-      if (!response.ok) throw Error("Scan data unavailable");
-      return response.json();
-    }),
-  );
+export function createCloud(canvas, overlay, lang, files) {
   const ctx = canvas.getContext("2d"),
     rgb = overlay.getContext("2d");
   overlay.width = 1440;

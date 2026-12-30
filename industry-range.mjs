@@ -17,7 +17,9 @@ export async function readDepth(url, data, signal, onBlock) {
     part = new Uint8Array(data.blocks[0]);
   try {
     for (;;) {
+      if (signal.aborted) return;
       const { done, value } = await input.read();
+      if (signal.aborted) return;
       if (done) break;
       let at = 0;
       while (at < value.length) {
@@ -27,9 +29,12 @@ export async function readDepth(url, data, signal, onBlock) {
         count += size;
         at += size;
         if (count !== part.length) continue;
-        const stream = new Blob([part])
-          .stream()
-          .pipeThrough(new DecompressionStream("deflate"));
+        if (signal.aborted) return;
+        // Decode in memory. A Blob stream may start a new resource load
+        // after the document has already begun navigating away in WebKit.
+        const stream = new Response(part).body.pipeThrough(
+          new DecompressionStream("deflate"),
+        );
         const bytes = new DataView(await new Response(stream).arrayBuffer());
         if (signal.aborted) return;
         const frames = Math.min(15, data.frames.length - ready);
