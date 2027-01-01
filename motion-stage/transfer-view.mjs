@@ -123,13 +123,14 @@ function portion(parent,n) {
  return slices;
 }
 function strokes(scene,color,alpha) {
- const pos=new T.BufferAttribute(new Float32Array(3*1536),3).setUsage(T.DynamicDrawUsage);
+ const pos=new T.BufferAttribute(new Float32Array(3*2880),3).setUsage(T.DynamicDrawUsage);
  const form=new T.BufferGeometry();form.setAttribute('position',pos);
  const object=new T.LineSegments(form,new T.LineBasicMaterial({color,transparent:true,opacity:alpha}));
  object.frustumCulled=false;scene.add(object);
  return points=>{
-   points.forEach((p,n)=>pos.setXYZ(n,p.x,p.y,p.z));pos.needsUpdate=true;
-   form.setDrawRange(0,points.length);
+   const count=Math.min(points.length,pos.count);
+   for(let i=0;i<count;i++)pos.setXYZ(i,points[i].x,points[i].y,points[i].z);
+   pos.needsUpdate=true;form.setDrawRange(0,count);
  };
 }
 export class Workbench {
@@ -188,13 +189,13 @@ export class Workbench {
   return vec(...p).multiplyScalar(.001).sub(this.offset).applyQuaternion(this.turn);
  }
  build(name,config,record){
-  this.name=name;this.record=record;
-  const moving=name==='return';
+  this.name=name;this.record=record;this.custom=!!config.custom;
+  const moving=!this.custom&&name==='return';
   const a=vec(...config.start).multiplyScalar(.001), b=vec(...config.end).multiplyScalar(.001);
   const axis=moving?vec(-.35,0,-.937).normalize():a.clone().sub(b).setY(0).normalize();
   const north=vec(0,-1,0),z=axis.clone().cross(north).normalize();
   this.turn=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(axis,north,z)).invert();
-  this.offset=a.clone().lerp(b,.50).setY(moving?.854:.841);
+  this.offset=a.clone().lerp(b,.50).setY(this.custom?Math.max(a.y,b.y)+.025:moving?.854:.841);
   const src=this.inSpace(config.start), dst=this.inSpace(config.end);
   this.from=src;this.to=dst;this.high=moving;
   if(this.study){
@@ -202,7 +203,8 @@ export class Workbench {
     this.deck.remove(this.study);
   }
   const station=this.study=group(this.deck);
-  const length=moving?.85:1.22,depth=moving?.72:.54;
+  const length=this.custom?Math.max(.74,Math.abs(dst.x-src.x)+.42):moving?.85:1.22,depth=moving?.72:.54;
+  this.scale=this.custom?Math.max(.8,length/1.18):moving?.78:.98;
   slab(station,this.surface,length,.029,depth,0,-.016,0,.012);
   slab(station,this.edge,length-.005,.012,depth-.005,0,-.033,0,.005);
   const rules=new T.GridHelper(1.4,28,0x54747e,0x7d959b);
@@ -212,6 +214,17 @@ export class Workbench {
    const x=(length*.5-.036)*s,y=(depth*.5-.036)*z;
    slab(station,this.edge,.026,.001,.003,x,.0006,y);
    slab(station,this.edge,.003,.001,.026,x,.0006,y);
+  }
+  if(this.custom){
+    const location=(pos,color)=>{
+      const radius=config.horizontal*.001;
+      const base=shape(station,new T.CylinderGeometry(radius,radius,.008,56),material(color),pos.x,pos.y-.023,pos.z);
+      ring(base,plain(0xd6fcf6),radius*.85,.0018).position.y=.005;
+    };
+    location(src,0x487888);location(dst,0x188879);
+    this.samples=[];
+    this.payload=shape(station,new T.SphereGeometry(.018,24,14),material(0xf59024));
+    this.look('free');return;
   }
   this.board=createBoard(station,moving?.251:.262,moving?.187:.195);
   this.board.position.copy(src).setY(.013);
@@ -236,7 +249,7 @@ export class Workbench {
   this.mode=mode;
   this.orbit.enabled=mode!=='sensor';
   const zoom=Math.max(1,1.68/this.camera.aspect);
-  const scale=this.high?.78:.98;
+  const scale=this.scale;
   const offset=mode==='over'?vec(0,1.54,.06):mode==='side'?vec(.06,.12,1.4):this.high?vec(-.37,1.14,.71):vec(.17,.81,1.02);
   const target=vec(0,this.high?.084:.103,0);
   this.orbit.target.copy(target);
@@ -290,9 +303,13 @@ export class Workbench {
     else this.hands.hand(q,side,false);
   });
   this.hands.flush();
-  const point=row.point?this.inSpace(row.point):null;
+  const locationMm=row.endpoint||row.point;
+  const point=locationMm?this.inSpace(locationMm):null;
   const active=cycles[row.cycle];
-  if(this.high){
+  if(this.custom){
+    this.payload.visible=!!point;
+    if(point)this.payload.position.copy(point);
+  }else if(this.high){
     this.board.visible=!!point;
     if(point) {
       this.board.position.copy(point);this.board.position.y=Math.max(.013,point.y);
@@ -314,7 +331,7 @@ export class Workbench {
       }
     }
   }
-  const highlight=point && row.mode!=='withdraw';
+  const highlight=point && (row.endpoint||row.mode!=='withdraw');
   this.mark.visible=this.baseMark.visible=!!highlight;
   const down=[];
   if(highlight){

@@ -26,6 +26,8 @@
 
 [**両手で物を運ぶ**](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja)で、にんじんが容器に着いた瞬間と、手が離れた瞬間を見比べてください。次に、まな板を下ろす場面を開きます。まな板は作業台に戻りますが、映像の最後まで両手が離れたかどうかは確認できません。
 
+**静止確認**で、手を引いた後も物体が同じ場所にあるかを確かめます。**手元の記録**では、同期したMP4と[3D計測値](docs/motion-stage.md#local-3d-recordings)をブラウザ内で解析できます。
+
 [![にんじんを運ぶ両手、ステレオ映像から推定した軌跡と同時刻の高さのグラフ](docs/images/hand-transfer.ja.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja)
 
 - [**二人が重なる場面**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=ja)で、重なる前と再び見えたときの追跡番号を比べます。姿が見えない間の座標は空欄です。

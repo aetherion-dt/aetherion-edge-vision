@@ -597,6 +597,7 @@
   "motion-stage/stage.mjs",
   "motion-stage/studio.css",
   "motion-stage/transfer-i18n.mjs",
+  "motion-stage/transfer-input.mjs",
   "motion-stage/transfer-model.mjs",
   "motion-stage/transfer-view.mjs",
   "motion-stage/transfer.css",

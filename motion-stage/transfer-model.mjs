@@ -61,6 +61,43 @@ function bridge(samples,anchors,maxFrames,limit,weights=null) {
   return values;
 }
 
+// After the hands leave, seek a coherent surface independently of the
+// palm-based association. A nearby hand with a departing region conflicts
+// with a placement, even if another patch remains in the destination.
+function restingSurface(run,rows,frames,config,hideObject,hand,fps){
+  if(run.away==null)return null;
+  const count=Math.max(3,Math.round(.13*fps)), window=[];
+  const end=Math.min(frames.length,run.away+Math.round(.4*fps));
+  const radius=Math.min(config.horizontal*.74,90);
+  for(let i=run.away;i<end;i++){
+    const r=rows[i];
+    if(r.cycle!==run.id&&r.cycle!==-1)break;
+    if(!r.centre||r.repaired.some(Boolean)||hideObject?.(i)){window.length=0;continue}
+    const palms=hand<0?r.hands.map(grip):[r.centre];
+    if(distance(r.centre,config.end)<138||palms.some(p=>distance(p,config.end)<85)){
+      window.length=0;continue;
+    }
+    const regions=(frames[i].surfaces||[]).filter(p=>Array.isArray(p)&&p.length===5&&
+      p.every(Number.isFinite)&&p[3]>=12&&p[4]>=0&&p[4]<=40);
+    const departs=regions.some(p=>distance(p.slice(0,3),r.centre)<64&&
+      distance(p.slice(0,3),config.end)>radius);
+    const near=regions.filter(p=>distance(p.slice(0,3),config.end)<radius)
+      .sort((a,b)=>b[3]-a[3]);
+    if(departs||!near.length||near.length>1&&near[1][3]>=near[0][3]*.75){
+      window.length=0;continue;
+    }
+    window.push(near[0].slice(0,3));
+    if(window.length>count)window.shift();
+    if(window.length<count)continue;
+    const p=middle(window);
+    if(window.every(q=>distance(q,p)<24)){
+      for(let j=0;j<count;j++)rows[i-count+j+1].endpoint=window[j];
+      return {first:i-count+1,last:i,point:p};
+    }
+  }
+  return null;
+}
+
 export function follow(record,config,options={}) {
   if(!record?.frames?.length || !Number.isFinite(record.fps) || record.fps<5 || record.fps>240 ||
      !ok(config?.start) || !ok(config.end)) throw new TypeError('Invalid clip or work area');
@@ -69,28 +106,33 @@ export function follow(record,config,options={}) {
     if(options.hideHand?.(i,side)) return null;
     return validHand(f.hands?.[side]) ? f.hands[side] : null;
   }));
+  const hand=['left','right'].indexOf(config.hand);
   const palms=hands.map(pair=>pair.map(h=>h ? grip(h) : null));
   // Surface candidates come from colour and stereo depth alone. Association
   // uses only the hands that remain after masking, never a withheld joint.
   const chosen=frames.map((f,i)=>{
     if(options.hideObject?.(i))return null;
-    const visible=palms[i].filter(ok);
+    const visible=(hand<0?palms[i]:[palms[i][hand]]).filter(ok);
     if(!visible.length&&!config.returnsToStart)return null;
     const target=visible.length?centre(visible):null;
-    let best=null, cost=config.returnsToStart?Infinity:visible.length===1?101:76;
+    let best=null, runner=Infinity, cost=config.returnsToStart?Infinity:visible.length===1?101:76;
     for(const v of f.surfaces??[]){
       if(!Array.isArray(v)||v.length!==5||!v.every(Number.isFinite)||v[3]<12||v[4]>40||v[4]<0)continue;
       const point=v.slice(0,3);
       const residual=target?distance(point,target):0;
-      if(residual<cost){best={point,pixels:v[3]};cost=residual;}
+      if(residual<cost){
+        if(best&&distance(best.point,point)>42)runner=Math.min(runner,cost);
+        best={point,pixels:v[3]};cost=residual;
+      }else if(best&&distance(best.point,point)>42)runner=Math.min(runner,residual);
     }
+    if(config.custom && best && (runner-cost<9 || cost>(config.returnsToStart?300:101)))return null;
     return best;
   });
   const observed=chosen.map(c=>c?.point??null);
-  const anchor=palms.map(p=>p.every(ok) ? centre(p) : null);
+  const anchor=palms.map(p=>hand>=0?p[hand]:p.every(ok) ? centre(p) : null);
   const marks=bridge(observed,anchor,limit,64);
   const filled=hands.map(h=>[...h]);
-  for(const k of [0,1]) {
+  for(const k of hand<0?[0,1]:[]) {
     const links=marks.map((p,i)=>p && palms[i][1-k] && distance(p,palms[i][1-k])<(config.returnsToStart?218:122) ? p : null);
     const weight=links.map((p,i)=>{
       const h=palms[i][k];
@@ -121,10 +163,10 @@ export function follow(record,config,options={}) {
     return blend(p,middle(near),.65);
   });
   const rows=frames.map((f,i)=>{
-    const pair=filled[i], tips=pair.map(h=>h && grip(h)), c=tips.every(ok)?centre(tips):null;
+    const pair=filled[i], tips=pair.map(h=>h && grip(h)), c=hand>=0?tips[hand]:tips.every(ok)?centre(tips):null;
     const point=smooth[i], height=point ? config.start[1]-point[1] : null;
-    const separation=c?distance(tips[0],tips[1]):null;
-    const near=!!(point && c && separation<config.approach && distance(c,point)<100);
+    const separation=tips.every(ok)?distance(tips[0],tips[1]):null;
+    const near=!!(point && c && (hand>=0 || separation<config.approach) && distance(c,point)<(hand<0?100:70));
     const snapped=point && !!observed[i];
     return {i,point,hands:pair,centre:c,separation,height,near,observed:!!snapped,
       repaired:pair.map((h,k)=>!!h && !hands[i][k]),
@@ -170,14 +212,23 @@ export function follow(record,config,options={}) {
       continue;
     }
     missing=0;
+    if(config.custom && run.drop==null && point && r.observed) {
+      const previous=rows[i-1];
+      if(previous?.point && distance(point,previous.point)>120)run.interrupted=true;
+      if(!r.near && run.arrival==null && !goal)run.interrupted=true;
+    }
     if(point && r.observed && goal && run.arrival==null)run.arrival=i;
     if(run.arrival!=null && run.drop==null && point && r.observed) {
       const backOnTable=returning && table && i-run.arrival>fps*.4;
       const closeToBin=!returning && goal && Math.abs(point[1]-config.end[1])<51;
       if(backOnTable || closeToBin)run.drop=i;
     }
+    if(config.custom&&run.drop!=null&&!c)away=0;
     if(run.drop!=null && c && !returning) {
-      const clear=distance(c,config.end)>138 && c[2]<config.end[2]-75;
+      const clear=config.custom?
+        i>run.drop && !r.repaired.some(Boolean) && distance(c,config.end)>138 &&
+          (hand>=0||r.hands.every(h=>h && distance(grip(h),config.end)>85)):
+        distance(c,config.end)>138 && c[2]<config.end[2]-75;
       away=clear ? away+1 : 0;
       if(away>=minimum) {
         run.away=i-minimum+1;
@@ -195,7 +246,8 @@ export function follow(record,config,options={}) {
     const supported=rows.slice(run.lift,stop+1).filter(r=>r.observed);
     run.peak=Math.max(0,...supported.map(r=>r.height));
     run.count=supported.length;
-    run.state=run.interrupted?'gap':run.away!=null?'separated':run.drop!=null?'supported':'incomplete';
+    run.rest=restingSurface(run,rows,frames,config,options.hideObject,hand,fps);
+    run.state=run.interrupted?'gap':run.rest?'separated':run.drop!=null?'supported':'incomplete';
     run.travel=run.arrival==null?null:planar(rows[run.grip].point,rows[returning?run.arrival:stop].point);
   }
   return {cycles,rows};

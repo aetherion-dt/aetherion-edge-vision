@@ -26,6 +26,8 @@ The wrist score estimates whether material appears between the fingers. A lift n
 
 In [**Pick and place**](https://vision.atrn.ai/motion-stage/transfer.html?lang=en), compare the arrival of the carrot pieces with the moment the hands move away. Then switch to the cutting board. It returns to the worktop, but the recording ends before a clean release can be confirmed.
 
+Select **Check rest** to see the last observation in a stable surface window after the hands withdraw. **My recording** pairs your MP4 with [calibrated 3D observations](docs/motion-stage.md#local-3d-recordings) in the browser.
+
 [![The two hands lifting carrot pieces, a reconstructed path and a height trace at the same instant](docs/images/hand-transfer.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=en)
 
 - [**Watch two people cross**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=en). Check the track numbers before and after the overlap. Missing observations stay empty.

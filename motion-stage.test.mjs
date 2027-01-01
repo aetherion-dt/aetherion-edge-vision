@@ -192,3 +192,105 @@ test('a second look at a wrist needs usable, separate image evidence',()=>{
   q.p[15]=q.p[16];
   assert.equal(handAreas([q],[],1,540).length,0);
 });
+
+import {readTransfer,checkMovie,windowFor} from './motion-stage/transfer-input.mjs';
+
+test('a stationary surface must still be visible after withdrawal',()=>{
+ const original=follow(clip,stations.transfer);
+ for(const c of original.cycles){
+   assert.ok(c.rest.first>=c.away&&c.rest.last>c.rest.first);
+   assert.equal(c.rest.last-c.rest.first+1,4);
+   const rows=original.rows.slice(c.rest.first,c.rest.last+1);
+   assert.ok(rows.every(r=>norm(r.endpoint,c.rest.point)<24));
+   const without=follow(clip,stations.transfer,{hideObject:i=>i>=c.away&&i<c.away+12});
+   const part=without.cycles[c.id];
+   assert.equal(part.away,c.away);
+   assert.equal(part.rest,null);
+   assert.equal(part.state,'supported');
+ }
+});
+
+test('recompute events on a calibrated export, including independent observation gaps',()=>{
+ for(const [profile,source,total] of [['transfer',clip,3],['return',support,1]]){
+   const text=JSON.stringify({...source,cycles:[{rest:1}],frameName:'redacted',events:[1]});
+   const {record,area}=readTransfer(text,profile);
+   assert.deepEqual(Object.keys(record),['cal','frames','first','fps']);
+   assert.equal(record.frames[0].hands.length,2);
+   const result=follow(record,area);
+   assert.equal(result.cycles.length,total);
+   for(const c of result.cycles){
+     assert.equal(c.state,profile==='transfer'?'separated':'supported');
+     const start=windowFor(result,c);
+     assert.ok(start>c.lift&&start+8<c.drop);
+     const gap=follow(record,area,{hideHand:(i,k)=>k===0&&i>=start&&i<start+8});
+     assert.ok(gap.rows.slice(start,start+8).every(r=>!r.hands[0]));
+   }
+ }
+});
+
+function localTask(hand,orientation,scenario='place'){
+ const route=t=>[t*440*Math.cos(orientation),500,300+t*440*Math.sin(orientation)];
+ const workArea={start:route(0),end:route(1),hand};
+ const frames=Array.from({length:95},(_,i)=>{
+   const t=Math.max(0,Math.min(1,(i-25)/22)),p=route(t);
+   p[1]-=Math.min(100,Math.max(0,(i-10)*10),Math.max(0,(60-i)*10));
+   const wrist=p.slice();wrist[1]-=Math.min(240,Math.max(0,i-62)*13);
+   const pose=Array.from({length:21},(_,j)=>[wrist[0]+j%5,wrist[1],wrist[2]+j%4]);
+   const hands=hand==='right'?[null,pose]:[pose,null];
+   const s=scenario==='depart'&&i>62?wrist:scenario==='static'?route(0):p;
+   const surfaces=scenario==='missing'&&i>=62?[]:[[...s,67,5]];
+   if(scenario==='split')surfaces.push([s[0]+30,s[1],s[2],64,5]);
+   return {head:[0,0,0,0,0,0,1],hands,surfaces};
+ });
+ return {workArea,cal:[477,480,300],fps:30,frames};
+}
+test('single-hand transfers in rotated work areas need evidence at each end',()=>{
+ for(const hand of ['left','right'])for(const angle of [0,Math.PI*.5,Math.PI,-Math.PI*.5]){
+   for(const scenario of ['place','depart','static','missing']){
+     const {record,area}=readTransfer(JSON.stringify(localTask(hand,angle,scenario)));
+     const result=follow(record,area);
+     assert.ok(result.rows.every(r=>r.repaired.every(k=>!k)));
+     const [c]=result.cycles;
+     if(scenario==='static')assert.equal(result.cycles.length,0);
+     else if(scenario==='place'){
+       assert.equal(c.state,'separated');assert.ok(c.rest.first>c.drop);
+       assert.ok(Math.abs(c.travel-440)<10);
+     }else{
+       assert.equal(c.state,'supported');
+       assert.equal(c.rest,null);
+     }
+   }
+ }
+});
+test('a second plausible surface or a missing active hand cannot confirm a lift',()=>{
+ const task=localTask('left',0);
+ for(const item of task.frames){
+   const [x,y,z]=item.surfaces[0];
+   item.surfaces=[[x-26,y,z,60,2],[x+26,y,z,60,2]];
+ }
+ const {record,area}=readTransfer(JSON.stringify(task));
+ assert.equal(follow(record,area).cycles.length,0);
+ const other=readTransfer(JSON.stringify(localTask('right',1)));
+ assert.equal(follow(other.record,{...other.area,hand:'left'}).cycles.length,0);
+});
+test('calibration, sample dimensions, chronology and timing are bounded',()=>{
+ const sample=localTask('left',0);
+ const fails=(mutate,reason)=>{
+   const copy=structuredClone(sample);
+   mutate(copy);assert.throws(()=>readTransfer(JSON.stringify(copy)),reason);
+ };
+ for(const text of ['[]','false','null','{',true,undefined,' '.repeat(8*1024*1024+1)])assert.throws(()=>readTransfer(text),/badTrack/);
+ fails(o=>{o.first=-1},/badTrack/);
+ fails(o=>{o.cal[0]=0},/badTrack/);
+ fails(o=>{o.frames.length=29},/badTrack/);
+ fails(o=>{o.frames[0].head.fill(0)},/badPose/);
+ fails(o=>{o.frames[0].hands[0].pop()},/badJoints/);
+ fails(o=>{o.frames[0].surfaces[0][3]=-1},/badSurface/);
+ fails(o=>{o.workArea.end=o.workArea.start},/badArea/);
+ fails(o=>{o.workArea.hand='automatic'},/badArea/);
+ fails(o=>{o.workArea.approach=2300},/badArea/);
+ const movie={videoWidth:960,videoHeight:600,duration:95/30};
+ assert.doesNotThrow(()=>checkMovie(movie,95));
+ for(const change of [{videoWidth:959},{videoHeight:1000},{duration:94/30},{duration:NaN}])
+   assert.throws(()=>checkMovie({...movie,...change},95),/badLength/);
+});

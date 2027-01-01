@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Trace a two-handed transfer in stereo video. Compare hand joints, stereo surface points and object paths, and test what happens during occlusion.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <title>3D hand and object tracking · Aetherion Edge Vision</title>
 <link href="transfer.css" rel="stylesheet">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -34,8 +34,37 @@
 <main class="width">
  <section class="intro">
   <div><h1 id="title"></h1><p id="hint"></p></div>
-  <div class="switch sets" role="group" data-label="sets"><button id="transfer" data-s="transfer"></button><button id="return" data-s="board"></button></div>
+  <div class="switch sets" role="group" data-label="sets"><button id="transfer" data-s="transfer"></button><button id="return" data-s="board"></button><button id="fileTool" data-s="local" aria-haspopup="dialog"></button></div>
  </section>
+ <dialog id="reader" aria-labelledby="readName">
+  <div class="setup">
+   <div class="meta"><span>3D · 30 FPS</span><button class="round" id="dismiss" data-label="close">×</button></div>
+   <h2 id="readName" data-s="readName"></h2>
+   <p data-s="readExplain"></p>
+   <div class="drop" id="fileDrop">
+     <label>
+      <input id="leftVideo" type="file" accept=".mp4,video/mp4">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="M17 10 22 7V17L17 14"/></svg>
+      <span><b data-s="videoFile"></b><small>MP4 · 960 × 600</small></span><strong id="pickedVideo"></strong>
+     </label>
+     <label>
+      <input id="trackFile" type="file" accept=".json,application/json">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7V17L12 22 3 17V7ZM3 7 12 12 21 7M12 12V22"/></svg>
+      <span><b data-s="trackFile"></b><small>JSON · 30 Hz</small></span><strong id="pickedTrack"></strong>
+     </label>
+   </div>
+   <p id="fromSamples"><span data-s="template"></span> · <span id="templateTitle"></span>
+    <a id="getSampleVideo" download>MP4 ↓</a> <a id="getSampleLog" download>JSON ↓</a>
+   </p>
+   <details id="requirements"><summary data-s="requirements"></summary>
+    <p data-s="format"></p><p data-s="coordinates"></p>
+    <code>{"start":[48,815,-39], "end":[164,790,657], "hand":"both"}</code>
+    <a id="schema" href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/docs/motion-stage.md#local-3d-recordings" data-s="schema"></a>
+   </details>
+   <div id="inputStatus" role="status" aria-live="polite"></div>
+   <div class="readActions"><p data-s="private"></p><button id="openRecords" data-s="compute" disabled></button></div>
+  </div>
+ </dialog>
  <div class="work" aria-busy="true">
   <section class="twin">
    <div class="heading"><strong data-s="path"></strong><span id="phase"></span>
@@ -44,6 +73,7 @@
    <div class="frame" id="frame">
     <canvas id="scene" tabindex="0" data-label="orbit"></canvas>
     <canvas id="map" hidden></canvas>
+    <span id="focusPoint" aria-hidden="true" hidden></span>
     <span class="tag start" id="stationA"></span><span class="tag finish" id="stationB"></span>
     <div class="view"><button id="home" data-s="reset"></button><button id="over" data-s="over"></button><button id="sensor" data-s="sensor"></button></div>
     <div class="zoom"><button class="round" id="plus" data-label="zoom">+</button><button class="round" id="minus" data-label="unzoom">−</button></div>
@@ -85,16 +115,16 @@
   <details>
    <summary data-s="explain"></summary>
    <div class="columns">
-    <section><h2 data-s="method"></h2><p data-s="derive"></p></section>
+    <section><h2 data-s="method"></h2><p id="derivation" data-s="derive"></p></section>
     <section><h2 data-s="gaps"></h2><p data-s="test"></p><p id="gapSummary"></p></section>
-    <section><h2 data-s="limit"></h2><p data-s="limits"></p></section>
+    <section><h2 data-s="limit"></h2><p id="constraints" data-s="limits"></p></section>
    </div>
   </details>
   <button id="save" data-s="save"></button>
  </div>
 </main>
 <footer class="width">
- <span><a href="https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49">Humanola · Egocentric Hand-Pose Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+ <span><b id="sampleSource" hidden data-s="sampleSource"></b> <a href="https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49">Humanola · Egocentric Hand-Pose Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
  <span data-s="edits"></span>
  <a href="https://github.com/aetherion-dt/aetherion-edge-vision/tree/main/motion-stage">GitHub ↗</a>
 </footer>

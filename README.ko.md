@@ -26,6 +26,8 @@ AI가 두 손가락 사이에 부품이 있다고 판단할수록 인식 점수�
 
 [**양손으로 물건 옮기기**](https://vision.atrn.ai/motion-stage/transfer.html?lang=ko)에서 **도착**과 **손 떼기**를 번갈아 눌러 보세요. 당근 조각을 용기까지 옮긴 뒤에도 손은 잠시 그 자리에 머뭅니다. **도마 내려놓기**에서는 도마가 작업대에 닿지만, 영상이 끝날 때까지 두 손을 뗐는지는 확인할 수 없습니다.
 
+**안착 확인**을 누르면 손이 멀어진 뒤에도 물체가 제자리에 남았는지 볼 수 있습니다. **내 기록**에서는 같은 시간에 기록한 MP4와 [3D 측정값](docs/motion-stage.md#local-3d-recordings)을 브라우저에서 분석합니다.
+
 [![양손으로 당근을 옮기는 모습과 입체 영상에서 추정한 이동 경로, 같은 시각의 높이 그래프](docs/images/hand-transfer.ko.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=ko)
 
 - [**두 사람이 겹치는 장면**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=ko)에서 겹치기 전과 다시 보일 때의 번호를 비교하세요. 사람이 보이지 않는 동안은 좌표를 비워 둡니다.

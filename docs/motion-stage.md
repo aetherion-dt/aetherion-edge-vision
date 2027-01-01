@@ -61,6 +61,38 @@ For a short interior gap, the replay checks the neighbouring motion, the visible
 
 Five windows remain empty. Withholding a joint record tests an interruption in tracking. It does not reproduce the optical effects of an obstacle in the camera image. The thresholds and work areas were chosen on these recordings. The intervals are correlated and should not be treated as independent trials.
 
+### Local 3D recordings
+
+Select **My recording** and try the paired downloads for the current example. Open the MP4 and the corresponding JSON together. The browser recomputes the events from the measurements, ignoring supplied event labels. Use **Check rest** to inspect the destination after the hand moves away. None of these files are sent to a server. A saved analysis is an output, not a replacement for the input measurements.
+
+* Use 960 × 600 reference video at a constant 30 fps, 1–30 seconds, at most 150 MB. Use a matching UTF-8 JSON file up to 8 MiB. Start both at the same exposure. Trim both sources together. The browser checks dimensions and duration. Matching durations alone cannot confirm synchronization or calibration.
+* Set `fps` to 30, `first` to the optional nonnegative source frame index and `cal` to `[f, cx, cy]` for square pixels in a rectified pinhole image. Coordinates are in pixels with the origin at upper left. Supply one entry in `frames` for each video frame.
+* Each `head` is `[x, y, z, qx, qy, qz, qw]`, the optical centre in metres followed by the camera-to-world unit quaternion. Camera axes point right, down and forward. Use a common local world frame with Y pointing down.
+* `hands` contains two entries in left, right order. Use `null` for an unseen hand. A tracked hand has 21 world-space `[x, y, z]` points in millimetres. The order is wrist then thumb, index, middle, ring and little finger, with four points per digit from base to tip. The grip reference uses indices 4, 8 and 12.
+* `surfaces` contains zero to 64 observations per frame. Each is `[x, y, z, pixels, spread]` with world-space coordinates in millimetres, a count of valid image pixels and depth dispersion in millimetres. The association excludes regions with fewer than 12 pixels or dispersion above 40 mm. Use `[]` for a missing observation. The optional dense stereo view uses an additional atlas available only for the built-in examples.
+
+For a different layout include this optional top-level field.
+
+```json
+{
+  "workArea": {
+    "start": [48, 815, -39],
+    "end": [164, 790, 657],
+    "hand": "both",
+    "rise": 55,
+    "horizontal": 139,
+    "approach": 126,
+    "flat": 43
+  }
+}
+```
+
+Use `left` or `right` for a single active hand and `both` for a two-handed load. In single-hand mode the other hand is optional and the two-hand gap test is disabled. Omit the whole field to use the currently selected example layout. The station centres must be 180–1500 mm apart in the horizontal plane. `horizontal` is the capture radius. `approach` limits the spacing between the two grip references. `flat` is the surface tolerance around the starting height. `rise` is the lift threshold. All four are distances in millimetres. For a lift and return, set `returnsToStart` to `true` and use `end` for the intermediate position. That task establishes renewed support, leaving hand separation unresolved.
+
+A transfer has distinct moments for lift, entry into the destination, lowering and hand withdrawal. After withdrawal, the replay looks for four consecutive observations within 24 mm of their median in the next 0.4 seconds. It rejects a similarly sized competing region and an observed surface moving away with the hand. A green ring marks the observed destination during those frames. The exported `rest` interval uses inclusive frame indices. The optional `withheldLeft` interval uses an exclusive end.
+
+These checks estimate consistency with a placement. Other objects already in the destination can look alike. A stable surface cannot prove which individual item it came from. A single uncalibrated video supplies neither metric depth nor touch measurements.
+
 ### Rebuilding the workbench inputs
 
 Use local copies of the files from the [Humanola sample revision](https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49). Set `DATA` to its root. The extractor uses Python 3.12, OpenCV 4.14, DuckDB 1.5, NumPy 2.6 and SciPy 1.18. Use separate output directories that do not exist yet.
