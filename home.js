@@ -900,9 +900,9 @@
     document.title =
       titlePrefix +
       t(
-        "Compare models in the browser",
-        "브라우저에서 두 모델 비교",
-        "ブラウザーで2つのモデルを比較",
+        "CCTV video AI in your browser: compare two models",
+        "CCTV 영상 AI, 브라우저에서 두 모델 비교",
+        "防犯カメラの映像AIをブラウザーで比較",
       ) +
       " · Aetherion Edge Vision";
     document.querySelector('meta[name="description"]').content = t(

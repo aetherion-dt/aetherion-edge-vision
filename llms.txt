@@ -1,5 +1,11 @@
 # Aetherion Edge Vision
 
+> Open-source CCTV and robot video analytics that run in a web browser. Two AI models mark the same frame so you can see where their people, vehicle, hard hat and fire detections differ. Recorded robot, warehouse and construction scenes can be replayed next to depth, torque and position records. Made by Aetherion, a building digital twin company in Seoul, Korea. Apache-2.0 licence. English, Korean and Japanese.
+
+Webcam and local video are processed on the device and are not uploaded. This is a research tool. It is not validated for real safety decisions.
+
+## Demos
+
 - [Construction site comparison](https://vision.atrn.ai/) — Inspect person detections on the same frame. Counts are model outputs, not verified headcounts.
 - [Experiment directory](https://vision.atrn.ai/explore.html) — Find model, camera and tracking experiments by task.
 - [Robot pick](https://vision.atrn.ai/industry.html?lang=en#pick) — Compare two closures with lift evidence using four synchronized RGB-D views and joint records from Paddy Data. The cable shape in the 3D replay is estimated. The surface and point modes use measured depth.
@@ -8,3 +14,15 @@
 - [Tracking with motion prediction](https://vision.atrn.ai/motion.html) — Compare five samples for one pedestrian, then inspect both gains and losses across six additional recorded intervals.
 - [Video inputs](https://vision.atrn.ai/inputs.html) — Compare video conditions and inspect how they affect model output.
 - [Project guide](https://labs.atrn.ai/vision/) · [Code](https://github.com/aetherion-dt/aetherion-edge-vision)
+
+## Short videos
+
+- [One person. Why 5 ID numbers?](https://www.youtube.com/shorts/Lsmj8ZKU5vg) · [한국어](https://www.youtube.com/shorts/TbcaQEYKAts) · [日本語](https://www.youtube.com/shorts/fgQldvjeD2g)
+- [Both AIs say "2 people". The same 2?](https://www.youtube.com/shorts/I3NYtq9ogFo) · [한국어](https://www.youtube.com/shorts/dwp3o-R6AOY) · [日本語](https://www.youtube.com/shorts/hsPS3G9kf7g)
+- [Lose 1 minute of data and a rise becomes a drop?](https://www.youtube.com/shorts/KzURiDtWAsw) · [한국어](https://www.youtube.com/shorts/JQsYPZ8dphQ) · [日本語](https://www.youtube.com/shorts/643BKHGJAWA)
+- [Can you see this hard hat? It is 8 pixels tall](https://www.youtube.com/shorts/BOd_otOyxnY) · [Is this smoke?](https://www.youtube.com/shorts/jkJFgjkEXgI) · [Same truck, different verdict](https://www.youtube.com/shorts/--yd0LMgfrY)
+
+## More
+
+- [Aetherion article on this release](https://atrn.ai/en/insights/edge-vision-open-source/)
+- [Other Aetherion open-source projects](https://labs.atrn.ai/) · [Aetherion](https://atrn.ai/en/)
