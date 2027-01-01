@@ -2,7 +2,7 @@
 
 **English**　·　[한국어](README.ko.md)　·　[日本語](README.ja.md)
 
-**Watch in 20 seconds:** [Did the robot grab the bar? The AI score is 92, then 3](https://www.youtube.com/shorts/kKvYLC2dEHE)　·　[한국어](https://www.youtube.com/shorts/Zfm5D73BNuQ)　·　[日本語](https://www.youtube.com/shorts/AKlYk4PTcOI)
+**Watch in 20 seconds:** [AI found both hands. So where is the left one?](https://www.youtube.com/shorts/Qqx1u2SXpvo)　·　[한국어](https://www.youtube.com/shorts/wUpR6jIPyIU)　·　[日本語](https://www.youtube.com/shorts/HOsMqemLnFU)
 
 ## Did the robot drop the bar or miss it?
 

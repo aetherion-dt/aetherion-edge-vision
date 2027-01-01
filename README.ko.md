@@ -2,7 +2,7 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
-**20초 영상으로 보기:** [로봇이 막대를 잡았을까? AI는 92점, 0.4초 뒤엔 3점](https://www.youtube.com/shorts/Zfm5D73BNuQ)　·　[English](https://www.youtube.com/shorts/kKvYLC2dEHE)　·　[日本語](https://www.youtube.com/shorts/AKlYk4PTcOI)
+**25초 영상으로 보기:** [AI가 두 손을 찾았다는데, 왼손은 어디로 갔을까?](https://www.youtube.com/shorts/wUpR6jIPyIU)　·　[English](https://www.youtube.com/shorts/Qqx1u2SXpvo)　·　[日本語](https://www.youtube.com/shorts/HOsMqemLnFU)
 
 ## 로봇이 막대를 떨어뜨렸을까요, 처음부터 못 잡았을까요?
 

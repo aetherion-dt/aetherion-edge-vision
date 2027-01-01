@@ -2,7 +2,7 @@
 
 [English](README.md)　·　[한국어](README.ko.md)　·　**日本語**
 
-**20秒の動画で見る：** [ロボットは棒をつかめた？AIは92点、0.4秒後は3点](https://www.youtube.com/shorts/AKlYk4PTcOI)　·　[English](https://www.youtube.com/shorts/kKvYLC2dEHE)　·　[한국어](https://www.youtube.com/shorts/Zfm5D73BNuQ)
+**20秒の動画で見る：** [AIは両手を見つけた。では左手はどこ？](https://www.youtube.com/shorts/HOsMqemLnFU)　·　[English](https://www.youtube.com/shorts/Qqx1u2SXpvo)　·　[한국어](https://www.youtube.com/shorts/wUpR6jIPyIU)
 
 ## 棒を落とした？ それとも最初からつかめなかった？
 
