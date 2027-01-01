@@ -4,3 +4,14 @@ __pycache__/
 *.mp4
 *.avi
 .env
+!/motion-stage/assets/hands/episode1.mp4
+!/motion-stage/assets/hands/episode2.mp4
+!/motion-stage/assets/hands/episode6.mp4
+!/motion-stage/assets/media/eleven.mp4
+!/motion-stage/assets/media/exchange.mp4
+!/motion-stage/assets/media/fall.mp4
+!/motion-stage/assets/media/paired.mp4
+!/motion-stage/assets/media/pickup.mp4
+!/motion-stage/assets/media/ppe.mp4
+!/motion-stage/assets/workbench/return.mp4
+!/motion-stage/assets/workbench/transfer.mp4

@@ -22,6 +22,19 @@ The wrist score estimates whether material appears between the fingers. A lift n
 
 <sub>Screenshot adapted from REBOOT by Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou and Joseph Thekinen. Wrist frame with analysis overlay. [Sources and license terms](media/SOURCES.md) · [Methods and reproduction](research/handling/README.md)</sub>
 
+## When did the hands let go?
+
+In [**Pick and place**](https://vision.atrn.ai/motion-stage/transfer.html?lang=en), compare the arrival of the carrot pieces with the moment the hands move away. Then switch to the cutting board. It returns to the worktop, but the recording ends before a clean release can be confirmed.
+
+[![The two hands lifting carrot pieces, a reconstructed path and a height trace at the same instant](docs/images/hand-transfer.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=en)
+
+- [**Watch two people cross**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=en). Check the track numbers before and after the overlap. Missing observations stay empty.
+- [**Inspect a hidden hand**](https://vision.atrn.ai/motion-stage/hands.html?case=2&lang=en). Both hands were initially located in the same area. Compare the initial estimate with a second pass that traces the left hand back from a clearer frame.
+
+The object path combines surface estimates from stereo video with recorded joints. Contact force is unknown. Personal video and camera input run in the browser. The first session downloads tracking models from Google.
+
+<sub>Example image · Humanola, Egocentric Sample · excerpt from episode 4 with a 3D path overlay · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Sources, methods and reproducible checks](docs/motion-stage.md)</sub>
+
 ## Where do two detectors disagree?
 
 **[Compare four scenes ↗](https://vision.atrn.ai/watch.html?lang=en)**　At six seconds YOLO26s marks two people and RT-DETRv4-S marks four. Press Next difference to enlarge each person only one of them marked. These are predictions. At 7.4 seconds YOLO26s takes a fire hydrant for a person. The four 10-second excerpts come from previously studied recordings.

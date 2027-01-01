@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Trace a two-handed transfer in stereo video. Compare hand joints, stereo surface points and object paths, and test what happens during occlusion.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; object-src 'none'; base-uri 'self'">
+<title>3D hand and object tracking · Aetherion Edge Vision</title>
+<link href="transfer.css" rel="stylesheet">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://vision.atrn.ai/motion-stage/transfer.html">
+<meta property="og:title" content="3D hand and object tracking · Aetherion Edge Vision">
+<meta property="og:url" content="https://vision.atrn.ai/motion-stage/transfer.html">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Trace a two-handed transfer in stereo video. Compare hand joints, stereo surface points and object paths, and test what happens during occlusion.">
+<meta property="og:image" content="https://vision.atrn.ai/motion-stage/workbench.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="width mast">
+ <a class="brand" aria-label="Aetherion Edge Vision" href="../"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24 14 4h5l-4 7 8 14h-6l-5-9-5 8ZM20 11l3-5 8 14-3 5z" fill="currentColor"/></svg><b>Aetherion</b><span>Edge Vision</span></a>
+ <a id="parent" href="./" data-s="body"></a>
+ <a id="detail" href="hands.html" data-s="hands"></a>
+ <div class="tools">
+  <button id="theme" class="round" data-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.7 15A9 9 0 0 1 9 3.3 9 9 0 0 0 20.7 15Z"/></svg></button>
+  <select id="language" data-label="language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select>
+ </div>
+</div></header>
+<main class="width">
+ <section class="intro">
+  <div><h1 id="title"></h1><p id="hint"></p></div>
+  <div class="switch sets" role="group" data-label="sets"><button id="transfer" data-s="transfer"></button><button id="return" data-s="board"></button></div>
+ </section>
+ <div class="work" aria-busy="true">
+  <section class="twin">
+   <div class="heading"><strong data-s="path"></strong><span id="phase"></span>
+    <div class="switch layers"><button id="rig" data-s="rig"></button><button id="depth" data-s="depth"></button></div>
+   </div>
+   <div class="frame" id="frame">
+    <canvas id="scene" tabindex="0" data-label="orbit"></canvas>
+    <canvas id="map" hidden></canvas>
+    <span class="tag start" id="stationA"></span><span class="tag finish" id="stationB"></span>
+    <div class="view"><button id="home" data-s="reset"></button><button id="over" data-s="over"></button><button id="sensor" data-s="sensor"></button></div>
+    <div class="zoom"><button class="round" id="plus" data-label="zoom">+</button><button class="round" id="minus" data-label="unzoom">−</button></div>
+    <span id="sceneKey"></span>
+   </div>
+  </section>
+  <section class="source">
+   <div class="heading"><strong data-s="original"></strong><span id="sourceTime"></span><label><input type="checkbox" id="points" checked><span data-s="overlay"></span></label></div>
+   <div id="camera">
+    <video muted playsinline preload="auto" id="film"></video>
+    <canvas id="overlay" width="960" height="600"></canvas>
+    <span id="observed"></span>
+   </div>
+  </section>
+  <div class="readings">
+   <div class="fact"><span data-s="raised"></span><b id="height">—</b></div>
+   <div class="fact"><span data-s="spacing"></span><b id="distance">—</b></div>
+   <div class="narrative"><b id="decision"></b><p id="evidence"></p></div>
+  </div>
+  <section class="time">
+   <div class="bar">
+    <button id="play"></button><div class="clock"><small data-s="elapsed"></small><b id="elapsed">0.00</b><span id="total"></span></div>
+    <button id="prev" class="round" data-label="prev">‹</button><button id="next" class="round" data-label="next">›</button>
+    <select id="rate" data-label="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+    <div id="trips"></div>
+    <div id="jumps"></div>
+   </div>
+   <div class="timeline">
+    <canvas id="plot"></canvas><input type="range" id="seek" min="0" max="1" step="1" value="0" data-label="elapsed">
+   </div>
+  </section>
+  <div id="status" role="status"></div>
+ </div>
+ <section class="test">
+   <div><h2 data-s="maskHead"></h2><p id="maskInfo"></p></div>
+   <div class="switch" id="testset"><button data-gap="0" data-s="unmasked"></button><button data-gap="5" data-s="short"></button><button data-gap="8" data-s="long"></button></div>
+ </section>
+ <div class="more">
+  <details>
+   <summary data-s="explain"></summary>
+   <div class="columns">
+    <section><h2 data-s="method"></h2><p data-s="derive"></p></section>
+    <section><h2 data-s="gaps"></h2><p data-s="test"></p><p id="gapSummary"></p></section>
+    <section><h2 data-s="limit"></h2><p data-s="limits"></p></section>
+   </div>
+  </details>
+  <button id="save" data-s="save"></button>
+ </div>
+</main>
+<footer class="width">
+ <span><a href="https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49">Humanola · Egocentric Hand-Pose Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+ <span data-s="edits"></span>
+ <a href="https://github.com/aetherion-dt/aetherion-edge-vision/tree/main/motion-stage">GitHub ↗</a>
+</footer>
+<script type="module" src="transfer.mjs"></script>
+</body>
+</html>

@@ -22,6 +22,19 @@ AI가 두 손가락 사이에 부품이 있다고 판단할수록 인식 점수�
 
 <sub>화면 예시 · REBOOT · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen · 손목 영상 발췌 및 분석 영역 표시 · [원본과 이용 조건](media/SOURCES.ko.md) · [분석 방법과 재현 절차](research/handling/README.md)</sub>
 
+## 물건을 내려놓고 언제 손을 뗐을까요?
+
+[**양손으로 물건 옮기기**](https://vision.atrn.ai/motion-stage/transfer.html?lang=ko)에서 **도착**과 **손 떼기**를 번갈아 눌러 보세요. 당근 조각을 용기까지 옮긴 뒤에도 손은 잠시 그 자리에 머뭅니다. **도마 내려놓기**에서는 도마가 작업대에 닿지만, 영상이 끝날 때까지 두 손을 뗐는지는 확인할 수 없습니다.
+
+[![양손으로 당근을 옮기는 모습과 입체 영상에서 추정한 이동 경로, 같은 시각의 높이 그래프](docs/images/hand-transfer.ko.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=ko)
+
+- [**두 사람이 겹치는 장면**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=ko)에서 겹치기 전과 다시 보일 때의 번호를 비교하세요. 사람이 보이지 않는 동안은 좌표를 비워 둡니다.
+- [**가려진 손**](https://vision.atrn.ai/motion-stage/hands.html?case=2&lang=ko)에서는 처음에 양손을 한곳에서 찾았습니다. 뒤에서 왼손이 선명하게 보이는 장면을 단서로 앞부분을 다시 분석한 결과를 원래 추정과 비교해 보세요.
+
+물건의 이동 경로는 두 카메라 영상으로 추정한 표면과 기록된 손 관절을 바탕으로 계산합니다. 접촉력은 측정하지 않습니다. 직접 연 영상과 카메라 영상은 브라우저에서 분석하며, 처음 사용할 때 Google에서 모델을 내려받습니다.
+
+<sub>화면 예시 · Humanola, Egocentric Sample · 4번 영상 발췌 및 3D 경로 표시 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [출처, 계산 방법과 재현 절차](docs/motion-stage.md)</sub>
+
 ## 두 모델은 같은 영상을 어떻게 볼까요?
 
 **[현장 영상 네 편 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko)**　주차장 영상의 6초 지점에서 YOLO26s는 두 곳, RT-DETRv4-S는 네 곳에 사람이 있다고 표시합니다. **다음 차이**를 누르면 한 모델만 찾은 곳을 확대해 볼 수 있습니다. 많이 찾는 쪽이 늘 맞을까요? 7.4초에서는 YOLO26s가 소화전을 사람으로 잘못 인식합니다. 영상은 네 편 모두 원본에서 10초씩 발췌했습니다.

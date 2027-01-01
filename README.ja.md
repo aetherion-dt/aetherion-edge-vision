@@ -22,6 +22,19 @@
 
 <sub>画面例はREBOOTの手首画像に分析枠を追加。Nana Yaw Owusu Ofori-Ampofo、Samira Ebrahimi Kahou、Joseph Thekinen。 [出典と利用条件](media/SOURCES.ja.md) · [分析手順と再現方法](research/handling/README.md)</sub>
 
+## 手を離したのはいつ？
+
+[**両手で物を運ぶ**](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja)で、にんじんが容器に着いた瞬間と、手が離れた瞬間を見比べてください。次に、まな板を下ろす場面を開きます。まな板は作業台に戻りますが、映像の最後まで両手が離れたかどうかは確認できません。
+
+[![にんじんを運ぶ両手、ステレオ映像から推定した軌跡と同時刻の高さのグラフ](docs/images/hand-transfer.ja.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja)
+
+- [**二人が重なる場面**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=ja)で、重なる前と再び見えたときの追跡番号を比べます。姿が見えない間の座標は空欄です。
+- [**隠れた手**](https://vision.atrn.ai/motion-stage/hands.html?case=2&lang=ja)では、最初は両手が同じ場所にあると推定されました。後の映像で左手がはっきり見える瞬間からさかのぼって解析した結果と比較できます。
+
+物の軌跡は、ステレオ映像から推定した表面と、記録された手の関節位置を使って求めます。接触力は測定していません。お手元の映像やカメラの入力はブラウザー内で処理します。初回は Google からモデルをダウンロードします。
+
+<sub>画面例 · Humanola, Egocentric Sample · エピソード4の抜粋に3Dの軌跡を表示 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [出典、解析方法と再現手順](docs/motion-stage.md)</sub>
+
 ## 同じ映像で2つのモデルはどこを見た？
 
 **[4つの現場を比較する ↗](https://vision.atrn.ai/watch.html?lang=ja)**　駐車場の映像の6秒時点で、YOLO26s は人物の候補を2件、RT-DETRv4-S は4件検出しました。「次の違い」を押すと、片方のモデルだけが検出した人物を拡大して表示します。どれも予測値です。7.4秒では YOLO26s が消火栓を人物として検出します。過去に調べた4本の映像から、新たに10秒ずつ切り出しました。

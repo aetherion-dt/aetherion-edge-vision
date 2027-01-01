@@ -53,6 +53,46 @@ window.demoTasks = [
     ownPath: "zoom.html?view=local",
   },
   {
+    key: "handTransfer",
+    to: "motion-stage/transfer.html",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "p",
+    aliases: "3D object pickup pick and place occlusion hands joints release Humanola stereo RGB-D depth hand pose 손가락 놓기 물체 집기 가림 입체 영상 手の動き つかむ 置く 遮蔽 深度",
+    text: [
+      ["When do the hands let go?", "Replay a transfer from two angles. Hide a hand for five or eight frames and inspect the evidence."],
+      ["물체를 내려놓을 때 손도 뗐을까요?", "손과 물체의 이동을 돌려 보세요. 한 손을 5프레임 또는 8프레임 가리고 결과를 비교할 수 있습니다."],
+      ["置いた瞬間に手も離れた？", "手と物体の移動を別の角度から再生。片手を5フレームまたは8フレーム隠して比較できます。"],
+    ],
+  },
+  {
+    key: "bodyStage",
+    to: "motion-stage/?clip=exchange",
+    tags: ["tracking", "people"],
+    kind: "study",
+    sources: "pcf",
+    ownPath: "motion-stage/",
+    aliases: "3D avatar body pose tracking overlap GEM-X camera hands expression MediaPipe 사람 겹침 추적 동작 표정 아바타 모션 캡처 姿勢 追跡 重なり アバター 表情",
+    text: [
+      ["Do two people keep their IDs as they cross?", "Compare IDs on the same two people. Orbit the 3D scene or process your own video on this device."],
+      ["두 사람이 겹쳤다가 다시 보이면 번호가 바뀔까요?", "같은 장면에서 추적 번호를 비교하세요. 3D 모형을 돌려 보거나 내 영상도 기기에서 분석할 수 있습니다."],
+      ["重なった二人の追跡番号はどうなる？", "同じ場面の番号を比べます。3Dモデルを回したり、手元の動画を端末内で解析したりできます。"],
+    ],
+  },
+  {
+    key: "handStage",
+    to: "motion-stage/hands.html?case=2",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "p",
+    aliases: "3D EgoHand MediaPipe lenses hand pose fingers wrist 手首 指 遮蔽 손가락 손목 렌즈 가림",
+    text: [
+      ["Can a later frame separate two hands?", "Compare left and right lenses, joint distances and an offline correction against recorded motion."],
+      ["한곳에 잡힌 두 손을 다시 구분할 수 있을까요?", "양쪽 렌즈에서 가려진 손을 다시 찾고 보정 전후의 관절 위치를 기록과 비교하세요."],
+      ["後の映像から両手を見分けられる？", "左右のレンズを切り替えて、補正前後の関節位置と記録との差を確かめます。"],
+    ],
+  },
+  {
     key: "handling",
     to: "handling.html",
     tags: ["tracking", "channels"],
@@ -1548,7 +1588,7 @@ window.demoQuestions = [
   {
     key: "tracking",
     ask: ["Does it follow the same person?", "잠시 가려졌던 사람을 다시 알아볼까요?", "隠れた後も同じ人を追える？"],
-    picks: ["field", "occlusion", "after", "motion", "fiveIds", "trackers", "before", "intervals", "pair"],
+    picks: ["field", "occlusion", "after", "bodyStage", "handStage", "motion", "fiveIds", "trackers", "before", "intervals", "pair"],
     words: "",
   },
   {
@@ -1578,13 +1618,13 @@ window.demoQuestions = [
   {
     key: "channels",
     ask: ["Can I watch several cameras?", "카메라 여러 대를 함께 볼 수 있나요?", "複数のカメラを一緒に見られる？"],
-    picks: ["desk", "industry", "handling", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
+    picks: ["desk", "handTransfer", "industry", "handling", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
     words: "",
   },
   {
     key: "own",
     ask: ["Can I use my own video or webcam?", "내 영상이나 웹캠으로 해볼 수 있나요?", "自分の動画やカメラで試せる？"],
-    picks: ["motion", "crew", "livefall", "helmet", "smoke", "cars", "zoom", "monitor", "dual", "pairpose", "triopose", "heads", "poseRules"],
+    picks: ["motion", "bodyStage", "crew", "livefall", "helmet", "smoke", "cars", "zoom", "monitor", "dual", "pairpose", "triopose", "heads", "poseRules"],
     words: "my own mine video file upload webcam camera live try test 내 영상 동영상 파일 사진 웹캠 노트북 테스트 직접 自分 手元 動画 ウェブカメラ 試す",
   },
   {

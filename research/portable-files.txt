@@ -414,6 +414,9 @@ docs/images/guide/recall.ja.jpg
 docs/images/guide/recall.jpg
 docs/images/guide/recall.ko.jpg
 docs/images/guide/sha256.txt
+docs/images/hand-transfer.ja.jpg
+docs/images/hand-transfer.jpg
+docs/images/hand-transfer.ko.jpg
 docs/images/handling.ja.jpg
 docs/images/handling.jpg
 docs/images/handling.ko.jpg
@@ -684,6 +687,7 @@ docs/indoor.md
 docs/input-resolution.ja.md
 docs/input-resolution.ko.md
 docs/input-resolution.md
+docs/motion-stage.md
 docs/notebook.ja.md
 docs/notebook.ko.md
 docs/notebook.md
@@ -784,6 +788,7 @@ media/SOURCES.ja.md
 media/SOURCES.ko.md
 media/SOURCES.md
 media/industry/README.md
+motion-stage.test.mjs
 offline.py
 operations.py
 outputs/GMDCSA24-PILOT.ja.md
@@ -1240,6 +1245,7 @@ research/slot_windows.py
 research/smoke-probe.json
 research/source-clock-sample.json
 research/source_clock.py
+research/stereo_surfaces.py
 research/stress-plan.json
 research/strip_eval.py
 research/summarize_cadence.py

@@ -691,6 +691,24 @@
         "2台のカメラで同じ15秒を比較 · 分割方法を変えて人物検出 →",
       );
     }
+    const transfer = $("transferLink");
+    if (transfer) {
+      transfer.href = "motion-stage/transfer.html?lang=" + lang;
+      transfer.textContent = t(
+        "Did the hands release the object? Inspect the 3D path →",
+        "손이 가려져도 집고 놓는 동작을 알 수 있을까요? →",
+        "手が隠れても、つかんで離す動作を判別できる？ →",
+      );
+    }
+    const overlap = $("occlusionLink");
+    if (overlap) {
+      overlap.href = "motion-stage/?clip=exchange&lang=" + lang;
+      overlap.textContent = t(
+        "Do track numbers persist when two people cross? →",
+        "두 사람이 겹쳤다가 다시 나타나면 추적 번호는 어떻게 될까요? →",
+        "二人が重なっても追跡番号は続く？ →",
+      );
+    }
     const incidents = $("handlingLink");
     if (incidents) {
       incidents.href = "handling.html?lang=" + lang + "#roll";

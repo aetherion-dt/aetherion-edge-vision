@@ -4,6 +4,12 @@
 
 Webcam and local video are processed on the device and are not uploaded. This is a research tool. It is not validated for real safety decisions.
 
+## Body motion and object transfer
+
+- [Hands and objects](https://vision.atrn.ai/motion-stage/transfer.html) uses recorded hand joints and stereo depth to separate lift, placement and withdrawal. A surface near a hand does not measure contact force.
+- [Hand occlusion](https://vision.atrn.ai/motion-stage/hands.html?case=2) compares two camera views of the same gesture with an offline recovery using a later frame.
+- [Crossing tracks](https://vision.atrn.ai/motion-stage/?clip=exchange) shows two moving bodies with shot-local track numbers. The file and camera controls run MediaPipe on the user's device.
+
 ## Demos
 
 - [Construction site comparison](https://vision.atrn.ai/) — Inspect person detections on the same frame. Counts are model outputs, not verified headcounts.

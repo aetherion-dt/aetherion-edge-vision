@@ -12,11 +12,18 @@ PUBLIC = set(json.loads((ROOT / "public-files.json").read_text()))
 
 def public_path(url):
     name = unquote(urlsplit(url).path).lstrip("/") or "index.html"
+    if name == "motion-stage/":
+        name += "index.html"
     if name not in PUBLIC:
         return None
     file = (ROOT / name).resolve()
     if file != ROOT / name:
         return None
+    if name.startswith("motion-stage/") and (
+        file.suffix in {".css", ".html", ".js", ".mjs", ".jpg", ".json", ".png", ".mp4", ".txt", ".wasm"}
+        or file.name in {"LICENSE", "NOTICE"}
+    ):
+        return file
     # The allowlist is checked above. No other files in docs are served.
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
@@ -82,6 +89,12 @@ class ThreadingHTTPServer(HTTPThreads):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".mjs": "text/javascript",
+        ".wasm": "application/wasm",
+    }
+
     def handle(self):
         # Seeking, switching a source or closing the page can cancel an MP4
         # range request while this connection is still writing the old range.

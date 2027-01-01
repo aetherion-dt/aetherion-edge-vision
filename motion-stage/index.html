@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Compare how pose tracking maintains two moving bodies through occlusion. Rotate the scene, review hand motion and process video locally.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://storage.googleapis.com/mediapipe-models/; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://vision.atrn.ai/motion-stage/">
+<meta property="og:title" content="Motion reconstruction · Aetherion Edge Vision">
+<meta property="og:url" content="https://vision.atrn.ai/motion-stage/">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Compare how pose tracking maintains two moving bodies through occlusion. Rotate the scene, review hand motion and process video locally.">
+<meta property="og:image" content="https://vision.atrn.ai/motion-stage/crossing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Motion reconstruction · Aetherion Edge Vision</title>
+<link href="studio.css" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="../" class="brand" aria-label="Aetherion Edge Vision"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24 14 4h5l-4 7 8 14h-6l-5-9-5 8ZM20 11l3-5 8 14-3 5z" fill="currentColor"/></svg>Aetherion <span>Edge Vision</span></a>
+  <div class="tools">
+    <a class="handsLink transferLink" href="transfer.html" id="objectStudy" data-key="objectStudy"></a>
+    <a class="handsLink" id="handsLink" href="hands.html" data-key="handsLink"></a>
+    <button id="info" data-icon="info" data-key="about"></button>
+    <button id="scheme" data-icon="moon" class="icon" data-label="theme"></button>
+    <select id="locale" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1 data-key="heading"></h1><p data-key="deck"></p></div>
+    <div class="tools filebox">
+      <input type="file" id="upload" accept="video/*" hidden>
+      <button id="open" data-key="open" data-icon="upload"></button>
+      <button id="camera" data-key="camera" data-icon="video" class="primary"></button>
+    </div>
+  </section>
+  <nav id="takes" data-label="examples"></nav>
+  <p id="flatNotice" data-key="unsupported" role="status" hidden></p>
+  <section class="workspace" aria-label="Motion">
+    <section class="camera panels">
+      <div class="toolbar"><strong data-key="original"></strong><div class="toggle" id="overlay"><button data-v="pose" data-key="bones" aria-pressed="true"></button><button data-v="avatar" data-key="avatar"></button><button data-v="clean" data-key="clean"></button></div></div>
+      <div class="monitor" id="videoPanel">
+        <div id="feed"><video id="video" playsinline muted preload="auto"></video><canvas id="plot"></canvas></div>
+        <div class="badge"><i></i><b id="source"></b></div>
+        <button id="toggleVideo" class="cover" data-label="play"></button>
+        <div id="busy" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="viewer panels">
+      <div class="toolbar"><strong data-key="observer"></strong>
+        <div class="toggle" id="poses"><button data-v="front" data-key="front"></button><button data-v="side" data-key="side"></button><button data-v="top" data-key="top"></button><button data-v="orbit" aria-pressed="true" data-key="orbit"></button></div>
+      </div>
+      <div class="monitor stage">
+       <canvas id="mesh" tabindex="0" data-label="rotate"></canvas>
+       <canvas id="trackPins" aria-hidden="true"></canvas>
+       <span class="kind" id="kind"></span>
+       <div class="dolly">
+         <button class="icon" id="reset" data-icon="fit" data-label="reset"></button>
+         <button class="icon" id="plus" data-icon="plus" data-label="zoom"></button>
+         <button class="icon" id="minus" data-icon="minus" data-label="out"></button>
+       </div>
+       <button id="hand" data-key="focus" data-icon="hand" hidden></button>
+       <span class="hint" data-key="rotate"></span>
+       <div id="lost" hidden></div>
+      </div>
+    </section>
+    <section class="playback">
+       <div id="buttons"><button id="play" class="round" data-icon="play" data-label="play"></button><button class="icon single" id="step" data-icon="next" data-label="step"></button><output id="time"></output><span id="total"></span></div>
+       <div class="scrub" id="scrub">
+         <canvas id="line"></canvas>
+         <i id="head"></i>
+         <input type="range" min="0" step=".001" max="1" value="0" id="seek" data-label="timeline">
+       </div>
+       <div class="speedrow"><select id="speed" data-label="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="repeat" class="icon" data-icon="repeat" aria-pressed="true" data-label="repeat"></button></div>
+    </section>
+  <section id="spanGuide" hidden>
+    <div class="bookmark"><button id="preGap" data-key="beforeGap"></button><button id="midGap" data-key="inGap"></button><button id="postGap" data-key="afterGap"></button></div>
+    <span id="identityNote"></span>
+  </section>
+    <section class="insights">
+      <div class="lead"><p id="story"></p><small id="advice"></small></div>
+      <dl id="readings"><div><dt id="measure"></dt><dd id="angle">—</dd></div><div><dt data-key="seen"></dt><dd id="persons">—</dd></div><div><dt data-key="detail"></dt><dd id="features">—</dd></div></dl>
+    </section>
+  </section>
+  <section class="extras">
+    <label><span data-key="model"></span><select id="model"></select></label>
+    <label class="smooth"><span data-key="damping"></span><input type="range" id="smooth" min="0" max="100" step="5" value="30"><output id="damp">30%</output></label>
+    <label><input type="checkbox" id="trail" checked><span data-key="trail"></span></label>
+    <label><input type="checkbox" id="match" checked><span data-key="colour"></span></label>
+    <button data-key="save" data-icon="save" id="save"></button>
+  </section>
+  <footer><div><span id="method"></span> <span id="warn" role="status"></span></div><button id="credit" data-key="sources"></button></footer>
+  <p id="device" data-key="device"></p>
+</main>
+<dialog id="guide">
+ <form method="dialog"><button class="icon" data-icon="close" data-label="close"></button></form>
+ <h2 data-key="about"></h2><p data-key="how"></p><p data-key="data"></p>
+ <h3 data-key="limits"></h3><p data-key="caveat"></p><p data-key="local"></p>
+ <h3 data-key="sources"></h3>
+ <ul>
+ <li><a href="https://zenodo.org/records/12921216" rel="noreferrer">GMDCSA-24 v2.0</a> · Alam et al. · ADL/15, ADL/13, Fall/05 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+ <li><a href="https://commons.wikimedia.org/wiki/File%3ABSL_Su%40DistalSternumhigh_Twist_with_lip_pattern_%27eleven%27.webm" rel="noreferrer">BSL, eleven</a> · Nasfarley88 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:Combat_juggling_Berlin-2011.webm" rel="noreferrer">Combat juggling Berlin, 2011</a> · Luke Burrage · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+ </ul>
+ <p data-key="adapt"></p><p data-key="handsNotice"></p><p><a href="https://github.com/NVlabs/GEM-X">NVIDIA GEM-X</a> · <a href="https://huggingface.co/nvidia/EgoHand-v1">EgoHand</a> · <a href="https://github.com/NVlabs/SOMA-X">SOMA-X</a> · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker">MediaPipe</a> · <a href="https://threejs.org/">Three.js</a></p>
+</dialog>
+<script type="module" src="main.mjs"></script></body></html>

@@ -65,6 +65,11 @@ window.brief = (node, text, control) => {
         "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
       ],
       [
+        "motion-stage/transfer",
+        ["Hands and objects in 3D", "손과 물체의 3D 이동", "手と物体の3D追跡"],
+        "M4 13v-2a2 2 0 0 1 4 0v1-8a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-16 0z",
+      ],
+      [
         "industry",
         ["Factory vision in 3D", "로봇과 창고 3D 분석", "3D工場ビジョン"],
         "M2 20V9l6-4v5l6-4v5h3V3h4v17H2zM6 15h2m3 0h2m3 0h2",
@@ -370,6 +375,11 @@ window.brief = (node, text, control) => {
       "Choose detection or tracking → inspect distant people",
       "멀리 있는 사람을 찾은 뒤 계속 따라갈 수 있는지 보세요.",
       "検出か追跡を選択 → 遠くの人物を確認"
+    ],
+    "motion-stage/transfer": [
+      "Follow both hands, hide one track and compare a pickup with a release.",
+      "한 손을 가려 보고, 물체를 든 순간과 놓은 순간을 비교하세요.",
+      "片手を隠して、物体を持ち上げた時と離した時を比べます。"
     ],
     "handling": [
       "Select an incident, compare the evidence and review what to check next.",

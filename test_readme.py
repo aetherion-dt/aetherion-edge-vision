@@ -42,7 +42,9 @@ class StartGuide(TestCase):
                         if u.hostname != "127.0.0.1":
                             self.assertEqual(u.scheme, "https")
                             dest = u.path.removeprefix("/")
-                            self.assertTrue((ROOT / (dest or "index.html")).is_file(), ref)
+                            if not dest or dest.endswith("/"):
+                                dest += "index.html"
+                            self.assertTrue((ROOT / dest).is_file(), ref)
                         if "lang" in parse_qs(u.query):
                             self.assertEqual(parse_qs(u.query)["lang"], [lang], ref)
                     elif u.scheme:
@@ -58,6 +60,10 @@ class StartGuide(TestCase):
                     self.assertEqual(source.count('media="(max-width: 640px)"'), len(mobile))
                     files = re.findall(r'<source media="\(max-width: 640px\)" srcset="docs/images/([^"]+)"', source)
                     self.assertEqual({without_locale(f) for f in files}, mobile)
+                    self.assertIn(f"docs/images/hand-transfer{suffix}.jpg", links)
+                    self.assertIn("docs/motion-stage.md", links)
+                    for route in ("transfer.html?", "?clip=exchange&", "hands.html?case=2&"):
+                        self.assertIn(f"https://vision.atrn.ai/motion-stage/{route}lang={lang}", links)
                     self.assertIn(f"docs/images/handling{suffix}.jpg", links)
                     self.assertIn("research/handling/README.md", links)
                     for key in ("miss", "roll", "fall", "neighbour", "tin", "pouch", "carton"):
@@ -162,8 +168,12 @@ class SearchEntries(TestCase):
             if (re.search(r'<link\s+rel="canonical"\s+href="' + re.escape(base+file) + '"',
                           markup) and not re.search(r'<meta\b[^>]+noindex', markup, re.I)):
                 routes.add(file)
+            if file.endswith("/index.html") and 'href="' + base + file.removesuffix("index.html") + '"' in markup:
+                self.assertNotRegex(markup, r'<meta\b[^>]+noindex')
+                routes.add(file.removesuffix("index.html"))
         self.assertLessEqual({"zoom.html", "fall-transfer.html", "explore.html",
-                              "warehouse.html", "fall-review.html"}, routes)
+                              "warehouse.html", "fall-review.html", "motion-stage/",
+                              "motion-stage/hands.html", "motion-stage/transfer.html"}, routes)
         self.assertEqual(set(urls), {base + f for f in routes})
 
         from research.render_findings import PageMetadata
@@ -185,6 +195,8 @@ class SearchEntries(TestCase):
         for url in urls:
             with self.subTest(url=url):
                 filename = urlsplit(url).path.lstrip("/") or "index.html"
+                if filename.endswith("/"):
+                    filename += "index.html"
                 page = SocialMetadata()
                 page.feed((ROOT / filename).read_text(encoding="utf-8"))
                 page.close()

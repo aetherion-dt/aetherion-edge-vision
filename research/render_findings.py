@@ -484,6 +484,8 @@ def sitemap(site):
             continue
         if filename in routes:
             urls.add(routes[filename])
+        elif filename.endswith("/index.html") and meta.canonical == [HOST + filename.removesuffix("index.html")]:
+            urls.add(filename.removesuffix("index.html"))
         elif meta.canonical == [HOST + filename]:
             urls.add(filename)
     return (

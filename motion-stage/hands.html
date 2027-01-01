@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Review first-person 3D hand estimates against recorded joints. Compare occlusion, re-detection and two synchronized camera views.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; connect-src 'self' blob: data:; media-src 'self' blob: data:; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://vision.atrn.ai/motion-stage/hands.html">
+<meta property="og:title" content="Hand motion · Aetherion Edge Vision">
+<meta property="og:url" content="https://vision.atrn.ai/motion-stage/hands.html">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Review first-person 3D hand estimates against recorded joints. Compare occlusion, re-detection and two synchronized camera views.">
+<meta property="og:image" content="https://vision.atrn.ai/motion-stage/fingers.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hand motion · Aetherion Edge Vision</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="hands.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="../" class="brand" aria-label="Aetherion Edge Vision"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24 14 4h5l-4 7 8 14h-6l-5-9-5 8ZM20 11l3-5 8 14-3 5z" fill="currentColor"/></svg>Aetherion <span>Edge Vision</span></a>
+  <div class="tools"><a class="handsLink transferLink" id="objectStudy" href="transfer.html" data-t="objectStudy"></a><a href="index.html" id="bodyMode" data-t="home"></a><button id="theme" class="icon" data-icon="moon" data-aria="theme"></button>
+  <select id="lang" data-aria="lang"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</div></header>
+<main class="wrap handStudy">
+ <section class="intro">
+   <div><h1 data-t="title"></h1><p id="caption"></p></div>
+   <div id="cases"><button data-id="6"><img alt=""><span data-t="box"></span></button><button data-id="1"><img alt=""><span data-t="fold"></span></button><button data-id="2"><img alt=""><span data-t="wipe"></span></button></div>
+ </section>
+ <section id="repair" hidden>
+   <div class="switch" id="options"><button id="before" data-t="before"></button><button id="after" data-t="after"></button></div>
+   <div class="reading"><span data-t="meanError"></span> <b id="range"></b></div>
+   <button id="findGap" data-t="findGap"></button>
+ </section>
+ <div id="wait" role="status"></div>
+ <section class="lab">
+  <article>
+   <div class="strip"><div id="studyMode" role="group" data-aria="experiment"><button data-study="models" data-t="modelStudy"></button><button data-study="lenses" data-t="lensStudy"></button></div><div class="switch" id="layers"><button data-t="video" data-k="film"></button><button data-t="points" data-k="marks"></button><button data-t="label" data-k="label"></button></div></div>
+   <div class="pane left">
+    <video id="input" playsinline muted preload="auto" loop></video>
+    <canvas id="match" role="img" data-aria="cam" width="1056" height="660"></canvas>
+    <button id="tap" data-aria="play"></button>
+    <div class="floating" id="evidence"></div>
+   </div>
+  </article>
+  <article>
+   <div class="strip"><strong data-t="world"></strong><div class="switch" id="views">
+    <button data-key="left" data-t="left"></button><button data-key="right" data-t="right"></button>
+    <button data-key="above" data-t="top"></button><button data-key="world" data-t="camera"></button>
+   </div></div>
+   <div class="pane right">
+    <canvas id="hands" tabindex="0" data-aria="control"></canvas>
+    <div class="floating" id="mode"></div>
+    <div id="cameraTools">
+     <button class="icon" id="centre" data-icon="home" data-aria="reset"></button><button class="icon" id="closer" data-icon="plus" data-aria="closer"></button><button class="icon" id="farther" data-icon="minus" data-aria="farther"></button>
+    </div>
+    <div id="legend"><span id="l1" data-t="left"></span><span id="l2" data-t="right"></span><span id="l3" data-t="reference" hidden></span></div>
+    <div id="missing"></div>
+   </div>
+  </article>
+  <div class="clockbar">
+   <button id="go" class="round" data-aria="play"></button><button class="icon" id="next" data-aria="next" data-icon="next"></button>
+   <div id="clock"><output id="elapsed"></output><span id="total"></span></div>
+   <input id="seekHand" type="range" min="0" max="149" step="1" value="0" data-aria="clock">
+   <select id="velocity" data-aria="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+   <button class="icon" id="repeat" data-aria="loop" data-icon="loop" aria-pressed="true"></button>
+  </div>
+  <div class="methodStrip">
+   <div id="choice" class="switch">
+    <button data-v="ego">EgoHand</button><button data-v="web">MediaPipe</button>
+    <button data-v="blend" data-t="blend"></button><button data-v="raw" data-t="reference"></button>
+   </div>
+   <div class="checks">
+    <select id="depth" data-aria="depth"><option value="surface" data-t="surface"></option><option value="points" data-t="cloud"></option><option value="none" data-t="bare"></option></select>
+    <label><input type="checkbox" id="align" checked><span data-t="align"></span></label>
+    <label><input type="checkbox" id="ref"><span data-t="compare"></span></label>
+    <label><input type="checkbox" id="trailHand" checked><span data-t="trail"></span></label>
+   </div>
+  </div>
+  <div class="notes">
+   <div class="gap"><div><strong data-t="pinch"></strong><button id="nearest" data-t="min"></button></div>
+    <div class="pair"><span><small data-t="left"></small><b id="spanLeft"></b></span><span><small data-t="right"></small><b id="spanRight"></b></span></div>
+   </div>
+   <div class="curve"><strong data-t="trace"></strong><canvas id="history" role="slider" tabindex="0" data-aria="clock"></canvas></div>
+   <div class="loss"><div><strong data-t="gap"></strong><b id="localGap"></b></div><p id="how"></p><button type="button" id="largest" data-t="maxGap"></button></div>
+  </div>
+ </section>
+ <div class="caption"><span data-t="limits"></span><button id="saveHands" data-icon="down" data-t="export"></button></div>
+ <details id="report">
+  <summary data-t="more"></summary>
+  <p id="studyNote" data-t="studyNote" hidden></p><div id="compare"></div>
+  <div class="methods">
+   <p data-t="design" id="design"></p>
+   <p id="dataQuality"></p>
+   <p data-t="stereo"></p><p data-t="surfaceNote"></p><p data-t="source"></p>
+   <p><a href="https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49" rel="noreferrer">Humanola · Egocentric Sample</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://huggingface.co/nvidia/EgoHand-v1">NVIDIA EgoHand v1</a> · <a href="https://github.com/NVlabs/GEM-X">GEM-X</a> · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe</a></p>
+  </div>
+ </details>
+</main>
+<script type="module" src="hands.mjs"></script>
+</body>
+</html>

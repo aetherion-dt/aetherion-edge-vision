@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from urllib.parse import urljoin
 
 from quickstart import public_path
 
@@ -22,7 +23,10 @@ class TabIconTest(unittest.TestCase):
             with self.subTest(page=name):
                 head = Path(name).read_text().split("<body", 1)[0]
                 links = re.findall(r'<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"', head)
-                self.assertEqual(tuple(links), FILES)
+                urls = [urljoin("/" + name, href) for href in links]
+                self.assertEqual(urls, ["/" + file for file in FILES])
+                for url in urls:
+                    self.assertEqual(public_path(url), Path(url[1:]).resolve())
 
 
 if __name__ == "__main__":
