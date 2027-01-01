@@ -1,4 +1,5 @@
 (async () => {
+  if (document.documentElement.hasAttribute("data-vision-start")) return;
   const scenes = {
     mdina: ["Construction site", "공사장 원경", "建設現場の遠景"],
     tipper: ["Dump truck", "덤프트럭", "ダンプトラック"],
@@ -1071,7 +1072,12 @@
     paint();
     savePosition();
   };
-  split.oninput = paint;
+  const moveDivider = () => $("view").style.setProperty("--divider", split.value + "%");
+  moveDivider();
+  split.oninput = () => {
+    moveDivider();
+    paint();
+  };
   split.onchange = savePosition;
   $("strip").onclick = (e) => {
     const k = e.target.closest("button")?.dataset.key;
@@ -1136,6 +1142,7 @@
 })();
 
 (() => {
+  if (document.documentElement.hasAttribute("data-vision-start")) return;
   const entry = document.querySelector("#fieldDesk strong");
   if (!entry) return;
   function label() {

@@ -3,8 +3,8 @@
 }
 body {
   margin: 0 auto;
-  padding: 0 clamp(14px, 2.35vw, 40px) 32px;
-  max-width: 1536px;
+  padding: 0 clamp(14px, 2.4vw, 42px) 32px;
+  max-width: 1484px;
   background: #0b1520;
   color: #ecf5f7;
   font:

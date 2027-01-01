@@ -34,7 +34,7 @@ def supplemental_path(name, root=ROOT):
         "motion-stage.test.mjs",
         "handling.test.mjs",
         "industry-evidence.test.mjs", "industry-pick.test.mjs", "industry-aisle.test.mjs", "industry-trace.test.mjs",
-        "crossings-core.mjs", "crossings.test.mjs",
+        "crossings.test.mjs", "explore-search.test.mjs",
         "live.html", "journal.html", "README.md", "README.ko.md", "README.ja.md",
     }
     if name in fixed:

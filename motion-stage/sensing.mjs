@@ -1,4 +1,4 @@
-import {describeBody,foreground,windows,regionPass,peopleInView,supported,changedShot,handAreas,handPass} from './regions.mjs';
+import {distantRegions,completeGroup,plausible,describeBody,foreground,windows,regionPass,peopleInView,supported,changedShot,handAreas,handPass} from './regions.mjs';
 import {assign,TrackSet,fitHands} from './continuity.mjs';
 /**
  * Single-camera body observations. Image points are normalised independently
@@ -102,6 +102,7 @@ export class Detector {
   async start(quality='lite',maxPeople=2,detail=true){
     const {PoseLandmarker,FaceLandmarker,HandLandmarker,ObjectDetector}=await import(resource('vision_bundle.mjs'));
     this.scan=!bundle&&(quality==='group'||quality==='follow');
+    this.group=quality==='group';
     this.mobile=quality==='follow';
     this.limit=maxPeople;this.frame=0;
     if(['group','follow'].includes(quality))quality=this.mobile?'lite':'full';
@@ -124,7 +125,7 @@ export class Detector {
         el.width=w;el.height=h;return el;
       };
       this.patch=surface(36,24).getContext('2d',{willReadFrequently:true,alpha:false});
-      this.checked=-10;this.pairUntil=-10;this.boxes=[];
+      this.checked=-10;this.pairUntil=-10;this.boxes=[];this.far=[];
       try{
         this.locator=await ObjectDetector.createFromOptions(wasm,{
           baseOptions:await loadModel(this.mobile?'people':'pair'),categoryAllowlist:['person'],scoreThreshold:.22,maxResults:6
@@ -153,10 +154,12 @@ export class Detector {
       cut=changedShot(rgb,this.previous);
       this.previous=rgb;
       if(cut){
-        this.tracks.reset();this.checked=-10;this.pairUntil=-10;this.boxes=[];
+        this.tracks.reset();this.checked=-10;this.pairUntil=-10;this.boxes=[];this.far=[];
       }
       if(this.locator&&t-this.checked>=(this.mobile?.44:.235)){
-        this.boxes=peopleInView(this.locator.detect(source).detections,w,h);
+        const rows=this.locator.detect(source).detections;
+        this.boxes=peopleInView(rows,w,h);
+        if(this.group)this.far=distantRegions(rows,w,h);
         this.checked=t;
         if(this.boxes.length>=2)this.pairUntil=t+3;
       }
@@ -181,6 +184,11 @@ export class Detector {
       }
       if(this.locator&&t>this.pairUntil)pool=pool.slice(0,1);
       detections=pool.length?pool:main.slice(0,1);
+      if(this.group&&this.locator){
+        const areas=[...this.boxes,...this.far];
+        const prior=detections.filter(p=>plausible(p,areas,aspect));
+        detections=completeGroup(prior,areas,aspect,box=>regionPass(this.body,this.region,source,box,extract));
+      }
     }
     const poses=this.tracks.update(detections,t,aspect);
     if(poses.length&&this.face){

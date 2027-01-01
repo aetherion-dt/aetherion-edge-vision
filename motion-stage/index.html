@@ -21,7 +21,7 @@
 <link href="studio.css" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
 </head>
-<body>
+<body data-vision-section="motion-stage">
 <header><div class="wrap top">
   <a href="../" class="brand" aria-label="Aetherion Edge Vision"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24 14 4h5l-4 7 8 14h-6l-5-9-5 8ZM20 11l3-5 8 14-3 5z" fill="currentColor"/></svg>Aetherion <span>Edge Vision</span></a>
   <div class="tools">
@@ -89,6 +89,11 @@
        <div class="speedrow"><select id="speed" data-label="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="repeat" class="icon" data-icon="repeat" aria-pressed="true" data-label="repeat"></button></div>
     </section>
   <section id="spanGuide" hidden>
+    <div id="subjectBar" hidden>
+      <label for="subject" data-key="subject"></label>
+      <select id="subject" aria-describedby="identityNote"></select>
+      <button type="button" id="subjectJump"></button>
+    </div>
     <div class="bookmark"><button id="preGap" data-key="beforeGap"></button><button id="midGap" data-key="inGap"></button><button id="postGap" data-key="afterGap"></button></div>
     <span id="identityNote"></span>
   </section>
@@ -119,4 +124,5 @@
  </ul>
  <p data-key="adapt"></p><p data-key="handsNotice"></p><p><a href="https://github.com/NVlabs/GEM-X">NVIDIA GEM-X</a> · <a href="https://huggingface.co/nvidia/EgoHand-v1">EgoHand</a> · <a href="https://github.com/NVlabs/SOMA-X">SOMA-X</a> · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker">MediaPipe</a> · <a href="https://threejs.org/">Three.js</a></p>
 </dialog>
+<script src="../navigation.js"></script>
 <script type="module" src="main.mjs"></script></body></html>

@@ -5,7 +5,10 @@ const norm=v=>{const d=Math.hypot(...v);return v.map(x=>x/d)};
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>axis.map(i=>a[(i+1)%3]*b[(i+2)%3]-b[(i+1)%3]*a[(i+2)%3]);
 export function framing(frames,rate,cuts){
- const samples=frames.map(f=>{
+ let shot=0;
+ const samples=frames.map((f,i)=>{
+   const prev=frames[i-1];
+   if(prev&&(cuts.some(t=>prev.t<t&&t<=f.t)||!f.people.some(a=>prev.people.some(b=>a.id===b.id))))shot++;
    const points=[];
    for(const actor of f.people){
      const p=actor.xyz;
@@ -19,7 +22,7 @@ export function framing(frames,rate,cuts){
       const q=points.map(v=>v[k]);
       return .5*(Math.min(...q)+Math.max(...q));
    }):null;
-   return {points,center,shot:cuts.filter(point=>f.t>=point).length};
+   return {points,center,shot};
  });
  const span=Math.ceil(rate*.45);
  for(const [i,sample] of samples.entries()){
@@ -36,7 +39,7 @@ export function framing(frames,rate,cuts){
  function at(t){
     const i=Math.max(0,Math.min(t*rate,samples.length-1));
     const a=samples[Math.floor(i)],b=samples[Math.ceil(i)];
-    if(!a.target||!b.target||a.shot!==b.shot)return a.target;
+    if(!a.target||!b.target||a.shot!==b.shot)return i%1<.5?a.target:b.target;
     const u=i%1;
     return axis.map(k=>a.target[k]*(1-u)+b.target[k]*u);
  }

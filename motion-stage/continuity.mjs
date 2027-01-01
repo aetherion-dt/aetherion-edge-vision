@@ -163,12 +163,13 @@ export function linkShots(clip,boundaries=[]) {
 
 // Count missing samples strictly between the last observation and a relink.
 // Elapsed time between the two detections includes one extra sample interval.
-export function longestRejoin(frames, rate) {
+export function longestRejoin(frames, rate, track=null) {
   if (!(rate > 0) || !Number.isFinite(rate)) return null;
   const last = new Map();
   let gap = null;
   frames.forEach(({people,t},i)=>{
     for (const person of people) {
+      if(track!==null&&person.id!==track)continue;
       const prior = last.get(person.id);
       if (person.rejoined && prior != null && i > prior + 1) {
         const count = i - prior - 1;
@@ -186,12 +187,38 @@ export function longestRejoin(frames, rate) {
 // tracks and use nearby observations to distinguish re-entry from a cut.
 // This pass never creates joints for a missing body.
 export function reviewRecording(frames,aspect) {
- const seen=new Map();
- for(const f of frames)for(const p of f.people)seen.set(p.id,(seen.get(p.id)||0)+1);
+ const seen=new Map(),shots=[];
+ let start=0;
+ for(const [i,f] of frames.entries()){
+   if(f.cut)start=i;
+   const shot=shots[start]??={length:0};
+   shot.length++;
+   shots[i]=shot;
+   for(const p of f.people){
+     const list=seen.get(p.id)??[];
+     list.push({at:i,pose:p});seen.set(p.id,list);
+   }
+ }
+ const reject=new Set();
+ for(const samples of seen.values())for(const [j,{at,pose}] of samples.entries()){
+   // Ignore an isolated reversal of the torso axis between two consistent
+   // neighbours. A missing observation has no interpolated replacement.
+   const prev=samples[j-1],next=samples[j+1];
+   if(prev?.at!==at-1||next?.at!==at+1||frames[at].cut||frames[at+1].cut)continue;
+   const axis=({p})=>{
+     const [x,y]=average(p[11],p[12]),[u,v]=average(p[23],p[24]);
+     const dx=aspect*(x-u),dy=y-v,m=Math.hypot(dx,dy)||1;
+     return [dx/m,dy/m];
+   };
+   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+   const l=axis(prev.pose),m=axis(pose),r=axis(next.pose);
+   if(dot(l,r)>.77&&dot(l,m)<-.6&&dot(r,m)<-.6)reject.add(pose);
+ }
  let tracks=[],next=1;
- return frames.map(f=>{
+ return frames.map((f,i)=>{
    if(f.cut)tracks=[];
-   const input=f.people.filter(p=>f.people.length<2||seen.get(p.id)>1);
+   const allowSingle=f.people.length===1&&(!f.regions||shots[i].length<4);
+   const input=f.people.filter(p=>!reject.has(p)&&(allowSingle||seen.get(p.id).length>1));
    const fresh=observations(input.map(p=>({...p,shirt:p.observed??p.shirt})),aspect);
    const memory=tracks.filter(a=>f.t-a.t<=1.85);
    const used=new Set();

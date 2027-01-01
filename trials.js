@@ -1,4 +1,5 @@
 (async () => {
+  if (document.documentElement.hasAttribute("data-vision-start")) return;
   const panel = document.createElement("div");
   panel.id = "trials";
   panel.setAttribute("translate", "no");

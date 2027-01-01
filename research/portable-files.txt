@@ -5,7 +5,6 @@ README.ja.md
 README.ko.md
 README.md
 capture_tools.py
-crossings-core.mjs
 crossings.test.mjs
 data/browser-timing-v1/README.ja.md
 data/browser-timing-v1/README.ko.md
@@ -776,6 +775,7 @@ docs/zoom.ja.md
 docs/zoom.ko.md
 docs/zoom.md
 edge.py
+explore-search.test.mjs
 handling.test.mjs
 industry-aisle.test.mjs
 industry-evidence.test.mjs
@@ -795,7 +795,6 @@ outputs/GMDCSA24-PILOT.ja.md
 outputs/GMDCSA24-PILOT.ko.md
 outputs/GMDCSA24-PILOT.md
 outputs/browser-endurance.json
-outputs/crossings.json
 outputs/focus-camera.json
 outputs/four-streams.json
 outputs/frame-clock.json
@@ -934,6 +933,7 @@ research/check-four-streams.cjs
 research/check-frame-clock-unit.cjs
 research/check-frame-clock.cjs
 research/check-hare.cjs
+research/check-header.cjs
 research/check-health.cjs
 research/check-incident.cjs
 research/check-indoor-windows.cjs
@@ -1176,6 +1176,7 @@ research/prefix-runs.json
 research/prefix_trial.py
 research/preflight.py
 research/prepare_inputs.py
+research/preview-media.json
 research/print-fall-brief.cjs
 research/print-findings.cjs
 research/product-flow-notes.ja.md

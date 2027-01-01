@@ -93,3 +93,24 @@ nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 13px}nav b
 #backToDemo{min-height:40px;color:var(--accent);background:var(--light);border-color:transparent}
 #intake:not([hidden])~:is(.workspace,.extras,#flatNotice){display:none}
 body[data-fetching] .viewer .monitor>*,body[data-fetching] #feed,body[data-fetching] :is(.playback,.insights,#spanGuide){visibility:hidden}
+
+#subjectBar{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+#subjectBar label{font-size:12px;font-weight:650}
+#subjectBar select,#subjectJump{min-width:0;font-size:12px;min-height:34px;color:var(--ink);font-weight:600}
+#subjectBar select{max-width:9em;padding-inline:10px}
+#subjectJump{padding-inline:10px;color:var(--accent)}
+@media(max-width:760px){
+ #subjectBar{width:100%}
+ #subjectBar select,#subjectJump{min-height:38px}
+ #subjectBar select{flex:1}
+ #subjectJump{margin-inline-start:auto}
+}
+
+#time,#total{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:370px){
+ #buttons{gap:3px;min-width:0}
+ #time{font-size:13.5px}
+ #total{font-size:10px}
+ .playback{grid-template-columns:minmax(0,1fr) auto}
+ .playback .scrub{grid-row:1;grid-column:1/-1}
+}

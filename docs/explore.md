@@ -2,11 +2,13 @@
 
 **English** · [한국어](explore.ko.md) · [日本語](explore.ja.md)
 
-The [demo finder](https://vision.atrn.ai/explore.html?lang=en) starts with eleven questions, such as **Can it find people far away?** Choose one to see the demo to start with and the ones that follow from it. On a phone the questions come first. On a wide screen the answer appears beside them. You can also type your own words. Preview crops help locate the action. They have no effect on the model input.
+Choose one of 14 questions in the [demo finder](https://vision.atrn.ai/explore.html?lang=en). On a phone, tap a question to see related demos. On a wide screen, the recommendations appear alongside the questions. You can also search in your own words. Enlarging a preview leaves the model input unchanged.
 
-[![Eleven questions on the left. On the right, one picture for each, including a parking lot, a worksite, smoke and three poses from a staged fall](images/explore/gallery.jpg)](https://vision.atrn.ai/explore.html?lang=en)
+[![Fourteen questions next to a 3D replay of two hands lowering a cutting board, a robot lifting a cable, a hallway and a parking lot.](images/explore/gallery.jpg)](https://vision.atrn.ai/explore.html?lang=en)
 
-<sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 / Slleong · CC0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [Source media, changes and licenses](../media/SOURCES.md)</sub>
+<sub>Humanola · CC BY 4.0 / Paddy Data · CC BY 4.0 / MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 / Slleong · CC0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [Source media, changes and licenses](../media/SOURCES.md)</sub>
+
+Start with the [cutting board replay](https://vision.atrn.ai/motion-stage/transfer.html?lang=en&task=return). Pause when the board reaches the worktop and check the distance to each hand. The clip ends before we can confirm that both hands let go. Switch to **Move slices** and check whether the carrot pieces stay in the tray after the hands move away. Use the left sidebar to switch demos, or open the menu in the upper left on a phone.
 
 ## Compare the same person in both views
 

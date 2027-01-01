@@ -24,13 +24,15 @@ The wrist score estimates whether material appears between the fingers. A lift n
 
 ## When did the hands let go?
 
+Start with the [five demo topics](https://vision.atrn.ai/?lang=en) or go directly to the [cutting board replay](https://vision.atrn.ai/motion-stage/transfer.html?lang=en&task=return). The navigation stays available across the three motion views. On a narrow screen use **All demos**.
+
 In [**Pick and place**](https://vision.atrn.ai/motion-stage/transfer.html?lang=en), compare the arrival of the carrot pieces with the moment the hands move away. Then switch to the cutting board. It returns to the worktop, but the recording ends before a clean release can be confirmed.
 
 Select **Check rest** to see the last observation in a stable surface window after the hands withdraw. **My recording** pairs your MP4 with [calibrated 3D observations](docs/motion-stage.md#local-3d-recordings) in the browser.
 
 [![The two hands lifting carrot pieces, a reconstructed path and a height trace at the same instant](docs/images/hand-transfer.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=en)
 
-- [**Watch two people cross**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=en). Check the track numbers before and after the overlap. Missing observations stay empty.
+- [**Watch two people cross**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=en). Check the track numbers before and after the overlap. Missing observations stay empty. Select one track to follow its wrist path. For a local video, region search can propose a third pose when three distinct person detections support it.
 - [**Inspect a hidden hand**](https://vision.atrn.ai/motion-stage/hands.html?case=2&lang=en). Both hands were initially located in the same area. Compare the initial estimate with a second pass that traces the left hand back from a clearer frame.
 
 The object path combines surface estimates from stereo video with recorded joints. Contact force is unknown. Personal video and camera input run in the browser. The first session downloads tracking models from Google.

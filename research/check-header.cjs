@@ -18,6 +18,7 @@ const pages = [
 global.window = {};
 require("../explore-tasks.js");
 const demos = window.demoTasks.map(({ to }) => to).filter((to) => to.includes("?"));
+const stages = [...new Set(demos.filter((to) => to.startsWith("motion-stage/")))];
 const project = {
   en: "← Aetherion Open Source",
   ko: "← 에테리온 오픈소스",
@@ -50,15 +51,77 @@ const views = [
         p.setDefaultTimeout(17000);
         p.on("pageerror", (e) => errors.push([p.url(), e.message]));
         await p.route(/\.(onnx|mp4|webm)(\?|$)/, (r) => r.abort());
+        // Do not cancel pending images and data when the next page opens.
+        // Some of the replay views verify a digest before requesting a still.
+        const pending = new Set();
+        let version = 0;
+        p.on("request", req => {
+          if (!["media", "websocket", "eventsource"].includes(req.resourceType())) {
+            pending.add(req);
+            version++;
+          }
+        });
+        for (const type of ["requestfinished", "requestfailed"])
+          p.on(type, req => { if (pending.delete(req)) version++; });
+        async function settled(at) {
+          const start = Date.now();
+          for (;;) {
+            const prior = version;
+            await p.evaluate(() => new Promise(done =>
+              requestAnimationFrame(() => requestAnimationFrame(() =>
+                requestAnimationFrame(() => done())))));
+            if (version === prior && !pending.size) return;
+            assert(Date.now() - start < 17000, at + " still loading");
+          }
+        }
         for (const [width, height, lang] of half) {
           await p.setViewportSize({ width, height });
           let margin;
-          for (const to of [...pages, ...(width === 390 || width === 1440 ? demos : [])]) {
+          for (const to of [...pages, ...(width === 390 || width === 1440 ? demos : stages)]) {
             const url = new URL(to, base),
               file = url.pathname.slice(1) || "index.html",
               at = to + " " + width + " " + lang;
             url.searchParams.set("lang", lang);
             await p.goto(url.href, { waitUntil: "domcontentloaded" });
+            if (to.startsWith("motion-stage/")) {
+              // These viewers keep their playback tools in the original header.
+              await p.waitForFunction((lang) =>
+                document.documentElement.lang === lang &&
+                document.querySelector("header select")?.value === lang &&
+                document.querySelector("#demo-menu")?.shadowRoot.querySelector("#openSource")?.textContent, lang);
+              const scene = await p.evaluate(() => {
+                const menu = document.getElementById("demo-menu").shadowRoot;
+                const links = [...menu.querySelectorAll("nav [aria-current]")];
+                const header = document.querySelector("body > header");
+                const rect = menu.getElementById("more").getBoundingClientRect();
+                const main = document.querySelector("main").getBoundingClientRect();
+                const shell = header.firstElementChild.getBoundingClientRect();
+                return {
+                  active: links.map(a => a.dataset.destination),
+                  sidebar: menu.querySelector("nav").offsetWidth,
+                  trigger: [rect.width, rect.height],
+                  project: menu.getElementById("openSource").textContent,
+                  back: menu.getElementById("explore-link").textContent.trim(),
+                  home: menu.getElementById("index-link").pathname,
+                  icons: [...document.querySelectorAll("link[rel~=icon],link[rel=apple-touch-icon]")].map(n => new URL(n.href).pathname.slice(1)),
+                  spill: document.documentElement.scrollWidth - innerWidth,
+                  margins: [main.left - shell.left, shell.right - main.right],
+                };
+              });
+              const active = to.includes("task=return") ? "motion-board" : file.replace(/\/$|\.html$/, "");
+              assert.deepEqual(scene.active, [active], at);
+              assert.equal(scene.project, project[lang], at);
+              assert.equal(scene.back, label[lang], at);
+              assert.equal(scene.home, base.pathname, at);
+              assert.deepEqual(scene.icons, icons, at);
+              assert.equal(scene.sidebar, width > 1100 ? 216 : 0, at);
+              if (width <= 1100) assert(scene.trigger.every(n => n >= 34), at);
+              assert.equal(scene.spill, 0, at);
+              assert(scene.margins.every(n => Math.abs(n) <= 1), at + JSON.stringify(scene.margins));
+              await settled(at);
+              looked++;
+              continue;
+            }
             await p.waitForFunction(
               (lang) =>
                 window.visionText &&
@@ -126,7 +189,7 @@ const views = [
             assert.doesNotMatch(got.text, /\bLabs\b/, at);
             if (file === "explore.html") assert.equal(got.back, null, at);
             else assert.deepEqual(got.back, [label[lang], "explore.html"], at);
-            if (file === "index.html") assert.equal(got.parent, undefined, at);
+            if (file === "index.html" && !url.searchParams.has("clip") && !url.searchParams.has("view")) assert.equal(got.parent, undefined, at);
             else assert.equal(got.parent, "./?lang=" + lang, at);
             assert.equal(got.left, got.right, at);
             margin ??= got.left;
@@ -144,6 +207,7 @@ const views = [
                 at + " " + JSON.stringify([name, w, h, left, right]),
               );
             assert(got.spill <= 0, at + " " + got.spill);
+            await settled(at);
             looked++;
           }
         }

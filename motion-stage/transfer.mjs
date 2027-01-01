@@ -4,7 +4,7 @@ import {locale} from './transfer-i18n.mjs';
 const $=id=>document.getElementById(id), film=$('film'), query=new URLSearchParams(location.search);
 const work=document.querySelector('.work');
 const darkDefault=matchMedia('(prefers-color-scheme:dark)').matches;
-let language=query.get('lang')||navigator.language.slice(0,2);
+let language=query.get('lang')||(document.getElementById('demo-menu')?document.documentElement.lang:navigator.language.slice(0,2));
 if(!['en','ko','ja'].includes(language))language='en';
 let s=locale(language), dark=query.has('theme')?query.get('theme')==='dark':darkDefault;
 let session=query.get('task')==='return'?'return':'transfer', recording, report, bench;
@@ -34,6 +34,7 @@ function coords(){
  target.searchParams.set('lang',language);target.searchParams.set('task',session);
  target.searchParams.set('theme',dark?'dark':'light');
  history.replaceState(null,'',target);
+ document.body.dataset.motionTask=session;
  for(const key of ['parent','detail']){
    const link=new URL($(key).href);
    link.searchParams.set('lang',language);link.searchParams.set('theme',dark?'dark':'light');

@@ -36,8 +36,8 @@ body {
   background: #0b1520;
   color: var(--ink);
   margin: auto;
-  max-width: 1480px;
-  padding: 0 clamp(12px, 2.7vw, 44px) 22px;
+  max-width: 1484px;
+  padding: 0 clamp(14px, 2.4vw, 42px) 22px;
   font:
     15px/1.5 -apple-system,
     BlinkMacSystemFont,
@@ -676,9 +676,6 @@ summary {
   }
 }
 @media (max-width: 760px) {
-  body {
-    padding-inline: 10px;
-  }
   #browse {
     display: block;
     padding-top: 5px;

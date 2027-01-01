@@ -2,11 +2,13 @@
 
 [English](explore.md) · **한국어** · [日本語](explore.ja.md)
 
-[데모 찾기](https://vision.atrn.ai/explore.html?lang=ko)는 **멀리 있는 사람도 찾을까요?** 같은 질문 열한 개로 시작합니다. 하나를 고르면 먼저 볼 데모와 이어서 볼 데모가 나옵니다. 휴대폰에서는 질문이 먼저 보이고, 넓은 화면에서는 질문 옆에 답이 나옵니다. 궁금한 말을 직접 입력해도 됩니다. 미리보기를 확대해도 모델에 입력할 영상은 바뀌지 않습니다.
+[데모 찾기](https://vision.atrn.ai/explore.html?lang=ko)에서 질문 14개 중 하나를 고르세요. 휴대폰에서는 질문을 누르면 관련 데모 목록이 나오고, 넓은 화면에서는 질문 옆에 추천 목록이 나옵니다. 검색창에 궁금한 점을 직접 적어도 됩니다. 미리보기를 확대해도 모델에 입력하는 영상은 그대로입니다.
 
-[![왼쪽에 질문 열한 개, 오른쪽에 주차장, 공사 현장, 주차장 화재, 연출한 낙상의 세 시점 등 질문마다 한 장면](images/explore/gallery.ko.jpg)](https://vision.atrn.ai/explore.html?lang=ko)
+[![왼쪽에 질문 14개, 오른쪽에 양손으로 도마를 내리는 장면과 로봇의 케이블 집기, 복도와 주차장 영상이 나옵니다.](images/explore/gallery.ko.jpg)](https://vision.atrn.ai/explore.html?lang=ko)
 
-<sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 / Slleong · CC0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [영상 출처, 편집 내역과 이용 조건](../media/SOURCES.ko.md)</sub>
+<sub>Humanola · CC BY 4.0 / Paddy Data · CC BY 4.0 / MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 / Slleong · CC0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [영상 출처, 편집 내역과 이용 조건](../media/SOURCES.ko.md)</sub>
+
+먼저 [도마 내려놓기](https://vision.atrn.ai/motion-stage/transfer.html?lang=ko&task=return)를 열어 보세요. 도마가 작업대 높이까지 내려온 시점에 영상을 멈추고 두 손과 도마 사이의 거리를 확인하세요. 영상이 끝날 때까지 두 손이 모두 떨어졌는지는 확인할 수 없습니다. 이어서 **조각 옮기기**를 선택해 손을 뗀 뒤에도 당근이 용기 안에 남는지 비교해 보세요. PC에서는 왼쪽 메뉴로, 휴대폰에서는 왼쪽 위 메뉴를 열어 다른 데모로 이동할 수 있습니다.
 
 ## 같은 사람을 두 화면에서 비교하기
 

@@ -107,9 +107,21 @@ export function makeClip(data,smooth){
   const typicalHeight=clamp(median(heights),1.4,2.1);
   const radius=Math.max(upper?.56:typicalHeight*.60,...x.map(a=>Math.min(2.5,Math.abs(a-origin[0]))*.70+.35));
   const inspection=data.source==='exchange'?framing(frames,data.rate,[5.3])
+    :data.source==='own'?framing(frames,data.rate,data.frames.filter(f=>f.cut).map(f=>f.t))
     :data.body==='gem'?framing(frames,data.rate,[]):null;
   return {frames,inspection,origin,ground,radius,upper,ids,aspect:camera.r,focal:camera.f,rate:data.rate,seconds:data.seconds};
 }
+// Restrict inspection to one track without filtering the source or export.
+export function inspectTrack(clip,id){
+  if(id==null||!clip.ids.includes(id))return clip;
+  const frames=clip.frames.map(f=>({t:f.t,people:f.people.filter(a=>a.id===id)}));
+  const starts=frames.filter((f,i)=>f.people.length&&!frames[i-1]?.people.length).map(f=>f.t);
+  const first=frames.find(f=>f.people.length).people[0];
+  const {neck,base}=metrics(first);
+  return {...clip,frames,starts,selected:id,ids:[id],origin:mix(base,neck),paired:clip.paired,
+    inspection:framing(frames,clip.rate,[])};
+}
+
 export function readAt(rows,t) {
   if(!rows.length)return {people:[],t};
   let lo=0,hi=rows.length-1;
@@ -123,3 +135,18 @@ export function readAt(rows,t) {
   })};
 }
 export const skeleton=[[7,2,0,5,8],[11,12,24,23,11],[11,13,15],[12,14,16],[23,25,27,29,31,27],[24,26,28,30,32,28]];
+
+// Pick the middle of the longest interval at the maximum observed count.
+export function groupMoment(frames){
+  let count=0,start=0,longest=0,time=0;
+  for(const [i,frame] of frames.entries()){
+    const n=frame.people.length;
+    if(n>count){count=n;longest=0;start=i}
+    if(n!==count||n===0){start=i+1;continue}
+    const length=i-start+1;
+    if(length>longest){
+      longest=length;time=frames[start+Math.floor(length/2)].t;
+    }
+  }
+  return {count,time};
+}

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {assign,fitHands,linkShots,longestRejoin,reviewRecording,TrackSet} from './motion-stage/continuity.mjs';
-import {peopleInView,handAreas,changedShot} from './motion-stage/regions.mjs';
+import {makeClip,inspectTrack,groupMoment} from './motion-stage/solve.mjs';
+import {peopleInView,handAreas,changedShot,describeBody,plausible,distantRegions,distinctSupport,completeGroup} from './motion-stage/regions.mjs';
 import {follow,stations} from './motion-stage/transfer-model.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('./motion-stage/assets/'+name+'.json',import.meta.url)));
@@ -293,4 +294,59 @@ test('calibration, sample dimensions, chronology and timing are bounded',()=>{
  assert.doesNotThrow(()=>checkMovie(movie,95));
  for(const change of [{videoWidth:959},{videoHeight:1000},{duration:94/30},{duration:NaN}])
    assert.throws(()=>checkMovie({...movie,...change},95),/badLength/);
+});
+
+test('three tracks require independent support and cannot reuse a crop',()=>{
+ const body=x=>describeBody(pose(x),1);
+ const people=[body(.15),body(.49),body(.84)];
+ const boxes=people.map(a=>[a.m[0],.50,.73,.27]);
+ assert.equal(distinctSupport(people,boxes,1),true);
+ assert.equal(distinctSupport(people,[boxes[0],boxes[1],boxes[1]],1),false);
+ const pair=people.slice(0,2);
+ assert.deepEqual(completeGroup(pair,boxes,1,()=>[people[1],people[2]]),people);
+ assert.deepEqual(completeGroup(pair,boxes,1,()=>[people[0]]),pair);
+ assert.deepEqual(completeGroup(pair,boxes,1,()=>[{...people[2],strength:.29}]),pair);
+ assert.deepEqual(completeGroup(people,[...boxes,boxes[0]],1,()=>assert.fail()),people);
+ assert.deepEqual(completeGroup(pair,boxes.slice(0,2),1,()=>assert.fail()),pair);
+ assert.equal(pair.length,2);
+});
+test('distant region candidates respect scale, confidence and frame boundaries',()=>{
+ const detection=(x,h=104,score=.69)=>({boundingBox:{originX:x,originY:47,width:63,height:h},categories:[{score}]});
+ const found=distantRegions([detection(200),detection(201),detection(0),detection(600,40),
+  detection(710,190),detection(550,104,.27),detection(945)],960,480);
+ assert.equal(found.length,1);
+ assert.equal(found[0][0],231.5/960);
+ assert.equal(plausible(describeBody(pose(.5),1),[],1),true);
+ const reverse=pose(.5);
+ for(const j of [11,12,23,24])reverse.p[j][1]=1-reverse.p[j][1];
+ assert.equal(plausible(describeBody(reverse,1),[],1),false);
+});
+test('an isolated torso reversal is a missing observation within one shot',()=>{
+ const frames=Array.from({length:5},(_,i)=>({t:i*.08,people:[{...pose(.5),id:1}]}));
+ for(const j of [11,12,23,24])frames[2].people[0].p[j][1]=1-frames[2].people[0].p[j][1];
+ assert.deepEqual(reviewRecording(frames,1).map(f=>f.people.length),[1,1,0,1,1]);
+ frames[2].cut=true;
+ const cut=reviewRecording(frames,1);
+ assert.equal(cut[2].people.length,1);
+ assert.notEqual(cut[1].people[0].id,cut[2].people[0].id);
+});
+test('a selected subject preserves timestamps and the gap in the crossing',()=>{
+ const linked=linkShots(read('results/exchange-dual'),[5.3]);
+ const full=makeClip(linked,.35),before=JSON.stringify(full.frames);
+ const selected=inspectTrack(full,2);
+ assert.deepEqual(selected.ids,[2]);
+ assert.deepEqual(selected.frames.map(f=>f.t),full.frames.map(f=>f.t));
+ assert.ok(selected.frames.every(f=>f.people.every(person=>person.id===2)));
+ const zero=selected.frames.filter(f=>1.65<=f.t&&f.t<2);
+ assert.equal(zero.length,7);
+ assert.ok(zero.every(f=>!f.people.length));
+ assert.ok(selected.starts.includes(2));
+ assert.equal(inspectTrack(full,999),full);
+ assert.equal(inspectTrack(full,null),full);
+ assert.equal(JSON.stringify(full.frames),before);
+});
+test('the group bookmark uses the middle of the longest full group interval',()=>{
+ const frames=[2,3,2,2,3,3,3,1].map((count,t)=>({t,people:Array(count)}));
+ assert.deepEqual(groupMoment(frames),{count:3,time:5});
+ assert.deepEqual(groupMoment([]),{count:0,time:0});
 });

@@ -2,11 +2,13 @@
 
 [English](explore.md) · [한국어](explore.ko.md) · **日本語**
 
-[デモを探す](https://vision.atrn.ai/explore.html?lang=ja)は、**遠くの人も見つけられる？** など11の質問から始まります。一つ選ぶと、最初に見るデモと続けて見るデモが並びます。スマートフォンでは質問が先に表示され、広い画面では質問の横に答えが出ます。自分の言葉で入力しても探せます。プレビューの拡大はモデルへの入力に影響しません。
+[デモを探す](https://vision.atrn.ai/explore.html?lang=ja)では、14の質問から一つ選ぶと、関連するデモが表示されます。スマートフォンでは質問をタップすると一覧に切り替わり、大きな画面では質問の横に一覧が並びます。検索欄に自分の言葉で入力しても探せます。プレビューを拡大してもモデルに入力する映像は変わりません。
 
-[![左に11の質問、右に駐車場、工事現場、駐車場の火災、演技による転倒の三つの時点など、質問ごとの場面](images/explore/gallery.ja.jpg)](https://vision.atrn.ai/explore.html?lang=ja)
+[![左に14の質問、右にまな板を下ろす両手、ケーブルをつかむロボット、廊下と駐車場の映像が並びます。](images/explore/gallery.ja.jpg)](https://vision.atrn.ai/explore.html?lang=ja)
 
-<sub>MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 / Slleong · CC0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [映像の出典、編集内容とライセンス](../media/SOURCES.ja.md)</sub>
+<sub>Humanola · CC BY 4.0 / Paddy Data · CC BY 4.0 / MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0 / Slleong · CC0 / Marius Nilsen · CC BY 3.0 / Alam et al. · GMDCSA-24 v2.0 · CC BY 4.0 / Mikael Maffei, Sounds of Changes · CC BY 3.0 / Ds02006 · Public domain · [映像の出典、編集内容とライセンス](../media/SOURCES.ja.md)</sub>
+
+まず[まな板を下ろす場面](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja&task=return)を開きます。まな板が作業台の高さに戻ったところで一時停止し、左右の手とまな板との距離を確認してください。映像の最後まで、両手が離れたかどうかは確かめられません。続いて、**食材を移す**を選び、、手を離した後もにんじんが容器の中に残るかを見てみましょう。別のデモに移るには、パソコンでは左側のメニュー、スマートフォンでは左上のメニューを使います。
 
 ## 同じ人物を2画面で比較する
 

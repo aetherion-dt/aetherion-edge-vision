@@ -7,8 +7,8 @@
     <meta property="og:url" content="https://vision.atrn.ai/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aetherion Open Source" />
-    <meta property="og:title" content="Aetherion Edge Vision · CCTV and robot video AI in your browser" />
-    <meta property="og:description" content="Two AI models mark the same video frame. See where their people, vehicle, hard hat and fire detections differ, and check robot picks against depth and torque records. Open source, no upload." />
+    <meta property="og:title" content="Aetherion Edge Vision · 3D motion, robots and video analysis" />
+    <meta property="og:description" content="Replay hand and object motion in 3D, check robot picks against depth recordings and compare two models on the same video. Open source, in your browser." />
     <meta property="og:image" content="https://labs.atrn.ai/cards/vision-en.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -94,11 +94,11 @@
  ]
 }
     </script>
-    <title>Aetherion Edge Vision · 같은 장면을 두 AI 모델로 비교하기</title>
+    <title>Aetherion Edge Vision · 3D 동작, 로봇과 현장 영상 분석</title>
     <script defer src="visits.js"></script>
     <meta
       name="description"
-      content="로봇이 부품을 놓친 순간을 영상과 깊이 데이터로 확인하세요. 작업자의 안전모나 멀리 있는 사람을 두 AI 모델이 어떻게 찾는지도 비교할 수 있습니다."
+      content="손과 물체의 움직임을 3D로 돌려 보고 로봇이 부품을 놓친 순간을 영상과 깊이 데이터로 확인하세요. 작업자의 안전모나 멀리 있는 사람을 두 AI 모델이 어떻게 찾는지도 비교할 수 있습니다."
     />
     <script>
       if (
@@ -112,8 +112,46 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="vision-start.css" />
   </head>
   <body data-page="index">
+    <main id="visionStart" aria-labelledby="visionTitle" translate="no" hidden>
+      <div class="vs-open">
+        <h1 id="visionTitle"></h1>
+        <a id="vsOwn" href="explore.html?topic=own"></a>
+      </div>
+      <div id="vsAreas" role="tablist"></div>
+      <div id="vsPanel" role="tabpanel">
+        <article class="vs-feature" aria-labelledby="vsQuestion">
+          <div class="vs-media">
+            <img id="vsPoster" alt="" width="960" height="540" fetchpriority="high">
+            <a id="vsPreview" href="motion-stage/transfer.html?task=return" aria-labelledby="vsOpen" tabindex="-1"></a>
+            <div id="vsPlayer" hidden>
+              <button type="button" id="vsPlay"></button>
+              <span class="vs-meter" aria-hidden="true"><i></i></span>
+              <span id="vsTime" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="vs-brief">
+            <div class="vs-kind"></div>
+            <h2 id="vsQuestion"></h2>
+            <p id="vsStory"></p>
+            <a id="vsOpen" href="motion-stage/transfer.html?task=return">도마 내려놓기</a>
+          </div>
+        </article>
+        <div class="vs-more">
+          <h2 id="vsRelated"></h2>
+          <a id="vsAll" href="explore.html?topic=motion"></a>
+        </div>
+        <div id="vsCards"></div>
+      </div>
+      <div class="vs-bottom">
+        <a id="vsSurvey" href="explore.html?topic=all"></a>
+        <a id="vsStudy" href="./?view=compare#researchNow"></a>
+        <a id="vsSources" href="https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/media/SOURCES.ko.md"></a>
+        <a href="https://github.com/aetherion-dt/aetherion-edge-vision">GitHub ↗</a>
+      </div>
+    </main>
     <a id="fieldDesk" href="watch.html" translate="no">
       <img src="media/watch/G424.jpg" alt="" width="108" height="64">
       <span><small>FIELD DESK　 /　 04</small><strong></strong></span><i>↗</i>
@@ -131,6 +169,9 @@
         사진 300장을 별도로 평가한 결과도 볼 수 있습니다.
       </p>
       <nav>
+        <a href="motion-stage/transfer.html?task=return&amp;lang=ko">도마 내려놓기</a> ·
+        <a href="motion-stage/transfer.html?task=transfer&amp;lang=ko">당근 조각 옮기기</a> ·
+        <a href="./?view=compare&amp;lang=ko">두 모델 비교</a> ·
         <a href="explore.html?lang=ko">주제와 입력 방식으로 데모 찾기</a> ·
         <a href="evidence.html">검출 상자의 차이</a> ·
         <a href="evidence.html#holdout">오탐과 재현율</a> ·
@@ -224,7 +265,13 @@
       >　/　연구용 후보 표시 · 실제 안전 판정에 사용할 수 없습니다.
     </footer>
     <script src="samples.js"></script>
+    <script src="explore-tasks.js"></script>
     <script src="navigation.js"></script>
+    <script src="vision-start.js"></script>
+    <script>
+      if (document.getElementById("visionStart").hidden)
+        document.documentElement.removeAttribute("data-vision-start");
+    </script>
     <script src="campus-link.js"></script>
     <script src="home.js"></script>
     <script src="trials.js"></script>

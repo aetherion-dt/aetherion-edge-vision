@@ -113,6 +113,58 @@ export function supported(candidate,boxes,r){
      Math.abs(y-candidate.m[1])<d*.39&&candidate.span>d*.137);
 }
 
+// A smaller figure can warrant a second pass even if it is too far away
+// for the full-frame landmark detector. Retain the original boxes for pairs.
+export function distantRegions(rows,width,height){
+  const areas=[];
+  for(const {boundingBox:b,categories} of rows){
+    if(!b||b.height<height*.2||b.height>=height*.295||b.width>b.height*.88)continue;
+    if((categories?.[0]?.score??0)<.38||b.originX<=0||b.originX+b.width>=width)continue;
+    const d=b.height/height, w=b.width/height;
+    const area=[(b.originX+b.width*.5)/width,(b.originY+b.height*.5)/height,d*1.31,Math.max(.45*d,w*1.28)];
+    if(!areas.some(a=>dist(a,area,width/height)<.17*d))areas.push(area);
+  }
+  return areas;
+}
+
+export function plausible(a,boxes,r){
+  // Upright and prone poses can be proposed by either model. An inverted
+  // torso over scene structure needs independent evidence of a person.
+  const inverted=a.hip[1]<a.shoulder[1]-.4*a.span;
+  return !inverted||supported(a,boxes,r);
+}
+
+function fits(a,area,r){
+  const [x,y,d,w]=area;
+  return Math.abs(x-a.m[0])*r<=.46*w&&Math.abs(y-a.m[1])<d*.27&&
+    a.span>d*.147&&a.span<d*.47&&Math.abs(a.p[0][0]-x)*r<=.6*w;
+}
+
+// Require an injective match. An overlapping crop may refine a person
+// already in view, but two detections of that person cannot support a third.
+export function distinctSupport(people,areas,r){
+  function match(i,taken){
+    if(i===people.length)return true;
+    return areas.some((box,j)=>!taken.includes(j)&&fits(people[i],box,r)&&match(i+1,[...taken,j]));
+  }
+  return match(0,[]);
+}
+
+export function completeGroup(primary,areas,r,read){
+  const pool=primary.slice();
+  if(pool.length>=3||areas.length<=pool.length)return pool;
+  const free=areas.filter(box=>!pool.some(a=>fits(a,box,r)));
+  for(const box of free.slice(0,2)){
+    if(pool.length===3)break;
+    const found=read(box).filter(a=>a.strength>.78&&a.span>.052&&a.p[0][3]>.52&&
+      a.p.filter(j=>score(j)>.55).length>=12&&a.hip[1]>a.shoulder[1]+a.span*.33&&
+      fits(a,box,r)&&pool.every(q=>different(a,q,r))&&distinctSupport([...pool,a],areas,r));
+    found.sort((a,b)=>trust(b)-trust(a));
+    if(found.length)pool.push(found[0]);
+  }
+  return pool;
+}
+
 // A visible wrist gives a small search area, not evidence of finger pose.
 // Fail closed if the hand is too small or another wrist lies in that area.
 export function handAreas(poses,existing,r,height){

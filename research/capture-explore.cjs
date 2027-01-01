@@ -29,7 +29,7 @@ fs.mkdirSync(target, { mode: 0o700 });
         ],
       ]) {
         const p = await b.newPage({
-          viewport: { width, height: 1280 },
+          viewport: { width, height: 1640 },
           locale: "en-US",
           reducedMotion: "reduce",
           colorScheme: theme,
@@ -82,6 +82,9 @@ fs.mkdirSync(target, { mode: 0o700 });
           { anchor, theme },
         );
         await p.setViewportSize(view);
+        await p.evaluate(() => new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        ));
         const file = name + (language === "en" ? "" : "." + language) + ".jpg";
         await p.screenshot({
           type: "jpeg",

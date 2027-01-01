@@ -4,7 +4,7 @@ import {localise} from './hands-i18n.mjs';
 const $=id=>document.getElementById(id);
 const film=$('input'),scrub=$('seekHand'),canvas=$('hands'),match=$('match'),history=$('history');
 const params=new URLSearchParams(location.search);
-let language=params.get('lang')||navigator.language.slice(0,2);if(!['en','ko','ja'].includes(language))language='en';
+let language=params.get('lang')||(document.getElementById('demo-menu')?document.documentElement.lang:navigator.language.slice(0,2));if(!['en','ko','ja'].includes(language))language='en';
 let lang=localise(language),key=[6,1,2].includes(+params.get('case'))?+params.get('case'):6;
 const icons={
  play:'M7 4 20 12 7 20Z',pause:'M7 5v14m10-14v14',next:'M5 5l11 7-11 7zM19 5v14',

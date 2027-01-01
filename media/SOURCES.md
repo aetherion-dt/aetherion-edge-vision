@@ -2,6 +2,14 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
+## Demo previews
+
+The [start page](https://vision.atrn.ai/) uses silent excerpts and crops of the browser views. Each image and clip retains its source terms. The camera view in the upper left of the board replay is synchronized to the 3D reconstruction.
+
+- **Hands and bodies.** [Humanola, Egocentric Hand-Pose Dataset](https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49) · episodes 2, 4 and 5 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The crossing uses pose estimates from [Luke Burrage, Combat juggling Berlin 2011](https://commons.wikimedia.org/wiki/File:Combat_juggling_Berlin-2011.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Frame ranges and terms](../docs/motion-stage.md#recording-credits-and-terms).
+- **Robots.** [Paddy Data](industry/README.md) · episode 2, front view of the lift and a wrist frame of the handoff · CC BY 4.0. The part image uses the wrist view from the REBOOT bar trial `roll`, source frame 408. The REBOOT and synthetic warehouse credits below apply.
+- **Model comparison and monitoring.** The Mdina crop includes detection overlays on a recording by Frank Vincentz · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The four-view still uses the [four incident recordings](#incident) and keeps each panel’s original terms. The hard-hat crop uses Hämeensilta by Mikael Maffei / Sounds of Changes · CC BY 3.0. The parking crop is from MEVA KF1 camera G340, Kitware Inc. / IARPA · CC BY 4.0.
+
 [Robot recordings](industry/README.md) include eight silent 15 fps atlases, paired bin crops and change masks, depth grids, calibrated arm trajectories, wrist signals and three replay screenshots. [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Unless a section specifies a different format, we transcoded short excerpts to silent H.264 MP4 at 960 × 540 and 20 FPS. JPEG previews use the two-second frame except where noted. Detection boxes, scores, and pose coordinates are derived separately. Original media retain their stated licenses. No affiliation or endorsement is implied.

@@ -2,6 +2,14 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
+## デモのプレビュー
+
+[トップページ](https://vision.atrn.ai/?lang=ja)の無音の映像と画面の切り抜きには各素材の利用条件が適用されます。まな板を下ろす場面では、左上の映像と3Dの動きを同じ時刻に合わせています。
+
+- **手と全身の動き** — [Humanolaの一人称映像と手の関節記録](https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49)の記録2・4・5を使用。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。すれ違う2人の姿勢は[Luke Burrage, Combat juggling Berlin 2011](https://commons.wikimedia.org/wiki/File:Combat_juggling_Berlin-2011.webm)から推定しました。[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [使用区間と条件](../docs/motion-stage.md#recording-credits-and-terms)
+- **ロボット** — [Paddy Data](industry/README.md)の記録2から、持ち上げる場面の正面映像と受け渡しの手首映像を切り出しました。CC BY 4.0。棒の画像はREBOOTの試行`roll`の手首カメラ、元の408フレーム目です。下記のREBOOTと合成倉庫の条件が適用されます。
+- **モデル比較と監視** — Frank Vincentzによるマルタの工事現場に検出枠を重ねた画像は[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)です。[4画面の記録](#incident)には各映像の条件が適用されます。ヘルメットの画像はMikael Maffei / Sounds of ChangesのHämeensilta（CC BY 3.0）、駐車場はKitware Inc. / IARPAのMEVA KF1 G340（CC BY 4.0）から切り出しました。
+
 [ロボットの作業記録](industry/README.md)には15 fpsの無音映像8本、箱の前後の画像と変化のマスク、深度グリッド、軌跡、手首の記録、画面例3点を収録しています。 [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 個別の記載がない限り、公開動画は無音 H.264、960×540、20 FPS に変換し、特記がなければ 2 秒地点をプレビューに使います。ベルリンと炎は冒頭 8 秒です。室内の着座と演技による転倒は安全違反を意味しません。下表の著作者とライセンスを保持してください。コードと重みの条件は別で、外部モデルの重みは同梱しません。再現コマンドは下記にあります。物体検出は入力 640、スコア 0.35、クラス別 NMS 0.5 です。再生時は関節 5–16 で 1.5 秒以内に水平姿勢が 8 回続き、腰が画面高の 10% を超えて下がったか確認します。

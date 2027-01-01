@@ -1,0 +1,118 @@
+{
+  "previews": [
+    {
+      "file": "media/previews/board-preview.jpg",
+      "sha256": "554f3d44d70160e101c241f0715715d35a0a3a9f27f800ecb5bba2450be0023b",
+      "derivedFrom": [
+        "motion-stage/assets/workbench/return.mp4",
+        "motion-stage/assets/workbench/return.json"
+      ]
+    },
+    {
+      "file": "media/previews/board-preview.mp4",
+      "sha256": "f7bbec12f06e8fbec0e0eefe15fb4b441498bcde73c64f246a68ea8f989549ac",
+      "derivedFrom": [
+        "motion-stage/assets/workbench/return.mp4",
+        "motion-stage/assets/workbench/return.json"
+      ]
+    },
+    {
+      "file": "media/previews/cable-preview.jpg",
+      "sha256": "872d5a0e1ed42ed0fdc7b77b0f9cc90fb46590f66b980c49bbd974f656f91041",
+      "derivedFrom": [
+        "media/industry/lift.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/cable-preview.mp4",
+      "sha256": "6a94a83c680966e62d51b399becbe573dcd1e547132291e97d698f9ed5b12298",
+      "derivedFrom": [
+        "media/industry/lift.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/channels-preview.jpg",
+      "sha256": "98ab98f3ee8eaeb506a72834c1fdeac76b07e77b9319d7caf30ed4ac584f64e2",
+      "derivedFrom": [
+        "media/focus/bridge.mp4",
+        "media/windsor.mp4",
+        "media/tipper.mp4",
+        "media/backward.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/crossing-preview.jpg",
+      "sha256": "625aeff210e1e1d4e3f4fe12532cd446681c3bf57afb3cfa03d34b2968ade24b",
+      "derivedFrom": [
+        "motion-stage/assets/results/exchange-dual.json"
+      ]
+    },
+    {
+      "file": "media/previews/fingers-preview.jpg",
+      "sha256": "c7b33e0ad0d25b8dd3576e6c77a2ce28eaf662f62eace737e6caa55ad47f6fbf",
+      "derivedFrom": [
+        "motion-stage/assets/hands/episode2.json"
+      ]
+    },
+    {
+      "file": "media/previews/handoff-preview.jpg",
+      "sha256": "8ab4be0ed67685534280d8f83f6066d8eba5370e863b1214bda3d9db4574ad45",
+      "derivedFrom": [
+        "media/industry/drop.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/helmet-preview.jpg",
+      "sha256": "29ac21db109a67e94fef6cf4d889901684c78f5a8df83d50a14bd56196bb5e62",
+      "derivedFrom": [
+        "media/focus/bridge.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/model-preview.jpg",
+      "sha256": "39505937de4c5654ded9871a1d9f5a55e25bedcb35eaed56ff0e53908798c719",
+      "derivedFrom": [
+        "media/mdina.mp4",
+        "outputs/home-compare.json"
+      ]
+    },
+    {
+      "file": "media/previews/parking-preview.jpg",
+      "sha256": "c955c27ef7ff853e75b1d9079e589990a4e33261ffc70b526b7b3356ba141836",
+      "derivedFrom": [
+        "media/offsets/a.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/part-preview.jpg",
+      "sha256": "aec2c465b1afb273618cd3bc7d66f1c3a56fc07ab73ec39e1989acc93e4550ad",
+      "derivedFrom": [
+        "media/handling/roll.bin"
+      ]
+    },
+    {
+      "file": "media/previews/pieces-preview.jpg",
+      "sha256": "ac644d2cda71eb7822c75784b0ee20e1a4e9150d5bf770b8bef45cff5060d14c",
+      "derivedFrom": [
+        "motion-stage/assets/workbench/transfer.json"
+      ]
+    }
+  ],
+  "sources": {
+    "media/backward.mp4": "3c5de58300a31095e6c654c561ce714a33ce86ca57a4f4f7540786c5e5d82d60",
+    "media/focus/bridge.mp4": "fe3aeabf8cff4b9583a46cfb0f106cc5b5065ecba4d5ccf9e4de432d1e34a56c",
+    "media/handling/roll.bin": "ee233e77ab5329264eccda6d00813b0676e1dbab4e7e274e7ddce21b152a7470",
+    "media/industry/drop.mp4": "5917ed6b0fdf89226165dc6ee34ecb2c497afeded6ff09554e38226e533d8c04",
+    "media/industry/lift.mp4": "bf8d0e118a4f5306665770128143bf8c10d8a0a1b6c65bebd209e74c41aadf92",
+    "media/mdina.mp4": "eaf3bb7deb54f6d614cd0a0b153492dedc09168000d24774bca93ec3b161b00b",
+    "media/offsets/a.mp4": "317661cb1dd6174f80919334e6761c476f4b17e56153e1709b12513435f89ff0",
+    "media/tipper.mp4": "4420743c79413642514935b699ae2afd5b8aa1cfd7eff9a75cda7ec2eae01f0c",
+    "media/windsor.mp4": "3e193a2445365d698c2e5d0edd7fdb19fa992292fe138a2108b32219d1919fcf",
+    "motion-stage/assets/hands/episode2.json": "04a1837c8812c20737874bff127cf7a597b84c3e9a977f316a465766ec95ff7e",
+    "motion-stage/assets/results/exchange-dual.json": "41ea6d86137bd825bbaa77eea63028ebb1eb44541075fc8963b5474457e291d7",
+    "motion-stage/assets/workbench/return.json": "105e2daa37bb185fa92d110892e06d3d9bfec49b2de980e6b4063b544f73880d",
+    "motion-stage/assets/workbench/return.mp4": "5b7891a26720e5206f0f06b5add780be309b08c1d3d04a5e85831ae892c52863",
+    "motion-stage/assets/workbench/transfer.json": "227d14b789bc52cf1cf8ec8c59e8f8166ac0aa6f08f8d4b03981165ea74fc0d0",
+    "outputs/home-compare.json": "3542bc7bdc505734a643d427d9048b8ff74c70e43eee75c27d6a52ed96c17c87"
+  }
+}

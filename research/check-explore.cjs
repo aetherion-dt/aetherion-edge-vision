@@ -31,10 +31,11 @@ function staticChecks(tasks, questions) {
     urls.add(to);
     assert.match(
       to,
-      /^(?:(?:[a-z][a-z-]*\.html)|\.\/)(?:\?[a-zA-Z0-9.&=-]+)?(?:#[\w-]+)?$/,
+      /^(?:[a-z][a-z-]*\.html|motion-stage\/(?:(?:transfer|hands)\.html)?|\.\/)(?:\?[a-zA-Z0-9.&=-]+)?(?:#[\w-]+)?$/,
     );
     const u = new URL(to, root);
-    const name = u.pathname.slice(root.pathname.length) || "index.html";
+    const relative = u.pathname.slice(root.pathname.length);
+    const name = relative + (u.pathname.endsWith("/") ? "index.html" : "");
     assert(
       u.origin === root.origin &&
         files.has(name) &&
@@ -143,6 +144,11 @@ async function test() {
   const ready = (p, lang) =>
     p.waitForFunction((lang) => {
       const menu = document.getElementById("demo-menu")?.shadowRoot;
+      if (document.body?.dataset.visionSection)
+        return document.documentElement.lang === lang &&
+          menu?.querySelectorAll("nav [aria-current]").length === 1 &&
+          document.querySelector("video")?.readyState >= 2 &&
+          !document.querySelector('[aria-busy="true"]');
       return (
         window.visionText &&
         document.documentElement.lang === lang &&
@@ -372,8 +378,12 @@ async function test() {
       await p.locator("#demo-menu #more").getAttribute("aria-expanded"),
       "true",
     );
-    await p.locator("#demo-menu nav summary").first().click();
-    assert(await p.locator("#demo-menu #tiles-link").isVisible());
+    for (const id of ["motion-board-link", "tiles-link"]) {
+      const group = p.locator("#demo-menu nav details").filter({ has: p.locator("#" + id) });
+      if (!(await group.evaluate((entry) => entry.open)))
+        await group.locator("summary").click();
+      assert(await group.locator("#" + id).isVisible());
+    }
     await p.keyboard.press("Escape");
     assert.equal(
       await p.locator("#demo-menu #more").getAttribute("aria-expanded"),
@@ -468,7 +478,7 @@ async function test() {
       await ready(phone, "ko");
       await back("ko");
       assert.equal(new URL(phone.url()).searchParams.get("topic"), "people");
-      assert.equal(await phone.innerText("#xAsk"), questions[1].ask[1]);
+      assert.equal(await phone.innerText("#xAsk"), questions.find(q => q.key === "people").ask[1]);
       await inView(phone, "distance");
       await phone.click("#xList");
       await phone.waitForFunction(() => !xGrid.querySelector("a"));
@@ -579,6 +589,13 @@ async function test() {
         if (
           !visitAll &&
           ![
+            "boardReturn",
+            "handTransfer",
+            "bodyStage",
+            "handStage",
+            "crossingCounts",
+            "handoff",
+            "compare",
             "side",
             "field",
             "crew",
@@ -618,7 +635,11 @@ async function test() {
           const bar = document.getElementById("demo-menu").shadowRoot;
           const current = bar.querySelector("nav [aria-current]");
           const header = bar.querySelector(".top");
-          const labels = document.body.innerText;
+          // The language switch lists each language in its native spelling.
+          const koreanOption = document.querySelector('header select option[value="ko"]');
+          const labels = koreanOption?.textContent === "한국어"
+            ? document.body.innerText.replace("한국어", "")
+            : document.body.innerText;
           return {
             active: current.id,
             lang: document.documentElement.lang,
@@ -629,8 +650,13 @@ async function test() {
             wrong: labels.match(/[가-힣]+/g)?.slice(0, 4),
           };
         });
-        const page =
-          dest.pathname.slice(root.pathname.length).split(".")[0] || "index";
+        const page = ({
+          handTransfer: "motion-stage/transfer",
+          boardReturn: "motion-board",
+          bodyStage: "motion-stage",
+          handStage: "motion-stage/hands",
+          compare: "scene",
+        })[key] || dest.pathname.slice(root.pathname.length).split(".")[0] || "index";
         assert.equal(data.active, page + "-link", key);
         assert(
           !data.blocked &&

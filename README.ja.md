@@ -24,13 +24,15 @@
 
 ## 手を離したのはいつ？
 
+[トップページ](https://vision.atrn.ai/?lang=ja)で5つのテーマから選ぶか、[まな板を下ろす場面](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja&task=return)を直接開けます。3つの動作画面は左のメニューで移動できます。画面が狭い場合は左上の **☰** を押します。
+
 [**両手で物を運ぶ**](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja)で、にんじんが容器に着いた瞬間と、手が離れた瞬間を見比べてください。次に、まな板を下ろす場面を開きます。まな板は作業台に戻りますが、映像の最後まで両手が離れたかどうかは確認できません。
 
 **静止確認**で、手を引いた後も物体が同じ場所にあるかを確かめます。**手元の記録**では、同期したMP4と[3D計測値](docs/motion-stage.md#local-3d-recordings)をブラウザ内で解析できます。
 
 [![にんじんを運ぶ両手、ステレオ映像から推定した軌跡と同時刻の高さのグラフ](docs/images/hand-transfer.ja.jpg)](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja)
 
-- [**二人が重なる場面**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=ja)で、重なる前と再び見えたときの追跡番号を比べます。姿が見えない間の座標は空欄です。
+- [**二人が重なる場面**](https://vision.atrn.ai/motion-stage/?clip=exchange&lang=ja)で、重なる前と再び見えたときの追跡番号を比べます。姿が見えない間の座標は空欄です。 **追跡対象**を選ぶと、その人の手首の軌跡を確認できます。動画ファイルの領域再検出では、別々の人物として検出できた場合に最大3人の姿勢を推定します。
 - [**隠れた手**](https://vision.atrn.ai/motion-stage/hands.html?case=2&lang=ja)では、最初は両手が同じ場所にあると推定されました。後の映像で左手がはっきり見える瞬間からさかのぼって解析した結果と比較できます。
 
 物の軌跡は、ステレオ映像から推定した表面と、記録された手の関節位置を使って求めます。接触力は測定していません。お手元の映像やカメラの入力はブラウザー内で処理します。初回は Google からモデルをダウンロードします。

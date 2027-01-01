@@ -27,7 +27,7 @@ def public_path(url):
     # The allowlist is checked above. No other files in docs are served.
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
-    if name in ("handling-bins.mjs", "handling-core.mjs", "handling-cases.mjs"):
+    if name in ("crossings-core.mjs", "handling-bins.mjs", "handling-core.mjs", "handling-cases.mjs"):
         return file
     if file.parent == ROOT / "media" / "handling" and file.suffix == ".bin":
         return file
@@ -62,6 +62,8 @@ def public_path(url):
                     f"{c}-{f}-{v}" for c in cameras for f in (75, 225) for v in (0, 1)
                 })):
             return file
+    if file.parent == ROOT / "media" / "previews" and file.suffix in (".mp4", ".jpg"):
+        return file
     if file.parent == ROOT / "media" / "focus" and file.suffix in (".mp4", ".jpg"):
         return file
     if file.parent == ROOT / "media" and (

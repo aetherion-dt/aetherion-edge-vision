@@ -2,6 +2,14 @@
 
 [English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
+## 데모 미리보기
+
+[첫 화면](https://vision.atrn.ai/?lang=ko)의 무음 영상과 화면 일부를 잘라 만든 미리보기에는 각 원본의 이용 조건이 적용됩니다. 도마를 내려놓는 장면의 왼쪽 위 영상과 3D 동작은 같은 시각을 보여 줍니다.
+
+- **손과 전신 동작** — [Humanola의 1인칭 손 관절 기록](https://huggingface.co/datasets/humanola-inc/egocentric-sample/tree/3c6e782911b4e82a56b288f6830d3a43bdb85d49) 2·4·5번을 재구성했습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 두 사람의 동작은 [Luke Burrage의 Combat juggling Berlin 2011](https://commons.wikimedia.org/wiki/File:Combat_juggling_Berlin-2011.webm)에서 추정했습니다. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [사용 구간과 조건](../docs/motion-stage.md#recording-credits-and-terms)
+- **로봇** — [Paddy Data](industry/README.md)의 2번 실험에서 케이블을 들어 올리는 정면 영상과 넘겨주는 순간의 손목 영상을 잘라 썼습니다. CC BY 4.0. 막대 사진은 REBOOT `roll`의 손목 카메라 원본 408번 프레임입니다. 아래의 REBOOT와 합성 창고 이용 조건을 따릅니다.
+- **모델 비교와 관제** — 프랑크 빈첸츠(Frank Vincentz)의 몰타 공사장 영상에 검출 결과를 표시한 화면은 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)입니다. [사건 영상 네 편](#incident)은 각각의 조건을 유지합니다. 안전모 화면은 Mikael Maffei / Sounds of Changes의 Hämeensilta 영상(CC BY 3.0), 주차장은 Kitware Inc. / IARPA의 MEVA KF1 G340 영상(CC BY 4.0)에서 가져왔습니다.
+
 [로봇 작업 기록](industry/README.md)에는 초당 15장으로 재구성한 무음 영상 8개, 분류함 전후 사진과 비교 영역, 깊이 격자, 로봇팔 궤적, 손목 신호, 화면 캡처 3장이 포함됩니다. [Paddy Data · RGB-D](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample_full) · [Paddy Data · RGB](https://huggingface.co/datasets/PaddyDataCollection/cable_sorting_sample) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 별도 규격을 적지 않은 공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 별도 표기가 없으면 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 외부 모델 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.

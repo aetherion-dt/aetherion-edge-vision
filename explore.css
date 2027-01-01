@@ -726,8 +726,8 @@ html:lang(ko) :is(.xCaption, .xName, .xName strong, .xNote) {
 /* A phone shows the questions or one answer, never both. */
 @media (max-width: 759px) {
   .xHeader {
-    margin: 14px 0 12px;
-    gap: 12px;
+    margin: 11px 0 10px;
+    gap: 8px;
   }
   #xDesk h1 {
     flex: 1 1 100%;
@@ -754,10 +754,10 @@ html:lang(ko) :is(.xCaption, .xName, .xName strong, .xNote) {
   }
   #xDesk .xChip {
     grid-template-columns: 21px minmax(0, 1fr) 17px;
-    min-height: 46px;
-    padding: 6px 12px 6px 14px;
+    min-height: 44px;
+    padding: 5px 10px;
     border-radius: 0;
-    font-size: 15px;
+    font-size: 14px;
   }
   #xDesk .xChip + .xChip {
     border-top: 1px solid var(--x-edge);

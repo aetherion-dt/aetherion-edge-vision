@@ -3,7 +3,7 @@
 window.demoTasks = [
   {
     key: "watch",
-    to: "watch.html",
+    to: "watch.html?cam=G423",
     tags: ["people"],
     kind: "saved",
     sources: "p",
@@ -53,25 +53,42 @@ window.demoTasks = [
     ownPath: "zoom.html?view=local",
   },
   {
-    key: "handTransfer",
-    to: "motion-stage/transfer.html",
+    key: "boardReturn",
+    to: "motion-stage/transfer.html?task=return",
     tags: ["tracking", "channels"],
     kind: "study",
     sources: "p",
-    aliases: "3D object pickup pick and place occlusion hands joints release Humanola stereo RGB-D depth hand pose 손가락 놓기 물체 집기 가림 입체 영상 手の動き つかむ 置く 遮蔽 深度",
+    aliases: "cutting board chopping board board return lower release Humanola stereo depth 3D 도마 내려놓기 도마를 손 놓는 순간 양손 손동작 まな板 俎板 下ろす 手を離す 両手",
     text: [
-      ["When do the hands let go?", "Replay a transfer from two angles. Hide a hand for five or eight frames and inspect the evidence."],
-      ["물체를 내려놓을 때 손도 뗐을까요?", "손과 물체의 이동을 돌려 보세요. 한 손을 5프레임 또는 8프레임 가리고 결과를 비교할 수 있습니다."],
-      ["置いた瞬間に手も離れた？", "手と物体の移動を別の角度から再生。片手を5フレームまたは8フレーム隠して比較できます。"],
+      ["Did the hands let go of the cutting board?", "Compare the original video with the 3D replay. Pause at the end and check the distance between each hand and the board."],
+      ["도마를 내려놓고 손을 뗐을까요?", "원본 영상과 3D 동작을 나란히 보세요. 마지막에 멈춰 두 손이 도마에서 얼마나 떨어졌는지 확인해 보세요."],
+      ["まな板を下ろしたとき、手は離れた？", "元の映像と3Dの動きを並べて再生します。最後で止めて、左右の手とまな板の距離を確かめてみましょう。"],
+    ],
+  },
+  {
+    key: "handTransfer",
+    to: "motion-stage/transfer.html?task=transfer",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "p",
+    aliases: "carrot pieces transfer 당근 조각 옮기기 잘라 놓은 당근 にんじん ニンジン 運ぶ 3D object pickup pick and place occlusion hands joints release Humanola stereo RGB-D depth hand pose 손가락 놓기 물체 집기 가림 입체 영상 手の動き つかむ 置く 遮蔽 深度",
+    text: [
+      ["When do the carrot pieces land in the tray?", "Replay all three moves. Hide one hand for five or eight frames and see which events still have enough evidence."],
+      ["당근 조각은 언제 용기에 담겼을까요?", "세 번의 동작을 비교해 보세요. 한 손을 5프레임 또는 8프레임 가리면 어느 순간까지 확인할 수 있을까요?"],
+      ["にんじんが容器に入ったのはいつ？", "3回の動きを比べます。片手を5フレーム、8フレームと隠しても、どこまで確かめられるでしょうか。"],
     ],
   },
   {
     key: "bodyStage",
     to: "motion-stage/?clip=exchange",
     tags: ["tracking", "people"],
-    kind: "study",
+    kind: "run",
     sources: "pcf",
-    ownPath: "motion-stage/",
+    own: [
+      ["Track a person in your video", "Open a video or turn on your camera. Follow one person in 3D and check where the track breaks."],
+      ["내 영상에서 한 사람을 따라가 보세요", "동영상 파일을 열거나 카메라를 켜세요. 한 사람을 고르면 3D 동작과 추적이 끊긴 구간을 확인할 수 있습니다."],
+      ["自分の映像で一人の動きを追う", "動画を開くかカメラをオンにします。一人を選び、3Dの動きと追跡が途切れた区間を確認します。"],
+    ],
     aliases: "3D avatar body pose tracking overlap GEM-X camera hands expression MediaPipe 사람 겹침 추적 동작 표정 아바타 모션 캡처 姿勢 追跡 重なり アバター 表情",
     text: [
       ["Do two people keep their IDs as they cross?", "Compare IDs on the same two people. Orbit the 3D scene or process your own video on this device."],
@@ -111,11 +128,24 @@ window.demoTasks = [
     tags: ["tracking", "channels"],
     kind: "study",
     sources: "ps",
-    aliases: "Paddy Data cable wrist torque depth point cloud RGB-D gripper handoff xArm7 집게 케이블 이탈 인계 낙하 토크 실측 手首 落下 仕分け 受け渡し MPLog ARMBench LiDAR EnAS AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
+    aliases: "Paddy Data cable wrist torque depth point cloud RGB-D gripper handoff xArm7 집게 케이블 이탈 낙하 토크 실측 手首 落下 仕分け 受け渡し MPLog ARMBench LiDAR EnAS AMR robot double pick industrial conveyor jam bottleneck gate signal digital twin aisle carton logistics 창고 물류센터 스마트공장 로봇 겹쳐 집기 통로 폭 라인 정지 분기판 물류 倉庫 工場 ロボット 物流センター ピッキング 通路幅 ライン停止",
     text: [
       ["Did the robot lift the cable?", "Check four video views against 3D depth, compare a dropped cable with a delivery, or test aisle clearance on a LiDAR scan."],
       ["로봇은 케이블을 제대로 잡았을까요?", "네 방향 영상과 깊이값으로 케이블을 놓친 순간을 찾고, 분류함에 넣은 장면과 비교하세요. 창고 통로 폭도 라이다로 확인할 수 있습니다."],
       ["ケーブルを持ち上げられた？", "4台の映像と実測3Dで落下と投入成功を比べます。LiDARで倉庫の通路幅も確認できます。"],
+    ],
+  },
+  {
+    key: "handoff",
+    to: "industry.html#stop",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "p",
+    aliases: "robot arm cable handoff missed drop sorting wrist torque depth 케이블 인계 로봇 분류함 떨어뜨린 낙하 ロボット 受け渡し 落下 ケーブル 仕分け",
+    text: [
+      ["Did the second arm take the cable?", "Compare the wrist view with the depth readings as the first arm opens. Check the receiving bin before counting a delivery."],
+      ["다른 로봇 팔이 케이블을 받았을까요?", "첫 번째 팔이 케이블을 놓는 순간, 손목 카메라와 깊이값을 비교하세요. 케이블이 분류함까지 갔는지도 확인해 보세요."],
+      ["もう一方のアームはケーブルを受け取れた？", "最初のアームが開く瞬間に手首カメラと深度を比較し、ケーブルが仕分け箱まで届いたか確かめます。"],
     ],
   },
   {
@@ -809,6 +839,19 @@ window.demoTasks = [
         "同じフレームに三つの時刻",
         "工事現場の映像に写った時計を読み、ファイルの再生時刻とフレームレートからの推定値を比べます。",
       ],
+    ],
+  },
+  {
+    key: "crossingCounts",
+    to: "crossings.html",
+    tags: ["people", "channels"],
+    kind: "study",
+    sources: "d",
+    aliases: "Melbourne pedestrian counts missing minute sensor record trend footfall gaps 멜버른 보행자 통행량 유동 인구 센서 결측 누락 メルボルン 通行量 欠測 歩行者 センサー",
+    text: [
+      ["Can one missing minute reverse a trend?", "Hide one minute of pedestrian counts in Melbourne. Compare filling the gap with zero and withholding the result."],
+      ["통행량 기록이 1분만 빠져도 추세가 바뀔까요?", "멜버른의 보행자 집계에서 1분을 가려 보세요. 0명으로 채웠을 때와 판단을 보류했을 때를 비교합니다."],
+      ["通行量の記録が1分抜けたら？", "メルボルンの歩行者数の記録を1分隠し、0人で埋める場合と集計を保留する場合を比べます。"],
     ],
   },
   {
@@ -1574,6 +1617,24 @@ window.demoTasks = [
 // match a tag also list every other demo with that tag.
 window.demoQuestions = [
   {
+    key: "motion",
+    ask: ["How do hands and bodies move in 3D?", "손과 몸의 움직임을 3D로 볼까요?", "手や体の動きを3Dで見るには？"],
+    picks: ["boardReturn", "handTransfer", "bodyStage", "handStage"],
+    words: "3d motion hands body finger reach 3D 손동작 전신 인체 관절 손가락 手の動き 全身 指 関節",
+  },
+  {
+    key: "robot",
+    ask: ["Did the robot finish the job?", "로봇이 작업을 끝까지 해냈을까요?", "ロボットは作業を完了できた？"],
+    picks: ["industry", "handoff", "handling", "warehouse", "cameraZoom", "zoom"],
+    words: "robot warehouse automation arm cable logistics pick 로봇 물류 자동화 창고 케이블 ロボット 物流 倉庫 自動化",
+  },
+  {
+    key: "safety",
+    ask: ["What hazards could go unnoticed?", "현장에서 어떤 위험을 놓치기 쉬울까요?", "現場で見落としやすい危険は？"],
+    picks: ["site", "hat", "pose", "flame", "helmet", "indoor"],
+    words: "site hazards industrial safety 현장 위험 산업안전 안전 점검 現場 安全 点検",
+  },
+  {
     key: "compare",
     ask: ["Where do two models disagree?", "두 모델의 판단은 어디서 갈릴까요?", "2つのモデルはどこで違う？"],
     picks: ["watch", "compare", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
@@ -1618,7 +1679,7 @@ window.demoQuestions = [
   {
     key: "channels",
     ask: ["Can I watch several cameras?", "카메라 여러 대를 함께 볼 수 있나요?", "複数のカメラを一緒に見られる？"],
-    picks: ["desk", "handTransfer", "industry", "handling", "monitor", "wall", "cameras", "signal", "review", "ops", "clock", "gap"],
+    picks: ["desk", "monitor", "wall", "cameras", "crossingCounts", "signal", "review", "ops", "clock", "gap"],
     words: "",
   },
   {

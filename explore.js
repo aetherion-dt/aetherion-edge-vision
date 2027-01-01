@@ -11,7 +11,10 @@
   const tr = (en, ko, ja) => [en, ko, ja][locale()] || en;
   const a11y = (element, label) => element.setAttribute("aria-label", label);
   const illustrations = {
-    watch: [
+    boardReturn: ["previews/board-preview.jpg", "3D · Ep. 5", "Humanola · CC BY 4.0"],
+    handTransfer: ["previews/pieces-preview.jpg", "3D · Ep. 4", "Humanola · CC BY 4.0"],
+    industry: ["previews/cable-preview.jpg", "RGB-D · Ep. 2", "Paddy Data · CC BY 4.0"],
+    split: [
       "watch/G424.jpg",
       "G424",
       "MEVA KF1 · Kitware Inc. / IARPA · CC BY 4.0",
@@ -32,8 +35,11 @@
   };
   // These demos use the same camera or recording.
   illustrations.flame = illustrations.smoke;
-  illustrations.split = illustrations.watch;
+  illustrations.watch = ["watch/G423.jpg", "G423", illustrations.split[2]];
   const icons = {
+    motion: "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10",
+    robot: "M3 20h10M6 20v-6l6-7M4 13l6-8 4-1 5 4-2 3-5-4M16 14l1-3 4 1 1 3M6 16v.1",
+    safety: "M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM9 12l2 2 4-5",
     people:
       "M7 19v-2a5 5 0 0 1 10 0v2M8.8 8a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0-6.4 0M6 3H3v4M18 3h3v4M6 21H3v-4M18 21h3v-4",
     tracking: "M3 7V3h4M17 3h4v4M3 17v4h4M17 21h4v-4M7 16l4-7 3 4 4-6M15 7h3v3",
@@ -213,6 +219,8 @@
     if (personal() && row.key === "zoom")
       dest.searchParams.set("input", input === "camera" ? "camera" : "file");
     dest.searchParams.set("lang", document.documentElement.lang);
+    if (path.startsWith("motion-stage/"))
+      dest.searchParams.set("theme", document.documentElement.classList.contains("day") ? "light" : "dark");
     link.href = path.split(/[?#]/)[0] + dest.search + dest.hash;
     const info = el("span", "xInfo");
     if (note) info.append(el("span", "xNote", note));
@@ -277,6 +285,7 @@
   function render() {
     const typed = query.value.trim();
     const question = typed ? null : topics[topic];
+    if (question) dispatchEvent(new CustomEvent("visiontopic", {detail: topic}));
     const filtered = input !== "all" || kind !== "all";
     const everything = !typed && !question && !filtered;
     const result = typed ? find(typed) : null;
@@ -377,9 +386,15 @@
     // A phone shows the questions first and the whole list as short rows.
     if (narrow.matches && topic !== "all") return [];
     const parts = [],
+      seen = new Set(),
       tiles = narrow.matches
         ? []
-        : questions.filter(({ key, picks }) => key === "own" || pictured(picks[0])),
+        : questions.filter(({ key, picks }) => {
+            const lead = picks[0];
+            if (seen.has(lead) || (!["own", "safety"].includes(key) && !pictured(lead))) return false;
+            seen.add(lead);
+            return true;
+          }),
       first = tiles.map(({ picks }) => picks[0]);
     if (tiles.length) {
       const showcase = el("div", "xShowcase");
@@ -703,6 +718,14 @@
     if (!e.persisted) requestAnimationFrame(restore);
     float();
   });
+  new MutationObserver(() => {
+    const theme = document.documentElement.classList.contains("day") ? "light" : "dark";
+    for (const a of grid.querySelectorAll('a[href^="motion-stage/"]')) {
+      const url = new URL(a.href);
+      url.searchParams.set("theme", theme);
+      a.href = url.href;
+    }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   language = document.documentElement.lang;
   populate();
 })();

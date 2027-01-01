@@ -48,27 +48,43 @@ window.brief = (node, text, control) => {
   // Labels in English, Korean and Japanese. The first group stays visible.
   const pages = [
     [
-      ["Get started", "바로 시작", "まず試す"],
+      ["Start", "바로 시작", "はじめに"],
+      [
+        "index",
+        ["Vision home", "Vision 홈", "Vision ホーム"],
+        "M3 11 12 3l9 8v9H3z M9 20v-7h6v7",
+      ],
       [
         "explore",
         ["Explore demos", "데모 찾기", "デモを探す"],
         "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
       ],
-      [
-        "watch",
-        ["Field desk", "현장 영상 분석", "現場映像の分析"],
-        "M3 4h18v12H3z M8 20h8 M12 16v4 M7 8h3 M7 8v3 M17 12h-3 M17 12V9",
-      ],
-      [
-        "index",
-        ["Compare in a scene", "한 장면 비교", "同じ映像で比較"],
-        "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
-      ],
+    ],
+    [
+      ["Human motion in 3D", "사람과 손동작 3D", "人と手の動き・3D"],
       [
         "motion-stage/transfer",
         ["Hands and objects in 3D", "손과 물체의 3D 이동", "手と物体の3D追跡"],
         "M4 13v-2a2 2 0 0 1 4 0v1-8a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-16 0z",
       ],
+      [
+        "motion-board",
+        ["Lower the board", "도마 내려놓기", "まな板を下ろす"],
+        "M3 14h18v5H3z M12 3v8m-4-4 4 4 4-4",
+      ],
+      [
+        "motion-stage",
+        ["Multi-person tracking", "전신·다인 추적", "複数人の全身追跡"],
+        "M9 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 12l4-3 3 3m-3-3v6l-3 6m3-6 3 6M19 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-5 7 3-3 4 3m-4-3v6l-3 6m3-6 3 6",
+      ],
+      [
+        "motion-stage/hands",
+        ["Finger joints", "손가락 관절 비교", "指の関節の比較"],
+        "M4 7h6l4 5-4 5H4M14 12h6M10 7l2-4m-2 14 2 4 M3 7a1 1 0 1 0 2 0 1 1 0 1 0-2 0M3 17a1 1 0 1 0 2 0 1 1 0 1 0-2 0",
+      ],
+    ],
+    [
+      ["Robots & logistics", "로봇·물류", "ロボット・物流"],
       [
         "industry",
         ["Factory vision in 3D", "로봇과 창고 3D 분석", "3D工場ビジョン"],
@@ -80,14 +96,27 @@ window.brief = (node, text, control) => {
         "M3 17h9v4H3zM7 17V9l7-5 3 4-6 5v4M16 7l3 4m-3 3 2-3h3l1 3M9 10h.01",
       ],
       [
+        "warehouse",
+        ["Synthetic warehouse", "합성 창고 비교", "合成倉庫で比較"],
+        "M2 20V8l10-5 10 5v12H2zM12 4v15M5 17v-4h4v4zM15 12V9h4v3z",
+      ],
+    ],
+    [
+      ["Video & model comparison", "영상·모델 비교", "映像とモデルの比較"],
+      [
+        "scene",
+        ["Compare two models", "한 장면, 두 모델", "2モデルを比較"],
+        "M3 4h18v16H3z M12 4v16 M6 9h3v6H6z M15 8h3v6h-3z",
+      ],
+      [
+        "watch",
+        ["Field desk", "현장 영상 분석", "現場映像の分析"],
+        "M3 4h18v12H3z M8 20h8 M12 16v4 M7 8h3 M7 8v3 M17 12h-3 M17 12V9",
+      ],
+      [
         "browser",
         ["Run on this device", "실시간 AI", "端末で推論"],
         "M3 6h12v12H3z M15 10l6-4v12l-6-4z",
-      ],
-      [
-        "dispatch",
-        ["Live monitor", "실시간 통합 관제", "リアルタイム監視"],
-        "M3 4h18v16H3z M12 4v16 M3 12h18",
       ],
       [
         "catalog",
@@ -101,50 +130,63 @@ window.brief = (node, text, control) => {
       ],
     ],
     [
-      ["People at a distance", "멀리 있는 사람", "遠くの人物"],
+      ["Monitoring & events", "관제·사건 검토", "監視と事象の確認"],
       [
-        "transfer",
-        ["Parking and passage", "주차장·통로에서 확대", "駐車場と通路で拡大"],
-        "M3 5h18v14H3zM15 5v14M7 9h4v6H7zM18 8v8",
+        "dispatch",
+        ["Live monitor", "실시간 통합 관제", "リアルタイム監視"],
+        "M3 4h18v16H3z M12 4v16 M3 12h18",
       ],
       [
-        "zoom",
-        ["Choose where to zoom", "한 곳 더 확대", "拡大する場所を選ぶ"],
-        "M16 16l5 5M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0M6 10h8M10 6v8",
+        "wall",
+        ["Four-channel replay", "4채널 재생", "4画面で再生"],
+        "M3 4h18v13H3z M8 21h8 M12 17v4 M3 10h18 M12 4v13",
       ],
       [
-        "selector",
-        ["Learning where to zoom", "확대 위치 학습", "拡大位置の学習"],
-        "M3 4h18v16H3zM3 12h18M9 4v16M15 4v16M10.5 7.5h3M12 6v3",
+        "operations",
+        ["Operations", "운영 센터", "監視パネル"],
+        "M3 12h4l3-8 4 16 3-8h4",
       ],
       [
-        "warehouse",
-        ["Synthetic warehouse", "합성 창고 비교", "合成倉庫で比較"],
-        "M2 20V8l10-5 10 5v12H2zM12 4v15M5 17v-4h4v4zM15 12V9h4v3z",
+        "review",
+        ["Event journal", "알림 검토", "イベントの確認"],
+        "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7",
       ],
       [
-        "tiles",
-        ["Small people", "멀리 있는 사람 찾기", "遠くの人物検出"],
-        "M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M9 17v-2a3 3 0 0 1 6 0v2M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+        "annotation",
+        ["Mark an event", "사건 구간 기록", "区間に印を付ける"],
+        "M3 3h18v12H3zM4 20h4m3 0h9M8 6v6m6-6v6",
       ],
       [
-        "range",
-        ["Long-range views", "원거리 비교", "遠景で比較"],
-        "M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M8 8h8v8H8z",
-      ],
-      [
-        "parking",
-        ["Parking from above", "주차장 항공 촬영", "上空から見た駐車場"],
-        "M3 4h18v16H3z M12 4v16 M7 8h1m8 0h1 M7 16h1m8 0h1",
-      ],
-      [
-        "campus",
-        ["Paired views", "두 카메라 비교", "2台のカメラを比較"],
-        "M2 5h20v14H2zM12 5v14M5 9h3M16 15h3",
+        "replay",
+        ["Video playback", "공개 영상 재생", "公開映像を再生"],
+        "M3 4h18v16H3z M10 9l5 3-5 3z",
       ],
     ],
     [
-      ["Tracking", "여러 사람 추적", "複数人の追跡"],
+      ["Safety & hazards", "현장 안전·화재", "安全対策・火災"],
+      [
+        "worksite",
+        ["Worksite signals", "산업현장 안전모", "作業現場の検出"],
+        "M2 17h20v3H2zM4 17v-3a8 8 0 0 1 5-7M20 17v-3a8 8 0 0 0-5-7M9 12V5h6v7",
+      ],
+      [
+        "focus",
+        ["Hard hat close-up", "안전모 확대 비교", "ヘルメットを拡大"],
+        "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
+      ],
+      [
+        "ceiling",
+        ["Posture & hard hats", "자세와 안전모", "姿勢とヘルメット"],
+        "M3 20h18M5 17v-3a7 7 0 0 1 14 0v3M4 17h16M9 10V5h6v5M8 3l8 0",
+      ],
+      [
+        "plume",
+        ["Flames & smoke", "불꽃과 연기", "炎と煙"],
+        "M12 2c0 5-6 7-6 12a6 6 0 0 0 12 0c0-3-1-5-3-7 0 2-1 3-2 3 1-4 0-6-1-8z",
+      ],
+    ],
+    [
+      ["Tracking people", "사람 추적", "人物追跡"],
       [
         "field",
         ["Follow a group", "여러 사람 추적", "人の流れを追う"],
@@ -177,26 +219,41 @@ window.brief = (node, text, control) => {
       ],
     ],
     [
-      ["Hard hats & fire", "안전모와 화재", "ヘルメットと火災"],
+      ["Distant subjects", "원거리 탐지", "遠距離の検出"],
       [
-        "focus",
-        ["Hard hat close-up", "안전모 확대 비교", "ヘルメットを拡大"],
-        "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
+        "transfer",
+        ["Parking and passage", "주차장·통로에서 확대", "駐車場と通路で拡大"],
+        "M3 5h18v14H3zM15 5v14M7 9h4v6H7zM18 8v8",
       ],
       [
-        "ceiling",
-        ["Posture & hard hats", "자세와 안전모", "姿勢とヘルメット"],
-        "M3 20h18M5 17v-3a7 7 0 0 1 14 0v3M4 17h16M9 10V5h6v5M8 3l8 0",
+        "zoom",
+        ["Choose where to zoom", "한 곳 더 확대", "拡大する場所を選ぶ"],
+        "M16 16l5 5M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0M6 10h8M10 6v8",
       ],
       [
-        "worksite",
-        ["Worksite signals", "산업현장 안전모", "作業現場の検出"],
-        "M2 17h20v3H2zM4 17v-3a8 8 0 0 1 5-7M20 17v-3a8 8 0 0 0-5-7M9 12V5h6v7",
+        "selector",
+        ["Learning where to zoom", "확대 위치 학습", "拡大位置の学習"],
+        "M3 4h18v16H3zM3 12h18M9 4v16M15 4v16M10.5 7.5h3M12 6v3",
       ],
       [
-        "plume",
-        ["Flames & smoke", "불꽃과 연기", "炎と煙"],
-        "M12 2c0 5-6 7-6 12a6 6 0 0 0 12 0c0-3-1-5-3-7 0 2-1 3-2 3 1-4 0-6-1-8z",
+        "tiles",
+        ["Small people", "멀리 있는 사람 찾기", "遠くの人物検出"],
+        "M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M9 17v-2a3 3 0 0 1 6 0v2M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+      ],
+      [
+        "range",
+        ["Long-range views", "원거리 비교", "遠景で比較"],
+        "M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M8 8h8v8H8z",
+      ],
+      [
+        "parking",
+        ["Parking from above", "주차장 항공 촬영", "上空から見た駐車場"],
+        "M3 4h18v16H3z M12 4v16 M7 8h1m8 0h1 M7 16h1m8 0h1",
+      ],
+      [
+        "campus",
+        ["Paired views", "두 카메라 비교", "2台のカメラを比較"],
+        "M2 5h20v14H2zM12 5v14M5 9h3M16 15h3",
       ],
     ],
     [
@@ -225,34 +282,6 @@ window.brief = (node, text, control) => {
         "fusion",
         ["Motion & images", "동작과 영상 결합", "動きと画像"],
         "M3 12h4l3-8 4 16 3-8h4",
-      ],
-    ],
-    [
-      ["Review events", "사건 검토", "記録を見直す"],
-      [
-        "wall",
-        ["Four-channel replay", "4채널 재생", "4画面で再生"],
-        "M3 4h18v13H3z M8 21h8 M12 17v4 M3 10h18 M12 4v13",
-      ],
-      [
-        "operations",
-        ["Operations", "운영 센터", "監視パネル"],
-        "M3 12h4l3-8 4 16 3-8h4",
-      ],
-      [
-        "review",
-        ["Event journal", "알림 검토", "イベントの確認"],
-        "M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h7",
-      ],
-      [
-        "annotation",
-        ["Mark an event", "사건 구간 기록", "区間に印を付ける"],
-        "M3 3h18v12H3zM4 20h4m3 0h9M8 6v6m6-6v6",
-      ],
-      [
-        "replay",
-        ["Video playback", "공개 영상 재생", "公開映像を再生"],
-        "M3 4h18v16H3z M10 9l5 3-5 3z",
       ],
     ],
     [
@@ -317,13 +346,18 @@ window.brief = (node, text, control) => {
   );
   const firstSteps = {
     "index": [
+      "Pick a scene and inspect the evidence.",
+      "장면을 골라 영상과 분석 근거를 함께 보세요.",
+      "場面を選んで映像と分析の根拠を確認します。"
+    ],
+    "scene": [
       "Play a scene → compare detection boxes",
       "영상을 재생하고 두 모델이 어디에 상자를 그리는지 비교하세요.",
       "再生 → 2モデルの検出枠を比較"
     ],
     "field": [
       "Pick a clip and play → compare tracks in A and B",
-      "장면을 골라 재생하고 두 방식이 같은 사람을 어떻게 따라가는지 보세요.",
+      "영상을 재생해 두 방식이 같은 사람을 어떻게 따라가는지 비교하세요.",
       "映像を選んで再生 → A・Bの人物追跡を比較"
     ],
     "browser": [
@@ -382,7 +416,7 @@ window.brief = (node, text, control) => {
       "片手を隠して、物体を持ち上げた時と離した時を比べます。"
     ],
     "handling": [
-      "Select an incident, compare the evidence and review what to check next.",
+      "Choose a task and review the evidence.",
       "작업을 고르고 장면별로 어떤 문제가 생겼는지 살펴보세요.",
       "作業を選び、各場面の記録から次に確認する点を探します。"
     ],
@@ -547,8 +581,30 @@ window.brief = (node, text, control) => {
       "人物か炎を選択 → 遠距離の検出を比較"
     ]
   };
-  const current = location.pathname.split("/").pop().split(".")[0] || "index",
-    dir = new URL("./", location.href).href;
+  const stage = document.body.dataset.visionSection;
+  const prefix = stage ? "../" : "";
+  const dir = new URL(prefix || "./", location.href).href;
+  const query = new URLSearchParams(location.search);
+  const file = location.pathname.split("/").pop().split(".")[0] || "index";
+  const comparison = file === "index" && (query.get("view") === "compare" ||
+    ["clip","frame","plan","split"].some(key => query.has(key)) ||
+    ["#researchNow","#trials","#sceneCompare"].includes(location.hash));
+  if (!stage && file === "index" && !comparison && document.getElementById("visionStart") && window.demoTasks) {
+    document.documentElement.setAttribute("data-vision-start", "");
+    document.documentElement.setAttribute("data-own-colors", "");
+  }
+  const routes = {
+    index: "./",
+    scene: "./?view=compare",
+    "motion-stage": "motion-stage/?clip=exchange",
+    "motion-board": "motion-stage/transfer.html?task=return",
+    "motion-stage/hands": "motion-stage/hands.html?case=2"
+  };
+  const route = id => prefix + (routes[id] || id + ".html");
+  const selectedPage = () => stage === "motion-stage/transfer" &&
+    new URL(location.href).searchParams.get("task") === "return"
+    ? "motion-board" : stage || (comparison ? "scene" : file);
+  const current = selectedPage();
   // Other scripts can paint a loading message before the dictionaries arrive.
   // Use the same precedence as i18n.js, including a no-storage browser.
   const requested = new URL(location.href).searchParams.get("lang");
@@ -567,8 +623,11 @@ window.brief = (node, text, control) => {
   const original = document.querySelector(
     current === "compare" ? "body>nav" : "body>header",
   );
-  if (original) original.style.display = "none";
+  if (original && !stage) original.style.display = "none";
   const area = document.createElement("div");
+  if (stage) area.setAttribute("compact", "");
+  if (document.documentElement.hasAttribute("data-vision-start")) area.setAttribute("start", "");
+  if (current === "explore") area.setAttribute("finder", "");
   area.id = "demo-menu";
   const root = area.attachShadow({ mode: "open" });
   const icon = (d) =>
@@ -587,6 +646,13 @@ window.brief = (node, text, control) => {
   nav a,nav summary{white-space:normal;overflow-wrap:anywhere;min-height:38px;flex-shrink:0}
   nav a{padding:8px 10px;gap:9px}
   nav .brand{padding:11px 9px 15px}
+  .nav-intro{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #closeMenu{display:none}
+  @media(max-width:1100px){
+    #closeMenu{display:flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--fg)}
+    .nav-intro{position:sticky;top:-13px;background:var(--bg);z-index:1}
+    nav{scroll-padding-top:72px}
+  }
   nav #explore-link{margin-bottom:6px;min-height:43px;border:1px solid var(--line);color:var(--brand);font-weight:680;background:var(--hover)}
   nav #explore-link:hover,nav #explore-link[aria-current]{background:var(--sel);border-color:var(--brand)}
   details{border-top:1px solid var(--line);margin-top:2px;padding-top:2px}
@@ -615,8 +681,27 @@ window.brief = (node, text, control) => {
   .top #theme{gap:6px;padding:8px 11px}
   @media(min-width:1101px) and (max-width:1330px){.crumbs .here{display:none}}
   @media(max-width:1100px){.top{flex-wrap:wrap}.top #more{display:flex}.top :is(#locale,#theme){order:1}.top #locale{margin-left:auto}#firstStep{order:3;flex:1 0 100%;padding:0 6px 5px;border:0}}
-  @media(max-width:700px){.top{gap:0 6px;margin-bottom:6px}.crumbs{order:2;flex:1 0 100%;margin:-4px 0 -4px -6px}.crumbs .here{display:none}#firstStep{padding-inline:0}.top #theme{width:40px;padding:0;justify-content:center}.top #theme .word{display:none}.top #locale{width:92px;font-size:16px;padding:4px 18px 4px 8px}}
+  @media(max-width:700px){.top{gap:0 6px;margin-bottom:6px;padding-block:4px}.crumbs{order:2;flex:1 0 100%;margin-left:-6px}.top .crumbs a{min-height:32px;padding-block:4px}.crumbs .here{display:none}#firstStep{padding:0;font-size:13px;line-height:1.3}.top #theme{width:40px;padding:0;justify-content:center}.top #theme .word{display:none}.top #locale{width:92px;font-size:16px;padding:4px 18px 4px 8px}}
   @media(max-width:350px){.top{column-gap:4px}.top .discover{padding-inline:4px 6px;gap:2px;font-size:13px}.top .discover svg{width:16px}.top #locale{width:74px;padding:4px 12px 4px 6px;background-position:calc(100% - 7px) 52%,calc(100% - 3px) 52%}}
+  :host([start]) #firstStep{display:none}
+  :host([start]) .top #locale{margin-left:auto}
+  :host([start]) .discover svg{display:none}
+  @media(min-width:1101px){:host([start]) .discover{display:none}}
+  @media(max-width:700px){:host([start]) .crumbs{display:none}:host([start]) .discover{padding-inline:6px}}
+  @media(max-width:700px) {
+    :host([finder]) #firstStep,:host([finder]) :is(#labs,.crumbs i,.crumbs b){display:none}
+    :host([finder]) .crumbs{order:0;margin:0;flex:0 0 auto}
+    :host([finder]) #parent{color:var(--brand);font-weight:700}
+    :host([finder]) #parent::before{content:"← ";white-space:pre}
+  }
+  :host([compact]){flex:0 0 auto}
+  :host([compact]) .top{padding:0;border:0;margin:0;gap:0}
+  :host([compact]) .top #more{min-height:38px;width:38px}
+  @media(min-width:1101px){:host([compact]) .top{display:none}}
+  @media(max-width:365px){:host([compact]) .top #more{min-height:34px;width:34px}}
+  details a{font-size:13px;padding-inline-start:13px}
+  details[open]{padding-bottom:5px}
+  summary:has(~ [aria-current]){color:var(--brand)}
   </style><div class="top" translate="no">
     <button id="more" type="button" aria-controls="demo-nav" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button>
     ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon("M19 12H5m6-6-6 6 6 6") + "<span></span></a>"}
@@ -629,33 +714,48 @@ window.brief = (node, text, control) => {
     <button type="button" id="theme"><span aria-hidden="true"></span><span class="word"></span></button></div>
     <button id="veil" type="button" tabindex="-1" translate="no"></button>
     <nav id="demo-nav" translate="no">
-      <a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
+      <div class="nav-intro"><a class="brand" href="./">${icon("M12 2l10 10-10 10L2 12z M12 7l5 5-5 5-5-5z M10 12h4")}<div>${brand}<small>EDGE VISION</small></div></a>
+        <button id="closeMenu" type="button">${icon("M6 6l12 12M6 18 18 6")}</button>
+      </div>
       ${pages
         .map(([group, ...items], i) => {
           const list = items
             .map(
               ([file, title, d]) =>
-                `<a id="${file}-link" href="${file === "index" ? "./" : file + ".html"}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}<span></span></a>`,
+                `<a id="${file}-link" href="${route(file)}" data-destination="${file}" ${file === current ? 'aria-current="page"' : ""}>${icon(d)}<span></span></a>`,
             )
             .join("");
           return i
-            ? `<details ${items.some(([id]) => id === current) ? "open" : ""}><summary></summary>${list}</details>`
+            ? `<details ${items.some(([id]) => id === current) || (i === 1 && ["index","explore"].includes(current)) ? "open" : ""}><summary></summary>${list}</details>`
             : list;
         })
         .join("")}
       <a class="git" href="https://github.com/${repo}">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} GitHub</a>
       <a class="git" href="https://atrn.ai/">${icon("M13 5h6v6 M19 5L9 15 M9 5H4v15h15v-5")} atrn.ai</a>
     </nav>`;
-  document.body.prepend(area);
+  if (stage || area.hasAttribute("finder") || area.hasAttribute("start")) {
+    const home = root.getElementById("labs").cloneNode();
+    home.className = "git";
+    home.id = "openSource";
+    root.querySelector("nav .git").before(home);
+  }
+  if (stage) {
+    const top = root.querySelector(".top");
+    top.replaceChildren(top.querySelector("#more"));
+    original.firstElementChild.prepend(area);
+  } else document.body.prepend(area);
   const get = (id) => root.getElementById(id);
   // Do not offer a selection before the dictionary's change handler exists.
   const languageSelect = get("locale");
-  languageSelect.value = document.documentElement.lang;
+  if (languageSelect) languageSelect.value = document.documentElement.lang;
   const nav = get("demo-nav");
   const language = () => ({ ko: 1, ja: 2 })[document.documentElement.lang] || 0;
   // The list leaves the address of its own filters and card for this tab.
   // Typed searches are not part of it; they stay in the list's history entry.
   const list = root.querySelector(".discover");
+  const finder = dir + "explore.html", openedAt = history.length;
+  const fromFinder = stage && document.referrer &&
+    new URL(document.referrer).origin + new URL(document.referrer).pathname === finder;
   function listAddress(locale) {
     const target = new URL("explore.html", dir);
     try {
@@ -668,7 +768,7 @@ window.brief = (node, text, control) => {
       }
     } catch {}
     target.searchParams.set("lang", locale);
-    return "explore.html" + target.search + target.hash;
+    return prefix + "explore.html" + target.search + target.hash;
   }
   const t = (en, ko, ja) => [en, ko, ja][language()];
   function themeLabel(light) {
@@ -683,17 +783,20 @@ window.brief = (node, text, control) => {
   }
   function label() {
     const locale = ["en", "ko", "ja"][language()];
-    get("firstStep").textContent = firstSteps[current]?.[language()] || "";
-    get("labs").textContent = t(
+    if (!stage) get("firstStep").textContent = firstSteps[current]?.[language()] || "";
+    const projectTitle = t(
       "← Aetherion Open Source",
       "← 에테리온 오픈소스",
       "← エテリオンのオープンソース",
     );
+    if (!stage) get("labs").textContent = projectTitle;
+    if (get("openSource")) get("openSource").textContent = projectTitle;
     get("more").ariaLabel = t("All demos", "전체 메뉴", "メニューを開く");
     get("veil").ariaLabel = t("Close menu", "메뉴 닫기", "メニューを閉じる");
+    get("closeMenu").ariaLabel = get("veil").ariaLabel;
     nav.ariaLabel = t("Demo navigation", "데모 이동", "デモの移動");
-    get("locale").ariaLabel = t("Language", "언어", "言語");
-    if (current !== "index")
+    if (!stage) get("locale").ariaLabel = t("Language", "언어", "言語");
+    if (!stage && current !== "index")
       root.querySelector(".top b").textContent = name?.[language()] || brand;
     if (list) {
       list.lastElementChild.textContent = links.explore[1][language()];
@@ -706,18 +809,44 @@ window.brief = (node, text, control) => {
         get(file + "-link").lastElementChild.textContent = labels[language()];
     });
     for (const a of root.querySelectorAll('a:not(.git,.discover):not([href^="https:"])')) {
-      const start = a.getAttribute("href").split("?")[0];
-      const target = start + "?lang=" + locale;
+      const path = a.dataset.destination ? route(a.dataset.destination) :
+        prefix || a.getAttribute("href").split("?")[0];
+      const [url, search] = path.split("?");
+      const params = new URLSearchParams(search);
+      params.set("lang", locale);
+      if (stage || url.includes("motion-stage/"))
+        params.set("theme", area.hasAttribute("light") ? "light" : "dark");
+      const target = url + "?" + params;
       if (a.getAttribute("href") !== target) a.setAttribute("href", target);
     }
-    themeLabel(area.hasAttribute("light"));
+    if (fromFinder) get("explore-link").setAttribute("href", listAddress(locale));
+    if (!stage) themeLabel(area.hasAttribute("light"));
   }
   label();
   addEventListener("visionlanguage", label);
-  const active = nav.querySelector("[aria-current]");
+  let active = nav.querySelector("[aria-current]");
+  if (current === "index" || current === "explore") {
+    // Match the open group to the current topic while preserving any other
+    // groups the visitor has opened independently.
+    const leads = new Map([
+      ["motion","motion-board"], ["robot","industry"], ["compare","scene"],
+      ["channels","dispatch"], ["safety","focus"], ["ppe","focus"],
+      ["fire","plume"], ["people","zoom"], ["tracking","field"], ["fall","pose"],
+    ]);
+    let previous = get("motion-board-link").closest("details");
+    function expand(topic) {
+      const group = get(leads.get(topic) + "-link")?.closest("details");
+      if (!group || group === previous && group.open) return;
+      previous.open = false;
+      group.open = true;
+      previous = group;
+    }
+    expand(query.get("area") || query.get("topic"));
+    addEventListener("visiontopic", e => expand(e.detail));
+  }
   function reveal() {
     const rect = active?.getBoundingClientRect();
-    if (rect?.height && (rect.top < 10 || rect.bottom > nav.clientHeight - 12))
+    if (rect?.height && (rect.top < (small.matches ? 74 : 10) || rect.bottom > nav.clientHeight - 12))
       nav.scrollTop += rect.top - nav.clientHeight * 0.4;
   }
   function menu(open) {
@@ -741,12 +870,12 @@ window.brief = (node, text, control) => {
     if (!small.matches) reveal();
   });
   get("more").onclick = () => menu(!area.hasAttribute("open"));
-  get("veil").onclick = () => menu(false);
+  get("veil").onclick = get("closeMenu").onclick = () => menu(false);
   document.addEventListener("keydown", (e) => {
     if (!area.hasAttribute("open")) return;
     if (e.key === "Escape") menu(false);
     if (e.key === "Tab") {
-      const items = Array.from(nav.querySelectorAll("a,summary")).filter(
+      const items = Array.from(nav.querySelectorAll("a,summary,button")).filter(
         (x) => x.getClientRects().length,
       );
       const first = items[0],
@@ -760,10 +889,83 @@ window.brief = (node, text, control) => {
       }
     }
   });
+  if (stage) {
+    const doc = document.documentElement;
+    const shell = document.createElement("style");
+    shell.textContent = `
+      html.menuShown { overflow:hidden; overscroll-behavior:none }
+      [data-vision-section] header :is(.top,.mast) {justify-content:flex-start}
+      [data-vision-section] header .tools {margin-inline-start:auto}
+      [data-vision-section] :is(main,header) select {
+        appearance:none; -webkit-appearance:none; box-sizing:border-box;
+        height:38px; min-height:38px; padding:4px 22px 4px 8px;
+        background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
+          linear-gradient(135deg,currentColor 50%,transparent 50%);
+        background-repeat:no-repeat; background-size:4px 4px;
+        background-position:calc(100% - 12px) 52%, calc(100% - 8px) 52%;
+      }
+      [data-vision-section] #subjectBar select {padding-inline-end:23px}
+      @media(max-width:480px) {
+        [data-vision-section] header :is(#locale,#lang,#language) {
+          font-size:12px; width:74px; padding-inline:5px 18px;
+          background-position:calc(100% - 9px) 52%, calc(100% - 5px) 52%;
+        }
+      }
+      @media(min-width:1101px) {
+        html { padding-inline-start:216px; box-sizing:border-box }
+        [data-vision-section] :is(.wrap,.width) {width:min(1440px,calc(100% - 52px));margin-inline:auto}
+        [data-vision-section] header .brand {display:none}
+        [data-vision-section] header .mast {gap:16px}
+        [data-vision-section] header .mast #demo-menu {margin-right:-16px}
+        [data-vision-section] .top .tools {width:100%}
+        [data-vision-section] .top .tools .handsLink:nth-child(2) {margin-right:auto}
+      }
+      @media(max-width:1100px) {
+        [data-vision-section] header :is(.top,.mast) {gap:10px}
+      }
+      @media(max-width:680px) {
+        [data-vision-section] header .brand {display:none}
+        [data-vision-section] header :is(.top,.mast) {gap:5px}
+        [data-vision-section] header .tools {min-width:0}
+      }
+      @media(max-width:398px) {
+        [data-vision-section] header :is(.handsLink,.mast a) {font-size:11px;padding-inline:4px}
+      }`;
+    document.head.append(shell);
+    const host = document.body, nativeBrand = original.querySelector(".brand");
+    const sync = () => {
+      const light = !host.classList.contains("dark") && host.dataset.theme !== "dark";
+      area.toggleAttribute("light",light);
+      const next = get(selectedPage() + "-link");
+      if (next && next !== active) {
+        active?.removeAttribute("aria-current");
+        next.setAttribute("aria-current","page");
+        active = next;
+      }
+      if (nativeBrand) nativeBrand.href = prefix + "?lang=" + doc.lang + "&theme=" + (light ? "light" : "dark");
+      label();
+    };
+    // The motion viewers own their language and theme controls.
+    const observer = new MutationObserver(sync);
+    observer.observe(doc,{attributes:true,attributeFilter:["lang"]});
+    observer.observe(host,{attributes:true,attributeFilter:["data-theme","class","data-motion-task"]});
+    original.addEventListener("change", event => {
+      if (event.target.tagName === "SELECT") {
+        try {localStorage.setItem(dir+"language", event.target.value)} catch {}
+      }
+    });
+    original.addEventListener("click", event => {
+      if (event.target.closest("#theme,#scheme")) {
+        const dark = host.classList.contains("dark") || host.dataset.theme === "dark";
+        try {localStorage.setItem(dir+"theme", dark ? "dark":"day")} catch {}
+      }
+    });
+    if (fromFinder) get("explore-link").addEventListener("click", returnToList);
+    sync();
+    return;
+  }
   // Go back to the list entry this visitor came from, with its search, filters
   // and scroll position. The plain link still works without that entry.
-  const openedAt = history.length,
-    finder = dir + "explore.html";
   function returnToList(event) {
     if (
       event.defaultPrevented ||
@@ -847,7 +1049,7 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
   function theme(light) {
     area.toggleAttribute("light", light);
     document.documentElement.classList.toggle("day", light);
-    themeLabel(light);
+    label();
   }
   // Use one default throughout a visit, including when storage is blocked.
   // Moving to another experiment should not invert the entire interface.
@@ -860,13 +1062,20 @@ html.day :is(.screen,.stage,.video,.frame,.monitor,.player,.viewport) :is(small,
         ? saved === "day"
         : undefined;
     } catch {}
-    theme(manual ?? !preference.matches);
+    const intent = { light: true, dark: false }[query.get("theme")];
+    theme(typeof intent === "boolean" ? intent : (manual ?? !preference.matches));
   }
   restore();
   preference.addEventListener("change", restore);
   addEventListener("pageshow", restore);
   get("theme").onclick = () => {
     manual = !area.hasAttribute("light");
+    if (query.has("theme")) {
+      query.set("theme", manual ? "light" : "dark");
+      const here = new URL(location.href);
+      here.searchParams.set("theme", query.get("theme"));
+      history.replaceState(history.state, "", here);
+    }
     theme(manual);
     try {
       localStorage.setItem(dir + "theme", manual ? "day" : "dark");

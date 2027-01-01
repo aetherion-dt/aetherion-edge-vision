@@ -1,6 +1,7 @@
 // Plain questions a visitor might type, with the demos that answer them.
 // Run: node --test explore-search.test.mjs
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
@@ -13,6 +14,10 @@ const keys = (text) => [...finder.find(text).rows].map((row) => row.key);
 
 const first = {
   ko: [
+    ["도마 내려놓기", "boardReturn"],
+    ["멜버른 통행량", "crossingCounts"],
+    ["당근 조각", "handTransfer"],
+    ["케이블 인계", "handoff"],
     ["안전모 안 쓴 사람 찾기", "hat helmet site"],
     ["하이바 착용 여부", "hat helmet site"],
     ["넘어진 사람을 언제 알아채나요", "pose drop livefall"],
@@ -26,7 +31,7 @@ const first = {
     ["추적이 끊기면", "occlusion after"],
     ["사람이 가려지면 어떻게 되나요", "occlusion after"],
     ["웹캠으로 사람 찾기", "crew motion zoom"],
-    ["내 영상으로 테스트", "crew motion livefall helmet"],
+    ["내 영상으로 테스트", "crew motion bodyStage livefall helmet"],
     ["주차장 차량", "park cameras"],
     ["차", "truck cars"],
     ["여러 카메라", "desk monitor wall cameras"],
@@ -37,6 +42,8 @@ const first = {
     ["정확도", "quality side"],
   ],
   en: [
+    ["cutting board", "boardReturn"],
+    ["carrot pieces", "handTransfer"],
     ["can it detect a fall", "pose livefall drop"],
     ["helmet detection webcam", "helmet"],
     ["count people", "watch"],
@@ -47,17 +54,19 @@ const first = {
     ["lost track after occlusion", "occlusion after"],
     ["how fast on my device", "kit"],
     ["false alarms", "labfire transfer"],
-    ["use my own video", "crew motion livefall dual"],
+    ["use my own video", "crew motion bodyStage livefall dual"],
     ["parking lot cars", "park cameras"],
     ["several cameras", "cameras desk monitor"],
     ["accuracy", "quality"],
   ],
   ja: [
+    ["まな板", "boardReturn"],
+    ["にんじん", "handTransfer"],
     ["ヘルメットをかぶっていない人", "hat helmet site"],
     ["転倒をいつ検出", "pose drop livefall"],
     ["煙か霧か", "indoor"],
     ["遠くの人", "split crew zoom cameraZoom"],
-    ["自分の動画で試す", "crew motion helmet livefall"],
+    ["自分の動画で試す", "crew motion bodyStage helmet livefall"],
     ["モデルの違い", "watch compare side"],
     ["誤検出", "labfire quality"],
     ["人数を数える", "watch"],
@@ -114,4 +123,38 @@ test("every demo belongs to a question and every question has a full answer", ()
 
 test("recorded footage is not filed under synthetic input", () => {
   assert.equal(tasks.find((task) => task.key === "watch").sources, "p");
+});
+
+test("the two hand tasks open different recordings and keep their own search results", () => {
+  const motion = questions.find(q => q.key === "motion");
+  const keys = [...motion.picks];
+  assert.deepEqual(keys, ["boardReturn", "handTransfer", "bodyStage", "handStage"]);
+  for (const [key, task] of [["boardReturn", "return"], ["handTransfer", "transfer"]]) {
+    assert.equal(tasks.find(row => row.key === key).to, "motion-stage/transfer.html?task=" + task);
+  }
+});
+
+test("home previews match the public inventory and the original recording hashes", () => {
+  const data = file => readFileSync(new URL(file, import.meta.url));
+  const digest = file => createHash("sha256").update(data(file)).digest("hex");
+  const {previews, sources} = JSON.parse(data("research/preview-media.json"));
+  const inventory = JSON.parse(data("public-files.json"));
+  const start = data("vision-start.js").toString();
+  const listed = inventory.filter(path => path.startsWith("media/previews/"));
+  assert.deepEqual(listed, previews.map(row => row.file).sort());
+  for (const {file, sha256, derivedFrom} of previews) {
+    assert.ok(start.includes(file.slice(6)), file);
+    assert.equal(digest(file), sha256, file);
+    assert.ok(derivedFrom.length > 0);
+    for (const name of derivedFrom) assert.ok(Object.hasOwn(sources, name), name);
+  }
+  for (const [source, expected] of Object.entries(sources)) assert.equal(digest(source), expected, source);
+});
+
+test("the motion tracker is available for local recordings and camera input", () => {
+  const task = tasks.find(row => row.key === "bodyStage");
+  assert.equal(task.kind, "run");
+  assert.equal(task.own.length, 3);
+  assert(task.sources.includes("c") && task.sources.includes("f"));
+  assert.match(task.to, /^motion-stage\/\?clip=exchange$/);
 });
