@@ -44,10 +44,45 @@ const opts={hands:true,colour:true,trail:true};
 const linkHandView=()=>{$('objectStudy').href='transfer.html?lang='+language+'&theme='+document.body.dataset.theme;$('handsLink').href=(packed?'?view=hands&':'hands.html?')+'lang='+language+'&theme='+document.body.dataset.theme};
 const mark=()=>{dirty=true};
 const animate=()=>{df=26;mark()};
-const error=(s)=>{$('busy').className='error';$('busy').textContent=L(s);$('warn').textContent=L(s)};
+let example='pickup',entry=null;
+function intake(reason,percent=null){
+ entry=reason?{reason,percent}:null;
+ $('intake').hidden=!entry;
+ if(!entry)return;
+ const waiting=reason==='analysisPending'||reason==='cameraPending';
+ const heading={permission:'checkInput',clipUnreadable:'chooseInput',processingError:'chooseInput',loadFail:'sampleIssue'};
+ const hint={permission:'permissionHint',modelIssue:'modelHint',cameraPending:'privacy',analysisPending:'processing'};
+ const message=L(hint[reason]||reason)+(percent==null?'':' · '+percent+'%');
+ set($('intakeTitle'),L(heading[reason]||reason));
+ set($('intakeHint'),message);
+ set($('backToDemo'),L(waiting?'leaveInput':'backToDemo'));
+ const progress=$('intakeProgress');
+ progress.hidden=!waiting;
+ if(percent==null)progress.removeAttribute('value');else progress.value=percent;
+ if(!waiting)$('busy').textContent=message;
+}
+function clearReadings(){
+ clip=current=sourceData=null;
+ stage.frame=stage.clip=null;
+ for(const id of ['persons','angle','features','time'])set($(id),'—');
+ set($('total'),'');seek.value=0;
+ for(const id of ['line','plot','trackPins']){
+  const canvas=$(id);
+  canvas.width=canvas.width;
+ }
+}
+function error(reason){
+ ++serial;stopProcessing();lastFile=null;
+ video.onloadeddata=video.onerror=null;
+ video.pause();video.removeAttribute('src');video.load();
+ clearReadings();setBusy(false);describe();
+ $('busy').className='error';
+ intake(reason);
+}
 const busy=(s)=>{$('busy').className='';$('busy').textContent=s};
 const setBusy=v=>{
  loading=v;
+ document.body.toggleAttribute('data-fetching',v&&!!samples[key]);
  for(const id of ['play','step','save','seek','model','toggleVideo','speed','repeat','smooth']){
   $(id).disabled=v||(!clip&&id!=='model')||(key==='live'&&id!=='save');
  }
@@ -68,7 +103,7 @@ function labels(){
    el.innerHTML=svg(el.dataset.icon)+(el.dataset.key?L(el.dataset.key):'');
  }
  for(const el of document.querySelectorAll('[data-label]'))label(el,L(el.dataset.label));
- menu();describe();playIcon();linkHandView();mark();
+ menu();describe();playIcon();linkHandView();if(entry)intake(entry.reason,entry.percent);mark();
 }
 function explainGap(){
  const gap=clip?.recovery;
@@ -239,7 +274,7 @@ async function setTime(t){
 async function load(id,which,time){
  const n=++serial;video.pause();stopProcessing();lastFile=null;const prior=key;
  key=id;model=which||samples[id][1];clip=null;current=null;sourceData=null;
- stage.frame=null;menu();describe();setBusy(true);busy(L('loading'));
+ intake(null);stage.frame=null;menu();describe();setBusy(true);busy(L('loading'));
  const cont=prior===id&&time!=null;
  const start=Number.isFinite(time)?time:samples[id][0];
  try{
@@ -250,15 +285,15 @@ async function load(id,which,time){
   if(extra)data=integrate(data,extra);
   if(model==='linked')data=linkShots(data,[5.3]);
   video.loop=$('repeat').getAttribute('aria-pressed')==='true';video.playbackRate=+$('speed').value;
-  mount(data);busy('');setBusy(false);resetView('orbit');playIcon();
- }catch(e){if(n===serial){console.error(e);error('loadFail');setBusy(false)}}
+  mount(data);example=id;busy('');setBusy(false);resetView('orbit');playIcon();
+ }catch(e){if(n===serial)error('loadFail')}
 }
 function resetView(axis){
   if(!clip||!stage)return;
   stage.frame=readAt(clip.frames,key==='live'?clip.frames.at(-1)?.t??0:video.currentTime);
   stage.reset?.(axis);chosen($('poses'),axis);animate();
 }
-function toggle(){if(loading||!clip)return;if(key==='live'){endInput();return}if(video.paused){if(video.currentTime>=clip.seconds-.004)video.currentTime=0;video.play().catch(()=>error('loadFail'))}else video.pause()}
+function toggle(){if(loading||!clip)return;if(key==='live'){endInput();return}if(video.paused){if(video.currentTime>=clip.seconds-.004)video.currentTime=0;const pending=serial;video.play().catch(e=>{if(serial===pending&&e.name!=='AbortError')error('loadFail')})}else video.pause()}
 function moveTo(t){
  if(!clip||loading||key==='live')return;video.pause();video.currentTime=clamp(t,0,Math.min(clip.seconds,video.duration)-.001);mark();
 }
@@ -270,9 +305,10 @@ function endInput(){
 
 let lastFile=null;
 async function input(file=null,which=file?'group':'follow'){
- const id=++serial;video.pause();stopProcessing();sourceData=null;clip=null;current=null;lastFile=file;
+ const id=++serial;video.pause();stopProcessing();clearReadings();lastFile=file;
  key=file?'own':'live';model=which;menu();setBusy(true);describe();busy(L('processing'));
- let acquired=false,worker;
+ intake(file?'analysisPending':'cameraPending');
+ let acquired=false,worker,ready=false;
  try{
   if(file){
    fileURL=URL.createObjectURL(file);await loaded(fileURL,id);acquired=true;
@@ -292,12 +328,12 @@ async function input(file=null,which=file?'group':'follow'){
     if(done||serial!==id)return;done=true;worker.terminate();post=null;
     await setTime(0);if(serial!==id)return;
     if(which==='group')h.frames=reviewRecording(h.frames,h.width/h.height);
-    mount(h);video.playbackRate=+$('speed').value;video.loop=$('repeat').getAttribute('aria-pressed')==='true'&&video.duration<=60;
+    intake(null);mount(h);video.playbackRate=+$('speed').value;video.loop=$('repeat').getAttribute('aria-pressed')==='true'&&video.duration<=60;
     busy('');setBusy(false);resetView('orbit');playIcon();
   };
   const fail=()=>{
     if(serial!==id)return;
-    ++serial;stopProcessing();setBusy(false);describe();error('processingError');
+    error(ready?'processingError':'modelIssue');
   };
   const send=async()=>{
     if(id!==serial||done)return;
@@ -330,7 +366,7 @@ async function input(file=null,which=file?'group':'follow'){
     const detector=new Detector();
     try{await detector.start(which,2,true)}catch(e){detector.close();throw e}
     if(id!==serial||local.closed){detector.close();return}
-    local.ai=detector;
+    local.ai=detector;ready=true;
     local.postMessage=({image,t})=>{
       if(id!==serial||local.closed)return;
       try{consume({data:{frame:detector.observe(image,t)}})}catch{fail()}
@@ -341,18 +377,20 @@ async function input(file=null,which=file?'group':'follow'){
   const consume=({data})=>{
     if(id!==serial)return;
     if(data.error){retry();return}
-    if(data.ready){send();return}
+    if(data.ready){ready=true;send();return}
     if(!data.frame)return;
     slot++;
     h.frames.push(data.frame);
     if(file){
-      busy(L('processing')+' · '+Math.min(100,Math.floor(100*slot/n))+'%');
+      const pct=Math.min(100,Math.floor(100*slot/n));
+      busy(L('processing')+' · '+pct+'%');
+      if(entry?.percent!==pct)intake('analysisPending',pct);
       if(video.duration>60)$('warn').textContent=L('clipLimit');
       send();return;
     }
     while(h.frames[0]?.t<data.frame.t-12||h.frames.length>720)h.frames.shift();
     if(!clip||(!clip.ids.length&&data.frame.people.length)){
-       mount(h);busy('');$('warn').textContent='';setBusy(false);
+       intake(null);mount(h);busy('');$('warn').textContent='';setBusy(false);
        $('play').disabled=$('step').disabled=$('seek').disabled=$('model').disabled=true;
        resetView('orbit');
     }else{
@@ -372,7 +410,7 @@ async function input(file=null,which=file?'group':'follow'){
   }catch{retry()}
  }catch(e){
    if(id!==serial)return;
-   ++serial;stopProcessing();setBusy(false);describe();error(!acquired&&!file?'permission':'processingError');
+   error(!acquired?(file?'clipUnreadable':'permission'):'processingError');
  }
 }
 function exportMotion(){
@@ -443,6 +481,7 @@ function run(){
     const m=e.target.value;
     if(key==='own')input(lastFile,m);else if(key!=='live')load(key,m,video.currentTime);
   };
+  $('backToDemo').onclick=()=>{load(example);$('takes').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
   $('open').onclick=()=>$('upload').click();
   $('upload').onchange=e=>{if(e.target.files[0])input(e.target.files[0]);e.target.value=''};
   $('camera').onclick=()=>{if(stream||key==='live'&&loading)endInput();else input()};
