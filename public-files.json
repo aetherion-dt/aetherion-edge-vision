@@ -613,6 +613,7 @@
   "motion-stage/local-reader.js",
   "motion-stage/main.mjs",
   "motion-stage/page-text.js",
+  "motion-stage/regions.mjs",
   "motion-stage/sensing.mjs",
   "motion-stage/solve.mjs",
   "motion-stage/stage.mjs",
