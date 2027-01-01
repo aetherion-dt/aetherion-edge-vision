@@ -60,7 +60,9 @@ export function unpack(buffer, key) {
     if (
       !entry.bytes[0] ||
       Boolean(entry.bytes[2]) !== Boolean(n * m) ||
-      Boolean(entry.bytes[1]) !== ["Stow", "ARMBench"].includes(data.source)
+      Boolean(entry.bytes[1]) !==
+        (["Stow", "ARMBench"].includes(data.source) ||
+          (data.source === "REBOOT" && key === "usb-pair"))
     )
       throw Error("Missing observation");
   }
@@ -70,8 +72,7 @@ export function unpack(buffer, key) {
 
 export async function values(chunk, count) {
   if (!count) return null;
-  const stream = new Blob([chunk])
-    .stream()
+  const stream = new Response(chunk).body
     .pipeThrough(new DecompressionStream("deflate"));
   if (!Number.isInteger(count) || count < 0 || count > 99000)
     throw Error("Invalid sample grid");
@@ -300,4 +301,26 @@ export class Playback {
     this.alive = false;
     for (const k of this.cache.keys()) this.drop(k);
   }
+}
+
+// Coordinates refer to depth cells in one image, never to a tracked object.
+export function cellAt(x, y, w, h) {
+  if (!(x >= 0 && x < 640 && y >= 0 && y < 480 && w > 0 && h > 0)) return -1;
+  return Math.floor(y * h / 480) * w + Math.floor(x * w / 640);
+}
+
+export function initialCell(query, key, w, h) {
+  const parts = query?.split(".");
+  if (parts?.length !== 3 || parts[0] !== key ||
+      !parts.slice(1).every((v) => /^\d+$/.test(v))) return -1;
+  const x = Number(parts[1]), y = Number(parts[2]);
+  return x < w && y < h ? y * w + x : -1;
+}
+
+export function moveCell(index, key, w, h) {
+  if (index < 0) return Math.floor(h / 2) * w + Math.floor(w / 2);
+  const x = index % w, y = Math.floor(index / w);
+  const dx = Number(key === "ArrowRight") - Number(key === "ArrowLeft");
+  const dy = Number(key === "ArrowDown") - Number(key === "ArrowUp");
+  return clamp(y + dy, 0, h - 1) * w + clamp(x + dx, 0, w - 1);
 }

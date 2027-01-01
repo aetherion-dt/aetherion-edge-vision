@@ -1,5 +1,5 @@
 import { bindOrbit } from "./industry-range.mjs";
-import { clamp } from "./handling-core.mjs";
+import { clamp, cellAt, moveCell } from "./handling-core.mjs";
 
 const amber = "#ffd076",
   cyan = "#64ffdc",
@@ -9,11 +9,16 @@ const W = 640,
 function marker(g, x, y, rad, color) {
   g.save();
   g.strokeStyle = color;
-  g.lineWidth = 3;
+  g.lineWidth = 5;
   g.shadowColor = "#000";
   g.shadowBlur = 5;
   g.beginPath();
   g.arc(x, y, rad, 0, Math.PI * 2);
+  g.save();
+  g.strokeStyle = "#041b2d";
+  g.lineWidth = 10;
+  g.stroke();
+  g.restore();
   g.stroke();
   g.beginPath();
   g.arc(x, y, 3, 0, Math.PI * 2);
@@ -118,7 +123,17 @@ export class PointView {
   home(update = true) {
     this.pose = { yaw: -0.205, pitch: 0.12, x: 0, y: 0, dist: 1.12 };
     this.sampleIndex = -1;
+    this.emptyHit = false;
     if (update) this.draw();
+  }
+  select(index) {
+    if (!this.observation?.grid) return;
+    if (!this.observation.grid[index]) this.home(false);
+    this.sampleIndex = index;
+    this.emptyHit = index < 0;
+    this.pose.x = this.pose.y = 0;
+    this.onSelect(index);
+    this.draw();
   }
   zoom(factor) {
     this.pose.dist = clamp(this.pose.dist * factor, 0.64, 2.55);
@@ -137,24 +152,34 @@ export class PointView {
       ];
     };
     if (!data.shape[2]) return;
+    const selectKey = (e) => {
+      if (e.currentTarget === this.cloud && this.mode !== 2) return;
+      if (!this.observation || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "Home") {
+        e.preventDefault();
+        this.home();
+        return;
+      }
+      if (!["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      this.select(moveCell(this.sampleIndex, e.key, data.shape[2], data.shape[3]));
+    };
+    this.rgb.addEventListener("keydown", selectKey, { signal });
+    this.cloud.addEventListener("keydown", selectKey, { signal });
     const selection = (e, canvas) => {
       if (!this.observation || (this.overview && canvas === this.rgb)) return;
       const [x, y] = pos(e, canvas);
       if (x < 0 || x >= W || y < 0 || y >= H) return;
       const [, , w, h] = this.data.shape;
-      let index;
-      if (canvas === this.cloud) {
-        const hit =
-          this.mode === 2
-            ? Math.floor((y / H) * h) * w + Math.floor((x / W) * w)
-            : this.idBuf[Math.floor(y) * W + Math.floor(x)];
-        index = hit;
-      } else index = Math.floor((y / H) * h) * w + Math.floor((x / W) * w);
-      this.sampleIndex = index;
-      this.onSelect(index);
-      this.draw();
+      this.select(canvas === this.cloud && this.mode !== 2
+        ? this.idBuf[Math.floor(y) * W + Math.floor(x)]
+        : cellAt(Math.floor(x), Math.floor(y), w, h));
     };
     let origin;
+    this.cloud.addEventListener("pointermove", (e) => {
+      if (origin && Math.hypot(e.clientX - origin[0], e.clientY - origin[1]) >= 5) origin = null;
+    }, { signal });
     this.cloud.addEventListener(
       "pointerdown",
       (e) => {
@@ -201,6 +226,7 @@ export class PointView {
     });
   }
   prepare(observation) {
+    if (this.observation !== observation && (this.sampleIndex >= 0 || this.emptyHit)) this.home(false);
     this.observation = observation;
     if (observation.grid) {
       fill(this.sample, observation.rgb);
@@ -218,8 +244,11 @@ export class PointView {
         if (!z) continue;
         const col = k % w,
           row = Math.floor(k / w);
-        const u = ((col + 0.5) * W) / w,
-          v = ((row + 0.5) * H) / h;
+        // The USB excerpt samples pixels 1, 4, … of the source image.
+        // A 213-column crop omits one column at the right edge.
+        const step = this.data.pixelStride;
+        const u = step ? (col + 0.5) * step : ((col + 0.5) * W) / w,
+          v = step ? (row + 0.5) * step : ((row + 0.5) * H) / h;
         const id = 4 * (Math.floor(v) * W + Math.floor(u)),
           p = k * 9;
         points[p] = ((u - cx) * z) / (fx * pivot) - (W / 2 - cx) / fx;
@@ -241,6 +270,23 @@ export class PointView {
         points[p + 6] = (255 - 200 * a + 41 * b) * tint;
         points[p + 7] = (205 + 21 * a - 130 * b) * tint;
         points[p + 8] = (108 + 102 * a + 40 * b) * tint;
+        if (this.data.shade) {
+          // Estimate a local surface direction only from adjacent valid
+          // samples. Never interpolate across a hole or depth discontinuity.
+          const raw=observation.grid;
+          const neighbor=(i)=>raw[i] && Math.abs(raw[i]-z)<0.06*z ? raw[i] : z;
+          const dzx=(neighbor(col+1<w?k+1:k)-neighbor(col?k-1:k))*fx*w/(2*W*z);
+          const dzy=(neighbor(row+1<h?k+w:k)-neighbor(row?k-w:k))*fy*h/(2*H*z);
+          const light=clamp((.4*dzx+.5*dzy+.76)/Math.hypot(dzx,dzy,1),0,1);
+          const shade=(.55+.45*light) * (1-edge*.25);
+          const value=clamp((z-min)/(max-min),0,1);
+          const near=1-clamp(value/.36,0,1);
+          const far=clamp((value-.36)/.64,0,1);
+          const mid=1-near-far;
+          points[p+6]=shade*(255*near+63*mid+95*far);
+          points[p+7]=shade*(205*near+212*mid+125*far);
+          points[p+8]=shade*(107*near+215*mid+255*far);
+        }
       }
       this.points = points;
     }
@@ -263,14 +309,21 @@ export class PointView {
     pic.set(this.back.data);
     zBuf.fill(Infinity);
     idBuf.fill(-1);
+    // Pivot on the measured cell. Its image projection stays centred even
+    // when another surface rotates in front of it. Do not synthesize gaps.
+    const anchor = raw[this.sampleIndex] ? this.sampleIndex * 9 : -1;
+    const ax = anchor < 0 ? 0 : pts[anchor];
+    const ay = anchor < 0 ? 0 : pts[anchor + 1];
+    const az = anchor < 0 ? 0 : pts[anchor + 2];
+    const cameraDistance = Math.max(0.14, dist * (1 + az));
     let selectedPoint;
     for (let k = 0; k < raw.length; k++) {
       if (!raw[k]) continue;
       const p = 9 * k;
-      const rx = c * pts[p] - s * pts[p + 2],
-        rz = s * pts[p] + c * pts[p + 2];
-      const ry = u * pts[p + 1] - v * rz,
-        depth = v * pts[p + 1] + u * rz + dist;
+      const dx = pts[p] - ax, dy = pts[p + 1] - ay, dz = pts[p + 2] - az;
+      const rx = c * dx - s * dz, rz = s * dx + c * dz;
+      const ry = u * dy - v * rz,
+        depth = v * dy + u * rz + cameraDistance;
       if (!flat && depth < 0.13) continue;
       const sx = flat
         ? Math.floor((((k % width) + 0.5) * W) / width)
@@ -280,20 +333,34 @@ export class PointView {
         : Math.round(H / 2 + y + (ry * fy) / depth);
       if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
       if (k === this.sampleIndex) selectedPoint = [sx, sy];
-      const size = flat
-        ? Math.ceil((0.5 * W) / width)
-        : clamp(
-            Math.round(((W / width) * 0.72 * (pts[p + 2] + 1)) / depth),
-            1,
-            5,
-          );
       const q = p + (this.mode === 1 ? 3 : 6);
+      // A 140-column grid does not divide 640 evenly. Map each flat pixel
+      // to exactly one cell, including at gaps and neighbouring edges.
+      if (flat) {
+        const col = k % width, row = Math.floor(k / width);
+        const x1 = Math.ceil((col + 1) * W / width);
+        const y1 = Math.ceil((row + 1) * H / height);
+        for (let j = Math.ceil(row * H / height); j < y1; j++) {
+          for (let i = Math.ceil(col * W / width); i < x1; i++) {
+            const at = 4 * (j * W + i);
+            pic[at] = pts[q];
+            pic[at + 1] = pts[q + 1];
+            pic[at + 2] = pts[q + 2];
+          }
+        }
+        continue;
+      }
+      const size = clamp(
+        Math.round(((W / width) * 0.72 * (pts[p + 2] + 1)) / depth),
+        1,
+        5,
+      );
       for (let dy = -size; dy <= size; dy++) {
-        if (sy + dy < 0 || sy + dy >= H || (flat && dy === size)) continue;
+        if (sy + dy < 0 || sy + dy >= H) continue;
         const at = (sy + dy) * W + sx;
         for (let dx = -size; dx <= size; dx++) {
-          if (sx + dx < 0 || sx + dx >= W || (flat && dx === size)) continue;
-          if (!flat && dx * dx + dy * dy > size * size + 0.25 * size) continue;
+          if (sx + dx < 0 || sx + dx >= W) continue;
+          if (dx * dx + dy * dy > size * size + 0.25 * size) continue;
           const j = at + dx;
           if (zBuf[j] < depth) continue;
           zBuf[j] = depth;
@@ -305,15 +372,23 @@ export class PointView {
       }
     }
     g.putImageData(this.canvas, 0, 0);
-    if (selectedPoint) marker(g, ...selectedPoint, 13, "white");
+    this.occluded = false;
+    if (selectedPoint) {
+      const [px, py] = selectedPoint;
+      this.occluded = !flat && zBuf[py * W + px] < cameraDistance - 0.005;
+      g.save();
+      if (this.occluded) g.setLineDash([7, 6]);
+      marker(g, px, py, 19, this.occluded ? amber : cyan);
+      g.restore();
+    }
     if (this.sampleIndex >= 0 && !this.overview) {
       const k = this.sampleIndex;
       marker(
         this.left,
         (((k % width) + 0.5) * W) / width,
         ((Math.floor(k / width) + 0.5) * H) / height,
-        13,
-        "white",
+        19,
+        raw[k] ? cyan : amber,
       );
     }
     const grad = g.createLinearGradient(18, 0, 174, 0);

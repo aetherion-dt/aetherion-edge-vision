@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-own-colors>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Outdoor advertising · Edge Vision</title>
+<meta name="description" content="Track a changing billboard in recorded street images. Compare the frame, the poster and a simulated obstruction in 3D.">
+<meta property="og:title" content="Tracking a changing billboard · Aetherion Edge Vision">
+<meta property="og:url" content="https://vision.atrn.ai/signs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aetherion Open Source">
+<meta property="og:description" content="Follow a billboard across recorded street images and compare the poster, frame and a simulated obstruction in 3D.">
+<meta property="og:image:width" content="709">
+<meta property="og:image:height" content="448">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vision.atrn.ai/media/previews/signs-preview.jpg">
+<link rel="canonical" href="https://vision.atrn.ai/signs.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="research/signs/signs.css">
+</head>
+<body>
+<header>
+ <div class="trail"><a id="back" href="https://vision.atrn.ai/">← <span>Edge Vision</span></a><span>/</span><b data-t="category"></b></div>
+ <div class="locale"><button id="theme"></button><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</header>
+<main translate="no">
+ <div id="plan">
+  <nav id="steps">
+   <button data-pane="track"><small>01</small><strong data-t="track"></strong></button>
+   <button data-pane="switch"><small>02</small><strong data-t="switch"></strong></button>
+   <button data-pane="block"><small>03</small><strong data-t="block"></strong></button>
+  </nav>
+  <label id="collection"><span data-t="sample"></span><select id="clip"></select></label>
+ </div>
+ <div class="intro"><h1 id="ask"></h1><p id="hint"></p></div>
+ <div id="studio">
+  <section class="lab">
+   <div class="view" id="view">
+    <div id="before" class="pic"><img alt=""><svg id="previousMarks" aria-hidden="true"></svg><span id="prior"></span></div>
+    <div id="geometry">
+     <canvas tabindex="0" id="spatial"></canvas>
+     <svg id="plane" hidden viewBox="0 0 400 300" aria-hidden="true"></svg>
+     <span class="sceneTitle" id="sceneTitle"></span>
+     <div class="cameras"><button id="left">↶</button><button id="right">↷</button><button id="top"></button><button id="minus">−</button><button id="plus">+</button><button id="home"></button></div>
+    </div>
+    <div id="photo" class="pic"><img alt=""><svg id="marks" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><span id="current"></span></div>
+   </div>
+   <div id="legend">
+    <button id="guard"><i></i><span data-t="guard"></span></button>
+    <button id="alt"><i></i><span></span></button>
+    <button id="ground"><i></i><span data-t="annotation"></span></button>
+    <span id="credit" data-t="real"></span>
+   </div>
+   <div id="review" hidden>
+    <div id="decision" role="status" aria-atomic="true"></div>
+    <div class="cases"><button id="drift"></button><button id="candidate"></button></div>
+   </div>
+   <div id="adjust">
+    <div class="slider"><label for="offset" data-t="position"></label><input type="range" id="offset" min="0" max="100"><output id="offval" for="offset"></output></div>
+    <div class="slider"><label for="depth" data-t="distance"></label><input type="range" id="depth" min="20" max="65"><output id="depval" for="depth"></output></div>
+    <button id="align" data-t="clear"></button>
+   </div>
+   <div class="transport">
+    <div class="counter"><small data-t="record"></small><b id="frame"></b></div>
+    <div class="controls">
+     <button id="prev">‹</button><button id="play">▶</button><button id="next">›</button>
+    </div>
+    <input id="timeline" type="range" min="0" step="1">
+   </div>
+  </section>
+  <section class="readout">
+   <div id="metric"><div><h2 id="measure"></h2><strong id="headline"></strong></div><span id="tag"></span></div>
+   <div id="bars"></div>
+   <div id="threshold"><label for="limit" data-t="limit"></label><input type="range" id="limit" min="10" max="75" step="5"><output for="limit" id="limitval"></output></div>
+   <div class="charthead"><h2 id="chartname"></h2><span id="chartnote" data-t="chooseBar"></span></div>
+   <div class="plot"><div id="chart"></div><div class="baseline"><span id="start"></span><span id="end"></span></div></div>
+   <div class="finding">
+    <h2 id="insight"></h2><p id="nextStep"></p>
+    <button id="jump"></button>
+   </div>
+  </section>
+ </div>
+ <p id="caveat"></p>
+ <details id="limits">
+  <summary data-t="more"></summary>
+  <section id="notes"></section>
+  <div class="links">
+   <a id="src" href="https://huggingface.co/datasets/vogloblinsky/addart-billboards">Vincent Ogloblinsky · AddArt Billboards ↗</a>
+   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>
+   <a id="file" data-t="table"></a><a id="extra" data-t="extra"></a>
+  </div>
+ </details>
+ <footer><span>AddArt Billboards · © Vincent Ogloblinsky · CC BY 4.0</span><span data-t="laboratory"></span></footer>
+</main>
+<script src="navigation.js"></script>
+<script type="module" src="research/signs/board.mjs"></script>
+</body>
+</html>

@@ -429,3 +429,17 @@ MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resourc
 * **[REBOOT](https://nanayawoa.github.io/REBOOT/)** · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen (2026) · [16mm-bar](https://huggingface.co/datasets/REBOOT26/16mm-bar_recovery_install) · [16mm-cylinder](https://huggingface.co/datasets/REBOOT26/16mm-cylinder_recovery_install). 손목과 위쪽 카메라의 영상을 소리 없이 발췌해 압축했습니다. 일부 지점의 깊이와 관절 기록, 모델 점수, 장면별 해설을 함께 표시했습니다. 프로젝트 사이트는 CC BY 4.0, 배포 페이지는 Apache 2.0을 명시해 두 조건을 모두 안내합니다. 프로젝트 소개와 체험 안내에 쓰인 손목 영상은 막대 실험 5번의 266번, 278번, 510번 프레임입니다. 노란 테두리는 AI가 분석한 범위입니다.
 * **[A robot dataset of successful and failed placement executions](https://doi.org/10.5281/zenodo.4578539)** · Santosh Thoduka, Juergen Gall, Paul G. Plöger (2021) · CC BY 4.0 · [HSR](https://sthoduka.github.io/motion_anomaly_detection/) · [Camera](https://github.com/sthoduka/motion_anomaly_detection/blob/204d91e1ea0f7012e27400fb0842e44debc035f2/apps/robot_render/rgb_camera_calibration.txt). 책을 선반에 놓는 실험 영상에서 일부 구간을 발췌해 WebP로 변환했습니다. 깊이 측정값 일부와 장비 기록, 모델이 경보를 낸 구간도 보여 줍니다. 카메라 보정값은 연구팀의 공개 자료를 사용했습니다.
 * **Amazon.com, Inc. – [ARMBench](https://www.armbench.com/)** · CC BY 4.0 · [Defect video](https://huggingface.co/datasets/amazon/armbench-defect-video) · [Stow success](https://huggingface.co/datasets/amazon/armbench-stow-success-prediction) · [Blade insertion](https://huggingface.co/datasets/amazon/armbench-blade-insertion-affordance). 포장 검사 영상은 일부 구간을 확대해 이동 방향과 원본에 표시된 시점을 덧붙였습니다. 창고 적재 사례는 사진과 과거 기록으로 계산한 점검 순위를 보여 줍니다. 로봇 경로 사례에는 왜곡을 보정한 사진과 깊이 측정값, 반올림한 로봇팔과 밀판의 위치를 사용했습니다. 세 자료의 작업 기록은 각각 다릅니다. [Chaitanya Mitash et al. (2023)](https://arxiv.org/abs/2303.16382) · [Nicolas Hudson et al. (2025)](https://arxiv.org/abs/2505.04572).
+
+## USB-A · 에피소드 0
+
+Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen · [REBOOT](https://nanayawoa.github.io/REBOOT/) (2026) · [USB-A_recovery_install](https://huggingface.co/datasets/REBOOT26/USB-A_recovery_install/tree/cfa3498a3982eb24554e88e77140247871eee3eb)
+
+에피소드 0의 두 구간에서 손목 영상, 작업대 영상 일부, 깊이와 관절 기록을 골랐습니다. 색 영상을 다시 압축하고 깊이 표본을 추출해 시점을 맞췄습니다. 가운데 선과 픽셀 차이는 추가 분석입니다.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache 2.0](../LICENSE) · [connector.py](../research/handling/connector.py) · [usb-pair.bin](industry/usb-pair.bin) · [usb-pair.jpg](industry/usb-pair.jpg) · [USB](../docs/images/usb.ko.jpg)
+
+## AddArt Billboards · Rennes
+
+광고판 영상에 추적 결과와 가상의 기둥을 표시한 화면 · [AddArt Billboards](https://huggingface.co/datasets/vogloblinsky/addart-billboards/tree/5ed4324ced2fe163fcf9a11c7b9ffba2e5b982e7) · © Vincent Ogloblinsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[IMG_2426 · IMG_2428 · IMG_9928](../research/signs/README.md) · [WebP](../research/signs/frames/) · [JPEG](previews/signs-preview.jpg)

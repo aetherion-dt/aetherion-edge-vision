@@ -1451,3 +1451,44 @@ i#randomBar {
     min-height: 42px;
   }
 }
+
+#probe {
+  background: var(--tint);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  min-height: 68px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#probe > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#probeValue { color: var(--focus); }
+#detailCrop { width: 52px; height: 52px; border-radius: 8px; }
+#probeAction { min-height: 44px; padding: 5px 10px; font-size: inherit; }
+#rgb:focus-visible { outline-offset: -3px; }
+@media (max-width: 1020px) {
+  #workspace:has(#pictures[data-mode="path"]) #workbench { display: contents; }
+  #workspace:has(#pictures[data-mode="path"]) #pathArea { order: 3; background: var(--surface); }
+  #pictures[data-mode="path"] { border-radius: 12px; }
+}
+@media (max-width: 760px) {
+  #probe { font-size: 12px; padding: 5px 7px; gap: 6px; }
+  #probeAction { padding: 4px 6px; max-width: 25%; }
+  #pictures:is([data-mode="depth"],[data-mode="path"]) #spin button {
+    min-width: 40px; min-height: 42px;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  #pictures:is([data-mode="path"],[data-mode="depth"]) { scroll-margin-top: 4px; }
+  #workspace:has(#probe:not([hidden])) {
+    gap: 4px;
+  }
+  #workspace:has(#probe:not([hidden])) #readout { padding: 6px; }
+  #workspace:has(#probe:not([hidden])) .stepHead { display: none; }
+  #workspace:has(#probe:not([hidden])) #stateRow { padding: 5px 0 2px; }
+  #workspace:has(#probe:not([hidden])) #evidence { margin-top: 3px; line-height: 1.4; }
+  #workspace:has(#probe:not([hidden])) #plot { height: 36px; }
+}

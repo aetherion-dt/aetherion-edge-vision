@@ -99,3 +99,21 @@ Amazon.com, Inc. – [ARMBench Blade Insertion Affordance](https://huggingface.c
 [bins.py](bins.py) expects the five `ENGAGE_WALL_INSERT_run_*` folders listed in [bins.json](bins.json). The manifest pins all 35 inputs. The restricted reader recognizes the specific numeric representation from that release without importing arbitrary classes or calling a general object loader. These are different cycles from the stow review. No success labels are transferred between datasets.
 
 Each cycle provides three RGB and depth observations and two ordered position traces. The image transformation uses mid-cycle camera calibration, each image's own crop and nearest-neighbor depth sampling. The 3D display compares relative shape only. The physical depth scale and registration between images and trajectory coordinates have not been verified. The path view preserves 241, 191, 135, 185 and 265 samples for runs 29358, 29359, 29360, 29363 and 29366, respectively. Six phase spans per cycle are matched to the recorded arm and blade sequences. Unassigned samples remain visible. Playback at 25 samples per second illustrates order, with no frame-to-photo synchronization claim.
+
+## Two approaches to a USB-A connector
+
+[Replay the pair](https://vision.atrn.ai/retry.html) · [Data and credits](../../media/SOURCES.md) · [Source revision](https://huggingface.co/datasets/REBOOT26/USB-A_recovery_install/tree/cfa3498a3982eb24554e88e77140247871eee3eb)
+
+Use a local HTTP server at the project root for the binary payload. Two approaches in episode 0 share the original 30 Hz source clock. The first two downward crossings of 10 in the stored joint trace occur at frames 154 and 267. The 55 offsets per approach run from −36 to +72 in steps of 2. The wrist view, the cropped context view and the joint value come from one source frame. The reference event is a reproducible signal crossing, not a contact sensor.
+
+The estimator looks for three dark runs in row 300 of the wrist image over offsets −24 through +6. It measures the midpoint of the plug relative to the midpoint of the two inner jaw edges. Positive means right in the image. Check the sensitivity traces at thresholds 45, 51 and 65. A missing run produces no estimate. The 213×160 depth grid takes the central return of each 3×3 cell, marks samples outside 460–3,600 mm as missing and never fills holes. Interpret the geometry in the camera frame only.
+
+With the published directory named USB-A_recovery_install under the input root, run from the repository root using the same environment as the other handling extractors.
+
+```sh
+python3 research/handling/connector.py INPUT_ROOT /tmp/usb-pair.bin
+cmp /tmp/usb-pair.bin media/industry/usb-pair.bin
+node --test retry.test.mjs handling.test.mjs
+```
+
+The provided pack has SHA-256 `2ae824bb5f7cdaaace80614f52fd4349a09f3ec8b21f17f9ecaf31712d8cc631`. A codec change can alter the encoded bytes. Compare decoded frames, reference IDs and depth counts separately when changing dependencies.

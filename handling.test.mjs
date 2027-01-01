@@ -4,6 +4,9 @@ import { test } from "node:test";
 import { inflateSync } from "node:zlib";
 import { catalog, translate } from "./handling-cases.mjs";
 import {
+  cellAt,
+  moveCell,
+  initialCell,
   unpack,
   values,
   indexOfFrame,
@@ -316,4 +319,36 @@ test("Review counts conserve total failures and the number of checked jobs", () 
   }
   assert.throws(() => reviewBudget(budget, 0));
   assert.throws(() => reviewBudget(budget, 2.1));
+});
+
+test("Probe links refer to one case and a real cell, including missing samples", () => {
+  for (const [key, col, row, expected] of [
+    ["bar", 80, 60, 1733], ["fall", 80, 60, 0], ["pouch", 42, 54, 16638],
+  ]) {
+    const data = read(key);
+    const [, , w, h] = data.shape;
+    const point = initialCell([key, col, row].join("."), key, w, h);
+    const frame = cases.find((r) => r.key === key).chapters[0].at;
+    const grid = inflateSync(data.frames[indexOfFrame(data, frame)].chunks[2]);
+    assert.equal(grid.readUInt16LE(2 * point), expected);
+    assert.equal(initialCell(key + ".80.60", key + "-bench", w, h), -1);
+    for (const bad of [null, key + ".-1.0", key + ".0." + h, key + ".0.1.2"])
+      assert.equal(initialCell(bad, key, w, h), -1);
+  }
+});
+
+test("Flat map, keyboard and RGB sample centres agree across camera crops", () => {
+  for (const [w, h] of [[160, 120], [140, 105]]) {
+    for (let i = 0; i < w*h; i++) {
+      const x = Math.floor((i % w + 0.5) * 640 / w);
+      const y = Math.floor((Math.floor(i / w) + 0.5) * 480 / h);
+      assert.equal(cellAt(x, y, w, h), i);
+    }
+    assert.equal(cellAt(640, 479, w, h), -1);
+    assert.equal(cellAt(-1, 0, w, h), -1);
+    assert.equal(moveCell(-1, "Enter", w, h), cellAt(320, 240, w, h));
+    assert.equal(moveCell(w-1, "ArrowRight", w, h), w-1);
+    assert.equal(moveCell(w, "ArrowUp", w, h), 0);
+    assert.equal(moveCell(w*h-1, "ArrowDown", w, h), w*h-1);
+  }
 });

@@ -36,3 +36,5 @@ Webcam and local video are processed on the device and are not uploaded. This is
 
 - [Aetherion article on this release](https://atrn.ai/en/insights/edge-vision-open-source/)
 - [Other Aetherion open-source projects](https://labs.atrn.ai/) · [Aetherion](https://atrn.ai/en/)
+- [Outdoor billboard tracking](https://vision.atrn.ai/signs.html) compares annotated street images from AddArt with optical-flow tracks. The 3D pole is a hypothetical obstruction. [Method and credits](https://github.com/aetherion-dt/aetherion-edge-vision/tree/main/research/signs).
+- [USB pickup attempts](https://vision.atrn.ai/retry.html) aligns wrist and workbench frames with sampled depth at matching gripper signals. Offsets use image pixels. [Data and alignment](https://github.com/aetherion-dt/aetherion-edge-vision/tree/main/research/handling).

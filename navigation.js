@@ -96,6 +96,11 @@ window.brief = (node, text, control) => {
         "M3 17h9v4H3zM7 17V9l7-5 3 4-6 5v4M16 7l3 4m-3 3 2-3h3l1 3M9 10h.01",
       ],
       [
+        "retry",
+        ["Two USB pickups", "USB 집기 비교", "USBのつかみ直し"],
+        "M3 5h7v14H3zM14 5h7v14h-7zM5 12h3m8 0h3",
+      ],
+      [
         "warehouse",
         ["Synthetic warehouse", "합성 창고 비교", "合成倉庫で比較"],
         "M2 20V8l10-5 10 5v12H2zM12 4v15M5 17v-4h4v4zM15 12V9h4v3z",
@@ -103,6 +108,11 @@ window.brief = (node, text, control) => {
     ],
     [
       ["Video & model comparison", "영상·모델 비교", "映像とモデルの比較"],
+      [
+        "signs",
+        ["Billboard tracking", "옥외광고판 추적", "屋外広告の追跡"],
+        "M3 4h18v13H3zM9 17v4m6-4v4M6 8h7m-7 4h12",
+      ],
       [
         "scene",
         ["Compare two models", "한 장면, 두 모델", "2モデルを比較"],
@@ -345,6 +355,11 @@ window.brief = (node, text, control) => {
     pages.flatMap((group) => group.slice(1).map((item) => [item[0], item])),
   );
   const firstSteps = {
+    "signs": [
+      "Compare the frame and the poster. Then move the post in 3D.",
+      "광고판 테두리와 포스터의 움직임을 비교하고 3D에서 기둥을 옮겨 보세요.",
+      "外枠とポスターの動きを比べて、3Dで柱を動かします。"
+    ],
     "index": [
       "Pick a scene and inspect the evidence.",
       "장면을 골라 영상과 분석 근거를 함께 보세요.",
@@ -414,6 +429,11 @@ window.brief = (node, text, control) => {
       "Follow both hands, hide one track and compare a pickup with a release.",
       "한 손을 가려 보고, 물체를 든 순간과 놓은 순간을 비교하세요.",
       "片手を隠して、物体を持ち上げた時と離した時を比べます。"
+    ],
+    "retry": [
+      "Play both attempts, then rotate the depth views together.",
+      "두 시도를 함께 재생한 뒤 3D에서 시점을 돌려 보세요.",
+      "2回の動作を再生し、3Dで角度を変えて比べます。"
     ],
     "handling": [
       "Choose a task and review the evidence.",
@@ -629,6 +649,7 @@ window.brief = (node, text, control) => {
   if (document.documentElement.hasAttribute("data-vision-start")) area.setAttribute("start", "");
   if (current === "explore") area.setAttribute("finder", "");
   area.id = "demo-menu";
+  if (current === "retry") area.setAttribute("paired", "");
   const root = area.attachShadow({ mode: "open" });
   const icon = (d) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -702,6 +723,13 @@ window.brief = (node, text, control) => {
   details a{font-size:13px;padding-inline-start:13px}
   details[open]{padding-bottom:5px}
   summary:has(~ [aria-current]){color:var(--brand)}
+  @media(max-width:700px),(max-height:510px) and (min-width:651px){
+    :host([paired]) #firstStep{display:none}
+    :host([paired]) .top{padding-block:4px;margin-bottom:0}
+  }
+  @media(max-width:368px) and (max-height:705px){
+    :host([paired]) .crumbs{display:none}
+  }
   </style><div class="top" translate="no">
     <button id="more" type="button" aria-controls="demo-nav" aria-expanded="false">${icon("M3 6h18 M3 12h18 M3 18h18")}</button>
     ${current === "explore" ? "" : '<a class="discover" href="explore.html">' + icon("M19 12H5m6-6-6 6 6 6") + "<span></span></a>"}

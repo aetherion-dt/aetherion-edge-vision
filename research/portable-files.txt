@@ -558,6 +558,9 @@ docs/images/selector/mobile.ko.jpg
 docs/images/selector/run.ja.jpg
 docs/images/selector/run.jpg
 docs/images/selector/run.ko.jpg
+docs/images/signs.ja.jpg
+docs/images/signs.jpg
+docs/images/signs.ko.jpg
 docs/images/source-clock/airport.ja.jpg
 docs/images/source-clock/airport.jpg
 docs/images/source-clock/airport.ko.jpg
@@ -622,6 +625,9 @@ docs/images/transfer/run.ko.jpg
 docs/images/transfer/study.ja.jpg
 docs/images/transfer/study.jpg
 docs/images/transfer/study.ko.jpg
+docs/images/usb.ja.jpg
+docs/images/usb.jpg
+docs/images/usb.ko.jpg
 docs/images/validation.png
 docs/images/visual.png
 docs/images/wall.png
@@ -1078,6 +1084,7 @@ research/gap_results.json
 research/handling/README.md
 research/handling/bins.json
 research/handling/bins.py
+research/handling/connector.py
 research/handling/frames.py
 research/handling/grip.py
 research/handling/numeric.py
@@ -1218,6 +1225,11 @@ research/second_trial.py
 research/session-age-plan.json
 research/shadow.py
 research/signal_eval.py
+research/signs/README.md
+research/signs/build.py
+research/signs/check_extra.py
+research/signs/measure.py
+research/signs/model.test.mjs
 research/site-clock-inputs.json
 research/site-labels.ja.md
 research/site-labels.ko.md
@@ -1368,6 +1380,7 @@ research/zoom_transfer_alignment.py
 research/zoom_transfer_browsers.py
 research/zoom_transfer_examples.py
 research/zoom_transfer_measure.py
+retry.test.mjs
 test_action_study.py
 test_aerial.py
 test_alert_review.py

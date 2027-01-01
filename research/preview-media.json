@@ -96,6 +96,14 @@
       "derivedFrom": [
         "motion-stage/assets/workbench/transfer.json"
       ]
+    },
+    {
+      "file": "media/previews/signs-preview.jpg",
+      "sha256": "a62a3b6157c3d116cd80af5110e1c7bc6abfbb0b2e6bdebd87e592c287dca258",
+      "derivedFrom": [
+        "research/signs/frames/IMG_2426-frame-0012.webp",
+        "research/signs/observations.json"
+      ]
     }
   ],
   "sources": {
@@ -113,6 +121,8 @@
     "motion-stage/assets/workbench/return.json": "105e2daa37bb185fa92d110892e06d3d9bfec49b2de980e6b4063b544f73880d",
     "motion-stage/assets/workbench/return.mp4": "5b7891a26720e5206f0f06b5add780be309b08c1d3d04a5e85831ae892c52863",
     "motion-stage/assets/workbench/transfer.json": "227d14b789bc52cf1cf8ec8c59e8f8166ac0aa6f08f8d4b03981165ea74fc0d0",
-    "outputs/home-compare.json": "3542bc7bdc505734a643d427d9048b8ff74c70e43eee75c27d6a52ed96c17c87"
+    "outputs/home-compare.json": "3542bc7bdc505734a643d427d9048b8ff74c70e43eee75c27d6a52ed96c17c87",
+    "research/signs/frames/IMG_2426-frame-0012.webp": "5e5a5a4c2b85b60ef23880c21927f859c52fda8ebb46708891c08fe7bc8309f2",
+    "research/signs/observations.json": "5894686c4a6c26f050a5d494f73961a410ef5fbac0baee4f3138ae3894bab967"
   }
 }

@@ -428,3 +428,17 @@ MEVA KF1 1.0 · Kitware Inc. / IARPA · [CC BY 4.0](https://mevadata.org/resourc
 * **[REBOOT](https://nanayawoa.github.io/REBOOT/)** · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen (2026) · [16mm-bar](https://huggingface.co/datasets/REBOOT26/16mm-bar_recovery_install) · [16mm-cylinder](https://huggingface.co/datasets/REBOOT26/16mm-cylinder_recovery_install). Selected silent wrist and overhead excerpts. Re-encoded color, sampled depth, synchronized joint trace, derived scores and annotations. The project website lists CC BY 4.0 and the distribution cards list Apache 2.0. Both notices are retained. Wrist image on the first page and the guide previews come from bar episode 5 at frames 266, 278 and 510. The yellow frame shows the analysis region.
 * **[A robot dataset of successful and failed placement executions](https://doi.org/10.5281/zenodo.4578539)** · Santosh Thoduka, Juergen Gall, Paul G. Plöger (2021) · CC BY 4.0 · [HSR](https://sthoduka.github.io/motion_anomaly_detection/) · [Camera](https://github.com/sthoduka/motion_anomaly_detection/blob/204d91e1ea0f7012e27400fb0842e44debc035f2/apps/robot_render/rgb_camera_calibration.txt). Book placement excerpts, cropped time window, WebP color, sampled depth, selected sensor channels and derived alerts. The camera intrinsics come from the project calibration file.
 * **Amazon.com, Inc. – [ARMBench](https://www.armbench.com/)** · CC BY 4.0 · [Defect video](https://huggingface.co/datasets/amazon/armbench-defect-video) · [Stow success](https://huggingface.co/datasets/amazon/armbench-stow-success-prediction) · [Blade insertion](https://huggingface.co/datasets/amazon/armbench-blade-insertion-affordance). Packaging video excerpts with inspection crops, motion vectors and selected source marks. Stow examples show re-encoded photos and a retrospective model rank. Blade insertion examples use undistorted photos, measured depths, and rounded arm and tool positions. The three datasets describe different cycles. [Chaitanya Mitash et al. (2023)](https://arxiv.org/abs/2303.16382) · [Nicolas Hudson et al. (2025)](https://arxiv.org/abs/2505.04572).
+
+## USB-A · Episode 0
+
+Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen · [REBOOT](https://nanayawoa.github.io/REBOOT/) (2026) · [USB-A_recovery_install](https://huggingface.co/datasets/REBOOT26/USB-A_recovery_install/tree/cfa3498a3982eb24554e88e77140247871eee3eb)
+
+Two windows from episode 0. Wrist and cropped context frames were re-encoded and aligned with sampled depth and joint readings. The midpoint overlay and image offsets are derived.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Apache 2.0](../LICENSE) · [connector.py](../research/handling/connector.py) · [usb-pair.bin](industry/usb-pair.bin) · [usb-pair.jpg](industry/usb-pair.jpg) · [USB](../docs/images/usb.jpg)
+
+## AddArt Billboards · Rennes
+
+Image sequence with tracking overlays and a simulated post · [AddArt Billboards](https://huggingface.co/datasets/vogloblinsky/addart-billboards/tree/5ed4324ced2fe163fcf9a11c7b9ffba2e5b982e7) · © Vincent Ogloblinsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[IMG_2426 · IMG_2428 · IMG_9928](../research/signs/README.md) · [WebP](../research/signs/frames/) · [JPEG](previews/signs-preview.jpg)

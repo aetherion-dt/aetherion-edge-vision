@@ -32,7 +32,7 @@ def supplemental_path(name, root=ROOT):
     fixed = {
         ".gitattributes", ".gitignore", "public-files.json", "LICENSE",
         "motion-stage.test.mjs",
-        "handling.test.mjs",
+        "handling.test.mjs", "retry.test.mjs", "research/signs/model.test.mjs",
         "industry-evidence.test.mjs", "industry-pick.test.mjs", "industry-aisle.test.mjs", "industry-trace.test.mjs",
         "crossings.test.mjs", "explore-search.test.mjs",
         "live.html", "journal.html", "README.md", "README.ko.md", "README.ja.md",

@@ -39,6 +39,24 @@ The object path combines surface estimates from stereo video with recorded joint
 
 <sub>Example image · Humanola, Egocentric Sample · excerpt from episode 4 with a 3D path overlay · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Sources, methods and reproducible checks](docs/motion-stage.md)</sub>
 
+## Where was the USB plug when the fingers moved?
+
+[Compare two attempts](https://vision.atrn.ai/retry.html?lang=en) · [Timing and measurement](research/handling/README.md)
+
+![Two wrist camera views of the same USB plug and matched depth samples](docs/images/usb.jpg)
+
+On a matching finger signal, the plug centre sits **159.5 px left** of the fingertip midpoint on the first approach and **10.5 px right** on the second. Switch to depth and step across the same relative frames. These staged, teleoperated trials support an image comparison. They provide no metric displacement estimate.
+
+## Did the camera move or did the poster change?
+
+[Track a panel](https://vision.atrn.ai/signs.html?lang=en&view=track) · [Compare posters](https://vision.atrn.ai/signs.html?lang=en&view=switch&n=180) · [Move a virtual post](https://vision.atrn.ai/signs.html?lang=en&view=block) · [Method and limits](research/signs/README.md)
+
+[![Camera, billboard and a virtual obstruction with the source frame beside the 3D view](docs/images/signs.jpg)](https://vision.atrn.ai/signs.html?lang=en&view=block)
+
+Start at frame **0180** in the poster comparison. The inner track overlaps the annotation by **58.0%**. Following the outer housing raises the overlap to **94.5%**. In the 3D experiment, move a post across the camera’s view to see which part of the panel it would cover. The post is simulated. Visible area in an image does not measure audience attention or advertising reach.
+
+<sub>Image sequence with tracking overlays and a simulated post · [AddArt Billboards](https://huggingface.co/datasets/vogloblinsky/addart-billboards/tree/5ed4324ced2fe163fcf9a11c7b9ffba2e5b982e7) · © Vincent Ogloblinsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
+
 ## Where do two detectors disagree?
 
 **[Compare four scenes ↗](https://vision.atrn.ai/watch.html?lang=en)**　At six seconds YOLO26s marks two people and RT-DETRv4-S marks four. Press Next difference to enlarge each person only one of them marked. These are predictions. At 7.4 seconds YOLO26s takes a fire hydrant for a person. The four 10-second excerpts come from previously studied recordings.

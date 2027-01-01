@@ -19,6 +19,10 @@ def public_path(url):
     file = (ROOT / name).resolve()
     if file != ROOT / name:
         return None
+    if file.parent == ROOT / "research" / "signs" and file.suffix in (".mjs", ".json", ".css", ".csv"):
+        return file
+    if file.parent == ROOT / "research" / "signs" / "frames" and file.suffix == ".webp":
+        return file
     if name.startswith("motion-stage/") and (
         file.suffix in {".css", ".html", ".js", ".mjs", ".jpg", ".json", ".png", ".mp4", ".txt", ".wasm"}
         or file.name in {"LICENSE", "NOTICE"}
@@ -27,7 +31,7 @@ def public_path(url):
     # The allowlist is checked above. No other files in docs are served.
     if file.parent == ROOT / "docs" / "research" and file.suffix in (".pdf", ".png"):
         return file
-    if name in ("crossings-core.mjs", "handling-bins.mjs", "handling-core.mjs", "handling-cases.mjs"):
+    if name in ("crossings-core.mjs", "handling-bins.mjs", "handling-core.mjs", "handling-cases.mjs", "retry-core.mjs"):
         return file
     if file.parent == ROOT / "media" / "handling" and file.suffix == ".bin":
         return file
@@ -51,7 +55,7 @@ def public_path(url):
             and file.stem in {"r03", "r15", "r22", "r23", "r28", "r33"}):
         return file
     if file.parent == ROOT / "media" / "industry" and file.name in ("lift.bin", "carry.bin", "drop.bin", "bin.bin",
-            "tray-0.bin", "tray-1.bin", "tray-2.bin", "tray-3.bin"):
+            "tray-0.bin", "tray-1.bin", "tray-2.bin", "tray-3.bin", "usb-pair.bin"):
         return file
     if file.parent == ROOT / "media" / "industry" and file.suffix in (".mp4", ".jpg", ".json"):
         return file

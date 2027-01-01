@@ -5,6 +5,7 @@ import { catalog, translate } from "./handling-cases.mjs";
 import { labels, notes } from "./handling-copy.js";
 import {
   Playback,
+  initialCell,
   unpack,
   seconds,
   indexOfFrame,
@@ -31,7 +32,15 @@ const expand = icon("M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"),
   contract = icon("M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4");
 const svgPlay = icon("M7 4v16l12-8Z"),
   svgStop = icon("M8 5v14m8-14v14");
-const view = new PointView($("rgb"), $("cloud"), viewText, () => stop());
+const view = new PointView($("rgb"), $("cloud"), viewText, () => {
+  stop();
+  want = current;
+  if (matchMedia("(max-width: 1020px)").matches && !$("pictures").dataset.focus)
+    requestAnimationFrame(() => {
+      if (view.sampleIndex >= 0 && $("evidence").getBoundingClientRect().bottom > innerHeight)
+        $("pictures").scrollIntoView({ block: "start", behavior: "instant" });
+    });
+});
 const memories = new Map();
 let lang,
   words,
@@ -134,6 +143,8 @@ function updateLanguage() {
     "clock",
   ])
     describe(id, words[id]);
+  put("pairLink", t("USB 플러그를 집는 두 장면 비교 →|Compare two attempts to pick up a USB plug →|USBプラグをつかむ2回の動作を比較 →"));
+  $("pairLink").href = "retry.html?lang=" + lang;
   $("related").href = "industry.html?lang=" + lang + "#pick";
   $("labs").href =
     "https://labs.atrn.ai/" + (lang === "en" ? "" : lang + "/") + "vision/";
@@ -302,7 +313,74 @@ function focusText() {
     describe(id, active ? words.restore : words[name]);
   }
 }
+function probeText() {
+  const { observation, sampleIndex: k, mode } = view;
+  const active = ready && !!observation?.grid;
+  $("probe").hidden = $("probeLimits").hidden = !active;
+  $("rgb").tabIndex = active ? 0 : -1;
+  if (!active) {
+    $("rgb").removeAttribute("aria-describedby");
+    return;
+  }
+  const [, , w, h] = source.shape;
+  const x = k % w, y = Math.floor(k / w), z = observation.grid[k];
+  const hint = t("영상을 누르거나 방향키로 점을 고르세요.|Tap the image or use the arrow keys.|画像をタップするか矢印キーで点を選びます。");
+  $("rgb").setAttribute("aria-label", selected.title + " · " + hint);
+  $("rgb").setAttribute("aria-describedby", "probeValue probeHint");
+  $("cloud").setAttribute("aria-label", mode === 2 ? words.flat + " · " + hint : words.viewLabel);
+  const limit = selected.family === "assembly"
+    ? t("카메라마다 좌표계가 다릅니다. 원본 기준 초점거리를 535픽셀로 가정했습니다. 실제 거리를 재거나 두 카메라의 값을 직접 비교할 수 없습니다.|The cameras have separate coordinate systems. Projection assumes a nominal 535 px focal length before cropping. Do not measure distances or compare values across cameras.|カメラごとに座標系が異なります。元画像の焦点距離を535ピクセルと仮定しており、実距離の測定やカメラ間の値の比較はできません。")
+    : selected.family === "bin"
+      ? t("깊이와 이동 경로는 별도 좌표계입니다. 사진과 경로의 시각도 일치한다고 볼 수 없습니다.|Depth and paths use separate coordinates. Photos are not synchronized to individual path samples.|深度と経路は別の座標系です。写真と経路上の各点の時刻は同期していません。")
+      : t("카메라 보정값으로 그린 장면입니다. 선택한 값은 카메라 축을 따라 기록한 깊이입니다.|Projection uses camera calibration. The value is recorded depth along the camera axis.|カメラの校正値で描画し、光軸方向の深度を表示します。");
+  put("probeLimits", limit + " " + t("영상의 같은 위치에 있는 깊이 격자를 표시합니다. 윤곽에서 색과 깊이가 어긋날 수 있습니다. 장면을 바꾸면 선택이 풀리며 물체를 추적하지 않습니다.|The marker links image and depth grid by location. Colour and depth can differ near edges. Changing frames clears the point. Objects are not tracked.|画像と深度格子の同じ位置を示します。輪郭では色と深度がずれる場合があります。コマを変えると選択は解除され、物体は追跡しません。"));
+  const depthLabel = selected.family === "shelf"
+    ? t("기록된 깊이|Raw depth|深度の記録値")
+    : t("상대 깊이|Relative depth|相対深度");
+  const caption = k >= 0 ? (z ? depthLabel + " " + z : words.blank) + " · (" + x + ", " + y + ")"
+    : view.emptyHit ? t("이곳에는 점이 없습니다|No point here|ここには点がありません")
+    : t("같은 지점 찾기|Match a point|同じ位置を確認");
+  put("probeValue", caption);
+  put("probeHint", k < 0 ? hint : !z
+    ? t("깊이값이 없어 3D에 표시할 수 없습니다.|No depth was recorded here. Try another spot.|深度がないため3Dには表示できません。")
+    : mode === 2 ? t("깊이 지도와 영상의 같은 격자입니다.|Same cell in the image and depth map.|画像と深度マップの同じ位置です。")
+    : view.occluded ? t("점선은 다른 표면에 가린 점입니다.|Dashed ring: hidden behind a surface.|破線は手前の面に隠れた点です。")
+    : t("점을 중심으로 돌려 보세요. 이 장면에서만 유지됩니다.|Rotate around this point. It stays on this frame only.|点を中心に回せます。選択はこのコマだけです。"));
+  const crop = $("detailCrop");
+  crop.hidden = k < 0;
+  if (k >= 0) {
+    const ctx = crop.getContext("2d");
+    ctx.save();
+    ctx.fillStyle = "#081521";
+    ctx.fillRect(0, 0, 144, 144);
+    ctx.drawImage(view.cam, (x + .5) * 640 / w - 24, (y + .5) * 480 / h - 24, 48, 48, 0, 0, 144, 144);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = z ? "#64ffdc" : "#ffd076";
+    ctx.shadowBlur = 3;
+    ctx.shadowColor = "#000";
+    ctx.strokeRect(72 - 960 / w, 72 - 720 / h, 1920 / w, 1440 / h);
+    ctx.restore();
+  }
+  put("probeAction", k < 0 ? t("중앙 선택|Centre|中央を選択")
+    : !z || (mode !== 2 && view.pose.dist <= .64) ? t("초기화|Reset|リセット")
+    : t("3D 확대|Zoom 3D|3D拡大"));
+}
+$("probeAction").onclick = () => {
+  if (!ready || !view.observation?.grid) return;
+  if (view.sampleIndex < 0) {
+    const [, , w, h] = source.shape;
+    view.select(Math.floor(h/2) * w + Math.floor(w/2));
+  } else if (!view.observation.grid[view.sampleIndex] || (view.mode !== 2 && view.pose.dist <= .64))
+    view.home();
+  else {
+    if ($("pictures").dataset.focus === "rgb") resetFocus();
+    if (view.mode === 2) view.mode = 0;
+    view.pose.x = view.pose.y = 0;
+    view.zoom(0.2);
+  }
+};
 function viewText() {
+  probeText();
   const { mode, sampleIndex, observation: obs } = view;
   const overview = bench || view.overview;
   const flow = selected.family === "parcel";
@@ -357,7 +435,8 @@ function viewText() {
   if (bench) put("nameA", t("손목 카메라 점수|Wrist score|手首画像のスコア"));
   else put("nameA", copy.a || "");
   put("keyB", mode === 2 ? words.near : words.rotate);
-  for (const id of ["home", "out", "in"]) $(id).disabled = !ready || mode === 2;
+  for (const id of ["out", "in"]) $(id).disabled = !ready || mode === 2;
+  $("home").disabled = !ready || (mode === 2 && sampleIndex < 0);
   $("lens").disabled = !ready || !copy.second;
   focusText();
   if (!obs) return;
@@ -372,8 +451,7 @@ function viewText() {
         : "",
     );
   else if (sampleIndex >= 0) {
-    const z = obs.grid[sampleIndex];
-    put("pointInfo", z ? words.probe + " " + z : words.blank);
+    put("pointInfo", "");
   } else
     put(
       "pointInfo",
@@ -588,7 +666,7 @@ function play() {
     stop();
     return;
   }
-  view.sampleIndex = -1;
+  if (view.sampleIndex >= 0 || view.emptyHit) view.home();
   if (current === source.frames.length - 1) request(0);
   playing = true;
   restart();
@@ -641,7 +719,7 @@ async function request(i) {
 }
 function seek(i) {
   stop();
-  view.sampleIndex = -1;
+  if (view.sampleIndex >= 0 || view.emptyHit) view.home();
   request(i);
 }
 function keepPicturesInView() {
@@ -690,6 +768,7 @@ async function readFile(key, signal) {
   }
   return new Blob(chunks).arrayBuffer();
 }
+let linkedCell = new URL(location.href).searchParams.get("probe");
 async function load() {
   const key = selected.key + (bench ? "-bench" : "");
   loadToken?.abort();
@@ -704,6 +783,7 @@ async function load() {
   player?.close();
   player = null;
   view.clear();
+  probeText();
   resetFocus();
   lock(true);
   $("wait").hidden = false;
@@ -748,6 +828,9 @@ async function load() {
     want = initial;
     renderSource();
     show(first);
+    const initialPoint = initialCell(linkedCell, key, source.shape[2], source.shape[3]);
+    linkedCell = null;
+    if (initialPoint >= 0) view.select(initialPoint);
   } catch (e) {
     if (loadToken === token) failure(e);
   }

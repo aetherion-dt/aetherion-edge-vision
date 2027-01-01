@@ -11,6 +11,8 @@
   const tr = (en, ko, ja) => [en, ko, ja][locale()] || en;
   const a11y = (element, label) => element.setAttribute("aria-label", label);
   const illustrations = {
+    signs: ["previews/signs-preview.jpg", "AddArt · Rennes", "Vincent Ogloblinsky · AddArt Billboards · CC BY 4.0"],
+    retry: ["industry/usb-pair.jpg", "REBOOT · USB-A", "Owusu Ofori-Ampofo et al. · REBOOT · CC BY 4.0"],
     boardReturn: ["previews/board-preview.jpg", "3D · Ep. 5", "Humanola · CC BY 4.0"],
     handTransfer: ["previews/pieces-preview.jpg", "3D · Ep. 4", "Humanola · CC BY 4.0"],
     industry: ["previews/cable-preview.jpg", "RGB-D · Ep. 2", "Paddy Data · CC BY 4.0"],

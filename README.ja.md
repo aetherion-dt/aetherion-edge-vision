@@ -39,6 +39,24 @@
 
 <sub>画面例 · Humanola, Egocentric Sample · エピソード4の抜粋に3Dの軌跡を表示 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [出典、解析方法と再現手順](docs/motion-stage.md)</sub>
 
+## USBプラグをつかみ損ねたとき、指先はどこにあった？
+
+[2回の動きを比べる](https://vision.atrn.ai/retry.html?lang=ja) · [基準時点と測定方法](research/handling/README.md)
+
+![2回分の手首カメラ映像と同じ時点の深度データ](docs/images/usb.ja.jpg)
+
+指を閉じる信号を基準に、指先の中点とプラグの中心を見比べます。1回目は**左に159.5 px**、2回目は**右に10.5 px**ずれています。奥行き表示でも同じ瞬間を確認できます。遠隔操作で再現した実験で、画像上のずれを実際の移動距離には換算できません。
+
+## 動いたのはカメラ、それともポスター？
+
+[広告の外枠を追跡](https://vision.atrn.ai/signs.html?lang=ja&view=track) · [ポスターの切り替わり](https://vision.atrn.ai/signs.html?lang=ja&view=switch&n=180) · [3Dで柱を動かす](https://vision.atrn.ai/signs.html?lang=ja&view=block) · [測定方法と限界](research/signs/README.md)
+
+[![カメラと広告の間に仮想の柱を置いた場合の見え方を元の画像と3Dで比較](docs/images/signs.ja.jpg)](https://vision.atrn.ai/signs.html?lang=ja&view=block)
+
+切り替わりの比較で **0180番** の画像を見てください。内枠の追跡では正解領域との重なりが **58.0%** ですが、外枠で補正すると **94.5%** になります。3Dでは仮想の柱を動かし、どこが隠れるかを確かめられます。画像に写る面積から、広告を見た人数や注目度を測ることはできません。
+
+<sub>広告の映像に追跡結果と仮想の柱を重ねた画面 · [AddArt Billboards](https://huggingface.co/datasets/vogloblinsky/addart-billboards/tree/5ed4324ced2fe163fcf9a11c7b9ffba2e5b982e7) · © Vincent Ogloblinsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
+
 ## 同じ映像で2つのモデルはどこを見た？
 
 **[4つの現場を比較する ↗](https://vision.atrn.ai/watch.html?lang=ja)**　駐車場の映像の6秒時点で、YOLO26s は人物の候補を2件、RT-DETRv4-S は4件検出しました。「次の違い」を押すと、片方のモデルだけが検出した人物を拡大して表示します。どれも予測値です。7.4秒では YOLO26s が消火栓を人物として検出します。過去に調べた4本の映像から、新たに10秒ずつ切り出しました。

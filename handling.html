@@ -88,6 +88,11 @@
               ><button id="retry" hidden></button>
             </div>
           </div>
+          <div id="probe" hidden>
+            <canvas id="detailCrop" width="144" height="144" aria-hidden="true" hidden></canvas>
+            <div><strong id="probeValue" role="status"></strong><div id="probeHint"></div></div>
+            <button id="probeAction" type="button"></button>
+          </div>
           <section id="allocation" hidden>
             <div id="controlsRank">
               <label for="fraction"
@@ -270,6 +275,7 @@
             <div>
               <h3 id="limitsTitle"></h3>
               <p id="caveat"></p>
+              <p id="probeLimits" hidden></p>
               <p id="origin"></p>
               <p><a id="terms" rel="noopener"></a></p>
               <p id="author"></p>
@@ -277,6 +283,7 @@
           </div>
         </details>
         <nav class="links">
+          <a id="pairLink" href="retry.html"></a>
           <a id="related" href="industry.html#pick"></a
           ><a id="labs" href="https://labs.atrn.ai/vision/"></a>
           <a

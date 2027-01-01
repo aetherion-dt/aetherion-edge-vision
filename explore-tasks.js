@@ -110,6 +110,32 @@ window.demoTasks = [
     ],
   },
   {
+    key: "signs",
+    to: "signs.html",
+    tags: ["tracking"],
+    kind: "study",
+    sources: "p",
+    aliases: "advertising poster billboard outdoor display AddArt DOOH digital signage street frame occlusion housing Rennes virtual post 옥외광고판 옥외광고 디지털 사이니지 기둥 전광판 가림 포스터 옥외 광고 디지털 광고물 屋外広告 看板 デジタルサイネージ ポスター 柱 遮蔽",
+    text: [
+      ["Did the camera move or did the poster change?", "Track a street display across recorded frames and test how a virtual post blocks it in 3D."],
+      ["카메라가 움직였을까요, 광고가 바뀌었을까요?", "거리에서 촬영한 광고판의 테두리를 추적하고 가상의 기둥이 어느 부분을 가리는지 3D로 확인하세요."],
+      ["動いたのはカメラ、それともポスター？", "街頭で撮影した広告の外枠を追い、仮想の柱でどこが隠れるかを3Dで確かめます。"],
+    ],
+  },
+  {
+    key: "retry",
+    to: "retry.html",
+    tags: ["tracking", "channels"],
+    kind: "study",
+    sources: "p",
+    aliases: "REBOOT USB-A robot wrist RGB-D depth gripper grasp manipulation recovery retry insertion 집기 실패 재시도 플러그 손끝 로봇 손목 깊이 把持 つかみ直し ロボット 深度",
+    text: [
+      ["Why did the robot miss the USB plug?", "Play two attempts together. Compare the wrist cameras, then turn both depth views to inspect the gap."],
+      ["로봇은 왜 USB 플러그를 놓쳤을까요?", "두 번의 시도를 나란히 재생합니다. 손목 영상에서 손끝 사이를 확인하고 3D로 돌려 보세요."],
+      ["USBプラグをつかめなかったのはなぜ？", "2回の動作を同時に再生。手元カメラで指先を比べ、3Dで角度を変えて確認します。"],
+    ],
+  },
+  {
     key: "handling",
     to: "handling.html",
     tags: ["tracking", "channels"],
@@ -1625,7 +1651,7 @@ window.demoQuestions = [
   {
     key: "robot",
     ask: ["Did the robot finish the job?", "로봇이 작업을 끝까지 해냈을까요?", "ロボットは作業を完了できた？"],
-    picks: ["industry", "handoff", "handling", "warehouse", "cameraZoom", "zoom"],
+    picks: ["industry", "handoff", "handling", "retry", "warehouse", "cameraZoom", "zoom"],
     words: "robot warehouse automation arm cable logistics pick 로봇 물류 자동화 창고 케이블 ロボット 物流 倉庫 自動化",
   },
   {
@@ -1637,7 +1663,7 @@ window.demoQuestions = [
   {
     key: "compare",
     ask: ["Where do two models disagree?", "두 모델의 판단은 어디서 갈릴까요?", "2つのモデルはどこで違う？"],
-    picks: ["watch", "compare", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
+    picks: ["watch", "compare", "signs", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
     words: "compare comparison versus vs difference differ disagree better best which two both side by side 비교 차이 다른 다르게 다른점 더 좋은 나은 좋나요 두개 比較 違い 差 比べる",
   },
   {

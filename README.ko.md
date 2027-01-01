@@ -39,6 +39,24 @@ AI가 두 손가락 사이에 부품이 있다고 판단할수록 인식 점수�
 
 <sub>화면 예시 · Humanola, Egocentric Sample · 4번 영상 발췌 및 3D 경로 표시 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [출처, 계산 방법과 재현 절차](docs/motion-stage.md)</sub>
 
+## USB 플러그를 놓친 순간, 손끝은 어디에 있었을까요?
+
+[두 시도 나란히 보기](https://vision.atrn.ai/retry.html?lang=ko) · [기준 시점과 측정 방법](research/handling/README.md)
+
+![같은 플러그를 향한 두 시도의 손목 영상과 깊이 표본](docs/images/usb.ko.jpg)
+
+손목 카메라에서 플러그가 두 손끝의 가운데를 기준으로 얼마나 벗어났는지 살펴보세요. 손가락을 오므리는 같은 신호에서 첫 시도는 왼쪽으로 **159.5 px**, 두 번째는 오른쪽으로 **10.5 px** 차이가 납니다. 원격 조작으로 재현한 실험이며 화면에서 잰 거리를 실제 이동 거리로 환산할 수 없습니다.
+
+## 광고가 바뀐 걸까요, 카메라가 움직인 걸까요?
+
+[광고판 추적](https://vision.atrn.ai/signs.html?lang=ko&view=track) · [포스터 교체 비교](https://vision.atrn.ai/signs.html?lang=ko&view=switch&n=180) · [3D에서 기둥 옮기기](https://vision.atrn.ai/signs.html?lang=ko&view=block) · [측정 방법과 한계](research/signs/README.md)
+
+[![카메라와 광고판 사이에 기둥을 세웠을 때 가리는 곳을 보여 주는 원본 사진과 3D 모형](docs/images/signs.ko.jpg)](https://vision.atrn.ai/signs.html?lang=ko&view=block)
+
+광고 교체 화면에서 **0180번** 사진을 보세요. 안쪽 테두리를 따라간 영역은 기준 영역과 **58.0%** 겹칩니다. 바깥 틀을 기준으로 보정하면 **94.5%**까지 높아집니다. 3D에서 가상의 기둥을 옮겨 광고판의 어느 부분이 가려지는지도 확인하세요. 사진에서 보이는 면적만으로 실제 광고를 본 사람 수나 주목도를 알 수는 없습니다.
+
+<sub>광고판 영상에 추적 결과와 가상의 기둥을 표시한 화면 · [AddArt Billboards](https://huggingface.co/datasets/vogloblinsky/addart-billboards/tree/5ed4324ced2fe163fcf9a11c7b9ffba2e5b982e7) · © Vincent Ogloblinsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
+
 ## 두 모델은 같은 영상을 어떻게 볼까요?
 
 **[현장 영상 네 편 비교하기 ↗](https://vision.atrn.ai/watch.html?lang=ko)**　주차장 영상의 6초 지점에서 YOLO26s는 두 곳, RT-DETRv4-S는 네 곳에 사람이 있다고 표시합니다. **다음 차이**를 누르면 한 모델만 찾은 곳을 확대해 볼 수 있습니다. 많이 찾는 쪽이 늘 맞을까요? 7.4초에서는 YOLO26s가 소화전을 사람으로 잘못 인식합니다. 영상은 네 편 모두 원본에서 10초씩 발췌했습니다.
