@@ -2,6 +2,8 @@
 
 **English**　·　[한국어](README.ko.md)　·　[日本語](README.ja.md)
 
+**Watch in 20 seconds:** [Did the robot grab the bar? The AI score is 92, then 3](https://www.youtube.com/shorts/kKvYLC2dEHE)　·　[한국어](https://www.youtube.com/shorts/Zfm5D73BNuQ)　·　[日本語](https://www.youtube.com/shorts/AKlYk4PTcOI)
+
 ## Did the robot drop the bar or miss it?
 
 [**Watch the first attempt**](https://vision.atrn.ai/handling.html?lang=en#miss). The bar is to the right of the fingers, yet the model gives it 92 out of 100. Select **0.4 s later**. The tips meet with nothing between them, and the score falls to 3. Choose **Retry** to see the bar between the fingers.

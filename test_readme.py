@@ -206,6 +206,8 @@ class SearchEntries(TestCase):
                 for href in page.alternates:
                     self.assertTrue(href and href.startswith(base), href)
                     target = urlsplit(href).path.lstrip("/") or "index.html"
+                    if target.endswith("/"):
+                        target += "index.html"
                     self.assertTrue((ROOT / target).is_file(), href)
 
     def test_links_use_the_public_demo_origin(self):

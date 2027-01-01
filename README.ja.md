@@ -2,6 +2,8 @@
 
 [English](README.md)　·　[한국어](README.ko.md)　·　**日本語**
 
+**20秒の動画で見る：** [ロボットは棒をつかめた？AIは92点、0.4秒後は3点](https://www.youtube.com/shorts/AKlYk4PTcOI)　·　[English](https://www.youtube.com/shorts/kKvYLC2dEHE)　·　[한국어](https://www.youtube.com/shorts/Zfm5D73BNuQ)
+
 ## 棒を落とした？ それとも最初からつかめなかった？
 
 [**初回の映像を見る**](https://vision.atrn.ai/handling.html?lang=ja#miss)。棒は指の右側にあるのに、AIのスコアは92点です。**0.4秒後**には指先だけが触れ合い、3点に下がります。**再試行**を選ぶと、今度は指の間に棒が見えます。

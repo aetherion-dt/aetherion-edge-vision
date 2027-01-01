@@ -2,6 +2,8 @@
 
 [English](README.md)　·　**한국어**　·　[日本語](README.ja.md)
 
+**20초 영상으로 보기:** [로봇이 막대를 잡았을까? AI는 92점, 0.4초 뒤엔 3점](https://www.youtube.com/shorts/Zfm5D73BNuQ)　·　[English](https://www.youtube.com/shorts/kKvYLC2dEHE)　·　[日本語](https://www.youtube.com/shorts/AKlYk4PTcOI)
+
 ## 로봇이 막대를 떨어뜨렸을까요, 처음부터 못 잡았을까요?
 
 [**첫 시도**](https://vision.atrn.ai/handling.html?lang=ko#miss)에서 검은 막대가 어디 있는지 보세요. AI는 두 손가락 사이에 막대가 있다고 판단했지만, 실제로는 오른쪽 손가락 바깥에 있습니다. **0.4초 뒤**에는 두 손끝만 맞닿고 인식 점수는 **92점에서 3점**으로 떨어집니다. **다시 잡기**를 누르면 이번에는 막대가 손가락 사이에 끼어 함께 올라옵니다.
