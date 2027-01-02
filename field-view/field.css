@@ -1634,3 +1634,6 @@ body.expanded #buildingDesk{display:none}
 .mark.offset:after{display:none}
 #leadLine{position:absolute;left:0;top:0;height:1.5px;background:#ffaf72;box-shadow:0 0 1px #542916;transform-origin:0 50%}
 #leadLine:before{content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#ffae6f}
+.crContinuity{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.crContinuity button{font-size:13px;min-height:40px}
+.crContinuity span{margin-inline-start:auto}

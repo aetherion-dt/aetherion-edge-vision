@@ -80,7 +80,7 @@ export function crowdStudy(scene,id,time,dark,t,onReturn){
     ]
     const buttons=shots.map(([key,j,budget,mode,label],i)=>button(actions,'crShot'+i,label,()=>{
       stop();step=i
-      Object.assign(settings,{id:key,budget,mode,x:midpoint(scene.marks[j][key])})
+      Object.assign(settings,{id:key,budget,mode,continuity:false,x:midpoint(scene.marks[j][key])})
       k=j;zoom=i===1?'group':'person';viewAction=true;refresh()
     }))
     const controls=add(bar,'div','crControls')
@@ -115,7 +115,7 @@ export function crowdStudy(scene,id,time,dark,t,onReturn){
     const limitsText=[say('1명','1 person','1人'),say('3명','3 people','3人'),say('전체','All','全員')]
     const pickers=limits.map((budget,i)=>{
       const btn=button(graph,'crLimit'+i,'',()=>{
-        stop();step=-1;settings.budget=budget;refresh()
+        stop();step=-1;settings.continuity=false;settings.budget=budget;refresh()
       })
       add(btn,'b','',limitsText[i])
       const line=add(btn,'i')
@@ -124,6 +124,15 @@ export function crowdStudy(scene,id,time,dark,t,onReturn){
       add(btn,'strong','',values[i].toFixed(1)+' ms')
       return btn
     })
+    const compare=add(benchBar,'div','crContinuity')
+    const keep=button(compare,'crKeep',say('3명 연속 추적','Keep tracking · 3','3人を継続追跡'),()=>{
+      stop();step=-1
+      settings.continuity=!(settings.budget===3&&settings.continuity)
+      settings.budget=3
+      refresh()
+    })
+    const delta=add(compare,'span')
+    delta.setAttribute('aria-live','polite')
     const right=add(main,'div','crModel pxBox')
     const screen=add(right,'canvas')
     const viewport=add(right,'div','pxViewport')
@@ -172,6 +181,10 @@ export function crowdStudy(scene,id,time,dark,t,onReturn){
     const desc=add(explain,'p')
     const more=add(panel,'details','crMore')
     const reason=add(more,'summary')
+    add(more,'p','',say(
+      '3명 연속 추적은 선택한 사람을 먼저 분석하고, 남은 자리에 직전 표본에서 자세가 확인된 사람을 우선 배정합니다. 같은 사람의 자세가 두 표본 연속 확인될 때마다 한 쌍으로 셉니다. 빠진 관절은 채우지 않습니다. 그래프의 처리 시간은 기존 크기 순서로 측정했습니다.',
+      'With three slots the selected person comes first. Keep tracking gives the remaining slots to visible people with a pose at the previous sample before ranking by box height. A pair requires a pose for the same person in consecutive samples. Missing joints stay blank. The time chart uses the original size ranking.',
+      '3人を継続追跡では選択した人を優先し、残りの枠は直前に姿勢が確認できた人から割り当てます。同じ人の姿勢が2回連続で確認できるたびに1組と数えます。欠けた関節は補いません。処理時間は元の大きさ順で測定した値です。'))
     add(more,'p','',say(
       '민트색은 3D 자세, 주황색은 자세를 보류한 구간, 회색은 관측 누락 또는 선택 범위 밖입니다. 화면에서 보이는 점을 누르면 대상을 바꿀 수 있습니다. 드래그하면 분석 범위를 옮깁니다.',
       'Mint marks a pose, orange a withheld estimate and grey a missing or out-of-window sample. Select a dot in the recording or drag to move the analysis window.',
@@ -223,6 +236,11 @@ export function crowdStudy(scene,id,time,dark,t,onReturn){
     }
     function refresh(){
       summary=budgetSummary(scene,settings,poses)
+      const active=settings.continuity&&settings.budget===3
+      press(keep,!!active)
+      const base=budgetSummary(scene,{...settings,budget:3,continuity:false},poses)
+      const counts=active?summary:base
+      delta.textContent=say('3명 기준 · 연속 자세','Pairs · 3 slots','3枠の連続姿勢')+' · '+(active?base.links+' → ':'')+counts.links
       select.value=settings.id
       for(const [index,b] of buttons.entries())press(b,step===index)
       for(const [i,b] of pickers.entries())press(b,settings.budget===limits[i])

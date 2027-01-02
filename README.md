@@ -34,6 +34,8 @@ The robot sees a wall. A second camera sees someone walking towards the corner. 
 
 In **Atrium crossing**, a fixed camera records a pedestrian approaching an aisle. Switch B between a simulated robot and two elevated mounts. Try **Departures** to compare the closest passes using the same recorded paths.
 
+In [the three-person replay](https://vision.atrn.ai/field-view/?site=tokyo&lang=en&at=0.7&focus=P01#crowd), choose **Keep tracking · 3**. With P01 selected and the full frame in view, consecutive pose pairs rise from 37 to 45 for the same 144 crop requests. This measures continuity in the clip. It does not score joint accuracy.
+
 In **Shibuya**, open **Crowd poses** and choose one or three pedestrians. Orbit the scene to compare a pose to the source frame. At 3.1 seconds the selected box overlaps a neighbour. The view keeps only the position when joint evidence is weak. [Pose checks and timing](field-view/SOURCES.md#shibuya-pose-comparison)
 
 Open **Songdo** and select **Sidewalk**. At 5.7 s, compare the simulated robot’s location under the tree from above and from street level. Choose a vehicle’s speed plot to find it in the same drone frame. [Recording, source and assumptions](field-view/SOURCES.md#songdo-junction).

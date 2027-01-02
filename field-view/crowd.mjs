@@ -1,5 +1,5 @@
 // A budget limits the number of crops reviewed for pose, not detection.
-// Ranking uses only the current image boxes. Body confidence is checked later.
+// After the selected box, optionally rank recent poses ahead of larger boxes.
 import {clamp} from './sight.mjs'
 
 export function poseSamples(scene){
@@ -21,17 +21,18 @@ export function personBoxes(scene,k){
     id,box,x:midpoint(box),y:(box[1]+box[3])/2,height:heightOf(box)
   }))
 }
-export function cropList(scene,k,{id,budget,mode,x}){
+export function cropList(scene,k,{id,budget,mode,x},previous){
   const all=personBoxes(scene,k)
   const zone=area(x,mode)
   const inside=all.filter(v=>v.x>=zone.left&&v.x<zone.right)
-  inside.sort((p,q)=>Number(q.id===id)-Number(p.id===id)||q.height-p.height||
+  inside.sort((p,q)=>Number(q.id===id)-Number(p.id===id)||
+    (previous ? Number(previous.has(q.id))-Number(previous.has(p.id)) : 0)||q.height-p.height||
     q.box[4]-p.box[4]||(p.id<q.id?-1:1))
   const requested=inside.slice(0,Math.max(0,budget))
   return {all,zone,inside,requested,focus:all.find(v=>v.id===id)}
 }
-export function review(scene,k,settings,results){
-  const crop=cropList(scene,k,settings)
+export function review(scene,k,settings,results,previous){
+  const crop=cropList(scene,k,settings,previous)
   const requested=new Set(crop.requested.map(o=>o.id))
   const ready=new Set(crop.requested.filter(o=>results[o.id]?.[k]).map(o=>o.id))
   const {id}=settings
@@ -41,9 +42,16 @@ export function review(scene,k,settings,results){
   return {...crop,requested,ready,status,body,usable}
 }
 export function budgetSummary(scene,settings,results){
-  const frames=scene.marks.map((_,i)=>review(scene,i,settings,results))
+  const frames=[]
+  let links=0
+  for(let i=0;i<scene.marks.length;i++){
+    const prior=frames[i-1]?.ready
+    const frame=review(scene,i,settings,results,settings.continuity?prior:undefined)
+    for(const id of frame.ready)if(prior?.has(id))links++
+    frames.push(frame)
+  }
   const sum=key=>frames.reduce((n,f)=>n+key(f),0)
-  return {frames,full:sum(f=>f.all.length),asked:sum(f=>f.requested.size),zone:sum(f=>f.inside.length),
+  return {frames,links,full:sum(f=>f.all.length),asked:sum(f=>f.requested.size),zone:sum(f=>f.inside.length),
     poses:sum(f=>f.ready.size),observations:sum(f=>Number(!!f.focus)),shown:sum(f=>Number(f.status==='body'))}
 }
 export function closestEvidence(scene,results,id,k,poseOnly=false){

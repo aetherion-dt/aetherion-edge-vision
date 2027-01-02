@@ -114,3 +114,19 @@ test('benchmark medians and P90 are reproducible from all three CPU passes',()=>
     }
   }
 })
+
+test('continuity uses the preceding observation without filling missing poses',()=>{
+  for(const [site,requests,a,b,links,next] of [['tokyo',144,50,57,37,45],['tallinn',375,228,242,168,205]]){
+    const clip=data(site), poses=poseSamples(clip)
+    const cfg={id:'P01',budget:3,x:480,mode:'all'}
+    const baseline=budgetSummary(clip,cfg,poses)
+    const result=budgetSummary(clip,{...cfg,continuity:true},poses)
+    assert.deepEqual([baseline.asked,result.asked],[requests,requests])
+    assert.deepEqual([baseline.poses,result.poses,baseline.links,result.links],[a,b,links,next])
+    for(const [i,frame]of result.frames.entries()){
+      assert.equal(frame.status,baseline.frames[i].status)
+      assert.ok(frame.requested.size<=3)
+      for(const id of frame.ready)assert.ok(clip.marks[i][id]&&poses[id][i])
+    }
+  }
+})
