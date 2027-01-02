@@ -4,7 +4,9 @@
 :root[data-theme=dark]{--bg:#111d24;--fg:#f3f9fa;--sub:#b6c8cf;--accent:#81dcd0;--line:#364952;color-scheme:dark}
 body{margin:0 auto;background:var(--bg);color:var(--fg);font:16px/1.54 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;max-width:1310px;padding:0 clamp(19px,4.2vw,64px);overflow-wrap:anywhere;word-break:keep-all}
 a{color:var(--accent);text-underline-offset:4px}
-header,figcaption,#actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .top,figcaption,#actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .top{flex-wrap:nowrap}
+@media(min-width:1101px){header .top #demo-menu{display:contents}}
 header{padding:15px 0;border-bottom:1px solid var(--line)}
 header a{color:var(--fg);text-decoration:none;font-size:17px;font-weight:730}
 header span{font-size:14px;color:var(--sub);padding-left:12px;border-left:1px solid var(--line)}

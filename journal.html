@@ -252,6 +252,16 @@
     갱신될 수 있습니다.</small
   >
   <script>
+// The hosted site has recorded examples and no local event service.
+if (location.hostname === 'vision.atrn.ai') {
+  const url = new URL('review.html', location.href)
+  const incoming = new URLSearchParams(location.search)
+  for (const key of ['lang','theme']) {
+    if (incoming.has(key)) url.searchParams.set(key,incoming.get(key))
+  }
+  url.searchParams.set('source','local-edge')
+  location.replace(url.href)
+} else {
     const $ = (id) => document.getElementById(id);
     const labels = {
       zone: "중앙 구역",
@@ -495,5 +505,6 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     };
     load().catch(error);
+}
   </script>
 </html>

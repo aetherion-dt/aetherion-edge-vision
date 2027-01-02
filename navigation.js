@@ -60,6 +60,11 @@ window.brief = (node, text, control) => {
         "M3 5h13v14H3zM16 10l5-3v10l-5-3zM7 12h5M9.5 9v6",
       ],
       [
+        "street",
+        ["360° street view", "차량 주변 3D", "車両周辺の3D表示"],
+        "M4 13l2-6h12l2 6v5H4z M4 13h16 M7 16h1 M16 16h1 M6 18v2 M18 18v2",
+      ],
+      [
         "explore",
         ["Explore demos", "데모 찾기", "デモを探す"],
         "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
@@ -627,6 +632,7 @@ window.brief = (node, text, control) => {
     index: "./",
     scene: "./?view=compare",
     "field-view": "field-view/",
+    street: "street/",
     "motion-stage": "motion-stage/?clip=exchange",
     "motion-board": "motion-stage/transfer.html?task=return",
     "motion-stage/hands": "motion-stage/hands.html?case=2"
@@ -822,7 +828,14 @@ window.brief = (node, text, control) => {
   }
   function label() {
     const locale = ["en", "ko", "ja"][language()];
-    if (!stage) get("firstStep").textContent = firstSteps[current]?.[language()] || "";
+    if (!stage) {
+      const example = query.get("source") === "local-edge" && ["wall", "review"].includes(current);
+      get("firstStep").textContent = example
+        ? t("Recorded examples. Live monitoring and event logs require the local server.",
+          "공개 예시를 재생합니다. 실시간 관제와 기기별 이벤트 기록은 로컬 서버에서 볼 수 있습니다.",
+          "サンプルを再生します。ライブ監視と機器の履歴にはローカルサーバーが必要です。")
+        : firstSteps[current]?.[language()] || "";
+    }
     const projectTitle = t(
       "← Aetherion Open Source",
       "← 에테리온 오픈소스",
@@ -853,7 +866,7 @@ window.brief = (node, text, control) => {
       const [url, search] = path.split("?");
       const params = new URLSearchParams(search);
       params.set("lang", locale);
-      if (stage || url.includes("motion-stage/") || url.includes("field-view/"))
+      if (stage || url.includes("motion-stage/") || url.includes("field-view/") || url.includes("street/"))
         params.set("theme", area.hasAttribute("light") ? "light" : "dark");
       const target = url + "?" + params;
       if (a.getAttribute("href") !== target) a.setAttribute("href", target);
@@ -973,7 +986,9 @@ window.brief = (node, text, control) => {
     if (stage !== "field-view") document.head.append(shell);
     const host = document.body, nativeBrand = original.querySelector(".brand");
     const sync = () => {
-      const light = !host.classList.contains("dark") && host.dataset.theme !== "dark";
+      const light = stage === "street"
+        ? getComputedStyle(doc).colorScheme !== "dark"
+        : !host.classList.contains("dark") && host.dataset.theme !== "dark";
       area.toggleAttribute("light",light);
       const next = get(selectedPage() + "-link");
       if (next && next !== active) {
@@ -986,7 +1001,7 @@ window.brief = (node, text, control) => {
     };
     // The 3D viewers own their language and theme controls.
     const observer = new MutationObserver(sync);
-    observer.observe(doc,{attributes:true,attributeFilter:["lang"]});
+    observer.observe(doc,{attributes:true,attributeFilter:["lang","data-theme"]});
     observer.observe(host,{attributes:true,attributeFilter:["data-theme","class","data-motion-task"]});
     original.addEventListener("change", event => {
       if (event.target.tagName === "SELECT") {
