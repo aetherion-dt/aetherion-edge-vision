@@ -120,7 +120,7 @@
   const route = path => {
     const u = new URL(path, document.baseURI);
     u.searchParams.set("lang", root.lang);
-    if (path.startsWith("motion-stage/"))
+    if (path.startsWith("motion-stage/") || path.startsWith("street/"))
       u.searchParams.set("theme", root.classList.contains("day") ? "light" : "dark");
     return path.split(/[?#]/)[0] + u.search + u.hash;
   };
@@ -226,6 +226,7 @@
     $("vsOpen").href = preview.href = route(path);
     $("vsAll").href = route("explore.html?topic=" + selected.id);
     $("vsOwn").href = route("explore.html?topic=own");
+    $("vsStreet").href = route("street/");
     $("vsSurvey").href = route("explore.html?topic=all");
     $("vsStudy").href = route("./?view=compare#researchNow");
     for (const a of $("vsCards").children) a.href = route(tasks.get(a.dataset.key).to);
@@ -275,6 +276,7 @@
       link.append(image, info, icon(icons.open));
       return link;
     }));
+    $("vsStreet").textContent = tr("Around the car in 3D", "차량 주변 3D", "車の周囲を3Dで見る");
     $("vsSurvey").textContent = tr("Browse all demos", "전체 데모 보기", "すべてのデモ");
     $("vsStudy").textContent = tr("Studies & measurements", "실험 결과와 측정 자료", "実験結果と測定データ");
     $("vsSources").textContent = tr("Preview credits ↗", "미리보기 출처 ↗", "プレビューの出典 ↗");

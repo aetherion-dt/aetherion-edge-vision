@@ -221,7 +221,7 @@
     if (personal() && row.key === "zoom")
       dest.searchParams.set("input", input === "camera" ? "camera" : "file");
     dest.searchParams.set("lang", document.documentElement.lang);
-    if (path.startsWith("motion-stage/"))
+    if (path.startsWith("motion-stage/") || path.startsWith("street/"))
       dest.searchParams.set("theme", document.documentElement.classList.contains("day") ? "light" : "dark");
     link.href = path.split(/[?#]/)[0] + dest.search + dest.hash;
     const info = el("span", "xInfo");

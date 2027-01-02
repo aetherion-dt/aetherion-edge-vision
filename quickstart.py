@@ -12,7 +12,7 @@ PUBLIC = set(json.loads((ROOT / "public-files.json").read_text()))
 
 def public_path(url):
     name = unquote(urlsplit(url).path).lstrip("/") or "index.html"
-    if name == "motion-stage/":
+    if name in ("motion-stage/", "street/"):
         name += "index.html"
     if name not in PUBLIC:
         return None
@@ -22,6 +22,10 @@ def public_path(url):
     if file.parent == ROOT / "research" / "signs" and file.suffix in (".mjs", ".json", ".css", ".csv"):
         return file
     if file.parent == ROOT / "research" / "signs" / "frames" and file.suffix == ".webp":
+        return file
+    if name.startswith("street/") and (
+        file.suffix in {".css", ".html", ".mjs", ".jpg", ".json", ".mp4"} or name == "street/data/LICENSE"
+    ):
         return file
     if name.startswith("motion-stage/") and (
         file.suffix in {".css", ".html", ".js", ".mjs", ".jpg", ".json", ".png", ".mp4", ".txt", ".wasm"}

@@ -4,6 +4,8 @@
 
 **25초 영상으로 보기:** [AI가 두 손을 찾았다는데, 왼손은 어디로 갔을까?](https://www.youtube.com/shorts/wUpR6jIPyIU)　·　[English](https://www.youtube.com/shorts/Qqx1u2SXpvo)　·　[日本語](https://www.youtube.com/shorts/HOsMqemLnFU)
 
+[**오른쪽 앞에서 사라진 자전거, 어디로 갔을까요?**](https://vision.atrn.ai/street/?lang=ko) 2.2초 뒤의 장면을 돌려 보고 후방 영상과 대조해 보세요. 라이다를 함께 쓰면 위치 추정이 어떻게 달라지는지도 볼 수 있습니다.
+
 ## 로봇이 막대를 떨어뜨렸을까요, 처음부터 못 잡았을까요?
 
 [**첫 시도**](https://vision.atrn.ai/handling.html?lang=ko#miss)에서 검은 막대가 어디 있는지 보세요. AI는 두 손가락 사이에 막대가 있다고 판단했지만, 실제로는 오른쪽 손가락 바깥에 있습니다. **0.4초 뒤**에는 두 손끝만 맞닿고 인식 점수는 **92점에서 3점**으로 떨어집니다. **다시 잡기**를 누르면 이번에는 막대가 손가락 사이에 끼어 함께 올라옵니다.

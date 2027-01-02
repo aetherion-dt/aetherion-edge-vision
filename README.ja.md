@@ -4,6 +4,8 @@
 
 **20秒の動画で見る：** [AIは両手を見つけた。では左手はどこ？](https://www.youtube.com/shorts/HOsMqemLnFU)　·　[English](https://www.youtube.com/shorts/Qqx1u2SXpvo)　·　[한국어](https://www.youtube.com/shorts/wUpR6jIPyIU)
 
+[**右前から消えた自転車はどこへ？**](https://vision.atrn.ai/street/?lang=ja) 2.2秒後の場面を回して後方映像と見比べ、LiDARを併用すると推定位置がどう変わるか確かめられます。
+
 ## 棒を落とした？ それとも最初からつかめなかった？
 
 [**初回の映像を見る**](https://vision.atrn.ai/handling.html?lang=ja#miss)。棒は指の右側にあるのに、AIのスコアは92点です。**0.4秒後**には指先だけが触れ合い、3点に下がります。**再試行**を選ぶと、今度は指の間に棒が見えます。

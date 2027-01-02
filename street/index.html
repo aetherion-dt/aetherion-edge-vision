@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the bicycle go? · Aetherion Edge Vision</title>
+<meta name="description" content="Compare eight recorded camera views with a 3D reconstruction of a German street. Follow a bicycle from front to rear using FZI-AURA camera and LiDAR data.">
+<meta property="og:title" content="Where did the bicycle go? · Aetherion Edge Vision">
+<meta property="og:image" content="https://vision.atrn.ai/street/cover.jpg">
+<meta property="og:url" content="https://vision.atrn.ai/street/">
+<meta property="og:description" content="Rotate the scene at 2.2 seconds, check the rear camera and compare two tracking methods.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://vision.atrn.ai/street/">
+<link rel="stylesheet" href="street.css">
+<script type="importmap">{"imports":{"three":"../motion-stage/assets/vendor/three.module.js"}}</script>
+<script type="module" src="street.mjs"></script>
+</head>
+<body>
+<header><a id="home" href="../">← &nbsp; Edge Vision</a><span>Aetherion</span>
+<select aria-label="Language / 언어 / 言語" id="lang"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select></header>
+<main>
+<section>
+<div class="lead">
+<div id="eyebrow">Germany &nbsp; / &nbsp; Camera + LiDAR</div>
+<h1 id="question">Where did the bicycle go?</h1>
+<p id="story">The rider slips out of the front camera. Turn the scene around at 2.2 seconds, then check the rear view.</p>
+<div id="actions">
+<button data-look="orbit" id="orbit">Explore in 3D</button>
+<button data-look="photo" id="photo">Rear camera</button>
+</div>
+<div id="loader"><div id="status" role="status"></div><progress hidden max="100" value="0" aria-labelledby="status"></progress></div>
+</div>
+<figure>
+<video id="film" poster="cover.jpg" src="orbit.mp4" playsinline controls preload="none" muted aria-label="Compare two styles on one orbit"></video>
+<figcaption><b id="movie">A single moment from every angle</b><span>60 s &nbsp; / &nbsp; 1080p</span></figcaption>
+<span id="hint">The car is frozen at 1.0 s. Only the viewpoint moves. Silent, Korean labels.</span>
+</figure>
+</section>
+<article>
+<div><small>01 &nbsp; / &nbsp; 2.2 s</small><h2 id="h1">Behind the car, on the right</h2><p id="p1"></p></div>
+<div><small>02 &nbsp; / &nbsp; 8.5 s</small><h2 id="h2">Check the track</h2><p id="p2"></p>
+<button data-look="track" id="track">Compare positions →</button></div>
+<div><small>03 &nbsp; / &nbsp; FZI-AURA</small><h2 id="h3">What is measured?</h2><p id="p3"></p>
+<a id="docs" href="https://github.com/aetherion-dt/aetherion-edge-vision/tree/main/street">Methods and code ↗</a></div>
+</article>
+</main>
+<footer>
+<a href="https://huggingface.co/datasets/fzi-forschungszentrum-informatik/FZI-AURA">FZI-AURA 1.0.3</a> · Rupert Polley et al., FZI Forschungszentrum Informatik
+<br><span id="license">Adapted frames, point samples, reconstructed surfaces, tracks and film</span> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+</footer>
+</body></html>

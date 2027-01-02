@@ -4,6 +4,8 @@
 
 **Watch in 20 seconds:** [AI found both hands. So where is the left one?](https://www.youtube.com/shorts/Qqx1u2SXpvo)　·　[한국어](https://www.youtube.com/shorts/wUpR6jIPyIU)　·　[日本語](https://www.youtube.com/shorts/HOsMqemLnFU)
 
+[**Where did the bicycle go?**](https://vision.atrn.ai/street/?lang=en) Turn the street at 2.2 s and check the rear camera. Compare tracking with images alone and with LiDAR.
+
 ## Did the robot drop the bar or miss it?
 
 [**Watch the first attempt**](https://vision.atrn.ai/handling.html?lang=en#miss). The bar is to the right of the fingers, yet the model gives it 92 out of 100. Select **0.4 s later**. The tips meet with nothing between them, and the score falls to 3. Choose **Retry** to see the bar between the fingers.

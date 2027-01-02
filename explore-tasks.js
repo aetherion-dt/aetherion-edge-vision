@@ -318,6 +318,19 @@ window.demoTasks = [
     ],
   },
   {
+    key: "street",
+    to: "street/",
+    tags: ["vehicle"],
+    kind: "saved",
+    sources: "p",
+    aliases: "FZI-AURA bicycle cyclist lidar 3D car orbit 자전거 라이다 차량 주행 후방 카메라 시점 自転車 後方カメラ 車載 走行",
+    text: [
+      ["Where did the bicycle go?", "Turn a recorded street in 3D, check the rear camera and compare two position estimates."],
+      ["자전거가 어디로 사라졌을까요?", "주행 장면을 3D로 돌려 보고 후방 영상과 두 가지 위치 추정 결과를 비교합니다."],
+      ["自転車はどこへ消えた？", "走行シーンを3Dで回して、後方映像と2種類の推定位置を見比べます。"],
+    ],
+  },
+  {
     key: "truck",
     to: "evidence.html?frame=112",
     tags: ["vehicle"],
@@ -1663,7 +1676,7 @@ window.demoQuestions = [
   {
     key: "compare",
     ask: ["Where do two models disagree?", "두 모델의 판단은 어디서 갈릴까요?", "2つのモデルはどこで違う？"],
-    picks: ["watch", "compare", "signs", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
+    picks: ["watch", "compare", "street", "signs", "truck", "side", "pairpose", "warehouse", "transfer", "fusion", "pixelread", "triopose"],
     words: "compare comparison versus vs difference differ disagree better best which two both side by side 비교 차이 다른 다르게 다른점 더 좋은 나은 좋나요 두개 比較 違い 差 比べる",
   },
   {
@@ -1699,7 +1712,7 @@ window.demoQuestions = [
   {
     key: "vehicle",
     ask: ["How well does it find vehicles?", "차량은 얼마나 잘 찾을까요?", "車両はどこまで見つかる？"],
-    picks: ["truck", "cars", "park", "cameras", "dual"],
+    picks: ["street", "truck", "cars", "park", "cameras", "dual"],
     words: "",
   },
   {
