@@ -76,7 +76,7 @@ html[data-vision-start], html[data-vision-start] body, html.day[data-vision-star
 }
 #vsAreas {
   margin: 16px 0 20px;
-  gap: clamp(12px, 2.9cqw, 40px);
+  gap: clamp(10px, 1.55cqw, 29px);
   border-bottom: 1px solid var(--vs-line);
 }
 #vsAreas button {
@@ -260,7 +260,7 @@ html[data-vision-start], html[data-vision-start] body, html.day[data-vision-star
   #vsOwn svg { width: 16px; }
   #vsAreas { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); margin: 8px 0 14px; gap: 6px; border: 0; }
   #vsAreas button { grid-column: span 2; }
-  #vsAreas button:nth-last-child(-n+2) { grid-column: span 3; }
+  #vsAreas button:nth-last-child(-n+2) { grid-column: span 2; }
   #vsAreas .vs-long { display: none; }
   #vsAreas .vs-short { display: block; }
   #vsAreas button {

@@ -443,3 +443,27 @@ Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen · [REBOOT](
 広告の映像に追跡結果と仮想の柱を重ねた画面 · [AddArt Billboards](https://huggingface.co/datasets/vogloblinsky/addart-billboards/tree/5ed4324ced2fe163fcf9a11c7b9ffba2e5b982e7) · © Vincent Ogloblinsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 [IMG_2426 · IMG_2428 · IMG_9928](../research/signs/README.md) · [WebP](../research/signs/frames/) · [JPEG](previews/signs-preview.jpg)
+
+## カメラの視野比較
+
+[NavWareSet](previews/field-corner.jpg) · [2台の映像](previews/field-corner.mp4) · [シカゴ](previews/field-chicago.jpg) · [渋谷](previews/field-tokyo.jpg) · [タリン工科大学](previews/field-campus.jpg) · [ローザンヌ](previews/field-market.jpg) · [フリック](previews/field-frick.jpg) · [駐車場](previews/field-parking.jpg) · [松島](previews/field-songdo.jpg) · [屋内ドローン](previews/field-flight.jpg)
+
+Fonod et al., [Songdo Traffic v3](https://doi.org/10.5281/zenodo.24528900) · Rosner et al., [Multimodal dataset for indoor 3D drone tracking](https://doi.org/10.1038/s41597-025-04521-y), *Scientific Data* **12**, 257 (2025) · [DPJAIT](https://doi.org/10.5281/zenodo.14748573) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [3D + RGB](../field-view/SOURCES.md#songdo-junction)
+
+縮小した撮影映像と同時刻の3Dモデルを並べました。NavWareSetとタリン工科大学の資料はCC BY 4.0、シカゴと渋谷の映像はCC BY-SA 4.0に従います。[出典、編集内容、地図の帰属表示](../field-view/SOURCES.md)をご覧ください。
+
+[バス停](previews/field-depot.jpg) · [MEVA, Kitware, Inc. & IARPA](../field-view/SOURCES.md#mutc-bus-shelter) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[屋上カメラ](previews/field-sion.jpg) · [Gilbert Maître, PTZcalDB](https://doi.org/10.23728/b2share.1474166f2e024413a181089253d58a83) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [©swisstopo](../field-view/SOURCES.md#sion-rooftop)
+
+[ロビー横断](previews/field-atrium.jpg) · [TBDLab Admin, CMU · Set 2](https://doi.org/10.1184/R1/25745987.v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [3D](../field-view/SOURCES.md#atrium-crossing)
+
+[横断歩道の配送ロボット](previews/field-tallinn.jpg) · [Sillerkiil · Tallinn 2022 · adapted](../field-view/SOURCES.md#tallinn-crossing) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Republic of Estonia Land and Spatial Development Board · Orthophotos & elevation data 2022](https://geoportaal.maaruum.ee/opendata-licence).
+
+[物流倉庫の死角](previews/field-warehouse.jpg) · [Awasthi et al. · THUIL · MD21 · adapted](../field-view/SOURCES.md#an-indoor-drone-and-a-worker) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[3つのレンズで見た駐車場](previews/field-lenses.jpg) · [Vasileiadis, Savva & Kyrkou · KIOS · Waypoint 2 · adapted](../field-view/SOURCES.md#three-lenses-on-a-drone) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[JB3D · Dortmund](previews/field-plaza.jpg) · [Hermann et al. · 2026 · adapted](../field-view/SOURCES.md#dortmund-entrance-plaza) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[車載カメラとLiDARによる再構成、画風の変換](previews/field-drive.jpg) · [同じ道を2つの画風で比較](previews/field-styles-drive.jpg) · [Rupert Polley et al. · FZI Forschungszentrum Informatik · FZI-AURA 1.0.3](../field-view/SOURCES.md#a-car-with-eight-cameras) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

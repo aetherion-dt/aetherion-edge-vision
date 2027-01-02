@@ -55,6 +55,11 @@ window.brief = (node, text, control) => {
         "M3 11 12 3l9 8v9H3z M9 20v-7h6v7",
       ],
       [
+        "field-view",
+        ["Camera blind spots", "카메라 사각지대", "カメラの死角"],
+        "M3 5h13v14H3zM16 10l5-3v10l-5-3zM7 12h5M9.5 9v6",
+      ],
+      [
         "explore",
         ["Explore demos", "데모 찾기", "デモを探す"],
         "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
@@ -425,6 +430,11 @@ window.brief = (node, text, control) => {
       "멀리 있는 사람을 찾은 뒤 계속 따라갈 수 있는지 보세요.",
       "検出か追跡を選択 → 遠くの人物を確認"
     ],
+    "field-view": [
+      "Replay both views and compare coverage in 3D",
+      "두 카메라를 재생하고 3D에서 시야가 달라지는 곳을 찾아보세요.",
+      "2つの映像を再生し、3Dで視野を比べてください。"
+    ],
     "motion-stage/transfer": [
       "Follow both hands, hide one track and compare a pickup with a release.",
       "한 손을 가려 보고, 물체를 든 순간과 놓은 순간을 비교하세요.",
@@ -616,6 +626,7 @@ window.brief = (node, text, control) => {
   const routes = {
     index: "./",
     scene: "./?view=compare",
+    "field-view": "field-view/",
     "motion-stage": "motion-stage/?clip=exchange",
     "motion-board": "motion-stage/transfer.html?task=return",
     "motion-stage/hands": "motion-stage/hands.html?case=2"
@@ -842,7 +853,7 @@ window.brief = (node, text, control) => {
       const [url, search] = path.split("?");
       const params = new URLSearchParams(search);
       params.set("lang", locale);
-      if (stage || url.includes("motion-stage/"))
+      if (stage || url.includes("motion-stage/") || url.includes("field-view/"))
         params.set("theme", area.hasAttribute("light") ? "light" : "dark");
       const target = url + "?" + params;
       if (a.getAttribute("href") !== target) a.setAttribute("href", target);
@@ -858,7 +869,7 @@ window.brief = (node, text, control) => {
     // groups the visitor has opened independently.
     const leads = new Map([
       ["motion","motion-board"], ["robot","industry"], ["compare","scene"],
-      ["channels","dispatch"], ["safety","focus"], ["ppe","focus"],
+      ["coverage","field-view"], ["channels","dispatch"], ["safety","focus"], ["ppe","focus"],
       ["fire","plume"], ["people","zoom"], ["tracking","field"], ["fall","pose"],
     ]);
     let previous = get("motion-board-link").closest("details");
@@ -959,7 +970,7 @@ window.brief = (node, text, control) => {
       @media(max-width:398px) {
         [data-vision-section] header :is(.handsLink,.mast a) {font-size:11px;padding-inline:4px}
       }`;
-    document.head.append(shell);
+    if (stage !== "field-view") document.head.append(shell);
     const host = document.body, nativeBrand = original.querySelector(".brand");
     const sync = () => {
       const light = !host.classList.contains("dark") && host.dataset.theme !== "dark";
@@ -973,7 +984,7 @@ window.brief = (node, text, control) => {
       if (nativeBrand) nativeBrand.href = prefix + "?lang=" + doc.lang + "&theme=" + (light ? "light" : "dark");
       label();
     };
-    // The motion viewers own their language and theme controls.
+    // The 3D viewers own their language and theme controls.
     const observer = new MutationObserver(sync);
     observer.observe(doc,{attributes:true,attributeFilter:["lang"]});
     observer.observe(host,{attributes:true,attributeFilter:["data-theme","class","data-motion-task"]});

@@ -26,6 +26,38 @@ AI가 두 손가락 사이에 부품이 있다고 판단할수록 인식 점수�
 
 <sub>화면 예시 · REBOOT · Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou, Joseph Thekinen · 손목 영상 발췌 및 분석 영역 표시 · [원본과 이용 조건](media/SOURCES.ko.md) · [분석 방법과 재현 절차](research/handling/README.md)</sub>
 
+## 모퉁이 너머의 사람을 먼저 본 카메라는 어느 쪽일까요?
+
+[![로봇이 모퉁이로 다가갈 때 두 카메라에 찍힌 같은 순간](media/previews/field-corner.jpg)](field-view/README.md)
+
+로봇 앞에는 벽만 보입니다. 다른 카메라에는 모퉁이로 다가오는 사람이 보입니다. 로봇 화면에 사람의 몸이 처음 보일 때 멈춰 보세요. 두 번째 카메라를 돌리면 이번에는 복도 어디가 보이지 않을까요? 시카고 드론 영상에서는 고가도로 아래로 사라진 차가 다시 나타나더라도 같은 차량인지 확인할 수 없는 구간을 따로 표시합니다.
+
+**로비 횡단**에서 고정 카메라와 가상 로봇이 보행자를 보는 시점을 비교해 보세요. **출발 비교**를 누르면 실제 보행 경로는 그대로 두고 로봇만 늦게 출발시킬 수 있습니다.
+
+**시부야 횡단보도**에서 **군중 속 3D 동작**을 열고 한 사람을 골라 보세요. 영상에서 팔짱을 낀 모습이 옆에서 보면 어떨까요? 3.1초에 두 사람이 겹치면 관절 위치를 확신하기 어려워 위치만 표시합니다. [자세를 표시하는 기준과 처리 시간](field-view/SOURCES.md#shibuya-pose-comparison)
+
+**송도 교차로**에서 **보도 확대**를 누르고 5.7초로 옮겨 보세요. 드론에서 가려진 가상 배송로봇이 지상 카메라에서는 보입니다. 속도 그래프를 누르면 같은 시각에 해당 차량이 어디에 있었는지도 확인할 수 있습니다. [영상과 차량 기록, 가정한 조건](field-view/SOURCES.md#songdo-junction)
+
+**버스 정류장**에서 9.9초에 카메라 B를 승강장 안으로 바꿔 보세요. 지붕에 가렸던 승객이 보입니다. **시옹 옥상**에서는 카메라 높이를 6m 높였을 때 어느 지붕 너머까지 보이는지 단면으로 확인할 수 있습니다. [정류장 영상](field-view/SOURCES.md#mutc-bus-shelter) · [옥상 사진과 측량 자료](field-view/SOURCES.md#sion-rooftop)
+
+‘실내 드론’에서 51.96초에 멈춰 보세요. 두 카메라에 드론이 한 대씩 보이지만 서로 다른 기체입니다. ‘4대 전체’를 선택하면 각 기체의 위치를 계산해 모션캡처 기록과 대조할 수 있습니다. [실내 비행 기록과 측정 방법](field-view/SOURCES.md#four-camera-drone-recording)
+
+**드론과 지게차**에서 운전석 지붕이 나무에 가려지는 순간을 찾으세요. **고정물**로 바꾸면 제자리에 서 있는 주황색 통이 [화면에서 329픽셀 움직이는 이유](field-view/SOURCES.md#dortmund-entrance-plaza)를 확인할 수 있습니다.
+
+**배송 로봇**에서 [탈린의 횡단보도](field-view/SOURCES.md#tallinn-crossing)를 확인하세요. **가림 확대**를 누르면 신호등 기둥과 보행자 뒤로 로봇이 가려진 두 순간을 한 프레임씩 비교할 수 있습니다. A는 촬영본, B는 모의 화면입니다.
+
+[차량 주변 3D](field-view/README.md#around-the-car) · 차량이 자전거를 추월하는 순간, 옆 카메라에서 사라진 자전거는 어느 화면에 보일까요? [FZI-AURA 주행 기록](field-view/SOURCES.md#a-car-with-eight-cameras)의 카메라 8대와 지붕 라이다 2대로 거리를 재구성했습니다. 같은 장면에서 실제 영상과 3D를 겹쳐 보고, AI가 자전거를 놓치는 순간도 확인할 수 있습니다.
+
+[주행 장면 화풍 비교](field-view/README.md#street-in-motion)에서 경계선을 밀어 같은 자전거가 어떻게 보이는지 살펴보세요. 주행을 멈춰도 카메라는 차 주위를 돕니다. 2.2초에서 **오른쪽 뒤**를 선택하면 실제 영상과 3D 모델을 같은 각도에서 비교할 수 있습니다.
+
+[![두 화풍으로 본 같은 거리](media/previews/field-styles-drive.jpg)](field-view/README.md#street-in-motion)
+
+[물류창고의 사각지대](field-view/SOURCES.md#an-indoor-drone-and-a-worker) · 카메라 두 대가 촬영한 사진과 3D 장면을 겹쳐 보세요. 드론의 실제 비행 경로를 따라가며 적재함이 언제 시야를 가리는지 확인할 수 있습니다.
+
+[광각·줌·열화상으로 본 주차장](field-view/SOURCES.md#three-lenses-on-a-drone) · **광각·줌·열화상**에서 주차된 차를 한 대 골라 다른 렌즈에도 찍혔는지 확인하세요. 보행자가 어느 화면에서 먼저 사라지는지도 비교할 수 있습니다.
+
+[카메라 시야 분석 실행 방법](field-view/README.md) · [측정 방법과 한계, 자료 출처](field-view/SOURCES.md)
+
 ## 물건을 내려놓고 언제 손을 뗐을까요?
 
 [첫 화면](https://vision.atrn.ai/?lang=ko)에서 주제 다섯 가지를 살펴보거나 [도마 내려놓기](https://vision.atrn.ai/motion-stage/transfer.html?lang=ko&task=return)를 바로 열어 보세요. 동작 화면 세 곳에서 왼쪽 메뉴로 이동할 수 있습니다. 화면이 좁을 때는 **☰ 전체 메뉴**를 누르세요.

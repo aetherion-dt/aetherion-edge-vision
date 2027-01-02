@@ -20,13 +20,36 @@ class Detector:
 
     def __call__(self, image):
         h, w = image.shape[:2]
+        if not min(h, w):
+            raise ValueError("Empty image")
         ratio = 640 / max(h, w)
         sw, sh = round(w*ratio), round(h*ratio)
         x, y = (640-sw)//2, (640-sh)//2
         square = np.full((640, 640, 3), 114, np.uint8)
         square[y:y+sh, x:x+sw] = cv2.resize(image, (sw, sh))
         blob = cv2.dnn.blobFromImage(square, 1/255, swapRB=True)
-        rows = self.net.run(None, {self.net.get_inputs()[0].name: blob})[0][0].T
+        output = self.net.run(None, {self.net.get_inputs()[0].name: blob})[0][0]
+        if output.ndim != 2:
+            raise ValueError(f"Expected detection matrix, got {output.shape}")
+        # End-to-end exports contain one row per box, already suppressed.
+        if output.shape[1] == 6 and output.shape[0] != len(self.names) + 4:
+            result = []
+            for a, b, c, d, confidence, label in output:
+                if (not np.isfinite([a,b,c,d,confidence,label]).all() or
+                        confidence < self.threshold or label not in self.classes or
+                        label != int(label) or not 0 <= label < len(self.names)):
+                    continue
+                if c <= a or d <= b:
+                    continue
+                box = np.clip([(a-x)/sw,(b-y)/sh,(c-x)/sw,(d-y)/sh],0,1)
+                if box[2] > box[0] and box[3] > box[1]:
+                    result.append([self.names[int(label)],round(float(confidence),3),
+                                   *[round(float(n), 4) for n in box]])
+            return result
+        if output.shape[0] != len(self.names) + 4:
+            raise ValueError(f"Unrecognized detection matrix {output.shape}")
+        rows = output.T
+        rows = rows[np.isfinite(rows).all(axis=1)]
         labels = rows[:, 4:].argmax(axis=1)
         result = []
         for cls in self.classes:

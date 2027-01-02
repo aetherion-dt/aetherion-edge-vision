@@ -11,6 +11,24 @@
   const tr = (en, ko, ja) => [en, ko, ja][locale()] || en;
   const a11y = (element, label) => element.setAttribute("aria-label", label);
   const illustrations = {
+    busShelter: ["previews/field-depot.jpg", "MEVA · MUTC", "Kitware, Inc. & IARPA · CC BY 4.0"],
+    sionMast: ["previews/field-sion.jpg", "PTZcalDB", "Gilbert Maître · CC BY 4.0 · ©swisstopo"],
+    streetSurround: ["previews/field-drive.jpg", "3D · FZI-AURA", "FZI Forschungszentrum Informatik · Polley et al. · CC BY-SA 4.0"],
+    streetStyles: ["previews/field-styles-drive.jpg", "3D · FZI-AURA", "FZI Forschungszentrum Informatik · Polley et al. · CC BY-SA 4.0"],
+    warehouseFlight: ["previews/field-warehouse.jpg", "3D · MD21", "THUIL · Awasthi et al. · CC BY 4.0"],
+    droneLenses: ["previews/field-lenses.jpg", "3D · H20T", "KIOS · Vasileiadis et al. · CC BY 4.0"],
+    dronePlaza: ["previews/field-plaza.jpg", "3D · LiDAR", "JB3D · Hermann et al. · CC BY 4.0"],
+    tallinnRobot: ["previews/field-tallinn.jpg", "3D · 25 fps", "Sillerkiil · CC BY-SA 4.0 · Maa- ja Ruumiamet"],
+    canopySight: ["previews/field-songdo.jpg", "Open City", "Fonod et al. · CC BY 4.0 · © OSM"],
+    dronePair: ["previews/field-flight.jpg", "3D · Vicon", "Rosner et al. · CC BY 4.0"],
+    lobbyCrossing: ["previews/field-atrium.jpg", "CMU · 3D", "TBDLab Admin · CC BY 4.0"],
+    streetDepth: ["previews/field-market.jpg", "RGB-D", "CrowdBot v2 · CC BY 4.0"],
+    ringTracks: ["previews/field-frick.jpg", "3D", "Espadaler-Clapés et al. · CC BY 4.0 · © OSM"],
+    lotFlight: ["previews/field-parking.jpg", "3D", "Lukas Sevcik · CC BY 4.0"],
+    fieldCoverage: ["previews/field-corner.jpg", "3D · A/B", "NavWareSet · CC BY 4.0"],
+    indoorSight: ["previews/field-campus.jpg", "IFC · PTZ", "SmartlivingEPC · CC BY 4.0"],
+    rampGap: ["previews/field-chicago.jpg", "Open City", "Sea Cow · CC BY-SA 4.0 · © OSM"],
+    streetRobot: ["previews/field-tokyo.jpg", "Open City", "Basile Morin · CC BY-SA 4.0 · © OSM"],
     signs: ["previews/signs-preview.jpg", "AddArt · Rennes", "Vincent Ogloblinsky · AddArt Billboards · CC BY 4.0"],
     retry: ["industry/usb-pair.jpg", "REBOOT · USB-A", "Owusu Ofori-Ampofo et al. · REBOOT · CC BY 4.0"],
     boardReturn: ["previews/board-preview.jpg", "3D · Ep. 5", "Humanola · CC BY 4.0"],
@@ -39,6 +57,7 @@
   illustrations.flame = illustrations.smoke;
   illustrations.watch = ["watch/G423.jpg", "G423", illustrations.split[2]];
   const icons = {
+    coverage: "M3 5h13v14H3zM16 10l5-3v10l-5-3zM7 12h5M9.5 9v6",
     motion: "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10",
     robot: "M3 20h10M6 20v-6l6-7M4 13l6-8 4-1 5 4-2 3-5-4M16 14l1-3 4 1 1 3M6 16v.1",
     safety: "M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM9 12l2 2 4-5",
@@ -221,7 +240,7 @@
     if (personal() && row.key === "zoom")
       dest.searchParams.set("input", input === "camera" ? "camera" : "file");
     dest.searchParams.set("lang", document.documentElement.lang);
-    if (path.startsWith("motion-stage/") || path.startsWith("street/"))
+    if (path.startsWith("motion-stage/") || path.startsWith("street/") || path.startsWith("field-view/"))
       dest.searchParams.set("theme", document.documentElement.classList.contains("day") ? "light" : "dark");
     link.href = path.split(/[?#]/)[0] + dest.search + dest.hash;
     const info = el("span", "xInfo");
@@ -722,7 +741,7 @@
   });
   new MutationObserver(() => {
     const theme = document.documentElement.classList.contains("day") ? "light" : "dark";
-    for (const a of grid.querySelectorAll('a[href^="motion-stage/"]')) {
+    for (const a of grid.querySelectorAll('a[href^="motion-stage/"],a[href^="field-view/"]')) {
       const url = new URL(a.href);
       url.searchParams.set("theme", theme);
       a.href = url.href;

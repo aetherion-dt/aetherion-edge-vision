@@ -26,6 +26,38 @@
 
 <sub>画面例はREBOOTの手首画像に分析枠を追加。Nana Yaw Owusu Ofori-Ampofo、Samira Ebrahimi Kahou、Joseph Thekinen。 [出典と利用条件](media/SOURCES.ja.md) · [分析手順と再現方法](research/handling/README.md)</sub>
 
+## 曲がり角の歩行者を先に捉えたのは、どちらのカメラ？
+
+[![曲がり角に近づくロボットと同じ瞬間の二つの映像](media/previews/field-corner.jpg)](field-view/README.md)
+
+ロボットの正面には壁しか映っていません。もう一台には、角に近づく人の姿が映っています。ロボットの映像に人の一部が見えた瞬間に止めてみましょう。もう一台の向きを変えると、廊下のどこが死角になるでしょうか。シカゴのドローン映像では、高架の下に消えた車と、再び現れた車が同一かどうか判断できない区間を区別しています。
+
+**ロビー横断**では、固定カメラと仮想ロボットの両方から歩行者を観察します。**出発を比較**を押すと、記録された歩行経路はそのままでロボットの出発だけを遅らせることができます。
+
+**渋谷交差点**で「群衆の3D姿勢」を開き、歩行者を選びます。映像の中で腕を組む人を横から見るとどうなるでしょうか。3.1秒で2人が重なると、関節の位置を十分に確かめられないため位置だけを表示します。[姿勢の判定条件と処理時間](field-view/SOURCES.md#shibuya-pose-comparison)
+
+**松島交差点**で「歩道を拡大」を選んで5.7秒に進めます。上空からは木に隠れる仮想の配送ロボットが、地上カメラからは見えます。速度グラフを選ぶと、同時刻の車両の位置を確認できます。[出典と計算の前提](field-view/SOURCES.md#songdo-junction)
+
+**バス停**では9.9秒でカメラBを乗り場の中に切り替え、屋根の下の人を確認します。**シオンの屋上**ではカメラを6 m高くしたときの見通しと、元の高さで撮影した写真を比べられます。[バス停の映像](field-view/SOURCES.md#mutc-bus-shelter) · [屋上の写真と測量資料](field-view/SOURCES.md#sion-rooftop)
+
+「屋内ドローン」の51.96秒で、2台のカメラが捉えたのは別々の機体です。「全4台」に切り替え、推定した位置を[モーションキャプチャの記録](field-view/SOURCES.md#four-camera-drone-recording)と比べてみましょう。
+
+「ドローンとフォークリフト」で屋根が木に隠れる瞬間を探します。「固定物」に替えると、置いたままのごみ箱が[画面では329ピクセル動いた理由](field-view/SOURCES.md#dortmund-entrance-plaza)が分かります。
+
+「配送ロボット」で[タリンの横断歩道](field-view/SOURCES.md#tallinn-crossing)を開き、「遮蔽を拡大」を押すと、信号柱と歩行者で視界が遮られた2つの場面をコマ送りで比較できます。Aは実写、Bは仮想カメラです。
+
+[車両周辺の3D表示](field-view/README.md#around-the-car) · 車が自転車を追い越すとき、右前方から消えた自転車はどこに映るでしょうか。[FZI-AURAの走行記録](field-view/SOURCES.md#a-car-with-eight-cameras)に含まれるカメラ8台と屋根のLiDAR 2台のデータで街路を再構成しました。実写と3Dを重ね合わせ、AIが自転車を見逃す場面も確認できます。
+
+[走行シーンの画風比較](field-view/README.md#street-in-motion)で境界線を動かし、同じ自転車の見え方を比べます。再生を止めてもカメラは車の周囲を回ります。2.2秒で**右後方**を選ぶと、実写と3Dモデルを同じ角度で比較できます。
+
+[![同じ道を2つの画風で比較](media/previews/field-styles-drive.jpg)](field-view/README.md#street-in-motion)
+
+[物流倉庫の死角](field-view/SOURCES.md#an-indoor-drone-and-a-worker) · 2台のカメラで撮った写真と3Dを重ねて比較できます。ドローンの実際の飛行経路をたどり、荷箱で作業者が見えなくなる瞬間を確認します。
+
+[3つのレンズで見た駐車場](field-view/SOURCES.md#three-lenses-on-a-drone) · **広角・ズーム・熱画像**で車を選び、ほかのレンズに同じ車が映っているか確かめます。歩行者が先に消える画面も比較できます。
+
+[カメラの視野を比較する手順](field-view/README.md) · [測定方法と限界、資料の出典](field-view/SOURCES.md)
+
 ## 手を離したのはいつ？
 
 [トップページ](https://vision.atrn.ai/?lang=ja)で5つのテーマから選ぶか、[まな板を下ろす場面](https://vision.atrn.ai/motion-stage/transfer.html?lang=ja&task=return)を直接開けます。3つの動作画面は左のメニューで移動できます。画面が狭い場合は左上の **☰** を押します。

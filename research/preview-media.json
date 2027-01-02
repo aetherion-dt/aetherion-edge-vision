@@ -104,6 +104,146 @@
         "research/signs/frames/IMG_2426-frame-0012.webp",
         "research/signs/observations.json"
       ]
+    },
+    {
+      "file": "media/previews/field-campus.jpg",
+      "sha256": "003ba4a3b23484989201f5e981bee382c7d481e6f51850ecc9adbae03b6de01f",
+      "derivedFrom": [
+        "field-view/data/campus.json",
+        "field-view/data/floors.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-chicago.jpg",
+      "sha256": "65b47402ed15ff6641b16db432597d5a571deedc14f2dc6a6866b21017bbc71a",
+      "derivedFrom": [
+        "field-view/data/chicago.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-corner.jpg",
+      "sha256": "a619559aa70b6b26f7dd3df370ec92170736339c5d462bf480d1021e809d9057",
+      "derivedFrom": [
+        "field-view/data/corner.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-corner.mp4",
+      "sha256": "ec5caf0b0479ec2e53f23da0f4d35ff2864a29ab08bbc8f44b09e4252eae287e",
+      "derivedFrom": [
+        "field-view/data/corner.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-tokyo.jpg",
+      "sha256": "13b23a14b9a22afb41fa81ee7d4701f8b39fe09432db044850467796caaade5c",
+      "derivedFrom": [
+        "field-view/data/tokyo.json",
+        "media/crowd.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/field-frick.jpg",
+      "sha256": "88a4b3fe9145c9f5d4dbeda86ea76c8685ee618ff38a42a2a09ecc965a4a5e3c",
+      "derivedFrom": [
+        "field-view/data/frick.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-market.jpg",
+      "sha256": "d8126378444d19c848817fc1060e07653220295e21916c2604acf485da53084a",
+      "derivedFrom": [
+        "field-view/data/market.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-parking.jpg",
+      "sha256": "4b9eed7d52ed8955bc1a8cc71ecdaf3fc6a3ddf11a913cf29a5ea1c976752d0d",
+      "derivedFrom": [
+        "field-view/data/parking.json",
+        "media/aerial.mp4"
+      ]
+    },
+    {
+      "file": "media/previews/field-flight.jpg",
+      "sha256": "a4fdd66cea50098960e84a8898daee194ff490e0f7dbc1f70e1620a2e6c62312",
+      "derivedFrom": [
+        "field-view/data/flight.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-songdo.jpg",
+      "sha256": "b9ba85277d4204f56e78df7b13bc25d485a73f09e0561722c6869d49bc03f0eb",
+      "derivedFrom": [
+        "field-view/data/songdo.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-depot.jpg",
+      "sha256": "3030c83512455a485283e27909b145ed1169890914accdc9e08b8fda4a3142cb",
+      "derivedFrom": [
+        "field-view/data/depot.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-sion.jpg",
+      "sha256": "02da32e2f3ac497c43b89f888463bf75a3af8a51b70db152fb2be1d4e48b19cc",
+      "derivedFrom": [
+        "field-view/data/sion.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-atrium.jpg",
+      "sha256": "9ab03d38c038b11ed59690c865dd21fd42f1ea9f64d09cf8d95193adcc2c5e02",
+      "derivedFrom": [
+        "field-view/data/atrium.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-plaza.jpg",
+      "sha256": "910275cdf927f46b84e1611ee9046d698bfb6822072dc001bed7e4f269575f91",
+      "derivedFrom": [
+        "field-view/data/plaza.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-tallinn.jpg",
+      "sha256": "4b67a7d9d27d52e8fbdbe71bfb5b115f4ef7d22ef2a20668fae63b35dfaab007",
+      "derivedFrom": [
+        "field-view/data/tallinn.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-lenses.jpg",
+      "sha256": "6dededf56fbb54b43bc7f0bfb1ab61f4ef5478f781e3b0205eaecb52cafbed0a",
+      "derivedFrom": [
+        "field-view/data/lenses.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-warehouse.jpg",
+      "sha256": "a8fdb9f77752dfb04416aa56297e14a0f4b898bee7224c6818d891ab543687ed",
+      "derivedFrom": [
+        "field-view/data/warehouse.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-drive.jpg",
+      "sha256": "c613cecca3c95de9f5d51cf2a44b88f78805f6fcde1001be4eb6e186c9949099",
+      "derivedFrom": [
+        "street/data/aura.json",
+        "street/data/aura-vision.json",
+        "street/data/aura-flow.json"
+      ]
+    },
+    {
+      "file": "media/previews/field-styles-drive.jpg",
+      "sha256": "37435eb57563cb13f0537ade2d169f8d9479a69160c6d98a03eff637629a6171",
+      "derivedFrom": [
+        "street/data/aura.json",
+        "street/data/aura-vision.json",
+        "street/data/aura-flow.json"
+      ]
     }
   ],
   "sources": {
@@ -123,6 +263,28 @@
     "motion-stage/assets/workbench/transfer.json": "227d14b789bc52cf1cf8ec8c59e8f8166ac0aa6f08f8d4b03981165ea74fc0d0",
     "outputs/home-compare.json": "3542bc7bdc505734a643d427d9048b8ff74c70e43eee75c27d6a52ed96c17c87",
     "research/signs/frames/IMG_2426-frame-0012.webp": "5e5a5a4c2b85b60ef23880c21927f859c52fda8ebb46708891c08fe7bc8309f2",
-    "research/signs/observations.json": "5894686c4a6c26f050a5d494f73961a410ef5fbac0baee4f3138ae3894bab967"
+    "research/signs/observations.json": "5894686c4a6c26f050a5d494f73961a410ef5fbac0baee4f3138ae3894bab967",
+    "field-view/data/campus.json": "ccffff9652e54fad836fd06cdb0fc846f1e523776682ab60a53ca0c5024c129e",
+    "field-view/data/chicago.json": "382c4037876e7d5346b52768f19e8abe698a96dece1896193898d72e6c58f090",
+    "field-view/data/corner.json": "9fe2c385e368f75c24150d02f1f4a16f2390fe3cc4a4325e4258dae262217c85",
+    "field-view/data/tokyo.json": "f72d6d434df6df898b8457f852fc6ce994af0ce441c24e75d27e78b18d881a9d",
+    "media/crowd.mp4": "f59b39b531a8d97b3f17830abf4a782217f031f3b01db0551fbe800bbc4e1e8e",
+    "field-view/data/floors.json": "654c10e17dfc4b332f3720a28f1050756fdf5929a591a502b0350bcfbc7ae7e4",
+    "field-view/data/frick.json": "9c1fcc995d5f7dc8f4d16ab59bf1840fc9367c2f6222e569071bfec7441f30a0",
+    "field-view/data/market.json": "7937ab061baa59658ece5cd32f7d4ae16dd54dded8ed43cf86e0d7a8fd9d0d0b",
+    "field-view/data/parking.json": "fa1fc0a4d8e2fa6cb12b660ff49196d6afb60c65b42e3e8aca4cee1d0dcbedd8",
+    "media/aerial.mp4": "ad0aca190313657e6a5b557df18b50c78281d0df41cee58589a1bf876e36aaec",
+    "field-view/data/flight.json": "9811bdb111aa707c1ad6de14c2b53a09090868ffb3a88960207f889e699e77a0",
+    "field-view/data/songdo.json": "14260b8980258f585a8d5aa408f680f7d8bb5033dc615f5f28fb8f30f4aa8c58",
+    "field-view/data/depot.json": "9281dd6b6fc0a4a887c14db4dd093cf1e5ac0e90de4b11f9514e73f76139bdda",
+    "field-view/data/sion.json": "219e6ba5449b788c5c4ec27540566a91ea5a4a2712cddf83baae049aea781de3",
+    "field-view/data/atrium.json": "53caf58a1cb131789c8d3a8ff9709e836d19eedefc22fc941cd192dd3569647d",
+    "field-view/data/plaza.json": "903819527235888a5218dd89962569ec106361acd04a0d8da3ebc3aa9d0e121d",
+    "field-view/data/tallinn.json": "4833710ef8d0698de5a78952c47f24bede2cfafb97b8da4c81978431dbcd69eb",
+    "field-view/data/lenses.json": "a44384df94e110da7a6da424bb8b5c87f1f1e201b658d4c64e190079d781ff29",
+    "field-view/data/warehouse.json": "f1936dfd9cb8988e1ee6e56b4a7837ac63f72a814329eca9bf7a0a7fbeed7be1",
+    "street/data/aura.json": "1d8b449faaebcc7404a6b38606e244eaf6d89ae3b25c64cd874203fb3289e847",
+    "street/data/aura-vision.json": "d94716f2b2e7df3462cf8f8c1654dd5e9eea526f2124f420f588d221398e12f9",
+    "street/data/aura-flow.json": "6070d1d5067c1823309a04d93683450cf0c2c615729a8a3ab20ac0c075033aeb"
   }
 }

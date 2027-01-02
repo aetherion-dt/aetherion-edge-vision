@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta name="open-city" content="https://city.atrn.ai/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Camera coverage in 3D · Aetherion Edge Vision</title>
+<meta name="description" content="Replay recorded robot and drone views beside Open City streets and an IFC floor plan. Compare camera coverage, occlusion and unconfirmed tracks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007566'/%3E%3Cpath d='M6 24 16 6l10 18-10-5Z' fill='white'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vision.atrn.ai/field-view/">
+<meta property="og:url" content="https://vision.atrn.ai/field-view/">
+<meta property="og:title" content="Camera coverage in 3D · Aetherion Edge Vision">
+<meta property="og:image" content="https://vision.atrn.ai/media/previews/field-tallinn.jpg">
+<link rel="stylesheet" href="field.css">
+<script type="importmap">{"imports":{"three":"../motion-stage/assets/vendor/three.module.js"}}</script>
+</head>
+<body data-vision-section="field-view">
+<header>
+ <div class="top wrap">
+  <a id="home" href="../"><svg class="field-brand" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 26 15 5l4 7-4 7-3-2-5 9zm9 0h17L21 13l-4 7 2 3h-5z"/></svg>Edge Vision</a>
+  <i class="slash" aria-hidden="true"></i><b class="product" data-t="product"></b>
+  <div class="tools">
+   <button id="about" data-ic="book" data-label="about"><span data-t="about"></span></button>
+   <label class="lang"><span data-ic="globe"></span><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></label>
+   <button class="round" id="theme" data-label="theme"></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="nav-wrap"><button id="allSites" aria-haspopup="dialog" data-label="allSites" data-ic="album"></button><nav id="scenarios" data-label="scenarios"></nav><button id="locations" data-ic="map" data-label="locations"><span data-t="locations"></span></button></div>
+ <section class="intro">
+  <div><h1 id="headline"></h1><div class="scene-help"><p id="guide"></p><p data-t="watchHelp" id="watchHelp"></p><p id="autoGuide"></p></div></div>
+  <div class="intro-tools">
+   <a id="backCity" hidden></a>
+   <button id="walk" class="outline" data-ic="clapper"><span data-t="walk"></span><b id="shortTour" aria-hidden="true"></b><b id="shortStop" aria-hidden="true"></b></button>
+   <div class="pair switch" id="pair"><button id="single" data-set="1" data-label="one"><span data-t="one"></span></button><button id="double" data-set="2" data-label="two"><span data-t="two"></span></button><button id="relay" aria-pressed="false"></button></div>
+  </div>
+ </section>
+ <section id="desk" aria-label="3D">
+  <div id="buildingDesk" hidden>
+   <strong id="storeyRef"></strong>
+   <span id="storeyScope"></span>
+   <button id="buildingOpen" aria-haspopup="dialog"></button>
+  </div>
+  <div id="depotDesk" hidden>
+   <strong class="cam-b">B</strong>
+   <div class="switch"><button id="roadSide"></button><button id="platform"></button></div>
+   <span id="aligned"></span>
+   <button id="clockStudy" aria-haspopup="dialog"></button>
+  </div>
+  <div id="lobbyDesk" hidden>
+   <label for="lobbyAngle" class="cam-b">B</label><select id="lobbyAngle"></select>
+   <output id="lobbyDistance"></output>
+   <button id="lobbyOpen" aria-haspopup="dialog"></button>
+  </div>
+  <div id="board">
+   <canvas id="scene" aria-hidden="true"></canvas>
+   <div class="stage" id="stage">
+    <div id="viewport" tabindex="0" role="application" data-label="canvasLabel"></div>
+    <div class="stage-head">
+     <div class="switch glass"><button id="perspective" data-label="perspective">3D</button><button id="plan" data-t="plan"></button></div>
+     <button id="layers" class="glass" data-label="layers" data-ic="layers"><span data-t="layers"></span></button>
+     <button class="glass" id="slice" hidden></button>
+     <button class="glass" id="scope" hidden></button>
+     <button id="tune" class="glass" data-ic="sliders" data-label="tune"><span data-t="tune"></span></button>
+    </div>
+    <div id="trackTags" hidden></div>
+    <div id="pins" aria-hidden="true">
+     <span id="pinA" class="pin cam-a">A</span><span id="pinB" class="pin cam-b">B</span>
+     <span id="probePin" hidden></span>
+     <span id="lastPoint" hidden><b></b><small></small></span>
+     <span id="forecast" hidden></span>
+     <span id="leadLine" hidden></span>
+     <span id="marker" class="mark"><span></span></span>
+    </div>
+    <div class="stage-nav glass">
+     <button id="in" data-label="zoomin" data-ic="plus"></button>
+     <button id="out" data-label="zoomout" data-ic="minus"></button>
+     <button id="lock" data-label="focus" data-ic="target"></button>
+     <button id="reset" data-label="reset" data-ic="home"></button>
+     <button id="expand" data-label="expand" data-ic="expand"></button>
+    </div>
+    <div class="stage-foot">
+     <button class="glass" hidden id="releaseProbe" data-label="unpin"></button>
+     <div class="glass" id="inSight" hidden>
+      <button id="count-person"><span></span><b></b></button>
+      <button id="count-vehicle"><span></span><b></b></button>
+      <button id="count-robot"><span></span><b></b></button>
+     </div>
+     <div id="key" class="legend glass"><span><i class="sw-a"></i>A</span><span id="keyB"><i class="sw-b"></i>B</span><span><i class="sw-wall"></i><span data-t="wall"></span></span><span><i class="sw-off"></i><span data-t="outside"></span></span></div>
+     <button class="glass" id="credit" data-label="credit"></button>
+    </div>
+    <div id="layerbox" class="popover" hidden>
+     <button class="x" data-dismiss data-label="close" data-ic="close"></button>
+     <h3 data-t="layers"></h3>
+     <label><input type="checkbox" id="heat" checked><span data-t="heat"></span></label>
+     <label><input type="checkbox" id="route" checked><span data-t="route"></span></label>
+     <label><input type="checkbox" id="reference" checked><span data-t="reference"></span></label>
+     <label><input type="checkbox" id="cloud"><span data-t="cloud"></span></label>
+     <label><input type="checkbox" id="synthetic" checked><span data-t="synthetic"></span></label>
+     <small id="layerhint" data-t="referenceHint"></small>
+    </div>
+    <div id="tuneBox" class="popover" hidden>
+     <div class="adjust-head"><h3 data-t="tune"></h3>
+      <div class="switch"><button id="chooseA">A</button><button id="chooseB">B</button></div>
+      <button data-dismiss data-label="close" data-ic="close"></button>
+     </div>
+     <p id="lensName"></p>
+     <div class="mTools"><button id="suggestB" data-ic="compare"><span data-t="compareB"></span></button>
+      <button id="drivePanel" data-t="rotation"></button></div>
+     <button id="position" data-ic="map"><span data-t="position"></span></button>
+     <label><span data-t="pan"></span><input id="pan" type="range" min="-180" max="180" step="1"><output for="pan"></output></label>
+     <label><span data-t="tilt"></span><input id="tilt" type="range" min="-45" max="60" step="1"><output for="tilt"></output></label>
+     <label><span data-t="zoom"></span><input id="zoom" type="range" min="1" max="4" step=".01"><output for="zoom"></output></label>
+     <label><span data-t="alt"></span><input id="alt" type="range" min="-25" max="50" step="1"><output for="alt"></output></label>
+     <div class="adjust-foot"><button id="follow" data-t="follow"></button><button id="neutral" data-ic="reset" data-label="neutral"><span data-t="neutral"></span></button></div>
+     <small data-t="virtual"></small>
+    </div>
+    <div class="cue" id="placeCue" hidden role="status"><strong></strong><button id="cancelPlace" data-ic="close" data-label="close"></button></div>
+    <div id="load" role="status"><i></i><span data-t="loading"></span></div>
+    <div class="cue" id="cue" hidden><strong></strong><button id="cueNext" data-ic="forward" data-label="next"></button><button id="cueStop" data-ic="close" data-label="close"></button></div>
+   </div>
+   <div class="feed" id="feedA" data-eye="0">
+    <canvas id="aFilm"></canvas>
+    <div class="feed-top"><strong class="cam-a">A</strong><span id="aTitle"></span><button id="aMax" data-label="feedMax" data-ic="expand"></button></div>
+    <span class="feed-foot" id="aTag"></span>
+    <button id="walkPeek" hidden></button>
+    <button id="crowdOpen" hidden aria-haspopup="dialog"></button>
+    <button id="crossingOpen" aria-haspopup="dialog" hidden></button>
+    <button id="pixelRun" data-label="pixelTitle" data-t="pixels" hidden></button>
+    <button id="depthPeek" data-label="depthTitle" data-t="depth" hidden></button>
+   </div>
+   <div class="feed" id="feedB" data-eye="1">
+    <canvas id="bFilm"></canvas>
+    <div class="feed-top"><strong class="cam-b">B</strong><span id="bTitle"></span><button id="bMax" data-label="feedMax" data-ic="expand"></button></div>
+    <span class="feed-foot" id="bTag"></span>
+    <button id="poseZoom" hidden data-label="inspect" data-ic="target"><span data-t="inspect"></span></button>
+    <button id="tryB" hidden data-ic="plus"><span data-t="addB"></span></button>
+   </div>
+   <div id="cutScreen" hidden>
+    <div class="blind-icon" aria-hidden="true"></div>
+    <span id="cutTrack"></span><strong id="cutCause"></strong>
+   </div>
+   <div id="cutCard" hidden>
+    <div><strong id="cutReason"></strong><button id="filmOnly" aria-pressed="false"></button></div>
+    <div id="cutPath" aria-hidden="true"><div id="cutBand"></div><i id="cutHead"></i></div>
+    <div><span id="cutMetric"></span><button id="cutForward"></button></div>
+   </div>
+  </div>
+  <div id="status">
+   <div class="target"><i class="orange"></i><select id="target" data-label="target"></select></div>
+   <div class="readout"><span id="seeA"></span><span id="seeB"></span></div>
+   <button id="watch" data-ic="eye" data-label="watchNote" aria-pressed="false"><span data-t="watch"></span></button>
+   <button type="button" data-label="compareB" id="coverage"><span id="coverCaption"></span><strong id="coverVal">—</strong><small id="extra"></small><i aria-hidden="true">›</i></button>
+  </div>
+  <div class="transport">
+   <div class="clock">
+    <button id="play" class="play" data-label="play" data-ic="play"></button>
+    <div><span id="elapsedLabel" data-t="elapsed"></span><strong id="elapsed">00:00.0</strong><small id="duration"></small></div>
+    <select id="rate" data-label="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+   </div>
+   <div class="scrubber">
+    <div class="trackrow" aria-hidden="true"><span>A</span><span id="bandLabel">B</span></div>
+    <div class="strip">
+     <canvas id="band"></canvas>
+     <span id="playhead"></span>
+     <input id="time" type="range" min="0" max="6" step="0.001" value="0" data-label="seek">
+    </div>
+   </div>
+   <div class="events" id="events"></div>
+   <div id="turns" hidden>
+    <button id="lastTurn" data-ic="back" data-label="lastTurn"></button>
+    <div><b id="turnNow"></b><small id="turnHint"></small></div>
+    <button id="nextTurn" data-ic="forward" data-label="nextTurn"></button>
+   </div>
+  </div>
+ </section>
+ <section id="traffic" hidden></section>
+ <section class="insight">
+  <article><div class="eyebrow"><i></i><span id="noteTitle"></span></div>
+   <h2 id="note"></h2><p id="explain"></p>
+   <p class="estimates" id="poseNote" hidden></p>
+   <div class="inline"><button id="drill" data-ic="forward"></button><button id="checkModel" data-ic="compare" data-t="checkModel"></button></div>
+  </article>
+  <article>
+   <div class="eyebrow" id="rangeLabel"></div>
+   <div id="bars"></div>
+   <p id="denom"></p>
+   <div class="inline"><button id="sweep" data-ic="map" data-t="sweep"></button><button id="compareB" data-ic="compare" data-t="compareB"></button><button id="motor" data-ic="lens" data-t="rotation"></button><button id="restoreB" data-ic="reset" data-t="undoAim" hidden></button></div>
+  </article>
+ </section>
+ <section class="more">
+  <button id="optics" data-ic="lens"><span data-t="optics"></span></button>
+  <button id="upload" data-ic="map"><span data-t="upload"></span></button>
+  <button id="export" data-ic="download"><span data-t="export"></span></button>
+  <button id="limits" data-ic="book"><span data-t="limits"></span></button>
+ </section>
+ <footer><div id="attribution"></div><a id="return" href="../" data-t="return"></a></footer>
+</main>
+<dialog id="info"><div class="dialogtop"><h2 id="dialogTitle"></h2><button id="close" data-ic="close" data-label="close"></button></div><div id="dialogBody"></div></dialog>
+<div id="announce" role="status" class="sr"></div>
+<script src="../navigation.js"></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

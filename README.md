@@ -26,6 +26,38 @@ The wrist score estimates whether material appears between the fingers. A lift n
 
 <sub>Screenshot adapted from REBOOT by Nana Yaw Owusu Ofori-Ampofo, Samira Ebrahimi Kahou and Joseph Thekinen. Wrist frame with analysis overlay. [Sources and license terms](media/SOURCES.md) · [Methods and reproduction](research/handling/README.md)</sub>
 
+## Which camera sees the pedestrian first?
+
+[![Two views of the same moment as a robot approaches a blind corner](media/previews/field-corner.jpg)](field-view/README.md)
+
+The robot sees a wall. A second camera sees someone walking towards the corner. Pause on the first partial detection, then turn the second camera to find out which part of the corridor drops out of view. The Chicago drone study explores a different failure mode. A car disappears under a ramp, and the viewer leaves the returning trace unconfirmed.
+
+In **Atrium crossing**, a fixed camera records a pedestrian approaching an aisle. Switch B between a simulated robot and two elevated mounts. Try **Departures** to compare the closest passes using the same recorded paths.
+
+In **Shibuya**, open **Crowd poses** and choose one or three pedestrians. Orbit the scene to compare a pose to the source frame. At 3.1 seconds the selected box overlaps a neighbour. The view keeps only the position when joint evidence is weak. [Pose checks and timing](field-view/SOURCES.md#shibuya-pose-comparison)
+
+Open **Songdo** and select **Sidewalk**. At 5.7 s, compare the simulated robot’s location under the tree from above and from street level. Choose a vehicle’s speed plot to find it in the same drone frame. [Recording, source and assumptions](field-view/SOURCES.md#songdo-junction).
+
+In **Bus stop**, change the street camera at 9.9 seconds and see who is under the shelter. In **Sion rooftop**, raise a virtual mast and compare the sightline with the original photo. [Bus recordings](field-view/SOURCES.md#mutc-bus-shelter) · [Rooftop photos and survey](field-view/SOURCES.md#sion-rooftop)
+
+In **Indoor drones**, stop at 51.96 seconds. Both cameras have a detection, but each sees a different aircraft. Switch to all four and compare the recovered locations with the [motion-capture record](field-view/SOURCES.md#four-camera-drone-recording).
+
+In **Drone & forklift**, follow the cab until leaves block it. Select the fixed orange bin to see [why 329 pixels of apparent motion correspond to only 11 cm of estimated drift](field-view/SOURCES.md#dortmund-entrance-plaza).
+
+In **Delivery robot**, compare the [Tallinn dashcam and the 3D crossing](field-view/SOURCES.md#tallinn-crossing). Open **Zoom in** to inspect the gaps caused by a signal pole and a passing pedestrian, one frame at a time.
+
+[Around the car](field-view/README.md#around-the-car) · Follow one cyclist as a car passes. Check the original image, change to the reconstructed street and compare the image detections with projected 3D boxes. The [FZI-AURA recording](field-view/SOURCES.md#a-car-with-eight-cameras) includes eight cameras and two roof LiDARs.
+
+Move the divider across a cyclist in [two renderings of the same instant](field-view/README.md#street-in-motion). In **Art**, the camera circles the car independently of the replay clock. Choose **Rear right** at 2.2 seconds to compare the captured image with a stylised 3D view.
+
+[![Street in motion](media/previews/field-styles-drive.jpg)](field-view/README.md#street-in-motion)
+
+[Warehouse visibility](field-view/SOURCES.md#an-indoor-drone-and-a-worker) · Compare a real photo with a 3D view, look behind the crates and see when a flying camera would lose the worker.
+
+[One drone, three cameras](field-view/SOURCES.md#three-lenses-on-a-drone) · In **Wide, zoom, thermal**, select a vehicle in the parking model. Check which other cameras recorded a mark at the same position, then follow a pedestrian past the thermal image boundary.
+
+[Run the camera study](field-view/README.md) · [Measurements, assumptions and media terms](field-view/SOURCES.md)
+
 ## When did the hands let go?
 
 Start with the [five demo topics](https://vision.atrn.ai/?lang=en) or go directly to the [cutting board replay](https://vision.atrn.ai/motion-stage/transfer.html?lang=en&task=return). The navigation stays available across the three motion views. On a narrow screen use **All demos**.

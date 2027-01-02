@@ -22,6 +22,20 @@
       ],
     },
     {
+      id: "coverage",
+      title: ["Camera blind spots", "카메라 사각지대", "カメラの死角"],
+      icon: "M3 5h13v14H3zM16 10l5-3v10l-5-3zM7 12h5M9.5 9v6",
+      keys: ["fieldCoverage", "tallinnRobot", "streetSurround", "streetStyles", "warehouseFlight", "dronePlaza", "droneLenses", "busShelter", "canopySight", "sionMast", "dronePair", "rampGap", "streetDepth", "lobbyCrossing", "indoorSight", "streetRobot", "ringTracks", "lotFlight"],
+      category: ["Two recordings & a 3D map", "동시 촬영 영상 두 편과 3D 지도", "2つの実写映像と3D地図"],
+      action: ["Compare views", "두 시야 비교하기", "視野を比べる"],
+      poster: "previews/field-corner.jpg", movie: "previews/field-corner.mp4",
+      story: [
+        "A wall blocks the robot’s view. Pause as a foot appears, then check the fixed camera at the same time. Move the camera in 3D to test a different angle.",
+        "벽 뒤에서 발이 보일 때 멈춰 보세요. 고정 카메라에는 언제부터 사람이 보였을까요? 3D에서 카메라를 옮겨 사각지대가 어떻게 달라지는지도 확인할 수 있습니다.",
+        "壁の奥から足が見えたら一時停止。固定カメラにはいつから映っていたでしょうか。3Dでカメラを移動して死角の変化も確認できます。",
+      ],
+    },
+    {
       id: "robot",
       title: ["Robots & logistics", "로봇·물류", "ロボット・物流"],
       icon: "M3 21h10v-3H3zM6 18V9l7-5 3 4-6 4v6M15 7l4 4m-5 5 3-5h4l1 5M7 10h.1",
@@ -83,6 +97,23 @@
   ];
   // Each card opens the depicted task, including its initial clip or chapter.
   const cards = {
+    busShelter: ["previews/field-depot.jpg", ["Bus stop", "버스 정류장", "バス停"], ["Three recordings", "세 방향의 실제 영상", "3方向の実写"]],
+    sionMast: ["previews/field-sion.jpg", ["Sion rooftop", "시옹 옥상", "シオンの屋上"], ["PTZ and 3D survey", "회전형 카메라와 실측 지형", "PTZと測量データ"]],
+    streetSurround: ["previews/field-drive.jpg", ["Eight cameras", "카메라 8대", "カメラ8台"], ["Around the car", "차량 주변 3D", "車両周辺の3D表示"]],
+    streetStyles: ["previews/field-styles-drive.jpg", ["Street in motion", "자유 시점", "自由視点"], ["Nine renderings", "9가지 화풍 비교", "9つの画風を比較"]],
+    warehouseFlight: ["previews/field-warehouse.jpg", ["Warehouse", "물류창고", "物流倉庫"], ["Indoor flight", "실내 비행", "屋内飛行"]],
+    droneLenses: ["previews/field-lenses.jpg", ["Drone lenses", "드론 카메라", "ドローン"], ["Wide, zoom, thermal", "광각·줌·열화상", "広角・ズーム・熱画像"]],
+    dronePlaza: ["previews/field-plaza.jpg", ["Dortmund", "도르트문트", "ドルトムント"], ["Moving drone", "이동 중인 드론", "飛行中のドローン"]],
+    tallinnRobot: ["previews/field-tallinn.jpg", ["Tallinn", "탈린", "タリン"], ["Delivery robot", "배송 로봇", "配送ロボット"]],
+    canopySight: ["previews/field-songdo.jpg", ["Songdo junction", "송도 교차로", "松島交差点"], ["View under the trees", "가로수 아래 시야", "街路樹の下の視野"]],
+    dronePair: ["previews/field-flight.jpg", ["Indoor drones", "실내 드론", "屋内ドローン"], ["Four cameras", "카메라 네 대 비교", "4台のカメラを比較"]],
+    lobbyCrossing: ["previews/field-atrium.jpg", ["Atrium crossing", "로비 횡단", "ロビー横断"], ["Delay departure", "로봇 출발 시각 비교", "出発時刻を比較"]],
+    streetDepth: ["previews/field-market.jpg", ["Lausanne market", "로잔 거리", "ローザンヌの市場"], ["Measure depth", "영상에서 거리 측정", "奥行きを測る"]],
+    ringTracks: ["previews/field-frick.jpg", ["Frick roundabout", "프리크 회전교차로", "環状交差点"], ["Track a bus", "버스가 지나간 경로", "バスの走行経路"]],
+    lotFlight: ["previews/field-parking.jpg", ["Parking lot", "주차장 상공", "駐車場の上空"], ["Compare views", "두 시야 비교", "視野を比較"]],
+    rampGap: ["previews/field-chicago.jpg", ["Chicago overpass", "시카고 고가도로", "シカゴの高架"], ["Follow the car", "차량이 가려지는 순간", "車が隠れる瞬間"]],
+    indoorSight: ["previews/field-campus.jpg", ["Campus corridor", "대학 건물 복도", "大学の廊下"], ["Move a PTZ camera", "회전 카메라 배치", "PTZカメラを配置"]],
+    streetRobot: ["previews/field-tokyo.jpg", ["Shibuya crossing", "시부야 횡단보도", "渋谷交差点"], ["Add a simulated robot", "가상 로봇 동선", "仮想ロボットの経路"]],
     handTransfer: ["previews/pieces-preview.jpg", ["Move the carrot pieces", "당근 조각 옮기기", "にんじんを移す"], ["Check three landings", "세 번의 동작과 안착 시점", "3回の着地を確認"]],
     bodyStage: ["previews/crossing-preview.jpg", ["Two people crossing", "두 사람 교차 추적", "すれ違う2人を追跡"], ["Follow a track through overlap", "가려진 뒤에도 같은 번호일까요?", "重なった後の番号を比較"]],
     handStage: ["previews/fingers-preview.jpg", ["Hidden fingers", "손가락 관절 비교", "指の関節を比較"], ["Compare both camera views", "두 렌즈로 가려진 손 찾기", "2つのレンズで手を探す"]],
@@ -120,7 +151,7 @@
   const route = path => {
     const u = new URL(path, document.baseURI);
     u.searchParams.set("lang", root.lang);
-    if (path.startsWith("motion-stage/") || path.startsWith("street/"))
+    if (path.startsWith("motion-stage/") || path.startsWith("street/") || path.startsWith("field-view/"))
       u.searchParams.set("theme", root.classList.contains("day") ? "light" : "dark");
     return path.split(/[?#]/)[0] + u.search + u.hash;
   };
@@ -246,6 +277,7 @@
       full.textContent = text(tours[i].title);
       small.textContent = text([
         ["3D motion", "3D 동작", "3D動作"],
+        ["Blind spots", "사각지대", "死角"],
         ["Robots", "로봇·물류", "ロボット"],
         ["Models", "모델 비교", "モデル比較"],
         ["Monitoring", "관제·사건", "監視・記録"],
