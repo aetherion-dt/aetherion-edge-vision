@@ -917,8 +917,8 @@ window.brief = (node, text, control) => {
     if (!small.matches && area.hasAttribute("open")) menu(false);
     if (!small.matches) reveal();
   });
-  addEventListener("pageshow", () => {
-    if (area.hasAttribute("open")) menu(false);
+  addEventListener("pageshow", event => {
+    if (event.persisted && area.hasAttribute("open")) menu(false);
     if (!small.matches) reveal();
   });
   get("more").onclick = () => menu(!area.hasAttribute("open"));
