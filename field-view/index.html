@@ -5,16 +5,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Camera coverage in 3D · Aetherion Edge Vision</title>
-<meta name="description" content="Replay recorded robot and drone views beside Open City streets and an IFC floor plan. Compare camera coverage, occlusion and unconfirmed tracks.">
+<meta name="description" content="Compare what two cameras see at the same moment. Replay recorded robot, drone and street scenes beside a 3D map, and find where a person or vehicle drops out of view.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007566'/%3E%3Cpath d='M6 24 16 6l10 18-10-5Z' fill='white'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://vision.atrn.ai/field-view/">
 <meta property="og:url" content="https://vision.atrn.ai/field-view/">
 <meta property="og:title" content="Camera coverage in 3D · Aetherion Edge Vision">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aetherion Edge Vision">
+<meta property="og:description" content="Compare what two cameras see at the same moment. Replay recorded robot, drone and street scenes beside a 3D map, and find where a person or vehicle drops out of view.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "@id": "https://vision.atrn.ai/field-view/#app", "name": "Camera coverage in 3D", "alternateName": ["카메라 시야 분석", "カメラ視野の分析"], "url": "https://vision.atrn.ai/field-view/", "description": "Compare what two cameras see at the same moment. Replay recorded robot, drone and street scenes beside a 3D map, and find where a person or vehicle drops out of view.", "image": "https://vision.atrn.ai/media/previews/field-corner.jpg", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "inLanguage": ["en", "ko", "ja"], "license": "https://www.apache.org/licenses/LICENSE-2.0", "isPartOf": {"@id": "https://vision.atrn.ai/#app"}, "publisher": {"@type": "Organization", "@id": "https://atrn.ai/#organization", "name": "Aetherion", "url": "https://atrn.ai/"}, "isBasedOn": {"@type": "SoftwareSourceCode", "name": "aetherion-edge-vision", "codeRepository": "https://github.com/aetherion-dt/aetherion-edge-vision"}}</script>
 <meta property="og:image" content="https://vision.atrn.ai/media/previews/field-tallinn.jpg">
 <link rel="stylesheet" href="field.css">
 <script type="importmap">{"imports":{"three":"../motion-stage/assets/vendor/three.module.js"}}</script>
 </head>
 <body data-vision-section="field-view">
+<noscript>
+<section lang="en"><h2>What can two cameras see at the same moment?</h2>
+<p>This viewer replays recorded scenes beside a 3D map. It needs JavaScript. Results you can reproduce here:</p>
+<ul>
+<li>Shibuya crossing: with three people analysed per frame, following the same people first raises back-to-back poses from 37 to 45 for the same 144 requests. Joint accuracy is not measured.</li>
+<li>Songdo junction: a tree hides the simulated robot R01 from the drone between 5.6 and 8.7 seconds. A simulated street camera keeps it in view.</li>
+<li>Around the car in Germany: estimated positions match 142 of 221 published labels with cameras alone and 155 of 221 with LiDAR added.</li>
+</ul>
+<p><a href="README.md">Guide</a> · <a href="SOURCES.md">Recordings, assumptions and credits</a></p></section>
+<section lang="ko"><h2>같은 순간, 두 카메라에는 무엇이 보일까요?</h2>
+<p>촬영한 장면을 3D 지도와 나란히 재생합니다. 시부야 횡단보도에서는 한 장면에 세 사람만 분석할 때 보던 사람을 먼저 따라가면 연달아 잡힌 자세가 37회에서 45회로 늘어납니다. 송도 교차로에서는 5.6초부터 8.7초까지 나무에 가려 드론에서 보이지 않는 가상 로봇을 가상의 지상 카메라로 볼 수 있습니다.</p></section>
+<section lang="ja"><h2>同じ瞬間、2台のカメラには何が見える？</h2>
+<p>撮影した場面を3D地図と並べて再生します。渋谷の横断歩道では、1コマ3人の分析で同じ人を優先すると、続けて取れた姿勢が37回から45回に増えます。韓国・ソンド(松島)の交差点では、5.6秒から8.7秒まで木に隠れてドローンから見えない仮想ロボットを、仮想の地上カメラで確認できます。</p></section>
+</noscript>
 <header>
  <div class="top wrap">
   <a id="home" href="../"><svg class="field-brand" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 26 15 5l4 7-4 7-3-2-5 9zm9 0h17L21 13l-4 7 2 3h-5z"/></svg>Edge Vision</a>

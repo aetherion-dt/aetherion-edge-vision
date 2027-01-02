@@ -14,6 +14,14 @@ Webcam and local video are processed on the device and are not uploaded. This is
 - [Hand occlusion](https://vision.atrn.ai/motion-stage/hands.html?case=2) compares two camera views of the same gesture with an offline recovery using a later frame.
 - [Crossing tracks](https://vision.atrn.ai/motion-stage/?clip=exchange) shows two moving bodies with shot-local track numbers. The file and camera controls run MediaPipe on the user's device.
 
+## Camera coverage
+
+- [Three people in a crowd](https://vision.atrn.ai/field-view/?lang=en&site=tokyo&at=0.7&focus=P01#crowd) — Shibuya crossing. Following the same people first raises back-to-back poses from 37 to 45 with 144 pose requests either way. Three people took 20.0 ms per frame and everyone in view 180.1 ms on an Apple M4 Pro. Joint accuracy is not measured.
+- [A robot under a tree](https://vision.atrn.ai/field-view/?lang=en&site=songdo&at=5.7&focus=R01#sidewalk) — Songdo junction. The drone loses a simulated robot between 5.6 and 8.7 seconds. A simulated street camera keeps it in view.
+- [Where did the bicycle go?](https://vision.atrn.ai/street/?lang=en) — Eight cameras and two LiDARs on a car in Germany. Over 18 sample times, estimated positions match 142 of 221 published labels with cameras alone and 155 of 221 with LiDAR. Unmatched estimates fall from 70 to 32. This replay does not measure road safety.
+- [Delivery robot in Tallinn](https://city.atrn.ai/?lang=en#lab/7/0/tallinn/sight) — The same crossing in Open City. A pole and then a pedestrian hide the robot from a car camera.
+- [Recordings, assumptions and credits](https://github.com/aetherion-dt/aetherion-edge-vision/blob/main/field-view/SOURCES.md)
+
 ## Demos
 
 - [Construction site comparison](https://vision.atrn.ai/?clip=mdina&frame=20) — Inspect person detections on the same frame. Counts are model outputs, not verified headcounts.
